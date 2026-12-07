@@ -1,0 +1,2324 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ko" xml:lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>부록 — 인과 분석의 선형대수: Cornfield의 질문과 Jaynes의 답</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" data-external="1" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400..700&amp;family=Noto+Serif+KR:wght@400..700&amp;display=swap">
+  <style>
+    /* Adapt the Tufte CSS layout to Pandoc's flat book markup. */
+    html {
+      --book-serif: "Noto Serif KR", "Noto Serif CJK KR", serif;
+      --book-sans: "Noto Sans KR", "Noto Sans CJK KR", sans-serif;
+      --reading-width: 42rem;
+      color: #111;
+      background: #fffff8;
+      color-scheme: light;
+      font-family: var(--book-serif);
+    }
+
+    body {
+      box-sizing: border-box;
+      max-width: 88rem;
+      padding: 3rem clamp(1.25rem, 10vw, 9rem) 5rem;
+      font-size: 1.0625rem;
+      line-height: 1.75;
+      word-break: keep-all;
+    }
+
+    body > :is(header, nav, p, ul, ol, dl, blockquote, pre, hr, h1, h2, h3, h4, h5, h6) {
+      max-width: var(--reading-width);
+    }
+
+    h1, h2, h3 {
+      font-family: var(--book-serif);
+    }
+
+    h4, h5, h6, table, figcaption {
+      font-family: var(--book-sans);
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      line-height: 1.35;
+    }
+
+    h3 {
+      font-size: 1.7rem;
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1;
+      margin-top: 2rem;
+      margin-bottom: 1.4rem;
+    }
+
+    #title-block-header {
+      margin-bottom: 3.5rem;
+      text-align: left;
+    }
+
+    #title-block-header h1 {
+      margin: 0;
+      font-size: clamp(2.3rem, 5vw, 3.7rem);
+      font-weight: 400;
+      letter-spacing: -0.035em;
+    }
+
+    a {
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.18em;
+    }
+
+    body > table {
+      max-width: 100%;
+      font-size: 0.9em;
+      line-height: 1.5;
+    }
+
+    body > figure {
+      max-width: var(--reading-width);
+      margin: 1.6rem 0;
+    }
+
+    figcaption {
+      margin-top: 0.6rem;
+      color: #555;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+
+    p:has(> math[display="block"]) {
+      overflow-x: auto;
+    }
+
+    @media screen and (min-width: 68rem) {
+      body > figure:has(> figcaption) {
+        display: grid;
+        grid-template-columns: minmax(0, var(--reading-width)) minmax(8rem, 14rem);
+        gap: 1.75rem;
+        max-width: 57.75rem;
+        align-items: start;
+      }
+
+      body > figure > figcaption {
+        margin-top: 0.2rem;
+      }
+    }
+
+    @media screen and (max-width: 48rem) {
+      body {
+        padding: 1.6rem 1.25rem 3rem;
+        font-size: 1rem;
+      }
+    }
+
+    @media print {
+      html {
+        background: #fff;
+      }
+
+      body {
+        max-width: none;
+        padding: 0;
+      }
+
+      body > :is(header, nav, p, ul, ol, dl, blockquote, pre, hr, figure, h1, h2, h3, h4, h5, h6) {
+        max-width: none;
+      }
+
+      body > figure {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">부록 — 인과 분석의 선형대수: Cornfield의 질문과
+Jaynes의 답</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#부록-인과-분석의-선형대수-cornfield의-질문과-jaynes의-답"
+id="toc-부록-인과-분석의-선형대수-cornfield의-질문과-jaynes의-답">부록 —
+인과 분석의 선형대수: Cornfield의 질문과 Jaynes의 답</a>
+<ul>
+<li><a href="#doll과-hill의-1950년-자료-오즈비"
+id="toc-doll과-hill의-1950년-자료-오즈비">1. Doll과 Hill의 1950년 자료 —
+오즈비</a></li>
+<li><a href="#피셔-논쟁-양쪽의-공방" id="toc-피셔-논쟁-양쪽의-공방">2.
+피셔 논쟁 — 양쪽의 공방</a>
+<ul>
+<li><a
+href="#그-시대의-독자가-되어-보자-1950년부터-판단을-유보할-것인가"
+id="toc-그-시대의-독자가-되어-보자-1950년부터-판단을-유보할-것인가">2.0
+그 시대의 독자가 되어 보자 — 1950년부터 판단을 유보할 것인가</a></li>
+<li><a href="#논쟁의-핵심-주장과-반론을-대조한다"
+id="toc-논쟁의-핵심-주장과-반론을-대조한다">2.1 논쟁의 핵심 주장과
+반론을 대조한다</a></li>
+<li><a href="#피셔-쪽의-주장" id="toc-피셔-쪽의-주장">피셔 쪽의
+주장</a></li>
+<li><a href="#반대쪽의-답" id="toc-반대쪽의-답">반대쪽의 답</a></li>
+<li><a
+href="#제품의-역사도-근거다-the-case-against-sugar와-공개-산업-문서"
+id="toc-제품의-역사도-근거다-the-case-against-sugar와-공개-산업-문서">제품의
+역사도 근거다 — 『The Case Against Sugar』와 공개 산업 문서</a></li>
+<li><a href="#이-역사는-피셔의-반론에-어떤-질문을-더하는가"
+id="toc-이-역사는-피셔의-반론에-어떤-질문을-더하는가">이 역사는 피셔의
+반론에 어떤 질문을 더하는가?</a></li>
+<li><a href="#담배회사는-폐암-위험을-알고-있었는가"
+id="toc-담배회사는-폐암-위험을-알고-있었는가">담배회사는 폐암 위험을
+알고 있었는가?</a></li>
+<li><a href="#공방을-어떻게-읽을까" id="toc-공방을-어떻게-읽을까">공방을
+어떻게 읽을까</a></li>
+<li><a href="#확신은-어디서-오는가-가정이-다른-근거들의-수렴"
+id="toc-확신은-어디서-오는가-가정이-다른-근거들의-수렴">확신은 어디서
+오는가 — 가정이 다른 근거들의 수렴</a></li>
+<li><a href="#년-뒤의-평가" id="toc-년-뒤의-평가">70년 뒤의
+평가</a></li>
+</ul></li>
+<li><a href="#cornfield-조건-두-볼록결합의-비"
+id="toc-cornfield-조건-두-볼록결합의-비">3. Cornfield 조건 — 두
+볼록결합의 비</a></li>
+<li><a href="#베이즈로-읽기-숨은-요인에-사전분포를-둔다"
+id="toc-베이즈로-읽기-숨은-요인에-사전분포를-둔다">4. 베이즈로 읽기 —
+숨은 요인에 사전분포를 둔다</a></li>
+<li><a href="#jaynes의-최대-엔트로피-선형-제약과-지수족"
+id="toc-jaynes의-최대-엔트로피-선형-제약과-지수족">5. Jaynes의 최대
+엔트로피 — 선형 제약과 지수족</a></li>
+<li><a href="#회귀에서의-교란-사영으로-읽기"
+id="toc-회귀에서의-교란-사영으로-읽기">6. 회귀에서의 교란 — 사영으로
+읽기</a></li>
+<li><a href="#성향점수-가중-최소제곱으로-균형-맞추기"
+id="toc-성향점수-가중-최소제곱으로-균형-맞추기">7. 성향점수 — 가중
+최소제곱으로 균형 맞추기</a></li>
+<li><a href="#선형-cornfield-조건-부분-결정계수"
+id="toc-선형-cornfield-조건-부분-결정계수">8. 선형 Cornfield 조건 — 부분
+결정계수</a></li>
+<li><a href="#구조방정식-경로의-합과-do-연산"
+id="toc-구조방정식-경로의-합과-do-연산">9. 구조방정식 — 경로의 합과 do
+연산</a></li>
+<li><a href="#이중차분-네-칸-평균의-선형-대비"
+id="toc-이중차분-네-칸-평균의-선형-대비">10. 이중차분 — 네 칸 평균의
+선형 대비</a></li>
+<li><a href="#보정이-실패한-기록-lalonde1986"
+id="toc-보정이-실패한-기록-lalonde1986">11. 보정이 실패한 기록 —
+LaLonde(1986)</a></li>
+<li><a href="#잠재결과는-결측치-루빈의-베이즈-대치"
+id="toc-잠재결과는-결측치-루빈의-베이즈-대치">12. 잠재결과는 결측치 —
+루빈의 베이즈 대치</a></li>
+<li><a href="#조건부와-인과-jaynes가-강조한-구분"
+id="toc-조건부와-인과-jaynes가-강조한-구분">13. 조건부와 인과 — Jaynes가
+강조한 구분</a></li>
+<li><a href="#berkson의-역설은-슈어-보수다"
+id="toc-berkson의-역설은-슈어-보수다">14. Berkson의 역설은 슈어
+보수다</a></li>
+<li><a href="#합성통제법-볼록껍질-위로의-사영"
+id="toc-합성통제법-볼록껍질-위로의-사영">15. 합성통제법 — 볼록껍질
+위로의 사영</a></li>
+<li><a href="#경로-규칙-촐레스키-정밀도-행렬의-0"
+id="toc-경로-규칙-촐레스키-정밀도-행렬의-0">16. 경로 규칙, 촐레스키,
+정밀도 행렬의 0</a></li>
+<li><a href="#lingam-정규분포가-아니면-방향이-보인다"
+id="toc-lingam-정규분포가-아니면-방향이-보인다">17. LiNGAM — 정규분포가
+아니면 방향이 보인다</a></li>
+<li><a href="#패널-인과추론은-행렬-완성이다"
+id="toc-패널-인과추론은-행렬-완성이다">18. 패널 인과추론은 행렬
+완성이다</a></li>
+<li><a href="#매개-분석과-측정-오차" id="toc-매개-분석과-측정-오차">19.
+매개 분석과 측정 오차</a></li>
+<li><a href="#참고-자료" id="toc-참고-자료">참고 자료</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="부록-인과-분석의-선형대수-cornfield의-질문과-jaynes의-답">부록 —
+인과 분석의 선형대수: Cornfield의 질문과 Jaynes의 답</h1>
+<p><strong>먼저 읽을 특집:</strong> <span>Fisher — 현대 통계학의 문법을
+만든 사람</span>. 그가 형성한 학문적 전통과 1957년 당시의 권위를
+이해해야 그의 반론이 왜 무거웠는지 체감할 수 있다.</p>
+<p>129D장에서 이어진다. 흡연자에게 폐암이 많다는 관측에 대해 1950년대
+피셔는 “흡연하게 만들고 폐암에도 걸리게 하는 체질”이 있을 수 있다고
+반박했다. Jerome Cornfield(1912–1979)는 이 반론에 “그런 체질이 있다면
+얼마나 강해야 하는가”를 계산해서 답했다. 그는 1960년대에 베이즈 통계로
+옮겨 갔고, E. T. Jaynes(1922–1998)는 확률을 <strong>정보가 주어졌을 때의
+논리</strong>로 보며 아는 것만 제약으로 넣고 나머지는 엔트로피를 최대로
+두라고 주장했다. 이 부록은 두 사람의 생각을 선형대수로 이어 본다.</p>
+<ul>
+<li>Cornfield의 질문: 보이지 않는 교란이 관측된 연관을 다 설명하려면
+얼마나 강해야 하는가?</li>
+<li>Jaynes의 관점으로 연결하기: 교란에 대해 아는 것을 제약으로 적고,
+가능한 상태와 기준측도를 정한 뒤 최대 엔트로피 분포를 구성한다. 이는 이
+부록의 현대적 연결이며 Jaynes가 이 자료에 아래 사전분포를 제시했다는
+뜻은 아니다. 제약·좌표·측도·독립성도 모두 분석의 가정이다.</li>
+</ul>
+<p>저장소 루트에서 <code>python examples/causal-cornfield.py</code>를
+실행하면 아래 수치가 모두 나온다(1–12절; 14–19절은
+<code>causal-linear-algebra.py</code>). 자료는 Rdatasets의
+<code>causaldata</code> 패키지에서 받는다. <span>Python 풀이</span></p>
+<h2 id="doll과-hill의-1950년-자료-오즈비">1. Doll과 Hill의 1950년 자료 —
+오즈비</h2>
+<p>Doll과 Hill은 런던 병원의 남성 폐암 환자 649명과, 나이 등을 맞춘 다른
+환자 649명에게 흡연 여부를 물었다.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th style="text-align: right;">폐암 환자</th>
+<th style="text-align: right;">대조군</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>흡연</td>
+<td style="text-align: right;">647</td>
+<td style="text-align: right;">622</td>
+</tr>
+<tr>
+<td>비흡연</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">27</td>
+</tr>
+</tbody>
+</table>
+<p>환자를 먼저 모은 연구(환자–대조군 연구)라서 “흡연자 중 폐암 비율”은
+이 표에서 직접 구할 수 없다. Cornfield(1951)는 대신 오즈비
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mn>647</mn><mo>⋅</mo><mn>27</mn></mrow><mrow><mn>2</mn><mo>⋅</mo><mn>622</mn></mrow></mfrac><mo>=</mo><mn>14.0</mn></mrow><annotation encoding="application/x-tex">\frac{647\cdot27}{2\cdot622}=14.0</annotation></semantics></math>을
+쓰자고 했다. 병이 드물면 오즈비가 상대위험(흡연자 발병률 ÷ 비흡연자
+발병률)에 가깝다. 오즈비는 2×2 표의 행렬식이 0인지(독립인지)를 곱셈의
+비로 잰 양이고, 로그를 취하면 129장 로지스틱 회귀의 계수다.</p>
+<p>비흡연 폐암 환자가 2명뿐이라 불확실성이 크다. 로그 오즈비의
+표준오차는 0.735, 95% 구간은 [3.3, 59.3]이다. 두 흡연 비율에 균등
+사전분포를 둔 사후분포에서 오즈비의 중앙값은 10.8, 95% 구간은 [3.7,
+47.9]다.</p>
+<h2 id="피셔-논쟁-양쪽의-공방">2. 피셔 논쟁 — 양쪽의 공방</h2>
+<p>1950년 Doll–Hill과 Wynder–Graham의 환자–대조군 연구, 1954년
+Doll–Hill과 Hammond–Horn의 코호트 연구가 모두 흡연자의 폐암 위험이 크게
+높다고 보고했다. 1957년 6월 <em>BMJ</em> 사설은 이 관계를 직접적인
+인과로 보는 것이 가장 합리적인 해석이라고 썼다. Fisher는 그해 7월
+<em>BMJ</em>에 반론을 보내고, 1958년 <em>Nature</em>에 두 편의 편지를 쓴
+뒤, 1959년 소책자 『Smoking: The Cancer Controversy』로 묶었다. 그는
+당시 영국 담배제조업자상설위원회의 자문 통계학자였고, <em>New York
+Times</em>가 이 사실을 보도했다. 미국에서는 메이요 클리닉의 Joseph
+Berkson이 따로 반론을 폈다. 아래는 공방을 주제별로 정리한 것이다. 모든
+수치는 <code>fisher_debate()</code>가 다시 계산한다.</p>
+<h3 id="그-시대의-독자가-되어-보자-1950년부터-판단을-유보할-것인가">2.0
+그 시대의 독자가 되어 보자 — 1950년부터 판단을 유보할 것인가</h3>
+<p>지금은 결론을 알고 있으므로 피셔의 반론이 쉽게 틀려 보인다. 그러나
+1950년에 논문을 받아 든 사람에게는 1964년 보고서도, 현대의 유전학도
+없었다. 이 절에서는 결론을 잠시 가리고, 당시 공개된 정보까지만 사용해
+자기 판단을 기록한다. 아래 질문은 당시 사람의 실제 발언을 재현한 것이
+아니라 독자를 위한 사고 실험이다.</p>
+<p><strong>1950년. 당신은 두 논문의 독자다.</strong> Doll과 Hill의
+환자–대조군 연구와 미국 Wynder와 Graham의 연구가 발표되었다. 서로 다른
+연구팀이 큰 연관을 보고했다. 1절의 표에서 폐암 환자 649명 가운데
+비흡연자는 두 명이다. 하지만 환자를 먼저 선정했으므로 모집단 발병률을
+직접 측정한 것은 아니다. 응답은 과거 기억에 의존하고 대조군은 병원
+환자다. 대기오염, 진단기술 변화, 체질도 후보로 남아 있다.</p>
+<ul>
+<li>이 시점에 나는 단지 연관이 있다고만 말하겠는가, 흡연이 폐암을
+일으킨다는 가설이 유력하다고 말하겠는가?</li>
+<li>어떤 연구가 추가되면 내 판단을 바꾸겠는가? 건강한 사람을 먼저 모집해
+추적하면 어떤 반론이 약해지는가?</li>
+</ul>
+<p><strong>1954년. 당신은 연구자이면서 신문 독자다.</strong> 영국 의사
+코호트와 미국의 대규모 추적 연구에서 위험 증가가 다시 확인된다. 환자가
+된 뒤 과거 흡연을 조사하는 방법에만 의존하지 않게 되었다. 한편 미국 주요
+담배회사들은 1월 4일 신문 광고 《A Frank Statement to Cigarette
+Smokers》를 내고 제품이 해롭지 않다고 믿는다는 입장을 발표하고 공동
+연구위원회를 알렸다. 이는 학술지에서 소수 연구자가 주고받는 편지가
+아니라 전국 독자를 대상으로 한 공개 대응이었다. <a
+href="https://www.industrydocuments.ucsf.edu/tid/lqp74e00">광고 원본,
+UCSF 산업 문서 아카이브</a> · <a
+href="https://csts.ua.edu/collections/universities/appendix/">당시
+광고와 배포 기록, University of Alabama</a>.</p>
+<ul>
+<li>나는 새 코호트 결과에 얼마만큼 더 큰 무게를 줄 것인가?</li>
+<li>인과가 완전히 입증되지 않았다는 말과 제품이 안전하다는 말은 같은가?
+모르는 것을 0으로 놓을 수 있는가?</li>
+<li>만일 내가 의사라면, 환자가 위험에 관해 묻는데 언제까지 답을 유보할
+것인가? 학술적 확신과 예방적 행동에 같은 문턱을 적용해야 하는가?</li>
+</ul>
+<p><strong>1957–1958년. 통계학의 대가가 공개적으로 반격한다.</strong>
+1957년 7월 6일과 8월 3일 Fisher가 BMJ에 반론을 싣고, 1958년 7월 12일
+Nature의 공개서한에서는 MRC 통계연구팀의 주장을 묘사하며 “even
+vehemently”라는 표현까지 썼다(격렬하게까지). 단순한 수식의 이견이 아니라
+연구자들이 연관을 인과로 지나치게 해석하고 있다고 공개적으로 비판한
+것이다. 8월 30일 후속 서한에서는 같은 논리라면 흡입 자체가 폐암을
+막는다는 결론도 가능하다고 반문했다. 이는 실제 보호 효과가 입증되었다는
+주장이 아니라 인과 추론 논리를 공격하기 위한 반례였다. 역사학자 Virginia
+Berridge의 연구는 흡입 자료의 공개 문제에서 증거 은폐 비난과 명예훼손
+위협까지 있었다고 기록한다. 1959년 Fisher는 앞선 논쟁 글을 별도 소책자로
+묶었다. <a href="https://doi.org/10.1038/182108a0">1958년 7월 Nature
+서한</a> · <a href="https://doi.org/10.1038/182596a0">8월 서한</a> · <a
+href="https://www.york.ac.uk/depts/maths/histstat/smoking.htm">Fisher
+소책자 목차</a> · <a
+href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2829889/">Berridge의 역사
+연구</a>.</p>
+<ul>
+<li>Fisher가 실험 없이 인과를 확정할 수 없다고 한다. 그의 명성만으로
+나는 판단을 되돌릴 것인가, 새 반론이 설명하는 관측과 설명하지 못하는
+관측을 나눌 것인가?</li>
+<li>체질 가설을 반증할 방법이 없다면 나는 그 가설에 얼마만큼의 신뢰를 줄
+것인가? 흡연 습관에 유전성이 있다는 것만으로 폐암 위험도 같은 유전형에
+의해 설명된다고 판단하겠는가?</li>
+<li>예상과 어긋난 흡입 자료 한 건 때문에 인과 가설 전체를 버릴 것인가?
+연구자가 불리한 자료까지 투명하게 공개해야 한다는 요구와 그 자료의
+인과적 해석은 구분할 수 있는가?</li>
+</ul>
+<p><strong>1959년 1월. Cornfield의 논문을 받아 든다.</strong> Cornfield,
+Haenszel, Hammond, Lilienfeld, Shimkin, Wynder 여섯 사람이 기존
+역학·실험 결과와 비판을 하나의 논문에서 다루었다. Fisher뿐 아니라
+Berkson 등의 다양한 이의를 검토했다. 여기서 반론의 형식이 바뀐다. 교란이
+있을 <em>가능성</em>과 관측된 위험비를 설명할 만큼 <em>충분한
+크기</em>의 교란이 실제로 존재할 가능성을 구분한 것이다. 3절에서 계산할
+부등식은 상대위험 9를 모두 지우려면 이진 교란의 분포 및 위험 효과가 각각
+적어도 그 정도 강해야 함을 보여 준다. <a
+href="https://pubmed.ncbi.nlm.nih.gov/13621204/">1959년 원문 서지</a> ·
+<a href="https://doi.org/10.1093/ije/dyp289">2009년 재수록 논문</a>.</p>
+<ul>
+<li>체질의 존재를 논리적으로 배제할 수 없다는 사실이면 충분한가? 아니면
+대안 가설에 수치적 설명 책임을 요구해야 하는가?</li>
+<li>위험비 9가 전부 교란이라면 어떤 자료를 찾아야 할까? 그 교란이
+흡연자에게 얼마나 더 흔한지, 폐암과 얼마나 강하게 연관되는지를 각각
+조사할 것이다.</li>
+<li>나의 1950년 판단과 비교해 무엇 때문에 생각이 바뀌었는가? 단순히
+시간이 흘러서인가, 아니면 새 설계가 기존 반론을 줄였기 때문인가?</li>
+</ul>
+<p><strong>1962–1964년. 연구자만의 논쟁이 아니게 되었다.</strong> 영국
+왕립내과의사회는 1962년 보고서를 내면서 사상 처음 자체 기자회견을
+열었다. 보고서는 1963년 가을까지 영국에서 3만 3천 부, 미국에서 5만 부
+이상 판매되었으며 일부 언론과 정부, 사회에서 적대적인 반응도 나왔다고
+의사회가 회고한다. 1964년 미국 공중보건국장 보고서는 누적된 연구를
+종합해 남성의 폐암과 궐련 흡연의 인과관계를 인정했다. 이는 하루아침에
+합의가 생긴 것이 아니라 여러 설계와 관측이 장기간 축적된 결과다. <a
+href="https://www.rcp.ac.uk/resources/smoking-and-health-1962">RCP 1962
+보고서와 당시 반응</a> · <a
+href="https://www.ncbi.nlm.nih.gov/books/NBK294310/">미국 공중보건국의
+50년 회고</a>.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>그때까지 공개된 증거</th>
+<th>인과 가설에 대한 내 판단</th>
+<th>여전히 가능한 반론</th>
+<th>판단을 바꿀 새로운 증거</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1950 환자–대조군</td>
+<td>직접 기입</td>
+<td>회상·선택 편향</td>
+<td>전향 추적 자료</td>
+</tr>
+<tr>
+<td>1954 코호트</td>
+<td>직접 기입</td>
+<td>공통 원인</td>
+<td>교란의 크기 및 시간 순서</td>
+</tr>
+<tr>
+<td>1957–58 공개 공방</td>
+<td>직접 기입</td>
+<td>체질·흡입 지표</td>
+<td>체질 통제 및 재현</td>
+</tr>
+<tr>
+<td>1959 Cornfield</td>
+<td>직접 기입</td>
+<td>큰 교란의 가능성</td>
+<td>대안에 대한 정량적 증거</td>
+</tr>
+<tr>
+<td>1962–64 종합 판단</td>
+<td>직접 기입</td>
+<td>가정과 불확실성</td>
+<td>서로 다른 설계의 추가 검증</td>
+</tr>
+</tbody>
+</table>
+<p>여기서 독자의 판단을 네 가지로 구분해 보자. (가) 연관은 있지만 인과
+판단은 유보, (나) 인과 가설이 더 설득력 있음, (다) 인과에 대한 강한
+확신, (라) 추가 증거를 기다리는 것보다 위험을 알리는 편이 합리적이라고
+판단. (라)는 과학적 확신의 등급이 아니라 별도의 의사결정이다. 당시
+자료만으로 인과가 수학적으로 증명된 것은 아니지만, 불확실성을 이유로
+모든 가설에 같은 무게를 주어야 하는 것도 아니다. 오늘날 흡연이 폐암을
+일으킨다는 인과관계는 확립되어 있다. 이 사고 실험의 목적은 현재 결론을
+다시 논쟁하자는 것이 아니라, 결론을 모르던 시대에 어떤 증거로 믿음을
+갱신하고 어떻게 불확실성 속에서 행동을 결정했을지를 경험하는 것이다.</p>
+<h3 id="논쟁의-핵심-주장과-반론을-대조한다">2.1 논쟁의 핵심 주장과
+반론을 대조한다</h3>
+<h3 id="피셔-쪽의-주장">피셔 쪽의 주장</h3>
+<p><strong>(1) 연관은 세 가지로 설명된다.</strong> 실험 없이 관측한
+연관에는 인과 말고도 두 가지 설명이 늘 남는다. 하나는 방향이 거꾸로라는
+것(초기 암이나 만성 염증이 흡연을 부른다), 다른 하나는 흡연과 폐암이
+서로 원인이 아니면서 공통 원인의 영향을 받는다는 것이다. Fisher는
+유전학자로서 두 번째, 즉 <strong>유전형이 공통 원인</strong>이라는 ’체질
+가설’을 밀었다.</p>
+<p><strong>(2) 쌍둥이의 흡연 습관.</strong> 체질 가설이 성립하려면 먼저
+흡연 습관이 유전형의 영향을 받아야 한다. Fisher는 Verschuer의 독일 남성
+쌍둥이 자료를 받아, 일란성 쌍둥이가 이란성보다 흡연 습관이 더 닮았다고
+보고했다.</p>
+<table>
+<thead>
+<tr>
+<th>자료</th>
+<th style="text-align: right;">일란성: 닮음 / 쌍</th>
+<th style="text-align: right;">이란성: 닮음 / 쌍</th>
+<th style="text-align: right;">피셔 정확검정(단측)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>독일 남성(Verschuer)</td>
+<td style="text-align: right;">39 / 51 (0.76)</td>
+<td style="text-align: right;">15 / 31 (0.48)</td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>0.009</mn></mrow><annotation encoding="application/x-tex">p=0.009</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>Slater의 여성 쌍둥이</td>
+<td style="text-align: right;">44 / 53 (0.83)</td>
+<td style="text-align: right;">9 / 18 (0.50)</td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>0.008</mn></mrow><annotation encoding="application/x-tex">p=0.008</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p>독일 자료의 ’닮음’은 Fisher의 분류에서 완전히 같은 33쌍과 사소한
+차이만 있는 6쌍을 합한 것이다. 원 편지의 쌍 수 표기에 맞지 않는 곳이
+있어, 범주별 숫자와 Fisher가 밝힌 비율(일란성 24%, 이란성 51%가 뚜렷하게
+다름)에 맞춰 읽었다. Slater 자료의 일란성 53쌍 중 27쌍은 태어나자마자
+떨어져 자랐는데, 습관이 다른 9쌍 가운데 4쌍만 이쪽에 있었다. Fisher는
+이를 서로 영향을 주어서 닮은 것이 아니라는 근거로 썼다. 그는 유전형이
+흡연 습관에 상당한 영향을 준다는 데는 의심의 여지가 거의 없고, 그러므로
+선택지가 생각만큼 좁지 않다고 결론지었다.</p>
+<p><strong>(3) 흡입의 역설.</strong> Doll–Hill 자료에서 담배를 깊이
+들이마시는 흡연자는 폐암 환자 사이에서 대조군보다 오히려 드물었다.
+Fisher는 흡연량별로 나누어 계산했다. 대조군의 흡입 비율로 기대하면 폐암
+환자 중 흡입자가 444.6명이어야 하는데 실제는 399명으로 10.3% 적었고,
+그의 보정 계산에서 이 차이는 표준오차의 2.45배였다. 그는 인과로 읽는
+방식을 그대로 따르면 ’흡입이 폐암을 10% 넘게 예방한다’는 결론이
+나온다며, 흡연의 인과를 받아들이는 사람은 흡입의 예방 효과도 받아들여야
+한다고 비꼬았다.</p>
+<p><strong>(4) 파이프와 시가.</strong> 파이프와 시가를 피우는 사람은
+궐련 흡연자보다 폐암이 적다. Fisher는 흡연 습관의 종류마다 유전형이
+다르다면 이 차이도 체질로 설명된다고 보았다.</p>
+<p><strong>(5) Berkson의 반론.</strong> Berkson은 병원 환자를 대조군으로
+쓰는 연구의 선택 편향(오늘날 ‘Berkson의 역설’)을 지적했고, 코호트
+연구에도 처음에 아픈 사람이 빠지는 선택이 있다고 주장했다. 또 흡연자는
+폐암뿐 아니라 거의 모든 질병으로 더 많이 죽으며, 초과 사망 가운데 폐암은
+10–15%뿐이라고 했다. 원인이 특정 질병 하나에 대응하지 않으니 흡연이라는
+행동 자체보다 흡연자의 특성을 의심해야 한다는 ‘특이성’ 논증이다.</p>
+<h3 id="반대쪽의-답">반대쪽의 답</h3>
+<p><strong>(1)에 대한 답 — 크기.</strong> 3절의 Cornfield 조건이 이
+답이다. 체질이 상대위험 9를 지우려면 흡연자 사이에 9배 이상 흔해야 한다.
+Fisher의 쌍둥이 표는 유전형이 흡연과 <strong>관련이 있다</strong>는 것을
+보였을 뿐, 그 관련이 9배나 14배에 이른다는 것을 보이지 않았다. 체질
+가설은 또 흡연량에 따른 위험 증가(용량–반응), 담배를 끊은 뒤 위험이
+줄어드는 것, 남녀의 흡연 시기 차이를 따라가는 폐암 증가 시기를 모두 같은
+유전형으로 설명해야 한다. Cornfield 외(1959)는 이 모든 것을 한 체질로
+설명하는 것보다 흡연이 원인이라는 설명이 훨씬 단순하다고 정리했다.</p>
+<p><strong>(3)에 대한 답 — 폐의 어디인가.</strong> Doll–Hill(1952)은
+흡입이 큰 기관지의 암과는 음의 관련, 폐 주변부의 암과는 양의 관련이
+있다는 것을 보였다. 연기가 어디에 가라앉는지를 생각하면 생물학적으로
+말이 된다. 흡입 여부는 자기 보고라 측정 오차도 크다. 한 변수의 역설은 그
+변수를 잴 때의 문제일 수 있다.</p>
+<p><strong>(5)에 대한 답 — 특이성은 필수가 아니다.</strong> Hill(1965)은
+연관에서 인과로 넘어갈 때 볼 아홉 가지 관점을 제시하면서, 특이성은
+있으면 도움이 되지만 없다고 인과가 부정되지는 않는다고 했다. Doll은 훗날
+비판자들이 ’유일한 원인’과 ’하나의 원인’을 혼동했다고 회고했다. 흡연이
+여러 질병의 원인이라면 초과 사망이 여러 질병에 퍼지는 것이 당연하다.</p>
+<p><strong>(2)에 대한 결정적 답 — 흡연이 다른 일란성 쌍둥이.</strong>
+흡연 습관이 유전된다는 것과 흡연이 폐암을 일으킨다는 것은 함께 참일 수
+있다. Fisher의 가설을 직접 시험하려면 유전형이 같은데 한 명만 담배를
+피우는 일란성 쌍둥이를 따라가야 한다. 핀란드 쌍둥이
+코호트(Kaprio–Koskenvuo 1989)에서 흡연이 다른 쌍의 폐암 8건은 모두
+흡연한 쪽에서 나왔다. 각 사례가 서로 다른 쌍에서 나왔다고 보고
+부호검정을 하면 단측
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>256</mn><mo>=</mo><mn>0.004</mn></mrow><annotation encoding="application/x-tex">p=1/256=0.004</annotation></semantics></math>다.
+일란성 쌍만 따로 보면 폐암 사망이 있는 쌍은 2쌍(둘 다 흡연한 쪽)뿐이라
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>0.25</mn></mrow><annotation encoding="application/x-tex">p=0.25</annotation></semantics></math>로
+표본이 너무 작다.</p>
+<p>선형대수로 보면 쌍둥이 설계는 10절의 고정효과와 같은 사영이다. 쌍마다
+평균을 빼면 쌍 안에서 공유하는 모든 것(유전형, 자란 환경)이 열공간째로
+사라지고, 쌍 안의 차이만 남는다. Fisher가 말한 교란을 측정하지 않고도
+지우는 방법이다.</p>
+<p><strong>현대의 마무리 — 유전형을 도구로.</strong> Fisher가 상상한
+’흡연하게 만드는 유전형’은 실제로 찾아졌다. 니코틴 수용체 유전자
+CHRNA5의 변이(rs16969968)는 위험 대립유전자 하나마다 하루 흡연량을 약
+1개비, 니코틴 대사물(코티닌) 농도를 138.7 nmol/L 올린다. 그리고 이
+대립유전자는 폐암 위험을 대립유전자당 오즈비 약 1.3배 올린다. 그런데
+Munafò 외(2012)가 코티닌과 폐암의 관련으로부터 계산한 예측 오즈비가
+1.31로, 유전체 연구에서 관측한 1.30–1.32와 맞았다. 9절의 경로 곱
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo>−</mo><mi>B</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">(I-B)^{-1}</annotation></semantics></math>로
+말하면, 유전형 → 흡연 노출 → 폐암이라는 경로 하나로 관측된 효과가
+설명된다. 유전형은 흡연을 <strong>우회하는</strong> 교란이 아니라 흡연을
+<strong>거쳐 가는</strong> 도구변수다. 감수분열에서 대립유전자가
+무작위로 나뉘는 것은 자연이 해 준 무작위 배정이고, 무작위 실험을 요구한
+Fisher 자신의 생각이 이렇게 돌아왔다(멘델 무작위화). 오즈비 1.3짜리
+유전형은 Cornfield 조건(14배)에 한참 못 미치므로 이것이 체질 가설의 그
+체질일 수도 없다.</p>
+<h3
+id="제품의-역사도-근거다-the-case-against-sugar와-공개-산업-문서">제품의
+역사도 근거다 — 『The Case Against Sugar』와 공개 산업 문서</h3>
+<p>관측표에서 ‘흡연’을 하나의 변수로 놓으면, 사람들이 피운 담배가 어떻게
+만들어졌고 시대에 따라 어떻게 바뀌었는지가 사라진다. Gary Taubes는 『The
+Case Against Sugar』 제3장 <strong>“The Marriage of Tobacco and
+Sugar”</strong>에서 미국식 혼합 궐련과 설탕의 관계를 설명한다. 특히 F.
+J. Weiss가 설탕연구재단(Sugar Research Foundation, SRF)을 위해 작성한
+1950년 10월 회원보고서 22호 「Tobacco and Sugar」를 인용한다. 책은 R. J.
+Reynolds의 Camel과 당액 처리한 Burley 담배의 역사를 이 맥락에 놓는다. <a
+href="https://garytaubes.com/works/books/the-case-against-sugar-2016/">책·저자
+안내</a></p>
+<p><strong>무엇이 공개되었는가를 구분한다.</strong> 아래 첫 자료는
+담배회사가 직접 쓴 연구보고서가 아니라 설탕업계의 보고서이며, British
+American Tobacco 문서 컬렉션에도 보존되어 있다. 둘째는 실제 담배회사의
+내부 연구보고서다. 책이 이 문서들을 처음 공개한 것으로 쓰지 않고, 책의
+서술에서 보관된 원문으로 거슬러 올라간다.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>시점·자료</th>
+<th>작성 주체·확인 가능한 기록</th>
+<th>무엇을 보여 주는가</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1950년 10월, 「Tobacco and Sugar」</td>
+<td>F. J. Weiss·SRF, 회원보고서 22호. UCSF ID <strong>jmvc0212</strong>,
+Bates <strong>102885018–102885106</strong>. <a
+href="https://www.industrydocuments.ucsf.edu/docs/jmvc0212">원문
+기록</a></td>
+<td>천연 당분·첨가당·담배 제조와 설탕 소비를 다룬다. 서론은 미국식 혼합
+궐련의 발전과 설탕을 연결하며 소비자 수용·소비 확대를 조사 대상으로
+명시한다.</td>
+</tr>
+<tr>
+<td>1980년 3월 20일로 등록된 「Method to Improve Quality of Tobacco Via
+Sugar-Ammonia Reactions」</td>
+<td>R. J. Reynolds, W. J. Casey·T. A. Perfetti의 내부 연구. UCSF ID
+<strong>mmvy0093</strong>, Bates <strong>504168866–504168868</strong>.
+<a href="https://www.industrydocuments.ucsf.edu/docs/mmvy0093">원문
+기록</a></td>
+<td>당–암모니아 반응을 이용한 처리와 성분을 비교하고, 연구진은 처리한
+잎이 더 부드럽고 풍미 있는 궐련을 만든다고 판단한다. 제품의 감각 특성을
+바꾸려는 연구였음을 보여 준다.</td>
+</tr>
+<tr>
+<td>1994년과 1998년의 문서 공개</td>
+<td>Brown &amp; Williamson 자료가 1994년 UCSF에 전달되었고, 1998년
+Master Settlement Agreement 등 소송·합의의 공개 의무가 문서 접근을
+넓혔다. <a
+href="https://www.industrydocuments.ucsf.edu/about-idl/idl-history/">UCSF
+공개 경위</a> · <a
+href="https://www.industrydocuments.ucsf.edu/tobacco/collections/msa/">MSA
+자료</a></td>
+<td>당시의 대외 주장뿐 아니라 내부 보고·실험 계획·결과를 비교할 수 있게
+되었다. 문서의 작성일과 공개된 시기는 다르다.</td>
+</tr>
+<tr>
+<td>2011년, Philip Morris의 Project MIX 재분석</td>
+<td>Wertz 외, <em>PLOS Medicine</em>. <a
+href="https://doi.org/10.1371/journal.pmed.1001145">논문·원문 문서
+목록</a></td>
+<td>첨가제 혼합물 실험의 결과를 담배 한 개비 기준으로 볼지
+총입자상물질(TPM) 단위로 볼지에 따라 해석이 달라지는 문제를 내부 문서와
+공개 논문을 대조해 분석한다. 설탕 단독 실험은 아니다.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>설탕을 넣는 목적과 독성은 서로 다른 질문이다.</strong>
+담배에는 원래 들어 있는 당분도 있고 제조 중 넣는 당분도 있다. 건조
+방식과 잎의 종류에 따라 당분이 달라지며, 첨가는 맛·풍미·자극감을
+조절하는 제품 설계의 일부였다. 위 RJR 문서는 연구진이 감각 특성을
+의도적으로 조절했다는 근거이지, 그 보고서만으로 폐암 위험의 증가량을
+계산한 근거는 아니다.</p>
+<p>첨가당의 <strong>연소·열분해 산물</strong>도 따로 조사해야 한다.
+FDA의 당류·담배 성분 검토는 여러 실험에서 설탕류 첨가 뒤 주류연의
+포름알데히드가 늘어난 결과를 정리하지만, 다른 성분의 변화는 당의
+종류·혼합 잎·가열·흡연 기계 조건에 따라 달랐다고 설명한다. ‘단맛이
+난다’, ‘덜 자극적이다’, ‘연기의 화학조성이 바뀐다’, ‘사람의 장기 폐암
+위험이 얼마나 바뀐다’는 네 명제는 같은 측정이 아니다. <a
+href="https://www.fda.gov/media/124672/download">FDA, <em>Review of
+Saccharides as Tobacco Ingredients: Effects on Smoke
+Chemistry</em></a></p>
+<p>Project MIX는 여러 첨가제를 섞은 제품을 비교했다. 재분석 논문은
+1998년 실험 계획에서 개비당 보고를 TPM 기준 보고로 바꾼 경위와, 그
+정규화가 일부 성분의 개비당 증가를 작아 보이게 하는 효과를 지적한다.
+그러나 혼합물 비교만으로 어느 변화가 설탕 하나 때문인지 분리할 수는
+없다. <strong>내부 문서는 제품 설계와 결과 해석의 과정을 보여 주고, 개별
+성분의 인과효과는 그에 맞는 비교 설계가 더 필요하다.</strong></p>
+<h3 id="이-역사는-피셔의-반론에-어떤-질문을-더하는가">이 역사는 피셔의
+반론에 어떤 질문을 더하는가?</h3>
+<p>피셔의 ‘체질’ 가설은 흡연을 하게 만드는 외부 공통 원인
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>가
+폐암도 일으켜 관측 연관을 설명한다는 것이다. 반면 설탕 첨가는 사람들이
+흡입한 <strong>제품의 구성과 노출량을 결정하는 과정</strong>에 관한
+정보다. 흡연자와 비흡연자의 차이를 지우는 교란 가설과, 흡연 제품이 어떤
+경로로 해를 일으키는지를 밝히는 기전·제품 설계의 질문을 구분해야
+한다.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>질문</th>
+<th>필요한 비교</th>
+<th>이 문서들이 하는 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>궐련 흡연이 폐암을 일으키는가?</td>
+<td>흡연·비흡연, 금연, 용량–반응 등 가정이 다른 근거의 종합</td>
+<td>‘흡연’이라는 노출이 시대별로 어떤 제품·행동이었는지 배경을
+보충한다.</td>
+</tr>
+<tr>
+<td>설탕 첨가가 같은 담배의 노출·위험을 얼마나 바꾸는가?</td>
+<td>잎·필터·통기·다른 첨가물 등을 맞춘 비교와 실제 흡연 행동·장기
+결과</td>
+<td>첨가 사실·의도·일부 화학 변화는 확인하지만 장기 인과효과의 크기를
+모두 정하지는 못한다.</td>
+</tr>
+<tr>
+<td>산업은 무엇을 연구하고 어떻게 발표했는가?</td>
+<td>내부 계획·보고서와 대외 발표의 대조</td>
+<td>감각 특성의 조절, 연구 결과의 선택·정규화, 이해관계의 작동을 직접
+조사할 수 있게 한다.</td>
+</tr>
+</tbody>
+</table>
+<p>따라서 설탕 첨가의 역사는 흡연과 폐암의 인과를 부정하는 별도의 설명이
+아니라, <strong>무엇을 피웠고 어떻게 들이마셨는가를 더 구체화해야 한다는
+배경</strong>이다. 첨가당이 없는 제품에도 천연 당분과 그 밖의 독성 연기
+성분이 있으므로, 첨가 사실을 확인한 것만으로 무첨가 담배가 안전하다고
+결론낼 수 없다. 또한 1980년 내부 보고서는 피셔의 1950년대 반론보다 훨씬
+뒤의 자료다. 후대에 밝혀진 제품 설계와 당시 피셔가 실제로 알았던 정보를
+같은 것으로 쓰지 않는다.</p>
+<p><strong>이 책에서 남길 질문.</strong> 노출을 하나의 숫자로 요약할 때
+어떤 제품 차이와 시간 변화가 빠지는가? 공개된 논문의 결론이 측정
+단위·정규화 선택에 얼마나 의존하는가? 이해관계가 있는 연구를 무조건
+버리는 대신 원자료·계획·선택된 결과를 어떻게 비교하는가? 이 질문을
+던지면 피셔 논쟁은 단순히 ‘천재도 틀릴 수 있다’는 일화를 넘어,
+인과효과의 정의와 근거가 만들어지는 과정을 공부하는 사례가 된다.</p>
+<h3 id="담배회사는-폐암-위험을-알고-있었는가">담배회사는 폐암 위험을
+알고 있었는가?</h3>
+<p><strong>그렇다. 공개된 내부 문서에는 단순한 우려를 넘어, 폐암과의
+연관을 인정하고 인과관계의 근거를 받아들이는 기록이 있다.</strong> 다만
+“위험을 의심했다”, “인과관계를 받아들였다”, “회사 밖에는 어떻게
+설명했다”를 구분해야 한다. 모든 회사의 모든 임원이 같은 날 확신했다고 쓸
+수는 없다.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>시점·문서</th>
+<th>내부에 기록된 판단</th>
+<th>이 기록에서 확인할 수 있는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1953년 2월 2일, R.J. Reynolds 연구원 C. E. Teague, <em>Survey of
+Cancer Research with Emphasis upon Possible Carcinogens from
+Tobacco</em></td>
+<td>임상 자료가 장기간의 과다 흡연과 폐암 발생의 관계를 뒷받침한다고
+정리하고, 담배 열분해 산물의 발암물질도 검토했다.</td>
+<td>회사 연구부서는 이미 역학 자료와 발암 가능 물질을 함께 검토하고
+있었다. 이 문장 자체를 인체 발암기전의 완전한 규명으로 읽지는
+않는다.</td>
+</tr>
+<tr>
+<td>1958년 4–5월 방문, BAT의 H. R. Bentley·D. G. I. Felton·W. W. Reid,
+<em>Report on Visit to U.S.A. and Canada</em></td>
+<td>면회한 사람 가운데 한 명을 제외하면, 흡연을 폐암에 이르는 인과사슬의
+필수 연결고리로 받아들였다고 보고했다. 방문에는 담배업계 연구자와 외부
+연구자가 포함되었다.</td>
+<td>적어도 방문 대상 집단에서는 인과적 해석이 널리 받아들여지고 있었다.
+전 세계 연구자를 전수조사한 결과는 아니다.</td>
+</tr>
+<tr>
+<td>1962년, R.J. Reynolds의 Alan Rodgman, 흡연·건강 문제에 관한 내부
+평가</td>
+<td>담배 연기의 건강 위해성을 뒷받침하는 근거는 압도적인 반면, 이를
+반박하는 근거는 빈약하다고 평가했다.</td>
+<td>회사 내부에서도 누적된 근거의 무게를 명시적으로 인정했다.</td>
+</tr>
+</tbody>
+</table>
+<p>첫째 문서는 <a
+href="https://www.industrydocuments.ucsf.edu/docs/lphb0086">UCSF
+원자료</a>, 둘째는 <a
+href="https://www.industrydocuments.ucsf.edu/docs/ksfd0040">BAT 방문
+보고서</a>에서 추적할 수 있다. 2006년 <em>United States v. Philip Morris
+USA Inc.</em> 판결은 이 자료들과 Rodgman의 평가를 검토하여, 내부의 위험
+인식과 대외적 부인이 달랐다고 판단했다. 해당 판결의 사실인정
+<strong>598·602·603항</strong>에는 문서 식별번호와 핵심 대목이 제시되어
+있다(<a
+href="https://www.justice.gov/sites/default/files/civil/legacy/2014/09/11/amended%20opinion_0.pdf">법무부
+공개 판결문</a>, <a
+href="https://reportsthatmatter.org/reports/us-v-philip-morris/developments-between-1953-and-1964">해당
+절의 검색 가능한 전사</a>).</p>
+<p>이것은 앞의 <strong>설탕 첨가·연기 성분 변화에 관한 문서와 별개의
+증거</strong>다. 첨가물을 연구했다는 사실만으로 폐암 위험을 알았다고
+추론하는 대신, 위험을 직접 논의한 기록을 확인한 것이다. 또한 이
+기록만으로 Fisher가 그 내부 문서를 읽었다거나 고의로 거짓말했다고 단정할
+수는 없다. 여기서 얻는 교훈은 반론을 제기한 사람의 권위만 볼 것이
+아니라, <strong>공개된 의심과 내부에서 받아들인 근거가
+같았는가</strong>도 물어야 한다는 것이다.</p>
+<h3 id="공방을-어떻게-읽을까">공방을 어떻게 읽을까</h3>
+<p>Fisher가 지적한 것 가운데 환자–대조군 연구의 선택과 회상의 편향, 실험
+없이 인과를 말하는 일의 위험은 정당한 비판이었고, 역학은 그 비판에
+답하면서 코호트 연구, 용량–반응, 민감도 분석의 표준을 만들었다. 다만
+Stolley(1991)가 지적했듯 Fisher는 자기 가설을 시험할 자료를 모으거나
+연구를 조직하지 않았다. 체질 가설은 시험할 수 있는 형태(일란성 쌍둥이,
+유전형)로 바뀐 뒤에야 기각되었다. 이 부록의 나머지 절은 이 공방에서 나온
+질문 — 숨은 요인이 얼마나 강해야 하는가, 그 가정을 어떻게 정보로 적는가,
+공유된 것을 어떻게 사영으로 지우는가 — 을 계산으로 옮긴 것이다.</p>
+<h3 id="확신은-어디서-오는가-가정이-다른-근거들의-수렴">확신은 어디서
+오는가 — 가정이 다른 근거들의 수렴</h3>
+<p>사람에게 담배를 무작위로 배정한 실험은 없었다. 그러니 흡연이 폐암의
+원인이라는 결론은 수학의 정리처럼 증명된 것이 아니다. 근거마다 검증할 수
+없는 가정이 하나씩 붙어 있다.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>근거</th>
+<th>결론이 기대는 가정</th>
+<th>그 가정이 틀리는 길</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>환자–대조군 연구(Doll–Hill 1950)</td>
+<td>대조군이 같은 인구에서 뽑혔다</td>
+<td>병원 선택(Berkson), 회상 편향</td>
+</tr>
+<tr>
+<td>코호트 연구와 용량–반응</td>
+<td>측정하지 않은 교란이 없다</td>
+<td>피셔의 체질</td>
+</tr>
+<tr>
+<td>금연 후 위험 감소</td>
+<td>끊은 사람과 계속 피운 사람이 비교 가능하다</td>
+<td>아파서 끊는 역인과</td>
+</tr>
+<tr>
+<td>남녀·시대별 폐암 추세</td>
+<td>진단 관행이 같은 속도로 바뀌지 않았다</td>
+<td>진단 기술의 발달</td>
+</tr>
+<tr>
+<td>흡연이 다른 일란성 쌍둥이</td>
+<td>쌍 안에서 누가 피울지는 공유 요인과 무관하다</td>
+<td>쌍 안의 비공유 환경</td>
+</tr>
+<tr>
+<td>멘델 무작위화(CHRNA5)</td>
+<td>유전자가 흡연을 거치지 않고는 폐암에 영향을 주지 않는다</td>
+<td>다면발현</td>
+</tr>
+<tr>
+<td>기전(벤조피렌–p53 돌연변이 위치)</td>
+<td>실험실의 결합이 사람 몸에서도 일어난다</td>
+<td>종간·용량 차이</td>
+</tr>
+</tbody>
+</table>
+<p>핵심은 이 가정들이 <strong>서로 다르다</strong>는 데 있다. 흡연이
+원인이 아니라면 서로 무관한 가정들이 한꺼번에, 그것도 같은 방향으로
+틀려야 한다. 피셔의 체질 가설은 이 열을 모두 하나의 유전형으로 설명해야
+했고 끝내 그런 설명을 내놓지 못했다.</p>
+<p>베이즈로 쓰면 이것은 증명이 아니라 사후확률의 문제다. 근거
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>의
+우도비를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="normal">Λ</mi><mi>k</mi></msub><annotation encoding="application/x-tex">\Lambda_k</annotation></semantics></math>라
+하면 사후 로그 오즈는 사전 로그 오즈에
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>k</mi></msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><msub><mi mathvariant="normal">Λ</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">\sum_k\log\Lambda_k</annotation></semantics></math>를
+<strong>더한</strong> 것이다. 이 덧셈은 근거들의 편향이 서로 독립일 때만
+성립한다. 근거
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>의
+추정치
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>θ</mi><mo accent="true">̂</mo></mover><mi>k</mi></msub><mo>=</mo><mi>θ</mi><mo>+</mo><msub><mi>b</mi><mi>k</mi></msub><mo>+</mo><msub><mi>e</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">\hat\theta_k=\theta+b_k+e_k</annotation></semantics></math>에
+편향
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mi>k</mi></msub><annotation encoding="application/x-tex">b_k</annotation></semantics></math>가
+공분산
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="normal">Σ</mi><mi>b</mi></msub><annotation encoding="application/x-tex">\Sigma_b</annotation></semantics></math>로
+얽혀 있으면, 결합한 정밀도는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn mathvariant="bold">𝟏</mn><mi mathvariant="sans-serif">𝖳</mi></msup><mo stretchy="false" form="prefix">(</mo><msub><mi mathvariant="normal">Σ</mi><mi>b</mi></msub><mo>+</mo><msub><mi mathvariant="normal">Σ</mi><mi>e</mi></msub><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>1</mn></mrow></msup><mn mathvariant="bold">𝟏</mn></mrow><annotation encoding="application/x-tex">\mathbf 1^{\mathsf T}(\Sigma_b+\Sigma_e)^{-1}\mathbf 1</annotation></semantics></math>이다(129B장의
+정밀도 덧셈). 편향이 완전히 같은 방향으로 얽혀
+있으면(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="normal">Σ</mi><mi>b</mi></msub><annotation encoding="application/x-tex">\Sigma_b</annotation></semantics></math>가
+랭크 1이고 큼) 같은 종류의 연구를 몇 개를 더해도 정밀도가 그 편향 하나의
+크기에 묶인다. 같은 설계의 연구를 늘리는 것보다 <strong>가정이 다른
+설계</strong>를 더하는 것이 확신을 키우는 이유가 이 이차형식 하나에 들어
+있다. 오늘날 역학에서는 이것을 삼각측량(triangulation)이라 부른다.</p>
+<p>4절의 표는 숨은 교란에 관한 사전 가정을 바꾸었을 때 결론이 얼마나
+달라지는지 보이는 감도분석이다. 제시한 사전분포들 아래의 확률이 높다는
+사실을 모든 합리적 사전분포에서 같은 결론이 나온다는 증명으로 읽지
+않는다. 흡연의 인과성에 관한 과학적 판단은 이 계산 하나가 아니라, 연구
+설계·편향의 방향·용량 반응·기전과 장기간의 여러 근거를 함께 평가한
+결과다. Cornfield 외(1959)는 당시의 근거만으로도 공중보건 조치를
+계획하고 실행하기에 충분하다고 논했다.</p>
+<h3 id="년-뒤의-평가">70년 뒤의 평가</h3>
+<p>논쟁이 끝난 지 반세기가 넘었으니, 각 주장을 그 뒤에 쌓인 자료에
+비추어 볼 수 있다.</p>
+<p><strong>효과는 더 커졌다.</strong> 1964년 미국 공중보건국장 보고서는
+흡연자의 폐암 사망 위험을 비흡연자의 10–20배로 보고 흡연을 남성 폐암의
+원인으로 결론지었다. 오늘날 미국 질병통제예방센터(CDC)는 흡연자의 폐암
+발생·사망 위험을 15–30배, 미국 폐암 사망의 80–90%가 흡연과 관련된다고
+본다. 영국 의사 34,439명을 50년 동안 따라간 연구(Doll 외 2004)에서
+1900–1930년생 궐련 흡연자는 평생 비흡연자보다 평균 약 10년 일찍 죽었다.
+30세에 끊으면 초과 위험을 거의 다 피했고, 50세에 끊으면 절반으로 줄었다.
+초과 사망은 1920년대생에서 가장 컸는데, 흡연을 더 일찍, 더 많이 시작한
+세대이기 때문이다. 시대가 지날수록 효과가 커졌으므로 체질 가설이 넘어야
+할 문턱도 올라갔다.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">상대위험</th>
+<th style="text-align: right;">숨은 요인을 가질 수 있는 비흡연자의 최대
+비율</th>
+<th style="text-align: right;">E값</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">9 (Cornfield 1959)</td>
+<td style="text-align: right;">11.1%</td>
+<td style="text-align: right;">17.5</td>
+</tr>
+<tr>
+<td style="text-align: right;">14.04 (Doll–Hill 1950 오즈비)</td>
+<td style="text-align: right;">7.1%</td>
+<td style="text-align: right;">27.6</td>
+</tr>
+<tr>
+<td style="text-align: right;">15 (CDC 하한)</td>
+<td style="text-align: right;">6.7%</td>
+<td style="text-align: right;">29.5</td>
+</tr>
+<tr>
+<td style="text-align: right;">30 (CDC 상한)</td>
+<td style="text-align: right;">3.3%</td>
+<td style="text-align: right;">59.5</td>
+</tr>
+</tbody>
+</table>
+<p><strong>주장별 판정.</strong></p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>주장</th>
+<th>전제</th>
+<th>결론</th>
+<th>오늘의 판단</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>역인과(초기 암이 흡연을 부른다)</td>
+<td>근거 없음</td>
+<td>틀림</td>
+<td>흡연은 진단보다 수십 년 앞서고, 코호트 연구는 건강할 때의 흡연에서
+출발한다.</td>
+</tr>
+<tr>
+<td>유전형이 흡연에 영향을 준다</td>
+<td><strong>맞음</strong></td>
+<td>—</td>
+<td>쌍둥이 연구의 흡연 유전율은 46–84%이고, CHRNA5 같은 유전자가 실제로
+찾아졌다.</td>
+</tr>
+<tr>
+<td>그 유전형이 폐암 연관을 설명한다</td>
+<td>—</td>
+<td>틀림</td>
+<td>유전형의 효과는 Cornfield 문턱(9–30배)에 한참 못 미치고, 확인된
+유전형은 흡연을 거쳐 폐암에 영향을 준다.</td>
+</tr>
+<tr>
+<td>흡입의 역설</td>
+<td>자료는 그렇게 나왔다</td>
+<td>틀림</td>
+<td>폐 부위에 따라 방향이 다르고, 암 환자가 생활습관을 답할 때의 응답
+편향이 작용했다고 본다.</td>
+</tr>
+<tr>
+<td>파이프·시가 흡연자의 폐암이 적다</td>
+<td>맞음</td>
+<td>틀림</td>
+<td>깊이 들이마시지 않아 폐에 닿는 양이 적기 때문으로 설명되고, 파이프는
+입술암의 원인으로 인정되었다(1964).</td>
+</tr>
+<tr>
+<td>흡연자는 모든 원인으로 더 죽는다(Berkson)</td>
+<td><strong>맞음</strong></td>
+<td>거꾸로</td>
+<td>흡연이 폐암, 심혈관, 호흡기 질환을 포함해 거의 온몸의 암을
+일으킨다는 것이 확인되어, 특이성이 없다는 관찰은 오히려 해악이 넓다는
+증거가 되었다.</td>
+</tr>
+<tr>
+<td>관측 연구로는 인과를 말할 수 없다</td>
+<td>정당한 경고</td>
+<td>지나침</td>
+<td>관측 연구의 표준(코호트, 용량–반응, 민감도 분석, 쌍둥이, 멘델
+무작위화)을 세우는 계기가 되었다.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>방법론의 유산.</strong> 논쟁의 가장 오래 남은 산물은 결론이
+아니라 도구다. Cornfield 부등식은 오늘의 E값과 민감도 분석이
+되었고(3–4절, 8절), Hill(1965)의 관점들은 인과 판단의 체크리스트가
+되었다. 1964년 보고서는 연관이 일관되고, 강하고, 특이하고, 시간 순서가
+맞고, 정합적일 때 인과로 판단한다는 기준을 명시했다. 쌍둥이 비교와 멘델
+무작위화는 Fisher가 제기한 바로 그 교란을 지우기 위해 다듬어졌다. 비판이
+없었다면 이 도구들은 더 늦게 나왔을 것이다.</p>
+<p><strong>사람과 과정에 대한 평가.</strong> Stolley(1991)는 Fisher의
+분석이 전체 자료를 검토하지 않고 성급하게 결론을 낸 데서 흠이 있었고,
+개인적·직업적 갈등, 담배 산업 자문, 그 자신이 흡연자였다는 사실이 영향을
+주었을 수 있다고 평가했다. 당시에도 Fisher의 비판은 대안을 구체적으로
+제시하지 않으니 공정하지 않다는 반론을 받았다(McCurdy). Jaynes의 말로
+하면, 대안 가설에 사전확률과 효과의 크기를 적지 않은 채 상대편에게만
+실험 수준의 증거를 요구한 것이다. 증거 기준을 한쪽에만 적용하는 비대칭은
+양쪽의 사전 가정과 정당화를 점검하게 한다. 다만 그런 태도만으로 특정
+사전분포가 수학적으로 정해지는 것은 아니다.</p>
+<p>반대로, 산업이 이 학술적 회의를 어떻게 썼는지도 이제 문서로 남아
+있다. 미국 담배회사들은 1954년 1월 「A Frank Statement to Cigarette
+Smokers」 광고로 연구 결과에 의문을 제기하는 캠페인을 시작했다. 1969년
+Brown &amp; Williamson의 내부 문서는 “의심이 우리의 제품”이라고 적었다.
+대중 마음속의 ’사실의 덩어리’와 경쟁하고 논쟁을 만드는 최선의 수단이
+의심이라는 것이다. Berkson의 “증거 전체로 보아 흡연이 폐암을 일으킨다는
+것이 합리적 과학적 근거로 확립되지 않았다”는 말은 1957년 Liggett &amp;
+Myers 연차보고서에 실렸다. 학자의 정당한 회의와 이해관계자가 만든 의심은
+겉보기에 같은 문장(“아직 증명되지 않았다”)을 쓴다. 둘을 가르는 것은 그
+회의가 시험할 수 있는 대안을 내놓는지, 새 자료가 오면 결론을 바꿀 준비가
+되어 있는지다.</p>
+<p><strong>이 부록의 입장.</strong> 흡연이 폐암을 일으킨다는 과학적
+결론은 이 부록의 사전분포 몇 개로 증명하거나 뒤집는 대상이 아니다. 서로
+다른 설계의 역학 연구와 실험·기전 연구가 축적한 근거를 평가해야 한다.
+여기의 수학은 특정 반론에 필요한 교란의 강도와, 추가 가정에 따른 추론의
+민감도를 명시하는 도구다. 학술적 회의와 산업의 의도적인 의심 조성을
+구별하되, 사전분포의 선택을 상대 주장에만 요구하지 않는다.</p>
+<h2 id="cornfield-조건-두-볼록결합의-비">3. Cornfield 조건 — 두
+볼록결합의 비</h2>
+<p>보이지 않는 이진 요인
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>가
+있고, 흡연 자체는 폐암에 아무 영향이 없다고 가정한다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>를
+가진 사람의 비율을 흡연자에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mn>1</mn></msub><annotation encoding="application/x-tex">p_1</annotation></semantics></math>,
+비흡연자에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mn>0</mn></msub><annotation encoding="application/x-tex">p_0</annotation></semantics></math>이라
+하고,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>가
+발병 위험을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>r</mi><mi>u</mi></msub><annotation encoding="application/x-tex">r_u</annotation></semantics></math>배로
+올린다고 하자. 그러면 흡연자와 비흡연자의 발병률의 비는</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mfrac><mrow><msub><mi>p</mi><mn>1</mn></msub><msub><mi>r</mi><mi>u</mi></msub><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>p</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><mrow><msub><mi>p</mi><mn>0</mn></msub><msub><mi>r</mi><mi>u</mi></msub><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>p</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mo>=</mo><mfrac><mrow><mo stretchy="false" form="prefix">⟨</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>p</mi><mn>1</mn></msub><mo>,</mo><mspace width="0.167em"></mspace><mn>1</mn><mo>−</mo><msub><mi>p</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="0.167em"></mspace><mo stretchy="false" form="prefix">(</mo><msub><mi>r</mi><mi>u</mi></msub><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">⟩</mo></mrow><mrow><mo stretchy="false" form="prefix">⟨</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>p</mi><mn>0</mn></msub><mo>,</mo><mspace width="0.167em"></mspace><mn>1</mn><mo>−</mo><msub><mi>p</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="0.167em"></mspace><mo stretchy="false" form="prefix">(</mo><msub><mi>r</mi><mi>u</mi></msub><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">⟩</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">B=\frac{p_1 r_u+(1-p_1)}{p_0 r_u+(1-p_0)}
+=\frac{\langle (p_1,\,1-p_1),\,(r_u,1)\rangle}{\langle (p_0,\,1-p_0),\,(r_u,1)\rangle}</annotation></semantics></math></p>
+<p>이다. 분자와 분모는 같은 벡터
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>r</mi><mi>u</mi></msub><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(r_u,1)</annotation></semantics></math>을
+서로 다른 확률벡터로 평균한 값이다. 평균은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>과
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>r</mi><mi>u</mi></msub><annotation encoding="application/x-tex">r_u</annotation></semantics></math>
+사이에 있으므로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>≤</mo><msub><mi>r</mi><mi>u</mi></msub></mrow><annotation encoding="application/x-tex">B\le r_u</annotation></semantics></math>다.
+또
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mstyle displaystyle="true"><mfrac><mrow><msub><mi>p</mi><mn>1</mn></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>r</mi><mi>u</mi></msub><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>1</mn></mrow><mrow><msub><mi>p</mi><mn>0</mn></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>r</mi><mi>u</mi></msub><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>1</mn></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">B=\dfrac{p_1(r_u-1)+1}{p_0(r_u-1)+1}</annotation></semantics></math>로
+쓰면, 비가
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mn>1</mn></msub><mi>/</mi><msub><mi>p</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">p_1/p_0</annotation></semantics></math>인
+두 수에 같은 1을 더한 것이므로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mn>1</mn></msub><mi>/</mi><msub><mi>p</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">p_1/p_0</annotation></semantics></math>보다
+1에 가깝다. 따라서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>≤</mo><msub><mi>p</mi><mn>1</mn></msub><mi>/</mi><msub><mi>p</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">B\le p_1/p_0</annotation></semantics></math>이다.
+관측된 상대위험
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>
+하나로
+설명하려면(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mi>R</mi></mrow><annotation encoding="application/x-tex">B=R</annotation></semantics></math>)</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mi>u</mi></msub><mo>≥</mo><mi>R</mi><mo>,</mo><mspace width="2.0em"></mspace><mfrac><msub><mi>p</mi><mn>1</mn></msub><msub><mi>p</mi><mn>0</mn></msub></mfrac><mo>≥</mo><mi>R</mi></mrow><annotation encoding="application/x-tex">r_u\ge R,\qquad \frac{p_1}{p_0}\ge R</annotation></semantics></math></p>
+<p>이어야 한다. 이것이 Cornfield 외(1959)가 제시한 조건이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mn>14</mn></mrow><annotation encoding="application/x-tex">R=14</annotation></semantics></math>에
+넣으면,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>는
+흡연자 사이에서 비흡연자보다 14배 이상 흔해야 하고,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mn>1</mn></msub><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">p_1\le1</annotation></semantics></math>이므로
+비흡연자 중
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>를
+가진 사람은 7.1% 이하여야 한다.</p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mn>1</mn></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">p_1=1</annotation></semantics></math>로
+놓고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>r</mi><mi>u</mi></msub><annotation encoding="application/x-tex">r_u</annotation></semantics></math>마다
+필요한 비율을 계산하면 조건이 얼마나 빡빡한지 보인다.</p>
+<table>
+<thead>
+<tr>
+<th
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>r</mi><mi>u</mi></msub><annotation encoding="application/x-tex">r_u</annotation></semantics></math></th>
+<th style="text-align: right;">필요한
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mn>0</mn></msub><annotation encoding="application/x-tex">p_0</annotation></semantics></math></th>
+<th
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mn>1</mn></msub><mi>/</mi><msub><mi>p</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">p_1/p_0</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">0.022</td>
+<td style="text-align: right;">44.8</td>
+</tr>
+<tr>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">0.039</td>
+<td style="text-align: right;">25.5</td>
+</tr>
+<tr>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">0.052</td>
+<td style="text-align: right;">19.1</td>
+</tr>
+<tr>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">0.062</td>
+<td style="text-align: right;">16.2</td>
+</tr>
+<tr>
+<td style="text-align: right;">1000</td>
+<td style="text-align: right;">0.070</td>
+<td style="text-align: right;">14.2</td>
+</tr>
+</tbody>
+</table>
+<p>두 관련의 강도를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mi>R</mi><msub><mi>R</mi><mrow><mi>S</mi><mi>U</mi></mrow></msub></mrow><annotation encoding="application/x-tex">a=RR_{SU}</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mi>R</mi><msub><mi>R</mi><mrow><mi>U</mi><mi>L</mi></mrow></msub></mrow><annotation encoding="application/x-tex">b=RR_{UL}</annotation></semantics></math>라
+하면 Ding과 VanderWeele의 결합 편향 상한은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>b</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">ab/(a+b-1)</annotation></semantics></math>이다.
+연관을 모두 설명하려면 이 값이 관측 상대위험
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>
+이상이어야 한다. <strong>두 강도를 같은 값으로 둘 때</strong>의 문턱이
+E값
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>+</mo><msqrt><mrow><mi>R</mi><mo stretchy="false" form="prefix">(</mo><mi>R</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></msqrt></mrow><annotation encoding="application/x-tex">R+\sqrt{R(R-1)}</annotation></semantics></math>이다.
+실제 표의 오즈비
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>14.04</mn><annotation encoding="application/x-tex">14.04</annotation></semantics></math>를
+희귀질환 근사로 쓰면 약
+27.6이다(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mn>14</mn></mrow><annotation encoding="application/x-tex">R=14</annotation></semantics></math>로
+정확히 놓으면 약 27.5).</p>
+<p>두 강도가 각각 E값 이상이어야 한다는 뜻은 아니다. 하나가 더 강하면
+다른 하나는 작아도 된다. 예를 들어
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>15</mn></mrow><annotation encoding="application/x-tex">a=15</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mn>196</mn></mrow><annotation encoding="application/x-tex">b=196</annotation></semantics></math>이면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>b</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>14</mn></mrow><annotation encoding="application/x-tex">ab/(a+b-1)=14</annotation></semantics></math>다.
+앞의 이진 교란 모형에서도
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mn>1</mn></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">p_1=1</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mn>0</mn></msub><mo>=</mo><mn>1</mn><mi>/</mi><mn>15</mn></mrow><annotation encoding="application/x-tex">p_0=1/15</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mi>u</mi></msub><mo>=</mo><mn>196</mn></mrow><annotation encoding="application/x-tex">r_u=196</annotation></semantics></math>이면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mn>14</mn></mrow><annotation encoding="application/x-tex">B=14</annotation></semantics></math>가
+된다. E값은 결합 경계를 요약한 값이며 교란 요인의 실제 존재나 부재를
+판정하지 않는다.</p>
+<h2 id="베이즈로-읽기-숨은-요인에-사전분포를-둔다">4. 베이즈로 읽기 —
+숨은 요인에 사전분포를 둔다</h2>
+<p>Cornfield 조건은 정한 모형에서 설명 가능한 교란의 경계를 준다. 다음
+표는 관측 연관의 불확실성과 숨은 교란에 관한 사전분포를 결합한
+<strong>확률적 편향 감도분석</strong>이다. 희귀질환에서 오즈비를
+상대위험으로 근사하고, 효과 수정이 없는 승법적 위험 모형에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mi>/</mi><mi>B</mi></mrow><annotation encoding="application/x-tex">R/B</annotation></semantics></math>를
+보정 효과로 읽는다. 일반적인 자료에서 오즈비를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>로
+나눈 값이 곧 인과 상대위험이라는 항등식은 아니다.</p>
+<p>관측 오즈비의 사후표본과 민감도 모수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>p</mi><mn>0</mn></msub><mo>,</mo><msub><mi>p</mi><mn>1</mn></msub><mo>,</mo><msub><mi>r</mi><mi>u</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(p_0,p_1,r_u)</annotation></semantics></math>를
+독립적으로 생성한다는 가정도 들어간다. 교란 모수와 관측 연관의 결합
+사전·우도가 달라지면 이 갱신은 달라질 수 있다. 아래의 ’피셔의 체질
+가설’은 피셔가 실제 제시한 수치 사전분포가 아니라 반론의 강도를 보여
+주기 위해 구성한 시나리오다.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 26%" />
+<col style="width: 26%" />
+<col style="width: 26%" />
+</colgroup>
+<thead>
+<tr>
+<th>숨은 요인에 대한 가정</th>
+<th style="text-align: right;">인과 상대위험 중앙값</th>
+<th
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mo>&gt;</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P(&gt;1)</annotation></semantics></math></th>
+<th
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mo>&gt;</mo><mn>5</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P(&gt;5)</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>약한
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mn>0</mn></msub><mo>∼</mo><mi>B</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>8</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p_0\sim B(2,8)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mn>1</mn></msub><mo>∼</mo><mi>B</mi><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo>,</mo><mn>7</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p_1\sim B(3,7)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><msub><mi>r</mi><mi>u</mi></msub><mo>∼</mo><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mn>2</mn><mo>,</mo><msup><mn>0.5</mn><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\log r_u\sim N(\log2,0.5^2)</annotation></semantics></math></td>
+<td style="text-align: right;">10.0</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">0.869</td>
+</tr>
+<tr>
+<td>강한
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mn>1</mn></msub><mo>∼</mo><mi>B</mi><mo stretchy="false" form="prefix">(</mo><mn>6</mn><mo>,</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p_1\sim B(6,4)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><msub><mi>r</mi><mi>u</mi></msub><mo>∼</mo><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mn>5</mn><mo>,</mo><msup><mn>0.5</mn><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\log r_u\sim N(\log5,0.5^2)</annotation></semantics></math></td>
+<td style="text-align: right;">5.8</td>
+<td style="text-align: right;">0.994</td>
+<td style="text-align: right;">0.580</td>
+</tr>
+<tr>
+<td>피셔의 체질 가설:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mn>0</mn></msub><mo>∼</mo><mi>B</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>9</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p_0\sim B(1,9)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mn>1</mn></msub><mo>∼</mo><mi>B</mi><mo stretchy="false" form="prefix">(</mo><mn>9</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p_1\sim B(9,1)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><msub><mi>r</mi><mi>u</mi></msub><mo>∼</mo><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mn>20</mn><mo>,</mo><msup><mn>0.5</mn><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\log r_u\sim N(\log20,0.5^2)</annotation></semantics></math></td>
+<td style="text-align: right;">1.6</td>
+<td style="text-align: right;">0.699</td>
+<td style="text-align: right;">0.102</td>
+</tr>
+<tr>
+<td>최대 엔트로피:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mn>0</mn></msub><mo>,</mo><msub><mi>p</mi><mn>1</mn></msub><mo>∼</mo><mi>U</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p_0,p_1\sim U(0,1)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><msub><mi>r</mi><mi>u</mi></msub><mo>∼</mo><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">x</mi><mi mathvariant="normal">p</mi></mrow><mo stretchy="false" form="prefix">(</mo><mtext mathvariant="normal">평균</mtext><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\log r_u\sim\mathrm{Exp}(\text{평균}\log2)</annotation></semantics></math></td>
+<td style="text-align: right;">10.9</td>
+<td style="text-align: right;">0.999</td>
+<td style="text-align: right;">0.879</td>
+</tr>
+<tr>
+<td>최대 엔트로피,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><msub><mi>r</mi><mi>u</mi></msub></mrow><annotation encoding="application/x-tex">\log r_u</annotation></semantics></math>
+평균
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mn>5</mn></mrow><annotation encoding="application/x-tex">\log 5</annotation></semantics></math></td>
+<td style="text-align: right;">10.9</td>
+<td style="text-align: right;">0.992</td>
+<td style="text-align: right;">0.840</td>
+</tr>
+<tr>
+<td>최대 엔트로피,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><msub><mi>r</mi><mi>u</mi></msub></mrow><annotation encoding="application/x-tex">\log r_u</annotation></semantics></math>
+평균
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mn>20</mn></mrow><annotation encoding="application/x-tex">\log 20</annotation></semantics></math></td>
+<td style="text-align: right;">11.0</td>
+<td style="text-align: right;">0.981</td>
+<td style="text-align: right;">0.807</td>
+</tr>
+</tbody>
+</table>
+<p>선택한 체질 시나리오에서는 보정 효과가 양수일 확률이 약 0.70이다. 이
+수치는 그 시나리오와 희귀질환·승법 모형 아래의 결과다. 반대로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mn>0</mn></msub><mo>,</mo><msub><mi>p</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">p_0,p_1</annotation></semantics></math>을
+독립·동일분포로 두면 둘을 바꿀 때
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>가
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>B</mi></mrow><annotation encoding="application/x-tex">1/B</annotation></semantics></math>로
+바뀌어
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>B</mi></mrow><annotation encoding="application/x-tex">\log B</annotation></semantics></math>가
+대칭이다. 중앙값이 크게 움직이지 않는 것은 이 대칭적 사전 설정의
+결과이며, 자료가 교란의 부재를 확인했다는 뜻은 아니다.</p>
+<p>‘최대 엔트로피’ 행은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>p</mi><mn>0</mn></msub><mo>,</mo><msub><mi>p</mi><mn>1</mn></msub><mo>,</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(p_0,p_1,t)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><msub><mi>r</mi><mi>u</mi></msub><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t=\log r_u\ge0</annotation></semantics></math>의
+좌표와 기준측도
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><msub><mi>p</mi><mn>0</mn></msub><mspace width="0.167em"></mspace><mi>d</mi><msub><mi>p</mi><mn>1</mn></msub><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">dp_0\,dp_1\,dt</annotation></semantics></math>,
+지지집합
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">]</mo><mn>2</mn></msup><mo>×</mo><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mi>∞</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">[0,1]^2\times[0,\infty)</annotation></semantics></math>,
+평균 제약
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo stretchy="false" form="prefix">[</mo><mi>t</mi><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">E[t]=m</annotation></semantics></math>을
+택한 뒤의 결과다. 이 조건에서 결합 최대 엔트로피는 두 독립 균등분포와
+평균
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>의
+지수분포를 준다. ’방향을 모른다’는 말만으로 이 좌표·측도·독립성이
+유일하게 정해지지는 않는다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>r</mi><mi>u</mi></msub><annotation encoding="application/x-tex">r_u</annotation></semantics></math>
+좌표에서는 기준측도가
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><msub><mi>r</mi><mi>u</mi></msub><mi>/</mi><msub><mi>r</mi><mi>u</mi></msub></mrow><annotation encoding="application/x-tex">dr_u/r_u</annotation></semantics></math>로
+변한다. 다른 기준측도·제약을 쓰면 다른 사전이 나온다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><msub><mi>r</mi><mi>u</mi></msub></mrow><annotation encoding="application/x-tex">\log r_u</annotation></semantics></math>의
+지수분포는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>r</mi><mi>u</mi></msub><annotation encoding="application/x-tex">r_u</annotation></semantics></math>에서
+무거운 꼬리를 만들며
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">m\ge1</annotation></semantics></math>이면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>r</mi><mi>u</mi></msub><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">E[r_u]</annotation></semantics></math>도
+무한하므로 로그 척도 평균과 위험비 평균을 혼동하지 않는다. Jaynes 자신도
+연속 모수의 좌표변환과 불변측도 문제를 따로 논했다. <a
+href="https://bayes.wustl.edu/etj/articles/prior.pdf">Jaynes, Prior
+Probabilities (1968)</a></p>
+<p>표의 확률은 사전 가정별 결과로 보고한다. 더 강한 양의 교란, 효과
+수정, 다른 선택·측정 모형도 점검하고, 자료가 정하지 않는 범위는
+부분식별·경계 분석으로 함께 제시할 수 있다.</p>
+<p>Cornfield는 1960년대에 Savage와 편지를 주고받으며 베이즈 입장으로
+옮겨 갔고, 임상시험의 중간 분석에서 결론이 정지 규칙에 따라 달라져서는
+안 된다는 우도원리를 주장했다(Cornfield 1966). 이 절의 계산은 그가
+1959년에 한 경계 계산을 그 뒤의 그의 입장으로 다시 한 것이다.</p>
+<h2 id="jaynes의-최대-엔트로피-선형-제약과-지수족">5. Jaynes의 최대
+엔트로피 — 선형 제약과 지수족</h2>
+<p>Jaynes(1957)는 주어진 기댓값 제약
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi mathvariant="bold-italic">𝒑</mi><mo>=</mo><mi mathvariant="bold-italic">𝒃</mi></mrow><annotation encoding="application/x-tex">A\mathbf p=\mathbf b</annotation></semantics></math>를
+만족하는 분포 가운데 엔트로피가 가장 큰 것을 고르자고 했다. 라그랑주
+승수를 쓰면 답은</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>x</mi></msub><mo>=</mo><mfrac><mrow><mrow><mi mathvariant="normal">exp</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msup><mi mathvariant="bold-italic">𝝀</mi><mi mathvariant="sans-serif">𝖳</mi></msup><msub><mi>A</mi><mrow><mi>⋅</mi><mi>x</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mi>Z</mi><mo stretchy="false" form="prefix">(</mo><mi mathvariant="bold-italic">𝝀</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">p_x=\frac{\exp(\boldsymbol\lambda^{\mathsf T}A_{\cdot x})}{Z(\boldsymbol\lambda)}</annotation></semantics></math></p>
+<p>꼴의 지수족이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="bold-italic">𝝀</mi><annotation encoding="application/x-tex">\boldsymbol\lambda</annotation></semantics></math>는
+볼록한 쌍대 문제
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>Z</mi><mo stretchy="false" form="prefix">(</mo><mi mathvariant="bold-italic">𝝀</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msup><mi mathvariant="bold-italic">𝝀</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi mathvariant="bold-italic">𝒃</mi></mrow><annotation encoding="application/x-tex">\log Z(\boldsymbol\lambda)-\boldsymbol\lambda^{\mathsf T}\mathbf b</annotation></semantics></math>의
+최솟값에서 정해진다. 기울기는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi mathvariant="bold-italic">𝒑</mi><mo>−</mo><mi mathvariant="bold-italic">𝒃</mi></mrow><annotation encoding="application/x-tex">A\mathbf p-\mathbf b</annotation></semantics></math>,
+헤세 행렬은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mspace width="0.167em"></mspace><msub><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">v</mi></mrow><mi>p</mi></msub><mspace width="0.167em"></mspace><msup><mi>A</mi><mi mathvariant="sans-serif">𝖳</mi></msup></mrow><annotation encoding="application/x-tex">A\,\mathrm{Cov}_p\,A^{\mathsf T}</annotation></semantics></math>이므로
+뉴턴법 한 단계가 선형연립방정식 하나다. 공분산행렬이 양의 준정부호라
+쌍대가 볼록하다(65장, 119장).</p>
+<ul>
+<li><strong>Jaynes의 브랜다이스 주사위.</strong> 주사위 눈의 평균이
+4.5라는 것만 알 때 최대 엔트로피 분포는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0.054</mn><mo>,</mo><mn>0.079</mn><mo>,</mo><mn>0.114</mn><mo>,</mo><mn>0.165</mn><mo>,</mo><mn>0.240</mn><mo>,</mo><mn>0.348</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0.054, 0.079, 0.114, 0.165, 0.240, 0.348)</annotation></semantics></math>이고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>0.371</mn></mrow><annotation encoding="application/x-tex">\lambda=0.371</annotation></semantics></math>,
+헤세 행렬(눈의 분산)은 2.30이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo stretchy="false" form="prefix">[</mo><msup><mi>X</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mn>22</mn></mrow><annotation encoding="application/x-tex">E[X^2]=22</annotation></semantics></math>를
+더하면 분포는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0.024</mn><mo>,</mo><mn>0.064</mn><mo>,</mo><mn>0.135</mn><mo>,</mo><mn>0.220</mn><mo>,</mo><mn>0.280</mn><mo>,</mo><mn>0.278</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0.024, 0.064, 0.135, 0.220, 0.280, 0.278)</annotation></semantics></math>이
+되고 헤세 행렬은 2×2, 고유값은 0.055와 120.8이다. 고유값의 차이는 제약
+함수의 척도에도 의존한다. 뉴턴법은 곡률을 이용하는 한 방법이고, 제약
+함수의 재척도화·전처리도 수치 조건을 개선할 수 있다.</li>
+<li><strong>주변분포만 주면 독립이 나온다.</strong> 2×2 표의 두
+주변분포만 제약으로 주면 최대 엔트로피 표는 두 주변분포의 곱, 즉
+상호정보량 0이다. 최대 엔트로피는 연관을 지어내지 않는다. 연관이 있다고
+말하려면 그것을 제약으로 넣어야 한다.</li>
+<li><strong>정보량과 Cornfield 조건은 같은 분포에서 비교한다.</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>⟂</mo><mi>L</mi><mo>∣</mo><mi>U</mi></mrow><annotation encoding="application/x-tex">S\perp L\mid U</annotation></semantics></math>인
+모집단에서는 자료처리부등식에 따라
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo>;</mo><mi>U</mi><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mi>I</mi><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo>;</mo><mi>L</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">I(S;U)\ge I(S;L)</annotation></semantics></math>이다.
+하지만 환자 649명과 대조군 649명을 설계상 모은 표의 폐암 비율
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math>은
+모집단 유병률이 아니다. 이 표의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo>;</mo><mi>L</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">I(S;L)</annotation></semantics></math>을
+모집단 기준
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo>;</mo><mi>U</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">I(S;U)</annotation></semantics></math>와
+직접 비교하면 안 된다. 아래 코드는 유병률
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi><mo>=</mo><mn>0.001</mn></mrow><annotation encoding="application/x-tex">\pi=0.001</annotation></semantics></math>을
+<strong>가상으로 지정</strong>하고, 사례·비사례의 흡연 비율이 표의 값과
+같다고 가정하여 하나의 결합분포를 만든다. 이 가정은 병원 대조군의
+대표성을 입증한 것이 아니다. 같은 분포에서 상대위험과 두 상호정보량을
+계산하고, 조건부 발병확률이 1을 넘지 않는 잠재 모형만 비교한다. 유병률을
+알 수 없는 원표만으로 모집단의 상호정보량을 복원할 수는 없다. 드물고
+강한 교란은 인구 평균 정보량이 작을 수 있으므로 비율 경계와 정보량이
+서로 다른 측면을 잰다는 점을 읽는다. <a href="entropy.html">엔트로피
+부록</a></li>
+</ul>
+<h2 id="회귀에서의-교란-사영으로-읽기">6. 회귀에서의 교란 — 사영으로
+읽기</h2>
+<p>NHEFS(미국 국민건강영양조사 추적연구)에서 1971년에 담배를 피우던
+1566명 가운데 403명이 1982년까지 끊었다. 끊은 사람의 10년 체중 변화는
+계속 피운 사람보다 평균 2.54kg 크다. Hernán과 Robins의 교재 『Causal
+Inference: What If』가 쓰는 18개 공변량(성별, 인종, 나이와 그 제곱, 교육
+수준, 흡연량과 흡연 기간과 그 제곱, 운동, 활동량, 1971년 체중과 그
+제곱)으로 보정한 회귀계수는 3.46kg(표준오차 0.44)이다.</p>
+<p><strong>Frisch–Waugh–Lovell.</strong> 금연 여부
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>를
+공변량 행렬
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>의
+열공간에 사영하고 남은 잔차
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>D</mi><mo accent="true">̃</mo></mover><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo>−</mo><msub><mi>P</mi><mi>X</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>D</mi></mrow><annotation encoding="application/x-tex">\tilde D=(I-P_X)D</annotation></semantics></math>를
+만들면, 보정한 계수는</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>τ</mi><mo accent="true">̂</mo></mover><mo>=</mo><mfrac><mrow><mo stretchy="false" form="prefix">⟨</mo><mover><mi>D</mi><mo accent="true">̃</mo></mover><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">⟩</mo></mrow><mrow><mo stretchy="false" form="prefix">⟨</mo><mover><mi>D</mi><mo accent="true">̃</mo></mover><mo>,</mo><mover><mi>D</mi><mo accent="true">̃</mo></mover><mo stretchy="false" form="postfix">⟩</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">\hat\tau=\frac{\langle \tilde D, y\rangle}{\langle \tilde D,\tilde D\rangle}</annotation></semantics></math></p>
+<p>이고 계산하면 같은 3.463이다. 공변량 보정은 “공변량으로 설명되는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>의
+성분을 버리고 남은 성분만으로 비교하기”다. 이 자료에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>의
+분산 가운데 93.1%가 남는다. 금연 여부는 측정한 공변량으로 거의 예측되지
+않는다.</p>
+<p><strong>빠진 변수의 편향.</strong> 공변량
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>를
+빼고 회귀하면 계수는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>τ</mi><mo accent="true">̂</mo></mover><mtext mathvariant="normal">short</mtext></msub><mo>=</mo><mover><mi>τ</mi><mo accent="true">̂</mo></mover><mo>+</mo><msup><mi mathvariant="bold-italic">𝜸</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi mathvariant="bold-italic">𝜹</mi></mrow><annotation encoding="application/x-tex">\hat\tau_{\text{short}}=\hat\tau+\boldsymbol\gamma^{\mathsf T}\boldsymbol\delta</annotation></semantics></math>가
+된다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="bold-italic">𝜸</mi><annotation encoding="application/x-tex">\boldsymbol\gamma</annotation></semantics></math>는
+긴 회귀에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>의
+계수,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="bold-italic">𝜹</mi><annotation encoding="application/x-tex">\boldsymbol\delta</annotation></semantics></math>는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>와
+나머지 공변량에 회귀했을 때
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>의
+계수다. 근사가 아니라 사영의 항등식이다.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 26%" />
+<col style="width: 26%" />
+<col style="width: 26%" />
+</colgroup>
+<thead>
+<tr>
+<th>뺀 변수</th>
+<th style="text-align: right;">짧은 회귀</th>
+<th
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi mathvariant="bold-italic">𝜸</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi mathvariant="bold-italic">𝜹</mi></mrow><annotation encoding="application/x-tex">\boldsymbol\gamma^{\mathsf T}\boldsymbol\delta</annotation></semantics></math></th>
+<th style="text-align: right;">차이</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1971년 체중과 제곱</td>
+<td style="text-align: right;">3.322</td>
+<td style="text-align: right;">−0.140</td>
+<td style="text-align: right;">−0.140</td>
+</tr>
+<tr>
+<td>흡연량과 제곱</td>
+<td style="text-align: right;">3.378</td>
+<td style="text-align: right;">−0.085</td>
+<td style="text-align: right;">−0.085</td>
+</tr>
+<tr>
+<td>나이와 제곱</td>
+<td style="text-align: right;">3.209</td>
+<td style="text-align: right;">−0.254</td>
+<td style="text-align: right;">−0.254</td>
+</tr>
+</tbody>
+</table>
+<h2 id="성향점수-가중-최소제곱으로-균형-맞추기">7. 성향점수 — 가중
+최소제곱으로 균형 맞추기</h2>
+<p>같은 NHEFS 자료에서 금연할 확률(성향점수)을 같은 18개 공변량의
+로지스틱 회귀로 추정한다. 로지스틱 회귀는 반복 재가중 최소제곱(IRLS)으로
+푼다. 매 단계가 가중 정규방정식
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msup><mi>X</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>W</mi><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi mathvariant="normal">Δ</mi><mi mathvariant="bold-italic">𝜷</mi><mo>=</mo><msup><mi>X</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mo stretchy="false" form="prefix">(</mo><mi mathvariant="bold-italic">𝒅</mi><mo>−</mo><mi mathvariant="bold-italic">𝒑</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(X^{\mathsf T}WX)\,\Delta\boldsymbol\beta=X^{\mathsf T}(\mathbf d-\mathbf p)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>=</mo><mrow><mi mathvariant="normal">diag</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>p</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>p</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">W=\operatorname{diag}(p_i(1-p_i))</annotation></semantics></math>
+하나다. 추정된 성향점수는 0.051–0.777에 있다.</p>
+<ul>
+<li><strong>역확률 가중.</strong> 금연한 사람에게
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><msub><mi>p</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">1/p_i</annotation></semantics></math>,
+계속 피운 사람에게
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>p</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">1/(1-p_i)</annotation></semantics></math>의
+가중치를 주면 두 집단이 각각 전체 인구를 대표하도록 재구성된다. 가중
+평균의 차이는 3.441kg이다. 안정화 가중치의 평균은 0.999, 최대는
+4.30이다.</li>
+<li><strong>균형.</strong> 금연한 사람과 계속 피운 사람의 평균 차이가
+나이 3.39세, 1971년 체중 2.05kg, 하루 흡연량 −2.59개비에서 가중 후 0.07,
+−0.14, −0.29로 줄어든다. 가중은 공변량 방향으로 두 집단의 차이를 지우는
+연산이다.</li>
+<li><strong>표준화(g-공식).</strong> 결과 모형에 금연과 공변량의
+교호작용을 넣고, 모두 끊었을 때와 모두 계속 피웠을 때의 예측을 평균해
+빼면 3.436kg이다.</li>
+</ul>
+<p>회귀 보정 3.463, 역확률 가중 3.441, 표준화 3.436이 거의 같다. 세
+방법은 모두 같은 가정(측정한 공변량으로 교란이 다 설명된다)에 기대므로
+일치가 그 가정을 확인해 주지는 않는다. 가정이 틀렸을 때 얼마나
+흔들리는지는 8절에서 잰다.</p>
+<h2 id="선형-cornfield-조건-부분-결정계수">8. 선형 Cornfield 조건 — 부분
+결정계수</h2>
+<p>Cinelli와 Hazlett(2020)는 Cornfield의 질문을 선형회귀로 옮겼다.
+측정하지 않은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>가
+공변량을 고려한 뒤
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>의
+잔차 분산 중
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>R</mi><mrow><mi>D</mi><mo>∼</mo><mi>U</mi><mo stretchy="false" form="prefix">|</mo><mi>X</mi></mrow><mn>2</mn></msubsup><annotation encoding="application/x-tex">R^2_{D\sim U|X}</annotation></semantics></math>,
+결과의 잔차 분산 중
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>R</mi><mrow><mi>Y</mi><mo>∼</mo><mi>U</mi><mo stretchy="false" form="prefix">|</mo><mi>D</mi><mo>,</mo><mi>X</mi></mrow><mn>2</mn></msubsup><annotation encoding="application/x-tex">R^2_{Y\sim U|D,X}</annotation></semantics></math>를
+설명한다면, 편향의 크기는</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mtext mathvariant="normal">편향</mtext><mo stretchy="false" form="prefix">|</mo><mo>=</mo><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">e</mi></mrow><mo stretchy="false" form="prefix">(</mo><mover><mi>τ</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="postfix">)</mo><msqrt><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">f</mi></mrow></msqrt><msqrt><mfrac><mrow><msubsup><mi>R</mi><mrow><mi>Y</mi><mo>∼</mo><mi>U</mi><mo stretchy="false" form="prefix">|</mo><mi>D</mi><mo>,</mo><mi>X</mi></mrow><mn>2</mn></msubsup><mspace width="0.167em"></mspace><msubsup><mi>R</mi><mrow><mi>D</mi><mo>∼</mo><mi>U</mi><mo stretchy="false" form="prefix">|</mo><mi>X</mi></mrow><mn>2</mn></msubsup></mrow><mrow><mn>1</mn><mo>−</mo><msubsup><mi>R</mi><mrow><mi>D</mi><mo>∼</mo><mi>U</mi><mo stretchy="false" form="prefix">|</mo><mi>X</mi></mrow><mn>2</mn></msubsup></mrow></mfrac></msqrt></mrow><annotation encoding="application/x-tex">|\text{편향}|=\mathrm{se}(\hat\tau)\sqrt{\mathrm{df}}\sqrt{\frac{R^2_{Y\sim U|D,X}\,R^2_{D\sim U|X}}{1-R^2_{D\sim U|X}}}</annotation></semantics></math></p>
+<p>이다. 두 결정계수는 각의 코사인 제곱이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>R</mi><mrow><mi>D</mi><mo>∼</mo><mi>U</mi><mo stretchy="false" form="prefix">|</mo><mi>X</mi></mrow><mn>2</mn></msubsup><annotation encoding="application/x-tex">R^2_{D\sim U|X}</annotation></semantics></math>는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>를
+뺀
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>의
+잔차와
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>D</mi><mo accent="true">̃</mo></mover><annotation encoding="application/x-tex">\tilde D</annotation></semantics></math>
+사이의 각이고,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>R</mi><mrow><mi>Y</mi><mo>∼</mo><mi>U</mi><mo stretchy="false" form="prefix">|</mo><mi>D</mi><mo>,</mo><mi>X</mi></mrow><mn>2</mn></msubsup><annotation encoding="application/x-tex">R^2_{Y\sim U|D,X}</annotation></semantics></math>는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>와
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>를
+<strong>둘 다
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>D</mi><mo>,</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(D,X)</annotation></semantics></math>에
+대해</strong> 잔차로 만든 뒤의 각이다. 편향의 크기는 척도
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">e</mi></mrow><mo stretchy="false" form="prefix">(</mo><mover><mi>τ</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="postfix">)</mo><msqrt><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">f</mi></mrow></msqrt></mrow><annotation encoding="application/x-tex">\mathrm{se}(\hat\tau)\sqrt{\mathrm{df}}</annotation></semantics></math>에
+이 두 코사인의 곱을 곱하고, 다시
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>를
+넣으면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>의
+남은 변동이 줄어드는 정도를 나타내는 배율
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><msqrt><mrow><mn>1</mn><mo>−</mo><msubsup><mi>R</mi><mrow><mi>D</mi><mo>∼</mo><mi>U</mi><mo stretchy="false" form="prefix">|</mo><mi>X</mi></mrow><mn>2</mn></msubsup></mrow></msqrt></mrow><annotation encoding="application/x-tex">1/\sqrt{1-R^2_{D\sim U|X}}</annotation></semantics></math>를
+곱한 것이다.</p>
+<ul>
+<li>NHEFS에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>7.90</mn></mrow><annotation encoding="application/x-tex">t=7.90</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>R</mi><mrow><mi>Y</mi><mo>∼</mo><mi>D</mi><mo stretchy="false" form="prefix">|</mo><mi>X</mi></mrow><mn>2</mn></msubsup><mo>=</mo><mn>0.039</mn></mrow><annotation encoding="application/x-tex">R^2_{Y\sim D|X}=0.039</annotation></semantics></math>다.
+<strong>강건성 값</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mi>V</mi><mo>=</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo stretchy="false" form="prefix">(</mo><msqrt><mrow><msup><mi>f</mi><mn>4</mn></msup><mo>+</mo><mn>4</mn><msup><mi>f</mi><mn>2</mn></msup></mrow></msqrt><mo>−</mo><msup><mi>f</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">RV=\tfrac12(\sqrt{f^4+4f^2}-f^2)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>=</mo><mi>t</mi><mi>/</mi><msqrt><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">f</mi></mrow></msqrt></mrow><annotation encoding="application/x-tex">f=t/\sqrt{\mathrm{df}}</annotation></semantics></math>는
+0.182다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>와
+결과의 잔차 분산을 둘 다 18.2%씩 설명하는 숨은 요인이 있어야 효과가 0이
+된다.</li>
+<li>측정한 변수를 기준으로 삼으면 감각이 생긴다. 나이(와 제곱)만 한
+요인이 3개 더 있다면 편향의 상한은 1.11kg, 보정 효과는 2.35kg까지
+내려간다. 1971년 체중만 한 요인 3개면 0.44kg, 흡연량만 한 요인 3개면
+0.28kg이다.</li>
+<li>베이즈로 읽으면 두 결정계수에 사전분포를 두고 편향의 방향은 반반으로
+둔다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>99</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">B(1,99)</annotation></semantics></math>면
+보정 효과의 95% 구간이 [2.54, 4.39],
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>48</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">B(2,48)</annotation></semantics></math>면
+[1.89, 5.03], 꽤 강한
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo stretchy="false" form="prefix">(</mo><mn>5</mn><mo>,</mo><mn>20</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">B(5,20)</annotation></semantics></math>이면
+[−2.65, 9.56]이고 효과가 양수일 확률은 0.72다.</li>
+</ul>
+<p><strong>식별되지 않는 방향.</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>∼</mo><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">U\sim N(0,1)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mi>a</mi><mi>U</mi><mo>+</mo><msub><mi>e</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">D=aU+e_1</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mo>=</mo><mi>τ</mi><mi>D</mi><mo>+</mo><mi>b</mi><mi>U</mi><mo>+</mo><msub><mi>e</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">Y=\tau D+bU+e_2</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>e</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msubsup><mi>σ</mi><mn>1</mn><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">\mathrm{Var}(e_1)=\sigma_1^2</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>e</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msubsup><mi>σ</mi><mn>2</mn><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">\mathrm{Var}(e_2)=\sigma_2^2</annotation></semantics></math>라
+하자.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>를
+관측하지 못하면 자료가 정하는 것은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>D</mi><mo>,</mo><mi>Y</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(D,Y)</annotation></semantics></math>의
+공분산행렬, 곧 수 세 개뿐이다. 모수는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>τ</mi><mo>,</mo><msubsup><mi>σ</mi><mn>1</mn><mn>2</mn></msubsup><mo>,</mo><msubsup><mi>σ</mi><mn>2</mn><mn>2</mn></msubsup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(a,b,\tau,\sigma_1^2,\sigma_2^2)</annotation></semantics></math>
+다섯 개다. 예를 들어
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>0.5</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,0,0.5,1,1)</annotation></semantics></math>과
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0.6</mn><mo>,</mo><mn>0.5</mn><mo>,</mo><mn>0.2</mn><mo>,</mo><mn>0.64</mn><mo>,</mo><mn>0.84</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0.6,0.5,0.2,0.64,0.84)</annotation></semantics></math>는
+모두
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">Σ</mi><mrow><mi>D</mi><mi>Y</mi></mrow></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0.5</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0.5</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1.25</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\Sigma_{DY}=\begin{pmatrix}1&amp;0.5\\0.5&amp;1.25\end{pmatrix}</annotation></semantics></math>
+을 준다. 앞의 것은 교란이 없고 효과가 0.5, 뒤의 것은 교란이 있고 효과가
+0.2다. 기울기뿐 아니라 오차 분산까지 조정해야 같은 공분산이 나온다.
+예컨대 뒤 모형에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>σ</mi><mn>1</mn><mn>2</mn></msubsup><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\sigma_1^2=1</annotation></semantics></math>로
+두면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi></mrow><mo stretchy="false" form="prefix">(</mo><mi>D</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1.36</mn></mrow><annotation encoding="application/x-tex">\mathrm{Var}(D)=1.36</annotation></semantics></math>이
+되어 구별된다. 관측분포의 조합을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ϕ</mi><annotation encoding="application/x-tex">\phi</annotation></semantics></math>,
+남는 비식별 좌표를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ψ</mi><annotation encoding="application/x-tex">\psi</annotation></semantics></math>라
+쓰고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo stretchy="false" form="prefix">(</mo><mi>D</mi><mo>∣</mo><mi>ϕ</mi><mo>,</mo><mi>ψ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>L</mi><mo stretchy="false" form="prefix">(</mo><mi>D</mi><mo>∣</mo><mi>ϕ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">L(D\mid\phi,\psi)=L(D\mid\phi)</annotation></semantics></math>이면
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>ψ</mi><mo>∣</mo><mi>ϕ</mi><mo>,</mo><mi>D</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>ψ</mi><mo>∣</mo><mi>ϕ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p(\psi\mid\phi,D)=p(\psi\mid\phi)</annotation></semantics></math>
+이다. <strong>식별되는 조합
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ϕ</mi><annotation encoding="application/x-tex">\phi</annotation></semantics></math>에
+조건을 건 분포</strong>가 변하지 않는다는 뜻이다. 주변분포는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>ψ</mi><mo>∣</mo><mi>D</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo>∫</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>ψ</mi><mo>∣</mo><mi>ϕ</mi><mo stretchy="false" form="postfix">)</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>ϕ</mi><mo>∣</mo><mi>D</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>ϕ</mi></mrow><annotation encoding="application/x-tex">p(\psi\mid D)=\int p(\psi\mid\phi)p(\phi\mid D)\,d\phi</annotation></semantics></math>이므로
+사전 의존성이나 모수 공간의 제약을 통해 달라질 수 있다. 사전에
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ϕ</mi><annotation encoding="application/x-tex">\phi</annotation></semantics></math>와
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ψ</mi><annotation encoding="application/x-tex">\psi</annotation></semantics></math>가
+독립이고 지지집합도 분리되는 경우 등에는 주변 사후도 사전과 같다. 자료가
+비식별성을 제거했다는 주장과 사전 의존성을 통한 간접 갱신을 구분한다. <a
+href="https://arxiv.org/abs/2110.09954">Florens·Simoni (2021)</a></p>
+<h2 id="구조방정식-경로의-합과-do-연산">9. 구조방정식 — 경로의 합과 do
+연산</h2>
+<p>변수를 벡터
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="bold-italic">𝒗</mi><annotation encoding="application/x-tex">\mathbf v</annotation></semantics></math>로
+모으고 각 변수를 다른 변수들의 선형결합과 오차로 쓰면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold-italic">𝒗</mi><mo>=</mo><mi>B</mi><mi mathvariant="bold-italic">𝒗</mi><mo>+</mo><mi mathvariant="bold-italic">𝜺</mi></mrow><annotation encoding="application/x-tex">\mathbf v=B\mathbf v+\boldsymbol\varepsilon</annotation></semantics></math>이다.
+순환이 없으면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>는
+순서를 맞추면 순하삼각이라 멱영이고</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold-italic">𝒗</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo>−</mo><mi>B</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi mathvariant="bold-italic">𝜺</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo>+</mo><mi>B</mi><mo>+</mo><msup><mi>B</mi><mn>2</mn></msup><mo>+</mo><mi>⋯</mi><mo stretchy="false" form="postfix">)</mo><mi mathvariant="bold-italic">𝜺</mi></mrow><annotation encoding="application/x-tex">\mathbf v=(I-B)^{-1}\boldsymbol\varepsilon=(I+B+B^2+\cdots)\boldsymbol\varepsilon</annotation></semantics></math></p>
+<p>는 유한한 노이만 급수다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>B</mi><mi>k</mi></msup><annotation encoding="application/x-tex">B^k</annotation></semantics></math>의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo>,</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(i,j)</annotation></semantics></math>
+성분은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>로
+가는 길이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>인
+경로 계수 곱의 합이다. Sewall Wright(1921)의 경로분석이 바로 이
+계산이다. <strong>개입</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">o</mi></mrow><mo stretchy="false" form="prefix">(</mo><mi>D</mi><mo>=</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathrm{do}(D=d)</annotation></semantics></math>는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>를
+정하던 식을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">D=d</annotation></semantics></math>로
+바꾸는 것이다. 행렬로는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>행을
+0으로 만들고 오차
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ε</mi><mi>D</mi></msub><annotation encoding="application/x-tex">\varepsilon_D</annotation></semantics></math>
+자리에 상수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>를
+넣는다. 행만 지우면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><msub><mi>ε</mi><mi>D</mi></msub></mrow><annotation encoding="application/x-tex">D=\varepsilon_D</annotation></semantics></math>가
+남아 값이 정해지지 않는다. 관측해서 조건부로 보는 것(행을 그대로 둔 채
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>를
+아는 것)과 다르다.</p>
+<p><strong>Card(1995)의 대학 근접성 자료.</strong> 미국 남성 3003명의
+교육 연수와 1976년 로그 임금, 4년제 대학 근처에서
+자랐는지(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>)를
+쓴다. 인종, 도시 거주, 남부, 혼인, 경력과 그 제곱을 공변량으로 둔다.</p>
+<ul>
+<li>최소제곱: 교육 1년당 로그 임금 0.0715(표준오차 0.0035). 능력처럼
+교육과 임금 모두에 영향을 주는 요인이 있으면 편향된다.</li>
+<li>1단계
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>π</mi><annotation encoding="application/x-tex">\pi</annotation></semantics></math>:
+대학 근처에서 자라면 교육 연수가 0.327년
+길다(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>=</mo><mn>15.7</mn></mrow><annotation encoding="application/x-tex">F=15.7</annotation></semantics></math>).
+축약형
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">\rho</annotation></semantics></math>:
+로그 임금이 0.0409 높다.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>에
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>→</mo><mi>D</mi></mrow><annotation encoding="application/x-tex">Z\to D</annotation></semantics></math>
+계수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>π</mi><annotation encoding="application/x-tex">\pi</annotation></semantics></math>와
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>→</mo><mi>Y</mi></mrow><annotation encoding="application/x-tex">D\to Y</annotation></semantics></math>
+계수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>τ</mi><annotation encoding="application/x-tex">\tau</annotation></semantics></math>만
+두면(대학 근접성은 교육을 거쳐서만 임금에 영향을 준다는 배제 제약)
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo>−</mo><mi>B</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">(I-B)^{-1}</annotation></semantics></math>의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>Y</mi><mo>,</mo><mi>Z</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(Y,Z)</annotation></semantics></math>
+성분은 길이 2인 경로 하나의 곱
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi><mi>τ</mi></mrow><annotation encoding="application/x-tex">\pi\tau</annotation></semantics></math>이고,
+이것이 관측된 축약형
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">\rho</annotation></semantics></math>와
+같아야 한다. 그래서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo>=</mo><mi>ρ</mi><mi>/</mi><mi>π</mi><mo>=</mo><mn>0.1249</mn></mrow><annotation encoding="application/x-tex">\tau=\rho/\pi=0.1249</annotation></semantics></math>(왈드
+비)다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>B</mi><mn>3</mn></msup><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">B^3=0</annotation></semantics></math>이다.</li>
+<li>같은 값을 <strong>사영</strong>으로도 얻는다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>Z</mi><mo>,</mo><mi>X</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[Z,X]</annotation></semantics></math>의
+열공간에 사영한
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>D</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\hat D</annotation></semantics></math>로
+회귀하면(2단계 최소제곱) 0.1249(표준오차 0.050)다. 도구변수는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>
+가운데 교란과 수직인 성분만 골라내는 사영이다.</li>
+</ul>
+<h2 id="이중차분-네-칸-평균의-선형-대비">10. 이중차분 — 네 칸 평균의
+선형 대비</h2>
+<p>Cheng과 Hoekstra(2013)는 2005–2009년에 21개 주가 도입한 ‘캐슬
+독트린’(집 밖에서도 물러서지 않고 정당방위를 할 수 있게 한 법)이 살인을
+늘렸는지 물었다. 자료는 50개 주의 2000–2010년 로그 살인율이다.</p>
+<ul>
+<li><strong>2×2 대비.</strong> 2007년부터 법이 적용된 13개 주와 한 번도
+도입하지 않은 29개 주를, 2000–05년과 2007–10년으로 나눈다. 네 칸 평균에
+대비벡터
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>+</mi><mn>1</mn><mo>,</mo><mi>−</mi><mn>1</mn><mo>,</mo><mi>−</mi><mn>1</mn><mo>,</mo><mi>+</mi><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(+1,-1,-1,+1)</annotation></semantics></math>을
+곱하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1.781</mn><mo>−</mo><mn>1.786</mn><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mn>1.178</mn><mo>−</mo><mn>1.252</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0.069</mn></mrow><annotation encoding="application/x-tex">(1.781-1.786)-(1.178-1.252)=0.069</annotation></semantics></math>다.
+도입 주의 살인율은 거의 그대로인데 비도입 주는 줄었다. 두 집단이 같은
+추세를 따랐을 것이라는 <strong>평행 추세</strong> 가정이 이 차이를
+효과로 읽게 한다.</li>
+<li><strong>이원 고정효과는 사영이다.</strong> 주 더미와 연도 더미를
+넣은 회귀에서 법 시행 변수의 계수는, 균형 패널에서 두 변수를 주 평균과
+연도 평균으로 빼는 이중 중심화(주·연도 더미의 열공간에 대한 직교여공간
+사영)를 한 뒤의 일차원 회귀와 같다. 둘 다 0.0694다. 인구 가중 회귀로는
+0.0755, 살인이 약 7.8% 늘어난 것에 해당한다.</li>
+<li><strong>사건 연구.</strong> 도입 전후 연도별 계수를 따로 두고 도입
+직전 해를 기준으로 하면 도입 후 계수는 +0.04, +0.12, +0.12, +0.12,
++0.08, +0.13이다. 도입 2–6년 전 계수도 +0.03–0.09로 0에서 조금 떨어져
+있어, 평행 추세가 완벽하지는 않다. 7–9년 전 계수는 해당 주가 적어
+불안정하다.</li>
+</ul>
+<p>도입 시점이 주마다 다르면 이원 고정효과 계수는 여러 2×2 대비의
+가중평균이 되고, 이미 처치된 주가 대조군으로 쓰이는 비교도
+섞인다(Goodman-Bacon 2021). 계수 하나가 어떤 대비들의 결합인지는
+설계행렬을 사영으로 풀어 보아야 보인다.</p>
+<h2 id="보정이-실패한-기록-lalonde1986">11. 보정이 실패한 기록 —
+LaLonde(1986)</h2>
+<p>국가지원근로(NSW) 직업훈련은 무작위 배정 실험이었다. 실험에서 1978년
+소득 차이는 1794달러다. LaLonde는 실험 대조군 대신 인구조사(CPS) 표본
+15,992명을 대조군으로 쓰면 회귀 보정이 실험값을 되찾는지 물었다.</p>
+<table>
+<colgroup>
+<col style="width: 42%" />
+<col style="width: 57%" />
+</colgroup>
+<thead>
+<tr>
+<th>방법</th>
+<th style="text-align: right;">추정치(달러)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>실험(무작위 배정, 445명)</td>
+<td style="text-align: right;">1794</td>
+</tr>
+<tr>
+<td>처치군 + CPS 대조군, 단순 차이</td>
+<td style="text-align: right;">−8498</td>
+</tr>
+<tr>
+<td>공변량 8개 최소제곱</td>
+<td style="text-align: right;">699 (표준오차 548)</td>
+</tr>
+<tr>
+<td>제곱항과 소득 0 지시변수 추가</td>
+<td style="text-align: right;">1184 (555)</td>
+</tr>
+<tr>
+<td>같은 모형, 처치군의 1974·75년 소득 범위 안으로 제한(대조군
+4483명)</td>
+<td style="text-align: right;">1801 (582)</td>
+</tr>
+</tbody>
+</table>
+<p>전체 표본 추정치의 강건성 값은 0.017이다. 잔차 분산의 1.7%만 설명하는
+숨은 요인으로도 효과가 사라진다. 처치군과 닮은 사람만 남기는 제한이
+실험값에 가까운 답을 냈다. 사영이 의미를 가지려면 비교하는 두 집단이
+공변량 공간의 같은 영역에 있어야 한다는 것이 회귀식 밖에서 들어온
+조건이다.</p>
+<h2 id="잠재결과는-결측치-루빈의-베이즈-대치">12. 잠재결과는 결측치 —
+루빈의 베이즈 대치</h2>
+<p>사람마다 훈련을 받았을 때의 소득
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">Y_i(1)</annotation></semantics></math>과
+받지 않았을 때의 소득
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">Y_i(0)</annotation></semantics></math>이
+있고, 우리는 그중 하나만 본다. Rubin(1974, 1978)은 보지 못한 쪽을
+결측치로 보고 사후예측분포로 채우자고 했다. 채운 뒤
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mi>n</mi></mfrac><msub><mo>∑</mo><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>Y</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mi>Y</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\frac1n\sum_i(Y_i(1)-Y_i(0))</annotation></semantics></math>를
+계산하면 <strong>이 표본에서의</strong> 평균 효과의 사후분포가
+나온다.</p>
+<p>NSW 실험 445명에서 두 군 각각의 소득을 8개 공변량의 정규 선형회귀로
+두고(평탄 사전분포, 계수와 분산을 사후분포에서 뽑음), 한 사람의 두
+잠재결과 사이 상관
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">\rho</annotation></semantics></math>를
+바꿔 가며 채웠다(단위 천 달러).</p>
+<table>
+<thead>
+<tr>
+<th
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">\rho</annotation></semantics></math></th>
+<th style="text-align: right;">표본 평균효과</th>
+<th style="text-align: right;">사후 표준편차</th>
+<th
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mo>&gt;</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P(&gt;0)</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1.63</td>
+<td style="text-align: right;">0.527</td>
+<td style="text-align: right;">0.999</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">1.64</td>
+<td style="text-align: right;">0.595</td>
+<td style="text-align: right;">0.997</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1.62</td>
+<td style="text-align: right;">0.681</td>
+<td style="text-align: right;">0.993</td>
+</tr>
+</tbody>
+</table>
+<p>모집단 평균효과(회귀 평균의 차)는 1.62–1.65, 표준편차 약 0.68로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">\rho</annotation></semantics></math>에
+거의 영향받지 않는다. 표본 평균효과의 불확실성은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">\rho</annotation></semantics></math>가
+클수록 커진다. 한 사람의 두 잠재결과를 함께 관측하는 일은 없으므로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">\rho</annotation></semantics></math>는
+자료가 정해 주지 않는다. 8절의 교란 세기와 같은 <strong>식별되지 않는
+방향</strong>이고, 여기서도 그 방향은 사전분포에 남는다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\rho=1</annotation></semantics></math>은
+두 잠재결과가 완전히 함께 움직이는 극단으로, 네이만의 보수적 분산 추정이
+상정하는 쪽이다.</p>
+<h2 id="조건부와-인과-jaynes가-강조한-구분">13. 조건부와 인과 — Jaynes가
+강조한 구분</h2>
+<p>Jaynes는 확률의 조건부가 <strong>논리적</strong> 의존이지
+<strong>인과적</strong> 의존이 아니라고 거듭 말했다. 항아리에서 공을 두
+번 꺼낼 때 두 번째 공의 색을 알면 첫 번째 공의 색에 대한 확률이 바뀐다.
+두 번째 꺼냄이 첫 번째를 일으킨 것이 아니라 정보가 흐른 것이다. 126B장의
+필트레이션은 정보가 쌓이는 순서이고, 9절의 do 연산은 식을 바꾸는
+조작이다. 같은 결합분포에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>Y</mi><mo>∣</mo><mi>D</mi><mo>=</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P(Y\mid D=d)</annotation></semantics></math>와
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>Y</mi><mo>∣</mo><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">o</mi></mrow><mo stretchy="false" form="prefix">(</mo><mi>D</mi><mo>=</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P(Y\mid\mathrm{do}(D=d))</annotation></semantics></math>가
+다를 수 있다는 것을 Jaynes의 언어로 말하면, 관측은 우리의 정보를 바꾸고
+개입은 세계를 바꾼다. 129C.8절의 버클리 입학 자료(심프슨 역설)에서 어느
+조건부를 볼지가 인과 그림 없이 정해지지 않는 것도 같은 이야기다.</p>
+<h2 id="berkson의-역설은-슈어-보수다">14. Berkson의 역설은 슈어
+보수다</h2>
+<p>이 절부터 19절까지는
+<code>python examples/causal-linear-algebra.py</code>가 계산한다.
+<span>Python 풀이</span></p>
+<p>흡연
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>와
+다른 질병
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>가
+서로 독립이고, 둘 다 입원
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><mi>S</mi><mo>+</mo><mi>C</mi><mo>+</mo><mi>e</mi></mrow><annotation encoding="application/x-tex">H=S+C+e</annotation></semantics></math>를
+늘린다고 하자(모두 분산 1). 구조방정식의 공분산
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Σ</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo>−</mo><mi>B</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi mathvariant="normal">Ω</mi><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo>−</mo><mi>B</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mi mathvariant="sans-serif">𝖳</mi></mrow></msup></mrow><annotation encoding="application/x-tex">\Sigma=(I-B)^{-1}\Omega(I-B)^{-\mathsf T}</annotation></semantics></math>는</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Σ</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\Sigma=\begin{pmatrix}1&amp;0&amp;1\\0&amp;1&amp;1\\1&amp;1&amp;3\end{pmatrix}</annotation></semantics></math></p>
+<p>이다. 입원한 사람만 보는 것은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>로
+조건을 거는 것이고, 정규분포에서 조건부 공분산은 슈어 보수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">Σ</mi><mn>11</mn></msub><mo>−</mo><msub><mi mathvariant="normal">Σ</mi><mn>12</mn></msub><msubsup><mi mathvariant="normal">Σ</mi><mn>22</mn><mrow><mi>−</mi><mn>1</mn></mrow></msubsup><msub><mi mathvariant="normal">Σ</mi><mn>21</mn></msub></mrow><annotation encoding="application/x-tex">\Sigma_{11}-\Sigma_{12}\Sigma_{22}^{-1}\Sigma_{21}</annotation></semantics></math>이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>와
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>의
+공분산은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>−</mo><mn>1</mn><mo>⋅</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>3</mn></mfrac></mstyle><mo>⋅</mo><mn>1</mn><mo>=</mo><mi>−</mi><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>3</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">0-1\cdot\tfrac13\cdot1=-\tfrac13</annotation></semantics></math>,
+상관은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>0.5</mn></mrow><annotation encoding="application/x-tex">-0.5</annotation></semantics></math>가
+된다. 없던 음의 상관이 충돌 변수에 조건을 걸면서 생긴다. 회로의 테브난
+등가(내부 마디를 지우기)와 브라운 다리(끝점을 고정하기)에서 쓴 것과 같은
+연산이다.</p>
+<ul>
+<li>조건을 거는 대신 입원 상위 20%만 뽑아도 상관이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>0.002</mn></mrow><annotation encoding="application/x-tex">+0.002</annotation></semantics></math>에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>0.349</mn></mrow><annotation encoding="application/x-tex">-0.349</annotation></semantics></math>로
+바뀐다.</li>
+<li>이진 변수로 만든 Berkson(1946)식 예에서는 인구 전체의 오즈비 1.00이
+병원 안에서 0.26이 된다.</li>
+<li><strong>Doll–Hill 대조군에 적용하면.</strong> 대조군은 다른 병으로
+입원한 환자였다. 그중 일부가 흡연이 일으키는 병(오늘 알고 있듯 많다)으로
+입원했다면 대조군의 흡연 비율이 인구보다 높아지고, 오즈비는 1 쪽으로
+당겨진다. 대조군의 10%가 위험비 2인 흡연 관련 질환이었다면 인구의 흡연
+비율은 0.956, 오즈비는 14.8이다. 20%(위험비 2)면 15.6, 30%(위험비 3)면
+17.7이다. Berkson이 지적한 선택 편향은 실제로 있었지만, 이 자료에서는
+연관을 <strong>작게</strong> 보이게 하는 방향이었다.</li>
+</ul>
+<h2 id="합성통제법-볼록껍질-위로의-사영">15. 합성통제법 — 볼록껍질
+위로의 사영</h2>
+<p>캘리포니아는 1988년 주민발의 99호(Proposition 99)로 담뱃세를 갑당
+25센트 올리고 그 돈을 금연 사업에 썼다. 이 법이 없었다면 캘리포니아의
+담배 소비는 어땠을까? Abadie, Diamond, Hainmueller(2010)는 다른 주들의
+가중평균으로 ’가상의 캘리포니아’를 만들었다. 자료는 비슷한 법이 없던
+38개 주와 캘리포니아의 1970–2000년 1인당 담배 판매량(갑)이다.</p>
+<p>가중치는</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mi mathvariant="normal">min</mi><mi mathvariant="bold-italic">𝒘</mi></munder><mspace width="0.222em"></mspace><mo stretchy="false" form="postfix">∥</mo><msub><mi mathvariant="bold-italic">𝒙</mi><mn>1</mn></msub><mo>−</mo><msub><mi>X</mi><mn>0</mn></msub><mi mathvariant="bold-italic">𝒘</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>w</mi><mi>j</mi></msub><mo>≥</mo><mn>0</mn><mo>,</mo><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>w</mi><mi>j</mi></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\min_{\mathbf w}\ \|\mathbf x_1-X_0\mathbf w\|^2,\qquad w_j\ge0,\ \ \textstyle\sum_j w_j=1</annotation></semantics></math></p>
+<p>의 해다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="bold-italic">𝒙</mi><mn>1</mn></msub><annotation encoding="application/x-tex">\mathbf x_1</annotation></semantics></math>은
+캘리포니아의 1970–1988년 판매량 벡터,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mn>0</mn></msub><annotation encoding="application/x-tex">X_0</annotation></semantics></math>의
+열은 다른 주들의 같은 벡터다. 이것은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="bold-italic">𝒙</mi><mn>1</mn></msub><annotation encoding="application/x-tex">\mathbf x_1</annotation></semantics></math>을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mn>0</mn></msub><annotation encoding="application/x-tex">X_0</annotation></semantics></math>의
+열들이 만드는 <strong>볼록껍질</strong>에 사영하는 문제다.
+최소제곱(열공간 사영)과 달리 외삽을 막는다. 가상의 캘리포니아는 실제
+주들 사이에 있어야 한다.</p>
+<ul>
+<li>가중치: 유타 0.394, 몬태나 0.232, 네바다 0.205, 코네티컷 0.109,
+뉴햄프셔 0.045, 콜로라도 0.015. 나머지 32개 주는 0이다. 원 논문은 소득,
+맥주 소비, 연령 구성 같은 공변량도 맞췄지만, 여기서는 판매량만 맞춰도
+비슷한 주들이 골라졌다.</li>
+<li><strong>KKT 조건.</strong> 잔차
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="bold-italic">𝒓</mi><annotation encoding="application/x-tex">\mathbf r</annotation></semantics></math>에
+대해
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>X</mi><mn>0</mn><mi mathvariant="sans-serif">𝖳</mi></msubsup><mi mathvariant="bold-italic">𝒓</mi></mrow><annotation encoding="application/x-tex">X_0^{\mathsf T}\mathbf r</annotation></semantics></math>이
+가중치가 양수인 주들에서는 모두 같고(−160.05, 라그랑주 승수), 가중치가
+0인 주에서는 그보다 크지 않다. 사영점이 볼록껍질의 어느 면에 있는지를 이
+등식과 부등식이 정한다.</li>
+<li>1988년 이전 적합 오차(RMSPE)는 1.66갑이다. 법 시행 뒤의 차이는
+1990년 −9.2, 1995년 −22.9, 2000년 −26.6갑이고, 1989–2000년 평균은
+−19.5갑이다. 2000년 캘리포니아의 실제 판매량은 41.6갑, 가상의
+캘리포니아는 68.2갑이다.</li>
+<li><strong>위약 검정.</strong> 각 대조 주가 처치를 받았다고 치고 같은
+계산을 반복해, 시행 후/시행 전 RMSPE 비를 비교한다. 가중치의 합과 부호,
+최적화 종료 상태, 활성·비활성 가중치의 KKT 조건을 각 적합에서 확인한 뒤
+순위를 매긴다. 캘리포니아의 비 12.4는 39개 주 가운데 3위다(위약 순위
+비율
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>/</mi><mn>39</mn><mo>=</mo><mn>0.077</mn></mrow><annotation encoding="application/x-tex">3/39=0.077</annotation></semantics></math>).
+원 논문은 공변량까지 맞춘 적합으로 캘리포니아가 1위라고 보고했다. 시행
+전 적합이 아주 좋은 위약 주(버지니아 등)는 분모가 작아 비가 커지므로, 이
+검정은 시행 전 적합이 비슷한 주끼리 비교할 때 더 믿을 만하다.</li>
+</ul>
+<h2 id="경로-규칙-촐레스키-정밀도-행렬의-0">16. 경로 규칙, 촐레스키,
+정밀도 행렬의 0</h2>
+<p><strong>Wright의 경로 규칙.</strong> 선형 구조방정식의 공분산
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Σ</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo>−</mo><mi>B</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi mathvariant="normal">Ω</mi><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo>−</mo><mi>B</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mi mathvariant="sans-serif">𝖳</mi></mrow></msup></mrow><annotation encoding="application/x-tex">\Sigma=(I-B)^{-1}\Omega(I-B)^{-\mathsf T}</annotation></semantics></math>를
+성분으로 풀면,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="normal">Σ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">\Sigma_{ij}</annotation></semantics></math>는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>와
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>를
+잇는 모든 경로(trek, 한 공통 출발점에서 두 변수로 내려가는 길)마다
+계수의 곱과 출발점의 분산을 곱해 더한 값이다. Card 자료(공변량을
+사영으로 뺀 뒤)에서 대학 근접성
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>와
+임금
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math>를
+잇는 경로는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>→</mo><mi>D</mi><mo>→</mo><mi>Y</mi></mrow><annotation encoding="application/x-tex">Z\to D\to Y</annotation></semantics></math>
+하나이고,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi><mi>τ</mi><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi></mrow><mo stretchy="false" form="prefix">(</mo><mi>Z</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0.00753</mn></mrow><annotation encoding="application/x-tex">\pi\tau\,\mathrm{Var}(Z)=0.00753</annotation></semantics></math>이
+표본 공분산과 같다.</p>
+<p><strong>촐레스키는 ’숨은 교란이 없다’는 가정이다.</strong> 인과 순서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>Z</mi><mo>,</mo><mi>D</mi><mo>,</mo><mi>Y</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(Z,D,Y)</annotation></semantics></math>로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Σ</mi><mo>=</mo><mi>L</mi><msup><mi>L</mi><mi mathvariant="sans-serif">𝖳</mi></msup></mrow><annotation encoding="application/x-tex">\Sigma=LL^{\mathsf T}</annotation></semantics></math>를
+분해하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo>−</mo><mi>B</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>1</mn></mrow></msup><msup><mi mathvariant="normal">Ω</mi><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">L=(I-B)^{-1}\Omega^{1/2}</annotation></semantics></math>이고,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>는
+순하삼각,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Ω</mi><annotation encoding="application/x-tex">\Omega</annotation></semantics></math>는
+대각이다. 이렇게 얻은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>의
+각 행은 그 변수를 앞선 변수들에 회귀한 계수다. Card 자료에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>→</mo><mi>Y</mi></mrow><annotation encoding="application/x-tex">D\to Y</annotation></semantics></math>
+계수는 최소제곱의 0.0712다. 촐레스키 분해는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Ω</mi><annotation encoding="application/x-tex">\Omega</annotation></semantics></math>가
+대각, 곧 오차들이 서로 독립이라고 가정하는 셈이다.</p>
+<p>도구변수 모형은 다른
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>를
+쓴다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>→</mo><mi>D</mi></mrow><annotation encoding="application/x-tex">Z\to D</annotation></semantics></math>에
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi><mo>=</mo><mn>0.327</mn></mrow><annotation encoding="application/x-tex">\pi=0.327</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>→</mo><mi>Y</mi></mrow><annotation encoding="application/x-tex">D\to Y</annotation></semantics></math>에
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo>=</mo><mn>0.125</mn></mrow><annotation encoding="application/x-tex">\tau=0.125</annotation></semantics></math>를
+두고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>→</mo><mi>Y</mi></mrow><annotation encoding="application/x-tex">Z\to Y</annotation></semantics></math>는
+0(배제 제약)으로 둔 뒤
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Ω</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo>−</mo><mi>B</mi><mo stretchy="false" form="postfix">)</mo><mi mathvariant="normal">Σ</mi><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo>−</mo><mi>B</mi><msup><mo stretchy="false" form="postfix">)</mo><mi mathvariant="sans-serif">𝖳</mi></msup></mrow><annotation encoding="application/x-tex">\Omega=(I-B)\Sigma(I-B)^{\mathsf T}</annotation></semantics></math>를
+계산하면,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="normal">Ω</mi><mrow><mi>Z</mi><mi>D</mi></mrow></msub><annotation encoding="application/x-tex">\Omega_{ZD}</annotation></semantics></math>와
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="normal">Ω</mi><mrow><mi>Z</mi><mi>Y</mi></mrow></msub><annotation encoding="application/x-tex">\Omega_{ZY}</annotation></semantics></math>는
+정확히 0이고(외생성과 배제)
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">Ω</mi><mrow><mi>D</mi><mi>Y</mi></mrow></msub><mo>=</mo><mi>−</mi><mn>0.201</mn></mrow><annotation encoding="application/x-tex">\Omega_{DY}=-0.201</annotation></semantics></math>(상관
+−0.27)이 남는다. 두 0은 자료가 외생성과 배제를 확인해 준 결과가 아니다.
+도구가 하나인 정확식별 모형에서는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>π</mi><annotation encoding="application/x-tex">\pi</annotation></semantics></math>와
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>τ</mi><annotation encoding="application/x-tex">\tau</annotation></semantics></math>를
+바로 이 두 칸이 0이 되도록 골랐다. 가정은 검정되지 않고 분해에 들어갔을
+뿐이다. 이 비대각 성분이 교육과 임금을 함께 움직이는 숨은 교란이다. 두
+모형은 같은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Σ</mi><annotation encoding="application/x-tex">\Sigma</annotation></semantics></math>를
+서로 다른
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>B</mi><mo>,</mo><mi mathvariant="normal">Ω</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(B,\Omega)</annotation></semantics></math>로
+분해한 것이고, 어느 분해가 맞는지는 자료가 아니라 가정이 정한다.</p>
+<p><strong>정밀도 행렬의 0은 조건부 독립이다.</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>→</mo><mi>D</mi><mo>→</mo><mi>Y</mi></mrow><annotation encoding="application/x-tex">Z\to D\to Y</annotation></semantics></math>가
+교란 없는 연쇄라면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msup><mi mathvariant="normal">Σ</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><msub><mo stretchy="false" form="postfix">)</mo><mrow><mi>Z</mi><mi>Y</mi></mrow></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">(\Sigma^{-1})_{ZY}=0</annotation></semantics></math>,
+즉
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>를
+알면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>와
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math>는
+독립이다. Card 자료에서 편상관은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>0.020</mn></mrow><annotation encoding="application/x-tex">+0.020</annotation></semantics></math>으로
+0이 아니다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>에
+조건을 걸면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>→</mo><mi>D</mi><mo>←</mo><mi>U</mi><mo>→</mo><mi>Y</mi></mrow><annotation encoding="application/x-tex">Z\to D\leftarrow U\to Y</annotation></semantics></math>
+경로가 열리기 때문이다(14절의 충돌 변수). 정밀도 행렬의 0 패턴을 읽어
+그래프를 추정하는 방법이 이 성질에 기대고, 교란이 있으면 그 패턴이
+깨진다.</p>
+<h2 id="lingam-정규분포가-아니면-방향이-보인다">17. LiNGAM — 정규분포가
+아니면 방향이 보인다</h2>
+<p>16절에서 같은 공분산이 여러
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>B</mi><mo>,</mo><mi mathvariant="normal">Ω</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(B,\Omega)</annotation></semantics></math>로
+분해되었다. 공분산만 쓰면 인과 순서를 정할 수 없다. Shimizu 외(2006)는
+오차가 정규분포가 아니면 순서까지 식별된다는 것을 보였다(LiNGAM).
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold-italic">𝒙</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo>−</mo><mi>B</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi mathvariant="bold-italic">𝜺</mi></mrow><annotation encoding="application/x-tex">\mathbf x=(I-B)^{-1}\boldsymbol\varepsilon</annotation></semantics></math>에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="bold-italic">𝜺</mi><annotation encoding="application/x-tex">\boldsymbol\varepsilon</annotation></semantics></math>의
+성분이 서로 독립이고 비정규이면, 독립성분분석(ICA)이 분리 행렬
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>∝</mo><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo>−</mo><mi>B</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">W\propto(I-B)</annotation></semantics></math>를
+행의 순서와 크기만 빼고 찾아낸다. 대각에 0이 없도록 행을 재배열하고(할당
+문제), 대각을 1로 맞추면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mi>I</mi><mo>−</mo><mi>W</mi></mrow><annotation encoding="application/x-tex">B=I-W</annotation></semantics></math>다.
+마지막으로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>가
+순하삼각이 되는 변수 순서를 찾으면 인과 순서다.</p>
+<ul>
+<li>균등분포 오차(초과 첨도 −1.2)로 만든
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>0</mn></msub><mo>→</mo><msub><mi>x</mi><mn>1</mn></msub><mo>→</mo><msub><mi>x</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">x_0\to x_1\to x_2</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>0</mn></msub><mo>→</mo><msub><mi>x</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">x_0\to x_2</annotation></semantics></math>
+자료를 열 순서를 섞어 넣으면 순서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>,</mo><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><msub><mi>x</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(x_0,x_1,x_2)</annotation></semantics></math>와
+계수 0.796, 0.504, −0.703(참값 0.8, 0.5, −0.7)을 되찾는다.</li>
+<li>정규분포 오차로 같은 일을 하면 순서가 틀리게 나온다. 식별할 수 없기
+때문이다.</li>
+<li><strong>왜 정규분포에서는 안 되는가.</strong> 독립인 두 정규 성분을
+0.7라디안 회전해도 여전히 독립이다(제곱끼리의 상관 0.006). 회전
+행렬만큼의 모호함이 남는다. 균등분포 성분을 회전하면 제곱끼리의 상관이
+0.42로 생겨, 회전되었다는 것이 드러난다. 정규분포의 회전 불변성이 공분산
+기반 인과 탐색의 한계이고, 비정규성이 그 대칭을 깬다.</li>
+</ul>
+<h2 id="패널-인과추론은-행렬-완성이다">18. 패널 인과추론은 행렬
+완성이다</h2>
+<p>주 × 연도 행렬
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math>에서
+처치받은 칸(1989–2000년의 캘리포니아)에 보이는 것은 처치 후의 결과이고,
+’처치가 없었다면’의 값은 결측이다. 인과 효과를 구하는 일은 이 결측 칸을
+채우는 일이다. 방법마다 채우는 가정이 다르다.</p>
+<ul>
+<li><strong>이중차분</strong>은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo>=</mo><msub><mi>a</mi><mi>i</mi></msub><mo>+</mo><msub><mi>b</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">Y_{it}=a_i+b_t</annotation></semantics></math>,
+즉 랭크 2 행렬을 가정한다. 1989–2000년 평균 차이는 −27.3갑, 2000년
+−36.2갑이다. 그러나 1988년 이전 캘리포니아에 대한 적합 오차가 6.97갑으로
+크다. 캘리포니아의 판매량은 1970년대부터 다른 주보다 빨리 줄고 있었고,
+평행 추세가 맞지 않는다.</li>
+<li><strong>합성통제</strong>는 캘리포니아의 행을 다른 행들의
+볼록결합으로 쓴다(15절). 평균 −19.5갑.</li>
+<li><strong>핵노름 행렬 완성</strong>(Athey 외 2021)은 주·연도 효과를 뺀
+나머지가 저랭크라고 보고, 관측된 칸에 맞추면서 특이값의 합을 벌점으로
+준다. 특이값 연판정 반복(soft-impute)으로 풀고, 대조 주의 1983–88년을
+가려 맞히는 검증으로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>16</mn></mrow><annotation encoding="application/x-tex">\lambda=16</annotation></semantics></math>을
+골랐다. 남은 랭크는 14다. 1988년 이전 적합 오차는 1.64갑, 평균 차이
+−26.3갑, 2000년 −36.8갑이다.</li>
+</ul>
+<p>대조 주 패널(행 평균 제거)의 특이값은 618.5, 174.7, 112.8, 88.4,
+53.7, …로 빠르게 줄어, 저랭크 가정이 그럴듯하다. 세 방법 모두 법 시행 뒤
+캘리포니아의 판매가 크게 줄었다고 말하지만, 크기는 가정에 따라 1인당 연
+20–27갑 범위에서 달라진다. 결측 칸을 무엇으로 채울지는 행렬의 구조에
+대한 가정이고, 그 가정을 비교하는 언어가 랭크와 볼록결합이다.</p>
+<h2 id="매개-분석과-측정-오차">19. 매개 분석과 측정 오차</h2>
+<p><strong>매개 분석은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo>−</mo><mi>B</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">(I-B)^{-1}</annotation></semantics></math>를
+나누는 것이다.</strong> Card 자료에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>=흑인
+여부,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>=교육
+연수,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math>=로그
+임금으로 두고(도시, 남부, 혼인, 경력을 사영으로 뺌)
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>→</mo><mi>M</mi></mrow><annotation encoding="application/x-tex">X\to M</annotation></semantics></math>을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>→</mo><mi>Y</mi></mrow><annotation encoding="application/x-tex">M\to Y</annotation></semantics></math>를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>→</mo><mi>Y</mi></mrow><annotation encoding="application/x-tex">X\to Y</annotation></semantics></math>를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>c</mi><mo>′</mo></msup><annotation encoding="application/x-tex">c&#39;</annotation></semantics></math>로
+두면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mi>−</mi><mn>0.948</mn></mrow><annotation encoding="application/x-tex">a=-0.948</annotation></semantics></math>년,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mn>0.0715</mn></mrow><annotation encoding="application/x-tex">b=0.0715</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>c</mi><mo>′</mo></msup><mo>=</mo><mi>−</mi><mn>0.169</mn></mrow><annotation encoding="application/x-tex">c&#39;=-0.169</annotation></semantics></math>다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo>−</mo><mi>B</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">(I-B)^{-1}</annotation></semantics></math>의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>Y</mi><mo>,</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(Y,X)</annotation></semantics></math>
+성분은 직접 경로와 간접 경로의 합
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>c</mi><mo>′</mo></msup><mo>+</mo><mi>a</mi><mi>b</mi><mo>=</mo><mi>−</mi><mn>0.2365</mn></mrow><annotation encoding="application/x-tex">c&#39;+ab=-0.2365</annotation></semantics></math>이고,
+이는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math>를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>에만
+회귀한 총효과와 정확히 같다. 간접 경로(교육 격차를 거치는 몫)는 28.7%다.
+이 분해가 인과적이려면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>과
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math>
+사이에 숨은 교란이 없어야 하는데(16절의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="normal">Ω</mi><mrow><mi>D</mi><mi>Y</mi></mrow></msub><annotation encoding="application/x-tex">\Omega_{DY}</annotation></semantics></math>는
+그렇지 않음을 시사한다), 그 가정이 여기서도 결론을 정한다.</p>
+<p><strong>측정 오차는 사영의 희석이다.</strong> 설명변수에 독립인 측정
+오차가 섞이면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>D</mi><mo accent="true">̃</mo></mover><annotation encoding="application/x-tex">\tilde D</annotation></semantics></math>의
+길이가 늘어나 계수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><mover><mi>D</mi><mo accent="true">̃</mo></mover><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">⟩</mo><mi>/</mi><mo stretchy="false" form="prefix">⟨</mo><mover><mi>D</mi><mo accent="true">̃</mo></mover><mo>,</mo><mover><mi>D</mi><mo accent="true">̃</mo></mover><mo stretchy="false" form="postfix">⟩</mo></mrow><annotation encoding="application/x-tex">\langle\tilde D,y\rangle/\langle\tilde D,\tilde D\rangle</annotation></semantics></math>가
+신뢰도 비
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi></mrow><mo stretchy="false" form="prefix">(</mo><mi>D</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi></mrow><mo stretchy="false" form="prefix">(</mo><mi>D</mi><mo>+</mo><mi>e</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\lambda=\mathrm{Var}(D)/\mathrm{Var}(D+e)</annotation></semantics></math>만큼
+줄어든다. Card 자료의 교육 연수에 잡음을 넣으면 최소제곱 계수가 신뢰도
+0.9에서 0.0644(0.90배), 0.7에서 0.0502(0.70배)가 된다. 도구변수 추정은
+잡음과 도구가 무관하므로 중앙값이 0.1245, 0.1242로 거의 그대로다. 다만
+신뢰도 0.7에서 사분위 범위가 [0.111, 0.142]로 넓어진다.</p>
+<p><strong>교란 변수의 측정 오차는 보정을 반쯤 무른다.</strong>
+NHEFS에서 성별, 인종, 나이, 흡연량, 흡연 기간으로 보정하면 금연 효과가
+3.184kg이다. 나이를 빼면 2.827kg이다. 나이에 잡음을 넣으면 신뢰도
+0.5에서 2.901kg, 0.2에서 2.831kg으로, 보정이 거의 사라진다. 측정한 교란
+변수가 정확하지 않으면 남은 교란(잔여 교란)이 생긴다. Fisher가 문제 삼은
+흡입 여부 같은 자기 보고 변수는 이 두 방향의 오차를 모두 지닌다.</p>
+<h2 id="참고-자료">참고 자료</h2>
+<ul>
+<li>R. Doll, A. B. Hill, “Smoking and carcinoma of the lung”,
+<em>BMJ</em> 2 (1950) 739–748.</li>
+<li>R. A. Fisher, “Lung cancer and cigarettes?”, <em>Nature</em> 182
+(1958) 108; “Cancer and smoking”, <em>Nature</em> 182 (1958) 596;
+<em>Smoking: The Cancer Controversy</em>, Oliver and Boyd (1959). <a
+href="https://www.york.ac.uk/depts/maths/histstat/smokingtex.htm">요크
+대학 통계사 자료실의 원문</a></li>
+<li>J. Berkson, “The statistical study of association between smoking
+and lung cancer”, <em>Proc. Staff Meet. Mayo Clin.</em> 30 (1955)
+319–348.</li>
+<li>A. B. Hill, “The environment and disease: association or
+causation?”, <em>Proc. R. Soc. Med.</em> 58 (1965) 295–300.</li>
+<li>P. D. Stolley, “When genius errs: R. A. Fisher and the lung cancer
+controversy”, <em>Am. J. Epidemiol.</em> 133 (1991) 416–425.</li>
+<li>J. Kaprio, M. Koskenvuo, “Twins, smoking and mortality: a 12-year
+prospective study of smoking-discordant twin pairs”, <em>Soc. Sci.
+Med.</em> 29 (1989) 1083–1089.</li>
+<li>R. Doll, R. Peto, J. Boreham, I. Sutherland, “Mortality in relation
+to smoking: 50 years’ observations on male British doctors”,
+<em>BMJ</em> 328 (2004) 1519.</li>
+<li>U.S. Public Health Service, <em>Smoking and Health: Report of the
+Advisory Committee to the Surgeon General</em> (1964).</li>
+<li>R. N. Proctor, <em>Golden Holocaust: Origins of the Cigarette
+Catastrophe and the Case for Abolition</em>, University of California
+Press (2011); N. Oreskes, E. M. Conway, <em>Merchants of Doubt</em>
+(2010).</li>
+<li>J. Berkson, “Limitations of the application of fourfold table
+analysis to hospital data”, <em>Biometrics Bulletin</em> 2 (1946)
+47–53.</li>
+<li>A. Abadie, A. Diamond, J. Hainmueller, “Synthetic control methods
+for comparative case studies: estimating the effect of California’s
+tobacco control program”, <em>JASA</em> 105 (2010) 493–505. 자료는 CRAN
+<code>tidysynth</code> 패키지의 <code>smoking</code>.</li>
+<li>S. Shimizu, P. O. Hoyer, A. Hyvärinen, A. Kerminen, “A linear
+non-Gaussian acyclic model for causal discovery”, <em>JMLR</em> 7 (2006)
+2003–2030.</li>
+<li>S. Athey, M. Bayati, N. Doudchenko, G. Imbens, K. Khosravi, “Matrix
+completion methods for causal panel data models”, <em>JASA</em> 116
+(2021) 1716–1730.</li>
+<li>R. Mazumder, T. Hastie, R. Tibshirani, “Spectral regularization
+algorithms for learning large incomplete matrices”, <em>JMLR</em> 11
+(2010) 2287–2322.</li>
+<li>D. A. Freedman, “From association to causation: some remarks on the
+history of statistics”, <em>Statist. Sci.</em> 14 (1999) 243–258.</li>
+<li>M. F. Denissenko, A. Pao, M. Tang, G. P. Pfeifer, “Preferential
+formation of benzo[a]pyrene adducts at lung cancer mutational hotspots
+in P53”, <em>Science</em> 274 (1996) 430–432.</li>
+<li>D. A. Lawlor, K. Tilling, G. Davey Smith, “Triangulation in
+aetiological epidemiology”, <em>Int. J. Epidemiol.</em> 45 (2016)
+1866–1886.</li>
+<li>M. R. Munafò 외, “Association between genetic variants on chromosome
+15q25 locus and objective measures of tobacco exposure”, <em>JNCI</em>
+104 (2012) 740–748.</li>
+<li>J. Cornfield, “A method of estimating comparative rates from
+clinical data”, <em>JNCI</em> 11 (1951) 1269–1275.</li>
+<li>J. Cornfield, W. Haenszel, E. C. Hammond, A. M. Lilienfeld, M. B.
+Shimkin, E. L. Wynder, “Smoking and lung cancer: recent evidence and a
+discussion of some questions”, <em>JNCI</em> 22 (1959) 173–203. 2009년
+<em>IJE</em> 38권 5호에 재수록되고 Greenhouse, Zwahlen 등의 해설이
+실렸다.</li>
+<li>J. Cornfield, “Sequential trials, sequential analysis and the
+likelihood principle”, <em>Am. Statistician</em> 20 (1966) 18–23.</li>
+<li>J. B. Greenhouse, “On becoming a Bayesian: early correspondences
+between J. Cornfield and L. J. Savage”, <em>Stat. Med.</em> 31
+(2012).</li>
+<li>E. T. Jaynes, “Information theory and statistical mechanics”,
+<em>Phys. Rev.</em> 106 (1957) 620–630; <em>Probability Theory: The
+Logic of Science</em>, Cambridge (2003).</li>
+<li>P. Ding, T. J. VanderWeele, “Sensitivity analysis without
+assumptions”, <em>Epidemiology</em> 27 (2016); T. J. VanderWeele, P.
+Ding, “Introducing the E-value”, <em>Ann. Intern. Med.</em> (2017).</li>
+<li>C. Cinelli, C. Hazlett, “Making sense of sensitivity: extending
+omitted variable bias”, <em>JRSS B</em> 82 (2020) 39–67.</li>
+<li>S. Wright, “Correlation and causation”, <em>J. Agric. Res.</em> 20
+(1921) 557–585.</li>
+<li>D. Card, “Using geographic variation in college proximity to
+estimate the return to schooling” (1995).</li>
+<li>D. B. Rubin, “Bayesian inference for causal effects: the role of
+randomization”, <em>Ann. Statist.</em> 6 (1978) 34–58.</li>
+<li>C. Cheng, M. Hoekstra, “Does strengthening self-defense law deter
+crime or escalate violence? Evidence from expansions to castle
+doctrine”, <em>J. Human Resources</em> 48 (2013) 821–854.</li>
+<li>A. Goodman-Bacon, “Difference-in-differences with variation in
+treatment timing”, <em>J. Econometrics</em> 225 (2021) 254–277.</li>
+<li>R. LaLonde, “Evaluating the econometric evaluations of training
+programs with experimental data”, <em>AER</em> 76 (1986) 604–620.</li>
+<li>M. A. Hernán, J. M. Robins, <em>Causal Inference: What If</em>
+(NHEFS 자료).</li>
+</ul>
+<p><strong>추가 참고:</strong> <a
+href="https://bayes.wustl.edu/etj/articles/prior.pdf">Jaynes (1968),
+Prior Probabilities</a>; <a
+href="https://arxiv.org/abs/2110.09954">Florens·Simoni (2021),
+Revisiting Identification Concepts in Bayesian Analysis</a>; <a
+href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4820664/">Ding·VanderWeele
+(2016), Sensitivity Analysis Without Assumptions</a>.</p>
+</body>
+</html>
