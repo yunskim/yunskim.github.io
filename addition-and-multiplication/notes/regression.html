@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ko" xml:lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>회귀 실습 — 같은 설계행렬로 OLS에서 일반화선형모형까지</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" data-external="1" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400..700&amp;family=Noto+Serif+KR:wght@400..700&amp;display=swap">
+  <style>
+    /* Adapt the Tufte CSS layout to Pandoc's flat book markup. */
+    html {
+      --book-serif: "Noto Serif KR", "Noto Serif CJK KR", serif;
+      --book-sans: "Noto Sans KR", "Noto Sans CJK KR", sans-serif;
+      --reading-width: 42rem;
+      color: #111;
+      background: #fffff8;
+      color-scheme: light;
+      font-family: var(--book-serif);
+    }
+
+    body {
+      box-sizing: border-box;
+      max-width: 88rem;
+      padding: 3rem clamp(1.25rem, 10vw, 9rem) 5rem;
+      font-size: 1.0625rem;
+      line-height: 1.75;
+      word-break: keep-all;
+    }
+
+    body > :is(header, nav, p, ul, ol, dl, blockquote, pre, hr, h1, h2, h3, h4, h5, h6) {
+      max-width: var(--reading-width);
+    }
+
+    h1, h2, h3 {
+      font-family: var(--book-serif);
+    }
+
+    h4, h5, h6, table, figcaption {
+      font-family: var(--book-sans);
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      line-height: 1.35;
+    }
+
+    h3 {
+      font-size: 1.7rem;
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1;
+      margin-top: 2rem;
+      margin-bottom: 1.4rem;
+    }
+
+    #title-block-header {
+      margin-bottom: 3.5rem;
+      text-align: left;
+    }
+
+    #title-block-header h1 {
+      margin: 0;
+      font-size: clamp(2.3rem, 5vw, 3.7rem);
+      font-weight: 400;
+      letter-spacing: -0.035em;
+    }
+
+    a {
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.18em;
+    }
+
+    body > table {
+      max-width: 100%;
+      font-size: 0.9em;
+      line-height: 1.5;
+    }
+
+    body > figure {
+      max-width: var(--reading-width);
+      margin: 1.6rem 0;
+    }
+
+    figcaption {
+      margin-top: 0.6rem;
+      color: #555;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+
+    p:has(> math[display="block"]) {
+      overflow-x: auto;
+    }
+
+    @media screen and (min-width: 68rem) {
+      body > figure:has(> figcaption) {
+        display: grid;
+        grid-template-columns: minmax(0, var(--reading-width)) minmax(8rem, 14rem);
+        gap: 1.75rem;
+        max-width: 57.75rem;
+        align-items: start;
+      }
+
+      body > figure > figcaption {
+        margin-top: 0.2rem;
+      }
+    }
+
+    @media screen and (max-width: 48rem) {
+      body {
+        padding: 1.6rem 1.25rem 3rem;
+        font-size: 1rem;
+      }
+    }
+
+    @media print {
+      html {
+        background: #fff;
+      }
+
+      body {
+        max-width: none;
+        padding: 0;
+      }
+
+      body > :is(header, nav, p, ul, ol, dl, blockquote, pre, hr, figure, h1, h2, h3, h4, h5, h6) {
+        max-width: none;
+      }
+
+      body > figure {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">회귀 실습 — 같은 설계행렬로 OLS에서
+일반화선형모형까지</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#회귀-실습-같은-설계행렬로-ols에서-일반화선형모형까지"
+id="toc-회귀-실습-같은-설계행렬로-ols에서-일반화선형모형까지">회귀 실습
+— 같은 설계행렬로 OLS에서 일반화선형모형까지</a>
+<ul>
+<li><a href="#시간을-묻기-전에-평균확률횟수를-구분한다"
+id="toc-시간을-묻기-전에-평균확률횟수를-구분한다">1. 시간을 묻기 전에
+평균·확률·횟수를 구분한다</a></li>
+<li><a href="#자료와-분모를-먼저-고정한다"
+id="toc-자료와-분모를-먼저-고정한다">2. 자료와 분모를 먼저
+고정한다</a></li>
+<li><a href="#무엇을-보존하고-무엇을-바꿀까-같은-9개-열을-만든다"
+id="toc-무엇을-보존하고-무엇을-바꿀까-같은-9개-열을-만든다">3. 무엇을
+보존하고 무엇을 바꿀까 — 같은 9개 열을 만든다</a></li>
+<li><a href="#선형회귀-관측을-열공간에-사영한다"
+id="toc-선형회귀-관측을-열공간에-사영한다">4. 선형회귀 — 관측을 열공간에
+사영한다</a></li>
+<li><a href="#glm-사영의-거리를-현재-평균에-맞춰-다시-정한다"
+id="toc-glm-사영의-거리를-현재-평균에-맞춰-다시-정한다">5. GLM — 사영의
+거리를 현재 평균에 맞춰 다시 정한다</a></li>
+<li><a href="#무엇보다-나아야-하는가-같은-결과에서-기준과-비교한다"
+id="toc-무엇보다-나아야-하는가-같은-결과에서-기준과-비교한다">6.
+무엇보다 나아야 하는가 — 같은 결과에서 기준과 비교한다</a>
+<ul>
+<li><a href="#전체-의료비-선형회귀와-두-부분-모형"
+id="toc-전체-의료비-선형회귀와-두-부분-모형">전체 의료비: 선형회귀와 두
+부분 모형</a></li>
+<li><a href="#비용-발생-여부-로지스틱"
+id="toc-비용-발생-여부-로지스틱">비용 발생 여부: 로지스틱</a></li>
+<li><a href="#방문-횟수-포아송" id="toc-방문-횟수-포아송">방문 횟수:
+포아송</a></li>
+<li><a href="#이용자의-양의-비용-감마"
+id="toc-이용자의-양의-비용-감마">이용자의 양의 비용: 감마</a></li>
+</ul></li>
+<li><a href="#아직-무엇이-남았나-계수-표가-분석의-끝은-아니다"
+id="toc-아직-무엇이-남았나-계수-표가-분석의-끝은-아니다">7. 아직 무엇이
+남았나 — 계수 표가 분석의 끝은 아니다</a></li>
+<li><a href="#손으로-계산한-뒤-코드와-대조하기"
+id="toc-손으로-계산한-뒤-코드와-대조하기">8. 손으로 계산한 뒤 코드와
+대조하기</a></li>
+<li><a href="#정규오차를-가정한-뒤의-전체-점검과-분산분석"
+id="toc-정규오차를-가정한-뒤의-전체-점검과-분산분석">정규오차를 가정한
+뒤의 전체 점검과 분산분석</a></li>
+<li><a href="#참고-자료" id="toc-참고-자료">참고 자료</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="회귀-실습-같은-설계행렬로-ols에서-일반화선형모형까지">회귀 실습
+— 같은 설계행렬로 OLS에서 일반화선형모형까지</h1>
+<p>본문 128–129장에서 이어진다. <strong>선형대수가 입력
+조립·추정·불확실성·검증에서 실제로 무엇을 하는지</strong> 같은 자료로
+따라간다. 계산 결과만 코드에 남기지 않고 각 단계의 질문과 해석을 이
+노트에 적는다. <span>재현 코드</span>는 설명의 수치를 확인하는 보조
+자료다.</p>
+<h2 id="시간을-묻기-전에-평균확률횟수를-구분한다">1. 시간을 묻기 전에
+평균·확률·횟수를 구분한다</h2>
+<p>생존분석은 사건까지의 시간과 검열을 다룬다. 하지만 다음 해 평균
+의료비, 비용 발생 여부, 방문 횟수는 서로 다른 결과다. 이들을 모두
+위험률이나 하나의 직선으로 표현할 이유는 없다.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>알고 싶은 것</th>
+<th>결과 변수</th>
+<th>모형</th>
+<th>선형예측자가 나타내는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>다음 해 전체 의료비</td>
+<td>0을 포함한 연간 금액</td>
+<td>가중 선형회귀</td>
+<td>평균 금액</td>
+</tr>
+<tr>
+<td>의료비가 발생하는가</td>
+<td>금액이 양수인지의 지시변수</td>
+<td>로지스틱</td>
+<td>로그 오즈</td>
+</tr>
+<tr>
+<td>몇 번 방문하는가</td>
+<td>office-based 제공자 방문 횟수</td>
+<td>포아송·로그</td>
+<td>로그 평균 횟수</td>
+</tr>
+<tr>
+<td>이용자의 비용은 얼마인가</td>
+<td>양의 연간 금액만</td>
+<td>감마·로그</td>
+<td>양의 비용의 로그 평균</td>
+</tr>
+<tr>
+<td>0과 양의 비용을 함께 예측</td>
+<td>위의 두 결과를 결합</td>
+<td>로지스틱 × 감마의 두 부분 모형</td>
+<td>발생 확률 × 이용자 평균</td>
+</tr>
+</tbody>
+</table>
+<p>방문 횟수는 입원·응급실 등 모든 의료 이용 횟수의 합이 아니다. 결과
+정의를 바꾸면 다른 문제를 푸는 것이다. 두 부분 모형의 조건부 감마 계수도
+전체 인구 비용 계수와 같지 않다.</p>
+<h2 id="자료와-분모를-먼저-고정한다">2. 자료와 분모를 먼저 고정한다</h2>
+<p>자료는 AHRQ <strong>MEPS HC-257, Panel 28, 2023–2024 종단 공개
+자료</strong>다. <a
+href="https://meps.ahrq.gov/mepsweb/data_stats/download_data/pufs/h257/h257doc.shtml">공식
+문서</a>를 따른다. 1차 연도 나이 18–64세, 1차 연도 중 민간보험 경험
+있음, 양의 종단 가중치, 유효한 성별·질병 응답·2차 연도 비용을 선택한다.
+질병 응답이 불명확한 사람을 자동으로 무병으로 바꾸지 않는다.</p>
+<p>전체 파일 8,872명에서 나이·보험 등 조건에 맞는 3,191명 중 질병 응답
+2명을 제외해 <strong>3,189명</strong>이다. 해당 표본의 방문 횟수도
+유효하다. 이는 미국 전체 가입자나 고용주의 단체보험 자료와 동일하지
+않다. 비용은 여러 지급원을 포함한 2024년 명목 총의료비이며 민간 보험자의
+보험금만이 아니다.</p>
+<p>학습은 2,579명, 비교용 보류 표본은 610명이다. 동일 가구 DUID는
+SHA-256의 고정된 규칙으로 같은 쪽에 둔다. 양의 비용은 학습 2,242명, 보류
+539명이다. 기준 모형의 평균도 학습 표본에서 계산한다.</p>
+<p>이 분할은 기존 단체건강 실습에서 이미 사용했다. 이번 비교는 새로운
+독립 확증 검증이 아니며, 이 결과를 보고 계속 모형을 고르면 추가 자료나
+선택을 반영한 평가가 필요하다. 예측을 실무에 쓰려면 시점·기관·가입
+구조가 실제 용도와 맞는 자료로 검증해야 한다(129E장).</p>
+<p>조사 가중치 LONGWT는 대표성을 위한 것이다. 이 노트는 가중 예측 점수와
+계수의 <strong>점추정</strong>을 보고한다. 복합표본 추론에서는
+VARSTR·VARPSU와 종단 설계를 반영해야 한다. 단순
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msup><mi>X</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>W</mi><mi>X</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">(X^{\mathsf T}WX)^{-1}</annotation></semantics></math>을
+조사 설계 신뢰구간으로 제시하지 않는다.</p>
+<h2 id="무엇을-보존하고-무엇을-바꿀까-같은-9개-열을-만든다">3. 무엇을
+보존하고 무엇을 바꿀까 — 같은 9개 열을 만든다</h2>
+<p>설계행렬의 열은 절편,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mtext mathvariant="normal">나이</mtext><mo>−</mo><mn>40</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>10</mn></mrow><annotation encoding="application/x-tex">a=(\text{나이}-40)/10</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>a</mi><mn>2</mn></msup><annotation encoding="application/x-tex">a^2</annotation></semantics></math>,
+여성 지시변수, 당뇨·고혈압·관상동맥질환·천식·암 이력의 다섯 지시변수다.
+행은 사람이고 열은 예측에 쓰는 기저 함수다. 학습 행렬의 크기는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2579</mn><mo>×</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">2579\times9</annotation></semantics></math>다.</p>
+<p>이 구성의 <strong>선형대수 역할</strong>은 설명변수들의 효과를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>=</mo><mi>X</mi><mi>β</mi></mrow><annotation encoding="application/x-tex">\eta=X\beta</annotation></semantics></math>로
+조립하는 것이다. 나이 제곱을 넣어도 계수에는 선형이다. 네 모형에서 열을
+고정하므로 결과의 분포·연결을 바꾼 차이를 읽을 수 있다. 다만 로지스틱과
+감마의 반응·적합 대상이 달라 하나의 같은 우도를 비교하는 것은
+아니다.</p>
+<p>조사 가중치의 평균을 1로 맞추어 수치 척도를 정한다. 상수배는 여기의
+비벌점 계수 추정점을 바꾸지 않는다. 그러나 공분산·유효 표본 수·우도 기반
+지표의 해석까지 같게 만드는 조작은 아니다.</p>
+<h2 id="선형회귀-관측을-열공간에-사영한다">4. 선형회귀 — 관측을 열공간에
+사영한다</h2>
+<p>양의 제곱근 가중치로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>w</mi></msub><mo>=</mo><msup><mi>W</mi><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msup><mi>X</mi></mrow><annotation encoding="application/x-tex">X_w=W^{1/2}X</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>w</mi></msub><mo>=</mo><msup><mi>W</mi><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msup><mi>y</mi></mrow><annotation encoding="application/x-tex">y_w=W^{1/2}y</annotation></semantics></math>를
+만든 뒤
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mi>β</mi></msub><mo stretchy="false" form="postfix">∥</mo><msub><mi>y</mi><mi>w</mi></msub><mo>−</mo><msub><mi>X</mi><mi>w</mi></msub><mi>β</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\min_\beta\|y_w-X_w\beta\|^2</annotation></semantics></math>를
+푼다. 직접 역행렬을 만들지 않고 SVD 최소제곱을 사용한다. QR의 삼각
+연립방정식으로도 풀어 계수가 일치하는지 검산한다.</p>
+<p>학습
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mi>w</mi></msub><annotation encoding="application/x-tex">X_w</annotation></semantics></math>의
+랭크는 9, 조건수는 약 22.25다. 이 표현에서 계수는 유일하며 수치 문제의
+한 지표를 확인한 것이다. 병력의 충분한 측정, 인과 식별, 예측 성능을 이
+숫자가 보장하지는 않는다.</p>
+<p>당뇨의 선형회귀 계수 약 8,950.58달러는 다른 열을 고정했을 때의 모형상
+<strong>연간 평균 차이</strong>다. 가중 표본에서 관측한 연관이며 치료로
+당뇨를 제거할 때의 절감액으로 읽지 않는다.</p>
+<h2 id="glm-사영의-거리를-현재-평균에-맞춰-다시-정한다">5. GLM — 사영의
+거리를 현재 평균에 맞춰 다시 정한다</h2>
+<p>로지스틱은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>=</mo><mrow><mi mathvariant="normal">expit</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mi>β</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mu=\operatorname{expit}(X\beta)</annotation></semantics></math>,
+포아송과 감마·로그는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>=</mo><mrow><mi mathvariant="normal">exp</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mi>β</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mu=\exp(X\beta)</annotation></semantics></math>다.
+IRLS는 현재
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math>에서
+작업 반응
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>와
+가중치 <span class="math inline">$W_{\rm IRLS}$</span>를 만들고, 그 가중
+최소제곱을 QR·SVD로 반복한다.</p>
+<p>이 노트에서는 <strong>조사 가중치 × IRLS 곡률 가중치</strong>를 적합
+목적함수에 사용한다. 조사 가중치, 분포의 분산 함수, 방문 횟수의 노출량은
+서로 다른 개념이다. 여기서는 연간 횟수의 모형으로 모든 행에 같은 기간
+단위를 쓰므로 별도 기간 오프셋을 넣지 않았다. 이 단순화가 개인별
+관찰·생존·가입 노출이 서로 같음을 입증하지는 않는다. 정확한 노출이
+필요한 용도라면 그 자료를 추가하고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><msub><mi>e</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\log e_i</annotation></semantics></math>를
+오프셋으로 사용해야 한다.</p>
+<p>실제 IRLS는 로지스틱 6회, 포아송 5회, 감마 11회에서 score 기준으로
+종료했다. 단순 종료 메시지 대신 목적함수의 감소, 랭크, score를 확인한다.
+합성 자료에서는 직접 우도 최적화와도 비교했다. 이것은 계산 검증이지 분포
+적합성의 확인이 아니다.</p>
+<p><strong>학습 표본의 계수.</strong> 선형회귀는 달러, 나머지는 각 연결
+척도의 계수다. 감마는 양의 비용 관측만 적합한다.</p>
+<table>
+<thead>
+<tr>
+<th>열</th>
+<th style="text-align: right;">OLS</th>
+<th style="text-align: right;">로짓</th>
+<th style="text-align: right;">포아송·로그</th>
+<th style="text-align: right;">감마·로그</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>절편</td>
+<td style="text-align: right;">3985.102</td>
+<td style="text-align: right;">1.146440</td>
+<td style="text-align: right;">1.395123</td>
+<td style="text-align: right;">8.607999</td>
+</tr>
+<tr>
+<td>중심화 나이/10</td>
+<td style="text-align: right;">1369.845</td>
+<td style="text-align: right;">0.281816</td>
+<td style="text-align: right;">0.097925</td>
+<td style="text-align: right;">0.147531</td>
+</tr>
+<tr>
+<td>위 나이 변수의 제곱</td>
+<td style="text-align: right;">533.000</td>
+<td style="text-align: right;">0.045194</td>
+<td style="text-align: right;">0.033289</td>
+<td style="text-align: right;">0.043757</td>
+</tr>
+<tr>
+<td>여성</td>
+<td style="text-align: right;">2529.039</td>
+<td style="text-align: right;">0.776819</td>
+<td style="text-align: right;">0.613627</td>
+<td style="text-align: right;">0.390137</td>
+</tr>
+<tr>
+<td>당뇨</td>
+<td style="text-align: right;">8950.575</td>
+<td style="text-align: right;">0.130430</td>
+<td style="text-align: right;">0.138447</td>
+<td style="text-align: right;">0.663938</td>
+</tr>
+<tr>
+<td>고혈압</td>
+<td style="text-align: right;">2141.001</td>
+<td style="text-align: right;">0.872552</td>
+<td style="text-align: right;">0.097724</td>
+<td style="text-align: right;">0.174970</td>
+</tr>
+<tr>
+<td>관상동맥질환</td>
+<td style="text-align: right;">11439.755</td>
+<td style="text-align: right;">1.593733</td>
+<td style="text-align: right;">0.252347</td>
+<td style="text-align: right;">0.542332</td>
+</tr>
+<tr>
+<td>천식</td>
+<td style="text-align: right;">1179.772</td>
+<td style="text-align: right;">0.395466</td>
+<td style="text-align: right;">0.270760</td>
+<td style="text-align: right;">0.029614</td>
+</tr>
+<tr>
+<td>암 이력</td>
+<td style="text-align: right;">5209.363</td>
+<td style="text-align: right;">0.861246</td>
+<td style="text-align: right;">0.416063</td>
+<td style="text-align: right;">0.413147</td>
+</tr>
+</tbody>
+</table>
+<p>같은 당뇨 열을 보아도 질문이 다르다. 로짓 0.130430은 <strong>이용
+오즈비</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mn>0.130430</mn></msup><annotation encoding="application/x-tex">e^{0.130430}</annotation></semantics></math>,
+포아송 0.138447은 <strong>방문 평균비</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mn>0.138447</mn></msup><annotation encoding="application/x-tex">e^{0.138447}</annotation></semantics></math>,
+감마 0.663938은 <strong>이용자 비용 평균비</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mn>0.663938</mn></msup><annotation encoding="application/x-tex">e^{0.663938}</annotation></semantics></math>로
+읽는다. 이 숫자들은 표준오차 없는 점추정이므로 특정 요인이
+’유의하다/영향이 없다’는 판정을 내리지 않는다.</p>
+<p>다른 공변량을 고정한 여성 대비에도 같은 구별이 필요하다. 나이는
+제곱항이 있으므로 10세 증가의 로그 평균 차이는 포아송에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.097925</mn><mo>+</mo><mn>0.033289</mn><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>a</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">0.097925+0.033289(2a+1)</annotation></semantics></math>이다.
+나이의 계수 하나만 지수화해서 모든 나이에 같은 비율을 적용하지
+않는다.</p>
+<h2 id="무엇보다-나아야-하는가-같은-결과에서-기준과-비교한다">6.
+무엇보다 나아야 하는가 — 같은 결과에서 기준과 비교한다</h2>
+<h3 id="전체-의료비-선형회귀와-두-부분-모형">전체 의료비: 선형회귀와 두
+부분 모형</h3>
+<p>보류 610명에 조사 가중치를 적용했다. 상수 기준은 학습 평균을 모든
+사람에게 예측한다. 실제/기대(A/E)는 보류 표본의 가중 총관측액을 가중
+총예측액으로 나눈 값이다.</p>
+<table>
+<thead>
+<tr>
+<th>전체 비용 모형</th>
+<th style="text-align: right;">MAE, 달러</th>
+<th style="text-align: right;">RMSE, 달러</th>
+<th style="text-align: right;">보류
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>R</mi><mn>2</mn></msup><annotation encoding="application/x-tex">R^2</annotation></semantics></math></th>
+<th style="text-align: right;">A/E</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>학습 평균 상수</td>
+<td style="text-align: right;">9360.29</td>
+<td style="text-align: right;">20539.59</td>
+<td style="text-align: right;">−0.00037</td>
+<td style="text-align: right;">0.95126</td>
+</tr>
+<tr>
+<td>가중 선형회귀</td>
+<td style="text-align: right;">8731.53</td>
+<td style="text-align: right;">20198.94</td>
+<td style="text-align: right;">0.03254</td>
+<td style="text-align: right;">0.96109</td>
+</tr>
+<tr>
+<td>로지스틱 × 감마 두 부분</td>
+<td style="text-align: right;">8822.70</td>
+<td style="text-align: right;">20322.92</td>
+<td style="text-align: right;">0.02062</td>
+<td style="text-align: right;">0.95613</td>
+</tr>
+</tbody>
+</table>
+<p>이번 분할에서는 선형회귀의 MAE·RMSE가 더 작다. 두 부분 모형이 0과
+양수의 구조를 명시한다고 모든 손실에서 우월해지는 것은 아니다.
+선형회귀의 음수 예측 비율은 이번 보류 표본에서 0이었다. 이는 다른
+입력에서도 양수임을 보장하지 않는다.</p>
+<p>보류
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>R</mi><mn>2</mn></msup><annotation encoding="application/x-tex">R^2</annotation></semantics></math>의
+분모는 보류 표본 자체 평균 주위의 변동이다. 학습 평균 상수의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>R</mi><mn>2</mn></msup><annotation encoding="application/x-tex">R^2</annotation></semantics></math>가
+정확히 0일 필요가 없으며 새 자료에서 음수가 될 수도 있다. 이 표는 한
+분할의 점수다. 차이의 불확실성·집단별 편향·총액 꼬리를 확인하기 전에는
+실무 채택 결론을 내리지 않는다.</p>
+<h3 id="비용-발생-여부-로지스틱">비용 발생 여부: 로지스틱</h3>
+<p>Brier 점수는 확률의 제곱오차, 로그손실은 관측 결과에 준 확률의 음의
+로그다. 낮을수록 좋다.</p>
+<table>
+<thead>
+<tr>
+<th>모형</th>
+<th style="text-align: right;">Brier</th>
+<th style="text-align: right;">로그손실</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>학습 발생비율 상수</td>
+<td style="text-align: right;">0.11064</td>
+<td style="text-align: right;">0.38060</td>
+</tr>
+<tr>
+<td>로지스틱</td>
+<td style="text-align: right;">0.10541</td>
+<td style="text-align: right;">0.35718</td>
+</tr>
+</tbody>
+</table>
+<p>두 점수는 개선되지만, 확률 구간·질병·나이별 보정까지 확인한 것은
+아니다. AUC 같은 순위 지표와 확률의 정확성도 구분한다.</p>
+<h3 id="방문-횟수-포아송">방문 횟수: 포아송</h3>
+<p>포아송 deviance를 관측별로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo stretchy="false" form="prefix">{</mo><mi>y</mi><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mi>/</mi><mi>μ</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo>−</mo><mi>μ</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">2\{y\log(y/\mu)-(y-\mu)\}</annotation></semantics></math>로
+계산하고 조사 가중 평균을 낸다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">y=0</annotation></semantics></math>의
+로그 항은 극한값 0으로 처리한다. 평균 횟수의 상수 기준과 비교한다.</p>
+<table>
+<thead>
+<tr>
+<th>모형</th>
+<th style="text-align: right;">평균 deviance</th>
+<th style="text-align: right;">A/E</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>학습 평균 횟수 상수</td>
+<td style="text-align: right;">15.01716</td>
+<td style="text-align: right;">1.06868</td>
+</tr>
+<tr>
+<td>포아송·로그</td>
+<td style="text-align: right;">13.89231</td>
+<td style="text-align: right;">1.07960</td>
+</tr>
+</tbody>
+</table>
+<p>deviance는 좋아졌지만 총횟수 A/E는 오히려 기준에서 더 멀어졌다. 한
+지표의 개선을 모든 목적의 개선으로 읽지 않는다.</p>
+<p>학습 표본의 정규화 조사 가중 Pearson 잔차제곱합을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">n-p</annotation></semantics></math>로
+나눈 값은 <strong>21.85</strong>다. 독립·단순 포아송의 분산 가정으로
+남는 변동을 설명하기 어렵다는 강한 점검 신호다. 조사 설계가 있으므로
+이를 정식 카이제곱 검정으로 쓰지 않는다. 평균 구조, 집락 상관, 노출
+차이, 드문 고빈도 이용자를 살피고 준포아송·음이항 등의 대안을 검토해야
+한다. 평균을 맞추는 포아송 준우도와 포아송 분포 전체가 맞는다는 주장은
+다르다.</p>
+<h3 id="이용자의-양의-비용-감마">이용자의 양의 비용: 감마</h3>
+<p>보류 표본 중 양의 비용 539명에만 감마 deviance
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo stretchy="false" form="prefix">{</mo><mi>y</mi><mi>/</mi><mi>μ</mi><mo>−</mo><mn>1</mn><mo>−</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mi>/</mi><mi>μ</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">2\{y/\mu-1-\log(y/\mu)\}</annotation></semantics></math>의
+조사 가중 평균을 계산했다. 기준도 학습 양의 비용 평균이다.</p>
+<table>
+<thead>
+<tr>
+<th>모형</th>
+<th style="text-align: right;">평균 감마 deviance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>학습 양의 비용 평균 상수</td>
+<td style="text-align: right;">2.47863</td>
+</tr>
+<tr>
+<td>감마·로그</td>
+<td style="text-align: right;">2.32610</td>
+</tr>
+</tbody>
+</table>
+<p>이 개선은 이용자 비용을 대상으로 한다. 감마 모형 하나의 점수와 전체
+610명 의료비 RMSE를 직접 비교하지 않는다. 분산비례 가정과 꼬리·집단별
+잔차를 추가로 점검해야 한다.</p>
+<h2 id="아직-무엇이-남았나-계수-표가-분석의-끝은-아니다">7. 아직 무엇이
+남았나 — 계수 표가 분석의 끝은 아니다</h2>
+<p>현재 결과는 같은 입력에서 여러 평균 구조를 계산하고 목적별 점수를
+비교한 <strong>학습용 예측 분석</strong>이다. 운영 적합성은 아래 순서로
+더 확인해야 한다.</p>
+<ol type="1">
+<li>가입·생존·관찰 기간과 지급액 정의가 실제 용도에 맞는지
+확인한다.</li>
+<li>같은 목적의 후보를 학습·선택 자료에서 비교한다. 표준화·변수 선택은
+그 안에서 수행한다.</li>
+<li>설계 기반·집락 기반 불확실성을 관심 대비와 성능 차이까지 전파한다.
+여기에는 조사 설계의 PSU·층과 분석 도메인 처리가 필요하다.</li>
+<li>잔차·확률 보정·하위집단·고액/고빈도 꼬리를 조사한다.</li>
+<li>실제 배포 대상·시점의 새 자료에서 검증하고 최소 실질 개선과 비용을
+비교한다.</li>
+<li>관측 질병을 바꿔 예측을 계산하는 표준화와 실제 개입 효과를
+구분한다.</li>
+</ol>
+<p>최소제곱과 IRLS를 풀었다는 것은 129E.4의 계산 점검이다. 모형의 채택은
+129E 전체 절차를 통과해야 한다. 선형대수는 어느 방향의 정보가 있는지와
+계산이 무엇을 했는지를 명확하게 해 주지만, 측정·표집·임상·계리 지식을
+대신하지 않는다.</p>
+<h2 id="손으로-계산한-뒤-코드와-대조하기">8. 손으로 계산한 뒤 코드와
+대조하기</h2>
+<p>본문 128.1절의 세 점 직선, 129.8절의 20명씩 두 집단 로지스틱,
+100가입자년씩 두 집단 포아송을 먼저 계산한다. 코드의 작은 예 검사는 이
+결과와 일치하는지 확인한다. 별도의 합성 자료에서는 IRLS와 직접 우도
+최적화가 같은 계수에 도달하는지도 비교한다.</p>
+<p>저장소 루트에서 실행한다.</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> examples/regression.py <span class="at">--data</span> /path/to/h257.dta</span></code></pre></div>
+<p>자료 경로를 생략하면 기존 MEPS 읽기 함수가 공식 Stata 파일을 임시
+캐시에 내려받고 체크섬을 확인한다. 원자료는 저장소에 포함하지 않는다.
+같은 표본과 가구 분할·가중치·설계행렬을 재현해야 표의 수치를 비교할 수
+있다.</p>
+<h2 id="정규오차를-가정한-뒤의-전체-점검과-분산분석">정규오차를 가정한
+뒤의 전체 점검과 분산분석</h2>
+<p><a href="normal-validation.html">정규오차 전체 검증</a>은 실제
+제동거리 자료에서
+목적·분할·계산·평균·분산·독립성·꼬리·영향·사전/사후예측·시험 예측구간을
+순서대로 확인하고 빈도주의와 베이지안을 비교한다. <a
+href="anova.html">분산분석</a>은 집단 평균으로 한 번 분석을 끝낸 뒤 같은
+자료를 지시변수 회귀로 다시 풀고, Welch·요인·ANCOVA·반복측정의 실제
+사례로 확장한다. <a href="chi-square.html">카이제곱 해설</a>은
+제곱합·기대 도수·자유도·우도비를 구분한다.</p>
+<h2 id="참고-자료">참고 자료</h2>
+<ul>
+<li><a
+href="https://meps.ahrq.gov/mepsweb/data_stats/download_data/pufs/h257/h257doc.shtml">AHRQ,
+MEPS HC-257 공식 문서</a>: 변수·연도·종단 가중치와 설계 변수.</li>
+<li><a
+href="https://www.itl.nist.gov/div898/handbook/pmd/section1/pmd141.htm">NIST,
+Linear Least Squares Regression</a>: 계수에 대한 선형성, 최소제곱의
+필요와 해석.</li>
+<li><a href="https://doi.org/10.2307/2344614">Nelder·Wedderburn (1972),
+Generalized Linear Models</a>: 분포별 회귀를 공통 계산 틀로 묶은
+원논문.</li>
+<li>McCullagh·Nelder, <a
+href="https://www.routledge.com/Generalized-Linear-Models/McCullagh/p/book/9780203753736"><em>Generalized
+Linear Models</em>, 2판(1989)</a>.</li>
+<li>Dobson·Barnett, <a
+href="https://www.routledge.com/link/link/p/book/9781138741515"><em>An
+Introduction to Generalized Linear Models</em>, 4판(2018)</a>.</li>
+<li><a href="https://www.statsmodels.org/stable/glm.html">statsmodels
+공식 GLM 문서</a>: 분포·연결·분산 함수와 IRLS 구현의 대조.</li>
+</ul>
+</body>
+</html>
