@@ -1,0 +1,1938 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ko" xml:lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>제8편 선형대수에서 미분형식으로</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" data-external="1" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400..700&amp;family=Noto+Serif+KR:wght@400..700&amp;display=swap">
+  <style>
+    /* Adapt the Tufte CSS layout to Pandoc's flat book markup. */
+    html {
+      --book-serif: "Noto Serif KR", "Noto Serif CJK KR", serif;
+      --book-sans: "Noto Sans KR", "Noto Sans CJK KR", sans-serif;
+      --reading-width: 42rem;
+      color: #111;
+      background: #fffff8;
+      color-scheme: light;
+      font-family: var(--book-serif);
+    }
+
+    body {
+      box-sizing: border-box;
+      max-width: 88rem;
+      padding: 3rem clamp(1.25rem, 10vw, 9rem) 5rem;
+      font-size: 1.0625rem;
+      line-height: 1.75;
+      word-break: keep-all;
+    }
+
+    body > :is(header, nav, p, ul, ol, dl, blockquote, pre, hr, h1, h2, h3, h4, h5, h6) {
+      max-width: var(--reading-width);
+    }
+
+    h1, h2, h3, h4, h5 {
+      font-family: var(--book-serif);
+    }
+
+    h6, table, figcaption {
+      font-family: var(--book-sans);
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      line-height: 1.35;
+    }
+
+    h1 {
+      font-weight: 400;
+      margin-top: 4rem;
+      margin-bottom: 1.5rem;
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      font-style: italic;
+      font-weight: 400;
+      margin-top: 2.1rem;
+      margin-bottom: 1.4rem;
+    }
+
+    h3 {
+      font-size: 1.7rem;
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1;
+      margin-top: 2rem;
+      margin-bottom: 1.4rem;
+    }
+
+    #title-block-header {
+      margin-bottom: 3.5rem;
+      text-align: left;
+    }
+
+    #title-block-header h1 {
+      margin: 0;
+      font-size: clamp(2.3rem, 5vw, 3.7rem);
+      font-weight: 400;
+      letter-spacing: -0.035em;
+    }
+
+    a:any-link {
+      color: inherit;
+      font-style: italic;
+      text-decoration-line: underline;
+      text-decoration-skip-ink: auto;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.18em;
+    }
+
+    a:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 0.15em;
+    }
+
+    body > hr {
+      width: min(100%, var(--reading-width));
+      margin: 1em 0;
+      border: 0;
+      border-top: 1px solid #ccc;
+    }
+
+    body > table {
+      max-width: 100%;
+      font-size: 0.9em;
+      line-height: 1.5;
+    }
+
+    body > figure {
+      max-width: var(--reading-width);
+      margin: 1.6rem 0;
+    }
+
+    figcaption {
+      margin-top: 0.6rem;
+      color: #555;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+
+    .fullwidth > figure {
+      max-width: 62rem;
+      margin: 1.6rem 0;
+    }
+
+    .fullwidth img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .margin-toggle {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+    }
+
+    .margin-toggle + label {
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 0.15em;
+    }
+
+    .margin-toggle:focus-visible + label {
+      outline: 2px solid currentColor;
+      outline-offset: 0.15em;
+    }
+
+    .sidenote-number,
+    .sidenote > sup {
+      font-size: 0.75em;
+      vertical-align: super;
+      line-height: 0;
+    }
+
+    .sidenote,
+    .marginnote {
+      display: none;
+      color: #555;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+
+    .margin-toggle:checked + label + :is(.sidenote, .marginnote) {
+      display: block;
+      margin: 0.5rem 0;
+    }
+
+    @media screen and (min-width: 68rem) {
+      p:has(> .margin-toggle) {
+        position: relative;
+      }
+
+      p > :is(.sidenote, .marginnote),
+      p > .margin-toggle:checked + label + :is(.sidenote, .marginnote) {
+        display: block;
+        position: absolute;
+        top: 0;
+        left: calc(100% + 1.75rem);
+        width: min(14rem, calc(80vw - 44rem));
+        margin: 0;
+      }
+
+      .margin-toggle,
+      .margin-toggle + label:not(.sidenote-number) {
+        display: none;
+      }
+
+      .margin-toggle + .sidenote-number {
+        cursor: auto;
+        text-decoration: none;
+      }
+    }
+
+    p:has(> math[display="block"]) {
+      overflow-x: auto;
+    }
+
+    @media screen and (min-width: 68rem) {
+      body > figure:has(> figcaption) {
+        display: grid;
+        grid-template-columns: minmax(0, var(--reading-width)) minmax(8rem, 14rem);
+        gap: 1.75rem;
+        max-width: 57.75rem;
+        align-items: start;
+      }
+
+      body > figure > figcaption {
+        margin-top: 0.2rem;
+      }
+    }
+
+    @media screen and (max-width: 48rem) {
+      body {
+        padding: 1.6rem 1.25rem 3rem;
+        font-size: 1rem;
+      }
+    }
+
+    @media print {
+      html {
+        background: #fff;
+      }
+
+      body {
+        max-width: none;
+        padding: 0;
+      }
+
+      body > :is(header, nav, p, ul, ol, dl, blockquote, pre, hr, figure, h1, h2, h3, h4, h5, h6) {
+        max-width: none;
+      }
+
+      .margin-toggle,
+      .margin-toggle + label {
+        display: none;
+      }
+
+      .sidenote,
+      .marginnote {
+        display: block;
+      }
+
+      body > figure,
+      .fullwidth > figure {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">제8편 선형대수에서 미분형식으로</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#제8편-선형대수에서-미분형식으로"
+id="toc-제8편-선형대수에서-미분형식으로">제8편 선형대수에서
+미분형식으로</a>
+<ul>
+<li><a href="#제18부-외대수와-미분형식"
+id="toc-제18부-외대수와-미분형식">제18부 외대수와 미분형식</a>
+<ul>
+<li><a href="#장-쐐기곱과-외대수-wedge-product-and-exterior-algebra"
+id="toc-장-쐐기곱과-외대수-wedge-product-and-exterior-algebra">141장
+쐐기곱과 외대수 (Wedge Product and Exterior Algebra)</a></li>
+<li><a
+href="#장-방향부피와-유한차원-hodge-star-orientation-volume-and-hodge-star"
+id="toc-장-방향부피와-유한차원-hodge-star-orientation-volume-and-hodge-star">142장
+방향·부피와 유한차원 Hodge star (Orientation, Volume and Hodge
+Star)</a></li>
+<li><a href="#장-다양체와-국소-좌표-manifolds-and-local-coordinates"
+id="toc-장-다양체와-국소-좌표-manifolds-and-local-coordinates">143장
+다양체와 국소 좌표 (Manifolds and Local Coordinates)</a></li>
+<li><a href="#장-접공간과-여접공간-tangent-and-cotangent-spaces"
+id="toc-장-접공간과-여접공간-tangent-and-cotangent-spaces">144장
+접공간과 여접공간 (Tangent and Cotangent Spaces)</a></li>
+<li><a
+href="#장-벡터장계량미분형식-vector-fields-metrics-and-differential-forms"
+id="toc-장-벡터장계량미분형식-vector-fields-metrics-and-differential-forms">145장
+벡터장·계량·미분형식 (Vector Fields, Metrics and Differential
+Forms)</a></li>
+<li><a href="#장-pullback과-외미분-pullback-and-exterior-derivative"
+id="toc-장-pullback과-외미분-pullback-and-exterior-derivative">146장
+Pullback과 외미분 (Pullback and Exterior Derivative)</a></li>
+<li><a
+href="#장-미분형식의-적분과-국소-적분의-접합-integration-of-differential-forms"
+id="toc-장-미분형식의-적분과-국소-적분의-접합-integration-of-differential-forms">147장
+미분형식의 적분과 국소 적분의 접합 (Integration of Differential
+Forms)</a></li>
+<li><a href="#장-일반화된-stokes-정리-generalized-stokes-theorem"
+id="toc-장-일반화된-stokes-정리-generalized-stokes-theorem">148장
+일반화된 Stokes 정리 (Generalized Stokes Theorem)</a></li>
+<li><a
+href="#장-벡터미적분과-closedexact-형식-vector-calculus-closed-and-exact-forms"
+id="toc-장-벡터미적분과-closedexact-형식-vector-calculus-closed-and-exact-forms">149장
+벡터미적분과 Closed·Exact 형식 (Vector Calculus, Closed and Exact
+Forms)</a></li>
+<li><a
+href="#a장-1-형식의-핵으로-보는-엽층과-접촉구조-foliations-and-contact-structures"
+id="toc-a장-1-형식의-핵으로-보는-엽층과-접촉구조-foliations-and-contact-structures">149A장
+1-형식의 핵으로 보는 엽층과 접촉구조 (Foliations and Contact
+Structures)</a></li>
+<li><a
+href="#b장-닫힌-형식-코호몰로지와-감김수-closed-forms-cohomology-and-winding-number"
+id="toc-b장-닫힌-형식-코호몰로지와-감김수-closed-forms-cohomology-and-winding-number">149B장
+닫힌 형식, 코호몰로지와 감김수 (Closed Forms, Cohomology and Winding
+Number)</a></li>
+</ul></li>
+</ul></li>
+</ul>
+</nav>
+<p><a href="../volumes/07.html">이전 편</a> · <a
+href="../index.html">전체 목차</a> · <a href="../volumes/09.html">다음
+편</a></p>
+<h1 id="제8편-선형대수에서-미분형식으로">제8편 선형대수에서
+미분형식으로</h1>
+<h2 id="제18부-외대수와-미분형식">제18부 외대수와 미분형식</h2>
+<p><strong>핵심 질문:</strong> 각 점의 선형대수적 측정을 공간 전체의
+미분과 적분으로 연결할 수 있는가?</p>
+<p>굽은 표면을 통과하는 흐름의 양을 재고 싶다. 표면을 여러 좌표로 그리면
+식은 달라지고, 방향을 뒤집으면 흐름의 부호도 바뀐다. 미분형식에 방향이
+있는 작은 조각을 넣어 값을 얻고, 좌표가 겹쳐도 한 번만 더하는 법을
+정하면 표면 전체와 그 경계를 연결할 수 있다.</p>
+<p><a href="#xref-147">147장</a>은 <strong>한 좌표계의 적분을 먼저
+설명하고, 여러 좌표계의 계산을 단위분할로 연결</strong>합니다.
+단위분할의 존재 증명은 심화로 두지만, 그것이 무슨 일을 하는지는 본문에서
+설명합니다.</p>
+<p>현재 관심사인 미분형식에 접근할 때는 <a href="#xref-145">145</a>–<a
+href="#xref-146">146장</a>의 유클리드 공간 예제를 먼저 읽을 수 있습니다.
+일반 다양체의 정의와 전역 적분은 이후에 확장합니다.</p>
+<p>쌍대공간과 교대 다중선형형식에서 미분형식을 구성한다. 유클리드 공간의
+계산에서 시작해 다양체·적분·Stokes 정리로 확장한다.</p>
+<h3 id="장-쐐기곱과-외대수-wedge-product-and-exterior-algebra">141장
+쐐기곱과 외대수 (Wedge Product and Exterior Algebra)</h3>
+<p><a id="xref-141"></a></p>
+<p><a id="141장-쐐기곱과-외대수"></a></p>
+<p><strong>핵심 질문:</strong> 방향을 가진 넓이와 부피를 여러 벡터의
+곱으로 어떻게 표현할까?</p>
+<p>평행사변형의 넓이와 평행육면체의 부피는 방향을 가지며, 변 벡터를
+바꾸면 부호가 바뀐다. <a href="02.html#xref-32">32장</a>의 행렬식은 이
+부피를 수 하나로 주지만, 2차원 조각이 3차원 공간 안에서 어떤 면에
+놓였는지 같은 정보는 잃는다. 이 장은 벡터들을 ’방향 있는 넓이·부피’로
+곱하는 쐐기곱을 정의하고, 그 결과들이 이루는 외대수를 만든다. 행렬식은
+최고 차수에서의 특수한 경우로 다시 읽힌다.</p>
+<h4
+id="교대-다중선형형식과-쌍대공간의-재방문-multilinear-form-dual-space">141.1
+교대 다중선형형식과 쌍대공간의 재방문 (multilinear form; dual
+space)</h4>
+<p><a id="1411-교대-다중선형형식과-쌍대공간의-재방문"></a></p>
+<p>여벡터
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\alpha=dx</annotation></semantics></math>는
+벡터
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>u</mi><mi>x</mi></msub><mo>,</mo><msub><mi>u</mi><mi>y</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(u_x,u_y)</annotation></semantics></math>에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>u</mi><mi>x</mi></msub><annotation encoding="application/x-tex">u_x</annotation></semantics></math>를
+읽는다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mi>d</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">\beta=dy</annotation></semantics></math>는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>u</mi><mi>y</mi></msub><annotation encoding="application/x-tex">u_y</annotation></semantics></math>를
+읽는다. 두 여벡터로 두 방향을 함께 읽으려면 두 순서의 곱을 빼서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mi>β</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>α</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mi>β</mi><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\alpha(u)\beta(v)-\alpha(v)\beta(u)</annotation></semantics></math>를
+만든다. 두 방향을 바꾸면 부호가 반대이고 같은 방향을 두 번 넣으면 0이다.
+즉 교대성을 갖는다.</p>
+<h4
+id="쐐기곱의-구성-차수-교대성-결합법칙-associativity-alternation-wedge-product">141.2
+쐐기곱의 구성, 차수, 교대성, 결합법칙 (associativity; alternation; wedge
+product)</h4>
+<p><a id="1412-쐐기곱의-구성-차수-교대성-결합법칙"></a></p>
+<p>이 계산을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>∧</mo><mi>β</mi></mrow><annotation encoding="application/x-tex">\alpha\wedge\beta</annotation></semantics></math>라고
+부른다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>∧</mo><mi>β</mi><mo>=</mo><mi>−</mi><mi>β</mi><mo>∧</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">\alpha\wedge\beta=-\beta\wedge\alpha</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>∧</mo><mi>α</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\alpha\wedge\alpha=0</annotation></semantics></math>이다.
+이 일반화에서는 벡터의 wedge(방향 있는 면 원소)와 여벡터의 wedge(두
+방향을 읽는 형식)를 구별한다. 내적 없이 정의할 수 있고 차수는
+더해진다.</p>
+<figure>
+<img src="../assets/wedge-orientation.svg"
+alt="같은 평행사변형에서도 입력 순서에 따라 부호가 달라진다" />
+<figcaption aria-hidden="true">같은 평행사변형에서도 입력 순서에 따라
+부호가 달라진다</figcaption>
+</figure>
+<h4
+id="기저에-따른-외대수의-표현과-좌표에-독립적인-의미-exterior-algebra-basis-coordinates">141.3
+기저에 따른 외대수의 표현과 좌표에 독립적인 의미 (exterior algebra;
+basis; coordinates)</h4>
+<p><a id="1413-기저에-따른-외대수의-표현과-좌표에-독립적인-의미"></a></p>
+<p>3차원에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><msub><mi>e</mi><mn>1</mn></msub><mo>+</mo><mn>2</mn><msub><mi>e</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">u=e_1+2e_2</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><msub><mi>e</mi><mn>2</mn></msub><mo>+</mo><mn>3</mn><msub><mi>e</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">v=e_2+3e_3</annotation></semantics></math>이면</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>∧</mo><mi>v</mi><mo>=</mo><msub><mi>e</mi><mn>1</mn></msub><mo>∧</mo><msub><mi>e</mi><mn>2</mn></msub><mo>+</mo><mn>3</mn><msub><mi>e</mi><mn>1</mn></msub><mo>∧</mo><msub><mi>e</mi><mn>3</mn></msub><mo>+</mo><mn>6</mn><msub><mi>e</mi><mn>2</mn></msub><mo>∧</mo><msub><mi>e</mi><mn>3</mn></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">u\wedge v=e_1\wedge e_2+3e_1\wedge e_3+6e_2\wedge e_3.</annotation></semantics></math></p>
+<p>세 성분은 각 좌표면의 방향 있는 면적이다. 전체 면적은 유클리드 내적을
+추가하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mrow><mn>1</mn><mo>+</mo><mn>9</mn><mo>+</mo><mn>36</mn></mrow></msqrt><mo>=</mo><msqrt><mn>46</mn></msqrt></mrow><annotation encoding="application/x-tex">\sqrt{1+9+36}=\sqrt{46}</annotation></semantics></math>이다.
+wedge 자체는 면적의 숫자 하나가 아니라 방향 정보를 함께 담는다.</p>
+<h4
+id="행렬식의-재해석과-선형사상이-유도하는-외대수의-사상-linear-map-determinant-exterior-algebra">141.4
+행렬식의 재해석과 선형사상이 유도하는 외대수의 사상 (linear map;
+determinant; exterior algebra)</h4>
+<p><a id="xref-141-4"></a></p>
+<p><a id="1414-행렬식의-재해석과-선형사상이-유도하는-외대수의-사상"></a></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mrow><mi mathvariant="normal">diag</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">T=\operatorname{diag}(2,3,4)</annotation></semantics></math>라면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>T</mi><msub><mi>e</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>∧</mo><mo stretchy="false" form="prefix">(</mo><mi>T</mi><msub><mi>e</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>6</mn><msub><mi>e</mi><mn>1</mn></msub><mo>∧</mo><msub><mi>e</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">(Te_1)\wedge(Te_2)=6e_1\wedge e_2</annotation></semantics></math>,
+다른 두 좌표면의 배율은 8과 12다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi mathvariant="normal">Λ</mi><mn>2</mn></msup><mi>T</mi></mrow><annotation encoding="application/x-tex">\Lambda^2T</annotation></semantics></math>는
+기저에서 대각행렬
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>6</mn><mo>,</mo><mn>8</mn><mo>,</mo><mn>12</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(6,8,12)</annotation></semantics></math>가
+된다. 최고차수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi mathvariant="normal">Λ</mi><mn>3</mn></msup><mi>T</mi></mrow><annotation encoding="application/x-tex">\Lambda^3T</annotation></semantics></math>의
+배율은 24, 곧
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">det</mi><mo>&#8289;</mo></mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">\det T</annotation></semantics></math>다.
+행렬식이 왜 부피 배율인지 다시 확인한다.</p>
+<p><strong>두 방향을 넣어 부호가 있는 넓이를 읽기.</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mi>x</mi><mo>∧</mo><mi>d</mi><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>u</mi><mi>x</mi></msub><msub><mi>v</mi><mi>y</mi></msub><mo>−</mo><msub><mi>u</mi><mi>y</mi></msub><msub><mi>v</mi><mi>x</mi></msub></mrow><annotation encoding="application/x-tex">(dx\wedge dy)(u,v)=u_xv_y-u_yv_x</annotation></semantics></math>는
+두 벡터가 만드는 평행사변형을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">xy</annotation></semantics></math>평면에
+내려놓았을 때의 부호 있는 넓이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">u=(2,0)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">v=(1,3)</annotation></semantics></math>을
+넣으면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>6</mn><annotation encoding="application/x-tex">6</annotation></semantics></math>이고,
+둘을 바꾸면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">-6</annotation></semantics></math>이다.
+3차원의 2-형식은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>x</mi><mo>∧</mo><mi>d</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">dx\wedge dy</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>y</mi><mo>∧</mo><mi>d</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">dy\wedge dz</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>z</mi><mo>∧</mo><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">dz\wedge dx</annotation></semantics></math>로
+나타낼 수 있다. 4차원의 2-형식과 3-형식은 증가하는 지표의 조합을 각각
+6개와 4개 세어 기저를 만들고, 반복되는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><msup><mi>x</mi><mi>i</mi></msup></mrow><annotation encoding="application/x-tex">dx^i</annotation></semantics></math>가
+있는 항은 0으로 정리한다.</p>
+<p><strong>선행:</strong> <a href="02.html#xref-24">24장</a> 쌍대공간,
+<a href="02.html#xref-28">28</a>·<a href="02.html#xref-31">31</a>·<a
+href="02.html#xref-32">32장</a> 다중선형성·교대성·행렬식. 텐서대수
+전체는 필요하지 않다.</p>
+<p><strong>다시 만나는 곳:</strong> <a href="#xref-146">146장</a>
+pullback, <a href="#xref-147">147장</a> 적분, <a
+href="10.html#xref-170">170장</a> Cartan 구조방정식에서 같은 곱을
+사용한다.</p>
+<h3
+id="장-방향부피와-유한차원-hodge-star-orientation-volume-and-hodge-star">142장
+방향·부피와 유한차원 Hodge star (Orientation, Volume and Hodge
+Star)</h3>
+<p><a id="xref-142"></a></p>
+<p><a id="142장-방향부피와-유한차원-hodge-star"></a></p>
+<p><strong>핵심 질문:</strong> 내적과 방향이 주어지면 서로 다른 차수의
+교대형식을 어떻게 대응시킬까?</p>
+<p>3차원에서 두 벡터의 외적은 벡터인데, 쐐기곱으로 보면 2차원 조각이다.
+넓이 요소와 법선 벡터를 같은 것으로 다루는 일은 내적과 방향을 정해야만
+가능하다. 이 장은 방향과 내적으로 부피형식을 정하고,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>차
+형식을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(n-k)</annotation></semantics></math>차
+형식으로 보내는 Hodge star를 정의한다. 외대수 자체의 구조와 계량이
+필요한 부분을 구분해 두면, <a href="10.html#xref-161">161장</a> 이후
+전자기학에서 어떤 식이 계량에 의존하는지 보인다.</p>
+<h4
+id="기저의-방향-부피형식-내적이-정하는-부피-척도-basis-inner-product">142.1
+기저의 방향, 부피형식, 내적이 정하는 부피 척도 (basis; inner
+product)</h4>
+<p><a id="1421-기저의-방향-부피형식-내적이-정하는-부피-척도"></a></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mn>1</mn></msub><mo>,</mo><msub><mi>e</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">e_1,e_2</annotation></semantics></math>
+순서로 양의 방향을 정하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>x</mi><mo>∧</mo><mi>d</mi><mi>y</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>e</mi><mn>1</mn></msub><mo>,</mo><msub><mi>e</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">dx\wedge dy(e_1,e_2)=1</annotation></semantics></math>이다.
+순서를 바꾸면 -1이다. 비표준 계량
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>=</mo><mrow><mi mathvariant="normal">diag</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mo>,</mo><mn>9</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">G=\operatorname{diag}(4,9)</annotation></semantics></math>에서는
+좌표 단위 정사각형의 변 길이가 2,3이므로 양의 부피형식은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mi>d</mi><mi>x</mi><mo>∧</mo><mi>d</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">6dx\wedge dy</annotation></semantics></math>이다.
+방향과 계량을 구별해야 한다.</p>
+<h4
+id="외대수에-유도되는-내적과-hodge-star의-정의-exterior-algebra-inner-product">142.2
+외대수에 유도되는 내적과 Hodge star의 정의 (exterior algebra; inner
+product)</h4>
+<p><a id="1422-외대수에-유도되는-내적과-hodge-star의-정의"></a></p>
+<p>방향과 내적이 주어지면 Hodge star는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>∧</mo><mi>⋆</mi><mi>β</mi><mo>=</mo><mo stretchy="false" form="prefix">⟨</mo><mi>α</mi><mo>,</mo><mi>β</mi><mo stretchy="false" form="postfix">⟩</mo><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">v</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">l</mi></mrow></mrow><annotation encoding="application/x-tex">\alpha\wedge\star\beta=\langle\alpha,\beta\rangle\,\mathrm{vol}</annotation></semantics></math>을
+만족하는 대응이다(같은 차수의 형식). 표준 3차원에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>⋆</mi><mi>d</mi><mi>x</mi><mo>=</mo><mi>d</mi><mi>y</mi><mo>∧</mo><mi>d</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">\star dx=dy\wedge dz</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>⋆</mi><mi>d</mi><mi>y</mi><mo>=</mo><mi>d</mi><mi>z</mi><mo>∧</mo><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\star dy=dz\wedge dx</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>⋆</mi><mi>d</mi><mi>z</mi><mo>=</mo><mi>d</mi><mi>x</mi><mo>∧</mo><mi>d</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">\star dz=dx\wedge dy</annotation></semantics></math>다.
+한 방향을 읽는 규칙을 그 방향에 수직인 방향 있는 면을 읽는 규칙으로
+바꾼다.</p>
+<h4
+id="실수-유클리드-공간에서-차수-변화와-star를-두-번-적용하는-규칙-real-numbers">142.3
+실수 유클리드 공간에서 차수 변화와 star를 두 번 적용하는 규칙 (real
+numbers)</h4>
+<p><a id="1423-실수-유클리드-공간에서-차수-변화와-star를-두-번-적용하는-규칙"></a></p>
+<p>표준 유클리드
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>차원에서
+k-형식에 대해
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>⋆</mi><mi>⋆</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>k</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup><mi>I</mi></mrow><annotation encoding="application/x-tex">\star\star=(-1)^{k(n-k)}I</annotation></semantics></math>이다.
+2차원에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>⋆</mi><mi>d</mi><mi>x</mi><mo>=</mo><mi>d</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">\star dx=dy</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>⋆</mi><mi>d</mi><mi>y</mi><mo>=</mo><mi>−</mi><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\star dy=-dx</annotation></semantics></math>여서
+두 번 하면 -1이다. 3차원에서는 1형식과 2형식에서 두 번 하면 원래
+형식이다. 방향의 순서를 맞추는 부호에서 나온다. 시공간의 부호가 다른
+계량은 별도의 규칙을 사용한다.</p>
+<h4
+id="계량이-필요한-부분과-외대수-자체의-구조를-구분하기.-exterior-algebra-metric">142.4
+계량이 필요한 부분과 외대수 자체의 구조를 구분하기. (exterior algebra;
+metric)</h4>
+<p><a id="xref-142-4"></a></p>
+<p><a id="1424-계량이-필요한-부분과-외대수-자체의-구조를-구분하기"></a></p>
+<p>이 구분이 일반상대론까지 표기를 그대로 들고 가는 열쇠다. 여기서 쓰는
+기호는 세 부류로 나뉜다.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>부류</th>
+<th>기호</th>
+<th>유클리드 3차원, 정규직교기저</th>
+<th>로런츠 계량·곡선좌표·휘어진 시공간</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>계량 없이 정의됨 — 그대로</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∧</mi><annotation encoding="application/x-tex">\wedge</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ι</mi><mi>X</mi></msub><annotation encoding="application/x-tex">\iota_X</annotation></semantics></math>,
+끌어당김
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>φ</mi><mo>*</mo></msup><annotation encoding="application/x-tex">\varphi^*</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>∫</mo><annotation encoding="application/x-tex">\int</annotation></semantics></math></td>
+<td>같음</td>
+<td>같음.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mi>f</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">d(df)=0</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>φ</mi><mo>*</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mi>f</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>d</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>φ</mi><mo>*</mo></msup><mi>f</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\varphi^*(df)=d(\varphi^*f)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>F</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">dF=0</annotation></semantics></math>은
+어떤 계량에서도 글자 그대로 성립</td>
+</tr>
+<tr>
+<td>계량으로 정의됨 —
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>를
+넣어 일반화</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>♭</mi><annotation encoding="application/x-tex">\flat</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>♯</mi><annotation encoding="application/x-tex">\sharp</annotation></semantics></math></td>
+<td>성분이 그대로 옮겨짐</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>μ</mi></msub><mo>=</mo><msub><mi>g</mi><mrow><mi>μ</mi><mi>ν</mi></mrow></msub><msup><mi>V</mi><mi>ν</mi></msup></mrow><annotation encoding="application/x-tex">V_\mu=g_{\mu\nu}V^\nu</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>α</mi><mi>μ</mi></msup><mo>=</mo><msup><mi>g</mi><mrow><mi>μ</mi><mi>ν</mi></mrow></msup><msub><mi>α</mi><mi>ν</mi></msub></mrow><annotation encoding="application/x-tex">\alpha^\mu=g^{\mu\nu}\alpha_\nu</annotation></semantics></math>.
+민코프스키
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mo>,</mo><mi>+</mi><mo>,</mo><mi>+</mi><mo>,</mo><mi>+</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-,+,+,+)</annotation></semantics></math>에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">V=(2,1,0,3)</annotation></semantics></math>이면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>V</mi><mi>♭</mi></msup><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>2</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">V^\flat=(-2,1,0,3)</annotation></semantics></math></td>
+</tr>
+<tr>
+<td></td>
+<td>부피형식
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">v</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">l</mi></mrow><annotation encoding="application/x-tex">\mathrm{vol}</annotation></semantics></math>,
+순열 기호
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>x</mi><mo>∧</mo><mi>d</mi><mi>y</mi><mo>∧</mo><mi>d</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">dx\wedge dy\wedge dz</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ε</mi><mrow><mi>i</mi><mi>j</mi><mi>k</mi></mrow></msub><annotation encoding="application/x-tex">\varepsilon_{ijk}</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mrow><mo stretchy="false" form="prefix">|</mo><mrow><mi mathvariant="normal">det</mi><mo>&#8289;</mo></mrow><mi>g</mi><mo stretchy="false" form="postfix">|</mo></mrow></msqrt><mspace width="0.167em"></mspace><mi>d</mi><msup><mi>x</mi><mn>0</mn></msup><mo>∧</mo><mi>⋯</mi><mo>∧</mo><mi>d</mi><msup><mi>x</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\sqrt{\lvert\det g\rvert}\,dx^0\wedge\cdots\wedge dx^{n-1}</annotation></semantics></math>,
+텐서는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mrow><mo stretchy="false" form="prefix">|</mo><mi>g</mi><mo stretchy="false" form="postfix">|</mo></mrow></msqrt><mspace width="0.167em"></mspace><msub><mi>ε</mi><mrow><mi>μ</mi><mi>ν</mi><mi>ρ</mi><mi>σ</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\sqrt{\lvert g\rvert}\,\varepsilon_{\mu\nu\rho\sigma}</annotation></semantics></math>.
+구면좌표에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mrow><mrow><mi mathvariant="normal">det</mi><mo>&#8289;</mo></mrow><mi>g</mi></mrow></msqrt><mo>=</mo><msup><mi>r</mi><mn>2</mn></msup><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mi>θ</mi></mrow><annotation encoding="application/x-tex">\sqrt{\det g}=r^2\sin\theta</annotation></semantics></math></td>
+</tr>
+<tr>
+<td></td>
+<td>Hodge star
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>⋆</mi><annotation encoding="application/x-tex">\star</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>⋆</mi><mi>⋆</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\star\star=1</annotation></semantics></math>
+(모든 차수)</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>⋆</mi><mi>⋆</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>k</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup><mrow><mi mathvariant="normal">sgn</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">det</mi><mo>&#8289;</mo></mrow><mi>g</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\star\star=(-1)^{k(n-k)}\operatorname{sgn}(\det g)</annotation></semantics></math>.
+4차원 로런츠에서 2-형식은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>⋆</mi><mi>⋆</mi><mo>=</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">\star\star=-1</annotation></semantics></math>,
+1-형식은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">+1</annotation></semantics></math></td>
+</tr>
+<tr>
+<td></td>
+<td>외적·<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold-italic">𝒊</mi><mspace width="0.167em"></mspace><mi mathvariant="bold-italic">𝒋</mi><mspace width="0.167em"></mspace><mi mathvariant="bold-italic">𝒌</mi></mrow><annotation encoding="application/x-tex">\mathbf i\,\mathbf j\,\mathbf k</annotation></semantics></math>
+행렬식(<a href="#xref-142-5">142.5절</a>)</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>a</mi></msub><mrow><mi mathvariant="normal">det</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">[</mo><msub><mi mathvariant="bold-italic">𝒆</mi><mi>a</mi></msub><mo>;</mo><mi mathvariant="bold-italic">𝒖</mi><mo>;</mo><mi mathvariant="bold-italic">𝒗</mi><mo stretchy="false" form="postfix">]</mo><mspace width="0.167em"></mspace><msub><mi mathvariant="bold-italic">𝒆</mi><mi>a</mi></msub></mrow><annotation encoding="application/x-tex">\sum_a\det[\mathbf e_a;\mathbf u;\mathbf v]\,\mathbf e_a</annotation></semantics></math></td>
+<td>좌표기저에서는 성분이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>g</mi><mrow><mi>a</mi><mi>b</mi></mrow></msup><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">v</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">l</mi></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi mathvariant="bold-italic">𝒆</mi><mi>b</mi></msub><mo>,</mo><mi mathvariant="bold-italic">𝒖</mi><mo>,</mo><mi mathvariant="bold-italic">𝒗</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">g^{ab}\,\mathrm{vol}(\mathbf e_b,\mathbf u,\mathbf v)</annotation></semantics></math>.
+4차원에서는 두 벡터가 벡터를 주지 않아 외적이 사라지고 2-형식
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>가
+그 자리를 맡는다</td>
+</tr>
+<tr>
+<td></td>
+<td>발산·회전·라플라시안</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>∂</mi><mi>i</mi></msub><msup><mi>V</mi><mi>i</mi></msup></mrow><annotation encoding="application/x-tex">\partial_iV^i</annotation></semantics></math>
+등</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>⋆</mi><mi>d</mi><mo>⋆</mo></mrow><annotation encoding="application/x-tex">\star d\star</annotation></semantics></math>로
+쓰면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>∇</mi><mi>μ</mi></msub><msup><mi>V</mi><mi>μ</mi></msup><mo>=</mo><mfrac><mn>1</mn><msqrt><mrow><mo stretchy="false" form="prefix">|</mo><mi>g</mi><mo stretchy="false" form="postfix">|</mo></mrow></msqrt></mfrac><msub><mi>∂</mi><mi>μ</mi></msub><mo stretchy="false" form="prefix">(</mo><msqrt><mrow><mo stretchy="false" form="prefix">|</mo><mi>g</mi><mo stretchy="false" form="postfix">|</mo></mrow></msqrt><msup><mi>V</mi><mi>μ</mi></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\nabla_\mu V^\mu=\frac1{\sqrt{\lvert g\rvert}}\partial_\mu(\sqrt{\lvert g\rvert}V^\mu)</annotation></semantics></math>.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mrow><mo stretchy="false" form="prefix">|</mo><mi>g</mi><mo stretchy="false" form="postfix">|</mo></mrow></msqrt><annotation encoding="application/x-tex">\sqrt{\lvert g\rvert}</annotation></semantics></math>는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>⋆</mi><annotation encoding="application/x-tex">\star</annotation></semantics></math>가
+두 번 들어간 흔적이다</td>
+</tr>
+<tr>
+<td>새로 필요함</td>
+<td>공변미분
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∇</mi><annotation encoding="application/x-tex">\nabla</annotation></semantics></math>,
+접속 형식
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ω</mi><annotation encoding="application/x-tex">\omega</annotation></semantics></math></td>
+<td>필요 없음(성분을 그대로 미분)</td>
+<td>벡터·텐서를 미분하려면 점마다 기저를 비교하는 규칙이 있어야 함(<a
+href="10.html#xref-167">167</a>–<a href="10.html#xref-168">168장</a>).
+곡률은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Ω</mi><mo>=</mo><mi>d</mi><mi>ω</mi><mo>+</mo><mi>ω</mi><mo>∧</mo><mi>ω</mi></mrow><annotation encoding="application/x-tex">\Omega=d\omega+\omega\wedge\omega</annotation></semantics></math>(<a
+href="10.html#xref-170">170장</a>)</td>
+</tr>
+</tbody>
+</table>
+<p>그래서 일반상대론의 식들도 두 층으로 읽힌다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>F</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">dF=0</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>⋆</mo><mi>F</mi><mo>=</mo><mi>J</mi></mrow><annotation encoding="application/x-tex">d\star F=J</annotation></semantics></math>,
+구조방정식은 첫째·둘째 부류만으로 쓰인다. 측지선과 리치·아인슈타인
+텐서는 셋째 부류인
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∇</mi><annotation encoding="application/x-tex">\nabla</annotation></semantics></math>가
+필요하다(<a href="10.html#xref-171">171</a>–<a
+href="10.html#xref-172">172장</a>). 계산을 처음 배울 때 정규직교기저의
+유클리드 공식을 쓰는 것은 둘째 부류의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>가
+단위행렬이라 보이지 않는 특수한 경우일 뿐이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>⋆</mi><mo>⋆</mo></mrow><annotation encoding="application/x-tex">\star\star</annotation></semantics></math>의
+부호, 구면좌표의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mrow><mrow><mi mathvariant="normal">det</mi><mo>&#8289;</mo></mrow><mi>g</mi></mrow></msqrt><annotation encoding="application/x-tex">\sqrt{\det g}</annotation></semantics></math>와
+발산 공식, 계량 없는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mi>f</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">d(df)=0</annotation></semantics></math>과
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>φ</mi><mo>*</mo></msup><mi>d</mi><mo>=</mo><mi>d</mi><msup><mi>φ</mi><mo>*</mo></msup></mrow><annotation encoding="application/x-tex">\varphi^*d=d\varphi^*</annotation></semantics></math>는
+<span>Python 풀이</span>로 확인한다.</p>
+<h4
+id="외적을-mathbf-imathbf-jmathbf-k-행렬식으로-계산해도-되는-이유.-determinant">142.5
+외적을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold-italic">𝒊</mi><mo>,</mo><mi mathvariant="bold-italic">𝒋</mi><mo>,</mo><mi mathvariant="bold-italic">𝒌</mi></mrow><annotation encoding="application/x-tex">\mathbf i,\mathbf j,\mathbf k</annotation></semantics></math>
+행렬식으로 계산해도 되는 이유. (determinant)</h4>
+<p><a id="xref-142-5"></a></p>
+<p><a id="1425-외적을-mathbf-imathbf-jmathbf-k-행렬식으로-계산해도-되는-이유"></a></p>
+<p>부피형식에
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold-italic">𝒖</mi><mo>,</mo><mi mathvariant="bold-italic">𝒗</mi></mrow><annotation encoding="application/x-tex">\mathbf u,\mathbf v</annotation></semantics></math>를
+넣고 한 자리를 비워 둔
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold-italic">𝒘</mi><mo>↦</mo><mrow><mi mathvariant="normal">v</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">l</mi></mrow><mo stretchy="false" form="prefix">(</mo><mi mathvariant="bold-italic">𝒘</mi><mo>,</mo><mi mathvariant="bold-italic">𝒖</mi><mo>,</mo><mi mathvariant="bold-italic">𝒗</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">det</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">[</mo><mi mathvariant="bold-italic">𝒘</mi><mo>;</mo><mi mathvariant="bold-italic">𝒖</mi><mo>;</mo><mi mathvariant="bold-italic">𝒗</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">\mathbf w\mapsto\mathrm{vol}(\mathbf w,\mathbf u,\mathbf v)=\det[\mathbf w;\mathbf u;\mathbf v]</annotation></semantics></math>는
+1-형식이고, 그것이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>⋆</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>u</mi><mi>♭</mi></msup><mo>∧</mo><msup><mi>v</mi><mi>♭</mi></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\star(u^\flat\wedge v^\flat)</annotation></semantics></math>이다.
+외적은 이 1-형식을 내적으로 나타낸 벡터
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>⋆</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>u</mi><mi>♭</mi></msup><mo>∧</mo><msup><mi>v</mi><mi>♭</mi></msup><mo stretchy="false" form="postfix">)</mo><msup><mo stretchy="false" form="postfix">)</mo><mi>♯</mi></msup><mo>=</mo><msub><mo>∑</mo><mi>a</mi></msub><mrow><mi mathvariant="normal">det</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">[</mo><msub><mi mathvariant="bold-italic">𝒆</mi><mi>a</mi></msub><mo>;</mo><mi mathvariant="bold-italic">𝒖</mi><mo>;</mo><mi mathvariant="bold-italic">𝒗</mi><mo stretchy="false" form="postfix">]</mo><mspace width="0.167em"></mspace><msub><mi mathvariant="bold-italic">𝒆</mi><mi>a</mi></msub></mrow><annotation encoding="application/x-tex">(\star(u^\flat\wedge v^\flat))^\sharp=\sum_a\det[\mathbf e_a;\mathbf u;\mathbf v]\,\mathbf e_a</annotation></semantics></math>다.
+행렬식은 첫 행에 선형이므로, 첫 행에
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold-italic">𝒊</mi><mo>,</mo><mi mathvariant="bold-italic">𝒋</mi><mo>,</mo><mi mathvariant="bold-italic">𝒌</mi></mrow><annotation encoding="application/x-tex">\mathbf i,\mathbf j,\mathbf k</annotation></semantics></math>를
+넣고 첫 행으로 전개하는 계산이 바로 이 합이다. 같은 이유로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold-italic">𝒖</mi><mo>×</mo><mi mathvariant="bold-italic">𝒗</mi></mrow><annotation encoding="application/x-tex">\mathbf u\times\mathbf v</annotation></semantics></math>는
+두 벡터에 수직이다. 같은 행이 두 번 들어간 행렬식은 0이기 때문이다.
+길이는 평행사변형 넓이이고, 방향은 행 순환이 짝순열이라 오른손 규칙을
+따른다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>차원에서는
+벡터
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n-1</annotation></semantics></math>개가
+필요하므로 두 벡터의 외적은 3차원에서만 벡터다. <span>외미분 노트
+5.7절</span> · <span>Python 풀이</span></p>
+<p><strong>선행:</strong> <a href="02.html#xref-37">37장</a> 내적, <a
+href="#xref-141">141장</a> 외대수. 먼저 방향이 주어진 유한차원 양의
+정부호 내적공간으로 제한한다.</p>
+<p><strong>다시 만나는 곳:</strong> <a href="#xref-145">145장</a>에서 각
+접공간에 적용하고, <a href="10.html#xref-165">165장</a>에서 로런츠
+계량의 부호 규칙을 별도로 다룬다.</p>
+<h3 id="장-다양체와-국소-좌표-manifolds-and-local-coordinates">143장
+다양체와 국소 좌표 (Manifolds and Local Coordinates)</h3>
+<p><a id="xref-143"></a></p>
+<p><a id="143장-다양체와-국소-좌표"></a></p>
+<p><strong>핵심 질문:</strong> 공간 전체가 벡터공간이 아니어도 작은
+영역마다 익숙한 계산을 할 수 있을까?</p>
+<p>지구 표면 전체를 한 장의 평면 지도로 왜곡 없이 그릴 수는 없지만, 동네
+지도 여러 장을 겹치는 부분에서 이어 붙이면 지구 전체를 다룰 수 있다.
+구면, 회전의 공간, 시공간처럼 전체가 벡터공간이 아닌 곳에서도 미적분을
+하려면 이 방식이 필요하다. 이 장은 작은 영역마다 좌표를 주고 겹치는
+곳에서 좌표변환이 매끄럽기를 요구하는 다양체를 정의한다.</p>
+<h4
+id="곡선과-곡면에서-시작하는-국소-좌표의-필요성-coordinates-curve">143.1
+곡선과 곡면에서 시작하는 국소 좌표의 필요성 (coordinates; curve)</h4>
+<p><a id="1431-곡선과-곡면에서-시작하는-국소-좌표의-필요성"></a></p>
+<p>원 위의 한 점 근처에서는 각도 하나로 위치를 정할 수 있다. 그러나 원
+전체를 하나의 실수 열린 구간과 연속적으로 일대일 대응시키기는
+불가능하다. 한 점을 제거한 두 개의 호를 각각 좌표로 읽으면 원 전체를
+덮을 수 있다. 국소적으로 평평한 좌표를 가지지만 전역에서는 다른 모양이
+될 수 있다.</p>
+<h4 id="좌표도표좌표변환매끄러운-atlas-coordinate-transformation">143.2
+좌표도표·좌표변환·매끄러운 atlas (coordinate transformation)</h4>
+<p><a id="1432-좌표도표좌표변환매끄러운-atlas"></a></p>
+<p>차트(chart)는 공간의 열린 부분을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi mathvariant="double-struck">ℝ</mi><mi>n</mi></msup><annotation encoding="application/x-tex">\mathbb R^n</annotation></semantics></math>의
+열린 부분으로 나타내는 좌표함수이다. 두 차트가 겹칠 때 좌표변환은 한
+좌표를 다른 좌표로 바꾸는 사상이다. 이 변환과 역이 매끄러운 차트들의
+모임을 매끄러운 atlas라 한다. 좌표마다 계산한 결과를 일관되게 연결하려는
+조건이다.</p>
+<h4 id="매개화와-내재적인-공간의-구분">143.3 매개화와 내재적인 공간의
+구분</h4>
+<p>원통
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo stretchy="false" form="prefix">(</mo><mi>θ</mi><mo>,</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mi>θ</mi><mo>,</mo><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mi>θ</mi><mo>,</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">X(\theta,z)=(\cos\theta,\sin\theta,z)</annotation></semantics></math>는
+두 매개변수로 3차원 위치를 나타낸다. 원통의 한 점에서는 독립적인
+움직임이 둘뿐이다. 주변 공간이 3차원이라는 사실과 공간 자체가
+2차원이라는 사실을 구별한다. 좌표가 바뀌어도 그 독립적인 자유도 수는
+바뀌지 않는다.</p>
+<h4
+id="기본-가정인-하우스도르프성제2가산성과-경계를-갖는-다양체-manifold-boundary">143.4
+기본 가정인 하우스도르프성·제2가산성과 경계를 갖는 다양체 (manifold;
+boundary)</h4>
+<p><a id="1434-기본-가정인-하우스도르프성제2가산성과-경계를-갖는-다양체"></a></p>
+<p>하우스도르프 조건은 서로 다른 점을 서로 겹치지 않는 근방으로 구별할
+수 있게 한다. 제2가산성(second countability)은 위상이 가산 개의 기본
+열린집합으로 생성되도록 해 접합과 근사를 통제한다. 경계가 있는
+다양체에서는 경계점 근처를 반공간의 열린 부분(상대위상)으로 나타낸다.
+원판의 테두리는 이런 경계점이다.</p>
+<h4 id="부분공간과-몫공간에서-형식-읽기.-subspace-quotient-space">143.5
+부분공간과 몫공간에서 형식 읽기. (subspace; quotient space)</h4>
+<p><a id="xref-143-5"></a></p>
+<p><a id="1435-부분공간과-몫공간에서-형식-읽기"></a></p>
+<p>곡선과 원통에 주변 공간의 형식을 포함사상으로 당겨 오고, 매개화만
+주어졌을 때 그 매개변수 영역에서 같은 값을 계산한다. 선택 심화로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>θ</mi><mo>,</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(\theta,z)</annotation></semantics></math>에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>θ</mi><mo>+</mo><mn>2</mn><mi>π</mi><mo>,</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(\theta+2\pi,z)</annotation></semantics></math>를
+같은 점으로 보는 원통을 구성한다. 덮개 위의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>θ</mi></mrow><annotation encoding="application/x-tex">d\theta</annotation></semantics></math>는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>π</mi></mrow><annotation encoding="application/x-tex">2\pi</annotation></semantics></math>
+이동에서도 같아서 원통 위의 1-형식으로 내려간다.</p>
+<p><strong>선행:</strong> <a href="03.html#xref-60">60</a>–<a
+href="03.html#xref-62">62장</a> 다변수 미분과 연쇄법칙. 기본 예시는 이
+범위에서 다루고 <a href="03.html#xref-64">64장</a> 정리는 선택적으로
+사용한다.</p>
+<p><strong>다시 만나는 곳:</strong> <a href="#xref-144">144장</a>
+접공간과 <a href="#xref-147">147</a>–<a href="#xref-148">148장</a>
+적분·Stokes 정리에서 좌표변환을 회수한다.</p>
+<h3 id="장-접공간과-여접공간-tangent-and-cotangent-spaces">144장
+접공간과 여접공간 (Tangent and Cotangent Spaces)</h3>
+<p><a id="xref-144"></a></p>
+<p><a id="144장-접공간과-여접공간"></a></p>
+<p><strong>핵심 질문:</strong> 한 점에서 가능한 변화와 그 변화를
+측정하는 선형함수를 어떻게 구분할까?</p>
+<p>곡면 위를 움직이는 점의 속도는 곡면에 접하는 방향이고, 그 점에서
+함수의 변화율은 속도를 넣으면 수를 주는 선형함수다. 평면에서는 둘 다
+같은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi mathvariant="double-struck">ℝ</mi><mi>n</mi></msup><annotation encoding="application/x-tex">\mathbb R^n</annotation></semantics></math>에
+두고 섞어 썼지만, 곡면에서는 점마다 다른 공간에 있고 좌표를 바꾸면
+반대로 변한다. 이 장은 곡선의 속도로 접벡터를 정의하고, <a
+href="03.html#xref-63">63장</a>의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>f</mi></mrow><annotation encoding="application/x-tex">df</annotation></semantics></math>가
+사는 여접공간과 구분하며, 사상의 미분을 점마다의 선형사상으로
+읽는다.</p>
+<h4
+id="곡선의-속도로-접벡터를-도입하고-한-점의-접공간-구성하기-tangent-space-curve">144.1
+곡선의 속도로 접벡터를 도입하고 한 점의 접공간 구성하기 (tangent space;
+curve)</h4>
+<p><a id="1441-곡선의-속도로-접벡터를-도입하고-한-점의-접공간-구성하기"></a></p>
+<p>단위원을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mi>t</mi><mo>,</mo><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">c(t)=(\cos t,\sin t)</annotation></semantics></math>로
+움직이면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>c</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">c&#39;(0)=(0,1)</annotation></semantics></math>이다.
+같은 점에서 다른 속도로 움직여도 접선 방향은 같고 모든 접벡터는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,v)</annotation></semantics></math>
+꼴이다. 일반 다양체에서는 점
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>를
+지나는 곡선들의 좌표 속도가 같을 때 같은 접벡터로 본다. 이들의 공간이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>p</mi></msub><mi>M</mi></mrow><annotation encoding="application/x-tex">T_pM</annotation></semantics></math>이다.</p>
+<h4
+id="접벡터의-좌표-표현과-좌표변환-coordinate-transformation-coordinates">144.2
+접벡터의 좌표 표현과 좌표변환 (coordinate transformation;
+coordinates)</h4>
+<p><a id="1442-접벡터의-좌표-표현과-좌표변환"></a></p>
+<p>좌표변환
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mn>2</mn><mi>t</mi></mrow><annotation encoding="application/x-tex">s=2t</annotation></semantics></math>를
+쓰면 같은 움직임의 속도 성분은 두 배가 된다. 하지만 접벡터 자체가 바뀐
+것은 아니다. 좌표기저
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∂</mi><mi>/</mi><mi>∂</mi><mi>s</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mi>∂</mi><mi>/</mi><mi>∂</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">\partial/\partial s=(1/2)\partial/\partial t</annotation></semantics></math>도
+함께 바뀌므로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>t</mi></msub><msub><mi>∂</mi><mi>t</mi></msub><mo>=</mo><msub><mi>v</mi><mi>s</mi></msub><msub><mi>∂</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">v_t\partial_t=v_s\partial_s</annotation></semantics></math>가
+유지된다.</p>
+<h4
+id="여접공간-미분-df-벡터와-여벡터의-자연스러운-쌍대성-cotangent-space-differentiation">144.3
+여접공간, 미분 df, 벡터와 여벡터의 자연스러운 쌍대성 (cotangent space;
+differentiation)</h4>
+<p><a id="1443-여접공간-미분-df-벡터와-여벡터의-자연스러운-쌍대성"></a></p>
+<p>여접공간
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>T</mi><mi>p</mi><mo>*</mo></msubsup><mi>M</mi></mrow><annotation encoding="application/x-tex">T_p^*M</annotation></semantics></math>은
+접공간의 쌍대, 즉 접벡터 하나를 받아 스칼라를 주는 선형함수들의
+공간이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>x</mi><mo>+</mo><mn>2</mn><mi>y</mi></mrow><annotation encoding="application/x-tex">f(x,y)=x+2y</annotation></semantics></math>라면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>u</mi><mo>+</mo><mn>2</mn><mi>v</mi></mrow><annotation encoding="application/x-tex">df(u,v)=u+2v</annotation></semantics></math>이다.
+기저
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>x</mi><mo>,</mo><mi>d</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">dx,dy</annotation></semantics></math>는
+각각 좌표 성분을 읽는다. 표준 내적을 써서 여벡터를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,2)</annotation></semantics></math>라는
+gradient로 바꿀 수 있으나 그 대응에는 계량이 필요하다.</p>
+<h4
+id="매끄러운-사상의-미분과-점마다-달라지는-선형사상-linear-map-differentiation">144.4
+매끄러운 사상의 미분과 점마다 달라지는 선형사상 (linear map;
+differentiation)</h4>
+<p><a id="1444-매끄러운-사상의-미분과-점마다-달라지는-선형사상"></a></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>,</mo><mi>y</mi><mo>+</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">F(x,y)=(x^2,y+x)</annotation></semantics></math>의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,2)</annotation></semantics></math>에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mi>F</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">DF=\begin{pmatrix}2&amp;0\\1&amp;1\end{pmatrix}</annotation></semantics></math>이다.
+입력 접벡터
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,3)</annotation></semantics></math>은
+출력 접벡터
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2,4)</annotation></semantics></math>로
+이동한다. 입력 점을 바꾸면 Jacobian도 바뀐다. 접공간이 점마다 존재하고
+미분은 그 점의 공간 사이의 선형사상이라는 말이다.</p>
+<p><strong>선행:</strong> <a href="02.html#xref-20">20</a>·<a
+href="02.html#xref-24">24장</a> 선형사상과 쌍대공간, <a
+href="03.html#xref-60">60</a>–<a href="03.html#xref-62">62장</a> 미분,
+<a href="#xref-143">143장</a> 국소 좌표.</p>
+<p><strong>다시 만나는 곳:</strong> <a href="#xref-145">145장</a>
+미분형식, <a href="10.html#xref-167">167장</a> 접속에서 서로 다른 점의
+접공간을 비교하는 문제로 확장한다.</p>
+<h3
+id="장-벡터장계량미분형식-vector-fields-metrics-and-differential-forms">145장
+벡터장·계량·미분형식 (Vector Fields, Metrics and Differential
+Forms)</h3>
+<p><a id="xref-145"></a></p>
+<p><a id="145장-벡터장계량미분형식"></a></p>
+<p><strong>핵심 질문:</strong> 각 점의 선형대수적 대상을 공간 전체에
+매끄럽게 배치하면 무엇이 될까?</p>
+<p>같은 장소의 장을 알아도, 선을 따라 한 일과 면을 통과한 양은 서로 다른
+질문이다. 전기장을 경로의 접선 방향으로 읽는 측정은 1-형식으로, 자기장을
+방향 있는 면 조각에 대해 읽는 측정은 2-형식으로 적는다. 먼저 한 점에
+놓인 측정 규칙을 정하고 그 규칙을 점마다 배치해 미분형식을 만든다.
+벡터장과 형식 사이를 오갈 때 계량과 방향이 어디에 필요한지 구분한다.
+이렇게 해야 장의 값과 면 전체의 적분값을 섞지 않고 <a
+href="#xref-146">146</a>–<a href="#xref-148">148장</a>의 미분·적분으로
+나아갈 수 있다.</p>
+<h4
+id="유클리드-공간에서-벡터장여벡터장계수함수로-주어진-형식을-먼저-계산하기-vector-field">145.1
+유클리드 공간에서 벡터장·여벡터장·계수함수로 주어진 형식을 먼저 계산하기
+(vector field)</h4>
+<p><a id="1451-유클리드-공간에서-벡터장여벡터장계수함수로-주어진-형식을-먼저-계산하기"></a></p>
+<p>벡터장
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><mi>x</mi><msub><mi>∂</mi><mi>x</mi></msub><mo>+</mo><mi>y</mi><msub><mi>∂</mi><mi>y</mi></msub></mrow><annotation encoding="application/x-tex">V=x\partial_x+y\partial_y</annotation></semantics></math>는
+각 점에서 방향을 제시한다. 1-형식
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mi>x</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>y</mi><mo>−</mo><mi>y</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\alpha=x\,dy-y\,dx</annotation></semantics></math>는
+각 점에 있는 벡터에서 수를 읽는다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,2)</annotation></semantics></math>의
+벡터
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(3,4)</annotation></semantics></math>에
+적용하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>⋅</mo><mn>4</mn><mo>−</mo><mn>2</mn><mo>⋅</mo><mn>3</mn><mo>=</mo><mi>−</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1\cdot4-2\cdot3=-2</annotation></semantics></math>이다.
+점의 좌표와 그 점에서 평가할 벡터의 성분을 구분한다.</p>
+<h4
+id="k-형식은-각-접공간의-교대-k-선형형식이라는-정의-tangent-space">145.2
+k-형식은 각 접공간의 교대 k-선형형식이라는 정의 (tangent space)</h4>
+<p><a id="1452-k-형식은-각-접공간의-교대-k-선형형식이라는-정의"></a></p>
+<p>k-형식은 점마다 k개의 접벡터를 입력받아 교대 k-선형으로 수를 반환하는
+규칙이다. 0-형식은 함수, 1-형식은 방향 하나로부터 스칼라, 2-형식은 두
+방향으로부터 방향 있는 면의 기여를 읽는다. 예를 들어
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mi>x</mi><mo>∧</mo><mi>d</mi><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">(dx\wedge dy)((2,0),(1,3))=6</annotation></semantics></math>이다.
+같은 방향 두 개를 넣으면 0이 된다.</p>
+<p><strong>점마다 측정법을 하나 정한다.</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><mo>=</mo><mi>x</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">\omega=x\,dy</annotation></semantics></math>라면
+점
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(x,y)</annotation></semantics></math>에서
+벡터의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>성분을
+읽고 그 점의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>값을
+곱한다. 고정된 한 점에서는 선형범함수이고, 점을 옮기면 이 선형범함수도
+바뀐다. 이처럼 접공간 위의 형식과 점마다 달라지는 형식장을 구분한다.</p>
+<h4 id="계량과-flatsharp-df와-gradient의-구분-metric">145.3 계량과
+flat·sharp, df와 gradient의 구분 (metric)</h4>
+<p><a id="1453-계량과-flatsharp-df와-gradient의-구분"></a></p>
+<p>계량
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>=</mo><mrow><mi mathvariant="normal">diag</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">G=\operatorname{diag}(4,1)</annotation></semantics></math>에서
+벡터
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">v=(1,2)</annotation></semantics></math>의
+flat은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>v</mi><mi>♭</mi></msup><mo>=</mo><mn>4</mn><mi>d</mi><mi>x</mi><mo>+</mo><mn>2</mn><mi>d</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">v^\flat=4dx+2dy</annotation></semantics></math>이다.
+이 규칙은 모든
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>에
+대해
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>v</mi><mi>♭</mi></msup><mo stretchy="false" form="prefix">(</mo><mi>w</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">⟨</mo><mi>v</mi><mo>,</mo><mi>w</mi><msub><mo stretchy="false" form="postfix">⟩</mo><mi>G</mi></msub></mrow><annotation encoding="application/x-tex">v^\flat(w)=\langle v,w\rangle_G</annotation></semantics></math>를
+보존한다. 반대로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>4</mn><mi>d</mi><mi>x</mi><mo>+</mo><mn>2</mn><mi>d</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">\alpha=4dx+2dy</annotation></semantics></math>를
+sharp 하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,2)</annotation></semantics></math>가
+된다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>f</mi><mo>=</mo><mn>4</mn><mi>d</mi><mi>x</mi><mo>+</mo><mn>2</mn><mi>d</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">df=4dx+2dy</annotation></semantics></math>이면
+gradient의 좌표는 표준 계량에서는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(4,2)</annotation></semantics></math>이고
+이 계량에서는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,2)</annotation></semantics></math>다.</p>
+<h4
+id="방향과-계량에-의존하는-부피형식hodge-star의-점별-구성-metric">145.4
+방향과 계량에 의존하는 부피형식·Hodge star의 점별 구성 (metric)</h4>
+<p><a id="1454-방향과-계량에-의존하는-부피형식hodge-star의-점별-구성"></a></p>
+<p>표준 3차원에서는 부피형식
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>x</mi><mo>∧</mo><mi>d</mi><mi>y</mi><mo>∧</mo><mi>d</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">dx\wedge dy\wedge dz</annotation></semantics></math>와
+Hodge star를 점마다 같은 방식으로 사용한다. 곡면이나 비표준 계량에서는
+부피 척도와 별표 연산자가 점에 따라 바뀔 수 있다. wedge는 계량 없이도
+가능하지만 star와 flat/sharp에는 계량이 필요하다(<a
+href="#xref-142">142장</a>).</p>
+<h4 id="곡면의-좌표기저와-쌍대기저.-dual-basis">145.5 곡면의 좌표기저와
+쌍대기저. (dual basis)</h4>
+<p><a id="xref-145-5"></a></p>
+<p><a id="1455-곡면의-좌표기저와-쌍대기저"></a></p>
+<p>곡면을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>u</mi><mn>1</mn></msup><mo>,</mo><msup><mi>u</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">X(u^1,u^2)</annotation></semantics></math>로
+매개화하고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>i</mi></msub><mo>=</mo><msub><mi>∂</mi><mi>i</mi></msub><mi>X</mi></mrow><annotation encoding="application/x-tex">X_i=\partial_iX</annotation></semantics></math>를
+접평면의 두 기저벡터로 삼는다. 기저가 비스듬하면 벡터와
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mi>i</mi></msub><annotation encoding="application/x-tex">X_i</annotation></semantics></math>의
+내적을 나열한 값은 그 벡터의 기저 계수와 다르다. 두 배열은 그람 행렬
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><msub><mi>X</mi><mi>i</mi></msub><mo>⋅</mo><msub><mi>X</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">g_{ij}=X_i\cdot X_j</annotation></semantics></math>로
+연결되고, 역행렬
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>g</mi><mrow><mi>i</mi><mi>j</mi></mrow></msup><annotation encoding="application/x-tex">g^{ij}</annotation></semantics></math>로
+계수를 되찾는다. 이 기저에서 지표를 올리고 내린다는 말이 뜻하는 계산을
+확인하고,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mrow><mrow><mi mathvariant="normal">det</mi><mo>&#8289;</mo></mrow><mi>g</mi></mrow></msqrt><annotation encoding="application/x-tex">\sqrt{\det g}</annotation></semantics></math>가
+<a href="03.html#xref-74-5">74.5절</a>의 평행사변형 넓이 배율과 같음을
+본다. <a
+href="https://link.springer.com/book/10.1007/978-1-4614-7867-6">Grinfeld,
+<em>Introduction to Tensor Analysis and the Calculus of Moving
+Surfaces</em></a></p>
+<h4 id="행렬식의-부호를-지표로-읽기.-determinant">145.6 행렬식의 부호를
+지표로 읽기. (determinant)</h4>
+<p><a id="1456-행렬식의-부호를-지표로-읽기"></a></p>
+<p>정규직교기저에서 순열 기호
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ε</mi><mrow><mi>i</mi><mi>j</mi><mi>k</mi></mrow></msub><annotation encoding="application/x-tex">\varepsilon_{ijk}</annotation></semantics></math>로
+행렬식
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ε</mi><mrow><mi>i</mi><mi>j</mi><mi>k</mi></mrow></msub><msup><mi>a</mi><mi>i</mi></msup><msup><mi>b</mi><mi>j</mi></msup><msup><mi>c</mi><mi>k</mi></msup></mrow><annotation encoding="application/x-tex">\varepsilon_{ijk}a^ib^jc^k</annotation></semantics></math>와
+외적의 성분
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>×</mo><mi>b</mi><msub><mo stretchy="false" form="postfix">)</mo><mi>i</mi></msub><mo>=</mo><msub><mi>ε</mi><mrow><mi>i</mi><mi>j</mi><mi>k</mi></mrow></msub><msup><mi>a</mi><mi>j</mi></msup><msup><mi>b</mi><mi>k</mi></msup></mrow><annotation encoding="application/x-tex">(a\times b)_i=\varepsilon_{ijk}a^jb^k</annotation></semantics></math>를
+계산한다. 둘째 식은 첫째 식에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+자리를 비워 둔 것이고, <a href="#xref-142-5">142.5절</a>의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold-italic">𝒊</mi><mo>,</mo><mi mathvariant="bold-italic">𝒋</mi><mo>,</mo><mi mathvariant="bold-italic">𝒌</mi></mrow><annotation encoding="application/x-tex">\mathbf i,\mathbf j,\mathbf k</annotation></semantics></math>
+행렬식과 같은 계산이다. 일반 좌표에서는 부피형식의 성분이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mrow><mrow><mi mathvariant="normal">det</mi><mo>&#8289;</mo></mrow><mi>g</mi></mrow></msqrt><mspace width="0.167em"></mspace><msub><mi>ε</mi><mrow><mi>i</mi><mi>j</mi><mi>k</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\sqrt{\det g}\,\varepsilon_{ijk}</annotation></semantics></math>가
+된다(양의 방향을 가진 좌표의 경우). 이 계수가 <a
+href="03.html#xref-74">74장</a>의 부피 배율을 되찾는지 확인하고,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>⋆</mi><mi>d</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>V</mi><mi>♭</mi></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\star d(V^\flat)</annotation></semantics></math>에서
+회전의 성분식을 읽는다.</p>
+<p><strong>선행:</strong> 국소 유클리드 공간의 첫 학습은 <a
+href="02.html#xref-24">24</a>·<a href="02.html#xref-26">26</a>·<a
+href="02.html#xref-37">37</a>·<a href="#xref-141">141</a>–<a
+href="#xref-142">142장</a>과 다변수 미분이면 가능하다. 다양체 위의
+정의로 확장할 때 <a href="#xref-143">143</a>–<a
+href="#xref-144">144장</a>을 추가한다.</p>
+<p><strong>다시 만나는 곳:</strong> <a href="#xref-149">149장</a>
+벡터미적분, <a href="10.html#xref-161">161장</a> 공간 미분형식, <a
+href="10.html#xref-163">163</a>·<a href="10.html#xref-165">165장</a>
+로런츠 계량으로 이어진다.</p>
+<h3 id="장-pullback과-외미분-pullback-and-exterior-derivative">146장
+Pullback과 외미분 (Pullback and Exterior Derivative)</h3>
+<p><a id="xref-146"></a></p>
+<p><a id="146장-pullback과-외미분"></a></p>
+<p><strong>핵심 질문:</strong> 공간을 옮기거나 형식을 미분할 때 어떤
+구조를 보존해야 할까?</p>
+<p>굽은 면을 좌표로 그려 적분할 때, 점의 값만 대입하면 면 조각의 방향과
+크기가 빠진다. 이 정보까지 함께 옮기는 도구가 pullback이다. 또 작은
+상자의 표면을 매번 적분하지 않고도 그곳에서 순선속이 얼마나 생기는지
+알고 싶다. 형식의 계수만 각각 미분해 나열하면 경계의 방향에 따른 합산이
+드러나지 않는다. 외미분 (exterior derivative)은 방향과 부호를 묶어,
+1-형식에서는 작은 면의 경계 순환을, 2-형식에서는 작은 부피의 경계
+순선속을 읽을 다음 차수의 형식을 만든다. 이 국소 계산과 실제 경계 적분의
+등식은 <a href="#xref-148">148장</a> Stokes 정리에서 확인한다.</p>
+<p><strong>외미분을 만들게 한 또 다른 문제 — 미분식이 어떤 면 위에서
+함께 성립할 수 있는가?</strong> 3차원 장을 간결하게 계산하려는
+깁스·헤비사이드의 벡터해석과, 미분형식의 발전은 관련되지만 같은 발견
+과정은 아니다. 카르탕의 1899년 논문은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>a</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><msub><mi>x</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\omega=\sum_i a_i(x)\,dx_i</annotation></semantics></math>
+같은 Pfaff 형식을 좌표변환으로 얼마나 단순하게 만들 수 있는지,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\omega=0</annotation></semantics></math>이라는
+조건을 만족하는 곡선·면을 어떻게 찾는지 다룬다. 단순히 계수만 미분해서는
+좌표를 바꿨을 때 보존할 구조가 드러나지 않는다. 그라스만의 외대수 등을
+이어받은 형식의 계산은 미분식과 그 미분 사이의 관계를 교대곱으로
+조직한다. 오늘날의 간단한 예로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mi>d</mi><mi>z</mi><mo>−</mo><mi>x</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">\alpha=dz-x\,dy</annotation></semantics></math>를
+보면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>α</mi><mo>=</mo><mi>−</mi><mi>d</mi><mi>x</mi><mo>∧</mo><mi>d</mi><mi>y</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">d\alpha=-dx\wedge dy\ne0</annotation></semantics></math>이므로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mi>d</mi><mi>f</mi></mrow><annotation encoding="application/x-tex">\alpha=df</annotation></semantics></math>인
+퍼텐셜은 있을 수 없다. 혼합미분의 대칭성이 강제하는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mi>f</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">d(df)=0</annotation></semantics></math>과
+충돌하기 때문이다. 이것은 닫힘이 완전성에 필요한 조건임을 보이는 예이며,
+일반적인 Pfaff 적분 가능성 문제 전체를 이 조건 하나로 해결했다는 뜻은
+아니다. <strong>외미분은 grad·curl·div의 기호를 줄이는 것뿐 아니라,
+미분식들이 함께 성립할 조건을 읽는 도구</strong>다. <a
+href="https://www.numdam.org/article/ASENS_1899_3_16__239_0.pdf">카르탕
+원전(1899), 서론과 형식의 계산</a> · <a
+href="https://library.si.edu/digital-library/book/elementsvectora00gibb">깁스의
+벡터해석 원전 안내</a></p>
+<h4 id="선형사상의-쌍대작용에서-pullback으로-확장하기-linear-map">146.1
+선형사상의 쌍대작용에서 pullback으로 확장하기 (linear map)</h4>
+<p><a id="1461-선형사상의-쌍대작용에서-pullback으로-확장하기"></a></p>
+<p>사상
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>x</mi><mo>,</mo><mi>x</mi><mo>+</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">F(x,y)=(2x,x+y)</annotation></semantics></math>에서
+출력의 1-형식
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>U</mi></mrow><annotation encoding="application/x-tex">dU</annotation></semantics></math>를
+입력으로 가져오면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>F</mi><mo>*</mo></msup><mi>d</mi><mi>U</mi><mo>=</mo><mn>2</mn><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">F^*dU=2dx</annotation></semantics></math>이고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>F</mi><mo>*</mo></msup><mi>d</mi><mi>V</mi><mo>=</mo><mi>d</mi><mi>x</mi><mo>+</mo><mi>d</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">F^*dV=dx+dy</annotation></semantics></math>이다.
+예를 들어 입력 벡터
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,3)</annotation></semantics></math>에
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">2dx</annotation></semantics></math>를
+적용하면 2이다. 먼저
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">DF(1,3)=(2,4)</annotation></semantics></math>로
+보내고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>U</mi></mrow><annotation encoding="application/x-tex">dU</annotation></semantics></math>로
+첫 좌표를 읽어도 2다. pullback은 측정 규칙을 입력 쪽으로 옮기는
+쌍대작용이다.</p>
+<h4
+id="pullback이-함수의-곱과-쐐기곱을-보존하고-사상의-합성-순서를-뒤집는-이유-wedge-product-composition">146.2
+pullback이 함수의 곱과 쐐기곱을 보존하고 사상의 합성 순서를 뒤집는 이유
+(wedge product; composition)</h4>
+<p><a id="1462-pullback이-함수의-곱과-쐐기곱을-보존하고-사상의-합성-순서를-뒤집는-이유"></a></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>:</mo><mi>X</mi><mo>→</mo><mi>Y</mi></mrow><annotation encoding="application/x-tex">F:X\to Y</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>:</mo><mi>Y</mi><mo>→</mo><mi>Z</mi></mrow><annotation encoding="application/x-tex">G:Y\to Z</annotation></semantics></math>라면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>∘</mo><mi>F</mi></mrow><annotation encoding="application/x-tex">G\circ F</annotation></semantics></math>는
+먼저 F를 적용한다. 반대로 Z에서 정의한 형식은 먼저
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>G</mi><mo>*</mo></msup><annotation encoding="application/x-tex">G^*</annotation></semantics></math>로
+Y에, 다음
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>F</mi><mo>*</mo></msup><annotation encoding="application/x-tex">F^*</annotation></semantics></math>로
+X에 가져오므로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>G</mi><mo>∘</mo><mi>F</mi><msup><mo stretchy="false" form="postfix">)</mo><mo>*</mo></msup><mo>=</mo><msup><mi>F</mi><mo>*</mo></msup><msup><mi>G</mi><mo>*</mo></msup></mrow><annotation encoding="application/x-tex">(G\circ F)^*=F^*G^*</annotation></semantics></math>이다.
+위 예에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>F</mi><mo>*</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mi>U</mi><mo>∧</mo><mi>d</mi><mi>V</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>d</mi><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>∧</mo><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mi>x</mi><mo>+</mo><mi>d</mi><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>2</mn><mi>d</mi><mi>x</mi><mo>∧</mo><mi>d</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">F^*(dU\wedge dV)=(2dx)\wedge(dx+dy)=2dx\wedge dy</annotation></semantics></math>이다.
+곱도 보존한다.</p>
+<h4
+id="유클리드-공간에서-외미분을-먼저-계산하기-좌표식곱법칙d를-두-번-적용하면-0인-이유-exterior-derivative">146.3
+유클리드 공간에서 외미분을 먼저 계산하기: 좌표식·곱법칙·d를 두 번
+적용하면 0인 이유 (exterior derivative)</h4>
+<p><a id="1463-유클리드-공간에서-외미분을-먼저-계산하기-좌표식곱법칙d를-두-번-적용하면-0인-이유"></a></p>
+<p>일반 1-형식
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mi>P</mi><mi>d</mi><mi>x</mi><mo>+</mo><mi>Q</mi><mi>d</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">\alpha=Pdx+Qdy</annotation></semantics></math>에서는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>α</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>Q</mi><mi>x</mi></msub><mo>−</mo><msub><mi>P</mi><mi>y</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>d</mi><mi>x</mi><mo>∧</mo><mi>d</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">d\alpha=(Q_x-P_y)dx\wedge dy</annotation></semantics></math>이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">P=y</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">Q=0</annotation></semantics></math>이면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>d</mi><mi>y</mi><mo>∧</mo><mi>d</mi><mi>x</mi><mo>=</mo><mi>−</mi><mi>d</mi><mi>x</mi><mo>∧</mo><mi>d</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">d(y\,dx)=dy\wedge dx=-dx\wedge dy</annotation></semantics></math>이다.
+아직 미분하지 않은 계수의 방향을 하나씩 추가하며, 중복 방향은 wedge로
+0이 되고 순서를 맞추면 부호가 정해진다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>가
+C²이면 교차미분이 같아
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mi>f</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">d(df)=0</annotation></semantics></math>이다.</p>
+<p><strong>일반 미분과 외미분은 무엇이 다른가?</strong> 함수에 처음
+적용하는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>f</mi></mrow><annotation encoding="application/x-tex">df</annotation></semantics></math>는
+전미분과 같다. 그러나
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>=</mo><mi>x</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">f=xy</annotation></semantics></math>의
+일반적인 이차 미분(헤시안)은 교차성분 1을 보존하고, 외미분은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mi>f</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>d</mi><mi>y</mi><mo>∧</mo><mi>d</mi><mi>x</mi><mo>+</mo><mi>d</mi><mi>x</mi><mo>∧</mo><mi>d</mi><mi>y</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">d(df)=dy\wedge dx+dx\wedge dy=0</annotation></semantics></math>으로
+교대 부분만 읽는다. 좌표 기저의 한 항을 외미분할 때는 계수를 편미분하고
+새 기저를 왼쪽에 쐐기곱한 다음, 반복 기저를 0으로 만들고 순서를 맞춘다.
+이 계산법을 0·1·2-형식에 각각 적용하고, 작은 사각형의 순환과 라플라시안
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>⋆</mi><mi>d</mi><mo>⋆</mo><mi>d</mi><mi>f</mi></mrow><annotation encoding="application/x-tex">\star d\star df</annotation></semantics></math>까지
+직접 계산한다. <span>외미분 계산 노트 — Del의 정의,
+gradient·curl·divergence·Laplacian의 기하학적 그림과 대응표</span></p>
+<h4
+id="좌표독립성과-pullback외미분의-양립-independence-exterior-derivative-coordinates">146.4
+좌표독립성과 pullback·외미분의 양립 (independence; exterior derivative;
+coordinates)</h4>
+<p><a id="1464-좌표독립성과-pullback외미분의-양립"></a></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>x</mi><mo>,</mo><mi>x</mi><mo>+</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">F(x,y)=(2x,x+y)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mi>U</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>V</mi></mrow><annotation encoding="application/x-tex">\alpha=U\,dV</annotation></semantics></math>를
+쓰면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>F</mi><mo>*</mo></msup><mi>α</mi><mo>=</mo><mn>2</mn><mi>x</mi><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mi>x</mi><mo>+</mo><mi>d</mi><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">F^*\alpha=2x(dx+dy)</annotation></semantics></math>이므로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>F</mi><mo>*</mo></msup><mi>α</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>2</mn><mi>d</mi><mi>x</mi><mo>∧</mo><mi>d</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">d(F^*\alpha)=2dx\wedge dy</annotation></semantics></math>이다.
+반대로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>α</mi><mo>=</mo><mi>d</mi><mi>U</mi><mo>∧</mo><mi>d</mi><mi>V</mi></mrow><annotation encoding="application/x-tex">d\alpha=dU\wedge dV</annotation></semantics></math>를
+먼저 계산한 뒤 당겨와도
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>d</mi><mi>x</mi><mo>∧</mo><mi>d</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">2dx\wedge dy</annotation></semantics></math>이다.
+일반 매끄러운 사상에서도
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><msup><mi>F</mi><mo>*</mo></msup><mo>=</mo><msup><mi>F</mi><mo>*</mo></msup><mi>d</mi></mrow><annotation encoding="application/x-tex">dF^*=F^*d</annotation></semantics></math>이다.
+좌표에 따라 보이는 성분은 달라도 계산의 본질은 같다는 뜻이다.</p>
+<h4 id="작은-사각형의-둘레로-외미분을-읽는다.-exterior-derivative">146.5
+작은 사각형의 둘레로 외미분을 읽는다. (exterior derivative)</h4>
+<p><a id="1465-작은-사각형의-둘레로-외미분을-읽는다"></a></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mi>x</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">\alpha=x\,dy</annotation></semantics></math>를
+평면에 놓고, 양의 방향으로 도는 작은 사각형의 왼쪽과 오른쪽 변을
+비교한다. 오른쪽의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>가
+더 크므로 순환 적분에 넓이만큼 남으며, 좌표식으로는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>α</mi><mo>=</mo><mi>d</mi><mi>x</mi><mo>∧</mo><mi>d</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">d\alpha=dx\wedge dy</annotation></semantics></math>다.
+함수는 0-형식으로 두고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>f</mi></mrow><annotation encoding="application/x-tex">df</annotation></semantics></math>가
+1-형식이 되는 것부터 같은 규칙을 적용한다.</p>
+<h4 id="작은-상자의-표면으로-외미분을-읽는다.-exterior-derivative">146.6
+작은 상자의 표면으로 외미분을 읽는다. (exterior derivative)</h4>
+<p><a id="xref-146-6"></a></p>
+<p><a id="1466-작은-상자의-표면으로-외미분을-읽는다"></a></p>
+<p>매끄러운 벡터장
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold-italic">𝑩</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>B</mi><mi>x</mi></msub><mo>,</mo><msub><mi>B</mi><mi>y</mi></msub><mo>,</mo><msub><mi>B</mi><mi>z</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathbf B=(B_x,B_y,B_z)</annotation></semantics></math>에서
+면의 선속을 읽는 형식을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><msub><mi>B</mi><mi>x</mi></msub><mspace width="0.167em"></mspace><mi>d</mi><mi>y</mi><mo>∧</mo><mi>d</mi><mi>z</mi><mo>+</mo><msub><mi>B</mi><mi>y</mi></msub><mspace width="0.167em"></mspace><mi>d</mi><mi>z</mi><mo>∧</mo><mi>d</mi><mi>x</mi><mo>+</mo><msub><mi>B</mi><mi>z</mi></msub><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>∧</mo><mi>d</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">\beta=B_x\,dy\wedge dz+B_y\,dz\wedge dx+B_z\,dx\wedge dy</annotation></semantics></math>로
+둔다. 마주 보는 두 면의 바깥 법선은 반대 방향이다. 두 면의 선속을 더하고
+세 축의 쌍을 모두 합하면 일차에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>∂</mi><mi>x</mi></msub><msub><mi>B</mi><mi>x</mi></msub><mo>+</mo><msub><mi>∂</mi><mi>y</mi></msub><msub><mi>B</mi><mi>y</mi></msub><mo>+</mo><msub><mi>∂</mi><mi>z</mi></msub><msub><mi>B</mi><mi>z</mi></msub><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi mathvariant="normal">Δ</mi><mi>V</mi></mrow><annotation encoding="application/x-tex">(\partial_xB_x+\partial_yB_y+\partial_zB_z)\,\Delta V</annotation></semantics></math>가
+남는다. 따라서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>β</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>∇</mi><mo>⋅</mo><mi mathvariant="bold-italic">𝑩</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>∧</mo><mi>d</mi><mi>y</mi><mo>∧</mo><mi>d</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">d\beta=(\nabla\cdot\mathbf B)\,dx\wedge dy\wedge dz</annotation></semantics></math>이고,
+이 3-형식의 계수인 발산이 부피당 순유출을 나타낸다. 예를 들어
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold-italic">𝑩</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>−</mi><mi>y</mi><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathbf B=(x,-y,0)</annotation></semantics></math>에서는
+두 미분이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">1,-1</annotation></semantics></math>로
+각각 0이 아니어도 합은 0이다. 장이 위치에 따라 변한다는 것과 발산이
+있다는 것은 다른 조건이다. 아직 자기장 법칙을 가정한 것이 아니라 임의의
+매끄러운 장에 대해 이 연산이 무엇을 재는지 확인한 것이다.</p>
+<h4 id="내부곱interior-product-형식의-입력-하나를-고정한다">146.7
+내부곱(interior product) — 형식의 입력 하나를 고정한다</h4>
+<p><a id="xref-146-7"></a></p>
+<p><strong>왜 필요한가?</strong> 전자기 2-form은 두 벡터를 받아 수를
+준다. 그중 하나를 관측자의 시간 방향으로 고정하면 나머지 방향에 작용하는
+1-form이 남는다. 복잡한 새로운 연산이 아니라, 다중선형사상의 인수 하나를
+고정하는 <a href="02.html#xref-26">26장</a>의 계산이다.</p>
+<p>벡터장
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>와
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-form
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math>에
+대해 내부곱(삽입)
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ι</mi><mi>X</mi></msub><annotation encoding="application/x-tex">\iota_X</annotation></semantics></math>를</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>ι</mi><mi>X</mi></msub><mi>α</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>v</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>v</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>α</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>,</mo><msub><mi>v</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>v</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(\iota_X\alpha)(v_1,\dots,v_{k-1})
+=\alpha(X,v_1,\dots,v_{k-1})</annotation></semantics></math></p>
+<p>로 정의한다. 즉
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ι</mi><mi>X</mi></msub><mo>:</mo><msup><mi mathvariant="normal">Ω</mi><mi>k</mi></msup><mo>→</mo><msup><mi mathvariant="normal">Ω</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\iota_X:\Omega^k\to\Omega^{k-1}</annotation></semantics></math>다.
+0-form에서는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ι</mi><mi>X</mi></msub><mi>f</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\iota_Xf=0</annotation></semantics></math>으로
+둔다. 외미분
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>는
+차수를 높이고, 내부곱은 차수를 낮춘다. 계량에 의존하지 않으며 Hodge
+star와도 다른 연산이다.</p>
+<p>예를 들어
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mi>d</mi><mi>x</mi><mo>∧</mo><mi>d</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">\alpha=dx\wedge dy</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mn>2</mn><msub><mi>∂</mi><mi>x</mi></msub><mo>+</mo><mn>3</mn><msub><mi>∂</mi><mi>y</mi></msub></mrow><annotation encoding="application/x-tex">X=2\partial_x+3\partial_y</annotation></semantics></math>이면
+임의의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mi>a</mi><msub><mi>∂</mi><mi>x</mi></msub><mo>+</mo><mi>b</mi><msub><mi>∂</mi><mi>y</mi></msub></mrow><annotation encoding="application/x-tex">v=a\partial_x+b\partial_y</annotation></semantics></math>에
+대해</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>ι</mi><mi>X</mi></msub><mi>α</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>2</mn><mi>b</mi><mo>−</mo><mn>3</mn><mi>a</mi><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>ι</mi><mi>X</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mi>x</mi><mo>∧</mo><mi>d</mi><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>2</mn><mi>d</mi><mi>y</mi><mo>−</mo><mn>3</mn><mi>d</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">(\iota_X\alpha)(v)=2b-3a,\qquad
+\iota_X(dx\wedge dy)=2dy-3dx.</annotation></semantics></math></p>
+<p>면의 두 입력 중 첫 방향을 고정했으므로 나머지 입력에 따라 부호 있는
+넓이를 읽는 1-form이 되었다. 1-form
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>f</mi></mrow><annotation encoding="application/x-tex">df</annotation></semantics></math>에
+대해
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ι</mi><mi>X</mi></msub><mi>d</mi><mi>f</mi><mo>=</mo><mi>d</mi><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\iota_Xdf=df(X)</annotation></semantics></math>는
+바로 방향미분이다. 부피형식
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">v</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">l</mi></mrow><mo>=</mo><mi>d</mi><mi>x</mi><mo>∧</mo><mi>d</mi><mi>y</mi><mo>∧</mo><mi>d</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">\mathrm{vol}=dx\wedge dy\wedge dz</annotation></semantics></math>에
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mi>P</mi><msub><mi>∂</mi><mi>x</mi></msub><mo>+</mo><mi>Q</mi><msub><mi>∂</mi><mi>y</mi></msub><mo>+</mo><mi>R</mi><msub><mi>∂</mi><mi>z</mi></msub></mrow><annotation encoding="application/x-tex">X=P\partial_x+Q\partial_y+R\partial_z</annotation></semantics></math>를
+넣으면</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ι</mi><mi>X</mi></msub><mrow><mi mathvariant="normal">v</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">l</mi></mrow><mo>=</mo><mi>P</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>y</mi><mo>∧</mo><mi>d</mi><mi>z</mi><mo>+</mo><mi>Q</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>z</mi><mo>∧</mo><mi>d</mi><mi>x</mi><mo>+</mo><mi>R</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>∧</mo><mi>d</mi><mi>y</mi><mo>=</mo><mi>⋆</mi><msup><mi>X</mi><mi>♭</mi></msup></mrow><annotation encoding="application/x-tex">\iota_X\mathrm{vol}=P\,dy\wedge dz+Q\,dz\wedge dx+R\,dx\wedge dy
+=\star X^\flat</annotation></semantics></math></p>
+<p>이라는 선속 2-form을 얻는다. 마지막 등식은 유클리드 계량과 방향을
+지정한 경우다. 이 계산은 <a href="10.html#xref-165">165장</a>의 전류
+3-form, <a href="10.html#xref-170">170장</a>의 곡률 수축에서도 다시
+쓰인다.</p>
+<p>쐐기곱에는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ι</mi><mi>X</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>α</mi><mo>∧</mo><mi>β</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>ι</mi><mi>X</mi></msub><mi>α</mi><mo stretchy="false" form="postfix">)</mo><mo>∧</mo><mi>β</mi><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>k</mi></msup><mi>α</mi><mo>∧</mo><msub><mi>ι</mi><mi>X</mi></msub><mi>β</mi></mrow><annotation encoding="application/x-tex">\iota_X(\alpha\wedge\beta)=(\iota_X\alpha)\wedge\beta+(-1)^k\alpha\wedge\iota_X\beta</annotation></semantics></math>가
+성립한다(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">deg</mi><mo>&#8289;</mo></mrow><mi>α</mi><mo>=</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">\deg\alpha=k</annotation></semantics></math>).
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k=1</annotation></semantics></math>이고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mi>d</mi><mi>x</mi><mo>,</mo><mi>β</mi><mo>=</mo><mi>d</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">\alpha=dx,\beta=dy</annotation></semantics></math>인
+경우 위 계산으로 부호를 확인할 수 있다.</p>
+<h4 id="lie-미분-흐름이-형식을-어떻게-바꾸는가-differentiation">146.8
+Lie 미분 — 흐름이 형식을 어떻게 바꾸는가? (differentiation)</h4>
+<p><a id="xref-146-8"></a></p>
+<p><a id="1468-lie-미분--흐름이-형식을-어떻게-바꾸는가"></a></p>
+<p><strong>무엇을 미분할 것인가?</strong> 서로 다른 점의 형식을 직접
+빼기 전에 그 둘을 같은 공간으로 옮겨야 한다. 벡터장
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>가
+만드는 국소 흐름
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="normal">Φ</mi><mi>t</mi></msub><annotation encoding="application/x-tex">\Phi_t</annotation></semantics></math>를
+이용하면 pullback으로 원래 점의 접공간에서 값을 비교할 수 있다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="script">ℒ</mi><mi>X</mi></msub><mi>α</mi><mo>=</mo><msub><mrow><mfrac><mi>d</mi><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><msubsup><mi mathvariant="normal">Φ</mi><mi>t</mi><mo>*</mo></msubsup><mi>α</mi><mo stretchy="true" form="postfix">|</mo></mrow><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathcal L_X\alpha=\left.\frac{d}{dt}\Phi_t^*\alpha\right|_{t=0}.</annotation></semantics></math></p>
+<p>함수에서는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="script">ℒ</mi><mi>X</mi></msub><mi>f</mi><mo>=</mo><mi>d</mi><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal L_X f=df(X)</annotation></semantics></math>다.
+예컨대
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><msub><mi>∂</mi><mi>x</mi></msub></mrow><annotation encoding="application/x-tex">X=\partial_x</annotation></semantics></math>이면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">Φ</mi><mi>t</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>+</mo><mi>t</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\Phi_t(x,y)=(x+t,y)</annotation></semantics></math>이고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="script">ℒ</mi><mi>X</mi></msub><mi>f</mi><mo>=</mo><msub><mi>f</mi><mi>x</mi></msub></mrow><annotation encoding="application/x-tex">\mathcal L_X f=f_x</annotation></semantics></math>다.
+형식에서도 계수뿐 아니라 기저의 변화까지 pullback에 포함한다. Cartan의
+공식은 이를 두 가지 차수 변화 연산의 합으로 나타낸다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><menclose notation="box"><mrow><msub><mi mathvariant="script">ℒ</mi><mi>X</mi></msub><mi>α</mi><mo>=</mo><mi>d</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>ι</mi><mi>X</mi></msub><mi>α</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mi>ι</mi><mi>X</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mi>α</mi><mo stretchy="false" form="postfix">)</mo></mrow></menclose><mi>.</mi></mrow><annotation encoding="application/x-tex">\boxed{\mathcal L_X\alpha=d(\iota_X\alpha)+\iota_X(d\alpha)}.</annotation></semantics></math></p>
+<p>이 공식은 함수에서 성립하고,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>와
+교환하며 쐐기곱의 보통 Leibniz 법칙을 만족하는 차수 0의 연산이라는
+성질로 국소 좌표의 생성원
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>,</mo><mi>d</mi><msup><mi>x</mi><mi>j</mi></msup></mrow><annotation encoding="application/x-tex">f,dx^j</annotation></semantics></math>에
+대해 확인할 수 있다. 예를 들어
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mi>x</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">\alpha=x\,dy</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><msub><mi>∂</mi><mi>x</mi></msub></mrow><annotation encoding="application/x-tex">X=\partial_x</annotation></semantics></math>이면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi mathvariant="normal">Φ</mi><mi>t</mi><mo>*</mo></msubsup><mi>α</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>+</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mi>d</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">\Phi_t^*\alpha=(x+t)dy</annotation></semantics></math>라서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="script">ℒ</mi><mi>X</mi></msub><mi>α</mi><mo>=</mo><mi>d</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">\mathcal L_X\alpha=dy</annotation></semantics></math>이다.
+오른쪽에서는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ι</mi><mi>X</mi></msub><mi>α</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\iota_X\alpha=0</annotation></semantics></math>이고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ι</mi><mi>X</mi></msub><mi>d</mi><mi>α</mi><mo>=</mo><msub><mi>ι</mi><mi>X</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mi>x</mi><mo>∧</mo><mi>d</mi><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>d</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">\iota_Xd\alpha=\iota_X(dx\wedge dy)=dy</annotation></semantics></math>라서
+같은 결과다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mi>x</mi><msub><mi>∂</mi><mi>x</mi></msub></mrow><annotation encoding="application/x-tex">X=x\partial_x</annotation></semantics></math>이면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="script">ℒ</mi><mi>X</mi></msub><mi>d</mi><mi>x</mi><mo>=</mo><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\mathcal L_X dx=dx</annotation></semantics></math>이므로
+계수가 상수인 형식도 흐름에 의해 변할 수 있다.</p>
+<p>벡터장의 Lie 괄호는 함수에 작용하는 두 방향미분의 교환자
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>X</mi><mo>,</mo><mi>Y</mi><mo stretchy="false" form="postfix">]</mo><mi>f</mi><mo>=</mo><mi>X</mi><mo stretchy="false" form="prefix">(</mo><mi>Y</mi><mi>f</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>Y</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mi>f</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">[X,Y]f=X(Yf)-Y(Xf)</annotation></semantics></math>로
+정의한다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><msub><mi>∂</mi><mi>x</mi></msub></mrow><annotation encoding="application/x-tex">X=\partial_x</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mo>=</mo><mi>x</mi><msub><mi>∂</mi><mi>y</mi></msub></mrow><annotation encoding="application/x-tex">Y=x\partial_y</annotation></semantics></math>이면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>X</mi><mo>,</mo><mi>Y</mi><mo stretchy="false" form="postfix">]</mo><mo>=</mo><msub><mi>∂</mi><mi>y</mi></msub></mrow><annotation encoding="application/x-tex">[X,Y]=\partial_y</annotation></semantics></math>다.
+두 방향으로 순서대로 작은 이동을 했을 때 순서가 다른 까닭을 나타낸다. <a
+href="10.html#xref-169">169장</a>의 비틀림은 이 괄호와 두 공변미분을
+비교한다.</p>
+<p><strong>구별할 것:</strong> Lie 미분은 흐름을 이용하며 접속이나
+계량이 필요하지 않다. 공변미분
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>∇</mi><mi>X</mi></msub><annotation encoding="application/x-tex">\nabla_X</annotation></semantics></math>는
+주어진 접속으로 이웃한 섬유를 비교한다. 일반상대론에서 두 미분을
+혼용하면 안 된다. <a
+href="../notes/video-motion-magnification.html">영상 움직임 확대 노트
+14절</a>에서 이동의 생성자와 Cartan 공식을 이미 구체적인 영상 관측에
+적용했다.</p>
+<p><strong>혼자 확인:</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mi>x</mi><mi>y</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">\alpha=xy\,dx+x^2\,dy</annotation></semantics></math>이면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>α</mi></mrow><annotation encoding="application/x-tex">d\alpha</annotation></semantics></math>는
+무엇인가?
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>∧</mo><mi>d</mi><mi>x</mi><mo>=</mo><mi>−</mi><mi>x</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>∧</mo><mi>d</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">d(xy)\wedge dx=-x\,dx\wedge dy</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><mo>∧</mo><mi>d</mi><mi>y</mi><mo>=</mo><mn>2</mn><mi>x</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>∧</mo><mi>d</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">d(x^2)\wedge dy=2x\,dx\wedge dy</annotation></semantics></math>이므로
+합은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>∧</mo><mi>d</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">x\,dx\wedge dy</annotation></semantics></math>이다.
+아직 미분하지 않은 계수를 미분하고 중복 방향을 없애며 순서의 부호를
+맞춘다.</p>
+<p><strong>선행:</strong> <a href="02.html#xref-24">24장</a> 쌍대사상,
+<a href="03.html#xref-62">62장</a> 연쇄법칙, <a
+href="03.html#xref-65">65장</a>의 혼합편미분 교환 조건, <a
+href="#xref-141">141</a>·<a href="#xref-145">145장</a>. 먼저 유클리드
+공간에서 설명하고 <a href="#xref-143">143</a>–<a
+href="#xref-144">144장</a> 이후 다양체로 확장한다.</p>
+<p><strong>다시 만나는 곳:</strong> <a href="#xref-148">148장</a> Stokes
+정리와 <a href="#xref-149">149장</a> closed/exact, <a
+href="10.html#xref-161">161</a>·<a href="10.html#xref-165">165장</a>
+Maxwell 방정식에서 회수한다. 응용: <a
+href="../notes/video-motion-magnification.html">Eulerian 영상 움직임
+확대 14절</a> — 움직인 영상을 역운동의 pullback으로, 밝기 보존을 시공간
+1-form의 소거 조건
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>I</mi><mo stretchy="false" form="prefix">(</mo><mi>Y</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">dI(Y)=0</annotation></semantics></math>으로
+읽는다.</p>
+<h3
+id="장-미분형식의-적분과-국소-적분의-접합-integration-of-differential-forms">147장
+미분형식의 적분과 국소 적분의 접합 (Integration of Differential
+Forms)</h3>
+<p><a id="xref-147"></a></p>
+<p><a id="147장-미분형식의-적분과-국소-적분의-접합"></a></p>
+<p><strong>핵심 질문:</strong> 서로 겹치는 좌표계의 계산을 어떻게 하나의
+전역 적분으로 합칠까?</p>
+<p>구면 전체에 걸친 유량을 계산하려면 좌표 하나로는 부족하고, 여러 좌표
+조각에서 계산한 적분을 합쳐야 한다. 조각이 겹치는 곳을 두 번 세면 안
+되고, 좌표를 바꿔도 같은 값이 나와야 한다. 이 장은 방향이 있는
+다양체에서 최고차 형식을 적분하고, 변수변환과 미분형식의 당김이
+일관된다는 것, 합이 1인 국소 가중치(단위분할)로 겹침을 처리하는 방법을
+다룬다.</p>
+<h4
+id="방향이-주어진-k차원-다양체에서-최상차수-k-형식을-적분하기-manifold-dimension">147.1
+방향이 주어진 k차원 다양체에서 최상차수 k-형식을 적분하기 (manifold;
+dimension)</h4>
+<p><a id="1471-방향이-주어진-k차원-다양체에서-최상차수-k-형식을-적분하기"></a></p>
+<p>곡선에서 1-형식, 면에서 2-형식, 부피 영역에서 3-형식을 적분한다.
+적분할 공간의 차원과 형식의 차수가 같아야 각 작은 조각에서 스칼라 기여를
+읽을 수 있다. 선의 방향이나 면의 방향을 뒤집으면 적분의 부호가
+바뀐다.</p>
+<h4
+id="한-좌표계의-pullback-적분과-변수변환에-의한-일관성-change-of-variables-integration">147.2
+한 좌표계의 pullback 적분과 변수변환에 의한 일관성 (change of variables;
+integration)</h4>
+<p><a id="1472-한-좌표계의-pullback-적분과-변수변환에-의한-일관성"></a></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>u</mi><mo>,</mo><mn>3</mn><mi>v</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">F(u,v)=(2u,3v)</annotation></semantics></math>로
+단위정사각형을 직사각형에 보낸다면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>F</mi><mo>*</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mi>x</mi><mo>∧</mo><mi>d</mi><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>6</mn><mi>d</mi><mi>u</mi><mo>∧</mo><mi>d</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">F^*(dx\wedge dy)=6du\wedge dv</annotation></semantics></math>이다.
+입력 좌표에서 적분하면 6이고 출력 영역의 방향 있는 넓이도 6이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>,</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">u,v</annotation></semantics></math>
+순서를 교환하면 부호가 달라진다. 보통 넓이에 사용한 절댓값 Jacobian과
+방향 있는 형식의 Jacobian을 구별한다.</p>
+<p><strong>같은 길을 다른 속도로 걸어도 적분이 같을까?</strong> 선분
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,1]</annotation></semantics></math>을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">x=t</annotation></semantics></math>와
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>+</mo><msup><mi>t</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">x=(t+t^2)/2</annotation></semantics></math>로
+각각 매개화한다. 두 경우 모두
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">x\,dx</annotation></semantics></math>를
+당겨 와 적분하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math>이다.
+같은 선분을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>으로
+거슬러 가면 값은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">-1/2</annotation></semantics></math>이다.
+매개화가 달라질 때는 미분이 속도를 반영하고, 방향을 뒤집으면 적분의
+부호가 바뀐다.</p>
+<p>면에서도 같은 순서를 쓴다. 매개화
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">r(u,v)</annotation></semantics></math>를
+정하고, 두 접벡터
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>r</mi><mi>u</mi></msub><mo>,</mo><msub><mi>r</mi><mi>v</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(r_u,r_v)</annotation></semantics></math>를
+형식에 넣은 값을 매개변수 영역에서 적분한다. 차원이 1, 2, 3일 때 각각
+어떤 접벡터를 넣는지 써 보고, 최상차수 형식을 당겨 올 때 Jacobian의
+행렬식이 생기는 이유를 <a href="#xref-141-4">141.4절</a>에 연결한다.</p>
+<h4 id="단위분할-합이-1인-국소-가중치로-겹침을-조절하기">147.3 단위분할:
+합이 1인 국소 가중치로 겹침을 조절하기</h4>
+<p>두 좌표계가 같은 영역을 겹쳐 덮을 때 각 좌표계에서 계산한 값을 그대로
+더하면 중복 계산된다. 두 가중치
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ρ</mi><mn>1</mn></msub><mo>,</mo><msub><mi>ρ</mi><mn>2</mn></msub><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\rho_1,\rho_2\ge0</annotation></semantics></math>를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ρ</mi><mn>1</mn></msub><mo>+</mo><msub><mi>ρ</mi><mn>2</mn></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\rho_1+\rho_2=1</annotation></semantics></math>로
+고르면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><msub><mi>ρ</mi><mn>1</mn></msub><mi>α</mi><mo>+</mo><msub><mi>ρ</mi><mn>2</mn></msub><mi>α</mi></mrow><annotation encoding="application/x-tex">\alpha=\rho_1\alpha+\rho_2\alpha</annotation></semantics></math>이다.
+겹치는 영역에서 0.3과 0.7을 부여해도 총 기여는 원래와 같다. 매끄러운
+국소 가중치들의 단위분할(partition of unity)이 이 일을 한다.</p>
+<h4
+id="콤팩트-지지적분가능성국소유한성의-역할-단위분할-존재-증명은-심화.-compact">147.4
+콤팩트 지지·적분가능성·국소유한성의 역할; 단위분할 존재 증명은 심화.
+(compact)</h4>
+<p><a id="xref-147-4"></a></p>
+<p><a id="1474-콤팩트-지지적분가능성국소유한성의-역할-단위분할-존재-증명은-심화"></a></p>
+<p><a href="03.html#xref-47">47.4절</a>에서 함수의 콤팩트 지지를
+정의했다. 미분형식도 0이 아닌 점들의 닫힘을 지지로 삼는다. 콤팩트
+지지집합을 좌표 근방들로 덮으면 유한 부분덮개를 선택할 수 있으므로,
+적절한 단위분할을 사용하여 유한 개의 국소 적분을 합하는 문제가 된다.
+다양체 전체가 콤팩트할 필요는 없다.</p>
+<h4 id="방향-있는-적분과-길이넓이-비교하기.-integration">147.5 방향 있는
+적분과 길이·넓이 비교하기. (integration)</h4>
+<p><a id="1475-방향-있는-적분과-길이넓이-비교하기"></a></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo>,</mo><mi>u</mi><mo>+</mo><mn>2</mn><mi>v</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">r(u,v)=(u,v,u+2v)</annotation></semantics></math>로
+단위 정사각형을 평면에 올린다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>x</mi><mo>∧</mo><mi>d</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">dx\wedge dy</annotation></semantics></math>의
+적분은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>이고,
+실제 곡면 넓이는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><msub><mi>r</mi><mi>u</mi></msub><mo>×</mo><msub><mi>r</mi><mi>v</mi></msub><mo stretchy="false" form="postfix">∥</mo><mo>=</mo><msqrt><mn>6</mn></msqrt></mrow><annotation encoding="application/x-tex">\|r_u\times r_v\|=\sqrt6</annotation></semantics></math>을
+적분해
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mn>6</mn></msqrt><annotation encoding="application/x-tex">\sqrt6</annotation></semantics></math>이다.
+방향을 뒤집으면 2-형식의 적분은 부호가 바뀌고, 넓이와 호길이는 같다.
+길이에서 쓰는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><msup><mi>r</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">∥</mo></mrow><annotation encoding="application/x-tex">\|r&#39;(t)\|</annotation></semantics></math>는
+벡터 길이이므로 1-형식의 선형 입력과 구별해 계산한다.</p>
+<h4
+id="단체와-사슬-적분할-영역도-선형대수의-대상으로-만들기-rudin-10.2610.32.">147.6
+단체와 사슬 — 적분할 영역도 선형대수의 대상으로 만들기 (Rudin
+10.26–10.32).</h4>
+<p>삼각형을 둘로 나누어 각각 적분하면 원래 영역의 적분을 얻는다. 그런데
+경계 적분에서는 내부의 공통 변이 반대 방향으로 두 번 등장해 사라진다.
+이를 계산의 우연이 아니라 선형연산으로 만들고 싶다. 표준
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-단체
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi mathvariant="normal">Δ</mi><mi>k</mi></msup><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>t</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>:</mo><msub><mi>t</mi><mi>i</mi></msub><mo>≥</mo><mn>0</mn><mo>,</mo><mspace width="0.222em"></mspace><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>t</mi><mi>i</mi></msub><mo>≤</mo><mn>1</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\Delta^k=\{(t_1,\ldots,t_k):t_i\ge0,\ \sum_i t_i\le1\}</annotation></semantics></math>는
+꼭짓점
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><msub><mi>e</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>e</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">0,e_1,\ldots,e_k</annotation></semantics></math>의
+볼록껍질이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">k=0,1,2,3</annotation></semantics></math>이면
+점, 선분, 삼각형, 사면체다. 순서를 정한 꼭짓점
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><msub><mi>v</mi><mn>0</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>v</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[v_0,\ldots,v_k]</annotation></semantics></math>는
+아핀 사상
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>↦</mo><msub><mi>v</mi><mn>0</mn></msub><mo>+</mo><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>t</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>v</mi><mi>i</mi></msub><mo>−</mo><msub><mi>v</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">t\mapsto v_0+\sum_i t_i(v_i-v_0)</annotation></semantics></math>을
+정한다. 일반화하면 매끄러운 사상
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>:</mo><msup><mi mathvariant="normal">Δ</mi><mi>k</mi></msup><mo>→</mo><mi>M</mi></mrow><annotation encoding="application/x-tex">\sigma:\Delta^k\to M</annotation></semantics></math>
+자체를 특이 단체로 삼는다. 단체는 매개화된 영역이며 반드시 단사일 필요는
+없다.</p>
+<p>유한 형식합
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><msub><mo>∑</mo><mi>j</mi></msub><msub><mi>c</mi><mi>j</mi></msub><msub><mi>σ</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">C=\sum_j c_j\sigma_j</annotation></semantics></math>를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-사슬이라
+한다(보통 정수 계수, 여기서는 선형대수 해석에 실수 계수도 허용). 단체
+자체를 생성원으로 갖는 자유 모듈 또는 벡터공간이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-형식은
+사슬을 입력받는 선형 측정으로</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∫</mo><mi>C</mi></msub><mi>ω</mi><mo>:=</mo><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>c</mi><mi>j</mi></msub><msub><mo>∫</mo><msup><mi mathvariant="normal">Δ</mi><mi>k</mi></msup></msub><msubsup><mi>σ</mi><mi>j</mi><mo>*</mo></msubsup><mi>ω</mi></mrow><annotation encoding="application/x-tex">\int_C\omega:=\sum_j c_j\int_{\Delta^k}\sigma_j^*\omega</annotation></semantics></math></p>
+<p>를 준다. 꼭짓점 순서를 홀수 번 바꾸면 방향 있는 적분의 부호가 바뀐다.
+적분과 사슬의 관계는 벡터와 쌍대공간의 평가에 해당한다. 다음 장에서는
+사슬에서 경계를 만드는 연산을 정의하여 Stokes 정리를 두 평가 사이의
+등식으로 다시 읽는다.</p>
+<p><strong>선행:</strong> <a href="03.html#xref-67">67</a>–<a
+href="03.html#xref-74">74장</a> 중 리만·다중적분과 변수변환, <a
+href="#xref-142">142</a>–<a href="#xref-146">146장</a>
+방향·좌표·pullback. 처음에는 한 좌표계의 콤팩트 지지 형식부터
+시작한다.</p>
+<p><strong>다시 만나는 곳:</strong> <a href="#xref-148">148장</a> Stokes
+정리, <a href="10.html#xref-162">162장</a> 에너지 보존, <a
+href="10.html#xref-165-3">165.3</a>–<a
+href="10.html#xref-165-4">165.4절</a> 시공간 Maxwell 방정식의 적분
+해석에서 재사용한다.</p>
+<h3 id="장-일반화된-stokes-정리-generalized-stokes-theorem">148장
+일반화된 Stokes 정리 (Generalized Stokes Theorem)</h3>
+<p><a id="xref-148"></a></p>
+<p><a id="148장-일반화된-stokes-정리"></a></p>
+<p><strong>핵심 질문:</strong> 내부에서의 변화가 왜 경계에서의 측정과
+연결될까?</p>
+<p>미적분학의 기본정리, Green 정리, 발산 정리, 고전 Stokes 정리는 모두
+’안쪽에서의 변화를 모으면 경계에서의 값이 된다’는 모양이다. 네 정리를
+따로 증명하고 외우는 대신 하나의 문장으로 쓸 수 있다면, 차원과 좌표가
+바뀌어도 같은 논리를 쓸 수 있다. 이 장은 외미분과 경계의 방향을 이용해
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∫</mo><mi>M</mi></msub><mi>d</mi><mi>ω</mi><mo>=</mo><msub><mo>∫</mo><mrow><mi>∂</mi><mi>M</mi></mrow></msub><mi>ω</mi></mrow><annotation encoding="application/x-tex">\int_M d\omega=\int_{\partial M}\omega</annotation></semantics></math>를
+세우고 네 고전 정리를 회수한다.</p>
+<p><strong>왜 여러 적분정리를 하나로 묶는가?</strong> 선적분의 끝점,
+면적분의 테두리, 부피적분의 표면은 차원이 다르지만, 조각들을 붙이면 안쪽
+경계가 서로 반대 방향으로 두 번 나타나 지워진다는 공통 구조를 가진다.
+고전 적분정리들이 서로 다른 문제에서 발전한 뒤, 미분형식의 언어는 그
+구조를 차원에 맞게 그대로 표현할 수 있게 했다. 따라서 여기서의 통합은
+카르탕 한 사람이 전자기학을 정리하려고 네 정리를 한 번에 발명했다는
+이야기가 아니다. <strong>어떤 차수의 대상을 적분하는지와 경계의 방향을
+기록하면, 이미 알던 계산을 다른 차원에서도 재사용할 수 있다</strong>는
+것이 새 언어를 배울 이유다. 이 단락은 앞선 역사적 작업을 오늘날의
+관점에서 묶어 읽는 설명이다.</p>
+<p><strong>아는 것에서 출발하기.</strong> 이미 쓴 세 정리를 나란히 놓아
+보자.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><msup><mi>f</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><msub><mo>∬</mo><mi>R</mi></msub><mo minsize="180%" maxsize="180%" stretchy="true" form="prefix">(</mo><mfrac><mrow><mi>∂</mi><mi>Q</mi></mrow><mrow><mi>∂</mi><mi>x</mi></mrow></mfrac><mo>−</mo><mfrac><mrow><mi>∂</mi><mi>P</mi></mrow><mrow><mi>∂</mi><mi>y</mi></mrow></mfrac><mo minsize="180%" maxsize="180%" stretchy="true" form="postfix">)</mo><mi>d</mi><mi>A</mi><mo>=</mo><msub><mo>∮</mo><mrow><mi>∂</mi><mi>R</mi></mrow></msub><mi>P</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>+</mo><mi>Q</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>y</mi><mo>,</mo><mspace width="2.0em"></mspace><msub><mo>∭</mo><mi>V</mi></msub><mrow><mi mathvariant="normal">div</mi><mo>&#8289;</mo></mrow><mi>F</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>V</mi><mo>=</mo><msub><mo>∬</mo><mrow><mi>∂</mi><mi>V</mi></mrow></msub><mi>F</mi><mo>⋅</mo><mi>n</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>S</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\int_a^b f&#39;(x)\,dx=f(b)-f(a),\qquad
+\iint_R\Bigl(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\Bigr)dA=\oint_{\partial R}P\,dx+Q\,dy,\qquad
+\iiint_V\operatorname{div}F\,dV=\iint_{\partial V}F\cdot n\,dS.</annotation></semantics></math></p>
+<p>세 식 모두 왼쪽은 영역 안에서 ’미분한 것’을 모으고, 오른쪽은 영역의
+경계에서 원래 것을 잰다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f(b)-f(a)</annotation></semantics></math>의
+빼기 부호도 구간의 두 끝점에 방향(나가는 쪽
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>+</mi><annotation encoding="application/x-tex">+</annotation></semantics></math>,
+들어오는 쪽
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>−</mi><annotation encoding="application/x-tex">-</annotation></semantics></math>)을
+준 것으로 읽을 수 있다. <a href="#xref-145">145</a>–<a
+href="#xref-146">146장</a>에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>는
+0-형식,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>+</mo><mi>Q</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">P\,dx+Q\,dy</annotation></semantics></math>는
+1-형식, 유량은 2-형식이었고 ’미분한 것’은 모두 외미분
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>였다.
+그렇다면 세 식은 하나의 식
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∫</mo><mi>M</mi></msub><mi>d</mi><mi>ω</mi><mo>=</mo><msub><mo>∫</mo><mrow><mi>∂</mi><mi>M</mi></mrow></msub><mi>ω</mi></mrow><annotation encoding="application/x-tex">\int_M d\omega=\int_{\partial M}\omega</annotation></semantics></math>의
+서로 다른 차원일 것이다.</p>
+<h4 id="경계의-유도된-방향과-적분-부호-boundary-integration">148.1
+경계의 유도된 방향과 적분 부호 (boundary; integration)</h4>
+<p><a id="1481-경계의-유도된-방향과-적분-부호"></a></p>
+<p>반시계 방향의 사각형에서는 아래쪽이 오른쪽으로, 오른쪽이 위로, 위쪽이
+왼쪽으로, 왼쪽이 아래로 간다. 이웃한 두 칸은 공유하는 변을 서로 반대로
+돈다. 따라서 각각의 경계 적분을 더하면 내부 변이 지워지고 바깥 둘레만
+남는다.</p>
+<p><strong>조각을 붙일 때 안쪽 변은 어디로 갈까?</strong> 매개화한
+사각형 하나를 방향 있는 셀로 보고, 여러 셀의 형식적 합을 체인으로 둔다.
+사각형 두 개를 붙여 경계를 각각 적으면 공통 변은 서로 반대 방향으로 한
+번씩 나온다. 그래서 안쪽 경계 항은 상쇄된다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∫</mo><mrow><mi>∂</mi><mi>C</mi></mrow></msub><mi>α</mi><mo>=</mo><msub><mo>∫</mo><mi>C</mi></msub><mi>d</mi><mi>α</mi></mrow><annotation encoding="application/x-tex">\int_{\partial C}\alpha=\int_C d\alpha</annotation></semantics></math>를
+한 셀에서 확인한 뒤, 합에 선형적으로 적용한다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>∂</mi><mn>2</mn></msup><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\partial^2=0</annotation></semantics></math>도
+변의 양끝을 세어 직접 본다.</p>
+<h4 id="stokes-정리의-가정과-진술">148.2 Stokes 정리의 가정과 진술</h4>
+<p>방향 있는 매끄러운 k차원 다양체
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>과
+경계
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∂</mi><mi>M</mi></mrow><annotation encoding="application/x-tex">\partial M</annotation></semantics></math>에서
+적절한 콤팩트 지지(또는 콤팩트 영역) 및 매끄러움 조건을 만족하는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(k-1)</annotation></semantics></math>-형식
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ω</mi><annotation encoding="application/x-tex">\omega</annotation></semantics></math>에
+대해</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∫</mo><mi>M</mi></msub><mi>d</mi><mi>ω</mi><mo>=</mo><msub><mo>∫</mo><mrow><mi>∂</mi><mi>M</mi></mrow></msub><mi>ω</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\int_M d\omega=\int_{\partial M}\omega.</annotation></semantics></math></p>
+<p>양쪽의 적분 차수는 각각 k, k-1로 영역과 일치한다. 경계의 방향은 M의
+방향에서 유도한다. 이것이 Stokes 정리의 핵심 진술이다.</p>
+<h4
+id="한-좌표계에서의-미적분학-기본정리와-국소에서-전역으로의-접합">148.3
+한 좌표계에서의 미적분학 기본정리와 국소에서 전역으로의 접합</h4>
+<p>한 좌표계에서 각 방향의 편미분을 적분하고 미적분 기본정리를 적용하면
+해당 방향의 양 끝 경계 항이 남는다. 여러 영역을 붙일 때 공유 경계 부호가
+반대라 지워진다. 일반 다양체에서는 <a href="#xref-147">147장</a>의
+단위분할로 이 국소 계산을 접합한다.</p>
+<h4
+id="미적분학-기본정리green-정리고전-stokes-정리발산-정리의-회수">148.4
+미적분학 기본정리·Green 정리·고전 Stokes 정리·발산 정리의 회수</h4>
+<p><a id="xref-148-4"></a></p>
+<p>k=1이면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>d</mi><mi>f</mi></mrow><annotation encoding="application/x-tex">f(b)-f(a)=\int_a^b df</annotation></semantics></math>이다.
+k=2에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><mo>=</mo><mi>P</mi><mi>d</mi><mi>x</mi><mo>+</mo><mi>Q</mi><mi>d</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">\omega=Pdx+Qdy</annotation></semantics></math>이면
+Green 정리, 3차원에서 면 위의 1-형식은 curl에 관한 Stokes 정리, 부피
+위에 선속을 읽는 2-형식은 발산정리를 준다. 같은 정리의 입력 형식과
+영역만 달라진다.</p>
+<h4 id="한-가지-계산으로-국소식과-적분식-오가기.">148.5 한 가지 계산으로
+국소식과 적분식 오가기.</h4>
+<p>반시계로 도는 단위 정사각형에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">x\,dy</annotation></semantics></math>의
+경계 적분은 오른쪽 변에서만
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>이
+남아
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>이다.
+안쪽에서는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>x</mi><mo>∧</mo><mi>d</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">dx\wedge dy</annotation></semantics></math>의
+적분이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>이다.
+<a href="10.html#xref-161">161장</a>에서는 같은 경계·내부 관계를 이용해
+Faraday 법칙과 자속, 전류의 적분식을 읽는다.</p>
+<h4
+id="경계연산자와-외미분-내부-변은-왜-상쇄되는가-rudin-10.2910.33.-exterior-derivative">148.6
+경계연산자와 외미분 — 내부 변은 왜 상쇄되는가? (Rudin 10.29–10.33).
+(exterior derivative)</h4>
+<p><a id="1486-경계연산자와-외미분--내부-변은-왜-상쇄되는가-rudin-10291033"></a></p>
+<p>방향 있는 아핀 단체에서 경계는 꼭짓점을 하나씩 제외한 면의
+교대합이다. 특이 단체에서는 같은 식을 표준 단체의 면 포함사상과 합성하는
+뜻으로 읽는다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∂</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>v</mi><mn>0</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>v</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">]</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>0</mn></mrow><mi>k</mi></munderover><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>i</mi></msup><mo stretchy="false" form="prefix">[</mo><msub><mi>v</mi><mn>0</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mover><mi>v</mi><mo accent="true">̂</mo></mover><mi>i</mi></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>v</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">]</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\partial[v_0,\ldots,v_k]=
+\sum_{i=0}^{k}(-1)^i[v_0,\ldots,\widehat v_i,\ldots,v_k].</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∂</mi><annotation encoding="application/x-tex">\partial</annotation></semantics></math>를
+사슬 전체에 선형으로 확장하고 0차 사슬의 경계는 0으로 둔다. 삼각형
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[a,b,c]</annotation></semantics></math>의
+경계는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo stretchy="false" form="postfix">]</mo><mo>−</mo><mo stretchy="false" form="prefix">[</mo><mi>a</mi><mo>,</mo><mi>c</mi><mo stretchy="false" form="postfix">]</mo><mo>+</mo><mo stretchy="false" form="prefix">[</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[b,c]-[a,c]+[a,b]</annotation></semantics></math>,
+그 경계는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo>−</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo>−</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>−</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">(c-b)-(c-a)+(b-a)=0</annotation></semantics></math>이다.
+일반적으로 두 꼭짓점을 빠뜨리는 항은 두 가지 순서로 등장하고 부호가
+반대라서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>∂</mi><mn>2</mn></msup><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\partial^2=0</annotation></semantics></math>이다.
+마찬가지로 일관된 방향을 가진 두 삼각형이 공통 변을 공유하면 그 변의
+적분은 상쇄된다. 특이 사슬에서는 동일한 공통 면의 매개화와 방향을
+일치시켜야 형식합에서도 상쇄된다.</p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-사슬
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>와
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(k-1)</annotation></semantics></math>-형식
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>η</mi><annotation encoding="application/x-tex">\eta</annotation></semantics></math>에
+대해 Stokes 정리는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><mi>d</mi><mi>η</mi><mo>,</mo><mi>C</mi><mo stretchy="false" form="postfix">⟩</mo><mo>=</mo><mo stretchy="false" form="prefix">⟨</mo><mi>η</mi><mo>,</mo><mi>∂</mi><mi>C</mi><mo stretchy="false" form="postfix">⟩</mo></mrow><annotation encoding="application/x-tex">\langle d\eta,C\rangle=\langle\eta,\partial C\rangle</annotation></semantics></math>이다.
+사슬의 경계를 구하는 것과 형식의 외미분은 적분이라는 평가를 사이에 두고
+서로 쌍대인 연산이다. 유한 삼각분할에서 경계는 면과 변의 부호 있는
+포함관계를 나타낸 행렬, 외미분에 대응하는 cochain 연산은 그 전치다. 단체
+하나의 Stokes 정리에서 내부 면의 상쇄와 선형성을 이용하면 사슬 전체로
+확장된다. <a href="#xref-146">146장</a>의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>d</mi><mn>2</mn></msup><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">d^2=0</annotation></semantics></math>과
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>∂</mi><mn>2</mn></msup><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\partial^2=0</annotation></semantics></math>은
+이렇게 연결된다. 이 해석은 Maxwell 법칙에서 작은 상자들의 공통 면이
+사라지고 외부 경계만 남는 계산에도 그대로 적용된다.</p>
+<p><strong>선행:</strong> <a href="03.html#xref-70">70장</a> 미적분학
+기본정리, <a href="#xref-143">143장</a> 경계, <a
+href="#xref-146">146</a>–<a href="#xref-147">147장</a> 외미분·적분.
+비콤팩트 경우는 적절한 지지·적분가능성 조건을 명시한다.</p>
+<p><strong>다시 만나는 곳:</strong> <a href="#xref-149">149장</a>
+보존장, <a href="10.html#xref-161">161장</a> 전자기학의 적분형·미분형,
+<a href="10.html#xref-173">173장</a> 곡률과 홀로노미의 국소 관계.</p>
+<h3
+id="장-벡터미적분과-closedexact-형식-vector-calculus-closed-and-exact-forms">149장
+벡터미적분과 Closed·Exact 형식 (Vector Calculus, Closed and Exact
+Forms)</h3>
+<p><a id="xref-149"></a></p>
+<p><a id="149장-벡터미적분과-closedexact-형식"></a></p>
+<p><strong>핵심 질문:</strong> gradient·curl·divergence와 보존장의
+조건을 하나의 언어로 설명할 수 있을까?</p>
+<p>역장이 보존적이면 일이 경로에 무관하고 퍼텐셜이 있다. 그런데 curl이
+0이라는 국소 조건만으로 퍼텐셜이 존재하는지는 영역의 모양에 따라 다르다.
+원점을 뺀 평면의 회오리 장이 그 반례다. 이 장은 grad, curl, div를
+외미분과 Hodge star로 다시 쓰고,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>ω</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">d\omega=0</annotation></semantics></math>(closed)과
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><mo>=</mo><mi>d</mi><mi>η</mi></mrow><annotation encoding="application/x-tex">\omega=d\eta</annotation></semantics></math>(exact)의
+차이, 작은 영역에서는 둘이 같다는 Poincaré 보조정리를 다룬다.</p>
+<h4
+id="차원-유클리드-공간에서-dhodge-starflatsharp로-gradcurldiv-복원하기-dimension">149.1
+3차원 유클리드 공간에서 d·Hodge star·flat·sharp로 grad·curl·div 복원하기
+(dimension)</h4>
+<p><a id="xref-149-1"></a></p>
+<p><a id="1491-3차원-유클리드-공간에서-dhodge-starflatsharp로-gradcurldiv-복원하기"></a></p>
+<p>표준 3차원에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>는
+0-형식, 벡터장
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>V</mi><mi>♭</mi></msup><mo>=</mo><msub><mi>V</mi><mi>x</mi></msub><mi>d</mi><mi>x</mi><mo>+</mo><msub><mi>V</mi><mi>y</mi></msub><mi>d</mi><mi>y</mi><mo>+</mo><msub><mi>V</mi><mi>z</mi></msub><mi>d</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">V^\flat=V_xdx+V_ydy+V_zdz</annotation></semantics></math>로
+읽는다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">grad</mi><mo>&#8289;</mo></mrow><mi>f</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mi>f</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>♯</mi></msup></mrow><annotation encoding="application/x-tex">\operatorname{grad}f=(df)^\sharp</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">curl</mi><mo>&#8289;</mo></mrow><mi>V</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>⋆</mi><mi>d</mi><msup><mi>V</mi><mi>♭</mi></msup><msup><mo stretchy="false" form="postfix">)</mo><mi>♯</mi></msup></mrow><annotation encoding="application/x-tex">\operatorname{curl}V=(\star dV^\flat)^\sharp</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">div</mi><mo>&#8289;</mo></mrow><mi>V</mi><mo>=</mo><mi>⋆</mi><mi>d</mi><mo>⋆</mo><msup><mi>V</mi><mi>♭</mi></msup></mrow><annotation encoding="application/x-tex">\operatorname{div}V=\star d\star V^\flat</annotation></semantics></math>이다.
+첫 번째는 방향을 읽는 미분, 둘째는 2-형식으로 얻은 순환을 벡터로, 셋째는
+3-형식으로 얻은 순유출을 스칼라로 바꾸는 계산이다.</p>
+<h4 id="closed와-exact의-차이와-exact이면-closed인-이유">149.2 closed와
+exact의 차이와 exact이면 closed인 이유</h4>
+<p>형식
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math>가
+exact라는 것은 어떤
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>β</mi><annotation encoding="application/x-tex">\beta</annotation></semantics></math>에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mi>d</mi><mi>β</mi></mrow><annotation encoding="application/x-tex">\alpha=d\beta</annotation></semantics></math>라는
+뜻이고 closed라는 것은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>α</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">d\alpha=0</annotation></semantics></math>이라는
+뜻이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>d</mi><mn>2</mn></msup><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">d^2=0</annotation></semantics></math>이므로
+exact이면 closed이다. 예를 들어
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>f</mi><mo>=</mo><mn>2</mn><mi>x</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>+</mo><mn>2</mn><mi>y</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">df=2x\,dx+2y\,dy</annotation></semantics></math>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">f=x^2+y^2</annotation></semantics></math>)는
+exact이며 외미분은 0이다.</p>
+<h4 id="작은-수축가능-영역에서의-poincare-보조정리">149.3 작은 수축가능
+영역에서의 Poincare 보조정리</h4>
+<p>별 모양 영역처럼 한 점에서 다른 점까지 이어지는 직선이 모두 영역 안에
+있으면, 양의 차수의 닫힌 매끄러운 형식은 exact이다(Poincare 보조정리).
+1-형식의 경우 원점을 기준으로 직선을 따라 적분해 퍼텐셜을 만든 뒤
+미분하면 원래 형식을 얻는다. 작은 공에서는 구멍이 없어 이 방법이
+가능하다.</p>
+<h4 id="구멍이-있는-영역의-선적분과-국소-조건전역-조건의-차이">149.4
+구멍이 있는 영역의 선적분과 국소 조건·전역 조건의 차이</h4>
+<p><a id="xref-149-4"></a></p>
+<p>원점을 뺀 평면의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mi>y</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>+</mo><mi>x</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\alpha=(-y\,dx+x\,dy)/(x^2+y^2)</annotation></semantics></math>는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>α</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">d\alpha=0</annotation></semantics></math>이지만
+단위원에 적용하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∫</mo><mi>γ</mi></msub><mi>α</mi><mo>=</mo><mn>2</mn><mi>π</mi></mrow><annotation encoding="application/x-tex">\int_\gamma\alpha=2\pi</annotation></semantics></math>이다.
+exact라면 폐곡선 적분은 기본정리로 0이어야 하므로 전역적인 원시함수는
+없다. 국소적으로는 각도 함수의 미분이지만 한 바퀴 돌면 각도가
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>π</mi></mrow><annotation encoding="application/x-tex">2\pi</annotation></semantics></math>
+증가한다. <a href="05.html#xref-85">85장</a> 복소 경로적분, <a
+href="05.html#xref-89">89장</a> 로그의 가지와 같은 장애이다.</p>
+<p>원점을 뺀 평면에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>y</mi><mo>−</mo><mi>y</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\omega=(x\,dy-y\,dx)/(x^2+y^2)</annotation></semantics></math>를
+보자. 극좌표로 당겨 오면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>θ</mi></mrow><annotation encoding="application/x-tex">d\theta</annotation></semantics></math>가
+되고, 반시계로 원을 한 바퀴 돌면 적분이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>π</mi></mrow><annotation encoding="application/x-tex">2\pi</annotation></semantics></math>다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ω</mi><annotation encoding="application/x-tex">\omega</annotation></semantics></math>는
+닫혀 있지만, 한 바퀴 돌아온 길에서 적분이 0이 아니므로 이 평면 전체의 한
+함수의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>f</mi></mrow><annotation encoding="application/x-tex">df</annotation></semantics></math>가
+될 수 없다. <a href="#xref-149b">149B장</a>에서 이 계산을 감김수와
+코호몰로지로 확장한다.</p>
+<p><strong><a href="02.html#xref-23a">23A장</a> 연결:</strong> 유클리드
+공간에서 벡터장
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>의
+발산은 그 미분
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mi>X</mi></mrow><annotation encoding="application/x-tex">DX</annotation></semantics></math>의
+Trace다. <span>라플라시안과 헤시안 노트</span>에서 작은 사각형의 순유출,
+주변 평균, 좌표 회전,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo stretchy="false" form="prefix">(</mo><mi>⋆</mi><mi>d</mi><mi>f</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">d(\star df)</annotation></semantics></math>를
+연결한다. 계량의 연결을 도입하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mo>↦</mo><msub><mi>∇</mi><mi>Y</mi></msub><mi>X</mi></mrow><annotation encoding="application/x-tex">Y\mapsto\nabla_Y X</annotation></semantics></math>의
+Trace로 다시 해석할 수 있다.</p>
+<p><strong>선행:</strong> <a href="#xref-142">142</a>·<a
+href="#xref-145">145장</a> 내적·Hodge star, <a
+href="#xref-146">146</a>–<a href="#xref-148">148장</a>
+외미분·적분·Stokes 정리. Trace 연결은 <a
+href="02.html#xref-23a-2">23A.2절</a>을 참조한다.</p>
+<p><strong>다시 만나는 곳:</strong> <a href="#xref-149a">149A장</a>의
+엽층과 접촉구조, <a href="#xref-149b">149B장</a>의 de Rham 코호몰로지와
+감김수, <a href="10.html#xref-161">161장</a> Maxwell 방정식과 <a
+href="10.html#xref-173">173장</a> 전역 퍼텐셜의 문제.</p>
+<h3
+id="a장-1-형식의-핵으로-보는-엽층과-접촉구조-foliations-and-contact-structures">149A장
+1-형식의 핵으로 보는 엽층과 접촉구조 (Foliations and Contact
+Structures)</h3>
+<p><a id="xref-149a"></a></p>
+<p><a id="149a장-1-형식의-핵으로-보는-엽층과-접촉구조"></a></p>
+<p><strong>핵심 질문:</strong> 점마다 정해진 평면들이 실제로 겹겹의
+곡면을 이루는지 어떻게 판별할까?</p>
+<p><strong>선택 심화.</strong> 1-형식을 높이가 같은 층을 가로지르는
+측정으로 그리고 싶다. 그런데 점마다 층의 접평면 후보를 그릴 수 있다는
+사실만으로 실제 층들이 존재할까?
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mi>d</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">\alpha=dz</annotation></semantics></math>에서는
+가능하지만
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mi>d</mi><mi>z</mi><mo>+</mo><mi>x</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">\alpha=dz+x\,dy</annotation></semantics></math>에서는
+막힌다. 두 예의 차이를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>∧</mo><mi>d</mi><mi>α</mi></mrow><annotation encoding="application/x-tex">\alpha\wedge d\alpha</annotation></semantics></math>로
+판별하면서, 층 그림을 쓸 수 있는 조건을 확인한다. Bachman 제2판
+5.6–5.7절의 응용을 여기에 둔다.</p>
+<h4 id="a.1-1-형식-alpha가-0을-내는-입력을-모아-평면장을-만든다.">149A.1
+1-형식
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math>가
+0을 내는 입력을 모아 평면장을 만든다.</h4>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mi>d</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">\alpha=dz</annotation></semantics></math>일
+때
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">ker</mi><mo>&#8289;</mo></mrow><mi>α</mi></mrow><annotation encoding="application/x-tex">\ker\alpha</annotation></semantics></math>는
+높이가 일정한 평면들의 접평면이라는 사실을 그림으로 확인한다.</p>
+<h4
+id="a.2-3차원에서-사라지지-않는-1-형식의-핵이-국소적으로-곡면의-접평면이-되는-조건을-alphawedge-dalpha0으로-읽는다.-dimension-kernel">149A.2
+3차원에서 사라지지 않는 1-형식의 핵이 국소적으로 곡면의 접평면이 되는
+조건을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>∧</mo><mi>d</mi><mi>α</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\alpha\wedge d\alpha=0</annotation></semantics></math>으로
+읽는다. (dimension; kernel)</h4>
+<p><a id="149a2-3차원에서-사라지지-않는-1-형식의-핵이-국소적으로-곡면의-접평면이-되는-조건을-alphawedge-dalpha0으로-읽는다"></a></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mi>d</mi><mi>z</mi><mo>+</mo><mi>x</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">\alpha=dz+x\,dy</annotation></semantics></math>라면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>∧</mo><mi>d</mi><mi>α</mi><mo>=</mo><mi>d</mi><mi>z</mi><mo>∧</mo><mi>d</mi><mi>x</mi><mo>∧</mo><mi>d</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">\alpha\wedge d\alpha=dz\wedge dx\wedge dy</annotation></semantics></math>이므로
+그런 곡면들을 만들 수 없다. 이 평면장은 접촉구조의 기본 예다.</p>
+<h4
+id="a.3-1-형식의-값을-층을-몇-번-가로지르는지로-그리는-직관을-점검한다.">149A.3
+1-형식의 값을 층을 몇 번 가로지르는지로 그리는 직관을 점검한다.</h4>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">dx</annotation></semantics></math>에서는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>가
+일정한 층들을 그릴 수 있다. 접촉구조의 예에서는 같은 방식의 층이
+존재하지 않으므로, 접벡터에 형식을 적용하는 방법으로 돌아간다.</p>
+<p><strong>선행:</strong> <a href="02.html#xref-21">21장</a> 핵, <a
+href="#xref-145">145</a>–<a href="#xref-146">146장</a> 1-형식과 외미분.
+<strong>다시 만나는 곳:</strong> <a href="#xref-149b-5">149B.5절</a>의
+엽층 불변량.</p>
+<h3
+id="b장-닫힌-형식-코호몰로지와-감김수-closed-forms-cohomology-and-winding-number">149B장
+닫힌 형식, 코호몰로지와 감김수 (Closed Forms, Cohomology and Winding
+Number)</h3>
+<p><a id="xref-149b"></a></p>
+<p><a id="149b장-닫힌-형식-코호몰로지와-감김수"></a></p>
+<p><strong>핵심 질문:</strong> 국소적으로는 퍼텐셜이 있는데 전역적으로는
+없는 형식이 공간의 어떤 모양을 알려 주는가?</p>
+<p><strong>선택 심화.</strong> 원점을 뺀 평면에서 원점을 중심으로 원을
+그리며 반시계 방향으로 한 바퀴 걸으면 방향각의 변화량은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>π</mi></mrow><annotation encoding="application/x-tex">2\pi</annotation></semantics></math>다.
+출발점과 도착점은 같으므로 전역에서 하나의 실숫값을 갖는 각도 함수가
+있었다면 그 값의 차이는 0이어야 한다. <a
+href="#xref-149-4">149.4절</a>에서 국소적으로 계산한 각도 변화량을
+폐곡선 전체에서 적분해, 원점을 어느 방향으로 몇 번 감았는지 읽는다.</p>
+<h4
+id="b.1-닫힌-형식들의-공간-ker-d에서-완전형식들의-공간-mathrmimd만큼을-몫으로-취한다.">149B.1
+닫힌 형식들의 공간
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">ker</mi><mo>&#8289;</mo></mrow><mi>d</mi></mrow><annotation encoding="application/x-tex">\ker d</annotation></semantics></math>에서
+완전형식들의 공간
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">m</mi></mrow><mspace width="0.167em"></mspace><mi>d</mi></mrow><annotation encoding="application/x-tex">\mathrm{im}\,d</annotation></semantics></math>만큼을
+몫으로 취한다.</h4>
+<p>두 닫힌 형식의 차이가 완전형식이면 같은 류로 묶는다. 원 위의 각도
+1-형식과 닫힌 길의 적분으로 de Rham 코호몰로지의 첫 예를 계산한다.</p>
+<h4 id="b.2-감김수.-winding-number">149B.2 감김수. (winding number)</h4>
+<p><a id="149b2-감김수"></a></p>
+<p>원점을 뺀 평면에서 <a href="#xref-149-4">149.4절</a>의 1-형식을
+폐곡선에 적분하고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>π</mi></mrow><annotation encoding="application/x-tex">2\pi</annotation></semantics></math>로
+나눈다. 원점을 한 바퀴 감는 방향을 뒤집으면 왜 값이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math>로
+바뀌며, 원점을 지나지 않은 변형 아래 값이 유지되는지 Stokes 정리로
+읽는다.</p>
+<h4 id="b.3-두-폐곡선의-연결수.">149B.3 두 폐곡선의 연결수.</h4>
+<p>서로 만나지 않는 두 곡선 위의 점을 하나씩 골라, 두 점을 잇는 벡터의
+단위 방향으로 보내는 Gauss 사상을 만든다. 단위구의 면적형식을 두
+매개변수의 공간으로 당겨 와 적분하고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>π</mi></mrow><annotation encoding="application/x-tex">4\pi</annotation></semantics></math>로
+나눈다.</p>
+<h4 id="b.4-hopf-불변량.">149B.4 Hopf 불변량.</h4>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>:</mo><msup><mi>S</mi><mn>3</mn></msup><mo>→</mo><msup><mi>S</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">h:S^3\to S^2</annotation></semantics></math>와
+전체 적분을 1로 맞춘
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>S</mi><mn>2</mn></msup><annotation encoding="application/x-tex">S^2</annotation></semantics></math>의
+면적형식
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ω</mi><annotation encoding="application/x-tex">\omega</annotation></semantics></math>에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>h</mi><mo>*</mo></msup><mi>ω</mi><mo>=</mo><mi>d</mi><mi>η</mi></mrow><annotation encoding="application/x-tex">h^*\omega=d\eta</annotation></semantics></math>인
+1-형식
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>η</mi><annotation encoding="application/x-tex">\eta</annotation></semantics></math>를
+골라
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∫</mo><msup><mi>S</mi><mn>3</mn></msup></msub><mi>η</mi><mo>∧</mo><mi>d</mi><mi>η</mi></mrow><annotation encoding="application/x-tex">\int_{S^3}\eta\wedge d\eta</annotation></semantics></math>를
+읽는다. 두 정칙값의 역상이 만드는 연결과의 관계를 심화로 다룬다.</p>
+<h4 id="b.5-godbillonvey-불변량.">149B.5 Godbillon–Vey 불변량.</h4>
+<p><a id="xref-149b-5"></a></p>
+<p>횡단 방향을 정한 코차원 1 엽층에서 접평면의 핵을 정하는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math>와
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>α</mi><mo>=</mo><mi>α</mi><mo>∧</mo><mi>β</mi></mrow><annotation encoding="application/x-tex">d\alpha=\alpha\wedge\beta</annotation></semantics></math>인
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>β</mi><annotation encoding="application/x-tex">\beta</annotation></semantics></math>를
+잡는다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>∧</mo><mi>d</mi><mi>β</mi></mrow><annotation encoding="application/x-tex">\beta\wedge d\beta</annotation></semantics></math>의
+코호몰로지류가 이런 선택과 무관하다는 진술을 읽고, 닫힌 방향 있는 3차원
+다양체에서 적분으로 얻는 수를 Hopf 불변량과 비교한다.</p>
+<p><strong>닫힌 형식인데 전역 원시함수가 없다는 것을 계산한다.</strong>
+원점을 뺀 평면에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mi>y</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>+</mo><mi>x</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\alpha=(-y\,dx+x\,dy)/(x^2+y^2)</annotation></semantics></math>를
+생각한다. 직접 미분하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>α</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">d\alpha=0</annotation></semantics></math>이지만
+단위원
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mi>t</mi><mo>,</mo><mi>y</mi><mo>=</mo><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">x=\cos t,y=\sin t</annotation></semantics></math>에
+당기면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">\alpha=dt</annotation></semantics></math>이므로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∫</mo><msup><mi>S</mi><mn>1</mn></msup></msub><mi>α</mi><mo>=</mo><mn>2</mn><mi>π</mi></mrow><annotation encoding="application/x-tex">\int_{S^1}\alpha=2\pi</annotation></semantics></math>다.
+만약 전역 함수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>가
+있어
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mi>d</mi><mi>f</mi></mrow><annotation encoding="application/x-tex">\alpha=df</annotation></semantics></math>라면
+닫힌 경로 적분은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mtext mathvariant="normal">끝</mtext><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mtext mathvariant="normal">시작</mtext><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f(\text{끝})-f(\text{시작})=0</annotation></semantics></math>이어야
+한다. 모순이다. 작은 영역에서는 각도 함수를 사용할 수 있지만 원점을 한
+바퀴 돌면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>π</mi></mrow><annotation encoding="application/x-tex">2\pi</annotation></semantics></math>만큼
+달라진다. 원점을 두 번 도는 경로에서는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>π</mi></mrow><annotation encoding="application/x-tex">4\pi</annotation></semantics></math>다.
+미분만으로는 확인할 수 없는 전역 정보가 남기 때문에 닫힌 형식과
+완전형식을 구별하며, 그 차이를 코호몰로지로 기록한다.</p>
+<p><strong>선행:</strong> <a href="#xref-141">141</a>–<a
+href="#xref-149">149장</a> 외대수·형식·Stokes 정리와 <a
+href="#xref-149a">149A장</a> 엽층. <a href="#xref-143-5">143.5절</a>의
+위상적 몫과 비교하고, 벡터공간의 몫을 읽을 때는 <a
+href="02.html#xref-16">16</a>·<a href="02.html#xref-21">21장</a>의
+부분공간·핵·상을 복습한다. <strong>다시 만나는 곳:</strong> <a
+href="10.html#xref-173">173장</a>의 전역 조건과 곡률.</p>
+<p><a href="../volumes/07.html">이전 편</a> · <a
+href="../index.html">전체 목차</a> · <a href="../volumes/09.html">다음
+편</a></p>
+</body>
+</html>
