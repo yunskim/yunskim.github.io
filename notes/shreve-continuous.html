@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ko" xml:lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>부록 — Shreve 2권의 연속시간 모형을 행렬로 읽기</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" data-external="1" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400..700&amp;family=Noto+Serif+KR:wght@400..700&amp;display=swap">
+  <style>
+    /* Adapt the Tufte CSS layout to Pandoc's flat book markup. */
+    html {
+      --book-serif: "Noto Serif KR", "Noto Serif CJK KR", serif;
+      --book-sans: "Noto Sans KR", "Noto Sans CJK KR", sans-serif;
+      --reading-width: 42rem;
+      color: #111;
+      background: #fffff8;
+      color-scheme: light;
+      font-family: var(--book-serif);
+    }
+
+    body {
+      box-sizing: border-box;
+      max-width: 88rem;
+      padding: 3rem clamp(1.25rem, 10vw, 9rem) 5rem;
+      font-size: 1.0625rem;
+      line-height: 1.75;
+      word-break: keep-all;
+    }
+
+    body > :is(header, nav, p, ul, ol, dl, blockquote, pre, hr, h1, h2, h3, h4, h5, h6) {
+      max-width: var(--reading-width);
+    }
+
+    h1, h2, h3, h4, h5 {
+      font-family: var(--book-serif);
+    }
+
+    h6, table, figcaption {
+      font-family: var(--book-sans);
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      line-height: 1.35;
+    }
+
+    h1 {
+      font-weight: 400;
+      margin-top: 4rem;
+      margin-bottom: 1.5rem;
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      font-style: italic;
+      font-weight: 400;
+      margin-top: 2.1rem;
+      margin-bottom: 1.4rem;
+    }
+
+    h3 {
+      font-size: 1.7rem;
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1;
+      margin-top: 2rem;
+      margin-bottom: 1.4rem;
+    }
+
+    #title-block-header {
+      margin-bottom: 3.5rem;
+      text-align: left;
+    }
+
+    #title-block-header h1 {
+      margin: 0;
+      font-size: clamp(2.3rem, 5vw, 3.7rem);
+      font-weight: 400;
+      letter-spacing: -0.035em;
+    }
+
+    a:any-link {
+      color: inherit;
+      font-style: italic;
+      text-decoration-line: underline;
+      text-decoration-skip-ink: auto;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.18em;
+    }
+
+    a:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 0.15em;
+    }
+
+    body > hr {
+      width: min(100%, var(--reading-width));
+      margin: 1em 0;
+      border: 0;
+      border-top: 1px solid #ccc;
+    }
+
+    body > table {
+      max-width: 100%;
+      font-size: 0.9em;
+      line-height: 1.5;
+    }
+
+    body > figure {
+      max-width: var(--reading-width);
+      margin: 1.6rem 0;
+    }
+
+    figcaption {
+      margin-top: 0.6rem;
+      color: #555;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+
+    p:has(> math[display="block"]) {
+      overflow-x: auto;
+    }
+
+    @media screen and (min-width: 68rem) {
+      body > figure:has(> figcaption) {
+        display: grid;
+        grid-template-columns: minmax(0, var(--reading-width)) minmax(8rem, 14rem);
+        gap: 1.75rem;
+        max-width: 57.75rem;
+        align-items: start;
+      }
+
+      body > figure > figcaption {
+        margin-top: 0.2rem;
+      }
+    }
+
+    @media screen and (max-width: 48rem) {
+      body {
+        padding: 1.6rem 1.25rem 3rem;
+        font-size: 1rem;
+      }
+    }
+
+    @media print {
+      html {
+        background: #fff;
+      }
+
+      body {
+        max-width: none;
+        padding: 0;
+      }
+
+      body > :is(header, nav, p, ul, ol, dl, blockquote, pre, hr, figure, h1, h2, h3, h4, h5, h6) {
+        max-width: none;
+      }
+
+      body > figure {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">부록 — Shreve 2권의 연속시간 모형을 행렬로 읽기</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#부록-shreve-2권의-연속시간-모형을-행렬로-읽기"
+id="toc-부록-shreve-2권의-연속시간-모형을-행렬로-읽기">부록 — Shreve
+2권의 연속시간 모형을 행렬로 읽기</a>
+<ul>
+<li><a href="#c.1-무작위-걸음을-줄이면-브라운-운동-shreve-3.2"
+id="toc-c.1-무작위-걸음을-줄이면-브라운-운동-shreve-3.2">126C.1 무작위
+걸음을 줄이면 브라운 운동 (Shreve 3.2)</a>
+<ul>
+<li><a href="#기존-분포-미분을-적용하면-백색소음"
+id="toc-기존-분포-미분을-적용하면-백색소음">기존 분포 미분을 적용하면 —
+백색소음</a></li>
+</ul></li>
+<li><a href="#c.2-반사-원리-shreve-3.7"
+id="toc-c.2-반사-원리-shreve-3.7">126C.2 반사 원리 (Shreve 3.7)</a></li>
+<li><a href="#c.3-브라운-다리는-슈어-보수-shreve-4.7"
+id="toc-c.3-브라운-다리는-슈어-보수-shreve-4.7">126C.3 브라운 다리는
+슈어 보수 (Shreve 4.7)</a>
+<ul>
+<li><a href="#왜-다리가-필요한가-경로를-벡터로-놓고-끝점-제약을-건다"
+id="toc-왜-다리가-필요한가-경로를-벡터로-놓고-끝점-제약을-건다">왜
+다리가 필요한가 — 경로를 벡터로 놓고 끝점 제약을 건다</a></li>
+<li><a href="#변분법과-정확히-어디서-만나는가-차분행렬-에너지-그린-함수"
+id="toc-변분법과-정확히-어디서-만나는가-차분행렬-에너지-그린-함수">변분법과
+정확히 어디서 만나는가 — 차분행렬, 에너지, 그린 함수</a></li>
+<li><a href="#브라운-다리의-응용-양-끝을-알고-사이를-모를-때"
+id="toc-브라운-다리의-응용-양-끝을-알고-사이를-모를-때">브라운 다리의
+응용 — 양 끝을 알고 사이를 모를 때</a></li>
+<li><a href="#실제-자료로-본-브라운-다리"
+id="toc-실제-자료로-본-브라운-다리">실제 자료로 본 브라운 다리</a></li>
+<li><a
+href="#실측-계산을-재현하는-네-가지-절차-무엇을-입력하고-무엇을-얻는가"
+id="toc-실측-계산을-재현하는-네-가지-절차-무엇을-입력하고-무엇을-얻는가">실측
+계산을 재현하는 네 가지 절차 — 무엇을 입력하고 무엇을 얻는가</a></li>
+</ul></li>
+<li><a href="#c.4-여러-브라운-운동과-상관-shreve-4.6"
+id="toc-c.4-여러-브라운-운동과-상관-shreve-4.6">126C.4 여러 브라운
+운동과 상관 (Shreve 4.6)</a></li>
+<li><a href="#c.5-파인만카츠-기댓값은-생성행렬의-지수-shreve-6.4"
+id="toc-c.5-파인만카츠-기댓값은-생성행렬의-지수-shreve-6.4">126C.5
+파인만–카츠 — 기댓값은 생성행렬의 지수 (Shreve 6.4)</a></li>
+<li><a
+href="#c.6-자산가격결정-기본정리-위험의-시장가격은-연립방정식의-해-shreve-5.4"
+id="toc-c.6-자산가격결정-기본정리-위험의-시장가격은-연립방정식의-해-shreve-5.4">126C.6
+자산가격결정 기본정리 — 위험의 시장가격은 연립방정식의 해 (Shreve
+5.4)</a></li>
+<li><a href="#넣지-않은-장" id="toc-넣지-않은-장">넣지 않은 장</a></li>
+<li><a href="#참고-자료" id="toc-참고-자료">참고 자료</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="부록-shreve-2권의-연속시간-모형을-행렬로-읽기">부록 — Shreve
+2권의 연속시간 모형을 행렬로 읽기</h1>
+<p><a
+href="../index.html#126c%EC%9E%A5-%EC%97%B0%EC%86%8D%EC%8B%9C%EA%B0%84-%EA%B8%88%EC%9C%B5%EC%9D%98-%EC%84%A0%ED%98%95%EB%8C%80%EC%88%98--shreve-2%EA%B6%8C">본편
+126C장</a>의 계산과 수치를 절 번호 순서로 적는다. Shreve, <em>Stochastic
+Calculus for Finance II</em>의 장 번호를 함께 단다. 저장소 루트에서
+<code>python examples/shreve-continuous.py</code>를 실행하면 아래 수치가
+나온다. <span>Python 풀이</span></p>
+<h2 id="c.1-무작위-걸음을-줄이면-브라운-운동-shreve-3.2">126C.1 무작위
+걸음을 줄이면 브라운 운동 (Shreve 3.2)</h2>
+<p>한 걸음에
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>±</mi><mn>1</mn><mi>/</mi><msqrt><mi>n</mi></msqrt></mrow><annotation encoding="application/x-tex">\pm1/\sqrt n</annotation></semantics></math>씩
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>걸음
+가는 무작위 걸음은 덧셈만으로 만든다. 걸음 크기의 제곱을 모두 더하면
+어떤 경로에서든 정확히
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>⋅</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mi>/</mi><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n\cdot(1/n)=1</annotation></semantics></math>이다.
+브라운 운동의 이차변동
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>W</mi><mo>,</mo><mi>W</mi><msub><mo stretchy="false" form="postfix">]</mo><mn>1</mn></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">[W,W]_1=1</annotation></semantics></math>이
+여기서는 극한이 아니라 항등식이다. 끝 위치는 중심극한정리(124장)로
+표준정규에 가까워진다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>10000</mn></mrow><annotation encoding="application/x-tex">n=10000</annotation></semantics></math>,
+경로 20000개에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>W</mi><mn>1</mn></msub><mo>≤</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P(W_1\le1)</annotation></semantics></math>은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.8452</mn><annotation encoding="application/x-tex">0.8452</annotation></semantics></math>(정규분포
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.8413</mn><annotation encoding="application/x-tex">0.8413</annotation></semantics></math>),
+분산은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1.012</mn><annotation encoding="application/x-tex">1.012</annotation></semantics></math>다.</p>
+<h3 id="기존-분포-미분을-적용하면-백색소음">기존 분포 미분을 적용하면 —
+백색소음</h3>
+<p>고전적으로 미분할 수 없는 브라운 운동도 103.5절의 분포 미분을 그대로
+적용하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mi>W</mi><mo>=</mo><mi>ξ</mi></mrow><annotation encoding="application/x-tex">DW=\xi</annotation></semantics></math>를
+얻는다. 공분산
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo>,</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\min(s,t)</annotation></semantics></math>에
+같은 연산을 양쪽에 적용하면 디랙 델타, 즉
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>L</mi><mn>2</mn></msup><annotation encoding="application/x-tex">L^2</annotation></semantics></math>
+항등연산자의 커널이 나온다. 브라운 다리에서는 상수 방향을 제거하는
+직교사영이 된다. 새로운 미분법을 도입하는 것이 아니라 이미 배운
+쌍대사상, 공분산, 푸비니 정리, 내적을 결합하는 사례다. <span>분포론 노트
+9절 — 브라운 운동을 미분하면 백색소음</span>.</p>
+<h2 id="c.2-반사-원리-shreve-3.7">126C.2 반사 원리 (Shreve 3.7)</h2>
+<p>경로가 처음 높이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">m&gt;0</annotation></semantics></math>에
+닿은 뒤의 부분을 높이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>에
+대해 뒤집어도 확률은 같다. 그러면 “최댓값이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+이상”인 경로는 “끝이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+이상”인 경로의 두 배다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><munder><mi mathvariant="normal">max</mi><mrow><mi>s</mi><mo>≤</mo><mi>T</mi></mrow></munder><msub><mi>W</mi><mi>s</mi></msub><mo>≥</mo><mi>m</mi><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo><mo>=</mo><mn>2</mn><mi>P</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>W</mi><mi>T</mi></msub><mo>≥</mo><mi>m</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">P\bigl(\max_{s\le T}W_s\ge m\bigr)=2P(W_T\ge m).</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">m=1</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">T=1</annotation></semantics></math>이면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0.3173</mn></mrow><annotation encoding="application/x-tex">2(1-\Phi(1))=0.3173</annotation></semantics></math>이다.
+4000칸 격자의 모의실험에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.3160</mn><annotation encoding="application/x-tex">0.3160</annotation></semantics></math>이
+나온다. 격자 사이에서 높이를 넘었다 돌아오는 경로를 놓치므로 조금 작게
+나온다. 126B장 응용 1의 장벽 공식이 이 원리에 드리프트를 측도변환으로
+더한 것이다.</p>
+<h2 id="c.3-브라운-다리는-슈어-보수-shreve-4.7">126C.3 브라운 다리는
+슈어 보수 (Shreve 4.7)</h2>
+<p>시각
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mn>1</mn></msub><mo>&lt;</mo><mi>⋯</mi><mo>&lt;</mo><msub><mi>t</mi><mn>5</mn></msub></mrow><annotation encoding="application/x-tex">t_1&lt;\cdots&lt;t_5</annotation></semantics></math>와
+끝 시각
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">T=1</annotation></semantics></math>에서
+브라운 운동의 공분산은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo>,</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\min(s,t)</annotation></semantics></math>다.
+끝값이 0이라는 조건을 붙이면 79.5절의 다변수 가우스 조건부 공식, 곧
+공분산 행렬의 슈어 보수</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">Σ</mi><mrow><mi>A</mi><mi>A</mi></mrow></msub><mo>−</mo><msub><mi mathvariant="normal">Σ</mi><mrow><mi>A</mi><mi>T</mi></mrow></msub><msubsup><mi mathvariant="normal">Σ</mi><mrow><mi>T</mi><mi>T</mi></mrow><mrow><mi>−</mi><mn>1</mn></mrow></msubsup><msub><mi mathvariant="normal">Σ</mi><mrow><mi>T</mi><mi>A</mi></mrow></msub><mo>=</mo><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo>,</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>s</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">\Sigma_{AA}-\Sigma_{AT}\Sigma_{TT}^{-1}\Sigma_{TA}=\min(s,t)-st</annotation></semantics></math></p>
+<p>가 남는다. 이 행렬은 <a href="strang-applications.html">Strang 응용
+노트</a> 3절의 이산 그린 함수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>K</mi><mi>/</mi><msup><mi>h</mi><mn>2</mn></msup><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi>/</mi><mi>h</mi></mrow><annotation encoding="application/x-tex">(K/h^2)^{-1}/h</annotation></semantics></math>와
+정확히 같다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mi>i</mi></msub><mo>=</mo><mi>i</mi><mi>/</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">t_i=i/6</annotation></semantics></math>에서
+두 계산이 일치한다. 양 끝을 0에 묶은 무작위 경로의 공분산이 양 끝을
+고정한 줄의 점 하중 응답과 같은 행렬이다. 가운데
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">t=1/2</annotation></semantics></math>에서
+분산이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">1/4</annotation></semantics></math>로
+가장 크다.</p>
+<h3 id="왜-다리가-필요한가-경로를-벡터로-놓고-끝점-제약을-건다">왜
+다리가 필요한가 — 경로를 벡터로 놓고 끝점 제약을 건다</h3>
+<p>브라운 운동 자체는 끝값이 정해지지 않는다. 그러나 두 시각의 관측값은
+알고 그 사이를 모르는 경우가 있다. 직선 보간만으로는 평균 경로는 얻을 수
+있어도, 중간에서 얼마나 벗어날 수 있는지, 관측 사이에 특정 높이를
+넘었는지 답할 수 없다. 필요한 것은 <strong>경로 하나가 아니라 경로들의
+조건부 확률분포</strong>다.</p>
+<p>표준 브라운 운동
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mi>T</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,T]</annotation></semantics></math>에서
+생각하자. 끝값을 제거하는 선형연산자를 다음처럼 만든다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>P</mi><mi>f</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mfrac><mi>t</mi><mi>T</mi></mfrac><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><mi>B</mi><mo>=</mo><mi>P</mi><mi>W</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">(Pf)(t)=f(t)-\frac{t}{T}f(T),\qquad B=PW.</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f(0)=0</annotation></semantics></math>인
+연속함수 공간에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>P</mi><mn>2</mn></msup><mo>=</mo><mi>P</mi></mrow><annotation encoding="application/x-tex">P^2=P</annotation></semantics></math>이다.
+왜 두 번 적용해도 같은가? 한 번 적용하면 이미 끝값이 0이어서 다시 뺄
+것이 없기 때문이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>t</mi><mi>/</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">e(t)=t/T</annotation></semantics></math>,
+끝점 평가 범함수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mi>f</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\ell(f)=f(T)</annotation></semantics></math>라
+하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mi>I</mi><mo>−</mo><mi>e</mi><mo>⊗</mo><mi>ℓ</mi></mrow><annotation encoding="application/x-tex">P=I-e\otimes\ell</annotation></semantics></math>이고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mi>e</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\ell(e)=1</annotation></semantics></math>이다.
+여기서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>e</mi><mo>⊗</mo><mi>ℓ</mi><mo stretchy="false" form="postfix">)</mo><mi>f</mi><mo>=</mo><mi>e</mi><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mi>f</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(e\otimes\ell)f=e\ell(f)</annotation></semantics></math>는
+계수 하나를 읽어서 직선을 만들어 내는 계수 1 연산자(랭크 1)다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mn>0</mn></msub><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mi>T</mi><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mrow><mi mathvariant="normal">ker</mi><mo>&#8289;</mo></mrow><mi>ℓ</mi><mo>⊕</mo><mrow><mi mathvariant="normal">span</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">{</mo><mi>e</mi><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">C_0[0,T]=\ker\ell\oplus\operatorname{span}\{e\}.</annotation></semantics></math></p>
+<p>여기서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mn>0</mn></msub><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mi>T</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">C_0[0,T]</annotation></semantics></math>는
+시작값이 0인 연속함수 공간을 뜻한다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>의
+상은 양 끝이 0인 부분공간, 핵은 원점을 지나는 직선이다. 이 사영은
+일반적인
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>L</mi><mn>2</mn></msup><annotation encoding="application/x-tex">L^2</annotation></semantics></math>
+내적에서 직교사영이 아니다. 끝점 평가 자체도
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>L</mi><mn>2</mn></msup><annotation encoding="application/x-tex">L^2</annotation></semantics></math>
+동치류에서는 정의되지 않는다.</p>
+<p>예를 들어
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">T=1</annotation></semantics></math>,
+격자
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mi>/</mi><mn>4</mn><mo>,</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo>,</mo><mn>3</mn><mi>/</mi><mn>4</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">t=(0,1/4,1/2,3/4,1)</annotation></semantics></math>에서
+한 경로의 값이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>0.4</mn><mo>,</mo><mi>−</mi><mn>0.1</mn><mo>,</mo><mn>0.7</mn><mo>,</mo><mn>0.8</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,0.4,-0.1,0.7,0.8)</annotation></semantics></math>이면
+끝점 방향
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>0.2</mn><mo>,</mo><mn>0.4</mn><mo>,</mo><mn>0.6</mn><mo>,</mo><mn>0.8</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,0.2,0.4,0.6,0.8)</annotation></semantics></math>을
+빼서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>0.2</mn><mo>,</mo><mi>−</mi><mn>0.5</mn><mo>,</mo><mn>0.1</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,0.2,-0.5,0.1,0)</annotation></semantics></math>을
+얻는다. 이것은 설명용 예이지 관측 자료가 아니다.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">시각</th>
+<th style="text-align: right;">원래 경로</th>
+<th style="text-align: right;">제거하는 직선</th>
+<th style="text-align: right;">다리</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;">0.4</td>
+<td style="text-align: right;">0.2</td>
+<td style="text-align: right;">0.2</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.50</td>
+<td style="text-align: right;">-0.1</td>
+<td style="text-align: right;">0.4</td>
+<td style="text-align: right;">-0.5</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.75</td>
+<td style="text-align: right;">0.7</td>
+<td style="text-align: right;">0.6</td>
+<td style="text-align: right;">0.1</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.8</td>
+<td style="text-align: right;">0.8</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>이제 사영이 왜 조건부 분포를 만드는지 확인한다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">Cov</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>B</mi><mi>t</mi></msub><mo>,</mo><msub><mi>W</mi><mi>T</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>t</mi><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mi>/</mi><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mi>T</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\operatorname{Cov}(B_t,W_T)=t-(t/T)T=0</annotation></semantics></math>이다.
+함께 가우스 분포를 따르므로 무상관은 독립을 뜻한다. 따라서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mi>T</mi></msub><mo>=</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">W_T=b</annotation></semantics></math>를
+조건으로 주면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>W</mi><mi>t</mi></msub><annotation encoding="application/x-tex">W_t</annotation></semantics></math>의
+조건부 분포는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mi>/</mi><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mi>b</mi><mo>+</mo><msub><mi>B</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">(t/T)b+B_t</annotation></semantics></math>의
+분포와 같다. 정확한 끝값을 관측하는 사건의 확률이 0이라는 문제는 정규
+조건부 분포로 해결한다. 일반 과정에서는 끝점 제거가 반드시 조건부 분포를
+재현하지 않는다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo>,</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">Cov</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>B</mi><mi>s</mi></msub><mo>,</mo><msub><mi>B</mi><mi>t</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo>,</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mfrac><mrow><mi>s</mi><mi>t</mi></mrow><mi>T</mi></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">K(s,t)=\operatorname{Cov}(B_s,B_t)=\min(s,t)-\frac{st}{T}.</annotation></semantics></math></p>
+<p>확산분산률
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>σ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\sigma^2</annotation></semantics></math>가
+있고 시작값
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>,
+끝값
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>이면
+다음과 같다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>t</mi></msub><mo>∣</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><mn>0</mn></msub><mo>=</mo><mi>a</mi><mo>,</mo><msub><mi>X</mi><mi>T</mi></msub><mo>=</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>∼</mo><mi>N</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>+</mo><mfrac><mi>t</mi><mi>T</mi></mfrac><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>−</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="0.278em"></mspace><msup><mi>σ</mi><mn>2</mn></msup><mfrac><mrow><mi>t</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo>−</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><mi>T</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">X_t\mid(X_0=a,X_T=b)\sim
+N\left(a+\frac{t}{T}(b-a),\;\sigma^2\frac{t(T-t)}{T}\right).</annotation></semantics></math></p>
+<p>일정한 드리프트
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math>가
+있는 브라운 운동에도 이 식이 성립한다. 끝값을 조건으로 주면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mi>t</mi><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mi>/</mi><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mi>μ</mi><mi>T</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\mu t-(t/T)\mu T=0</annotation></semantics></math>이기
+때문이다. 분산이 끝에서 0이라는 사실은 오차가 없다는 가정 하에서만
+성립한다. 관측 자체에 오차가 있으면 관측오차 공분산을 더한 가우스 조건부
+공식을 써야 한다.</p>
+<h3
+id="변분법과-정확히-어디서-만나는가-차분행렬-에너지-그린-함수">변분법과
+정확히 어디서 만나는가 — 차분행렬, 에너지, 그린 함수</h3>
+<p>71A장의 변분법에서는 경로에 평가값을 부여하고 최적 경로를 찾았다.
+브라운 다리에서는 경로에 확률을 부여한다. 둘은 동일하지 않지만, 가우스
+증분을 가정하면 <strong>동일한 이차형식</strong>이 등장한다.</p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">T=1</annotation></semantics></math>을
+네 칸으로 나누고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">h=1/4</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mn>0</mn></msub><mo>=</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">q_0=a</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mn>4</mn></msub><mo>=</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">q_4=b</annotation></semantics></math>를
+고정한다. 내부 위치를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>q</mi><mn>1</mn></msub><mo>,</mo><msub><mi>q</mi><mn>2</mn></msub><mo>,</mo><msub><mi>q</mi><mn>3</mn></msub><msup><mo stretchy="false" form="postfix">)</mo><mi mathvariant="sans-serif">𝖳</mi></msup></mrow><annotation encoding="application/x-tex">x=(q_1,q_2,q_3)^{\mathsf T}</annotation></semantics></math>로
+놓는다. 차분 연산자는 위치를 증분으로 바꾸는 선형사상이다. 각 증분의
+독립 정규 밀도를 곱하면 내부 위치의 조건부 밀도는 다음 에너지로
+표현된다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>∣</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>∝</mo><mrow><mi mathvariant="normal">exp</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mi>E</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><msup><mi>σ</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><mi>E</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>h</mi></mrow></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>0</mn></mrow><mn>3</mn></munderover><mo stretchy="false" form="prefix">(</mo><msub><mi>q</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>−</mo><msub><mi>q</mi><mi>i</mi></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">p(x\mid a,b)\propto\exp(-E(x)/\sigma^2),\qquad
+E(x)=\frac{1}{2h}\sum_{i=0}^3(q_{i+1}-q_i)^2.</annotation></semantics></math></p>
+<p>왜 미분하는가? 가장 밀도가 큰 내부 위치를 찾기 위해서다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>E</mi><annotation encoding="application/x-tex">E</annotation></semantics></math>를
+최소화하면 된다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>를
+끝점이 0인 내부 변분을 증분으로 바꾸는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>×</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">4\times3</annotation></semantics></math>
+차분행렬이라 할 때,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><mi>A</mi><mo>=</mo><msup><mi>D</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>D</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">D=\begin{pmatrix}1&amp;0&amp;0\\-1&amp;1&amp;0\\0&amp;-1&amp;1\\0&amp;0&amp;-1\end{pmatrix},\quad
+A=D^{\mathsf T}D=\begin{pmatrix}2&amp;-1&amp;0\\-1&amp;2&amp;-1\\0&amp;-1&amp;2\end{pmatrix}.</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∇</mi><mi>E</mi><mo>=</mo><mfrac><mrow><mi>A</mi><mi>x</mi><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mn>0</mn><mo>,</mo><mi>b</mi><msup><mo stretchy="false" form="postfix">)</mo><mi mathvariant="sans-serif">𝖳</mi></msup></mrow><mi>h</mi></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msup><mi>∇</mi><mn>2</mn></msup><mi>E</mi><mo>=</mo><mfrac><mi>A</mi><mi>h</mi></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\nabla E=\frac{Ax-(a,0,b)^{\mathsf T}}h,\qquad
+\nabla^2E=\frac Ah.</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>0</mn><mo>,</mo><mi>b</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">a=0,b=1</annotation></semantics></math>을
+대입해
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>x</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mi mathvariant="sans-serif">𝖳</mi></msup></mrow><annotation encoding="application/x-tex">Ax=(0,0,1)^{\mathsf T}</annotation></semantics></math>를
+풀면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mi>/</mi><mn>4</mn><mo>,</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo>,</mo><mn>3</mn><mi>/</mi><mn>4</mn><msup><mo stretchy="false" form="postfix">)</mo><mi mathvariant="sans-serif">𝖳</mi></msup></mrow><annotation encoding="application/x-tex">x=(1/4,1/2,3/4)^{\mathsf T}</annotation></semantics></math>이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>가
+양의 정부호이므로 유일한 최소점이고, 가우스 분포에서는 평균과 최빈점이
+일치한다. 그러나 이 평균 경로만 알면 확률분포의 대부분을 잃는다.
+헤시안의 역행렬은 그 주변의 흔들림을 정한다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\sigma=1</annotation></semantics></math>이면
+정밀도와 공분산은 각각</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><mn>4</mn><mi>A</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>K</mi><mo>=</mo><msup><mi>Q</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo>=</mo><mfrac><mn>1</mn><mn>16</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">Q=4A,\qquad K=Q^{-1}=\frac1{16}\begin{pmatrix}3&amp;2&amp;1\\2&amp;4&amp;2\\1&amp;2&amp;3\end{pmatrix}.</annotation></semantics></math></p>
+<p>가운데 분산
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>/</mi><mn>16</mn></mrow><annotation encoding="application/x-tex">4/16</annotation></semantics></math>은
+앞에서 유도한
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">t(1-t)</annotation></semantics></math>와
+일치한다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mn>12</mn></msub><mo>=</mo><mn>2</mn><mi>/</mi><mn>16</mn></mrow><annotation encoding="application/x-tex">K_{12}=2/16</annotation></semantics></math>은
+서로 다른 두 시각의 흔들림이 독립이 아님을 보여 준다. 정밀도는 이웃
+사이의 국소 관계를 표현하고 그 역행렬은 먼 시각 사이의 공분산을
+표현한다.</p>
+<p>연속적인 매끄러운 후보 경로에 대해서 같은 에너지를 정의한다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo stretchy="false" form="prefix">[</mo><mi>q</mi><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msubsup><mo>∫</mo><mn>0</mn><mi>T</mi></msubsup><mo stretchy="false" form="prefix">|</mo><mover><mi>q</mi><mo accent="true">̇</mo></mover><msup><mo stretchy="false" form="prefix">|</mo><mn>2</mn></msup><mi>d</mi><mi>t</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>D</mi><mi>E</mi><mo stretchy="false" form="prefix">[</mo><mi>q</mi><mo stretchy="false" form="postfix">]</mo><mo stretchy="false" form="prefix">[</mo><mi>v</mi><mo stretchy="false" form="postfix">]</mo><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>T</mi></msubsup><mover><mi>q</mi><mo accent="true">̇</mo></mover><mover><mi>v</mi><mo accent="true">̇</mo></mover><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mo>=</mo><mi>−</mi><msubsup><mo>∫</mo><mn>0</mn><mi>T</mi></msubsup><mover><mi>q</mi><mo accent="true">̈</mo></mover><mspace width="0.167em"></mspace><mi>v</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">E[q]=\frac12\int_0^T|\dot q|^2dt,\qquad
+DE[q][v]=\int_0^T\dot q\dot v\,dt=-\int_0^T\ddot q\,v\,dt.</annotation></semantics></math></p>
+<p>여기서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>v</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">v(0)=v(T)=0</annotation></semantics></math>이므로
+부분적분의 경계항이 사라진다. 부분적분의 목적은 미분을 변분 방향
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>에서
+옮겨, 모든 허용 방향에 대한 정지 조건을 읽는 것이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mi>E</mi><mo stretchy="false" form="prefix">[</mo><mi>q</mi><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">DE[q]=0</annotation></semantics></math>이면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>q</mi><mo accent="true">̈</mo></mover><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\ddot q=0</annotation></semantics></math>이며
+직선이 나온다. 제2변분은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><mo stretchy="false" form="prefix">|</mo><mover><mi>v</mi><mo accent="true">̇</mo></mover><msup><mo stretchy="false" form="prefix">|</mo><mn>2</mn></msup><mi>d</mi><mi>t</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\int|\dot v|^2dt&gt;0</annotation></semantics></math>
+(0이 아닌 허용 방향)이다. 미분 연산자
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><msup><mi>d</mi><mn>2</mn></msup><mi>/</mi><mi>d</mi><msup><mi>t</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">-d^2/dt^2</annotation></semantics></math>와
+양 끝 0인 경계조건이 정밀도의 연속 대응이고,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>는
+그 역연산자의 적분 커널이다. 실제로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><msubsup><mi>∂</mi><mi>t</mi><mn>2</mn></msubsup><mi>K</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo>,</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>δ</mi><mi>s</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">-\partial_t^2 K(s,t)=\delta_s(t)</annotation></semantics></math>이며
+양 끝에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>가
+0이다. 69A장의 델타와 135장의 경계값 문제를 같은 식에서 만난다.</p>
+<p>주의할 점은 브라운 다리의 실제 표본 경로는 거의 확실하게 미분
+불가능하고 이 에너지가 유한한 경로들의 공간
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>H</mi><mn>1</mn></msup><annotation encoding="application/x-tex">H^1</annotation></semantics></math>에
+속하지 않는다는 사실이다. 위 밀도는 유한 격자의 밀도이지 무한차원 르베그
+밀도가 아니다. 연속식은 잡음이 작아지는 극한에서의 큰편차 비용으로
+정당화할 수 있다. 평균 직선
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>q</mi><mo accent="true">‾</mo></mover><annotation encoding="application/x-tex">\bar q</annotation></semantics></math>에
+대해 비용은 끝점이 고정된 절대연속 경로에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>∫</mo><mo stretchy="false" form="prefix">|</mo><mover><mi>q</mi><mo accent="true">̇</mo></mover><mo>−</mo><mover><mover><mi>q</mi><mo accent="true">‾</mo></mover><mo accent="true">̇</mo></mover><msup><mo stretchy="false" form="prefix">|</mo><mn>2</mn></msup><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">\frac12\int|\dot q-\dot{\bar q}|^2dt</annotation></semantics></math>이고
+(제곱적분 가능한 미분을 요구), 다른 경로에서는 무한대다. 이는 실제
+무작위 경로가 에너지를 최소화한다는 주장이 아니다.</p>
+<p>정리하면 변분법의 헤시안, 가우스 모형의 정밀도, 미분방정식의
+역연산자라는 세 언어가 하나의 차분행렬에서 만난다.</p>
+<h3 id="브라운-다리의-응용-양-끝을-알고-사이를-모를-때">브라운 다리의
+응용 — 양 끝을 알고 사이를 모를 때</h3>
+<p>브라운 다리는 “끝에 0으로 돌아올 확률”이 아니라 “끝이 0이라는 것을 알
+때 그 사이의 분포”다. 연속분포라 정확히 돌아올 확률 자체는 0이므로,
+확률이 아니라 조건을 거는 방식이다. 시각
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>의
+분산은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">s(1-s)</annotation></semantics></math>로
+가운데에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">1/4</annotation></semantics></math>이
+가장 크고, 최댓값이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+이상일 확률은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mi>−</mi><mn>2</mn><msup><mi>m</mi><mn>2</mn></msup></mrow></msup><annotation encoding="application/x-tex">e^{-2m^2}</annotation></semantics></math>이다.
+2000칸 격자, 경로 2만 개로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">max</mi><mo>&#8289;</mo></mrow><mo>≥</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P(\max\ge1)</annotation></semantics></math>은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.129</mn><annotation encoding="application/x-tex">0.129</annotation></semantics></math>(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mi>−</mi><mn>2</mn></mrow></msup><mo>=</mo><mn>0.135</mn></mrow><annotation encoding="application/x-tex">e^{-2}=0.135</annotation></semantics></math>,
+격자 사이를 놓쳐 조금 작다),
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">sup</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">|</mo><mi>B</mi><mo stretchy="false" form="prefix">|</mo><mo>&gt;</mo><mn>1.358</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P(\sup|B|&gt;1.358)</annotation></semantics></math>은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.047</mn><annotation encoding="application/x-tex">0.047</annotation></semantics></math>(이론
+0.05)이다. 이 두 수가 아래 응용의 출발점이다.</p>
+<p><strong>1. 분포 검정 — 콜모고로프–스미르노프와 누적합.</strong>
+균등분포에서 뽑은 표본
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>개의
+경험분포함수에서 이론 분포함수를 빼고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mi>n</mi></msqrt><annotation encoding="application/x-tex">\sqrt n</annotation></semantics></math>을
+곱하면,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>이
+커질 때 브라운 다리로 간다. 분포의 맨 아래와 맨 위에서는 두 함수가 모두
+0과 1이라 차이가 반드시 0이므로 양 끝이 묶인다. 그래서 검정 통계량
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mi>n</mi></msqrt><mrow><mi mathvariant="normal">sup</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">|</mo><msub><mi>F</mi><mi>n</mi></msub><mo>−</mo><mi>F</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">\sqrt n\sup|F_n-F|</annotation></semantics></math>의
+기각값이 브라운 다리 최댓값의 분포에서 나오고, 5% 기각값이 1.358이다.
+표본 200개를 2만 번 뽑아 검정하면 기각률이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.048</mn><annotation encoding="application/x-tex">0.048</annotation></semantics></math>로
+5%에 가깝다. 시계열에서 평균이 중간에 바뀌었는지 보는 누적합(CUSUM)
+검정도 같다. 평균을 뺀 누적합은 처음과 끝이 0인 다리다. 처음 120개는
+평균 0, 뒤 80개는 평균 0.6인 자료에서 통계량은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2.52</mn><annotation encoding="application/x-tex">2.52</annotation></semantics></math>로
+1.358을 넘어 변화를 감지하고, 최댓값 위치는 100번째로 실제 변화 지점 120
+근처를 가리킨다.</p>
+<p><strong>2. 동물의 이동 — GPS 두 점 사이.</strong> GPS 목걸이는 일정한
+간격으로만 위치를 찍는다. 두 관측 사이의 경로를 각 좌표마다 브라운
+다리로 두면, 사이의 위치는 두 점을 잇는 직선 위를 평균으로 하고 분산이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>σ</mi><mn>2</mn></msup><mi>T</mi><mspace width="0.167em"></mspace><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\sigma^2T\,s(1-s)</annotation></semantics></math>인
+정규분포다. 확산계수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mspace width="0.222em"></mspace><mrow><msup><mi mathvariant="normal">m</mi><mn mathvariant="normal">2</mn></msup><mi mathvariant="normal">/</mi><mi mathvariant="normal">s</mi></mrow></mrow><annotation encoding="application/x-tex">10\ \mathrm{m^2/s}</annotation></semantics></math>,
+관측 간격 30분이면 사이 시간의 4분의 1 지점에서 한 축의 표준편차는 58 m,
+한가운데서 67 m다. 이 분포를 모든 관측 구간에 대해 더하면 동물이 어디에
+얼마나 머물렀는지의 지도가 된다. 생태학에서 “브라운 다리 이동
+모형”이라는 이름으로 행동권을 추정하는 방법이다.</p>
+<p><strong>3. 격자 사이의 장벽 넘기 — 모의실험 보정.</strong>
+126C.2절에서 격자 위 모의실험은 격자 사이에서 장벽을 넘었다 돌아온
+경로를 놓쳐 확률을 작게 냈다. 격자 한 칸은 양 끝값
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>,</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x,y</annotation></semantics></math>를
+아는 짧은 구간, 곧 브라운 다리이고, 그 사이에서 높이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>를
+넘을 확률은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">exp</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>−</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>−</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi mathvariant="normal">Δ</mi><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\exp(-2(b-x)(b-y)/\Delta t)</annotation></semantics></math>이다.
+50칸 격자에서 높이 1을 넘을 확률은 격자점만 보면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.284</mn><annotation encoding="application/x-tex">0.284</annotation></semantics></math>,
+칸마다 이 확률을 더해 보정하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.321</mn><annotation encoding="application/x-tex">0.321</annotation></semantics></math>이고
+정확한 값은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.317</mn><annotation encoding="application/x-tex">0.317</annotation></semantics></math>이다.
+장벽을 건드리면 무효가 되는 옵션의 가격 계산에서 쓰는 보정이다.</p>
+<p><strong>4. 경로를 만드는 순서 — 끝부터 채우기.</strong> 경로를
+처음부터 차례로 만들면 정규난수 하나하나가 경로 전체에 비슷하게
+기여한다. 끝값을 먼저 뽑고, 그 사이를 다리로 가운데, 사분점, 팔분점
+순으로 채우면 앞쪽 난수가 경로의 큰 모양을 정한다. 64점 경로에서 처음 1,
+2, 4, 8개 난수가 설명하는 경로 분산의 비율은 차례로 만들 때
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.03</mn><mo>,</mo><mn>0.06</mn><mo>,</mo><mn>0.12</mn><mo>,</mo><mn>0.23</mn></mrow><annotation encoding="application/x-tex">0.03, 0.06, 0.12, 0.23</annotation></semantics></math>,
+다리로 만들 때
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.67</mn><mo>,</mo><mn>0.84</mn><mo>,</mo><mn>0.92</mn><mo>,</mo><mn>0.96</mn></mrow><annotation encoding="application/x-tex">0.67, 0.84, 0.92, 0.96</annotation></semantics></math>이다.
+두 방식 모두 공분산
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo>,</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\min(s,t)</annotation></semantics></math>를
+정확히 재현하므로 같은 분포의 다른 촐레스키형 분해다(43장, 126C.4절).
+앞쪽 좌표가 고르게 퍼지는 준난수와 함께 쓰면 적은 표본으로 정확도가
+올라간다.</p>
+<p><strong>5. 관측 사이 보간 — 브라운 운동을 사전분포로 둔 가우스 과정
+회귀.</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">W_0=0</annotation></semantics></math>인
+브라운 운동을 사전분포로 두고 시각
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.2</mn><mo>,</mo><mn>0.5</mn><mo>,</mo><mn>0.9</mn></mrow><annotation encoding="application/x-tex">0.2, 0.5, 0.9</annotation></semantics></math>에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.3</mn><mo>,</mo><mi>−</mi><mn>0.1</mn><mo>,</mo><mn>0.4</mn></mrow><annotation encoding="application/x-tex">0.3, -0.1, 0.4</annotation></semantics></math>를
+관측했다고 하자. 사후분포는 79.5절의 조건부 가우스, 곧 위와 같은 슈어
+보수로 계산된다. 사후평균은 관측점을 직선으로 이은 꺾은선이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0.35</mn></mrow><annotation encoding="application/x-tex">t=0.35</annotation></semantics></math>에서
+평균
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.1</mn><annotation encoding="application/x-tex">0.1</annotation></semantics></math>,
+분산
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.075</mn><annotation encoding="application/x-tex">0.075</annotation></semantics></math>로,
+분산은 그 구간 다리의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><mn>0.35</mn><mo>−</mo><mn>0.2</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mn>0.5</mn><mo>−</mo><mn>0.35</mn><mo stretchy="false" form="postfix">)</mo></mrow><mn>0.3</mn></mfrac><annotation encoding="application/x-tex">\frac{(0.35-0.2)(0.5-0.35)}{0.3}</annotation></semantics></math>이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0.7</mn></mrow><annotation encoding="application/x-tex">t=0.7</annotation></semantics></math>에서
+평균
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.15</mn><annotation encoding="application/x-tex">0.15</annotation></semantics></math>,
+분산
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.1</mn><annotation encoding="application/x-tex">0.1</annotation></semantics></math>이다.
+마지막 관측 뒤인
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t=1</annotation></semantics></math>에서는
+평균이 마지막 값
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.4</mn><annotation encoding="application/x-tex">0.4</annotation></semantics></math>에
+머물고 분산이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mn>0.9</mn><mo>=</mo><mn>0.1</mn></mrow><annotation encoding="application/x-tex">1-0.9=0.1</annotation></semantics></math>만큼
+다시 자란다. 관측이 구간을 다리로 나누고, 각 다리가 서로 독립이라는 것도
+브라운 운동의 정밀도 행렬이 삼중대각이라는 사실(126C.3절)에서
+나온다.</p>
+<p><strong>6. 고리 모양 고분자 — 양 끝이 만난 사슬.</strong> 고분자
+사슬을 길이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>인
+마디
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>개의
+무작위 걸음으로 보면, 끝이 열린 사슬은 브라운 운동이고 양 끝이 붙은 고리
+모양 고분자는 브라운 다리다. 사슬이 차지하는 크기를 무게중심에서 각
+마디까지 거리 제곱의 평균(회전반경의 제곱)으로 재면, 한 방향당 열린
+사슬은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><msup><mi>b</mi><mn>2</mn></msup><mi>/</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">Nb^2/6</annotation></semantics></math>,
+고리는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><msup><mi>b</mi><mn>2</mn></msup><mi>/</mi><mn>12</mn></mrow><annotation encoding="application/x-tex">Nb^2/12</annotation></semantics></math>이다.
+열린 경우는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mrow><mi mathvariant="normal">Var</mi><mo>&#8289;</mo></mrow><msub><mi>W</mi><mi>s</mi></msub><mspace width="0.167em"></mspace><mi>d</mi><mi>s</mi><mo>−</mo><mrow><mi mathvariant="normal">Var</mi><mo>&#8289;</mo></mrow><mover><mi>W</mi><mo accent="true">‾</mo></mover><mo>=</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo>−</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>3</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\int_0^1\operatorname{Var}W_s\,ds-\operatorname{Var}\bar W=\tfrac12-\tfrac13</annotation></semantics></math>,
+고리는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>s</mi><mo>−</mo><mrow><mi mathvariant="normal">Var</mi><mo>&#8289;</mo></mrow><mover><mi>B</mi><mo accent="true">‾</mo></mover><mo>=</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>6</mn></mfrac></mstyle><mo>−</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>12</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\int_0^1s(1-s)\,ds-\operatorname{Var}\bar B=\tfrac16-\tfrac1{12}</annotation></semantics></math>에서
+나온다. 3차원 걸음 1000마디, 사슬 4000개 모의실험에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><msup><mi>b</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">N b^2</annotation></semantics></math>로
+나눈 값은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.496</mn><annotation encoding="application/x-tex">0.496</annotation></semantics></math>과
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.249</mn><annotation encoding="application/x-tex">0.249</annotation></semantics></math>(이론
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.5</mn><annotation encoding="application/x-tex">0.5</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.25</mn><annotation encoding="application/x-tex">0.25</annotation></semantics></math>)이고,
+비는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.502</mn><annotation encoding="application/x-tex">0.502</annotation></semantics></math>로
+고리가 정확히 절반이다. 끝을 묶으면 크기가 반으로 준다는 사실이 다리의
+분산
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">s(1-s)</annotation></semantics></math>에서
+바로 나온다.</p>
+<p><strong>7. 브라운 다리의 주성분은 사인 함수 — 크라메르–폰 미제스
+검정.</strong> 공분산 행렬
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo>,</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>s</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">\min(s,t)-st</annotation></semantics></math>의
+고유벡터를 구하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mi>π</mi><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\sin(k\pi t)</annotation></semantics></math>이고
+고유값은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mi>π</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">1/(k\pi)^2</annotation></semantics></math>이다.
+400점 격자에서 위 세 고유값
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.10132</mn><mo>,</mo><mn>0.02533</mn><mo>,</mo><mn>0.01126</mn></mrow><annotation encoding="application/x-tex">0.10132, 0.02533, 0.01126</annotation></semantics></math>이
+이론값과 소수 다섯째 자리까지 같다. 공분산이 양 끝을 고정한
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><msup><mi>d</mi><mn>2</mn></msup><mi>/</mi><mi>d</mi><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">-d^2/dx^2</annotation></semantics></math>의
+역(그린 함수)이므로 고유벡터가 그 연산자의 고유함수와 같기 때문이다.
+127장의 주성분 분석을 브라운 다리에 하면 107장의 사인 급수가 나오고, 첫
+성분이 분산의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mi>/</mi><msup><mi>π</mi><mn>2</mn></msup><mo>=</mo><mn>60.8</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">6/\pi^2=60.8\%</annotation></semantics></math>를
+설명한다. 이 분해는 검정 통계량의 분포도 준다. 경험분포함수와 이론
+분포함수의 차의 제곱을 적분한 크라메르–폰 미제스 통계량
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><msubsup><mi>B</mi><mi>t</mi><mn>2</mn></msubsup><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mo>=</mo><msub><mo>∑</mo><mi>k</mi></msub><msubsup><mi>ξ</mi><mi>k</mi><mn>2</mn></msubsup><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mi>π</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\int B_t^2\,dt=\sum_k\xi_k^2/(k\pi)^2</annotation></semantics></math>은
+평균
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><mn>1</mn><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mi>π</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>=</mo><mn>1</mn><mi>/</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">\sum1/(k\pi)^2=1/6</annotation></semantics></math>,
+분산
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>∑</mo><mn>1</mn><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mi>π</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>4</mn></msup><mo>=</mo><mn>1</mn><mi>/</mi><mn>45</mn></mrow><annotation encoding="application/x-tex">2\sum1/(k\pi)^4=1/45</annotation></semantics></math>이다.
+균등 표본 200개를 2만 번 뽑으면 평균
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.1670</mn><annotation encoding="application/x-tex">0.1670</annotation></semantics></math>,
+분산
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.0223</mn><annotation encoding="application/x-tex">0.0223</annotation></semantics></math>으로
+맞는다. 콜모고로프–스미르노프가 다리의 최댓값을 본다면, 이 검정은 다리의
+L2 노름(101.2절)을 본다.</p>
+<p><strong>8. 하르 웨이블릿으로 브라운 운동 만들기 — 레비의
+구성.</strong> 4번에서 끝값을 먼저 정하고 가운데, 사분점 순으로 채운
+방법을 함수로 쓰면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mi>t</mi></msub><mo>=</mo><msub><mi>ξ</mi><mn>0</mn></msub><mi>t</mi><mo>+</mo><msub><mo>∑</mo><mrow><mi>j</mi><mo>,</mo><mi>k</mi></mrow></msub><msub><mi>ξ</mi><mrow><mi>j</mi><mo>,</mo><mi>k</mi></mrow></msub><msub><mi>S</mi><mrow><mi>j</mi><mo>,</mo><mi>k</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">W_t=\xi_0t+\sum_{j,k}\xi_{j,k}S_{j,k}(t)</annotation></semantics></math>이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mrow><mi>j</mi><mo>,</mo><mi>k</mi></mrow></msub><annotation encoding="application/x-tex">S_{j,k}</annotation></semantics></math>는
+107A장의 하르 웨이블릿을 적분한 삼각형(모자) 함수로, 단계
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>에서
+폭
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mrow><mi>−</mi><mi>j</mi></mrow></msup><annotation encoding="application/x-tex">2^{-j}</annotation></semantics></math>,
+높이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mrow><mi>−</mi><mi>j</mi><mi>/</mi><mn>2</mn></mrow></msup><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">2^{-j/2}/2</annotation></semantics></math>인
+것이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mi>j</mi></msup><annotation encoding="application/x-tex">2^j</annotation></semantics></math>개
+있다. 첫 항
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ξ</mi><mn>0</mn></msub><mi>t</mi></mrow><annotation encoding="application/x-tex">\xi_0t</annotation></semantics></math>를
+빼면 브라운 다리가 남는다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">t=1/2</annotation></semantics></math>의
+분산
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">1/4</annotation></semantics></math>은
+단계 0의 모자 하나가 전부 맡고, 더 잘게 나눈 모자들은 이분점에서 0이다.
+하르 기저가 정규직교이고 백색잡음을 정규직교 기저로 전개하면 계수가
+독립인 표준정규라서, 적분한 모자 함수의 계수도 독립이 된다. 웨이블릿과
+브라운 운동이 같은 기저에서 만난다.</p>
+<p><strong>9. 관측 사이 경로를 채워 모수 추정하기.</strong>
+확률미분방정식의 모수를 띄엄띄엄한 관측으로 추정할 때, 관측 사이의
+경로를 모르기 때문에 우도를 바로 쓸 수 없다. 관측 사이를 다리로 채운
+가상의 촘촘한 경로를 만들고, 그 경로와 모수를 번갈아 뽑는 방법(데이터
+보강, 129C장의 MCMC)이 쓰인다. 채워 넣는 단계가 위의 2번, 5번과 같은
+조건부 가우스 계산이다. 드리프트가 있는 확산에서는 브라운 다리를
+제안분포로 쓰고 126B장의 측도변환 가중치로 고친다.</p>
+<h3 id="실제-자료로-본-브라운-다리">실제 자료로 본 브라운 다리</h3>
+<p>아래 다섯 예는 R의 공개 자료(<a
+href="https://vincentarelbundock.github.io/Rdatasets/">Rdatasets</a>)를
+그대로 쓴다. <code>python examples/brownian-bridge-real.py</code>가
+자료를 내려받아 계산한다. <span>Python 풀이</span></p>
+<p><strong>나일강 유량, 1871–1970년 — 누적합이 찾은 해.</strong>
+아스완에서 잰 나일강 연간 유량 100년치의 평균을 빼고 누적합을 그리면 양
+끝이 0인 다리 모양이 된다. 통계량은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2.95</mn><annotation encoding="application/x-tex">2.95</annotation></semantics></math>로
+5% 기각값 1.358의 두 배가 넘고, 누적합의 절댓값이 가장 큰 곳은
+1898년이다. 그 전 평균은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1098</mn><annotation encoding="application/x-tex">1098</annotation></semantics></math>,
+그 뒤 평균은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>850</mn><annotation encoding="application/x-tex">850</annotation></semantics></math>(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>10</mn><mn>8</mn></msup><mspace width="0.167em"></mspace><msup><mi mathvariant="normal">m</mi><mn mathvariant="normal">3</mn></msup></mrow><annotation encoding="application/x-tex">10^8\,\mathrm{m^3}</annotation></semantics></math>)이다.
+첫 아스완 댐 공사가 1898년에 시작되었다는 사실과 맞는다. 129C장에서 같은
+자료의 변화점을 베이즈 방법으로 찾았다.</p>
+<p><strong>올드 페이스풀 간헐천 — 정규분포인가.</strong> 미국 옐로스톤의
+간헐천 분출 사이 대기 시간 272개에 정규분포를 맞추고 검정한다. 평균과
+표준편차를 자료에서 추정했으므로 기각값을 같은 방식의 모의실험으로 다시
+구하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mi>n</mi></msqrt><mi>D</mi></mrow><annotation encoding="application/x-tex">\sqrt nD</annotation></semantics></math>는
+0.902,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>W</mi><mn>2</mn></msup><annotation encoding="application/x-tex">W^2</annotation></semantics></math>는
+0.127이다(평균과 분산을 알 때의 1.358보다 작다). 실제 자료는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mi>n</mi></msqrt><mi>D</mi><mo>=</mo><mn>2.56</mn></mrow><annotation encoding="application/x-tex">\sqrt nD=2.56</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>W</mi><mn>2</mn></msup><mo>=</mo><mn>1.58</mn></mrow><annotation encoding="application/x-tex">W^2=1.58</annotation></semantics></math>로
+둘 다 크게 넘는다. 같은 크기의 정규 표본은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.59</mn><annotation encoding="application/x-tex">0.59</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.044</mn><annotation encoding="application/x-tex">0.044</annotation></semantics></math>로
+넘지 않는다. 대기 시간은 짧은 쪽과 긴 쪽 두 봉우리를 가진 분포이고,
+경험분포함수와 정규 분포함수의 차, 곧 다리 모양에서 멀리 벗어난다.</p>
+<p><strong>독일 DAX 지수, 1991–1998년 — 종가 사이에 장벽을
+넘었을까.</strong> 일별 종가 1860개에서 로그 수익률의 일 표준편차는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.0103</mn><annotation encoding="application/x-tex">0.0103</annotation></semantics></math>이다.
+한 달 간격으로 시작하는 1년 구간 77개에서 “시작가보다 10% 떨어지는가”를
+본다. 종가만 보면 23.4%의 구간에서 장벽 아래로 내려간다. 종가와 종가
+사이를 다리로 보고 하루 안에 장벽을 건드렸을 확률을 더하면 25.8%다. 이는
+장벽 도달 확률의 차이이며, 계약 가격의 차이는 지급 구조와 위험중립
+모형을 별도로 계산해야 한다. 이 자료에는 하루 중 최저가가 없으므로
+보정값은 모형의 추정이다.</p>
+<p><strong>휴런 호 수위, 1875–1972년 — 한 해 걸러 지우고 다시
+채우기.</strong> 짝수 해의 수위를 지우고 앞뒤 해로 채운다(마지막
+1972년은 제외). 남긴 홀수 해에서 2년 변화의 분산으로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>σ</mi><mn>2</mn></msup><mo>=</mo><mn>0.697</mn></mrow><annotation encoding="application/x-tex">\sigma^2=0.697</annotation></semantics></math>
+ft<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mn>2</mn></msup><annotation encoding="application/x-tex">^2</annotation></semantics></math>/년을
+얻으면, 가운데 해의 다리 평균은 두 이웃의 평균, 표준편차는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mrow><msup><mi>σ</mi><mn>2</mn></msup><mo>⋅</mo><mn>1</mn><mo>⋅</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msqrt><mo>=</mo><mn>0.59</mn></mrow><annotation encoding="application/x-tex">\sqrt{\sigma^2\cdot1\cdot1/2}=0.59</annotation></semantics></math>
+ft다. 지운 48개 해에서 실제 오차의 제곱평균제곱근은 0.47 ft, 95% 구간에
+든 비율은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.958</mn><annotation encoding="application/x-tex">0.958</annotation></semantics></math>이다.
+이 표본에서 명목 포함률과 실제 포함률이 가깝지만 독립 증분이나
+정규성까지 검증된 것은 아니다.</p>
+<p><strong>대서양 폭풍의 진로 — 드리프트가 있어도 다리는 직선.</strong>
+미국 국립허리케인센터의 폭풍 위치 자료(1975년 이후, 6시간 간격)에서
+연속한 세 위치로 이루어진 구간 18,749개을 모은다. 가운데 위치를 지우고
+12시간 떨어진 앞뒤 위치로 예측한다. 폭풍은 평균 시속 22 km로 움직이지만,
+브라운 운동에 일정한 드리프트가 더해져도 양 끝을 조건으로 주면
+드리프트가 사라진다. 끝값을 알면 평균 속도는 이미 정해지기 때문이다.
+그래서 예측은 두 점을 잇는 직선의 중점이고, 실제 위치와의 거리의
+중앙값은 12.2 km다. 이름과 연도로 묶은 폭풍을 두 집단으로 나누고, 학습
+집단에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>σ</mi><mn>2</mn></msup><mo>=</mo><mn>104.5</mn></mrow><annotation encoding="application/x-tex">\sigma^2=104.5</annotation></semantics></math>
+km<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mn>2</mn></msup><annotation encoding="application/x-tex">^2</annotation></semantics></math>/h를
+추정한다. 학습에 쓰지 않은 폭풍에서 95% 원(반지름 43.3 km)에 든 구간의
+비율은 93.5%다. 포함률은 이 분할에서 명목값보다 낮았으며, 이 수치만으로
+오차 분포의 꼬리나 원인을 판정할 수는 없다. 동물의 GPS 자료에 쓰는
+브라운 다리 이동 모형과 같은 계산이다.</p>
+<h3
+id="실측-계산을-재현하는-네-가지-절차-무엇을-입력하고-무엇을-얻는가">실측
+계산을 재현하는 네 가지 절차 — 무엇을 입력하고 무엇을 얻는가</h3>
+<p>앞의 요약에 나온 공개 CSV를 다시 읽어서 아래 중간값을 계산했다.
+데이터를 새로 만들어 낸 모의실험은 아니다. 소수점 반올림 때문에 마지막
+자릿수는 달라질 수 있다.</p>
+<p><strong>A. 나일강 — 누적합은 왜 다리가 되는가?</strong></p>
+<p><a
+href="https://github.com/vincentarelbundock/Rdatasets/blob/master/csv/datasets/Nile.csv">원자료:
+Nile.csv</a>. 연간 유량 벡터
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>에서
+평균을 제거하려는 의도는 수준이 아니라 수준의 변화를 찾는 데 있다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn mathvariant="bold">𝟏</mn><annotation encoding="application/x-tex">\mathbf1</annotation></semantics></math>을
+모든 성분이 1인 벡터라 하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><mi>I</mi><mo>−</mo><mn mathvariant="bold">𝟏</mn><msup><mn mathvariant="bold">𝟏</mn><mi mathvariant="sans-serif">𝖳</mi></msup><mi>/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">M=I-\mathbf1\mathbf1^{\mathsf T}/n</annotation></semantics></math>은
+직교사영이다. 누적합 행렬
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><msub><mn mathvariant="bold">𝟏</mn><mrow><mi>j</mi><mo>≤</mo><mi>i</mi></mrow></msub></mrow><annotation encoding="application/x-tex">L_{ij}=\mathbf1_{j\le i}</annotation></semantics></math>를
+적용한다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mfrac><mrow><mi>L</mi><mi>M</mi><mi>x</mi></mrow><mrow><mi>s</mi><msqrt><mi>n</mi></msqrt></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">z=\frac{LMx}{s\sqrt n}.</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>의
+마지막 행은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn mathvariant="bold">𝟏</mn><mi mathvariant="sans-serif">𝖳</mi></msup><annotation encoding="application/x-tex">\mathbf1^{\mathsf T}</annotation></semantics></math>이므로
+마지막 값이 정확히 0이다. 독립이고 같은 분포이며 유한한 양의 분산을 갖는
+오차 아래 중심극한정리의 함수공간 버전으로 이 과정은 표준 브라운 다리에
+수렴한다.</p>
+<table>
+<thead>
+<tr>
+<th>실제 계산</th>
+<th style="text-align: right;">값</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>표본 수</td>
+<td style="text-align: right;">100</td>
+</tr>
+<tr>
+<td>전체 평균</td>
+<td style="text-align: right;">919.35</td>
+</tr>
+<tr>
+<td>표본 표준편차</td>
+<td style="text-align: right;">169.2275</td>
+</tr>
+<tr>
+<td>1871년 유량</td>
+<td style="text-align: right;">1120</td>
+</tr>
+<tr>
+<td>첫 표준화 누적합</td>
+<td style="text-align: right;">0.11857</td>
+</tr>
+<tr>
+<td>1872년까지 누적합</td>
+<td style="text-align: right;">0.26077</td>
+</tr>
+<tr>
+<td>최대 절댓값</td>
+<td style="text-align: right;">2.95177</td>
+</tr>
+<tr>
+<td>최대 지점</td>
+<td style="text-align: right;">1898년 이후</td>
+</tr>
+</tbody>
+</table>
+<p>1898년까지 28년의 평균은 1097.75이고 나머지 72년 평균은 849.9722이다.
+검정은 독립·동일분포인 일정 평균 모형에 대한 증거이지 댐이 변화의
+원인이라는 인과 증명은 아니다. 자기상관이 있으면 장기분산 추정 또는
+적합한 블록 재표집으로 검정의 보정을 다시 해야 한다.</p>
+<p><strong>B. 간헐천 — 경험분포함수의 오차를 함수로 읽는다.</strong></p>
+<p><a
+href="https://github.com/vincentarelbundock/Rdatasets/blob/master/csv/datasets/faithful.csv">원자료:
+faithful.csv</a>. 대기시간 272개를 정렬한 뒤 평균 70.8971분, 표본
+표준편차 13.5950분인 정규분포를 맞췄다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>가
+연속이고 미리 지정되어 있다면 확률적분변환
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>U</mi><mi>i</mi></msub><mo>=</mo><mi>F</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">U_i=F(x_i)</annotation></semantics></math>는
+균등분포가 되고 경험과정
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mi>n</mi></msqrt><mo stretchy="false" form="prefix">(</mo><msub><mi>F</mi><mi>n</mi></msub><mo>−</mo><mi>F</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\sqrt n(F_n-F)</annotation></semantics></math>는
+시간축을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>로
+바꾼 브라운 다리로 수렴한다.</p>
+<p>왜 한 점씩 정렬해서 비교하는가? 경험분포는 계단이고, 이론분포는
+연속이므로 최대 차이는 계단 바로 앞이나 뒤에서 발생한다. 127번째
+순서통계량은 75분이다. 그 직전 경험분포 수준은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>126</mn><mi>/</mi><mn>272</mn><mo>=</mo><mn>0.46324</mn></mrow><annotation encoding="application/x-tex">126/272=0.46324</annotation></semantics></math>이고
+맞춘 정규분포는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mn>75</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0.61860</mn></mrow><annotation encoding="application/x-tex">F(75)=0.61860</annotation></semantics></math>이다(동점에서도
+순서통계량 전체를 사용한 최댓값 계산은 유효하다). 차이가 0.15536이어서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mn>272</mn></msqrt><mi>D</mi><mo>=</mo><mn>2.56229</mn></mrow><annotation encoding="application/x-tex">\sqrt{272}D=2.56229</annotation></semantics></math>를
+얻는다. 전체 제곱오차 통계량은 1.57953이다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><munder><mi mathvariant="normal">max</mi><mi>i</mi></munder><mrow><mo stretchy="true" form="prefix">{</mo><mfrac><mi>i</mi><mi>n</mi></mfrac><mo>−</mo><mi>F</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>F</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mfrac><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow><mi>n</mi></mfrac><mo stretchy="true" form="postfix">}</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msup><mi>W</mi><mn>2</mn></msup><mo>=</mo><mfrac><mn>1</mn><mrow><mn>12</mn><mi>n</mi></mrow></mfrac><mo>+</mo><munder><mo>∑</mo><mi>i</mi></munder><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>F</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mfrac><mrow><mn>2</mn><mi>i</mi><mo>−</mo><mn>1</mn></mrow><mrow><mn>2</mn><mi>n</mi></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">D=\max_i\left\{\frac in-F(x_{(i)}), F(x_{(i)})-\frac{i-1}{n}\right\},
+\qquad
+W^2=\frac1{12n}+\sum_i\left(F(x_{(i)})-\frac{2i-1}{2n}\right)^2.</annotation></semantics></math></p>
+<p>첫 통계량은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>L</mi><mi>∞</mi></msup><annotation encoding="application/x-tex">L^\infty</annotation></semantics></math>
+거리, 두 번째는 분포 척도 위에서의 제곱
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>L</mi><mn>2</mn></msup><annotation encoding="application/x-tex">L^2</annotation></semantics></math>
+거리다. 정규분포의 두 모수를 같은 자료로 추정했으므로 단순한 브라운
+다리의 기각값을 그대로 사용하면 안 된다. 위 실습의 모의검정은 매
+표본마다 평균과 분산을 다시 추정한다. 대기시간의 순차 의존성이나 분 단위
+반올림도 실제 정밀한 추론에 고려할 문제다.</p>
+<p><strong>C. 휴런 호 — 관측을 일부러 숨기고 보간 분포를
+검증한다.</strong></p>
+<p><a
+href="https://github.com/vincentarelbundock/Rdatasets/blob/master/csv/datasets/LakeHuron.csv">원자료:
+LakeHuron.csv</a>. 실제 처음 다섯 수위는 580.38, 581.86, 580.97, 580.80,
+579.79 ft다. 1876년과 1878년의 값을 가리고 각각 앞뒤 평균을 구한다.
+1876년에는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>580.38</mn><mo>+</mo><mn>580.97</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn><mo>=</mo><mn>580.675</mn></mrow><annotation encoding="application/x-tex">(580.38+580.97)/2=580.675</annotation></semantics></math>이고
+실제값은 581.86이므로 잔차는 1.185 ft이다.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">숨긴 연도</th>
+<th style="text-align: right;">양 끝 평균</th>
+<th style="text-align: right;">실제값</th>
+<th style="text-align: right;">실제−예측 (ft)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1876</td>
+<td style="text-align: right;">580.675</td>
+<td style="text-align: right;">581.86</td>
+<td style="text-align: right;">1.185</td>
+</tr>
+<tr>
+<td style="text-align: right;">1878</td>
+<td style="text-align: right;">580.380</td>
+<td style="text-align: right;">580.80</td>
+<td style="text-align: right;">0.420</td>
+</tr>
+<tr>
+<td style="text-align: right;">1880</td>
+<td style="text-align: right;">580.105</td>
+<td style="text-align: right;">580.39</td>
+<td style="text-align: right;">0.285</td>
+</tr>
+</tbody>
+</table>
+<p>관측을 남긴 홀수 해들의 2년 차분 표본분산을 2로 나눈 값은 0.696584
+ft²/년이다. 따라서 중간점의 조건부 표준편차는 0.590163 ft이고 95% 구간
+반폭은 약 1.157 ft다. 첫 번째 숨긴 값은 이 구간 밖이다. 48개 전체에서는
+RMSE 0.46902 ft, 평균 잔차 0.02865 ft, 포함률 46/48=95.83%다. 보간은
+미래쪽 관측도 사용하므로 미래 수위를 예측하는 실험과 다르다. 서로 다른
+기후 구간, 자기상관, 관측오차를 평가하려면 별도 시기 검증이
+필요하다.</p>
+<p><strong>D. DAX — 관측점 사이에 사건이 누락되는 문제.</strong></p>
+<p><a
+href="https://github.com/vincentarelbundock/Rdatasets/blob/master/csv/datasets/EuStockMarkets.csv">원자료:
+EuStockMarkets.csv</a>. 종가 1860개를 로그로 변환하고 일별 로그 차분의
+표본 표준편차를 구하면 0.01030084이다. 252 거래일을 한 구간으로 하여 21
+거래일마다 시작점을 바꾼다. 하단 장벽은 구간의 시작 로그가격에
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>0.9</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\log(0.9)</annotation></semantics></math>를
+더한 값
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>다.
+두 종가
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>,</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x,y</annotation></semantics></math>가
+모두 장벽 위일 때 구간 내 도달 확률은 다음과 같다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>i</mi></msub><mo>=</mo><mrow><mi mathvariant="normal">exp</mi><mo>&#8289;</mo></mrow><mrow><mo stretchy="true" form="prefix">[</mo><mi>−</mi><mfrac><mrow><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo>−</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><msup><mi>σ</mi><mn>2</mn></msup><mi mathvariant="normal">Δ</mi><mi>t</mi></mrow></mfrac><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">p_i=\exp\left[-\frac{2(x-b)(y-b)}{\sigma^2\Delta t}\right].</annotation></semantics></math></p>
+<p>둘 중 하나가 장벽 이하이면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>i</mi></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">p_i=1</annotation></semantics></math>이다.
+관측점들을 고정하면 서로 다른 구간의 다리는 독립이므로 한 번이라도
+장벽에 닿을 조건부 확률은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><msub><mo>∏</mo><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>p</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">1-\prod_i(1-p_i)</annotation></semantics></math>이다.
+각 구간 확률을 단순히 더하면 동일 경로의 여러 번 도달을 중복
+계산한다.</p>
+<p>77개 구간 중 18개가 종가에서 장벽에 도달했다. 비율은 23.3766%다. 전체
+구간에 조건부 확률을 적용해 평균내면 25.7545%가 된다. 네 번째 구간의
+예에서는 종가에 장벽 도달이 없는데도 모형상 도달 확률이 17.1761%다. 실제
+고가·저가를 관측한 것은 아니므로 이것은 누락된 사건의 <strong>모형 기반
+추정</strong>이다. 겹치는 구간을 독립 시행 77개로 취급해서도 안 된다.
+거래 중단, 변동성 변화, 점프, 장외 시간은 단순 브라운 다리의 가정에서
+벗어날 수 있다.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>실측 과제</th>
+<th>필요한 연산</th>
+<th>얻는 답</th>
+<th>검증할 조건</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>나일강 변화점</td>
+<td>평균 제거와 누적합</td>
+<td>최대 편차와 후보 변화 시점</td>
+<td>오차 의존성</td>
+</tr>
+<tr>
+<td>간헐천 분포 검정</td>
+<td>경험분포−이론분포</td>
+<td>전체 분포의 불일치 크기</td>
+<td>모수 추정·반올림</td>
+</tr>
+<tr>
+<td>휴런 호 보간</td>
+<td>조건부 평균과 슈어 보수</td>
+<td>중간값과 불확실성</td>
+<td>분산률·포함률</td>
+</tr>
+<tr>
+<td>DAX 장벽</td>
+<td>조건부 도달확률과 생존확률 곱</td>
+<td>미관측 사건의 추정 확률</td>
+<td>연속 경로·변동성</td>
+</tr>
+</tbody>
+</table>
+<p>이 네 계산은 <span>기존 Python 실습</span>의 결과를 중간 단계까지
+풀어낸 것이다. 실제 자료를 분석한다는 것은 다리 모형을 무조건 채택하는
+것이 아니라, 모형으로 답할 수 있는 질문을 구별하고 관측과 대조하는
+일이다.</p>
+<h2 id="c.4-여러-브라운-운동과-상관-shreve-4.6">126C.4 여러 브라운
+운동과 상관 (Shreve 4.6)</h2>
+<p>독립인 브라운 운동
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>에
+하삼각 행렬
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>을
+곱하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>W</mi><mo>=</mo><mi>L</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>Z</mi></mrow><annotation encoding="application/x-tex">dW=L\,dZ</annotation></semantics></math>의
+증분 공분산은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><msup><mi>L</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">LL^{\mathsf T}\,dt</annotation></semantics></math>다.
+원하는 상관행렬을 촐레스키 분해하면 된다. 상관
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.6</mn><mo>,</mo><mn>0.3</mn><mo>,</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">0.6, 0.3, 0.5</annotation></semantics></math>인
+세 자산이면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>의
+대각은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mn>0.8</mn><mo>,</mo><mn>0.866</mn></mrow><annotation encoding="application/x-tex">1, 0.8, 0.866</annotation></semantics></math>이다.
+증분의 곱을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,1]</annotation></semantics></math>에서
+더한
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><mi>d</mi><msub><mi>W</mi><mi>i</mi></msub><mspace width="0.167em"></mspace><mi>d</mi><msub><mi>W</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">\sum dW_i\,dW_j</annotation></semantics></math>의
+평균은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0.6</mn><mo>,</mo><mn>0.3</mn><mo>,</mo><mn>0.501</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0.6, 0.3, 0.501)</annotation></semantics></math>로
+상관행렬을 되찾는다. 다변수 이토 공식의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><msub><mi>W</mi><mi>i</mi></msub><mspace width="0.167em"></mspace><mi>d</mi><msub><mi>W</mi><mi>j</mi></msub><mo>=</mo><msub><mi>ρ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">dW_i\,dW_j=\rho_{ij}\,dt</annotation></semantics></math>가
+이 행렬의 성분이다.</p>
+<h2 id="c.5-파인만카츠-기댓값은-생성행렬의-지수-shreve-6.4">126C.5
+파인만–카츠 — 기댓값은 생성행렬의 지수 (Shreve 6.4)</h2>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>,</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>r</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo>−</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup><mi mathvariant="double-struck">𝔼</mi><mo stretchy="false" form="prefix">[</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><mi>T</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>∣</mo><msub><mi>X</mi><mi>t</mi></msub><mo>=</mo><mi>x</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">u(t,x)=e^{-r(T-t)}\mathbb E[g(X_T)\mid X_t=x]</annotation></semantics></math>는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>∂</mi><mi>t</mi></msub><mi>u</mi><mo>+</mo><mi mathvariant="script">𝒢</mi><mi>u</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\partial_tu+\mathcal Gu=0</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo>,</mo><mi>⋅</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>g</mi></mrow><annotation encoding="application/x-tex">u(T,\cdot)=g</annotation></semantics></math>를
+만족한다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="script">𝒢</mi><annotation encoding="application/x-tex">\mathcal G</annotation></semantics></math>는
+과정이 짧은 시간에 평균적으로 어떻게 변하는지를 나타내는 미분연산자다.
+로그 주가
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>에서
+블랙–숄즈 모형이면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒢</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>r</mi><mo>−</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><msup><mi>σ</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><msub><mi>∂</mi><mi>x</mi></msub><mo>+</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><msup><mi>σ</mi><mn>2</mn></msup><msubsup><mi>∂</mi><mi>x</mi><mn>2</mn></msubsup><mo>−</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">\mathcal G=(r-\tfrac12\sigma^2)\partial_x+\tfrac12\sigma^2\partial_x^2-r</annotation></semantics></math>이다.</p>
+<p>격자 400점에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>∂</mi><mi>x</mi></msub><annotation encoding="application/x-tex">\partial_x</annotation></semantics></math>와
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>∂</mi><mi>x</mi><mn>2</mn></msubsup><annotation encoding="application/x-tex">\partial_x^2</annotation></semantics></math>을
+차분행렬로 바꾸면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="script">𝒢</mi><annotation encoding="application/x-tex">\mathcal G</annotation></semantics></math>는
+삼중대각 행렬
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>가
+되고, 기댓값은 행렬 지수 하나다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>⋅</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>e</mi><mrow><mi>T</mi><mi>G</mi></mrow></msup><mi>g</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">u(0,\cdot)=e^{TG}g.</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>+</mo><mi>r</mi><mi>I</mi></mrow><annotation encoding="application/x-tex">G+rI</annotation></semantics></math>의
+각 행은 합이 0이다. 131.5절의 생성행렬과 같은 성질로, 확률이 새거나
+생기지 않는다는 뜻이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mn>0</mn></msub><mo>=</mo><mi>K</mi><mo>=</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">S_0=K=100</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>0.05</mn></mrow><annotation encoding="application/x-tex">r=0.05</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>=</mo><mn>0.2</mn></mrow><annotation encoding="application/x-tex">\sigma=0.2</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">T=1</annotation></semantics></math>인
+콜옵션에서 블랙–숄즈 값은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>10.4506</mn><annotation encoding="application/x-tex">10.4506</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mi>T</mi><mi>G</mi></mrow></msup><mi>g</mi></mrow><annotation encoding="application/x-tex">e^{TG}g</annotation></semantics></math>는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>10.4518</mn><annotation encoding="application/x-tex">10.4518</annotation></semantics></math>,
+위험중립 몬테카를로 20만 경로는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>10.4496</mn><annotation encoding="application/x-tex">10.4496</annotation></semantics></math>이다.
+126B장의 이토 적분 설명에서 “적분은 확률변수, 기댓값은 따로”였다면,
+여기서는 기댓값 자체를 경로 없이 행렬 계산으로 얻는다.</p>
+<h2
+id="c.6-자산가격결정-기본정리-위험의-시장가격은-연립방정식의-해-shreve-5.4">126C.6
+자산가격결정 기본정리 — 위험의 시장가격은 연립방정식의 해 (Shreve
+5.4)</h2>
+<p>주식
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>개가
+브라운 운동
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>개에
+노출되어 있고 변동성 행렬이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>σ</mi><annotation encoding="application/x-tex">\sigma</annotation></semantics></math>(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>×</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">m\times d</annotation></semantics></math>),
+초과수익률 벡터가
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>−</mo><mi>r</mi><mn mathvariant="bold">𝟏</mn></mrow><annotation encoding="application/x-tex">\mu-r\mathbf 1</annotation></semantics></math>이라
+하자. 위험중립 측도가 있으려면</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mi>θ</mi><mo>=</mo><mi>μ</mi><mo>−</mo><mi>r</mi><mn mathvariant="bold">𝟏</mn></mrow><annotation encoding="application/x-tex">\sigma\theta=\mu-r\mathbf 1</annotation></semantics></math></p>
+<p>을 만족하는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math>(위험의
+시장가격)가 있어야 한다. 두 정리가 이 연립방정식의 해의 존재와
+유일성이다.</p>
+<ul>
+<li><strong>해가 있다 ⇔ 차익거래가 없다.</strong> 해가 없으면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>−</mo><mi>r</mi><mn mathvariant="bold">𝟏</mn></mrow><annotation encoding="application/x-tex">\mu-r\mathbf 1</annotation></semantics></math>이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>σ</mi><annotation encoding="application/x-tex">\sigma</annotation></semantics></math>의
+열공간 밖에 있고, 43.0절의 네 기본 부분공간에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>y</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>σ</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">y^{\mathsf T}\sigma=0</annotation></semantics></math>이면서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>y</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mo stretchy="false" form="prefix">(</mo><mi>μ</mi><mo>−</mo><mi>r</mi><mn mathvariant="bold">𝟏</mn><mo stretchy="false" form="postfix">)</mo><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">y^{\mathsf T}(\mu-r\mathbf 1)\ne0</annotation></semantics></math>인
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>가
+있다. 주식을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>만큼
+들면 위험은 0인데 초과수익은 0이 아니다. 변동성
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0.2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0.1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0.3</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0.3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0.3</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">\begin{bmatrix}0.2&amp;0\\0.1&amp;0.3\\0.3&amp;0.3\end{bmatrix}</annotation></semantics></math>에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo>,</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">y=(-1,-1,1)</annotation></semantics></math>이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>y</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>σ</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">y^{\mathsf T}\sigma=0</annotation></semantics></math>을
+만든다. 셋째 주식의 초과수익이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.11</mn><annotation encoding="application/x-tex">0.11</annotation></semantics></math>이면
+연립방정식이
+풀리고(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>0.2</mn><mo>,</mo><mn>0.1667</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\theta=(0.2,0.1667)</annotation></semantics></math>),
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.08</mn><annotation encoding="application/x-tex">0.08</annotation></semantics></math>이면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>
+포트폴리오의 초과수익이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>0.03</mn></mrow><annotation encoding="application/x-tex">-0.03</annotation></semantics></math>이다.
+부호를 뒤집어 들면 위험 없이 0.03을 번다.</li>
+<li><strong>해가 유일하다 ⇔ 시장이 완비다.</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>σ</mi><annotation encoding="application/x-tex">\sigma</annotation></semantics></math>의
+랭크가
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>이면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math>가
+하나로 정해지고 모든 파생상품을 복제할 수 있다. 주식 하나가 브라운 운동
+두 개에
+노출되면(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>0.2</mn><mo>,</mo><mn>0.1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\sigma=(0.2,0.1)</annotation></semantics></math>,
+랭크 1)
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>0.2</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\theta=(0.2,0)</annotation></semantics></math>과
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>0.4</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,0.4)</annotation></semantics></math>가
+모두 같은 초과수익
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.04</mn><annotation encoding="application/x-tex">0.04</annotation></semantics></math>를
+주어 위험중립 측도가 하나로 정해지지 않는다.</li>
+</ul>
+<h2 id="넣지-않은-장">넣지 않은 장</h2>
+<p>Shreve 2권의 7장(이색 옵션), 8장(아메리칸 파생상품), 9장(뉘메레르
+변경), 10장(이자율 기간구조), 11장(점프 과정)은 금융 모형의 내용이
+중심이라 넣지 않는다. 점프 과정의 출발점인 포아송 과정은 130–132A장에
+있다.</p>
+<h2 id="참고-자료">참고 자료</h2>
+<ul>
+<li>S. E. Shreve, <em>Stochastic Calculus for Finance II:
+Continuous-Time Models</em>, Springer, 2004. <a
+href="https://link.springer.com/book/9780387401010">출판사 페이지</a> ·
+<a href="https://sisis.rz.htw-berlin.de/inh2011/12395903.pdf">목차
+PDF</a></li>
+</ul>
+</body>
+</html>

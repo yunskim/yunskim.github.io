@@ -1,0 +1,1595 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ko" xml:lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>합성곱과 Attention — 선형사상의 구조에서 입력 의존적 연산자로</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" data-external="1" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400..700&amp;family=Noto+Serif+KR:wght@400..700&amp;display=swap">
+  <style>
+    /* Adapt the Tufte CSS layout to Pandoc's flat book markup. */
+    html {
+      --book-serif: "Noto Serif KR", "Noto Serif CJK KR", serif;
+      --book-sans: "Noto Sans KR", "Noto Sans CJK KR", sans-serif;
+      --reading-width: 42rem;
+      color: #111;
+      background: #fffff8;
+      color-scheme: light;
+      font-family: var(--book-serif);
+    }
+
+    body {
+      box-sizing: border-box;
+      max-width: 88rem;
+      padding: 3rem clamp(1.25rem, 10vw, 9rem) 5rem;
+      font-size: 1.0625rem;
+      line-height: 1.75;
+      word-break: keep-all;
+    }
+
+    body > :is(header, nav, p, ul, ol, dl, blockquote, pre, hr, h1, h2, h3, h4, h5, h6) {
+      max-width: var(--reading-width);
+    }
+
+    h1, h2, h3, h4, h5 {
+      font-family: var(--book-serif);
+    }
+
+    h6, table, figcaption {
+      font-family: var(--book-sans);
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      line-height: 1.35;
+    }
+
+    h1 {
+      font-weight: 400;
+      margin-top: 4rem;
+      margin-bottom: 1.5rem;
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      font-style: italic;
+      font-weight: 400;
+      margin-top: 2.1rem;
+      margin-bottom: 1.4rem;
+    }
+
+    h3 {
+      font-size: 1.7rem;
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1;
+      margin-top: 2rem;
+      margin-bottom: 1.4rem;
+    }
+
+    #title-block-header {
+      margin-bottom: 3.5rem;
+      text-align: left;
+    }
+
+    #title-block-header h1 {
+      margin: 0;
+      font-size: clamp(2.3rem, 5vw, 3.7rem);
+      font-weight: 400;
+      letter-spacing: -0.035em;
+    }
+
+    a:any-link {
+      color: inherit;
+      font-style: italic;
+      text-decoration-line: underline;
+      text-decoration-skip-ink: auto;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.18em;
+    }
+
+    a:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 0.15em;
+    }
+
+    body > hr {
+      width: min(100%, var(--reading-width));
+      margin: 1em 0;
+      border: 0;
+      border-top: 1px solid #ccc;
+    }
+
+    body > table {
+      max-width: 100%;
+      font-size: 0.9em;
+      line-height: 1.5;
+    }
+
+    body > figure {
+      max-width: var(--reading-width);
+      margin: 1.6rem 0;
+    }
+
+    figcaption {
+      margin-top: 0.6rem;
+      color: #555;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+
+    p:has(> math[display="block"]) {
+      overflow-x: auto;
+    }
+
+    @media screen and (min-width: 68rem) {
+      body > figure:has(> figcaption) {
+        display: grid;
+        grid-template-columns: minmax(0, var(--reading-width)) minmax(8rem, 14rem);
+        gap: 1.75rem;
+        max-width: 57.75rem;
+        align-items: start;
+      }
+
+      body > figure > figcaption {
+        margin-top: 0.2rem;
+      }
+    }
+
+    @media screen and (max-width: 48rem) {
+      body {
+        padding: 1.6rem 1.25rem 3rem;
+        font-size: 1rem;
+      }
+    }
+
+    @media print {
+      html {
+        background: #fff;
+      }
+
+      body {
+        max-width: none;
+        padding: 0;
+      }
+
+      body > :is(header, nav, p, ul, ol, dl, blockquote, pre, hr, figure, h1, h2, h3, h4, h5, h6) {
+        max-width: none;
+      }
+
+      body > figure {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">합성곱과 Attention — 선형사상의 구조에서 입력 의존적
+연산자로</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a
+href="#합성곱과-attention-선형사상의-구조에서-입력-의존적-연산자로"
+id="toc-합성곱과-attention-선형사상의-구조에서-입력-의존적-연산자로">합성곱과
+Attention — 선형사상의 구조에서 입력 의존적 연산자로</a>
+<ul>
+<li><a href="#입력을-어떻게-섞을-것인가"
+id="toc-입력을-어떻게-섞을-것인가">1. 입력을 어떻게 섞을 것인가</a></li>
+<li><a href="#convolution-이동한-기저에-같은-반응"
+id="toc-convolution-이동한-기저에-같은-반응">2. Convolution — 이동한
+기저에 같은 반응</a></li>
+<li><a href="#경계-커널-채널과-쌍선형성"
+id="toc-경계-커널-채널과-쌍선형성">3. 경계, 커널, 채널과 쌍선형성</a>
+<ul>
+<li><a href="#함수의-합성곱과-신경망-convolution은-같은-연산인가"
+id="toc-함수의-합성곱과-신경망-convolution은-같은-연산인가">3.1 함수의
+합성곱과 신경망 convolution은 같은 연산인가?</a></li>
+</ul></li>
+<li><a href="#fourier-기저는-왜-합성곱을-쉽게-만드는가"
+id="toc-fourier-기저는-왜-합성곱을-쉽게-만드는가">4. Fourier 기저는 왜
+합성곱을 쉽게 만드는가</a></li>
+<li><a href="#attention-입력으로부터-행렬을-구성할-이유"
+id="toc-attention-입력으로부터-행렬을-구성할-이유">5. Attention —
+입력으로부터 행렬을 구성할 이유</a></li>
+<li><a href="#softmax-점수에서-확률-단체로"
+id="toc-softmax-점수에서-확률-단체로">6. Softmax — 점수에서 확률
+단체로</a></li>
+<li><a href="#손으로-계산하는-작은-self-attention"
+id="toc-손으로-계산하는-작은-self-attention">7. 손으로 계산하는 작은
+self-attention</a></li>
+<li><a href="#두-연산을-한-언어로-비교하기"
+id="toc-두-연산을-한-언어로-비교하기">8. 두 연산을 한 언어로
+비교하기</a></li>
+<li><a href="#multi-head-여러-쌍선형형식과-출력-사상의-합성"
+id="toc-multi-head-여러-쌍선형형식과-출력-사상의-합성">9. Multi-head:
+여러 쌍선형형식과 출력 사상의 합성</a></li>
+<li><a href="#미분은-다시-선형사상이다"
+id="toc-미분은-다시-선형사상이다">10. 미분은 다시 선형사상이다</a>
+<ul>
+<li><a href="#합성곱" id="toc-합성곱">합성곱</a></li>
+<li><a href="#attention" id="toc-attention">Attention</a></li>
+</ul></li>
+<li><a href="#numpy-실습-행렬과-직접-계산을-비교한다"
+id="toc-numpy-실습-행렬과-직접-계산을-비교한다">11. NumPy 실습 — 행렬과
+직접 계산을 비교한다</a></li>
+<li><a href="#실제-계산에서-행렬을-저장해야-하는가"
+id="toc-실제-계산에서-행렬을-저장해야-하는가">12. 실제 계산에서 행렬을
+저장해야 하는가</a></li>
+<li><a href="#추가-실습과-기억할-것" id="toc-추가-실습과-기억할-것">13.
+추가 실습과 기억할 것</a></li>
+<li><a href="#실제로-무엇을-학습하는가-두-개의-작은-학습-문제"
+id="toc-실제로-무엇을-학습하는가-두-개의-작은-학습-문제">14. 실제로
+무엇을 학습하는가 — 두 개의 작은 학습 문제</a>
+<ul>
+<li><a href="#convolution-정답으로부터-차분-커널을-찾아내기"
+id="toc-convolution-정답으로부터-차분-커널을-찾아내기">14.1 Convolution:
+정답으로부터 차분 커널을 찾아내기</a></li>
+<li><a href="#attention-어느-값에-가중치를-줄지-학습하기"
+id="toc-attention-어느-값에-가중치를-줄지-학습하기">14.2 Attention: 어느
+값에 가중치를 줄지 학습하기</a></li>
+<li><a href="#전체-모델에서는-무엇이-학습되는가"
+id="toc-전체-모델에서는-무엇이-학습되는가">14.3 전체 모델에서는 무엇이
+학습되는가</a></li>
+</ul></li>
+<li><a
+href="#실제-손글씨-이미지로-여덟-개의-convolution-필터를-동시에-학습하기"
+id="toc-실제-손글씨-이미지로-여덟-개의-convolution-필터를-동시에-학습하기">15.
+실제 손글씨 이미지로 여덟 개의 convolution 필터를 동시에 학습하기</a>
+<ul>
+<li><a href="#자료와-모델" id="toc-자료와-모델">15.1 자료와
+모델</a></li>
+<li><a href="#각-필터에-학습-신호가-어떻게-전달되는가"
+id="toc-각-필터에-학습-신호가-어떻게-전달되는가">15.2 각 필터에 학습
+신호가 어떻게 전달되는가</a></li>
+<li><a href="#무작위-초기값에서-학습된-필터까지"
+id="toc-무작위-초기값에서-학습된-필터까지">15.3 무작위 초기값에서 학습된
+필터까지</a></li>
+<li><a href="#같은-시험-이미지를-여덟-개-필터로-읽어-보기"
+id="toc-같은-시험-이미지를-여덟-개-필터로-읽어-보기">15.4 같은 시험
+이미지를 여덟 개 필터로 읽어 보기</a></li>
+<li><a href="#얼마나-학습되었는가" id="toc-얼마나-학습되었는가">15.5
+얼마나 학습되었는가</a></li>
+</ul></li>
+</ul></li>
+</ul>
+</nav>
+<h1
+id="합성곱과-attention-선형사상의-구조에서-입력-의존적-연산자로">합성곱과
+Attention — 선형사상의 구조에서 입력 의존적 연산자로</h1>
+<p><strong>핵심 질문:</strong> 모든 입력을 모든 출력과 연결하는 행렬
+대신, 어떤 구조를 가진 행렬을 사용해야 하는가? 그 행렬 자체를
+입력으로부터 만들면 무엇이 달라지는가?</p>
+<p><strong>선행:</strong> <span>차례</span>의
+선형사상·내적·고유벡터·전미분과 연쇄법칙, 105장 합성곱, 107장 순환행렬,
+110장 합성곱정리. 역전파는 <a href="two-layer-adjoint.html">두 층 신경망
+실습</a>, <a href="adjoint-memory.html">adjoint와 메모리</a>와
+연결한다.</p>
+<h2 id="입력을-어떻게-섞을-것인가">1. 입력을 어떻게 섞을 것인가</h2>
+<p>길이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>인
+신호
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>에서
+출력
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>를
+만들고 싶다. 선형성을 가정하면 표준기저
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>e</mi><mi>j</mi></msub><annotation encoding="application/x-tex">e_j</annotation></semantics></math>에
+대한 반응만 알아도 충분하다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>x</mi><mi>j</mi></msub><msub><mi>e</mi><mi>j</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>x</mi><mi>j</mi></msub><mi>T</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>e</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>A</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">x=\sum_j x_j e_j,\qquad T(x)=\sum_j x_j T(e_j)=Ax.</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>번째
+열은 입력
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>e</mi><mi>j</mi></msub><annotation encoding="application/x-tex">e_j</annotation></semantics></math>에
+대한 반응이고,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>번째
+행은 출력
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>y</mi><mi>i</mi></msub><annotation encoding="application/x-tex">y_i</annotation></semantics></math>를
+만드는 선형범함수다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>i</mi></msub><mo>=</mo><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>A</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>x</mi><mi>j</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">y_i=\sum_j A_{ij}x_j.</annotation></semantics></math></p>
+<p>일반 행렬은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">mn</annotation></semantics></math>개의
+계수를 허용한다. 그러나 사진의 경계를 찾는 데 사진 왼쪽과 오른쪽에서
+전혀 다른 검출기를 학습할 이유가 있을까? 반대로 문장에서 멀리 떨어진 두
+단어의 관계를 찾을 때 고정된 이웃만 보면 충분할까? 이 두 질문에서 각각
+convolution과 attention의 구조를 얻는다.</p>
+<h2 id="convolution-이동한-기저에-같은-반응">2. Convolution — 이동한
+기저에 같은 반응</h2>
+<p>주기적 길이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>의
+신호 공간에서 이동 연산자를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><msub><mi>e</mi><mi>j</mi></msub><mo>=</mo><msub><mi>e</mi><mrow><mi>j</mi><mo>+</mo><mn>1</mn><mrow><mspace width="0.222em"></mspace><mrow><mi mathvariant="normal">mod</mi><mo>&#8289;</mo></mrow><mspace width="0.222em"></mspace><mi>n</mi></mrow></mrow></msub></mrow><annotation encoding="application/x-tex">S e_j=e_{j+1\bmod n}</annotation></semantics></math>으로
+정의한다. 입력을 이동하면 출력도 똑같이 이동하는 선형사상
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>를
+원한다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mi>S</mi><mo>=</mo><mi>S</mi><mi>C</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">CS=SC.</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mi>j</mi></msub><mo>=</mo><msup><mi>S</mi><mi>j</mi></msup><msub><mi>e</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">e_j=S^je_0</annotation></semantics></math>이므로</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><msub><mi>e</mi><mi>j</mi></msub><mo>=</mo><msup><mi>S</mi><mi>j</mi></msup><mi>C</mi><msub><mi>e</mi><mn>0</mn></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">Ce_j=S^jCe_0.</annotation></semantics></math></p>
+<p>즉 모든 열은 첫째 열
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mi>C</mi><msub><mi>e</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">h=Ce_0</annotation></semantics></math>를
+이동시킨 것이다. 역으로 이러한 열을 가진 행렬은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>와
+가환한다. 따라서</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>r</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></munderover><msub><mi>h</mi><mi>r</mi></msub><msup><mi>S</mi><mi>r</mi></msup><mo>,</mo><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo><mi>x</mi><msub><mo stretchy="false" form="postfix">)</mo><mi>i</mi></msub><mo>=</mo><munder><mo>∑</mo><mi>r</mi></munder><msub><mi>h</mi><mi>r</mi></msub><msub><mi>x</mi><mrow><mi>i</mi><mo>−</mo><mi>r</mi><mrow><mspace width="0.222em"></mspace><mrow><mi mathvariant="normal">mod</mi><mo>&#8289;</mo></mrow><mspace width="0.222em"></mspace><mi>n</mi></mrow></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">C(h)=\sum_{r=0}^{n-1}h_rS^r,\qquad
+(C(h)x)_i=\sum_r h_r x_{i-r\bmod n}.</annotation></semantics></math></p>
+<p>이것이 순환 합성곱이다. <strong>이동 등변성(equivariance)을 요구하면
+행렬의 반복 구조가 나온다.</strong> 출력이 이동해도 달라지지 않는
+불변성(invariance)과 구별한다.</p>
+<p>예를 들어
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">n=4</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>0</mn><msup><mo stretchy="false" form="postfix">)</mo><mi mathvariant="sans-serif">𝖳</mi></msup></mrow><annotation encoding="application/x-tex">h=(2,1,0,0)^{\mathsf T}</annotation></semantics></math>라면</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>C</mi><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>4</mn><msup><mo stretchy="false" form="postfix">)</mo><mi mathvariant="sans-serif">𝖳</mi></msup><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>6</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>8</mn><mo>,</mo><mn>11</mn><msup><mo stretchy="false" form="postfix">)</mo><mi mathvariant="sans-serif">𝖳</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">C(h)=\begin{bmatrix}2&amp;0&amp;0&amp;1\\1&amp;2&amp;0&amp;0\\0&amp;1&amp;2&amp;0\\0&amp;0&amp;1&amp;2\end{bmatrix},
+\qquad C(h)(1,2,3,4)^{\mathsf T}=(6,5,8,11)^{\mathsf T}.</annotation></semantics></math></p>
+<p>일반 행렬의 16개 독립 계수 대신 두 계수만 사용했지만, 이는 무엇을
+가정했는지 모른 채 행렬을 줄인 것이 아니다. 같은 반응이 모든 위치에서
+반복된다는 가정을 구현한 것이다.</p>
+<h2 id="경계-커널-채널과-쌍선형성">3. 경계, 커널, 채널과 쌍선형성</h2>
+<p>신경망에서 convolution이라 부르는 연산은 흔히 커널을 뒤집지 않는
+cross-correlation이다. 예를 들어 valid 방식, stride 1, bias 없는
+경우</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>i</mi></msub><mo>=</mo><munderover><mo>∑</mo><mrow><mi>r</mi><mo>=</mo><mn>0</mn></mrow><mn>2</mn></munderover><msub><mi>w</mi><mi>r</mi></msub><msub><mi>x</mi><mrow><mi>i</mi><mo>+</mo><mi>r</mi></mrow></msub><mo>,</mo><mspace width="2.0em"></mspace><mi>C</mi><mo stretchy="false" form="prefix">(</mo><mi>w</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>a</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>b</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>c</mi></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>a</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>b</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>c</mi></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>a</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>b</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>c</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">y_i=\sum_{r=0}^{2}w_r x_{i+r},\qquad
+C(w)=\begin{bmatrix}a&amp;b&amp;c&amp;0&amp;0\\0&amp;a&amp;b&amp;c&amp;0\\0&amp;0&amp;a&amp;b&amp;c\end{bmatrix}.</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>7</mn><mo>,</mo><mn>11</mn><msup><mo stretchy="false" form="postfix">)</mo><mi mathvariant="sans-serif">𝖳</mi></msup></mrow><annotation encoding="application/x-tex">x=(1,2,4,7,11)^{\mathsf T}</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mi mathvariant="sans-serif">𝖳</mi></msup></mrow><annotation encoding="application/x-tex">w=(-1,0,1)^{\mathsf T}</annotation></semantics></math>이면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>7</mn><msup><mo stretchy="false" form="postfix">)</mo><mi mathvariant="sans-serif">𝖳</mi></msup></mrow><annotation encoding="application/x-tex">y=(3,5,7)^{\mathsf T}</annotation></semantics></math>.
+위치별 차분을 검출하는 선형범함수를 반복 적용한 것이다. 수학적 합성곱과
+비교할 때 커널의 방향을 확인한다.</p>
+<p>이 행렬은 직사각형 Toeplitz 행렬이다. 순환행렬과 달리 그대로 DFT로
+대각화할 수 없다. zero padding, periodic padding, valid, stride에 따라
+정의역과 공역 및 경계에서의 등변성이 달라진다. stride가 2라면 한 칸
+이동에 대한 등변성은 일반적으로 성립하지 않는다.</p>
+<p>커널을 고정하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>↦</mo><mi>C</mi><mo stretchy="false" form="prefix">(</mo><mi>w</mi><mo stretchy="false" form="postfix">)</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">x\mapsto C(w)x</annotation></semantics></math>는
+선형이고, 입력을 고정하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>↦</mo><mi>C</mi><mo stretchy="false" form="prefix">(</mo><mi>w</mi><mo stretchy="false" form="postfix">)</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">w\mapsto C(w)x</annotation></semantics></math>도
+선형이다. 두 변수를 함께 움직이면 쌍선형이다(공동 선형은 아니다).</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>w</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mi>w</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>7</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>7</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>11</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">B(x,w)=P(x)w,\qquad
+P(x)=\begin{bmatrix}1&amp;2&amp;4\\2&amp;4&amp;7\\4&amp;7&amp;11\end{bmatrix}.</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>는
+입력에서 겹치는 창을 꺼내는 선형사상이다. 즉 같은 연산을 (1) 커널로 만든
+행렬과 입력의 곱, (2) 입력에서 만든 창 행렬과 커널의 곱으로 읽을 수
+있다. 실제 구현에서 반드시 이 행렬들을 물리적으로 저장해야 하는 것은
+아니다.</p>
+<p>이미지에 대한 2차원 다채널 연산은</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mrow><mi>i</mi><mi>j</mi><mi>b</mi></mrow></msub><mo>=</mo><munder><mo>∑</mo><mrow><mi>r</mi><mo>,</mo><mi>s</mi><mo>,</mo><mi>a</mi></mrow></munder><msub><mi>K</mi><mrow><mi>r</mi><mi>s</mi><mi>a</mi><mi>b</mi></mrow></msub><msub><mi>X</mi><mrow><mi>i</mi><mo>+</mo><mi>r</mi><mo>,</mo><mi>j</mi><mo>+</mo><mi>s</mi><mo>,</mo><mi>a</mi></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">Y_{ijb}=\sum_{r,s,a}K_{rsab}X_{i+r,j+s,a}.</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>,</mo><mi>s</mi></mrow><annotation encoding="application/x-tex">r,s</annotation></semantics></math>는
+공간 오프셋,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a,b</annotation></semantics></math>는
+입력·출력 채널이다. 반복되는 축을 수축하는 tensor contraction이며,
+평탄화하면 하나의 큰 구조화된 행렬이다. 창 추출의 인덱스 사상, 곱, 합의
+세 단계로 해석한다. bias를 더하면 아핀 사상, ReLU를 합성하면
+비선형사상이 된다.</p>
+<h3 id="함수의-합성곱과-신경망-convolution은-같은-연산인가">3.1 함수의
+합성곱과 신경망 convolution은 같은 연산인가?</h3>
+<p>105장에서 두 실함수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>,</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">f,h</annotation></semantics></math>의
+합성곱을</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>f</mi><mo>*</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mo>∫</mo><mi mathvariant="double-struck">ℝ</mi></msub><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>−</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>s</mi><mo>=</mo><msub><mo>∫</mo><mi mathvariant="double-struck">ℝ</mi></msub><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mi>r</mi><mo stretchy="false" form="postfix">)</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>−</mo><mi>r</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">(f*h)(t)=\int_{\mathbb R}f(s)h(t-s)\,ds
+=\int_{\mathbb R}h(r)f(t-r)\,dr</annotation></semantics></math></p>
+<p>로 정의했다. 예를 들어
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>,</mo><mi>h</mi><mo>∈</mo><msup><mi>L</mi><mn>1</mn></msup><mo stretchy="false" form="prefix">(</mo><mi mathvariant="double-struck">ℝ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f,h\in L^1(\mathbb R)</annotation></semantics></math>이면
+거의 모든
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>에서
+정의되고 결과도
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>L</mi><mn>1</mn></msup><annotation encoding="application/x-tex">L^1</annotation></semantics></math>에
+속한다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>를
+고정하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>h</mi></msub><mo>:</mo><mi>f</mi><mo>↦</mo><mi>f</mi><mo>*</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">T_h:f\mapsto f*h</annotation></semantics></math>는
+함수공간 사이의 유계 선형사상이다. 평행이동
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>r</mi></msub><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>−</mo><mi>r</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">S_rf(t)=f(t-r)</annotation></semantics></math>로
+읽으면</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>h</mi></msub><mi>f</mi><mo>=</mo><msub><mo>∫</mo><mi mathvariant="double-struck">ℝ</mi></msub><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mi>r</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>S</mi><mi>r</mi></msub><mi>f</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>r</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">T_hf=\int_{\mathbb R}h(r)S_rf\,dr.</annotation></semantics></math></p>
+<p>앞 절의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mo>∑</mo><mi>r</mi></msub><msub><mi>h</mi><mi>r</mi></msub><msup><mi>S</mi><mi>r</mi></msup></mrow><annotation encoding="application/x-tex">C(h)=\sum_r h_rS^r</annotation></semantics></math>는
+이 연산의 유한 주기 격자 대응이다. 적분 대신 합, 연속 이동 대신 정수
+이동을 쓴다. 함수의 합성곱 역시 고정된 하나의 함수를 이동하며 곱하고
+더한다. 근본적으로 같은 구조다.</p>
+<p>격자 간격
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Δ</mi><annotation encoding="application/x-tex">\Delta</annotation></semantics></math>로
+표본을 얻었다면 적절한 적분 가능성과 Riemann 합 수렴 조건 아래</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>f</mi><mo>*</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mi mathvariant="normal">Δ</mi><mo stretchy="false" form="postfix">)</mo><mo>≈</mo><mi mathvariant="normal">Δ</mi><munder><mo>∑</mo><mi>j</mi></munder><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mi mathvariant="normal">Δ</mi><mo stretchy="false" form="postfix">)</mo><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo>−</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo><mi mathvariant="normal">Δ</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">(f*h)(i\Delta)\approx \Delta\sum_j f(j\Delta)h((i-j)\Delta).</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>j</mi></msub><mo>=</mo><mi mathvariant="normal">Δ</mi><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mi mathvariant="normal">Δ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">h_j=\Delta h(j\Delta)</annotation></semantics></math>로
+놓으면 수열의 합성곱과 동일한 형태다. 신경망에서는 보통 이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Δ</mi><annotation encoding="application/x-tex">\Delta</annotation></semantics></math>를
+물리적인 적분 간격으로 취급하지 않고 커널 계수를 직접 학습한다. 따라서
+모든 CNN 커널이 연속함수의 표본이라는 뜻은 아니다.</p>
+<p><strong>적분 연산자의 행렬 표현.</strong> 일반적인 적분 연산은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mi>f</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo>∫</mo><mi>K</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>,</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">(Tf)(t)=\int K(t,s)f(s)\,ds</annotation></semantics></math>이다.
+여기서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>,</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">K(t,s)</annotation></semantics></math>는
+연속적인 행렬의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>,</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(t,s)</annotation></semantics></math>
+성분에 대응한다. 합성곱은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>,</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>−</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">K(t,s)=h(t-s)</annotation></semantics></math>인
+특수한 경우다. 격자로 이산화하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo>−</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo><mi mathvariant="normal">Δ</mi><mo stretchy="false" form="postfix">)</mo><mi mathvariant="normal">Δ</mi></mrow><annotation encoding="application/x-tex">K_{ij}=h((i-j)\Delta)\Delta</annotation></semantics></math>가
+되어 대각선별 계수가 일정한 Toeplitz 구조가 나타난다. Attention은 이와
+달리 일반적으로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>에
+해당하는 두 위치의 관계를 입력 내용에 따라 정한다.</p>
+<p><strong>같은 신호에 두 가지 정의를 적용해 보자.</strong> 실함수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">f(t)=t</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mi>r</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">h(r)=r</annotation></semantics></math>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn><mo>≤</mo><mi>r</mi><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">-1\le r\le1</annotation></semantics></math>에서만
+정의하고 그 밖에서는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">h=0</annotation></semantics></math>)를
+택한다. 모든
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>에서
+적분이 잘 정의된다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>f</mi><mo>*</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msubsup><mo>∫</mo><mrow><mi>−</mi><mn>1</mn></mrow><mn>1</mn></msubsup><mi>r</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>−</mo><mi>r</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>r</mi><mo>=</mo><mi>−</mi><mfrac><mn>2</mn><mn>3</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">(f*h)(t)=\int_{-1}^1r(t-r)\,dr=-\frac23.</annotation></semantics></math></p>
+<p>커널을 뒤집지 않고 입력의 오른쪽을 읽는 correlation 방식이라면</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mrow><mi>−</mi><mn>1</mn></mrow><mn>1</mn></msubsup><mi>r</mi><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>+</mo><mi>r</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>r</mi><mo>=</mo><mi>+</mi><mfrac><mn>2</mn><mn>3</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\int_{-1}^1r f(t+r)\,dr=+\frac23.</annotation></semantics></math></p>
+<p>같은 계수를 사용했는데 부호가 반대다. 앞 절의 차분 커널
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-1,0,1)</annotation></semantics></math>과
+동일한 이유다. 실제로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>i</mi></msub><mo>=</mo><msub><mo>∑</mo><mi>r</mi></msub><msub><mi>w</mi><mi>r</mi></msub><msub><mi>x</mi><mrow><mi>i</mi><mo>+</mo><mi>r</mi></mrow></msub></mrow><annotation encoding="application/x-tex">y_i=\sum_r w_r x_{i+r}</annotation></semantics></math>는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>w</mi><mo accent="true">̃</mo></mover><mi>r</mi></msub><mo>=</mo><msub><mi>w</mi><mrow><mi>−</mi><mi>r</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\tilde w_r=w_{-r}</annotation></semantics></math>로
+정의하면 수학적 합성곱
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>i</mi></msub><mo>=</mo><msub><mo>∑</mo><mi>r</mi></msub><msub><mover><mi>w</mi><mo accent="true">̃</mo></mover><mi>r</mi></msub><msub><mi>x</mi><mrow><mi>i</mi><mo>−</mo><mi>r</mi></mrow></msub></mrow><annotation encoding="application/x-tex">y_i=\sum_r\tilde w_r x_{i-r}</annotation></semantics></math>이다.
+복소수 신호의 통상적인 상호상관 정의에는 켤레도 들어가지만 이 노트의
+신경망 예제는 실수 계수다. 학습에서는 커널 자체가 자유롭게 결정되므로
+뒤집는 관례가 표현 가능한 연산의 집합을 바꾸지는 않는다.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>비교</th>
+<th>함수의 합성곱</th>
+<th>신경망 convolution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>입력</td>
+<td>함수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f(t)</annotation></semantics></math></td>
+<td>격자 배열, 토큰 또는 특징 맵</td>
+</tr>
+<tr>
+<td>계산</td>
+<td>이동한 함수와의 곱을 적분</td>
+<td>이동한 창과의 곱을 합산</td>
+</tr>
+<tr>
+<td>커널</td>
+<td>함수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math></td>
+<td>학습 가능한 유한 배열</td>
+</tr>
+<tr>
+<td>방향</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>−</mo><mi>r</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f(t-r)</annotation></semantics></math></td>
+<td>흔히
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mrow><mi>i</mi><mo>+</mo><mi>r</mi></mrow></msub><annotation encoding="application/x-tex">x_{i+r}</annotation></semantics></math>
+(상호상관)</td>
+</tr>
+<tr>
+<td>경계</td>
+<td>보통 전체 실수축, 또는 주기적 영역</td>
+<td>padding·stride·출력 크기를 명시</td>
+</tr>
+<tr>
+<td>선형성</td>
+<td>한 함수를 고정하면 선형</td>
+<td>커널 고정·bias 제외 시 선형</td>
+</tr>
+<tr>
+<td>교환·결합법칙</td>
+<td>적절한 조건에서 성립</td>
+<td>다채널·stride·자르기·bias·활성화까지 포함한 층에는 일반적으로
+성립하지 않음</td>
+</tr>
+<tr>
+<td>푸리에 변환</td>
+<td>합성곱정리</td>
+<td>순환 형태의 DFT 대각화, 또는 충분한 padding을 통한 계산</td>
+</tr>
+</tbody>
+</table>
+<p>함수 합성곱이 반드시 주어진 상수 커널만을 뜻하는 것은 아니다. 두 함수
+모두 변수로 생각할 수도 있고 역문제에서 커널을 추정할 수도 있다.
+신경망의 특징은 표준적인 합성곱의 아이디어를 <strong>학습 가능한
+구조화된 선형사상</strong>으로 사용한다는 데 있다.</p>
+<p>마지막으로 함수의 <strong>합성(composition)</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>∘</mo><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f\circ h(t)=f(h(t))</annotation></semantics></math>과
+<strong>합성곱(convolution)</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>*</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">f*h</annotation></semantics></math>를
+구별한다. 전자는 한 함수의 출력을 다른 함수의 입력으로 넘기고, 후자는
+이동한 함수들의 곱을 합하거나 적분한다. 다만 적절한 조건에서 합성곱
+연산자의 합성은 다시 합성곱이 된다:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>h</mi></msub><msub><mi>T</mi><mi>g</mi></msub><mo>=</mo><msub><mi>T</mi><mrow><mi>h</mi><mo>*</mo><mi>g</mi></mrow></msub></mrow><annotation encoding="application/x-tex">T_hT_g=T_{h*g}</annotation></semantics></math>.
+이는 층을 연속 적용하는 것과 커널을 합성곱하는 것이 연결되는 이유다(중간
+비선형성이나 경계 자르기가 없는 경우).</p>
+<h2 id="fourier-기저는-왜-합성곱을-쉽게-만드는가">4. Fourier 기저는 왜
+합성곱을 쉽게 만드는가</h2>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ω</mi><mi>k</mi></msub><mo>=</mo><mn>2</mn><mi>π</mi><mi>k</mi><mi>/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">\omega_k=2\pi k/n</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">[</mo><mi>j</mi><mo stretchy="false" form="postfix">]</mo><mo>=</mo><msup><mi>n</mi><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msup><msup><mi>e</mi><mrow><mi>i</mi><msub><mi>ω</mi><mi>k</mi></msub><mi>j</mi></mrow></msup></mrow><annotation encoding="application/x-tex">v_k[j]=n^{-1/2}e^{i\omega_k j}</annotation></semantics></math>로
+두면</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><msub><mi>v</mi><mi>k</mi></msub><mo>=</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>i</mi><msub><mi>ω</mi><mi>k</mi></msub></mrow></msup><msub><mi>v</mi><mi>k</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">Sv_k=e^{-i\omega_k}v_k.</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">C(h)</annotation></semantics></math>는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>의
+다항식이므로 같은 고유벡터를 공유한다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>v</mi><mi>k</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><munder><mo>∑</mo><mi>r</mi></munder><msub><mi>h</mi><mi>r</mi></msub><msup><mi>e</mi><mrow><mi>−</mi><mi>i</mi><msub><mi>ω</mi><mi>k</mi></msub><mi>r</mi></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>v</mi><mi>k</mi></msub><mo>=</mo><msub><mover><mi>h</mi><mo accent="true">̂</mo></mover><mi>k</mi></msub><msub><mi>v</mi><mi>k</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">C(h)v_k=\left(\sum_r h_r e^{-i\omega_k r}\right)v_k=\widehat h_k v_k.</annotation></semantics></math></p>
+<p>정규직교 고유벡터를 열로 모은 행렬을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>라
+하면</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>U</mi><mrow><mi mathvariant="normal">diag</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mover><mi>h</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="postfix">)</mo><msup><mi>U</mi><mo>*</mo></msup><mo>,</mo><mspace width="2.0em"></mspace><msup><mi>U</mi><mo>*</mo></msup><mi>y</mi><mo>=</mo><mrow><mi mathvariant="normal">diag</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mover><mi>h</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="postfix">)</mo><msup><mi>U</mi><mo>*</mo></msup><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">C(h)=U\operatorname{diag}(\widehat h)U^*,\qquad
+U^*y=\operatorname{diag}(\widehat h)U^*x.</annotation></semantics></math></p>
+<p>여기서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>h</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\widehat h</annotation></semantics></math>는
+정규화하지 않은 DFT이고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>U</mi><mo>*</mo></msup><mi>x</mi></mrow><annotation encoding="application/x-tex">U^*x</annotation></semantics></math>는
+정규화된 좌표다. 합성곱정리는 새로운 신비한 계산법이 아니라 <strong>공통
+고유기저로 좌표를 바꾸어 행렬 곱을 성분별 곱으로 바꾸는
+것</strong>이다.</p>
+<p>길이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>의
+밀집 순환합성곱 직접 계산은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>n</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(n^2)</annotation></semantics></math>,
+FFT 방식은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(n\log n)</annotation></semantics></math>이다.
+짧은 폭
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>의
+커널은 직접
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(nk)</annotation></semantics></math>이므로
+FFT가 언제나 더 빠른 것은 아니다. 비순환 선형합성곱은 길이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>+</mo><mi>k</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n+k-1</annotation></semantics></math>
+이상으로 zero padding하여 순환 중첩을 방지한다.</p>
+<h2 id="attention-입력으로부터-행렬을-구성할-이유">5. Attention —
+입력으로부터 행렬을 구성할 이유</h2>
+<p>다른 위치의 값들을 같은 방식으로 섞어야 한다는 가정을 버리자.
+문장에서 참조해야 하는 단어는 고정된 상대 위치에 없을 수 있다. 각 위치
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>가
+다른 위치
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>의
+정보를 얼마나 가져올지 자료로부터 계산하고 싶다.</p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>∈</mo><msup><mi mathvariant="double-struck">ℝ</mi><mrow><mi>n</mi><mo>×</mo><mi>d</mi></mrow></msup></mrow><annotation encoding="application/x-tex">X\in\mathbb R^{n\times d}</annotation></semantics></math>에서
+행은 토큰, 열은 특징이다. 세 개의 선형사상을 특징 공간에 적용한다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><mi>X</mi><msub><mi>W</mi><mi>Q</mi></msub><mo>,</mo><mspace width="1.0em"></mspace><mi>K</mi><mo>=</mo><mi>X</mi><msub><mi>W</mi><mi>K</mi></msub><mo>,</mo><mspace width="1.0em"></mspace><mi>V</mi><mo>=</mo><mi>X</mi><msub><mi>W</mi><mi>V</mi></msub><mo>,</mo></mrow><annotation encoding="application/x-tex">Q=XW_Q,\quad K=XW_K,\quad V=XW_V,</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mi>Q</mi></msub><mo>,</mo><msub><mi>W</mi><mi>K</mi></msub><mo>∈</mo><msup><mi mathvariant="double-struck">ℝ</mi><mrow><mi>d</mi><mo>×</mo><mi>k</mi></mrow></msup><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>W</mi><mi>V</mi></msub><mo>∈</mo><msup><mi mathvariant="double-struck">ℝ</mi><mrow><mi>d</mi><mo>×</mo><mi>v</mi></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">W_Q,W_K\in\mathbb R^{d\times k},\qquad W_V\in\mathbb R^{d\times v}.</annotation></semantics></math></p>
+<p>Query와 key는 어떤 관계를 평가할지를, value는 실제로 섞을 정보를
+정한다. 다음 표에서 차원을 먼저 확인한다.</p>
+<table>
+<thead>
+<tr>
+<th>배열</th>
+<th>shape</th>
+<th>의미</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>,</mo><mi>K</mi></mrow><annotation encoding="application/x-tex">Q,K</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>×</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">n\times k</annotation></semantics></math></td>
+<td>관계 평가용 좌표</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>×</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">n\times v</annotation></semantics></math></td>
+<td>전달할 값</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mi>Q</mi><msup><mi>K</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>/</mi><msqrt><mi>k</mi></msqrt></mrow><annotation encoding="application/x-tex">L=QK^{\mathsf T}/\sqrt k</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>×</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">n\times n</annotation></semantics></math></td>
+<td>각 위치 쌍의 점수</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>×</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">n\times n</annotation></semantics></math></td>
+<td>위치 사이 혼합 행렬</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mo>=</mo><mi>A</mi><mi>V</mi></mrow><annotation encoding="application/x-tex">Y=AV</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>×</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">n\times v</annotation></semantics></math></td>
+<td>혼합 결과</td>
+</tr>
+</tbody>
+</table>
+<p>점수는 내적이며 원래 특징 공간에서는 쌍선형형식이다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><msubsup><mi>q</mi><mi>i</mi><mi mathvariant="sans-serif">𝖳</mi></msubsup><msub><mi>k</mi><mi>j</mi></msub><mi>/</mi><msqrt><mi>k</mi></msqrt><mo>=</mo><msubsup><mi>x</mi><mi>i</mi><mi mathvariant="sans-serif">𝖳</mi></msubsup><mi>M</mi><msub><mi>x</mi><mi>j</mi></msub><mi>/</mi><msqrt><mi>k</mi></msqrt><mo>,</mo><mspace width="2.0em"></mspace><mi>M</mi><mo>=</mo><msub><mi>W</mi><mi>Q</mi></msub><msubsup><mi>W</mi><mi>K</mi><mi mathvariant="sans-serif">𝖳</mi></msubsup><mi>.</mi></mrow><annotation encoding="application/x-tex">L_{ij}=q_i^{\mathsf T}k_j/\sqrt k=x_i^{\mathsf T}Mx_j/\sqrt k,
+\qquad M=W_QW_K^{\mathsf T}.</annotation></semantics></math></p>
+<p>여기서는 개별 토큰을 열벡터
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mi>i</mi></msub><annotation encoding="application/x-tex">x_i</annotation></semantics></math>로
+표기했다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>은
+대칭행렬이나 양의 정부호 행렬일 필요가 없다. 따라서 일반적인 점수는
+거리도, 대칭적인 유사도도 아니다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">rank</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>L</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">\operatorname{rank}(L)\le k</annotation></semantics></math>이지만
+softmax 후
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>에도
+같은 랭크 제한이 성립하는 것은 아니다.</p>
+<p>독립이고 평균 0, 분산 1인 query/key 성분을 가정하면 내적의 분산은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mi>k</mi></msqrt><annotation encoding="application/x-tex">\sqrt k</annotation></semantics></math>로
+나누면 분산을 1로 맞춘다. 실제 학습된 특징이 독립이라는 보장은 없으며
+이는 스케일 선택의 동기다.</p>
+<h2 id="softmax-점수에서-확률-단체로">6. Softmax — 점수에서 확률
+단체로</h2>
+<p>점수는 음수일 수도 있고 합이 1일 필요도 없다. 가중평균을 만들고
+싶다면 각 행을 확률 단체로 보내자.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mfrac><mrow><mrow><mi mathvariant="normal">exp</mi><mo>&#8289;</mo></mrow><msub><mi>L</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow><mrow><munder><mo>∑</mo><mi>ℓ</mi></munder><mrow><mi mathvariant="normal">exp</mi><mo>&#8289;</mo></mrow><msub><mi>L</mi><mrow><mi>i</mi><mi>ℓ</mi></mrow></msub></mrow></mfrac><mo>,</mo><mspace width="1.0em"></mspace><mi>A</mi><mn mathvariant="bold">𝟏</mn><mo>=</mo><mn mathvariant="bold">𝟏</mn><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>A</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&gt;</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">A_{ij}=\frac{\exp L_{ij}}{\sum_\ell\exp L_{i\ell}},\quad A\mathbf1=\mathbf1,\quad A_{ij}&gt;0.</annotation></semantics></math></p>
+<p>유한한 점수에 대해
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>는
+행 확률행렬이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Y</mi><mi>i</mi></msub><annotation encoding="application/x-tex">Y_i</annotation></semantics></math>는
+value 벡터들의 볼록결합이므로 그 볼록껍질에 있다. 다만 뒤에 출력
+사상이나 잔차 연결을 적용한 결과까지 같은 볼록껍질에 있다는 뜻은
+아니다.</p>
+<p>softmax는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>+</mo><mi>c</mi><mn mathvariant="bold">𝟏</mn></mrow><annotation encoding="application/x-tex">z+c\mathbf1</annotation></semantics></math>과
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>를
+구별하지 않는다. 선형사상이 아니라 평행이동 불변인 비선형
+정규화이다.</p>
+<p>쌍대 최적화 없이도 이 형태를 유도할 수 있다. 확률벡터
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>에
+대해 점수를 높이되 한 위치에 지나치게 집중하는 것을 엔트로피로
+완화한다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mi mathvariant="normal">max</mi><mrow><mi>p</mi><mo>∈</mo><mi mathvariant="normal">Δ</mi></mrow></munder><mspace width="0.222em"></mspace><msup><mi>p</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>z</mi><mo>−</mo><mi>τ</mi><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>p</mi><mi>j</mi></msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><msub><mi>p</mi><mi>j</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">\max_{p\in\Delta}\ p^{\mathsf T}z-\tau\sum_jp_j\log p_j.</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\tau&gt;0</annotation></semantics></math>에서
+라그랑주 승수를 쓰면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>j</mi></msub><mo>∝</mo><msup><mi>e</mi><mrow><msub><mi>z</mi><mi>j</mi></msub><mi>/</mi><mi>τ</mi></mrow></msup></mrow><annotation encoding="application/x-tex">p_j\propto e^{z_j/\tau}</annotation></semantics></math>이고
+합을 1로 정규화하면 된다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>τ</mi><annotation encoding="application/x-tex">\tau</annotation></semantics></math>가
+작아지면 최대 점수에 집중한다(동점이면 최대 점수 위치들에 균등하게
+분배).</p>
+<h2 id="손으로-계산하는-작은-self-attention">7. 손으로 계산하는 작은
+self-attention</h2>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mi>k</mi><mo>=</mo><mi>v</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">d=k=v=1</annotation></semantics></math>,
+모든 투영 계수를 1로 두고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><msup><mo stretchy="false" form="postfix">)</mo><mi mathvariant="sans-serif">𝖳</mi></msup></mrow><annotation encoding="application/x-tex">X=(0,1,2)^{\mathsf T}</annotation></semantics></math>를
+입력하면</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mi>X</mi><msup><mi>X</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">L=XX^{\mathsf T}=\begin{bmatrix}0&amp;0&amp;0\\0&amp;1&amp;2\\0&amp;2&amp;4\end{bmatrix}.</annotation></semantics></math></p>
+<p>행별 정규화 후</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>≈</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>.333</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>.333</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>.333</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>.090</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>.245</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>.665</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>.016</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>.117</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>.867</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>A</mi><mi>X</mi><mo>≈</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1.575</mn><mo>,</mo><mn>1.851</mn><msup><mo stretchy="false" form="postfix">)</mo><mi mathvariant="sans-serif">𝖳</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">A\approx\begin{bmatrix}.333&amp;.333&amp;.333\\.090&amp;.245&amp;.665\\.016&amp;.117&amp;.867\end{bmatrix},
+\qquad AX\approx(1,1.575,1.851)^{\mathsf T}.</annotation></semantics></math></p>
+<p>첫 번째 위치는 모든 점수가 같아 평균을 취한다. 세 번째 위치는 큰 값을
+더 강하게 선택한다. 입력을 두 배로 만들면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>은
+네 배가 되므로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>도
+달라진다. 따라서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo>≠</mo><mn>2</mn><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">F(2X)\ne2F(X)</annotation></semantics></math>이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>,</mo><mi>K</mi></mrow><annotation encoding="application/x-tex">Q,K</annotation></semantics></math>가
+고정되어 있다면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>↦</mo><mi>A</mi><mi>V</mi></mrow><annotation encoding="application/x-tex">V\mapsto AV</annotation></semantics></math>는
+선형이지만 self-attention 전체
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>↦</mo><mi>A</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mi>X</mi><msub><mi>W</mi><mi>V</mi></msub></mrow><annotation encoding="application/x-tex">X\mapsto A(X)XW_V</annotation></semantics></math>는
+일반적으로 비선형이다.</p>
+<h2 id="두-연산을-한-언어로-비교하기">8. 두 연산을 한 언어로
+비교하기</h2>
+<p>공통된 형태는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mi>i</mi></msub><mo>=</mo><msub><mo>∑</mo><mi>j</mi></msub><msub><mi>A</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>V</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">Y_i=\sum_j A_{ij}V_j</annotation></semantics></math>이다.
+그러나 계수에 부여한 제약이 다르다.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th></th>
+<th>합성곱</th>
+<th>self-attention</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>위치 혼합 계수</td>
+<td>상대 위치만의 함수</td>
+<td>토큰 쌍과 행 정규화의 함수</td>
+</tr>
+<tr>
+<td>구조</td>
+<td>Toeplitz, 주기 조건이면 circulant</td>
+<td>일반적으로 입력 의존적 밀집 행렬</td>
+</tr>
+<tr>
+<td>가중치</td>
+<td>음수 허용, 합 제약 없음</td>
+<td>softmax 시 비음수, 행의 합 1</td>
+</tr>
+<tr>
+<td>정보 범위</td>
+<td>커널 범위에 의해 제한</td>
+<td>마스크가 없다면 전역</td>
+</tr>
+<tr>
+<td>선형성</td>
+<td>커널 고정 시 선형</td>
+<td>value에 조건부 선형</td>
+</tr>
+<tr>
+<td>대표 대칭성</td>
+<td>경계 조건하 이동 등변성</td>
+<td>위치 정보 없는 경우 순열 등변성</td>
+</tr>
+</tbody>
+</table>
+<p>특히 attention에 위치 정보가 없으면 순열행렬
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>에
+대해</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo stretchy="false" form="prefix">(</mo><mi>P</mi><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>P</mi><mi>Q</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><mi>L</mi><mo stretchy="false" form="prefix">(</mo><mi>P</mi><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>P</mi><mi>L</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><msup><mi>P</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">Q(PX)=PQ(X),\qquad L(PX)=PL(X)P^{\mathsf T},</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo stretchy="false" form="prefix">(</mo><mi>P</mi><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>P</mi><mi>A</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><msup><mi>P</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mo>,</mo><mspace width="2.0em"></mspace><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>P</mi><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>P</mi><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">A(PX)=PA(X)P^{\mathsf T},\qquad F(PX)=PF(X).</annotation></semantics></math></p>
+<p>행별 softmax는 행과 열을 같은 방식으로 재배열해도 대응된다.
+텍스트에는 순서가 중요하므로 위치 임베딩, 상대위치 점수, causal mask
+등으로 이 대칭성을 제한한다. causal mask는 미래 위치의 점수를 제외하며
+각 행에 적어도 하나의 허용 위치가 필요하다.</p>
+<p>상대 위치만으로 점수를 결정하고 주기적 경계를 쓰면 attention 행렬도
+circulant가 된다. 유한 지지집합에 양의 계수, 합 1인 커널은 해당 위치만
+허용하고 로그 커널 계수를 점수로 사용하여 재현할 수 있다. 그러나 음수
+계수를 가진 일반 합성곱이 단일 softmax attention과 같다는 주장은
+틀리다.</p>
+<h2 id="multi-head-여러-쌍선형형식과-출력-사상의-합성">9. Multi-head:
+여러 쌍선형형식과 출력 사상의 합성</h2>
+<p>각 head마다
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>W</mi><mi>Q</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo>,</mo><msubsup><mi>W</mi><mi>K</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo>,</mo><msubsup><mi>W</mi><mi>V</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo></mrow></msubsup></mrow><annotation encoding="application/x-tex">W_Q^{(h)},W_K^{(h)},W_V^{(h)}</annotation></semantics></math>를
+따로 학습한다. 서로 다른 관계 평가 행렬
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>M</mi><mi>h</mi></msub><annotation encoding="application/x-tex">M_h</annotation></semantics></math>를
+얻는다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>h</mi></msub><mo>=</mo><msub><mi>A</mi><mi>h</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mi>X</mi><msubsup><mi>W</mi><mi>V</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo>,</mo><mspace width="2.0em"></mspace><mi>Y</mi><mo>=</mo><mo stretchy="false" form="prefix">[</mo><msub><mi>H</mi><mn>1</mn></msub><mo stretchy="false" form="prefix">|</mo><mi>⋯</mi><mo stretchy="false" form="prefix">|</mo><msub><mi>H</mi><mi>m</mi></msub><mo stretchy="false" form="postfix">]</mo><msub><mi>W</mi><mi>O</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">H_h=A_h(X)XW_V^{(h)},\qquad Y=[H_1|\cdots|H_m]W_O.</annotation></semantics></math></p>
+<p>출력 가중치를 행 블록
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>O</mi><mi>h</mi></msub><annotation encoding="application/x-tex">O_h</annotation></semantics></math>로
+자르면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mo>=</mo><msub><mo>∑</mo><mi>h</mi></msub><msub><mi>A</mi><mi>h</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mi>X</mi><msubsup><mi>W</mi><mi>V</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><msub><mi>O</mi><mi>h</mi></msub></mrow><annotation encoding="application/x-tex">Y=\sum_h A_h(X)XW_V^{(h)}O_h</annotation></semantics></math>이다.
+이는 서로 다른 선형 특징 사상과 위치 혼합 연산을 합성하고 그 결과를 더한
+것이다. 각 head의 특징 사상을 직교사영이라고 부를 근거는 없다. 학습된
+일반 선형사상이며 그 상공간들은 겹칠 수 있다.</p>
+<h2 id="미분은-다시-선형사상이다">10. 미분은 다시 선형사상이다</h2>
+<h3 id="합성곱">합성곱</h3>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>w</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>B</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>w</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">F(x,w)=B(x,w)</annotation></semantics></math>에서
+쌍선형성을 이용하면</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>w</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">[</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mi>B</mi><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo>,</mo><mi>w</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>B</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">DF(x,w)[u,v]=B(u,w)+B(x,v).</annotation></semantics></math></p>
+<p>나머지는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">B(u,v)</annotation></semantics></math>로
+2차이다. 출력의 변화에 대한 손실의 기울기를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>라
+하면 유클리드 내적에 대한 수반은</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo>=</mo><mi>C</mi><mo stretchy="false" form="prefix">(</mo><mi>w</mi><msup><mo stretchy="false" form="postfix">)</mo><mi mathvariant="sans-serif">𝖳</mi></msup><mi>g</mi><mo>,</mo><mspace width="2.0em"></mspace><mover><mi>w</mi><mo accent="true">‾</mo></mover><mo>=</mo><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><msup><mo stretchy="false" form="postfix">)</mo><mi mathvariant="sans-serif">𝖳</mi></msup><mi>g</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\bar x=C(w)^{\mathsf T}g,\qquad \bar w=P(x)^{\mathsf T}g.</annotation></semantics></math></p>
+<p>창이 겹쳤다면 같은 입력 좌표로 돌아오는 기여를 더한다. transposed
+convolution은 해당 선형사상의 수반이지 일반적인 역함수가 아니다.</p>
+<h3 id="attention">Attention</h3>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>=</mo><mi>A</mi><mi>V</mi></mrow><annotation encoding="application/x-tex">F=AV</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><msub><mrow><mi mathvariant="normal">softmax</mi><mo>&#8289;</mo></mrow><mrow><mi>r</mi><mi>o</mi><mi>w</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>L</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">A=\operatorname{softmax}_{row}(L)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mi>Q</mi><msup><mi>K</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>/</mi><msqrt><mi>k</mi></msqrt></mrow><annotation encoding="application/x-tex">L=QK^{\mathsf T}/\sqrt k</annotation></semantics></math>에서
+곱의 미분은 쌍선형성으로 얻는다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mi>Y</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>δ</mi><mi>A</mi><mo stretchy="false" form="postfix">)</mo><mi>V</mi><mo>+</mo><mi>A</mi><mi>δ</mi><mi>V</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>δ</mi><mi>L</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>δ</mi><mi>Q</mi><msup><mi>K</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mo>+</mo><mi>Q</mi><mi>δ</mi><msup><mi>K</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mo stretchy="false" form="postfix">)</mo><mi>/</mi><msqrt><mi>k</mi></msqrt><mi>.</mi></mrow><annotation encoding="application/x-tex">\delta Y=(\delta A)V+A\delta V,\qquad
+\delta L=(\delta Q K^{\mathsf T}+Q\delta K^{\mathsf T})/\sqrt k.</annotation></semantics></math></p>
+<p>softmax 한 행을 열벡터
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>로
+쓰면</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mi>σ</mi><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>J</mi><mi>a</mi></msub><mo>=</mo><mrow><mi mathvariant="normal">diag</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>a</mi><msup><mi>a</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">D\sigma(z)=J_a=\operatorname{diag}(a)-aa^{\mathsf T}.</annotation></semantics></math></p>
+<p>실제로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∂</mi><msub><mi>a</mi><mi>i</mi></msub><mi>/</mi><mi>∂</mi><msub><mi>z</mi><mi>j</mi></msub><mo>=</mo><msub><mi>a</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>δ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>−</mo><msub><mi>a</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\partial a_i/\partial z_j=a_i(\delta_{ij}-a_j)</annotation></semantics></math>이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>J</mi><mi>a</mi></msub><annotation encoding="application/x-tex">J_a</annotation></semantics></math>는
+대칭이며
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>J</mi><mi>a</mi></msub><mn mathvariant="bold">𝟏</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">J_a\mathbf1=0</annotation></semantics></math>이다.
+임의의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>에
+대해
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>u</mi><mi mathvariant="sans-serif">𝖳</mi></msup><msub><mi>J</mi><mi>a</mi></msub><mi>u</mi><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>a</mi><mi>i</mi></msub><msubsup><mi>u</mi><mi>i</mi><mn>2</mn></msubsup><mo>−</mo><mo stretchy="false" form="prefix">(</mo><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>a</mi><mi>i</mi></msub><msub><mi>u</mi><mi>i</mi></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">u^{\mathsf T}J_a u=\sum_i a_i u_i^2-(\sum_i a_i u_i)^2\ge0</annotation></semantics></math>이므로
+양의 준정부호이다. 이 값은 확률
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+아래의 분산이다. 유한 점수라면 영공간은 상수 방향이고 랭크는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n-1</annotation></semantics></math>이다.</p>
+<p>행렬의 Frobenius 내적
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><mi>B</mi><mo>,</mo><mi>C</mi><mo stretchy="false" form="postfix">⟩</mo><mo>=</mo><mrow><mi mathvariant="normal">tr</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msup><mi>B</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>C</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\langle B,C\rangle=\operatorname{tr}(B^{\mathsf T}C)</annotation></semantics></math>를
+사용하여 위 선형 근사의 수반을 구한다. 출력 cotangent
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>로부터</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>V</mi><mo accent="true">‾</mo></mover><mo>=</mo><msup><mi>A</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>G</mi><mo>,</mo><mspace width="1.0em"></mspace><mover><mi>A</mi><mo accent="true">‾</mo></mover><mo>=</mo><mi>G</mi><msup><mi>V</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">\bar V=A^{\mathsf T}G,\quad \bar A=GV^{\mathsf T},</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>L</mi><mo accent="true">‾</mo></mover><mrow><mi>i</mi><mo>,</mo><mo>:</mo></mrow></msub><mo>=</mo><msub><mi>A</mi><mrow><mi>i</mi><mo>,</mo><mo>:</mo></mrow></msub><mo>⊙</mo><mo stretchy="false" form="prefix">(</mo><msub><mover><mi>A</mi><mo accent="true">‾</mo></mover><mrow><mi>i</mi><mo>,</mo><mo>:</mo></mrow></msub><mo>−</mo><mo stretchy="false" form="prefix">⟨</mo><msub><mi>A</mi><mrow><mi>i</mi><mo>,</mo><mo>:</mo></mrow></msub><mo>,</mo><msub><mover><mi>A</mi><mo accent="true">‾</mo></mover><mrow><mi>i</mi><mo>,</mo><mo>:</mo></mrow></msub><mo stretchy="false" form="postfix">⟩</mo><msup><mn mathvariant="bold">𝟏</mn><mi mathvariant="sans-serif">𝖳</mi></msup><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">\bar L_{i,:}=A_{i,:}\odot(\bar A_{i,:}-\langle A_{i,:},\bar A_{i,:}\rangle\mathbf1^{\mathsf T}),</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>Q</mi><mo accent="true">‾</mo></mover><mo>=</mo><mover><mi>L</mi><mo accent="true">‾</mo></mover><mi>K</mi><mi>/</mi><msqrt><mi>k</mi></msqrt><mo>,</mo><mspace width="2.0em"></mspace><mover><mi>K</mi><mo accent="true">‾</mo></mover><mo>=</mo><msup><mover><mi>L</mi><mo accent="true">‾</mo></mover><mi mathvariant="sans-serif">𝖳</mi></msup><mi>Q</mi><mi>/</mi><msqrt><mi>k</mi></msqrt><mi>.</mi></mrow><annotation encoding="application/x-tex">\bar Q=\bar L K/\sqrt k,\qquad \bar K=\bar L^{\mathsf T}Q/\sqrt k.</annotation></semantics></math></p>
+<p>그리고 입력의 세 경로를 합친다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>X</mi><mo accent="true">‾</mo></mover><mo>=</mo><mover><mi>Q</mi><mo accent="true">‾</mo></mover><msubsup><mi>W</mi><mi>Q</mi><mi mathvariant="sans-serif">𝖳</mi></msubsup><mo>+</mo><mover><mi>K</mi><mo accent="true">‾</mo></mover><msubsup><mi>W</mi><mi>K</mi><mi mathvariant="sans-serif">𝖳</mi></msubsup><mo>+</mo><mover><mi>V</mi><mo accent="true">‾</mo></mover><msubsup><mi>W</mi><mi>V</mi><mi mathvariant="sans-serif">𝖳</mi></msubsup><mi>.</mi></mrow><annotation encoding="application/x-tex">\bar X=\bar Q W_Q^{\mathsf T}+\bar K W_K^{\mathsf T}+\bar V W_V^{\mathsf T}.</annotation></semantics></math></p>
+<p>학습할 파라미터의 cotangent는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>W</mi><mo accent="true">‾</mo></mover><mi>Q</mi></msub><mo>=</mo><msup><mi>X</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mover><mi>Q</mi><mo accent="true">‾</mo></mover></mrow><annotation encoding="application/x-tex">\bar W_Q=X^{\mathsf T}\bar Q</annotation></semantics></math>이며
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>,</mo><mi>V</mi></mrow><annotation encoding="application/x-tex">K,V</annotation></semantics></math>도
+같다. 이 식들은 손실 미분이라는 쌍대벡터를 역방향으로 당기는 연산을
+내적으로 표현한 것이다. 거대한 Jacobian을 구성하지 않고 그 수반을
+적용한다.</p>
+<h2 id="numpy-실습-행렬과-직접-계산을-비교한다">11. NumPy 실습 — 행렬과
+직접 계산을 비교한다</h2>
+<p>아래 코드는 신경망 프레임워크를 사용하지 않는다. 행렬 구성, 순환
+대각화, 순열 등변성, 수반의 방향미분 검증을 순서대로 시도한다.</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> numpy.lib.stride_tricks <span class="im">import</span> sliding_window_view</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.array([<span class="fl">1.</span>, <span class="fl">2.</span>, <span class="fl">4.</span>, <span class="fl">7.</span>, <span class="fl">11.</span>])</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>w <span class="op">=</span> np.array([<span class="op">-</span><span class="fl">1.</span>, <span class="fl">0.</span>, <span class="fl">1.</span>])</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>P <span class="op">=</span> sliding_window_view(x, <span class="bu">len</span>(w))</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>C <span class="op">=</span> np.zeros((<span class="dv">3</span>, <span class="dv">5</span>))</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">3</span>):</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    C[i, i:i<span class="op">+</span><span class="dv">3</span>] <span class="op">=</span> w</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> np.allclose(C <span class="op">@</span> x, P <span class="op">@</span> w)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> np.allclose(C <span class="op">@</span> x, [<span class="dv">3</span>, <span class="dv">5</span>, <span class="dv">7</span>])</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>h <span class="op">=</span> np.array([<span class="fl">2.</span>, <span class="fl">1.</span>, <span class="fl">0.</span>, <span class="fl">0.</span>])</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>S <span class="op">=</span> np.roll(np.eye(<span class="dv">4</span>), <span class="dv">1</span>, axis<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>R <span class="op">=</span> <span class="bu">sum</span>(h[r] <span class="op">*</span> np.linalg.matrix_power(S, r) <span class="cf">for</span> r <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">4</span>))</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>z <span class="op">=</span> np.arange(<span class="fl">1.</span>, <span class="fl">5.</span>)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> np.allclose(R <span class="op">@</span> z,</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>                   np.fft.ifft(np.fft.fft(h)<span class="op">*</span>np.fft.fft(z)).real)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> softmax(L):</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    e <span class="op">=</span> np.exp(L <span class="op">-</span> L.<span class="bu">max</span>(axis<span class="op">=</span><span class="dv">1</span>, keepdims<span class="op">=</span><span class="va">True</span>))</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> e <span class="op">/</span> e.<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">1</span>, keepdims<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> attention(X, Wq, Wk, Wv):</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>    Q, K, V <span class="op">=</span> X <span class="op">@</span> Wq, X <span class="op">@</span> Wk, X <span class="op">@</span> Wv</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>    A <span class="op">=</span> softmax(Q <span class="op">@</span> K.T <span class="op">/</span> np.sqrt(Q.shape[<span class="dv">1</span>]))</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> A <span class="op">@</span> V, (Q, K, V, A)</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> adjoint(G, cache, Wq, Wk, Wv):</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>    Q, K, V, A <span class="op">=</span> cache</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>    dV, dA <span class="op">=</span> A.T <span class="op">@</span> G, G <span class="op">@</span> V.T</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>    dL <span class="op">=</span> A <span class="op">*</span> (dA <span class="op">-</span> (A<span class="op">*</span>dA).<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">1</span>, keepdims<span class="op">=</span><span class="va">True</span>))</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>    s <span class="op">=</span> np.sqrt(Q.shape[<span class="dv">1</span>])</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>    dQ, dK <span class="op">=</span> dL <span class="op">@</span> K <span class="op">/</span> s, dL.T <span class="op">@</span> Q <span class="op">/</span> s</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> dQ <span class="op">@</span> Wq.T <span class="op">+</span> dK <span class="op">@</span> Wk.T <span class="op">+</span> dV <span class="op">@</span> Wv.T</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">7</span>)</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> rng.normal(size<span class="op">=</span>(<span class="dv">4</span>, <span class="dv">3</span>))</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>Wq, Wk, Wv <span class="op">=</span> [rng.normal(size<span class="op">=</span>(<span class="dv">3</span>, <span class="dv">2</span>)) <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">3</span>)]</span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>Y, cache <span class="op">=</span> attention(X, Wq, Wk, Wv)</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>p <span class="op">=</span> [<span class="dv">2</span>, <span class="dv">0</span>, <span class="dv">3</span>, <span class="dv">1</span>]</span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> np.allclose(attention(X[p], Wq, Wk, Wv)[<span class="dv">0</span>], Y[p])</span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>G <span class="op">=</span> rng.normal(size<span class="op">=</span>Y.shape)</span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>U <span class="op">=</span> rng.normal(size<span class="op">=</span>X.shape)</span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>eps <span class="op">=</span> <span class="fl">1e-5</span></span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> loss(Z):</span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.<span class="bu">sum</span>(G <span class="op">*</span> attention(Z, Wq, Wk, Wv)[<span class="dv">0</span>])</span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>fd <span class="op">=</span> (loss(X<span class="op">+</span>eps<span class="op">*</span>U) <span class="op">-</span> loss(X<span class="op">-</span>eps<span class="op">*</span>U)) <span class="op">/</span> (<span class="dv">2</span><span class="op">*</span>eps)</span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> np.allclose(fd, np.<span class="bu">sum</span>(adjoint(G, cache, Wq, Wk, Wv)<span class="op">*</span>U))</span></code></pre></div>
+<p>유한차분은 증명이 아니라 미분 구현의 검산이다. 여러 방향, 여러 크기의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math>로
+확인하되 부동소수점 반올림을 고려한다.</p>
+<h2 id="실제-계산에서-행렬을-저장해야-하는가">12. 실제 계산에서 행렬을
+저장해야 하는가</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>연산</th>
+<th>산술량(투영 제외)</th>
+<th>구현 관점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>단일 채널 폭
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+convolution</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(nk)</annotation></semantics></math></td>
+<td>인덱스 창과 수축</td>
+</tr>
+<tr>
+<td>밀집 순환 convolution</td>
+<td>FFT 사용 시
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(n\log n)</annotation></semantics></math></td>
+<td>기저변환과 성분별 곱</td>
+</tr>
+<tr>
+<td>일반 밀집 attention</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>n</mi><mn>2</mn></msup><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo>+</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(n^2(k+v))</annotation></semantics></math></td>
+<td>점수 곱, 행 정규화, value 곱</td>
+</tr>
+</tbody>
+</table>
+<p>일반 attention의 점수 행렬은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>n</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(n^2)</annotation></semantics></math>
+크기다. 블록별로 softmax의 최대값·정규화 합·가중합을 누적하면 전체
+행렬을 저장하지 않고 정확한 attention을 계산할 수 있다(실수 산술 기준,
+반올림 차이는 가능). 산술량이 자동으로 선형으로 줄어드는 것은 아니다.
+또한 softmax 때문에 일반적으로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>Q</mi><msup><mi>K</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mo stretchy="false" form="postfix">)</mo><mi>V</mi><mo>=</mo><mi>Q</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>K</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>V</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(QK^{\mathsf T})V=Q(K^{\mathsf T}V)</annotation></semantics></math>라는
+결합법칙만으로 attention을 재배치할 수 없다.</p>
+<p>J의 행렬곱 관용구 ’+/ . *’로 나타내면, convolution은 창 행렬과 커널의
+곱, attention은 query와 전치 key의 곱, 행별 정규화, value의 곱이다.
+RustJ 같은 배열 컴파일러에서는 의미를 보존하는 인덱스 사상과 수축으로
+표현한 뒤, 행렬의 실체화 여부, 블록 순서, 메모리 사용량을 별도로
+결정하는 문제로 볼 수 있다.</p>
+<h2 id="추가-실습과-기억할-것">13. 추가 실습과 기억할 것</h2>
+<ol type="1">
+<li>같은 신호를 한 칸 순환 이동하고 합성곱 결과도 이동하는지 확인한다.
+zero padding과 stride 2에서도 실험한다.</li>
+<li>2차원 이미지에 수평 차분과 수직 차분을 적용하여 경계를 검출한다.
+행렬의 비영 원소 위치와 커널 계수 공유를 비교한다.</li>
+<li>attention에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mi>Q</mi></msub><mo>,</mo><msub><mi>W</mi><mi>K</mi></msub></mrow><annotation encoding="application/x-tex">W_Q,W_K</annotation></semantics></math>를
+고정하고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>만
+변화시켜 선형성을 검산한다. self-attention 입력 전체를 두 배로 바꾼
+경우와 비교한다.</li>
+<li>softmax Jacobian의 고유값과 영공간을 수치로 구한다. 균등 확률과 한
+위치에 집중한 확률을 비교한다.</li>
+<li>입력·커널 및 세 투영 행렬에 대한 수반을 직접 구현하여 방향미분과
+대조한다.</li>
+</ol>
+<p>결론: convolution은 이동 구조를 보존하는 선형사상을 선택한 것이다.
+attention은 관계를 평가하는 쌍선형형식으로부터 정규화된 혼합 연산자를
+구성한다. 둘의 계산은 더하기와 곱하기를 반복하지만, <strong>무엇을
+고정하고 무엇을 입력에서 결정하며 어떤 대칭성을 보존하는지</strong>가
+서로 다르다. 비선형 연산이라도 한 점에서의 미분은 다시 선형사상이며,
+학습은 그 수반을 이용한다.</p>
+<h2 id="실제로-무엇을-학습하는가-두-개의-작은-학습-문제">14. 실제로
+무엇을 학습하는가 — 두 개의 작은 학습 문제</h2>
+<h3 id="convolution-정답으로부터-차분-커널을-찾아내기">14.1 Convolution:
+정답으로부터 차분 커널을 찾아내기</h3>
+<p>사진의 경계를 검출하는 방법을 직접 지정하는 대신, 입력 신호와 원하는
+출력만 주고 폭 3인 커널을 찾아보자. 예제는 원리를 확인하기 위한 합성
+자료다. 학습 데이터는 아래와 같다.</p>
+<table>
+<thead>
+<tr>
+<th>입력 신호</th>
+<th>원하는 출력</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,3,2,0,4)</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mi>−</mi><mn>3</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,-3,2)</annotation></semantics></math></td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2,0,1,4,3)</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-1,4,2)</annotation></semantics></math></td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(4,2,0,1,3)</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>4</mn><mo>,</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-4,-1,3)</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p>모델에는 오른쪽 값에서 왼쪽 값을 빼야 한다고 알려주지 않는다. 다만
+길이 3의 창에 동일한 선형범함수를 적용한다고 가정한다. <strong>학습
+대상은 행렬 안의 반복되는 세 계수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi><msup><mo stretchy="false" form="postfix">)</mo><mi mathvariant="sans-serif">𝖳</mi></msup></mrow><annotation encoding="application/x-tex">w=(a,b,c)^{\mathsf T}</annotation></semantics></math>다.</strong>
+각 입력의 창을 세로로 이어 붙이면</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><mi>y</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>3</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>4</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">P=\begin{bmatrix}
+1&amp;3&amp;2\\3&amp;2&amp;0\\2&amp;0&amp;4\\
+2&amp;0&amp;1\\0&amp;1&amp;4\\1&amp;4&amp;3\\
+4&amp;2&amp;0\\2&amp;0&amp;1\\0&amp;1&amp;3
+\end{bmatrix},
+\quad
+y=\begin{bmatrix}1\\-3\\2\\-1\\4\\2\\-4\\-1\\3\end{bmatrix}.</annotation></semantics></math></p>
+<p>학습 문제는 정확히 선형회귀와 같다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>w</mi><mo accent="true">̂</mo></mover><mo>=</mo><mrow><mi mathvariant="normal">arg</mi><mo>&#8289;</mo></mrow><munder><mi mathvariant="normal">min</mi><mi>w</mi></munder><mo stretchy="false" form="postfix">∥</mo><mi>P</mi><mi>w</mi><mo>−</mo><mi>y</mi><msubsup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn><mn>2</mn></msubsup><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>∇</mi><mi>w</mi></msub><mfrac><mn>1</mn><mn>2</mn></mfrac><mo stretchy="false" form="postfix">∥</mo><mi>P</mi><mi>w</mi><mo>−</mo><mi>y</mi><msubsup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn><mn>2</mn></msubsup><mo>=</mo><msup><mi>P</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mo stretchy="false" form="prefix">(</mo><mi>P</mi><mi>w</mi><mo>−</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\hat w=\arg\min_w\|Pw-y\|_2^2,\qquad
+\nabla_w\frac12\|Pw-y\|_2^2=P^{\mathsf T}(Pw-y).</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>는
+열 랭크 3이고, 최소제곱해는 유일하다.</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> numpy.lib.stride_tricks <span class="im">import</span> sliding_window_view</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> np.array([[<span class="dv">1</span>,<span class="dv">3</span>,<span class="dv">2</span>,<span class="dv">0</span>,<span class="dv">4</span>], [<span class="dv">2</span>,<span class="dv">0</span>,<span class="dv">1</span>,<span class="dv">4</span>,<span class="dv">3</span>], [<span class="dv">4</span>,<span class="dv">2</span>,<span class="dv">0</span>,<span class="dv">1</span>,<span class="dv">3</span>]], <span class="bu">float</span>)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> np.array([<span class="dv">1</span>,<span class="op">-</span><span class="dv">3</span>,<span class="dv">2</span>,<span class="op">-</span><span class="dv">1</span>,<span class="dv">4</span>,<span class="dv">2</span>,<span class="op">-</span><span class="dv">4</span>,<span class="op">-</span><span class="dv">1</span>,<span class="dv">3</span>], <span class="bu">float</span>)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>P <span class="op">=</span> sliding_window_view(X, <span class="dv">3</span>, axis<span class="op">=</span><span class="dv">1</span>).reshape(<span class="op">-</span><span class="dv">1</span>, <span class="dv">3</span>)</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>w, <span class="op">*</span>_ <span class="op">=</span> np.linalg.lstsq(P, y, rcond<span class="op">=</span><span class="va">None</span>)</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(w)  <span class="co"># [-1.  0.  1.]</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(sliding_window_view(np.array([<span class="fl">0.</span>,<span class="fl">0.</span>,<span class="fl">5.</span>,<span class="fl">5.</span>,<span class="fl">5.</span>]), <span class="dv">3</span>) <span class="op">@</span> w)</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="co"># [5. 5. 0.]</span></span></code></pre></div>
+<p>새 신호의 급격한 증가 부분에 5라는 큰 응답이 나온다. 정답 자료와
+모델의 제약에서 차분 연산자가 복원된 것이다. <strong>학습한 것은
+이미지나 신호 자체가 아니라 신호에서 변화를 읽어내는
+선형범함수다.</strong> 학습 후에는 새 입력에서도 동일한 커널을
+사용한다.</p>
+<p>실제 분류 CNN은 보통 중간 창마다 정답을 주지 않고 최종 분류 손실만
+제공한다. 여러 채널과 비선형 층을 거쳐 수반으로 오차가 각 커널에
+전달된다. 이 예제와 달리 일반적으로 하나의 최소제곱 문제로 끝나지
+않지만, 커널의 계수를 학습한다는 점은 같다.</p>
+<h3 id="attention-어느-값에-가중치를-줄지-학습하기">14.2 Attention: 어느
+값에 가중치를 줄지 학습하기</h3>
+<p>이번에는 창의 위치 자체가 아니라 자료의 식별 정보에 따라 값을 골라야
+한다. 두 열의 key는 각각
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn><mo>,</mo><mi>+</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1,+1</annotation></semantics></math>이고
+query는 원하는 key를 지정한다. 입력마다 value가 달라진다.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">query</th>
+<th style="text-align: right;">key −1의 value</th>
+<th style="text-align: right;">key +1의 value</th>
+<th style="text-align: right;">정답</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">−1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td style="text-align: right;">+1</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td style="text-align: right;">−1</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td style="text-align: right;">+1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">6</td>
+</tr>
+</tbody>
+</table>
+<p>이것은 Query와 Key의 출처를 분리한 아주 작은 cross-attention
+실습이다. Key와 Value 사상은 항등으로 고정하고 Query의 스칼라 투영 계수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math>만
+학습한다. 즉 실제 학습 가능한
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>W</mi><mi>Q</mi></msub><annotation encoding="application/x-tex">W_Q</annotation></semantics></math>를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>×</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">1\times1</annotation></semantics></math>
+행렬로 축소한 것이다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>j</mi></msub><mo>=</mo><mi>α</mi><mi>q</mi><msub><mi>k</mi><mi>j</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>a</mi><mi>j</mi></msub><mo>=</mo><mfrac><msup><mi>e</mi><msub><mi>L</mi><mi>j</mi></msub></msup><mrow><munder><mo>∑</mo><mi>ℓ</mi></munder><msup><mi>e</mi><msub><mi>L</mi><mi>ℓ</mi></msub></msup></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mover><mi>y</mi><mo accent="true">̂</mo></mover><mo>=</mo><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>a</mi><mi>j</mi></msub><msub><mi>v</mi><mi>j</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">L_j=\alpha q k_j,\qquad
+a_j=\frac{e^{L_j}}{\sum_\ell e^{L_\ell}},
+\qquad \hat y=\sum_j a_j v_j.</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\alpha=0</annotation></semantics></math>이면
+두 점수가 항상 0이므로 모든 query에서 값의 평균을 취한다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\alpha&gt;0</annotation></semantics></math>이면
+query와 같은 부호의 key에 높은 점수를 부여한다. 그러나 그 부호와 크기를
+정답으로부터 학습하게 한다.</p>
+<p>손실
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>=</mo><mfrac><mn>1</mn><mi>m</mi></mfrac><msub><mo>∑</mo><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mover><mi>y</mi><mo accent="true">̂</mo></mover><mi>i</mi></msub><mo>−</mo><msub><mi>y</mi><mi>i</mi></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">E=\frac1m\sum_i(\hat y_i-y_i)^2</annotation></semantics></math>의
+미분은 앞 절의 softmax Jacobian으로 계산한다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>∂</mi><msub><mover><mi>y</mi><mo accent="true">̂</mo></mover><mi>i</mi></msub></mrow><mrow><mi>∂</mi><mi>α</mi></mrow></mfrac><mo>=</mo><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>a</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>v</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>−</mo><msub><mover><mi>y</mi><mo accent="true">̂</mo></mover><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><msub><mi>q</mi><mi>i</mi></msub><msub><mi>k</mi><mi>j</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><mfrac><mrow><mi>d</mi><mi>E</mi></mrow><mrow><mi>d</mi><mi>α</mi></mrow></mfrac><mo>=</mo><mfrac><mn>2</mn><mi>m</mi></mfrac><munder><mo>∑</mo><mi>i</mi></munder><mo stretchy="false" form="prefix">(</mo><msub><mover><mi>y</mi><mo accent="true">̂</mo></mover><mi>i</mi></msub><mo>−</mo><msub><mi>y</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mfrac><mrow><mi>∂</mi><msub><mover><mi>y</mi><mo accent="true">̂</mo></mover><mi>i</mi></msub></mrow><mrow><mi>∂</mi><mi>α</mi></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{\partial\hat y_i}{\partial\alpha}
+=\sum_j a_{ij}(v_{ij}-\hat y_i)q_i k_j,\qquad
+\frac{dE}{d\alpha}=\frac2m\sum_i(\hat y_i-y_i)
+\frac{\partial\hat y_i}{\partial\alpha}.</annotation></semantics></math></p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>q <span class="op">=</span> np.array([<span class="op">-</span><span class="fl">1.</span>, <span class="fl">1.</span>, <span class="op">-</span><span class="fl">1.</span>, <span class="fl">1.</span>])</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>K <span class="op">=</span> np.array([<span class="op">-</span><span class="fl">1.</span>, <span class="fl">1.</span>])</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>V <span class="op">=</span> np.array([[<span class="fl">2.</span>,<span class="fl">8.</span>], [<span class="fl">9.</span>,<span class="fl">3.</span>], [<span class="fl">4.</span>,<span class="fl">7.</span>], [<span class="fl">1.</span>,<span class="fl">6.</span>]])</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> np.array([<span class="fl">2.</span>,<span class="fl">3.</span>,<span class="fl">4.</span>,<span class="fl">6.</span>])</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>alpha <span class="op">=</span> <span class="fl">0.</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> predict(q, V, alpha):</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    L <span class="op">=</span> alpha <span class="op">*</span> q[:, <span class="va">None</span>] <span class="op">*</span> K</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    e <span class="op">=</span> np.exp(L <span class="op">-</span> L.<span class="bu">max</span>(axis<span class="op">=</span><span class="dv">1</span>, keepdims<span class="op">=</span><span class="va">True</span>))</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    A <span class="op">=</span> e <span class="op">/</span> e.<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">1</span>, keepdims<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (A <span class="op">*</span> V).<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">1</span>), A</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> step <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">201</span>):</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>    pred, A <span class="op">=</span> predict(q, V, alpha)</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>    loss <span class="op">=</span> np.mean((pred<span class="op">-</span>y)<span class="op">**</span><span class="dv">2</span>)</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> step <span class="kw">in</span> (<span class="dv">0</span>, <span class="dv">10</span>, <span class="dv">50</span>, <span class="dv">200</span>):</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(step, alpha, loss, A[<span class="dv">0</span>], pred)</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> step <span class="op">==</span> <span class="dv">200</span>:</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>        <span class="cf">break</span></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>    dp <span class="op">=</span> (A<span class="op">*</span>(V<span class="op">-</span>pred[:,<span class="va">None</span>])<span class="op">*</span>q[:,<span class="va">None</span>]<span class="op">*</span>K).<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>    alpha <span class="op">-=</span> <span class="fl">.1</span><span class="op">*</span>np.mean(<span class="dv">2</span><span class="op">*</span>(pred<span class="op">-</span>y)<span class="op">*</span>dp)</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(predict(np.array([<span class="fl">1.</span>,<span class="op">-</span><span class="fl">1.</span>]),</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>              np.array([[<span class="fl">100.</span>,<span class="fl">20.</span>], [<span class="fl">12.</span>,<span class="op">-</span><span class="fl">5.</span>]]), alpha)[<span class="dv">0</span>])</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a><span class="co"># 약 [20.87, 11.81] (정답 [20,12])</span></span></code></pre></div>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;">업데이트 횟수</th>
+<th style="text-align: right;">학습 계수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math></th>
+<th style="text-align: right;">올바른 key의 가중치</th>
+<th style="text-align: right;">평균제곱오차</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.5000</td>
+<td style="text-align: right;">6.6250</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">1.575</td>
+<td style="text-align: right;">0.9589</td>
+<td style="text-align: right;">0.0448</td>
+</tr>
+<tr>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">1.916</td>
+<td style="text-align: right;">0.9788</td>
+<td style="text-align: right;">0.0119</td>
+</tr>
+<tr>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">2.254</td>
+<td style="text-align: right;">0.9891</td>
+<td style="text-align: right;">0.00315</td>
+</tr>
+</tbody>
+</table>
+<p>첫 번째 사례는 학습 초기에 5를 출력하지만 200회 업데이트 후 약
+2.065를 출력한다. 두 번째 사례에서는 6에서 약 3.065로 바뀐다. 새로운 값
+100과 20이 들어와도 query가 +1이면 20에 더 큰 가중치를 준다. 값 자체를
+외운 것이 아니라 key를 선택하는 규칙을 학습했다.</p>
+<p>이 완전 분리된 단순 문제는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>→</mo><mi>+</mi><mi>∞</mi></mrow><annotation encoding="application/x-tex">\alpha\to+\infty</annotation></semantics></math>에서
+손실이 0에 접근하므로 유한한 값에서 0을 달성하지 않는다. 실제 모델에서는
+충돌하는 자료, 정규화, 다른 파라미터와의 상호작용 등을 함께
+고려한다.</p>
+<h3 id="전체-모델에서는-무엇이-학습되는가">14.3 전체 모델에서는 무엇이
+학습되는가</h3>
+<p>위 예제의 한 계수를 일반 행렬로 확장하면 제5절의 구조가 된다.</p>
+<table>
+<thead>
+<tr>
+<th>객체</th>
+<th>학습 가능한 고정 파라미터인가?</th>
+<th>새 입력마다 달라지는가?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Conv 커널
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math></td>
+<td>예</td>
+<td>아니오</td>
+</tr>
+<tr>
+<td>Conv 행렬
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo stretchy="false" form="prefix">(</mo><mi>w</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">C(w)</annotation></semantics></math></td>
+<td>커널로 결정</td>
+<td>같은 배열 크기·경계에서는 아니오</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mi>Q</mi></msub><mo>,</mo><msub><mi>W</mi><mi>K</mi></msub></mrow><annotation encoding="application/x-tex">W_Q,W_K</annotation></semantics></math></td>
+<td>예</td>
+<td>아니오</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>W</mi><mi>V</mi></msub><annotation encoding="application/x-tex">W_V</annotation></semantics></math>
+및
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>W</mi><mi>O</mi></msub><annotation encoding="application/x-tex">W_O</annotation></semantics></math></td>
+<td>예</td>
+<td>아니오</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>,</mo><mi>K</mi><mo>,</mo><mi>V</mi></mrow><annotation encoding="application/x-tex">Q,K,V</annotation></semantics></math></td>
+<td>아니오: 중간 계산 결과</td>
+<td>예</td>
+</tr>
+<tr>
+<td>Attention 행렬
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">A(X)</annotation></semantics></math></td>
+<td>아니오: 중간 계산 결과</td>
+<td>예</td>
+</tr>
+</tbody>
+</table>
+<p>일반 self-attention에서는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mi>Q</mi></msub><mo>,</mo><msub><mi>W</mi><mi>K</mi></msub></mrow><annotation encoding="application/x-tex">W_Q,W_K</annotation></semantics></math>가
+함께 관계 평가의 쌍선형형식
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><msub><mi>W</mi><mi>Q</mi></msub><msubsup><mi>W</mi><mi>K</mi><mi mathvariant="sans-serif">𝖳</mi></msubsup></mrow><annotation encoding="application/x-tex">M=W_QW_K^{\mathsf T}</annotation></semantics></math>를
+학습하고,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>W</mi><mi>V</mi></msub><annotation encoding="application/x-tex">W_V</annotation></semantics></math>는
+어떤 정보를 전달할지를 학습한다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>에
+같은 값을 주는 서로 다른 인수분해가 존재하므로 개별 Query/Key 좌표에
+항상 유일한 의미를 부여할 수 있는 것은 아니다. Attention 행렬 자체를
+입력마다 따로 파라미터로 저장하거나 정답 Attention 행렬을 직접 주는 것이
+일반적인 학습 방식은 아니다. 예를 들어 언어 모델은 다음 토큰의 예측
+손실을 줄이는 방향으로 이 파라미터들을 조정한다.</p>
+<p><strong>Convolution은 위치마다 반복 적용할 연산을 학습하고,
+Attention은 입력에 따라 어떤 혼합 연산자를 만들 것인지를
+학습한다.</strong> 학습이 끝나면 모두 파라미터는 고정되지만 Attention의
+혼합 행렬은 계속 달라진다.</p>
+<h2
+id="실제-손글씨-이미지로-여덟-개의-convolution-필터를-동시에-학습하기">15.
+실제 손글씨 이미지로 여덟 개의 convolution 필터를 동시에 학습하기</h2>
+<p>14절에서는 창마다 원하는 출력을 알려 주었다. 실제 이미지 분류에서는
+각 필터가 무엇을 검출해야 하는지 알려 주지 않는다. 이미지 전체의 정답만
+준다. 그렇다면 서로 다른 필터는 어떻게 학습되는가?</p>
+<h3 id="자료와-모델">15.1 자료와 모델</h3>
+<p>scikit-learn에 포함된 손글씨 숫자 자료(load_digits)는 실제 손글씨를
+8×8 밝기 배열로 표현한 1,797개 이미지다. 픽셀을 16으로 나누어 [0,1]
+범위로 맞추고, 숫자별 비율을 유지하며 학습 1,347개와 시험 450개로
+분리했다. 시험 자료는 가중치 갱신에 사용하지 않는다. 이 실습은 교육용
+소형 CNN이며 대규모 영상 모델의 성능을 주장하는 실험은 아니다.</p>
+<p>한 이미지에서 3×3 창을 추출한다. stride 1, padding 없는 경우
+6×6=36개의 창이다. 각 창을 길이 9인 행벡터로 펼쳐 세로로 쌓는다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo>∈</mo><msup><mi mathvariant="double-struck">ℝ</mi><mrow><mn>36</mn><mo>×</mo><mn>9</mn></mrow></msup><mo>,</mo><mspace width="1.0em"></mspace><mi>K</mi><mo>=</mo><mo stretchy="false" form="prefix">[</mo><msub><mi>k</mi><mn>1</mn></msub><mo stretchy="false" form="prefix">|</mo><mi>⋯</mi><mo stretchy="false" form="prefix">|</mo><msub><mi>k</mi><mn>8</mn></msub><mo stretchy="false" form="postfix">]</mo><mo>∈</mo><msup><mi mathvariant="double-struck">ℝ</mi><mrow><mn>9</mn><mo>×</mo><mn>8</mn></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">P(X)\in\mathbb R^{36\times9},\quad K=[k_1|\cdots|k_8]\in\mathbb R^{9\times8}.</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>의
+여덟 열은 각각 서로 다른 3×3 필터다. 한 번의 행렬곱으로 모든 창에 모든
+필터를 적용한다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>=</mo><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mi>K</mi><mo>+</mo><mn mathvariant="bold">𝟏</mn><msup><mi>b</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mo>,</mo><mspace width="2.0em"></mspace><mi>H</mi><mo>=</mo><mrow><mi mathvariant="normal">ReLU</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>Z</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">Z=P(X)K+\mathbf1 b^{\mathsf T},\qquad H=\operatorname{ReLU}(Z).</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>는
+36×8이며, 각 열을 6×6으로 되돌리면 하나의 특징 맵이다. 이를 길이 288로
+펼쳐 분류기의 입력으로 사용한다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><msub><mrow><mi mathvariant="normal">vec</mi><mo>&#8289;</mo></mrow><mrow><mi>r</mi><mi>o</mi><mi>w</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>H</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><mi>p</mi><mo>=</mo><mrow><mi mathvariant="normal">softmax</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msup><mi>h</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>W</mi><mo>+</mo><msup><mi>c</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><mi>W</mi><mo>∈</mo><msup><mi mathvariant="double-struck">ℝ</mi><mrow><mn>288</mn><mo>×</mo><mn>10</mn></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">h=\operatorname{vec}_{row}(H),\qquad p=\operatorname{softmax}(h^{\mathsf T}W+c^{\mathsf T}),\qquad W\in\mathbb R^{288\times10}.</annotation></semantics></math></p>
+<p>여기서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>,</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">h,c</annotation></semantics></math>는
+열벡터이고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>는
+행벡터다. 정답
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>에
+해당하는 확률에 대해 교차 엔트로피
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><msub><mi>p</mi><mi>y</mi></msub></mrow><annotation encoding="application/x-tex">-\log p_y</annotation></semantics></math>를
+최소화한다. 필터 72개 계수와 bias 8개, 분류기 2,880개 계수와 bias 10개,
+총 2,970개 파라미터를 학습한다. 숫자별 필터 정답이나 경계 검출 정답은
+없다.</p>
+<h3 id="각-필터에-학습-신호가-어떻게-전달되는가">15.2 각 필터에 학습
+신호가 어떻게 전달되는가</h3>
+<p>정답의 one-hot 행벡터를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>e</mi><mi>y</mi></msub><annotation encoding="application/x-tex">e_y</annotation></semantics></math>라
+하자. logit의 cotangent는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>=</mo><mi>p</mi><mo>−</mo><msub><mi>e</mi><mi>y</mi></msub></mrow><annotation encoding="application/x-tex">g=p-e_y</annotation></semantics></math>이다.
+분류기에서 특징 맵으로 수반을 적용하고 ReLU가 켜진 좌표를 남긴다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mover><mi>h</mi><mo accent="true">‾</mo></mover><mi mathvariant="sans-serif">𝖳</mi></msup><mo>=</mo><mi>g</mi><msup><mi>W</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mo>,</mo><mspace width="2.0em"></mspace><mover><mi>Z</mi><mo accent="true">‾</mo></mover><mo>=</mo><msub><mrow><mi mathvariant="normal">reshape</mi><mo>&#8289;</mo></mrow><mrow><mn>36</mn><mo>,</mo><mn>8</mn></mrow></msub><mo stretchy="false" form="prefix">(</mo><mover><mi>h</mi><mo accent="true">‾</mo></mover><mo stretchy="false" form="postfix">)</mo><mo>⊙</mo><msub><mn mathvariant="bold">𝟏</mn><mrow><mi>Z</mi><mo>&gt;</mo><mn>0</mn></mrow></msub><mo>,</mo><mspace width="2.0em"></mspace><mover><mi>K</mi><mo accent="true">‾</mo></mover><mo>=</mo><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><msup><mo stretchy="false" form="postfix">)</mo><mi mathvariant="sans-serif">𝖳</mi></msup><mover><mi>Z</mi><mo accent="true">‾</mo></mover><mi>.</mi></mrow><annotation encoding="application/x-tex">\bar h^{\mathsf T}=gW^{\mathsf T},\qquad
+\bar Z=\operatorname{reshape}_{36,8}(\bar h)\odot\mathbf1_{Z&gt;0},
+\qquad \bar K=P(X)^{\mathsf T}\bar Z.</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>번째
+필터에 대한 갱신 방향은</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>k</mi><mo accent="true">‾</mo></mover><mi>j</mi></msub><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mn>36</mn></munderover><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><msubsup><mo stretchy="false" form="postfix">)</mo><mrow><mi>i</mi><mo>,</mo><mo>:</mo></mrow><mi mathvariant="sans-serif">𝖳</mi></msubsup><msub><mover><mi>Z</mi><mo accent="true">‾</mo></mover><mrow><mi>i</mi><mi>j</mi></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">\bar k_j=\sum_{i=1}^{36}P(X)_{i,:}^{\mathsf T}\bar Z_{ij}.</annotation></semantics></math></p>
+<p>같은 필터가 모든 위치에 사용되었으므로, 모든 창의 오차 기여가 같은
+9개 계수로 돌아온다. 서로 다른 필터에는 서로 다른
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>Z</mi><mo accent="true">‾</mo></mover><annotation encoding="application/x-tex">\bar Z</annotation></semantics></math>
+열이 전달된다. 미니배치 안의 이미지별 기여를 평균하여 경사하강법으로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>를
+갱신한다. 이것이 여러 필터가 하나의 분류 목표를 위해 서로 다른 방향으로
+학습되는 과정이다. 다만 서로 직교하거나 서로 다른 특징을 맡도록
+강제하지는 않는다. 유사하거나 거의 활성화되지 않는 필터도 생길 수
+있다.</p>
+<h3 id="무작위-초기값에서-학습된-필터까지">15.3 무작위 초기값에서 학습된
+필터까지</h3>
+<figure>
+<img src="../assets/notes/conv-image-demo/kernels.svg"
+alt="여덟 필터의 학습 과정: 0, 1, 5, 15, 30 epoch" />
+<figcaption aria-hidden="true">여덟 필터의 학습 과정: 0, 1, 5, 15, 30
+epoch</figcaption>
+</figure>
+<p>각 열이 동일한 필터의 시간에 따른 변화다. 빨강은 양의 계수, 파랑은
+음의 계수, 색이 옅을수록 0에 가깝다. 모든 시점에 동일한 색 척도를
+사용했으므로 색의 변화는 실제 계수 변화다. 첫 행은 무작위 초기값이고
+이후 행은 실제 SGD 업데이트를 수행한 뒤의 값이다. 밝기 배열과 내적할 때
+양·음의 계수의 배치가 어떤 국소 형태에 반응할지 결정한다.</p>
+<h3 id="같은-시험-이미지를-여덟-개-필터로-읽어-보기">15.4 같은 시험
+이미지를 여덟 개 필터로 읽어 보기</h3>
+<figure>
+<img src="../assets/notes/conv-image-demo/features.svg"
+alt="시험 이미지 8과 학습 전후의 특징 맵" />
+<figcaption aria-hidden="true">시험 이미지 8과 학습 전후의 특징
+맵</figcaption>
+</figure>
+<p>첫 번째로 등장하는 시험 세트의 숫자 8을 골랐다(예측 결과로 선별하지
+않았다). 가운데 행은 학습 전 특징 맵, 마지막 행은 학습 후 특징 맵이다.
+밝은 부분은 ReLU 이후 큰 양의 응답, 어두운 부분은 작은 응답이다. 학습
+전후 모두 공통 척도를 사용했다.</p>
+<p>같은 8×8 이미지에서 서로 다른 6×6 배열 여덟 개가 만들어진다. 필터마다
+활성화가 집중되는 위치와 강도가 다르다. 이후 분류기는 이 288개 값을
+조합한다. 필터 하나가 숫자 8 전체를 인식한다는 의미도, 하나의 색
+패턴만으로 필터의 의미가 확정된다는 의미도 아니다. 이 이미지의 최종
+예측은 8이었다.</p>
+<h3 id="얼마나-학습되었는가">15.5 얼마나 학습되었는가</h3>
+<figure>
+<img src="../assets/notes/conv-image-demo/learning.svg"
+alt="실제 학습 손실과 정확도" />
+<figcaption aria-hidden="true">실제 학습 손실과 정확도</figcaption>
+</figure>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">epoch</th>
+<th style="text-align: right;">학습 손실</th>
+<th style="text-align: right;">시험 손실</th>
+<th style="text-align: right;">학습 정확도</th>
+<th style="text-align: right;">시험 정확도</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2.5695</td>
+<td style="text-align: right;">2.5577</td>
+<td style="text-align: right;">4.83%</td>
+<td style="text-align: right;">5.11%</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1.2320</td>
+<td style="text-align: right;">1.2480</td>
+<td style="text-align: right;">81.59%</td>
+<td style="text-align: right;">79.56%</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0.3050</td>
+<td style="text-align: right;">0.3217</td>
+<td style="text-align: right;">92.50%</td>
+<td style="text-align: right;">91.78%</td>
+</tr>
+<tr>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">0.1417</td>
+<td style="text-align: right;">0.1783</td>
+<td style="text-align: right;">96.21%</td>
+<td style="text-align: right;">95.33%</td>
+</tr>
+<tr>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">0.0872</td>
+<td style="text-align: right;">0.1414</td>
+<td style="text-align: right;">97.70%</td>
+<td style="text-align: right;">96.00%</td>
+</tr>
+</tbody>
+</table>
+<p>30 epoch를 미리 정해 학습한 결과다. 학습률 0.08, epoch마다 무작위
+순서로 22개 미니배치를 사용했다(약 61개 이미지씩). 초기값과 분할에 seed
+42를 사용했다. 시험 곡선은 관찰용이며 하이퍼파라미터 선택용 검증
+세트와는 구별해야 한다.</p>
+<p><span>전체 재현 코드</span>는 데이터 로딩 외에 신경망 프레임워크를
+사용하지 않는다. NumPy의 창 추출·행렬곱·ReLU·softmax와 위 수반 공식으로
+학습한다. 실행: python notes/conv-image-demo/train.py (numpy,
+matplotlib, scikit-learn 필요). 그림도 코드에서 다시 생성된다.</p>
+<p><strong>기억할 것:</strong> 여덟 개 필터란 동일한 공간에 적용하는
+여덟 개 선형범함수다. 학습은 최종 분류 손실을 줄이도록 이 범함수들을
+동시에 조정하는 과정이다. 창 추출은 고정 선형사상이고, 필터의 행렬곱은
+쌍선형이며, ReLU와 softmax가 전체를 비선형으로 만든다. 미분은 여전히
+선형사상이고 학습은 그 수반을 적용해 파라미터를 갱신하는 것이다.</p>
+</body>
+</html>
