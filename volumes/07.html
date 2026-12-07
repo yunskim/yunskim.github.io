@@ -1,0 +1,1645 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ko" xml:lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>제7편 연산자와 경계조건에서 특수함수를 발견하다</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" data-external="1" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400..700&amp;family=Noto+Serif+KR:wght@400..700&amp;display=swap">
+  <style>
+    /* Adapt the Tufte CSS layout to Pandoc's flat book markup. */
+    html {
+      --book-serif: "Noto Serif KR", "Noto Serif CJK KR", serif;
+      --book-sans: "Noto Sans KR", "Noto Sans CJK KR", sans-serif;
+      --reading-width: 42rem;
+      color: #111;
+      background: #fffff8;
+      color-scheme: light;
+      font-family: var(--book-serif);
+    }
+
+    body {
+      box-sizing: border-box;
+      max-width: 88rem;
+      padding: 3rem clamp(1.25rem, 10vw, 9rem) 5rem;
+      font-size: 1.0625rem;
+      line-height: 1.75;
+      word-break: keep-all;
+    }
+
+    body > :is(header, nav, p, ul, ol, dl, blockquote, pre, hr, h1, h2, h3, h4, h5, h6) {
+      max-width: var(--reading-width);
+    }
+
+    h1, h2, h3, h4, h5 {
+      font-family: var(--book-serif);
+    }
+
+    h6, table, figcaption {
+      font-family: var(--book-sans);
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      line-height: 1.35;
+    }
+
+    h1 {
+      font-weight: 400;
+      margin-top: 4rem;
+      margin-bottom: 1.5rem;
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      font-style: italic;
+      font-weight: 400;
+      margin-top: 2.1rem;
+      margin-bottom: 1.4rem;
+    }
+
+    h3 {
+      font-size: 1.7rem;
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1;
+      margin-top: 2rem;
+      margin-bottom: 1.4rem;
+    }
+
+    #title-block-header {
+      margin-bottom: 3.5rem;
+      text-align: left;
+    }
+
+    #title-block-header h1 {
+      margin: 0;
+      font-size: clamp(2.3rem, 5vw, 3.7rem);
+      font-weight: 400;
+      letter-spacing: -0.035em;
+    }
+
+    a:any-link {
+      color: inherit;
+      font-style: italic;
+      text-decoration-line: underline;
+      text-decoration-skip-ink: auto;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.18em;
+    }
+
+    a:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 0.15em;
+    }
+
+    body > hr {
+      width: min(100%, var(--reading-width));
+      margin: 1em 0;
+      border: 0;
+      border-top: 1px solid #ccc;
+    }
+
+    body > table {
+      max-width: 100%;
+      font-size: 0.9em;
+      line-height: 1.5;
+    }
+
+    body > figure {
+      max-width: var(--reading-width);
+      margin: 1.6rem 0;
+    }
+
+    figcaption {
+      margin-top: 0.6rem;
+      color: #555;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+
+    .fullwidth > figure {
+      max-width: 62rem;
+      margin: 1.6rem 0;
+    }
+
+    .fullwidth img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .margin-toggle {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+    }
+
+    .margin-toggle + label {
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 0.15em;
+    }
+
+    .margin-toggle:focus-visible + label {
+      outline: 2px solid currentColor;
+      outline-offset: 0.15em;
+    }
+
+    .sidenote-number,
+    .sidenote > sup {
+      font-size: 0.75em;
+      vertical-align: super;
+      line-height: 0;
+    }
+
+    .sidenote,
+    .marginnote {
+      display: none;
+      color: #555;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+
+    .margin-toggle:checked + label + :is(.sidenote, .marginnote) {
+      display: block;
+      margin: 0.5rem 0;
+    }
+
+    @media screen and (min-width: 68rem) {
+      p:has(> .margin-toggle) {
+        position: relative;
+      }
+
+      p > :is(.sidenote, .marginnote),
+      p > .margin-toggle:checked + label + :is(.sidenote, .marginnote) {
+        display: block;
+        position: absolute;
+        top: 0;
+        left: calc(100% + 1.75rem);
+        width: min(14rem, calc(80vw - 44rem));
+        margin: 0;
+      }
+
+      .margin-toggle,
+      .margin-toggle + label:not(.sidenote-number) {
+        display: none;
+      }
+
+      .margin-toggle + .sidenote-number {
+        cursor: auto;
+        text-decoration: none;
+      }
+    }
+
+    p:has(> math[display="block"]) {
+      overflow-x: auto;
+    }
+
+    @media screen and (min-width: 68rem) {
+      body > figure:has(> figcaption) {
+        display: grid;
+        grid-template-columns: minmax(0, var(--reading-width)) minmax(8rem, 14rem);
+        gap: 1.75rem;
+        max-width: 57.75rem;
+        align-items: start;
+      }
+
+      body > figure > figcaption {
+        margin-top: 0.2rem;
+      }
+    }
+
+    @media screen and (max-width: 48rem) {
+      body {
+        padding: 1.6rem 1.25rem 3rem;
+        font-size: 1rem;
+      }
+    }
+
+    @media print {
+      html {
+        background: #fff;
+      }
+
+      body {
+        max-width: none;
+        padding: 0;
+      }
+
+      body > :is(header, nav, p, ul, ol, dl, blockquote, pre, hr, figure, h1, h2, h3, h4, h5, h6) {
+        max-width: none;
+      }
+
+      .margin-toggle,
+      .margin-toggle + label {
+        display: none;
+      }
+
+      .sidenote,
+      .marginnote {
+        display: block;
+      }
+
+      body > figure,
+      .fullwidth > figure {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">제7편 연산자와 경계조건에서 특수함수를 발견하다</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#제7편-연산자와-경계조건에서-특수함수를-발견하다"
+id="toc-제7편-연산자와-경계조건에서-특수함수를-발견하다">제7편 연산자와
+경계조건에서 특수함수를 발견하다</a>
+<ul>
+<li><a href="#제17부-특수함수와-연산자의-구조"
+id="toc-제17부-특수함수와-연산자의-구조">제17부 특수함수와 연산자의
+구조</a>
+<ul>
+<li><a
+href="#장-감마베타오차함수-다시-보기-gamma-beta-and-error-functions"
+id="toc-장-감마베타오차함수-다시-보기-gamma-beta-and-error-functions">133장
+감마·베타·오차함수 다시 보기 (Gamma, Beta and Error Functions)</a></li>
+<li><a
+href="#장-경계값문제와-스펙트럼-boundary-value-problems-and-spectrum"
+id="toc-장-경계값문제와-스펙트럼-boundary-value-problems-and-spectrum">134장
+경계값문제와 스펙트럼 (Boundary Value Problems and Spectrum)</a></li>
+<li><a href="#장-sturmliouville-이론-sturmliouville-theory"
+id="toc-장-sturmliouville-이론-sturmliouville-theory">135장
+Sturm–Liouville 이론 (Sturm–Liouville Theory)</a></li>
+<li><a href="#장-직교다항식의-구성-orthogonal-polynomials"
+id="toc-장-직교다항식의-구성-orthogonal-polynomials">136장 직교다항식의
+구성 (Orthogonal Polynomials)</a></li>
+<li><a href="#장-르장드르-다항식-legendre-polynomials"
+id="toc-장-르장드르-다항식-legendre-polynomials">137장 르장드르 다항식
+(Legendre Polynomials)</a></li>
+<li><a
+href="#장-에르미트라게르-다항식과-가중치-hermite-and-laguerre-polynomials"
+id="toc-장-에르미트라게르-다항식과-가중치-hermite-and-laguerre-polynomials">138장
+에르미트·라게르 다항식과 가중치 (Hermite and Laguerre
+Polynomials)</a></li>
+<li><a
+href="#장-베셀함수와-원통-대칭-bessel-functions-and-cylindrical-symmetry"
+id="toc-장-베셀함수와-원통-대칭-bessel-functions-and-cylindrical-symmetry">139장
+베셀함수와 원통 대칭 (Bessel Functions and Cylindrical
+Symmetry)</a></li>
+<li><a href="#장-초기하함수와-공통-구조-hypergeometric-functions"
+id="toc-장-초기하함수와-공통-구조-hypergeometric-functions">140장
+초기하함수와 공통 구조 (Hypergeometric Functions)</a></li>
+<li><a
+href="#a장-특수함수의-응용-special-functions-and-probability-distributions-확률분포족"
+id="toc-a장-특수함수의-응용-special-functions-and-probability-distributions-확률분포족">140A장
+특수함수의 응용 (Special Functions and Probability Distributions) —
+확률분포족</a></li>
+</ul></li>
+</ul></li>
+</ul>
+</nav>
+<p><a href="../volumes/06.html">이전 편</a> · <a
+href="../index.html">전체 목차</a> · <a href="../volumes/08.html">다음
+편</a></p>
+<h1 id="제7편-연산자와-경계조건에서-특수함수를-발견하다">제7편 연산자와
+경계조건에서 특수함수를 발견하다</h1>
+<h2 id="제17부-특수함수와-연산자의-구조">제17부 특수함수와 연산자의
+구조</h2>
+<p><strong>핵심 질문:</strong> 특수함수는 어떤 문제의 해이기 때문에 그
+성질을 갖는가?</p>
+<p>양끝이 고정된 줄의 진동을 기록했을 때 몇 개의 기본 모드로 설명하고
+싶다. 줄의 끝에서 움직임이 0이어야 한다는 조건과, 가능한 진동의 모양을
+정하는 미분방정식을 함께 만족해야 한다. 정의나 공식이 길어 보이는
+특수함수도 어떤 조건 아래 필요한 모양인지를 먼저 보면 쓸 곳이
+보인다.</p>
+<p><a href="#xref-138">138장</a>에서는 <strong>에르미트 다항식에 가우스
+인자를 곱한 에르미트 함수</strong>를 따로 다룹니다. 이 함수계의 푸리에
+관계를 통해 가우스 함수, 직교전개, 변환의 고유함수가 다시 만납니다. <a
+href="https://dlmf.nist.gov/18.17?utm_source=chatgpt.com">dlmf.nist.gov</a></p>
+<p>특수함수의 이름을 나열하기 전에 연산자·경계조건·직교성을 제시한다.
+가우스 함수와 Hermite 함수를 푸리에 변환에서 다시 만난다.</p>
+<h3
+id="장-감마베타오차함수-다시-보기-gamma-beta-and-error-functions">133장
+감마·베타·오차함수 다시 보기 (Gamma, Beta and Error Functions)</h3>
+<p><a id="xref-133"></a></p>
+<p><a id="133장-감마베타오차함수-다시-보기"></a></p>
+<p><strong>핵심 질문:</strong> 계승을 연속적인 수로 확장하는 함수는 왜
+재귀식만으로 유일하게 정해지지 않으며, 어떤 추가 조건을 선택해야
+감마함수와 베타·오차함수의 계산을 신뢰할 수 있는가?</p>
+<p><a href="04.html#xref-80">80장</a>에서 감마와 베타는 정규화 적분으로
+처음 나왔다. 이후 <a href="05.html#xref-87">87장</a>에서 복소수로
+넓혔고, 확률분포의 누적확률에서도 계속 쓰인다. 계산 도구로 쓰던 이
+함수들이 어디서 정의되고, 왜 하나로 정해지는지 정리해 두어야 특수함수
+표를 믿고 쓸 수 있다. 이 장은 감마의 유리형 연속과 극점, 로그볼록성으로
+감마를 유일하게 정하는 Bohr–Mollerup 정리, 가우스 누적적분인 오차함수를
+다룬다.</p>
+<p><strong>재귀식만 정하면 충분할까?</strong> 양의 실수에서 감마함수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Γ</mi><annotation encoding="application/x-tex">\Gamma</annotation></semantics></math>는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Γ</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>x</mi><mi mathvariant="normal">Γ</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\Gamma(x+1)=x\Gamma(x)</annotation></semantics></math>이고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Γ</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\Gamma(1)=1</annotation></semantics></math>이다.
+그러나 다음 함수도 같은 두 조건을 만족한다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi mathvariant="normal">Γ</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mrow><mi mathvariant="normal">exp</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">{</mo><mi>ε</mi><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>π</mi><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mspace width="2.0em"></mspace><mi>ε</mi><mo>=</mo><mn>0.1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">G(x)=\Gamma(x)\exp\{\varepsilon\sin(2\pi x)\},\qquad \varepsilon=0.1.</annotation></semantics></math></p>
+<p>사인 항의 주기가 1이므로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>x</mi><mi>G</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">G(x+1)=xG(x)</annotation></semantics></math>이고,
+양의 정수에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi mathvariant="normal">Γ</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>!</mi></mrow><annotation encoding="application/x-tex">G(n)=\Gamma(n)=(n-1)!</annotation></semantics></math>이다.
+반면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">x=1/4</annotation></semantics></math>에서는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mi>/</mi><mn>4</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>e</mi><mn>0.1</mn></msup><mi mathvariant="normal">Γ</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mi>/</mi><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">G(1/4)=e^{0.1}\Gamma(1/4)</annotation></semantics></math>로
+약 10.52% 다르다. 정수에서 아무리 많이 검산해도 두 함수를 구별하지
+못한다.</p>
+<p>따라서 재귀식과 정수에서의 값만으로는 원하는 확장이 정해지지 않는다.
+Bohr–Mollerup 정리가 요구하는 양의 함수의 로그볼록성은 이 자유도를
+없애는 추가 조건이다. 정규화와 재귀식에 더해 이 조건까지 만족하는 함수가
+감마함수임을 다음 절에서 확인한다. 이는 함수의 값을 계산하기 전에 어떤
+구조가 보존되어야 하는지 먼저 정하는 문제다.</p>
+<h4
+id="실수-감마베타-적분과-재귀관계-회수-beta-integral-real-numbers">133.1
+실수 감마·베타 적분과 재귀관계 회수 (beta integral; real numbers)</h4>
+<p><a id="1331-실수-감마베타-적분과-재귀관계-회수"></a></p>
+<h4
+id="감마함수의-유리형-연속과-비양의-정수의-극점-gamma-function-meromorphic-integers">133.2
+감마함수의 유리형 연속과 비양의 정수의 극점 (gamma function;
+meromorphic; integers)</h4>
+<p><a id="1332-감마함수의-유리형-연속과-비양의-정수의-극점"></a></p>
+<h4 id="로그볼록성과-bohrmollerup-유일성.-convexity">133.3 로그볼록성과
+Bohr–Mollerup 유일성. (convexity)</h4>
+<p><a id="xref-133-3"></a></p>
+<p><a id="1333-로그볼록성과-bohrmollerup-유일성"></a></p>
+<p>로그볼록성은 <a href="04.html#xref-80-7">80.7절</a>에서 형상 모수
+score의 분산
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi mathvariant="normal">Γ</mi><msup><mo stretchy="false" form="postfix">)</mo><mo>″</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>α</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">Var</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">(\log\Gamma)&#39;&#39;(\alpha)=\operatorname{Var}(\log T)&gt;0</annotation></semantics></math>으로
+이미 얻었다.</p>
+<h4 id="오차함수와-가우스-누적적분">133.4 오차함수와 가우스
+누적적분</h4>
+<h4 id="score의-기울기와-스털링-근사.-gradient-approximation">133.5
+score의 기울기와 스털링 근사. (gradient; approximation)</h4>
+<p><a id="xref-133-5"></a></p>
+<p><a id="1335-score의-기울기와-스털링-근사"></a></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>!</mi><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><msup><mi>t</mi><mi>n</mi></msup><msup><mi>e</mi><mrow><mi>−</mi><mi>t</mi></mrow></msup><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">n!=\int_0^\infty t^ne^{-t}dt</annotation></semantics></math>에서
+로그의 미분
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>/</mi><mi>t</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n/t-1</annotation></semantics></math>로
+봉우리
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">t=n</annotation></semantics></math>을
+찾고, 두 번째 미분
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">-1/n</annotation></semantics></math>으로
+폭
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mi>n</mi></msqrt><annotation encoding="application/x-tex">\sqrt n</annotation></semantics></math>을
+읽는다. 로그를 이차 근사해 가우스 적분을 계산하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>!</mi><mo>∼</mo><msqrt><mrow><mn>2</mn><mi>π</mi><mi>n</mi></mrow></msqrt><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mi>/</mi><mi>e</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">n!\sim\sqrt{2\pi n}(n/e)^n</annotation></semantics></math>이다.
+<a href="04.html#xref-80">80장</a>의 전체 면적을 봉우리의 높이와 폭으로
+근사하는 질문으로 회수한다. <span>유도와 수치 비교</span></p>
+<h4 id="선택-심화-감마-적분에-선형대수를-적용하기.-gamma-integral">133.6
+선택 심화 — 감마 적분에 선형대수를 적용하기. (gamma integral)</h4>
+<p><a id="xref-133-6"></a></p>
+<p><a id="1336-선택-심화--감마-적분에-선형대수를-적용하기"></a></p>
+<p>대칭 양의 정부호
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>를
+대각화하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><msup><mi>t</mi><mrow><mi>α</mi><mo>−</mo><mn>1</mn></mrow></msup><msup><mi>e</mi><mrow><mi>−</mi><mi>t</mi><mi>A</mi></mrow></msup><mi>d</mi><mi>t</mi><mo>=</mo><mi mathvariant="normal">Γ</mi><mo stretchy="false" form="prefix">(</mo><mi>α</mi><mo stretchy="false" form="postfix">)</mo><msup><mi>A</mi><mrow><mi>−</mi><mi>α</mi></mrow></msup></mrow><annotation encoding="application/x-tex">\int_0^\infty t^{\alpha-1}e^{-tA}dt=\Gamma(\alpha)A^{-\alpha}</annotation></semantics></math>(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\alpha&gt;0</annotation></semantics></math>)다.
+고유방향별 스칼라 감마 적분으로 직접 보이고,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\alpha=1</annotation></semantics></math>에서
+역행렬,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\alpha=1/2</annotation></semantics></math>에서
+역제곱근을 얻는다. 스칼라 모수를 가진 다변량 감마함수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">Γ</mi><mi>m</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\Gamma_m(a)</annotation></semantics></math>와
+행렬을 입력받는 행렬함수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Γ</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\Gamma(A)</annotation></semantics></math>는
+구별한다. <span>노트 14–15절</span></p>
+<p><strong>선행:</strong> <a href="04.html#xref-80">80장</a> 실수
+감마·베타, <a href="05.html#xref-87">87</a>–<a
+href="05.html#xref-88">88장</a> 복소 연속·특이점, <a
+href="06.html#xref-122">122장</a> 가우스. <a
+href="#xref-133-5">133.5절</a>은 Taylor 전개, <a
+href="#xref-133-6">133.6절</a>은 <a href="02.html#xref-41">41장</a> 직교
+대각화와 <a href="04.html#xref-81">81장</a> 행렬지수를 쓴다.</p>
+<p><strong>다시 만나는 곳:</strong> <a href="#xref-140">140장</a>
+특수함수의 공통 표현</p>
+<h3
+id="장-경계값문제와-스펙트럼-boundary-value-problems-and-spectrum">134장
+경계값문제와 스펙트럼 (Boundary Value Problems and Spectrum)</h3>
+<p><a id="xref-134"></a></p>
+<p><a id="134장-경계값문제와-스펙트럼"></a></p>
+<p><strong>핵심 질문:</strong> 같은 미분식도 경계조건이 바뀌면 왜 다른
+고유함수를 가지는가?</p>
+<p>기타 줄은 양 끝이 고정되어 있어서 특정한 음만 낸다. 같은
+미분방정식이라도 시작 상태만 주는 초기값문제와 양 끝의 조건을 주는
+경계값문제는 해의 구조가 전혀 다르다. 경계조건이 연산자의 정의역을
+정하고, 그에 따라 허용되는 고유함수와 고유값이 바뀐다. 이 장은
+부분적분에서 나오는 경계항으로 연산자의 대칭성을 판정하고, 이산
+스펙트럼과 연속 스펙트럼을 구분한다.</p>
+<p><strong>공식을 못 구해도 모드의 성질은 알 수 있어야 했다.</strong>
+균일한 줄이나 막대에서는 사인·코사인으로 모드를 구할 수 있다. 그러나
+밀도·두께·열전도율이 위치마다 달라지면 같은 공식을 그대로 쓸 수 없다.
+슈투름은 1836년 열전도와 진동을 다룬 논문에서, 이런 경우에는
+미분방정식을 푸는 일과 허용되는 매개변수 값을 찾는 일부터 어려워지며,
+재료의 성질이 바뀌면 그 값들이 어떻게 움직이는지도 알아야 한다고 문제를
+제기했다. 따라서 <strong>해를 익숙한 함수로 쓰는 것과, 해들의
+존재·영점·직교성·고유값의 배열을 아는 것은 다른 문제</strong>다. 이 책의
+간단한 예에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><msup><mi>f</mi><mo>″</mo></msup></mrow><annotation encoding="application/x-tex">-f&#39;&#39;</annotation></semantics></math>에
+양끝 고정 조건을 주면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mi>π</mi><mi>x</mi><mi>/</mi><mi>L</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\sin(n\pi x/L)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n\ge1</annotation></semantics></math>이
+허용되지만, 양끝 기울기를 0으로 주면 상수 모드도 남는다. 경계조건과
+부분적분의 경계항을 함께 보면 이런 차이가 개별 공식의 우연이 아님을 알
+수 있다. 그 구조를 계수가 달라지는 경우에도 추적하는 것이 <a
+href="#xref-135">135장</a>의 Sturm–Liouville 이론으로 나아갈 이유다. <a
+href="https://www.numdam.org/item/JMPA_1836_1_1__373_0.pdf">슈투름
+원전(1836), 서론의 문제 제기</a></p>
+<h4
+id="초기값문제와-경계값문제-boundary-value-problem-initial-value">134.1
+초기값문제와 경계값문제 (boundary value problem; initial value)</h4>
+<p><a id="1341-초기값문제와-경계값문제"></a></p>
+<h4 id="연산자의-정의역과-경계조건-domain">134.2 연산자의 정의역과
+경계조건 (domain)</h4>
+<p><a id="1342-연산자의-정의역과-경계조건"></a></p>
+<h4
+id="부분적분에서-나오는-대칭성과-자기수반성-self-adjoint-integration-by-parts">134.3
+부분적분에서 나오는 대칭성과 자기수반성 (self-adjoint; integration by
+parts)</h4>
+<p><a id="1343-부분적분에서-나오는-대칭성과-자기수반성"></a></p>
+<h4 id="이산연속-스펙트럼의-구분-spectrum">134.4 이산·연속 스펙트럼의
+구분 (spectrum)</h4>
+<p><a id="1344-이산연속-스펙트럼의-구분"></a></p>
+<p><strong>미분식이 같아도 왜 고유값이 달라지는가?</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><msup><mi>u</mi><mo>″</mo></msup><mo>=</mo><mi>λ</mi><mi>u</mi></mrow><annotation encoding="application/x-tex">-u&#39;&#39;=\lambda u</annotation></semantics></math>를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mi>π</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,\pi]</annotation></semantics></math>에서
+풀자. 양끝에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">u=0</annotation></semantics></math>이면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\sin(nx)</annotation></semantics></math>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n\ge1</annotation></semantics></math>)와
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><msup><mi>n</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\lambda=n^2</annotation></semantics></math>가
+나온다. 양끝에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>u</mi><mo>′</mo></msup><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">u&#39;=0</annotation></semantics></math>이면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\cos(nx)</annotation></semantics></math>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">n\ge0</annotation></semantics></math>)와
+같은 제곱 고유값이 나오지만 상수 모드
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\lambda=0</annotation></semantics></math>도
+허용된다. 양끝을 이어 붙인 주기 조건에서는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mn>2</mn><mi>i</mi><mi>n</mi><mi>x</mi></mrow></msup><annotation encoding="application/x-tex">e^{2inx}</annotation></semantics></math>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>∈</mo><mi mathvariant="double-struck">ℤ</mi></mrow><annotation encoding="application/x-tex">n\in\mathbb Z</annotation></semantics></math>)이고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>4</mn><msup><mi>n</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\lambda=4n^2</annotation></semantics></math>이다.
+방정식의 식만 보고 고유값을 정할 수 없는 이유다. 두 끝의 경계조건은
+행렬에서 벡터공간을 지정하는 것과 비슷하게 연산자의 정의역을 정한다.
+적합한 자기수반 조건과 공간을 갖춰야 스펙트럼 전개를 정당화할 수
+있다.</p>
+<p><strong>선행:</strong> <a href="03.html#xref-71">71장</a> 부분적분,
+<a href="05.html#xref-104">104장</a> 연산자, <a
+href="05.html#xref-106">106장</a> 고유함수</p>
+<p><strong>다시 만나는 곳:</strong> <a href="#xref-135">135장</a>
+Sturm–Liouville 이론</p>
+<h3 id="장-sturmliouville-이론-sturmliouville-theory">135장
+Sturm–Liouville 이론 (Sturm–Liouville Theory)</h3>
+<p><a id="xref-135"></a></p>
+<p><a id="135장-sturmliouville-이론"></a></p>
+<p><strong>핵심 질문:</strong> 여러 미분방정식의 직교 고유함수를 하나의
+구조로 이해할 수 있는가?</p>
+<p>줄의 양끝을 고정하고 진동 모드를 찾을 때, 미분방정식의 해 중에서도
+끝점 조건까지 만족하는 모드가 필요하다. 찾은 모드들이 직교하면 복잡한
+진동에서 각 모드의 몫을 따로 읽을 수 있다. Sturm–Liouville 이론은 여기
+쓰인 경계조건과 가중치를 다른 문제에도 적용할 수 있는 형태로
+정리한다.</p>
+<h4 id="미분식가중치경계조건의-구성">135.1 미분식·가중치·경계조건의
+구성</h4>
+<h4
+id="적절한-조건에서의-고유값과-직교성-eigenvalue-orthogonality">135.2
+적절한 조건에서의 고유값과 직교성 (eigenvalue; orthogonality)</h4>
+<p><a id="1352-적절한-조건에서의-고유값과-직교성"></a></p>
+<h4 id="정칙-문제와-특이-문제의-구분">135.3 정칙 문제와 특이 문제의
+구분</h4>
+<h4 id="완전성전개유한차원-스펙트럼과의-비교-spectrum">135.4
+완전성·전개·유한차원 스펙트럼과의 비교 (spectrum)</h4>
+<p><a id="1354-완전성전개유한차원-스펙트럼과의-비교"></a></p>
+<p><strong>직접 확인 — 왜 경계조건과 직교성이 필요한가?</strong> 길이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>π</mi><annotation encoding="application/x-tex">\pi</annotation></semantics></math>의
+줄에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><msup><mi>u</mi><mo>″</mo></msup><mo>=</mo><mi>λ</mi><mi>u</mi></mrow><annotation encoding="application/x-tex">-u&#39;&#39;=\lambda u</annotation></semantics></math>를
+풀어 보자.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\lambda=1</annotation></semantics></math>이면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">\sin x</annotation></semantics></math>와
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">\cos x</annotation></semantics></math>가
+모두 해이지만 양끝 고정
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>u</mi><mo stretchy="false" form="prefix">(</mo><mi>π</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">u(0)=u(\pi)=0</annotation></semantics></math>은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">\sin x</annotation></semantics></math>만
+허용한다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\lambda=2</annotation></semantics></math>에서는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msqrt><mn>2</mn></msqrt><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\sin(\sqrt2 x)</annotation></semantics></math>도
+방정식의 해이지만 끝점에서 0이 아니므로 허용되지 않는다. 양끝 조건을
+적용하면 양의 고유값은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><msup><mi>n</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\lambda=n^2</annotation></semantics></math>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mi>…</mi></mrow><annotation encoding="application/x-tex">n=1,2,\ldots</annotation></semantics></math>),
+고유함수는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\sin(nx)</annotation></semantics></math>가
+된다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>≤</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\lambda\le0</annotation></semantics></math>에서는
+비자명한 해가 없다.</p>
+<p>두 모드가 서로 얼마나 섞이는지 내적으로 확인한다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mi>π</mi></msubsup><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mi>x</mi><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="2.0em"></mspace><msubsup><mo>∫</mo><mn>0</mn><mi>π</mi></msubsup><msup><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mn>2</mn></msup><mi>x</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mfrac><mi>π</mi><mn>2</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\int_0^\pi\sin x\sin(2x)\,dx=0,\qquad
+\int_0^\pi\sin^2x\,dx=\frac\pi2.</annotation></semantics></math></p>
+<p>예를 들어
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>3</mn><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mi>x</mi><mo>−</mo><mn>2</mn><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f(x)=3\sin x-2\sin(2x)</annotation></semantics></math>에서
+첫 번째 모드의 계수는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mi>x</mi><mo>,</mo><mi>f</mi><mo stretchy="false" form="postfix">⟩</mo><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>π</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">\langle\sin x,f\rangle/(\pi/2)=3</annotation></semantics></math>이다.
+유한차원 직교 고유벡터 분해에서 했던 계산이 그대로 남았다.</p>
+<p><strong>일반화할 이유:</strong> 줄의 물성이 위치에 따라 변하면 단순한
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><msup><mi>u</mi><mo>″</mo></msup></mrow><annotation encoding="application/x-tex">-u&#39;&#39;</annotation></semantics></math>만으로는
+충분하지 않다. 실수 계수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>,</mo><mi>q</mi><mo>,</mo><mi>w</mi></mrow><annotation encoding="application/x-tex">p,q,w</annotation></semantics></math>와
+양의 가중치
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>에
+대해
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><msup><mi>u</mi><mo>′</mo></msup><msup><mo stretchy="false" form="postfix">)</mo><mo>′</mo></msup><mo>+</mo><mi>q</mi><mi>u</mi><mo>=</mo><mi>λ</mi><mi>w</mi><mi>u</mi></mrow><annotation encoding="application/x-tex">-(pu&#39;)&#39;+qu=\lambda wu</annotation></semantics></math>라는
+형태를 생각한다. 서로 다른 고유값
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mi>m</mi></msub><mo>,</mo><msub><mi>λ</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">\lambda_m,\lambda_n</annotation></semantics></math>의
+실수 고유함수 방정식을 교차 곱하고 빼서 적분하면</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>λ</mi><mi>m</mi></msub><mo>−</mo><msub><mi>λ</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">)</mo><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>w</mi><msub><mi>u</mi><mi>m</mi></msub><msub><mi>u</mi><mi>n</mi></msub><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mo stretchy="false" form="prefix">[</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>u</mi><mi>m</mi></msub><msubsup><mi>u</mi><mi>n</mi><mo>′</mo></msubsup><mo>−</mo><msub><mi>u</mi><mi>n</mi></msub><msubsup><mi>u</mi><mi>m</mi><mo>′</mo></msubsup><mo stretchy="false" form="postfix">)</mo><msubsup><mo stretchy="false" form="postfix">]</mo><mi>a</mi><mi>b</mi></msubsup><mi>.</mi></mrow><annotation encoding="application/x-tex">(\lambda_m-\lambda_n)\int_a^b w u_m u_n\,dx
+=[p(u_m u_n&#39;-u_n u_m&#39;)]_a^b.</annotation></semantics></math></p>
+<p>양끝 고정 등 적절한 자기수반 경계조건이면 우변은 0이다. 서로 다른
+고유값일 때 가중 내적이 0이라는 결론이 나온다. 가중치와 경계조건은
+임의의 장식이 아니라 이 계산을 성립시키는 구조다. 정칙 문제는 유한한
+구간에서 계수가 충분히 정칙이고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>,</mo><mi>w</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">p,w&gt;0</annotation></semantics></math>
+등의 조건을 만족하는 경우이며, 특이한 끝점이나 무한 구간에서는 정의역과
+스펙트럼을 별도로 확인해야 한다. 정칙 자기수반 문제의 완전성은 추가
+정리이지 위 직교성 계산만으로 증명되지 않는다.</p>
+<p><strong>선행:</strong> <a href="02.html#xref-41">41장</a> 스펙트럼,
+<a href="05.html#xref-101">101</a>–<a href="05.html#xref-102">102장</a>
+Hilbert 전개, <a href="#xref-134">134장</a> 경계값문제</p>
+<p><strong>다시 만나는 곳:</strong> <a href="#xref-136">136</a>–<a
+href="#xref-139">139장</a> 직교다항식과 베셀함수</p>
+<h3 id="장-직교다항식의-구성-orthogonal-polynomials">136장 직교다항식의
+구성 (Orthogonal Polynomials)</h3>
+<p><a id="xref-136"></a></p>
+<p><a id="136장-직교다항식의-구성"></a></p>
+<p><strong>핵심 질문:</strong> 같은 다항식도 어떤 가중치로 측정하느냐에
+따라 다른 기저가 되는가?</p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mi>x</mi><mo>,</mo><msup><mi>x</mi><mn>2</mn></msup><mo>,</mo><mi>…</mi></mrow><annotation encoding="application/x-tex">1, x, x^2, \dots</annotation></semantics></math>로
+함수를 근사하면 계수가 서로 얽혀, 항을 하나 더할 때마다 앞의 계수를 모두
+다시 구해야 한다. <a href="02.html#xref-38">38장</a>처럼 직교화하면
+계수가 내적 하나로 끝나지만, 무엇을 기준으로 직교화하느냐(어떤 가중치로
+재느냐)에 따라 다른 다항식이 나온다. 이 장은 가중내적에서 단항식을
+Gram–Schmidt로 직교화해 직교다항식을 만들고, 모든 직교다항식이 삼항
+재귀관계를 만족한다는 것을 보인다.</p>
+<p><strong>아는 것에서 출발하기.</strong> <a
+href="02.html#xref-38">38장</a>의 Gram–Schmidt를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mi>x</mi><mo>,</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">1, x, x^2</annotation></semantics></math>에
+직접 해 보자. 내적을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mrow><mi>−</mi><mn>1</mn></mrow><mn>1</mn></msubsup><mi>f</mi><mi>g</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int_{-1}^1 f g\,dx</annotation></semantics></math>로
+두면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>는
+이미
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>과
+직교하고,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>x</mi><mn>2</mn></msup><annotation encoding="application/x-tex">x^2</annotation></semantics></math>에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>
+방향 성분
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mo stretchy="false" form="prefix">⟨</mo><msup><mi>x</mi><mn>2</mn></msup><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">⟩</mo></mrow><mrow><mo stretchy="false" form="prefix">⟨</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">⟩</mo></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>2</mn><mi>/</mi><mn>3</mn></mrow><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{\langle x^2,1\rangle}{\langle1,1\rangle}=\frac{2/3}{2}</annotation></semantics></math>을
+빼면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>3</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">x^2-\tfrac13</annotation></semantics></math>이
+남는다. 같은 계산을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>x</mi><mn>3</mn></msup><annotation encoding="application/x-tex">x^3</annotation></semantics></math>에
+하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>3</mn></msup><mo>−</mo><mstyle displaystyle="false"><mfrac><mn>3</mn><mn>5</mn></mfrac></mstyle><mi>x</mi></mrow><annotation encoding="application/x-tex">x^3-\tfrac35x</annotation></semantics></math>다.
+내적을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mrow><mi>−</mi><mi>∞</mi></mrow><mi>∞</mi></msubsup><mi>f</mi><mi>g</mi><mspace width="0.167em"></mspace><msup><mi>e</mi><mrow><mi>−</mi><msup><mi>x</mi><mn>2</mn></msup></mrow></msup><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int_{-\infty}^\infty fg\,e^{-x^2}dx</annotation></semantics></math>로
+바꾸면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>x</mi><mn>2</mn></msup><annotation encoding="application/x-tex">x^2</annotation></semantics></math>에서
+남는 것은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">x^2-\tfrac12</annotation></semantics></math>이고,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><mi>f</mi><mi>g</mi><mspace width="0.167em"></mspace><msup><mi>e</mi><mrow><mi>−</mi><mi>x</mi></mrow></msup><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int_0^\infty fg\,e^{-x}dx</annotation></semantics></math>로
+바꾸면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>에서
+남는 것은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x-1</annotation></semantics></math>이다.
+같은 절차, 같은 출발점인데 ’무엇으로 재느냐’가 다른 다항식을 낳는다.
+앞의 것은 르장드르, 가운데는 에르미트, 마지막은 라게르 다항식의
+시작이다. 그렇다면 어떤 가중치든 이런 다항식이 끝없이 만들어지고, 공통된
+성질을 가질까?</p>
+<h4 id="가중내적과-적률-조건-moment">136.1 가중내적과 적률 조건
+(moment)</h4>
+<p><a id="1361-가중내적과-적률-조건"></a></p>
+<h4 id="단항식의-gramschmidt-직교화">136.2 단항식의 Gram–Schmidt
+직교화</h4>
+<h4 id="직교전개와-근사-approximation">136.3 직교전개와 근사
+(approximation)</h4>
+<p><a id="1363-직교전개와-근사"></a></p>
+<h4
+id="삼항-재귀관계와-미분방정식의-역할-구분-differential-equation">136.4
+삼항 재귀관계와 미분방정식의 역할 구분 (differential equation)</h4>
+<p><a id="1364-삼항-재귀관계와-미분방정식의-역할-구분"></a></p>
+<p><strong>같은 다항식에 다른 내적을 붙인다.</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-1,1]</annotation></semantics></math>에서
+균일가중치로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mi>x</mi><mo>,</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{1,x,x^2\}</annotation></semantics></math>를
+Gram–Schmidt 직교화한다. 홀함수 적분이 0이므로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">1,x</annotation></semantics></math>는
+이미 직교하고,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>x</mi><mn>2</mn></msup><annotation encoding="application/x-tex">x^2</annotation></semantics></math>에서
+상수 성분을 빼면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">x^2-1/3</annotation></semantics></math>이다.
+왜
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">1/3</annotation></semantics></math>인가?
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><msup><mi>x</mi><mn>2</mn></msup><mi>/</mi><mo>∫</mo><mn>1</mn><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>/</mi><mn>3</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn><mo>=</mo><mn>1</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">\int x^2/\int1=(2/3)/2=1/3</annotation></semantics></math>이기
+때문이다. 반대로 표준정규 확률밀도를 가중치로 쓰면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo stretchy="false" form="prefix">[</mo><msup><mi>X</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">E[X^2]=1</annotation></semantics></math>이므로
+세 번째 다항식은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x^2-1</annotation></semantics></math>이다.
+같은 원래 벡터들인데 사영 계산의 내적이 달라 새 기저가 달라졌다.
+일반적으로 양의 가중치에서 다항식들의 노름이 유한하고 0이 아닌 것을
+확인한다. 각 문제에 맞는 가중치가 무엇인지가 기저 선택을 결정한다.</p>
+<p><strong>선행:</strong> <a href="02.html#xref-38">38장</a>
+Gram–Schmidt, <a href="05.html#xref-102">102장</a> 직교전개, <a
+href="#xref-135">135장</a> 고유함수</p>
+<p><strong>다시 만나는 곳:</strong> <a href="#xref-137">137</a>–<a
+href="#xref-138">138장</a> 고전 직교다항식</p>
+<h3 id="장-르장드르-다항식-legendre-polynomials">137장 르장드르 다항식
+(Legendre Polynomials)</h3>
+<p><a id="xref-137"></a></p>
+<p><a id="137장-르장드르-다항식"></a></p>
+<p><strong>핵심 질문:</strong> 유한구간의 직교성과 구면의 대칭성은
+어떻게 연결되는가?</p>
+<p>구 모양 물체의 온도나 전위를 계산하면 각도 방향의 함수가
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-1,1]</annotation></semantics></math>에서
+정의된 다항식으로 나온다. 균일한 가중치로 <a
+href="#xref-136">136장</a>의 직교화를 하면 같은 다항식이 나오고,
+미분방정식으로 접근해도 같은 다항식이 나온다. 세 가지 출발점이 같은
+결과로 모이는 이유를 알면 구면 문제를 체계적으로 풀 수 있다. 이 장은
+르장드르 다항식을 직교화, 미분방정식, 재귀관계로 얻고 직교전개에
+쓴다.</p>
+<p><strong>아는 것에서 출발하기.</strong> <a
+href="#xref-136">136장</a>에서 균일 가중치로 직교화해 얻은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>3</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">x^2-\tfrac13</annotation></semantics></math>을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x=1</annotation></semantics></math>에서
+1이 되도록 맞추면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mn>2</mn></msub><mo>=</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo stretchy="false" form="prefix">(</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P_2=\tfrac12(3x^2-1)</annotation></semantics></math>이다.
+이 다항식을 미분방정식
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><msup><mi>y</mi><mo>″</mo></msup><mo>−</mo><mn>2</mn><mi>x</mi><msup><mi>y</mi><mo>′</mo></msup><mo>+</mo><mi>n</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>y</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">(1-x^2)y&#39;&#39;-2xy&#39;+n(n+1)y=0</annotation></semantics></math>에
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">n=2</annotation></semantics></math>로
+넣으면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mn>6</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>3</mn><mo stretchy="false" form="prefix">(</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">3(1-x^2)-6x^2+3(3x^2-1)=0</annotation></semantics></math>으로
+정확히 만족한다. 또
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mn>0</mn></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">P_0=1</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mn>1</mn></msub><mo>=</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">P_1=x</annotation></semantics></math>에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mi>P</mi><mn>2</mn></msub><mo>=</mo><mn>3</mn><mi>x</mi><msub><mi>P</mi><mn>1</mn></msub><mo>−</mo><msub><mi>P</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">2P_2=3xP_1-P_0</annotation></semantics></math>이
+성립한다. 직교화, 미분방정식, 재귀관계라는 세 가지 다른 출발점이 같은
+다항식을 준다. 우연이 아니라면 이유가 있어야 하고, 그 이유를 알면 구면
+위의 문제(전위, 중력, 열)에서 이 다항식이 왜 나오는지도 설명된다.</p>
+<h4 id="의-균일가중치와-직교화">137.1 [−1,1]의 균일가중치와 직교화</h4>
+<h4 id="르장드르-미분방정식과-경계조건-differential-equation">137.2
+르장드르 미분방정식과 경계조건 (differential equation)</h4>
+<p><a id="1372-르장드르-미분방정식과-경계조건"></a></p>
+<h4 id="직교전개재귀관계근사-approximation">137.3 직교전개·재귀관계·근사
+(approximation)</h4>
+<p><a id="1373-직교전개재귀관계근사"></a></p>
+<h4 id="선택-구면-대칭-문제와-변수분리">137.4 선택: 구면 대칭 문제와
+변수분리</h4>
+<p><strong>직교화와 방정식이 같은 함수를 주는가?</strong> <a
+href="#xref-136">136장</a>에서 구한
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">x^2-1/3</annotation></semantics></math>에
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">3/2</annotation></semantics></math>를
+곱하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mn>2</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">P_2(x)=(3x^2-1)/2</annotation></semantics></math>이고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mn>2</mn></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">P_2(1)=1</annotation></semantics></math>이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mn>0</mn></msub><mo>=</mo><mn>1</mn><mo>,</mo><msub><mi>P</mi><mn>1</mn></msub><mo>=</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">P_0=1,P_1=x</annotation></semantics></math>와
+균일가중치에서 직교한다. 이제 르장드르 방정식
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><msup><mi>u</mi><mo>′</mo></msup><msup><mo stretchy="false" form="postfix">)</mo><mo>′</mo></msup><mo>+</mo><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mi>ℓ</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>u</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">((1-x^2)u&#39;)&#39;+\ell(\ell+1)u=0</annotation></semantics></math>에
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℓ</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\ell=2</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><msub><mi>P</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">u=P_2</annotation></semantics></math>를
+넣으면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mi>x</mi><mo>−</mo><mn>3</mn><msup><mi>x</mi><mn>3</mn></msup><msup><mo stretchy="false" form="postfix">)</mo><mo>′</mo></msup><mo>=</mo><mn>3</mn><mo>−</mo><mn>9</mn><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">(3x-3x^3)&#39;=3-9x^2</annotation></semantics></math>이고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><msub><mi>P</mi><mn>2</mn></msub><mo>=</mo><mn>9</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">6P_2=9x^2-3</annotation></semantics></math>이므로
+정확히 상쇄된다. 구면에서 축대칭 함수의 각도 부분에
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mi>θ</mi></mrow><annotation encoding="application/x-tex">x=\cos\theta</annotation></semantics></math>를
+넣으면 이 미분식이 나타나며 면적 가중치
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mi>θ</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>θ</mi></mrow><annotation encoding="application/x-tex">\sin\theta\,d\theta</annotation></semantics></math>가
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">dx</annotation></semantics></math>로
+바뀐다. 따라서 균일가중치 직교성은 구면의 기하와도 연결된다. 끝점에서
+계수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">1-x^2</annotation></semantics></math>가
+0이라 정칙 Sturm–Liouville 문제와 구분하고 유계성 등의 조건을
+사용한다.</p>
+<p><strong>선행:</strong> <a href="#xref-136">136장</a> 직교다항식, <a
+href="03.html#xref-74">74장</a> 좌표변환</p>
+<p><strong>다시 만나는 곳:</strong> <a href="#xref-139">139장</a>
+대칭성에 따른 함수; <a href="09.html#xref-156">156장</a> 대칭과 표현</p>
+<h3
+id="장-에르미트라게르-다항식과-가중치-hermite-and-laguerre-polynomials">138장
+에르미트·라게르 다항식과 가중치 (Hermite and Laguerre Polynomials)</h3>
+<p><a id="xref-138"></a></p>
+<p><a id="138장-에르미트라게르-다항식과-가중치"></a></p>
+<p><strong>핵심 질문:</strong> 가우스·지수 가중치는 각각 어떤 함수계를
+만드는가?</p>
+<p>가운데에 모인 매끈한 신호를 몇 개의 함수로 표현하고 싶다고 하자. 구간
+전체에 걸쳐 흔들리는 파형도 쓸 수 있고, 가우스처럼 가운데에 모인
+모양부터 시작할 수도 있다. 에르미트 기저에서는 가우스인 첫 모드에 부호와
+굽음이 다른 모드를 차례로 더한다. 어떤 기저가 적은 항으로 잘 맞는지는
+신호의 모양과 오차를 재는 방법에 달려 있다.</p>
+<h4 id="에르미트-다항식의-두-정규화-관례-polynomial-normalization">138.1
+에르미트 다항식의 두 정규화 관례 (polynomial; normalization)</h4>
+<p><a id="1381-에르미트-다항식의-두-정규화-관례"></a></p>
+<h4 id="에르미트-다항식과-에르미트-함수의-구분-polynomial">138.2
+에르미트 다항식과 에르미트 함수의 구분 (polynomial)</h4>
+<p><a id="1382-에르미트-다항식과-에르미트-함수의-구분"></a></p>
+<h4 id="에르미트-함수의-푸리에-고유성-선택-조화진동자">138.3 에르미트
+함수의 푸리에 고유성; 선택: 조화진동자</h4>
+<h4 id="라게르-다항식과-지수-가중치-polynomial">138.4 라게르 다항식과
+지수 가중치 (polynomial)</h4>
+<p><a id="1384-라게르-다항식과-지수-가중치"></a></p>
+<p><strong>Gaussian과 지수 가중치에서 직접 직교화한다.</strong>
+표준정규에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo stretchy="false" form="prefix">[</mo><mi>X</mi><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mn>0</mn><mo>,</mo><mi>E</mi><mo stretchy="false" form="prefix">[</mo><msup><mi>X</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">E[X]=0,E[X^2]=1</annotation></semantics></math>이므로
+처음 세 확률론적 Hermite 다항식은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mi>x</mi><mo>,</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">1,x,x^2-1</annotation></semantics></math>이다.
+물리학에서는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mi>−</mi><msup><mi>x</mi><mn>2</mn></msup></mrow></msup><annotation encoding="application/x-tex">e^{-x^2}</annotation></semantics></math>
+가중치의 분산이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math>이므로
+정규화 관례가 달라 처음 세 항이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mn>2</mn><mi>x</mi><mo>,</mo><mn>4</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">1,2x,4x^2-2</annotation></semantics></math>다.
+이들은 다항식이고,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><msup><mi>e</mi><mrow><mi>−</mi><msup><mi>x</mi><mn>2</mn></msup><mi>/</mi><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">H_n(x)e^{-x^2/2}</annotation></semantics></math>에
+정규화 상수를 붙인 Hermite 함수와 구별한다. 후자는 단위적 Fourier
+변환에서 고유값
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mi>i</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">(-i)^n</annotation></semantics></math>을
+가진다. 반면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mi>∞</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">[0,\infty)</annotation></semantics></math>의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mi>−</mi><mi>x</mi></mrow></msup><annotation encoding="application/x-tex">e^{-x}</annotation></semantics></math>
+가중치에서는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><mi>x</mi><msup><mi>e</mi><mrow><mi>−</mi><mi>x</mi></mrow></msup><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\int xe^{-x}=1</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><msup><mi>x</mi><mn>2</mn></msup><msup><mi>e</mi><mrow><mi>−</mi><mi>x</mi></mrow></msup><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\int x^2e^{-x}=2</annotation></semantics></math>이므로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mn>1</mn></msub><mo>=</mo><mn>1</mn><mo>−</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">L_1=1-x</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mn>2</mn></msub><mo>=</mo><mn>1</mn><mo>−</mo><mn>2</mn><mi>x</mi><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">L_2=1-2x+x^2/2</annotation></semantics></math>가
+상수와 서로 직교한다. 같은 Gram–Schmidt인데 가중치와 구간이 바뀌어 다른
+함수족을 얻었다.</p>
+<p><strong>선행:</strong> <a href="04.html#xref-78">78장</a> 가우스, <a
+href="05.html#xref-109">109</a>–<a href="05.html#xref-111">111장</a>
+푸리에, <a href="#xref-136">136장</a> 직교다항식</p>
+<p><strong>다시 만나는 곳:</strong> 양자 조화진동자·스펙트럼의 후속
+탐구. <span>에르미트 기저와 푸리에 기저를 고르는 기준</span>에서 표현과
+계산의 차이를 비교한다.</p>
+<h3
+id="장-베셀함수와-원통-대칭-bessel-functions-and-cylindrical-symmetry">139장
+베셀함수와 원통 대칭 (Bessel Functions and Cylindrical Symmetry)</h3>
+<p><a id="xref-139"></a></p>
+<p><a id="139장-베셀함수와-원통-대칭"></a></p>
+<p><strong>핵심 질문:</strong> 원통 좌표의 방정식에서는 왜 새로운 함수가
+필요해지는가?</p>
+<p>북의 진동, 원통형 관의 열전도, 원형 안테나의 전파는 원통 좌표로 써야
+경계조건이 간단해진다. 그런데 직교 좌표에서 사인과 코사인으로 풀리던
+방정식이 원통 좌표로 바꾸면 지금까지 만난 함수로는 풀리지 않는 새
+방정식이 된다. 이 장은 변수분리에서 베셀 방정식이 나오는 과정을 보이고,
+급수해, 원점에서의 조건으로 해를 고르는 법, 진동과 직교성을 다룬다.</p>
+<h4 id="좌표변환과-변수분리의-동기-coordinate-transformation">139.1
+좌표변환과 변수분리의 동기 (coordinate transformation)</h4>
+<p><a id="1391-좌표변환과-변수분리의-동기"></a></p>
+<h4 id="베셀-미분방정식과-급수해-differential-equation">139.2 베셀
+미분방정식과 급수해 (differential equation)</h4>
+<p><a id="1392-베셀-미분방정식과-급수해"></a></p>
+<h4 id="원점경계의-조건과-해의-선택-boundary">139.3 원점·경계의 조건과
+해의 선택 (boundary)</h4>
+<p><a id="1393-원점경계의-조건과-해의-선택"></a></p>
+<h4 id="진동직교성과-다른-좌표계와의-비교-orthogonality">139.4
+진동·직교성과 다른 좌표계와의 비교 (orthogonality)</h4>
+<p><a id="1394-진동직교성과-다른-좌표계와의-비교"></a></p>
+<p><strong>왜 사인과 코사인만으로 풀 수 없는가?</strong> 반지름
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>인
+원형 막에서 각도에 무관한 진동 모드를 찾아 보자. 극좌표에서 반지름 함수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo stretchy="false" form="prefix">(</mo><mi>r</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">u(r)</annotation></semantics></math>의
+Laplacian은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>u</mi><mo>″</mo></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mi>/</mi><mi>r</mi><mo stretchy="false" form="postfix">)</mo><msup><mi>u</mi><mo>′</mo></msup></mrow><annotation encoding="application/x-tex">u&#39;&#39;+(1/r)u&#39;</annotation></semantics></math>다.
+원형 고리의 둘레가
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>π</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">2\pi r</annotation></semantics></math>에
+비례하므로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>r</mi><msup><mi>u</mi><mo>′</mo></msup><msup><mo stretchy="false" form="postfix">)</mo><mo>′</mo></msup><mi>/</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">(ru&#39;)&#39;/r</annotation></semantics></math>라는
+추가 항이 생긴다. 따라서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi mathvariant="normal">Δ</mi><mi>u</mi><mo>=</mo><msup><mi>k</mi><mn>2</mn></msup><mi>u</mi></mrow><annotation encoding="application/x-tex">-\Delta u=k^2u</annotation></semantics></math>는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>u</mi><mo>″</mo></msup><mo>+</mo><msup><mi>u</mi><mo>′</mo></msup><mi>/</mi><mi>r</mi><mo>+</mo><msup><mi>k</mi><mn>2</mn></msup><mi>u</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">u&#39;&#39;+u&#39;/r+k^2u=0</annotation></semantics></math>이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mi>r</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">u=\cos(kr)</annotation></semantics></math>를
+넣으면 첫째 항과 마지막 항은 상쇄되지만
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>k</mi><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mi>r</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">-k\sin(kr)/r</annotation></semantics></math>가
+남는다. 직선에서 쓰던 해가 실패한다.</p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>k</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">x=kr</annotation></semantics></math>로
+바꾸고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><msub><mo>∑</mo><mrow><mi>n</mi><mo>≥</mo><mn>0</mn></mrow></msub><msub><mi>a</mi><mi>n</mi></msub><msup><mi>x</mi><mrow><mn>2</mn><mi>n</mi></mrow></msup></mrow><annotation encoding="application/x-tex">u=\sum_{n\ge0}a_nx^{2n}</annotation></semantics></math>를
+대입하자.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><msup><mi>u</mi><mo>″</mo></msup><mo>+</mo><mi>x</mi><msup><mi>u</mi><mo>′</mo></msup><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup><mi>u</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x^2u&#39;&#39;+xu&#39;+x^2u=0</annotation></semantics></math>에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><msup><mi>n</mi><mn>2</mn></msup><msub><mi>a</mi><mi>n</mi></msub><mo>=</mo><mi>−</mi><msub><mi>a</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">4n^2a_n=-a_{n-1}</annotation></semantics></math>이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mn>0</mn></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">a_0=1</annotation></semantics></math>로
+선택하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mn>1</mn></msub><mo>=</mo><mi>−</mi><mn>1</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">a_1=-1/4</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mn>2</mn></msub><mo>=</mo><mn>1</mn><mi>/</mi><mn>64</mn></mrow><annotation encoding="application/x-tex">a_2=1/64</annotation></semantics></math>,
+따라서</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>J</mi><mn>0</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><msup><mi>x</mi><mn>2</mn></msup><mn>4</mn></mfrac><mo>+</mo><mfrac><msup><mi>x</mi><mn>4</mn></msup><mn>64</mn></mfrac><mo>−</mo><mfrac><msup><mi>x</mi><mn>6</mn></msup><mn>2304</mn></mfrac><mo>+</mo><mi>⋯</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">J_0(x)=1-\frac{x^2}{4}+\frac{x^4}{64}-\frac{x^6}{2304}+\cdots.</annotation></semantics></math></p>
+<p>이것이 0차 Bessel 함수다. 다른 독립해
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Y</mi><mn>0</mn></msub><annotation encoding="application/x-tex">Y_0</annotation></semantics></math>는
+원점에서 로그형 특이성이 있어 원점까지 포함한 막의 유계 모드에서는
+제외한다. 끝을 고정하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>J</mi><mn>0</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mi>R</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">J_0(kR)=0</annotation></semantics></math>이어야
+한다. 첫 양의 근은 약 2.4048이므로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">R=1</annotation></semantics></math>의
+가장 낮은 각도 독립 모드는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≈</mo><mn>2.4048</mn></mrow><annotation encoding="application/x-tex">k\approx2.4048</annotation></semantics></math>이다.
+점점 많은 급수항을 써서 이 근을 수치로 확인할 수 있다. 각도 모드를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mi>i</mi><mi>m</mi><mi>θ</mi></mrow></msup><annotation encoding="application/x-tex">e^{im\theta}</annotation></semantics></math>로
+분리하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><msup><mi>u</mi><mo>″</mo></msup><mo>+</mo><mi>x</mi><msup><mi>u</mi><mo>′</mo></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><msup><mi>m</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><mi>u</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x^2u&#39;&#39;+xu&#39;+(x^2-m^2)u=0</annotation></semantics></math>으로
+차수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>이
+나타난다. 직교성의 가중치
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>는
+면적요소
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>r</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>θ</mi></mrow><annotation encoding="application/x-tex">r\,dr\,d\theta</annotation></semantics></math>와
+<a href="#xref-135">135장</a>의 Sturm–Liouville 구조에서 나온다. 새로운
+함수의 이름을 먼저 외운 것이 아니라 경계와 기하에서 미분식이 바뀌어 새
+함수를 구성했다.</p>
+<p><strong>선행:</strong> <a href="03.html#xref-51">51장</a>
+거듭제곱급수, <a href="03.html#xref-61">61</a>–<a
+href="03.html#xref-66">66장</a> 미분, <a href="03.html#xref-74">74장</a>
+좌표변환, <a href="#xref-135">135장</a> 경계값문제</p>
+<p><strong>다시 만나는 곳:</strong> 전기장·파동의 대칭적 해</p>
+<h3 id="장-초기하함수와-공통-구조-hypergeometric-functions">140장
+초기하함수와 공통 구조 (Hypergeometric Functions)</h3>
+<p><a id="xref-140"></a></p>
+<p><a id="140장-초기하함수와-공통-구조"></a></p>
+<p><strong>핵심 질문:</strong> 서로 다른 특수함수를 같은 급수·방정식으로
+묶으면 무엇이 보이는가?</p>
+<p>르장드르, 베셀, 감마, 오차함수가 저마다 다른 방정식과 표를 갖고
+있다면 하나씩 외워야 한다. 그런데 거듭제곱급수의 연속한 계수의 비가
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>의
+유리함수라는 공통점에 주목하면, 많은 특수함수가 몇 개의 매개변수를 가진
+한 함수의 특수한 경우로 묶인다. 이 장은 그 함수인 초기하함수와 그
+미분방정식을 소개하고, 기존 특수함수들과의 연결과 수렴영역, 해석적
+연속을 본다.</p>
+<p><strong>아는 것에서 출발하기.</strong> 이미 아는 급수들의 이웃한
+계수의 비를 구해 보자.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>함수</th>
+<th>계수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>n</mi></msub><annotation encoding="application/x-tex">a_n</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mi>/</mi><msub><mi>a</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">a_{n+1}/a_n</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mi>x</mi></msup><annotation encoding="application/x-tex">e^x</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>n</mi><mi>!</mi></mrow><annotation encoding="application/x-tex">1/n!</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mstyle displaystyle="true"><mfrac><mn>1</mn><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></mfrac></mstyle><annotation encoding="application/x-tex">\dfrac{1}{n+1}</annotation></semantics></math></td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>x</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mi>a</mi></mrow></msup></mrow><annotation encoding="application/x-tex">(1-x)^{-a}</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mstyle displaystyle="true"><mfrac><mrow><mi>a</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>⋯</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>+</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mi>n</mi><mi>!</mi></mrow></mfrac></mstyle><annotation encoding="application/x-tex">\dfrac{a(a+1)\cdots(a+n-1)}{n!}</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mstyle displaystyle="true"><mfrac><mrow><mi>n</mi><mo>+</mo><mi>a</mi></mrow><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></mfrac></mstyle><annotation encoding="application/x-tex">\dfrac{n+a}{n+1}</annotation></semantics></math></td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mstyle displaystyle="true"><mfrac><mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><mi>x</mi></mfrac></mstyle><annotation encoding="application/x-tex">\dfrac{\log(1+x)}{x}</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mstyle displaystyle="true"><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>n</mi></msup></mrow><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></mfrac></mstyle><annotation encoding="application/x-tex">\dfrac{(-1)^n}{n+1}</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mstyle displaystyle="true"><mfrac><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow><mrow><mi>n</mi><mo>+</mo><mn>2</mn></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">-\dfrac{n+1}{n+2}</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p>비가 모두
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>의
+유리함수다. 거꾸로, 비가
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="true"><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>+</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>+</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>+</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></mfrac></mstyle><mspace width="0.167em"></mspace><mi>x</mi></mrow><annotation encoding="application/x-tex">\dfrac{(n+a)(n+b)}{(n+c)(n+1)}\,x</annotation></semantics></math>
+꼴인 급수를 하나 정해 두면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">a,b,c</annotation></semantics></math>를
+골라 이 함수들을 모두 특수한 경우로 얻을 수 있을 것이다. 르장드르, 베셀,
+불완전 감마와 베타 함수도 이렇게 묶일까?</p>
+<h4 id="계수의-비로-살펴보는-급수-series">140.1 계수의 비로 살펴보는
+급수 (series)</h4>
+<p><a id="1401-계수의-비로-살펴보는-급수"></a></p>
+<h4 id="초기하-미분방정식과-매개변수-differential-equation">140.2 초기하
+미분방정식과 매개변수 (differential equation)</h4>
+<p><a id="1402-초기하-미분방정식과-매개변수"></a></p>
+<h4 id="기존-특수함수와의-연결">140.3 기존 특수함수와의 연결</h4>
+<h4 id="수렴영역해석적-연속가지의-조건-analytic-continuation">140.4
+수렴영역·해석적 연속·가지의 조건 (analytic continuation)</h4>
+<p><a id="1404-수렴영역해석적-연속가지의-조건"></a></p>
+<p><strong>급수 계수의 비를 비교한다.</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>z</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo>=</mo><msub><mo>∑</mo><mrow><mi>n</mi><mo>≥</mo><mn>0</mn></mrow></msub><msup><mi>z</mi><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">(1-z)^{-1}=\sum_{n\ge0}z^n</annotation></semantics></math>에서
+연속한 계수의 비는 1이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>z</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>2</mn></mrow></msup><mo>=</mo><msub><mo>∑</mo><mrow><mi>n</mi><mo>≥</mo><mn>0</mn></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><msup><mi>z</mi><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">(1-z)^{-2}=\sum_{n\ge0}(n+1)z^n</annotation></semantics></math>에서는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(n+2)/(n+1)</annotation></semantics></math>이다.
+일반적으로 Gauss 초기하급수의 계수는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mi>/</mi><msub><mi>a</mi><mi>n</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>+</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>+</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mo stretchy="false" form="prefix">[</mo><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>+</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">a_{n+1}/a_n=(n+a)(n+b)/[(n+c)(n+1)]</annotation></semantics></math>으로
+정한다(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mn>0</mn></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">a_0=1</annotation></semantics></math>,
+허용되는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>).
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mi>b</mi><mo>=</mo><mi>c</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">a=b=c=1</annotation></semantics></math>이면
+첫 급수,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>2</mn><mo>,</mo><mi>b</mi><mo>=</mo><mi>c</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">a=2,b=c=1</annotation></semantics></math>이면
+둘째 급수다. 이 점화식을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><msup><mi>u</mi><mo>″</mo></msup><mo>+</mo><mo stretchy="false" form="prefix">[</mo><mi>c</mi><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>z</mi><mo stretchy="false" form="postfix">]</mo><msup><mi>u</mi><mo>′</mo></msup><mo>−</mo><mi>a</mi><mi>b</mi><mi>u</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">z(1-z)u&#39;&#39;+[c-(a+b+1)z]u&#39;-abu=0</annotation></semantics></math>에
+급수를 대입해 얻을 수도 있다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>z</mi><mo stretchy="false" form="prefix">|</mo><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">|z|&lt;1</annotation></semantics></math>에서는
+일반적으로 수렴하지만 경계와 바깥에서 같은 급수의 수렴을 가정할 수 없다.
+일부 매개변수에서는 유한 다항식으로 끝나며, 해석적 연속에는 가지 선택이
+필요하다. 이름이 다른 함수를 계수 점화식과 미분방정식의 공통 구조로
+비교하는 것이다.</p>
+<p><strong>선행:</strong> <a href="03.html#xref-51">51장</a> 급수, <a
+href="05.html#xref-87">87</a>–<a href="05.html#xref-89">89장</a>
+복소해석, <a href="#xref-133">133</a>–<a href="#xref-139">139장</a>
+특수함수</p>
+<p><strong>다시 만나는 곳:</strong> 필요한 응용에 맞춘 확장 독서</p>
+<h3
+id="a장-특수함수의-응용-special-functions-and-probability-distributions-확률분포족">140A장
+특수함수의 응용 (Special Functions and Probability Distributions) —
+확률분포족</h3>
+<p><a id="xref-140a"></a></p>
+<p><a id="140a장-특수함수의-응용--확률분포족"></a></p>
+<p><strong>핵심 질문:</strong> 밀도의 모양을 바꾸면서 전체 확률을 1로
+맞추고, 원하는 구간의 확률을 어떻게 계산할까?</p>
+<p>두 번째 고객이 올 때까지 30분 이상 걸릴 확률, 불량률이 5% 이하일
+사후확률, 평균에서 한 표준편차 안에 들 확률은 모두 밀도를 적분해야 답이
+나오지만 초등함수로는 적분이 끝나지 않는다. 분포의 정규화 상수와
+누적확률이 감마, 베타, 오차함수라는 것을 알면 표나 라이브러리로 정확히
+계산할 수 있다. 이 장은 분포족과 특수함수를 짝지어 실제 확률을 계산하고
+특수함수 표를 읽는 법을 정리한다.</p>
+<h4 id="a.1-분포족을-작은-예로-읽기.">140A.1 분포족을 작은 예로
+읽기.</h4>
+<p>동전 10번에서 앞면이 나온 횟수는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">p=1/2</annotation></semantics></math>일
+때도,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>3</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">p=3/4</annotation></semantics></math>일
+때도 이항분포다. 다만 횟수별 확률이 달라진다. 이렇게 같은 규칙에서
+모수를 바꿔 얻는 분포들의 모임을 <strong>분포족(family of
+distributions)</strong>이라고 한다. 정규분포에서는 평균이 중심을,
+표준편차가 폭을 바꾼다. 감마·베타 분포에서는 형상모수를 바꾸어 밀도의
+모양이 어떻게 바뀌는지 살펴본다.</p>
+<p><strong>분포를 옮기는 행렬.</strong> <a
+href="06.html#xref-116-2">116.2절</a>처럼 동전을 두 번 던진 결과의
+순서를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mi>T</mi><mo>,</mo><mi>H</mi><mi>T</mi><mo>,</mo><mi>T</mi><mi>H</mi><mo>,</mo><mi>H</mi><mi>H</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(TT,HT,TH,HH)</annotation></semantics></math>로
+잡고 각 확률을 열벡터
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>에
+적자. 앞면 횟수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">0,1,2</annotation></semantics></math>의
+확률벡터는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mi>q</mi></mrow><annotation encoding="application/x-tex">Mq</annotation></semantics></math>다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>M</mi><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn><mi>/</mi><mn>4</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn><mi>/</mi><mn>4</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn><mi>/</mi><mn>4</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn><mi>/</mi><mn>4</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn><mi>/</mi><mn>4</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn><mi>/</mi><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn><mi>/</mi><mn>4</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">M=\begin{bmatrix}
+1&amp;0&amp;0&amp;0\\
+0&amp;1&amp;1&amp;0\\
+0&amp;0&amp;0&amp;1
+\end{bmatrix},\qquad
+M\begin{bmatrix}1/4\\1/4\\1/4\\1/4\end{bmatrix}
+=\begin{bmatrix}1/4\\1/2\\1/4\end{bmatrix}.</annotation></semantics></math></p>
+<p>둘째 행은 앞면이 한 번인 두 결과를 더한다. 어느 동전을 써도 같은
+그룹화 행렬을 적용한다. 동전의 앞면 확률을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>로
+바꾸면 입력 확률벡터가
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>,</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><msup><mi>p</mi><mn>2</mn></msup><msup><mo stretchy="false" form="postfix">)</mo><mi mathvariant="sans-serif">𝖳</mi></msup></mrow><annotation encoding="application/x-tex">((1-p)^2,p(1-p),p(1-p),p^2)^{\mathsf T}</annotation></semantics></math>로
+달라지고,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>이
+그 벡터를 이항분포족의 해당 구성원으로 보낸다. 앞면 횟수의 기댓값은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mi>M</mi><mi>q</mi></mrow><annotation encoding="application/x-tex">(0,1,2)Mq</annotation></semantics></math>처럼
+내적으로 읽는다.</p>
+<h4
+id="a.2-감마분포에서-대기시간의-확률을-구한다.-gamma-distribution-probability">140A.2
+감마분포에서 대기시간의 확률을 구한다. (gamma distribution;
+probability)</h4>
+<p><a id="140a2-감마분포에서-대기시간의-확률을-구한다"></a></p>
+<p>단위 시간당 평균 한 번 발생하는 포아송 과정에서 두 번째 사건까지의
+대기시간은 감마분포다. 밀도의 모양
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><msup><mi>e</mi><mrow><mi>−</mi><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">t e^{-t}</annotation></semantics></math>를
+총면적 1로 맞추는 데 쓰이는 적분이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Γ</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\Gamma(2)</annotation></semantics></math>이다.
+한 시간 안에 두 번째 사건이 생길 확률은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>부터
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>까지만
+적분해
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mn>2</mn><mi>/</mi><mi>e</mi><mo>≈</mo><mn>0.264</mn></mrow><annotation encoding="application/x-tex">1-2/e\approx0.264</annotation></semantics></math>를
+얻는다. 형상모수가 일반값일 때 이처럼 범위를 잘라 적분한 것이
+<strong>불완전 감마함수</strong>다. 형상모수가 1인 감마분포는 <a
+href="06.html#xref-121-2">121.2절</a>의 지수분포이고, 표준정규변수의
+제곱합에서 나오는 카이제곱분포도 감마분포족으로 읽을 수 있다. <a
+href="https://dlmf.nist.gov/8.2">NIST 불완전 감마함수</a></p>
+<p><strong>두 대기시간을 합치는 선형사상.</strong> 두 번의 도착 사이에
+잰 대기시간을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>T</mi><mn>1</mn></msub><mo>,</mo><msub><mi>T</mi><mn>2</mn></msub><msup><mo stretchy="false" form="postfix">)</mo><mi mathvariant="sans-serif">𝖳</mi></msup></mrow><annotation encoding="application/x-tex">(T_1,T_2)^{\mathsf T}</annotation></semantics></math>로
+놓으면, 두 번째 도착까지의 시간은 행벡터
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mspace width="0.167em"></mspace><mn>1</mn><mspace width="1.0em"></mspace><mn>1</mn><mspace width="0.167em"></mspace><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[\,1\quad1\,]</annotation></semantics></math>을
+곱한 값이다. 한 시각
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>까지
+도착할 확률은 결합밀도를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mn>1</mn></msub><mo>+</mo><msub><mi>t</mi><mn>2</mn></msub><mo>≤</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">t_1+t_2\le t</annotation></semantics></math>인
+영역에서 적분한 값이다. 독립이고 도착률이 같은 경우에는 합성곱으로 같은
+결과를 얻는다. 이 예에서는 두 독립 지수분포의 결합분포를 <strong>합을
+구하는 직선 좌표</strong>로 옮기면 감마분포가 나온다.</p>
+<h4
+id="a.3-베타분포에서-동전의-앞면-확률에-대한-질문에-답한다.-beta-distribution-probability">140A.3
+베타분포에서 동전의 앞면 확률에 대한 질문에 답한다. (beta distribution;
+probability)</h4>
+<p><a id="xref-140a-3"></a></p>
+<p><a id="140a3-베타분포에서-동전의-앞면-확률에-대한-질문에-답한다"></a></p>
+<p><a href="06.html#xref-125-1">125.1절</a>의 두 동전 예를 확장해,
+이번에는 모수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>가
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>과
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>
+사이 어디에나 있을 수 있다고 하자.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>에
+균등한 사전밀도를 두고 10번 중 앞면을 7번 보면, 우도를 곱한 뒤 정규화한
+사후밀도가 다음과 같다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>∣</mo><mi>D</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><msup><mi>p</mi><mn>7</mn></msup><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>3</mn></msup></mrow><mrow><mi>B</mi><mo stretchy="false" form="prefix">(</mo><mn>8</mn><mo>,</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mn>0</mn><mo>&lt;</mo><mi>p</mi><mo>&lt;</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">f(p\mid D)=\frac{p^7(1-p)^3}{B(8,4)},\qquad 0&lt;p&lt;1.</annotation></semantics></math></p>
+<p>분모의 베타함수는 이 밀도의 전체 면적을 1로 맞춘다. 이어
+<strong>“앞면 확률이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math>보다
+클 사후확률은?”</strong>이라고 물으면,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math>부터
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>까지만
+적분한다. 정규화된 불완전 베타함수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>x</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">I_x(a,b)</annotation></semantics></math>로
+쓰면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><msub><mi>I</mi><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msub><mo stretchy="false" form="prefix">(</mo><mn>8</mn><mo>,</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>227</mn><mi>/</mi><mn>256</mn><mo>≈</mo><mn>0.887</mn></mrow><annotation encoding="application/x-tex">1-I_{1/2}(8,4)=227/256\approx0.887</annotation></semantics></math>이다.
+<a href="06.html#xref-129-2">129.2절</a>의 MLE
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.7</mn><annotation encoding="application/x-tex">0.7</annotation></semantics></math>은
+우도가 최대인 지점이며, 사후밀도는 모수가 어느 범위에 있을지까지
+계산하게 해 준다. <a href="https://dlmf.nist.gov/8.17">NIST 불완전
+베타함수</a></p>
+<h4
+id="a.4-정규분포에서-평균-한-표준편차-이내의-확률을-구한다.-normal-distribution-standard-deviation-probability">140A.4
+정규분포에서 평균 한 표준편차 이내의 확률을 구한다. (normal
+distribution; standard deviation; probability)</h4>
+<p><a id="140a4-정규분포에서-평균-한-표준편차-이내의-확률을-구한다"></a></p>
+<p>표준화
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><mi>μ</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>σ</mi></mrow><annotation encoding="application/x-tex">z=(x-\mu)/\sigma</annotation></semantics></math>로
+중심과 폭을 맞춘 뒤, 표준정규분포의 누적분포를 오차함수로 쓴다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><mn>1</mn><mo>+</mo><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">f</mi></mrow><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mi>/</mi><msqrt><mn>2</mn></msqrt><mo stretchy="false" form="postfix">)</mo></mrow><mn>2</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\Phi(z)=\frac{1+\mathrm{erf}(z/\sqrt2)}{2}.</annotation></semantics></math></p>
+<p>따라서 평균에서 위아래 한 표준편차 이내의 확률은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>≈</mo><mn>0.683</mn></mrow><annotation encoding="application/x-tex">\Phi(1)-\Phi(-1)\approx0.683</annotation></semantics></math>이다.
+같은 오차함수를 쓰고도 평균과 표준편차를 바꾸어 분포족의 여러 구성원을
+다룰 수 있다. <a href="https://dlmf.nist.gov/7.2.i">NIST
+오차함수</a></p>
+<p><strong>여러 변수의 정규분포에서 기저가 하는 일.</strong> 서로 독립인
+두 표준정규변수를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>라는
+벡터로 모으면 공분산은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math>다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mi>μ</mi><mo>+</mo><mi>A</mi><mi>Z</mi></mrow><annotation encoding="application/x-tex">X=\mu+AZ</annotation></semantics></math>로
+길이를 바꾸고 방향을 돌리면 평균은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math>,
+공분산은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><msup><mi>A</mi><mi mathvariant="sans-serif">𝖳</mi></msup></mrow><annotation encoding="application/x-tex">AA^{\mathsf T}</annotation></semantics></math>가
+된다. 예를 들어 평균이 0이고 공분산이</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Σ</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>5</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>5</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">\Sigma=\begin{bmatrix}5&amp;4\\4&amp;5\end{bmatrix}</annotation></semantics></math></p>
+<p>이면 긴 축은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><msqrt><mn>2</mn></msqrt></mrow><annotation encoding="application/x-tex">(1,1)/\sqrt2</annotation></semantics></math>,
+짧은 축은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mi>−</mi><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><msqrt><mn>2</mn></msqrt></mrow><annotation encoding="application/x-tex">(1,-1)/\sqrt2</annotation></semantics></math>다.
+두 축의 고유값은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9</mn><mo>,</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">9,1</annotation></semantics></math>이므로
+표준편차는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>,</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">3,1</annotation></semantics></math>이다.
+<strong>고유기저로 회전한 뒤 각 좌표를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>,</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">3,1</annotation></semantics></math>로
+나누면</strong>, 두 좌표는 다시 독립 표준정규가 된다. <a
+href="02.html#xref-41">41장</a>의 직교 대각화가 여기서는 분포의 폭을
+방향마다 읽고 표준화하는 계산이 된다. 가역인
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>로
+밀도를 바꿀 때는 <a href="03.html#xref-74">74장</a>의 변수변환처럼
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mrow><mi mathvariant="normal">det</mi><mo>&#8289;</mo></mrow><mi>A</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">|\det A|</annotation></semantics></math>로
+나누어 전체 확률을 맞춘다. 이 예에서는 두 축을 따라 넓이가
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>⋅</mo><mn>1</mn><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">3\cdot1=3</annotation></semantics></math>배
+된다.</p>
+<h4 id="a.5-특수함수-표를-읽는-법.">140A.5 특수함수 표를 읽는 법.</h4>
+<p>먼저 값이 놓이는 범위와 모수의 역할을 적고, <strong>전체 면적을 1로
+맞추는 함수</strong>와 <strong>한쪽 끝까지 누적한 확률을 주는
+함수</strong>를 구분한다. 감마·베타에서는 완전 적분과 불완전 적분이 이
+두 역할을 나눠 맡는다. 카이제곱·Student
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>·<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>의
+자유도는 <a href="#xref-140a-7">140A.7</a>–<a
+href="#xref-140a-9">140A.9절</a>에서 표본과 회귀 예로 계산한다.</p>
+<h4
+id="a.6-지수족에서-모수와-통계량의-내적을-읽기.-inner-product">140A.6
+지수족에서 모수와 통계량의 내적을 읽기. (inner product)</h4>
+<p><a id="140a6-지수족에서-모수와-통계량의-내적을-읽기"></a></p>
+<p>앞면 확률
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>를
+로그 오즈
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>=</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\eta=\log(p/(1-p))</annotation></semantics></math>로
+쓰고, 동전 10번의 앞면 횟수를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>라고
+하자. 이항분포의 로그확률은</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mrow><mi mathvariant="normal">Pr</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>K</mi><mo>=</mo><mi>k</mi><mo>∣</mo><mi>η</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mn>10</mn><mi>k</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>η</mi><mi>k</mi><mo>−</mo><mn>10</mn><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><msup><mi>e</mi><mi>η</mi></msup><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\log\Pr(K=k\mid\eta)
+=\log\binom{10}{k}+\eta k-10\log(1+e^\eta).</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mi>k</mi></mrow><annotation encoding="application/x-tex">\eta k</annotation></semantics></math>는
+모수와 통계량의 한 성분짜리 내적이다. 여러 통계량을 쓰는 지수족에서는 이
+자리가
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>η</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\eta^{\mathsf T}T(x)</annotation></semantics></math>가
+된다. 독립 표본에 로그를 취하면 이 내적의 통계량 쪽이 더해진다. 동전
+예에서는 관측 순서 전체를 갖고 다닐 필요 없이 <strong>앞면 횟수를 합해
+두면</strong> 모수에 의존하는 우도를 계산할 수 있다. <a
+href="#xref-140a-3">140A.3절</a>의 베타 갱신도 앞면·뒷면 횟수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>7</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(7,3)</annotation></semantics></math>을
+사전 모수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,1)</annotation></semantics></math>에
+더해
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>8</mn><mo>,</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(8,4)</annotation></semantics></math>를
+얻는 계산이다.</p>
+<p>마지막 항은 모수를 바꾸어도 확률의 합이 1이 되도록 맞추는
+<strong>로그 정규화 함수</strong>다. 동전 예에서 이 함수의 첫 미분은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mi>p</mi></mrow><annotation encoding="application/x-tex">10p</annotation></semantics></math>이고
+둘째 미분은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">10p(1-p)</annotation></semantics></math>다.
+각각 앞면 횟수의 기댓값과 분산이다. 일반 지수족에서도 미분과 합·적분을
+교환할 수 있으면 첫 미분 벡터는 통계량의 기댓값, 둘째 미분 행렬은
+공분산이 된다. <a href="06.html#xref-119">119장</a>의 공분산행렬과 <a
+href="06.html#xref-129-3">129.3절</a>의 지수족을 잇는 계산이다.</p>
+<h4
+id="a.7-카이제곱분포-정규-좌표를-제곱해서-더하기.-coordinates">140A.7
+카이제곱분포 — 정규 좌표를 제곱해서 더하기. (coordinates)</h4>
+<p><a id="xref-140a-7"></a></p>
+<p><a id="140a7-카이제곱분포--정규-좌표를-제곱해서-더하기"></a></p>
+<p>센서 오차를 표준화한 값을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>∼</mo><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">Z\sim N(0,1)</annotation></semantics></math>이라
+하자. 부호를 떼고 오차의 크기를 제곱으로 기록하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mo>=</mo><msup><mi>Z</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">Y=Z^2</annotation></semantics></math>다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">y&gt;0</annotation></semantics></math>일
+때
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mo>≤</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">Y\le y</annotation></semantics></math>가
+되려면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>가
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><msqrt><mi>y</mi></msqrt></mrow><annotation encoding="application/x-tex">-\sqrt y</annotation></semantics></math>와
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mi>y</mi></msqrt><annotation encoding="application/x-tex">\sqrt y</annotation></semantics></math>
+사이에 있어야 한다. 표준정규분포의 대칭성을 쓰면</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">Pr</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>Y</mi><mo>≤</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="prefix">(</mo><msqrt><mi>y</mi></msqrt><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="prefix">(</mo><mi>−</mi><msqrt><mi>y</mi></msqrt><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>2</mn><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="prefix">(</mo><msqrt><mi>y</mi></msqrt><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\Pr(Y\le y)=\Phi(\sqrt y)-\Phi(-\sqrt y)=2\Phi(\sqrt y)-1.</annotation></semantics></math></p>
+<p>이를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>로
+미분한다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ϕ</mi><annotation encoding="application/x-tex">\phi</annotation></semantics></math>를
+표준정규밀도라고 쓰면</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>Y</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>2</mn><mi>ϕ</mi><mo stretchy="false" form="prefix">(</mo><msqrt><mi>y</mi></msqrt><mo stretchy="false" form="postfix">)</mo><mfrac><mn>1</mn><mrow><mn>2</mn><msqrt><mi>y</mi></msqrt></mrow></mfrac><mo>=</mo><mfrac><mrow><msup><mi>y</mi><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msup><msup><mi>e</mi><mrow><mi>−</mi><mi>y</mi><mi>/</mi><mn>2</mn></mrow></msup></mrow><msqrt><mrow><mn>2</mn><mi>π</mi></mrow></msqrt></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi>y</mi><mo>&gt;</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">f_Y(y)=2\phi(\sqrt y)\frac{1}{2\sqrt y}
+      =\frac{y^{-1/2}e^{-y/2}}{\sqrt{2\pi}},\qquad y&gt;0.</annotation></semantics></math></p>
+<p>계수 2는 양쪽 끝
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><msqrt><mi>y</mi></msqrt><mo>,</mo><msqrt><mi>y</mi></msqrt></mrow><annotation encoding="application/x-tex">-\sqrt y,\sqrt y</annotation></semantics></math>에서,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><msqrt><mi>y</mi></msqrt><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">1/(2\sqrt y)</annotation></semantics></math>는
+제곱근의 미분에서 온다. 감마밀도
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>b</mi><mi>a</mi></msup><msup><mi>y</mi><mrow><mi>a</mi><mo>−</mo><mn>1</mn></mrow></msup><msup><mi>e</mi><mrow><mi>−</mi><mi>b</mi><mi>y</mi></mrow></msup><mi>/</mi><mi mathvariant="normal">Γ</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">b^a y^{a-1}e^{-by}/\Gamma(a)</annotation></semantics></math>와
+비교하고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Γ</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msqrt><mi>π</mi></msqrt></mrow><annotation encoding="application/x-tex">\Gamma(1/2)=\sqrt\pi</annotation></semantics></math>를
+쓰면, 형상
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math>와
+율
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math>인
+감마분포다. 이것이 자유도 1인
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>χ</mi><mn>1</mn><mn>2</mn></msubsup><annotation encoding="application/x-tex">\chi^2_1</annotation></semantics></math>이다.</p>
+<p>이제 독립 표준정규변수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>Z</mi><mi>ν</mi></msub></mrow><annotation encoding="application/x-tex">Z_1,\dots,Z_\nu</annotation></semantics></math>를
+하나씩 제곱해서 더하자. 제곱한 값도 서로 독립이므로, <a
+href="06.html#xref-123">123장</a>의 적률생성함수는 합에서 곱해진다. 제곱
+하나는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><msup><mi>Z</mi><mn>2</mn></msup></msub><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mn>2</mn><mi>s</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">M_{Z^2}(s)=(1-2s)^{-1/2}</annotation></semantics></math>이다.
+이 식은 위 밀도에
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mi>s</mi><mi>y</mi></mrow></msup><annotation encoding="application/x-tex">e^{sy}</annotation></semantics></math>를
+곱해 적분할 때 지수항이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mi>−</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo>−</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mi>y</mi></mrow></msup><annotation encoding="application/x-tex">e^{-(1/2-s)y}</annotation></semantics></math>로
+바뀌는 데서 나온다. 따라서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>&lt;</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">s&lt;1/2</annotation></semantics></math>에서</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mrow><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>ν</mi></munderover><msubsup><mi>Z</mi><mi>j</mi><mn>2</mn></msubsup></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mn>2</mn><mi>s</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msup><msup><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo><mi>ν</mi></msup><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mn>2</mn><mi>s</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mi>ν</mi><mi>/</mi><mn>2</mn></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">M_{\sum_{j=1}^{\nu}Z_j^2}(s)
+  =\bigl((1-2s)^{-1/2}\bigr)^\nu
+  =(1-2s)^{-\nu/2}.</annotation></semantics></math></p>
+<p>이것은 형상
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ν</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\nu/2</annotation></semantics></math>,
+율
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math>인
+감마분포의 적률생성함수다. 그러므로 독립 정규 좌표
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ν</mi><annotation encoding="application/x-tex">\nu</annotation></semantics></math>개의
+제곱합은</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>∼</mo><msubsup><mi>χ</mi><mi>ν</mi><mn>2</mn></msubsup><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>f</mi><mi>Q</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><msup><mi>q</mi><mrow><mi>ν</mi><mi>/</mi><mn>2</mn><mo>−</mo><mn>1</mn></mrow></msup><msup><mi>e</mi><mrow><mi>−</mi><mi>q</mi><mi>/</mi><mn>2</mn></mrow></msup></mrow><mrow><msup><mn>2</mn><mrow><mi>ν</mi><mi>/</mi><mn>2</mn></mrow></msup><mi mathvariant="normal">Γ</mi><mo stretchy="false" form="prefix">(</mo><mi>ν</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi>q</mi><mo>&gt;</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">Q\sim\chi^2_\nu,\qquad
+f_Q(q)=\frac{q^{\nu/2-1}e^{-q/2}}{2^{\nu/2}\Gamma(\nu/2)},\qquad q&gt;0.</annotation></semantics></math></p>
+<p>한 방향을 더할 때마다 감마 형상에
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math>가
+더해지고 자유도는 1 늘어난다. 예를 들어 두 독립 좌표의 제곱합
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>χ</mi><mn>2</mn><mn>2</mn></msubsup><annotation encoding="application/x-tex">\chi^2_2</annotation></semantics></math>는
+형상이 1인 감마분포, 곧 율
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math>의
+지수분포다.</p>
+<p><strong>미적분 연습 — 구의 부피에서 카이제곱 밀도 구하기.</strong>
+표준정규벡터
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>∈</mo><msup><mi mathvariant="double-struck">ℝ</mi><mi>ν</mi></msup></mrow><annotation encoding="application/x-tex">Z\in\mathbb R^\nu</annotation></semantics></math>의
+결합밀도는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>π</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mi>ν</mi><mi>/</mi><mn>2</mn></mrow></msup><msup><mi>e</mi><mrow><mi>−</mi><mo stretchy="false" form="postfix">∥</mo><mi>z</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mi>/</mi><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">(2\pi)^{-\nu/2}e^{-\|z\|^2/2}</annotation></semantics></math>다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><msup><mi>Z</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>Z</mi></mrow><annotation encoding="application/x-tex">Q=Z^{\mathsf T}Z</annotation></semantics></math>의
+밀도를 다음 순서로 구해 보자. 먼저
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ν</mi><annotation encoding="application/x-tex">\nu</annotation></semantics></math>는
+양의 정수로 둔다.</p>
+<ol type="1">
+<li>직교행렬
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>O</mi><annotation encoding="application/x-tex">O</annotation></semantics></math>에
+대해
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>O</mi><mi>z</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mo>=</mo><mo stretchy="false" form="postfix">∥</mo><mi>z</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\|Oz\|^2=\|z\|^2</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mrow><mi mathvariant="normal">det</mi><mo>&#8289;</mo></mrow><mi>O</mi><mo stretchy="false" form="prefix">|</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">|\det O|=1</annotation></semantics></math>임을
+확인하라. 밀도와 부피가 모두 보존되므로, 확률은 방향에 관계없이
+원점에서의 거리에 따라 달라진다.</li>
+<li>단위 공의 부피를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>v</mi><mi>ν</mi></msub><annotation encoding="application/x-tex">v_\nu</annotation></semantics></math>라고
+하자. 확대 사상
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><msub><mi>I</mi><mi>ν</mi></msub></mrow><annotation encoding="application/x-tex">rI_\nu</annotation></semantics></math>의
+행렬식으로 반지름
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>인
+공의 부피가
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>ν</mi></msub><msup><mi>r</mi><mi>ν</mi></msup></mrow><annotation encoding="application/x-tex">v_\nu r^\nu</annotation></semantics></math>임을
+보이라. 이를 미분하면 반지름
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
+부근의 얇은 껍질 부피는 일차 근사에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ν</mi><msub><mi>v</mi><mi>ν</mi></msub><msup><mi>r</mi><mrow><mi>ν</mi><mo>−</mo><mn>1</mn></mrow></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">\nu v_\nu r^{\nu-1}\,dr</annotation></semantics></math>이다.
+여기에 정규밀도의 반지름별 값
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mi>−</mi><msup><mi>r</mi><mn>2</mn></msup><mi>/</mi><mn>2</mn></mrow></msup><annotation encoding="application/x-tex">e^{-r^2/2}</annotation></semantics></math>를
+곱하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mo stretchy="false" form="postfix">∥</mo><mi>Z</mi><mo stretchy="false" form="postfix">∥</mo></mrow><annotation encoding="application/x-tex">R=\|Z\|</annotation></semantics></math>의
+밀도가
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>r</mi><mrow><mi>ν</mi><mo>−</mo><mn>1</mn></mrow></msup><msup><mi>e</mi><mrow><mi>−</mi><msup><mi>r</mi><mn>2</mn></msup><mi>/</mi><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">r^{\nu-1}e^{-r^2/2}</annotation></semantics></math>에
+비례함을 얻는다.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><msup><mi>r</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">q=r^2</annotation></semantics></math>로
+치환하라. 그러면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>r</mi><mrow><mi>ν</mi><mo>−</mo><mn>1</mn></mrow></msup><mi>d</mi><mi>r</mi><mo>=</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><msup><mi>q</mi><mrow><mi>ν</mi><mi>/</mi><mn>2</mn><mo>−</mo><mn>1</mn></mrow></msup><mi>d</mi><mi>q</mi></mrow><annotation encoding="application/x-tex">r^{\nu-1}dr=\tfrac12q^{\nu/2-1}dq</annotation></semantics></math>이므로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>의
+밀도는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>q</mi><mrow><mi>ν</mi><mi>/</mi><mn>2</mn><mo>−</mo><mn>1</mn></mrow></msup><msup><mi>e</mi><mrow><mi>−</mi><mi>q</mi><mi>/</mi><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">q^{\nu/2-1}e^{-q/2}</annotation></semantics></math>에
+비례한다. 이 식을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>부터
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∞</mi><annotation encoding="application/x-tex">\infty</annotation></semantics></math>까지
+적분하고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mi>q</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">u=q/2</annotation></semantics></math>로
+치환하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mrow><mi>ν</mi><mi>/</mi><mn>2</mn></mrow></msup><mi mathvariant="normal">Γ</mi><mo stretchy="false" form="prefix">(</mo><mi>ν</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">2^{\nu/2}\Gamma(\nu/2)</annotation></semantics></math>가
+된다. 이 값으로 나누면 위의 카이제곱 밀도가 나온다. 단위 공의 부피
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>v</mi><mi>ν</mi></msub><annotation encoding="application/x-tex">v_\nu</annotation></semantics></math>는
+전체 확률을 1로 맞출 때 상수에 흡수된다.</li>
+</ol>
+<p><strong>두 숫자를 구별하자.</strong> 자유도
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ν</mi><annotation encoding="application/x-tex">\nu</annotation></semantics></math>는
+남은 독립 정규 방향의 개수이고, 감마 형상
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ν</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\nu/2</annotation></semantics></math>는
+그 방향들의 제곱합을 표현하는 모수다. 자유도를 반으로 줄이는 것이
+아니다. 정규성의 Pearson 적합도 검정에서는 표본값의 제곱 대신 구간 도수
+차이의 제곱합을 쓰며, 다항 중심극한정리와 직교사영으로 카이제곱 기준
+분포가 나온다. <a href="../notes/chi-square.html">카이제곱 노트
+1.1–1.2절</a>에서 감마 꼬리 적분과 실제 검정에 입력하는 자유도를
+구별한다.</p>
+<p><strong>특수함수로 누적확률까지 계산하기.</strong> 같은 적분을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>에서
+멈추면</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">Pr</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>Q</mi><mo>≤</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><mi>γ</mi><mo stretchy="false" form="prefix">(</mo><mi>ν</mi><mi>/</mi><mn>2</mn><mo>,</mo><mi>q</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mi mathvariant="normal">Γ</mi><mo stretchy="false" form="prefix">(</mo><mi>ν</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi>γ</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>x</mi></msubsup><msup><mi>u</mi><mrow><mi>a</mi><mo>−</mo><mn>1</mn></mrow></msup><msup><mi>e</mi><mrow><mi>−</mi><mi>u</mi></mrow></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>u</mi></mrow><annotation encoding="application/x-tex">\Pr(Q\le q)=\frac{\gamma(\nu/2,q/2)}{\Gamma(\nu/2)},\qquad
+\gamma(a,x)=\int_0^x u^{a-1}e^{-u}\,du</annotation></semantics></math></p>
+<p>를 얻는다. 분모의 감마함수는 밀도 전체의 면적을 1로 맞추고, 분자의
+하부 불완전 감마함수는 그중
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>까지의
+면적을 센다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ν</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\nu=2</annotation></semantics></math>를
+대입해
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>q</mi><mi>/</mi><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">1-e^{-q/2}</annotation></semantics></math>를
+얻는지 확인하라. 일반 밀도식은 실수 자유도
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ν</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\nu&gt;0</annotation></semantics></math>에도
+적용된다. 정규 좌표의 개수로 해석한 위 유도에서는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ν</mi><annotation encoding="application/x-tex">\nu</annotation></semantics></math>가
+정수다.</p>
+<p><strong>표본에서는 어느 방향을 제곱해 더할까?</strong> 센서 측정값이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>6</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2,4,6)</annotation></semantics></math>이면
+표본평균은 4이고 잔차는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>2</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-2,0,2)</annotation></semantics></math>다.
+첫째와 둘째 잔차를 정하면 셋째는 합이 0이 되도록 정해진다. 잔차는 3차원
+공간에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,1,1)</annotation></semantics></math>에
+수직인 2차원 평면에 놓인다. 예를 들어 이 평면의 정규직교기저를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mi>−</mi><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><msqrt><mn>2</mn></msqrt></mrow><annotation encoding="application/x-tex">(1,0,-1)/\sqrt2</annotation></semantics></math>와
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mi>−</mi><mn>2</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><msqrt><mn>6</mn></msqrt></mrow><annotation encoding="application/x-tex">(1,-2,1)/\sqrt6</annotation></semantics></math>으로
+잡으면, 잔차의 두 좌표는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>2</mn><msqrt><mn>2</mn></msqrt></mrow><annotation encoding="application/x-tex">-2\sqrt2</annotation></semantics></math>와
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>이다.
+좌표의 제곱합은 8로, 원래 잔차를 제곱해 더한 값과 같다.</p>
+<p>같은 정규모집단에서 독립적으로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>개를
+측정했다고 하자. 첫 기저벡터를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><msqrt><mi>n</mi></msqrt></mrow><annotation encoding="application/x-tex">(1,\dots,1)/\sqrt n</annotation></semantics></math>으로
+잡으면 그 방향의 좌표는 표본평균에 대응한다. 나머지
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n-1</annotation></semantics></math>개
+직교 방향에서는 공통 평균이 사라진다. 정규 오차에서 이 좌표들은 독립이고
+분산은 모두
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>σ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\sigma^2</annotation></semantics></math>다.
+그래서 잔차제곱합을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>σ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\sigma^2</annotation></semantics></math>로
+나눈
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><msup><mi>S</mi><mn>2</mn></msup><mi>/</mi><msup><mi>σ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">(n-1)S^2/\sigma^2</annotation></semantics></math>는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>χ</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><mn>2</mn></msubsup><annotation encoding="application/x-tex">\chi^2_{n-1}</annotation></semantics></math>을
+따른다. 원래 잔차 세 성분의 합은 0이고, 독립인 것은 잔차평면의 정규직교
+좌표 두 개다. 위 자료의 잔차제곱합은 8, 표본분산
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>S</mi><mn>2</mn></msup><annotation encoding="application/x-tex">S^2</annotation></semantics></math>는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mi>/</mi><mn>2</mn><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">8/2=4</annotation></semantics></math>다.
+분산이 4라는 가정 아래 통계량은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mi>/</mi><mn>4</mn><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">8/4=2</annotation></semantics></math>이며
+기준 분포는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>χ</mi><mn>2</mn><mn>2</mn></msubsup><annotation encoding="application/x-tex">\chi^2_2</annotation></semantics></math>다.
+평균이 미리 주어져 그 평균을 빼는 경우에는 표본평균 방향도 남아서
+자유도는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>이다.</p>
+<p><strong>사영행렬로 일반화하기.</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>∼</mo><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><msub><mi>I</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">Z\sim N(0,I_n)</annotation></semantics></math>와
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><msup><mi>P</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mo>=</mo><msup><mi>P</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">P=P^{\mathsf T}=P^2</annotation></semantics></math>에
+대해
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>P</mi><mi>Z</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mo>=</mo><msup><mi>Z</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>P</mi><mi>Z</mi><mo>∼</mo><mrow><mi mathvariant="normal">Gamma</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>r</mi><mi>/</mi><mn>2</mn><mo>,</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\|PZ\|^2=Z^{\mathsf T}PZ\sim\operatorname{Gamma}(r/2,1/2)</annotation></semantics></math>이며
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mrow><mi mathvariant="normal">rank</mi><mo>&#8289;</mo></mrow><mi>P</mi><mo>=</mo><mrow><mi mathvariant="normal">tr</mi><mo>&#8289;</mo></mrow><mi>P</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">r=\operatorname{rank}P=\operatorname{tr}P\ge1</annotation></semantics></math>이다.
+직교 대각화로 고유값 1인
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>개
+방향만 남긴다. 일반 대칭행렬의 이차형식은 고유값으로 가중한 정규
+제곱합이므로 항상 단일 감마분포라고 할 수는 없다. <span>감마함수 노트
+12절</span></p>
+<h4 id="a.8-student-t분포-평균을-표준화할-때-분모도-추정한다.">140A.8
+Student
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>분포
+— 평균을 표준화할 때 분모도 추정한다.</h4>
+<p>위 세 값으로 모집단 평균이 3인지 살펴보자. 모집단 표준편차를 모르는
+경우 표본 표준편차
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">S=2</annotation></semantics></math>를
+넣으면</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mfrac><mrow><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo>−</mo><mn>3</mn></mrow><mrow><mi>S</mi><mi>/</mi><msqrt><mn>3</mn></msqrt></mrow></mfrac><mo>=</mo><mfrac><msqrt><mn>3</mn></msqrt><mn>2</mn></mfrac><mo>≈</mo><mn>0.866</mn></mrow><annotation encoding="application/x-tex">t=\frac{\bar x-3}{S/\sqrt3}=\frac{\sqrt3}{2}\approx0.866</annotation></semantics></math></p>
+<p>이다. 평균이 3이라는 가정 아래 정규표본을 다시 뽑을 때, 분자의
+표준정규 좌표와 분모를 만드는 잔차 좌표들은 등분산 정규표본의 서로
+직교하는 방향에서 오므로 독립이다. 따라서 통계량은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mi>/</mi><msqrt><mrow><mi>U</mi><mi>/</mi><mi>ν</mi></mrow></msqrt></mrow><annotation encoding="application/x-tex">Z/\sqrt{U/\nu}</annotation></semantics></math>
+꼴이고,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>는
+표준정규,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>∼</mo><msubsup><mi>χ</mi><mi>ν</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">U\sim\chi^2_\nu</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ν</mi><mo>=</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\nu=n-1=2</annotation></semantics></math>다.
+자유도가 2인 까닭은 분모의 분산 추정에 남은 방향이 두 개이기 때문이다.
+자유도가 작으면 분모의 변동이 커서 분모가 우연히 작을 때 큰 절댓값이
+나오기 쉽고, 자유도가 커지면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mi>/</mi><mi>ν</mi></mrow><annotation encoding="application/x-tex">U/\nu</annotation></semantics></math>가
+1 부근에 모여
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>분포가
+표준정규분포에 가까워진다.</p>
+<h4
+id="a.9-f분포-두-제곱합의-자유도를-각각-센다.-degrees-of-freedom">140A.9
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>분포
+— 두 제곱합의 자유도를 각각 센다. (degrees of freedom)</h4>
+<p><a id="xref-140a-9"></a></p>
+<p><a id="140a9-f분포--두-제곱합의-자유도를-각각-센다"></a></p>
+<p>첫 센서의 세 값
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>6</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2,4,6)</annotation></semantics></math>과
+둘째 센서의 다섯 값
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>5</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,2,3,4,5)</annotation></semantics></math>를
+비교하자. 둘째 센서의 평균은 3, 잔차제곱합은 10, 표본분산은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mi>/</mi><mn>4</mn><mo>=</mo><mn>2.5</mn></mrow><annotation encoding="application/x-tex">10/4=2.5</annotation></semantics></math>다.
+두 표본이 독립인 정규표본이고 두 모집단 분산이 같다면,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>=</mo><mfrac><msubsup><mi>S</mi><mn>1</mn><mn>2</mn></msubsup><msubsup><mi>S</mi><mn>2</mn><mn>2</mn></msubsup></mfrac><mo>=</mo><mfrac><mrow><mn>8</mn><mi>/</mi><mn>2</mn></mrow><mrow><mn>10</mn><mi>/</mi><mn>4</mn></mrow></mfrac><mo>=</mo><mn>1.6</mn></mrow><annotation encoding="application/x-tex">F=\frac{S_1^2}{S_2^2}
+  =\frac{8/2}{10/4}=1.6</annotation></semantics></math></p>
+<p>의 기준 분포는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>F</mi><mrow><mn>2</mn><mo>,</mo><mn>4</mn></mrow></msub><annotation encoding="application/x-tex">F_{2,4}</annotation></semantics></math>다.
+분자는 첫 표본에서 평균을 뺀 두 방향, 분모는 둘째 표본에서 평균을 뺀 네
+방향을 쓴다. 센서의 순서를 바꾸면 통계량은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>1.6</mn></mrow><annotation encoding="application/x-tex">1/1.6</annotation></semantics></math>이
+되고 기준 분포도
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>F</mi><mrow><mn>4</mn><mo>,</mo><mn>2</mn></mrow></msub><annotation encoding="application/x-tex">F_{4,2}</annotation></semantics></math>로
+바뀐다. 일반적으로 서로 독립인 두 카이제곱변수를 각각의 자유도로 나눈 뒤
+그 비를 구하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>분포를
+얻는다. 따라서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mi>ν</mi></msub><annotation encoding="application/x-tex">t_\nu</annotation></semantics></math>를
+제곱하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>F</mi><mrow><mn>1</mn><mo>,</mo><mi>ν</mi></mrow></msub><annotation encoding="application/x-tex">F_{1,\nu}</annotation></semantics></math>가
+된다. 표준정규 좌표 하나의 제곱이 분자에 오기 때문이다.</p>
+<p><strong>회귀에서 다시 세기.</strong> 관측값 10개에 절편만 넣은 모형과
+절편에 독립인 설명변수 방향 두 개를 더한 모형을 비교하자. 두 적합공간의
+차원은 1과 3이다. 더 큰 모형에서 줄어든 잔차제곱합을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>−</mo><mn>1</mn><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">3-1=2</annotation></semantics></math>로
+나누고, 그 모형에 남은 잔차제곱합을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mo>−</mo><mn>3</mn><mo>=</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">10-3=7</annotation></semantics></math>로
+나눈 뒤 두 값을 비교한다. 예를 들어 잔차제곱합이 30에서 14로 줄면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>16</mn><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>14</mn><mi>/</mi><mn>7</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">F=(16/2)/(14/7)=4</annotation></semantics></math>다.
+추가한 두 계수가 모두 0이라는 가정과 독립·등분산 정규 오차 아래 기준
+분포는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>F</mi><mrow><mn>2</mn><mo>,</mo><mn>7</mn></mrow></msub><annotation encoding="application/x-tex">F_{2,7}</annotation></semantics></math>이다.
+분자의 자유도는 새로 적합한 방향 수이고, 분모의 자유도는 큰 모형을
+적합한 뒤 남은 방향 수다.</p>
+<h4 id="a.10-선택-심화-제곱합에서-그람-행렬로.">140A.10 선택 심화 —
+제곱합에서 그람 행렬로.</h4>
+<p>독립
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>차원
+표준정규벡터를 행으로 쌓은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>=</mo><msup><mi>X</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>X</mi></mrow><annotation encoding="application/x-tex">W=X^{\mathsf T}X</annotation></semantics></math>는
+좌표 하나의 제곱합을 방향별 외적의 합으로 확장한 것이다. 표본 수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">n\ge m</annotation></semantics></math>에서
+통상적인 Wishart 밀도를 다루고, 그 정규화에 쓰이는 다변량 감마함수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">Γ</mi><mi>m</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mo>∫</mo><mrow><mi>S</mi><mo>&gt;</mo><mn>0</mn></mrow></msub><msup><mi>e</mi><mrow><mi>−</mi><mrow><mi mathvariant="normal">tr</mi><mo>&#8289;</mo></mrow><mi>S</mi></mrow></msup><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">det</mi><mo>&#8289;</mo></mrow><mi>S</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>a</mi><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn></mrow></msup><mi>d</mi><mi>S</mi></mrow><annotation encoding="application/x-tex">\Gamma_m(a)=\int_{S&gt;0}e^{-\operatorname{tr}S}(\det S)^{a-(m+1)/2}dS</annotation></semantics></math>를
+본다(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>&gt;</mo><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">a&gt;(m-1)/2</annotation></semantics></math>).
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">2\times2</annotation></semantics></math>
+Cholesky 분해로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">Γ</mi><mn>2</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msqrt><mi>π</mi></msqrt><mspace width="0.167em"></mspace><mi mathvariant="normal">Γ</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mi mathvariant="normal">Γ</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>−</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\Gamma_2(a)=\sqrt\pi\,\Gamma(a)\Gamma(a-1/2)</annotation></semantics></math>를
+직접 얻는다. Trace·행렬식·그람 행렬·행렬 분해가 하나의 정규화 문제에서
+만나는 예다. <span>노트 15절의 유도와 출처</span></p>
+<p><strong>선행:</strong> <a href="03.html#xref-74">74</a>·<a
+href="04.html#xref-79">79</a>–<a href="04.html#xref-80">80장</a>
+변수변환과 정규화 적분, <a href="06.html#xref-117">117장</a> 분포함수,
+<a href="06.html#xref-121">121</a>–<a href="06.html#xref-122">122장</a>
+감마·베타·정규분포. 베타 사후분포 예에서는 <a
+href="06.html#xref-125-1">125.1절</a>과 <a
+href="06.html#xref-129-1">129.1</a>–<a
+href="06.html#xref-129-2">129.2절</a>을 함께 읽는다. 행렬로 분포를
+옮기는 예는 <a href="02.html#xref-22">22장</a> 행렬과 <a
+href="06.html#xref-116-2">116.2절</a>을, 다변량 정규 예는 <a
+href="02.html#xref-41">41장</a> 직교 대각화와 <a
+href="06.html#xref-119">119장</a> 공분산을 참조한다. 자유도는 <a
+href="02.html#xref-39">39장</a>의 직교사영과 <a
+href="06.html#xref-128">128장</a>의 최소제곱 회귀를 함께 읽는다.</p>
+<p><strong>다시 만나는 곳:</strong> <a
+href="06.html#xref-129-3">129.3절</a> 지수족에서 정규화 항이 하는 일, <a
+href="06.html#xref-130">130</a>–<a href="06.html#xref-131">131장</a>에서
+누적분포와 생존함수의 관계를 다시 읽는다.</p>
+<p><a href="../volumes/06.html">이전 편</a> · <a
+href="../index.html">전체 목차</a> · <a href="../volumes/08.html">다음
+편</a></p>
+</body>
+</html>
