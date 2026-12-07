@@ -6484,19 +6484,18 @@ href="06.html#xref-125">125장</a>에서 이 관점을
 몬테카를로 실습 — 넓이와 분포를 표본으로 읽기. (Monte Carlo)</h4>
 <p><a id="xref-97-6"></a></p>
 <p><a id="976-몬테카를로-실습--넓이와-분포를-표본으로-읽기"></a></p>
-<p><span>Python 코드</span>와 <span>J 코드</span>를 실행한다.</p>
+<p><span>Python 코드</span>를 실행한다.</p>
 <ol type="1">
 <li><strong>점을 던져 원의 넓이 재기.</strong> 단위정사각형에서 균등하게
 점을 뽑고 사분원에 들어온 비율의 네 배로
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>π</mi><annotation encoding="application/x-tex">\pi</annotation></semantics></math>를
-추정한다. Python에서는 1,000점에서 3.120, 16,000점에서 3.150을 얻었고,
-J에서는 각각 3.132와 3.137을 얻었다. 표준오차는 두 언어 모두 약
-0.052에서 0.013으로 줄었다. 점을 16배 뽑으면 표준오차가 약 4분의 1이
-되는 이유를 <a href="06.html#xref-124">124장</a>의 표본평균과
+추정한다. Python에서는 1,000점에서 3.120, 16,000점에서 3.150을 얻었다.
+표준오차는 약 0.052에서 0.013으로 줄었다. 점을 16배 뽑으면 표준오차가 약
+4분의 1이 되는 이유를 <a href="06.html#xref-124">124장</a>의 표본평균과
 연결한다.</li>
 <li><strong>정규 점구름을 카이제곱으로 읽기.</strong> 독립 표준정규 좌표
 두 개로 만든 점 20,000개에서 원점까지의 제곱거리가 2 이하인 비율을
-구한다. Python의 0.6351, J의 0.63615를 <a
+구한다. Python에서 구한 0.6351을 <a
 href="07.html#xref-140a-7">140A.7절</a>에서 유도한
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo>≈</mo><mn>0.6321</mn></mrow><annotation encoding="application/x-tex">1-e^{-1}\approx0.6321</annotation></semantics></math>과
 비교한다.</li>
@@ -10797,12 +10796,10 @@ alt="같은 지진파 기록의 시간 파형과 FFT 진폭 스펙트럼" />
 <figcaption aria-hidden="true">같은 지진파 기록의 시간 파형과 FFT 진폭
 스펙트럼</figcaption>
 </figure>
-<p><strong>Python으로 계산하고 J에 표본 넘기기.</strong>
+<p><strong>Python으로 직접 DFT와 FFT 비교하기.</strong>
 <code>numpy</code>와 <code>pymseed</code>가 필요하다. Python은 공개
-기록을 내려받아 직접 DFT와 FFT를 비교한다. 앞부분 4,096개의 정수 표본을
-<code>mdj-counts.txt</code>로 내보내므로, 같은 폴더에서 J 코드를
-실행하면 정확히 같은 표본을 읽는다. 직접 DFT와 Python FFT 결과의 상대
-차이는 약
+기록을 내려받아 직접 DFT와 FFT를 비교한다. 직접 DFT와 Python FFT 결과의
+상대 차이는 약
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7.6</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>13</mn></mrow></msup></mrow><annotation encoding="application/x-tex">7.6\times10^{-13}</annotation></semantics></math>이었다.</p>
 <div class="sourceCode" id="cb3"><pre
 class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
@@ -10848,49 +10845,11 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a hr
 <span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Recorded samples: </span><span class="sc">{</span>raw<span class="sc">.</span>size<span class="sc">}</span><span class="ss">, FFT input: </span><span class="sc">{</span>N<span class="sc">}</span><span class="ss">&quot;</span>)</span>
 <span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Relative difference between DFT and FFT: </span><span class="sc">{</span>relative_error<span class="sc">:.2e}</span><span class="ss">&quot;</span>)</span>
 <span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a><span class="co"># Export the unchanged integer counts so J reads exactly the same input.</span></span>
-<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a>np.savetxt(<span class="st">&quot;mdj-counts.txt&quot;</span>, raw[:N].astype(np.int64), fmt<span class="op">=</span><span class="st">&quot;</span><span class="sc">%d</span><span class="st">&quot;</span>)</span>
-<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a>freq <span class="op">=</span> np.fft.rfftfreq(N, d<span class="op">=</span><span class="dv">1</span><span class="op">/</span><span class="dv">20</span>)</span>
-<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a>amplitude <span class="op">=</span> <span class="dv">2</span> <span class="op">*</span> np.<span class="bu">abs</span>(fast[:N<span class="op">//</span><span class="dv">2</span> <span class="op">+</span> <span class="dv">1</span>]) <span class="op">/</span> N</span>
-<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a>amplitude[[<span class="dv">0</span>, <span class="op">-</span><span class="dv">1</span>]] <span class="op">/=</span> <span class="dv">2</span></span>
-<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a>np.savetxt(<span class="st">&quot;mdj-python-spectrum.txt&quot;</span>,</span>
-<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a>           np.column_stack((freq, amplitude)), fmt<span class="op">=</span><span class="st">&quot;</span><span class="sc">%.12f</span><span class="st">&quot;</span>)</span></code></pre></div>
-<p><strong>J에서 버터플라이로 계산하기.</strong> <code>fft</code>는
-짝수·홀수 표본을 각각 재귀적으로 변환하고, 위상 인자를 곱한 홀수 쪽을 한
-번 더하고 한 번 뺀다. Python과 J 모두 같은 평균을 빼고, 양의 주파수
-성분의 진폭은
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo stretchy="false" form="prefix">|</mo><msub><mi>X</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">|</mo><mi>/</mi><mi>N</mi></mrow><annotation encoding="application/x-tex">2|X_k|/N</annotation></semantics></math>으로
-계산한다. 0 Hz와 10 Hz는 한 번만 세므로 두 배를 적용하지 않는다. 두 출력
-파일에서 주파수 칸 2,049개가 모두 같았고, 진폭의 최대 차이는 약
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.9</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>11</mn></mrow></msup></mrow><annotation encoding="application/x-tex">2.9\times10^{-11}</annotation></semantics></math>
-기록 단위였다.</p>
-<div class="sourceCode" id="cb4"><pre class="sourceCode j"><code class="sourceCode j"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>fft <span class="bu">=:</span> <span class="dv">3</span> <span class="re">: 0</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="kw">n</span> <span class="bu">=.</span> <span class="op">#</span> <span class="kw">y</span></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if.</span> <span class="kw">n</span> <span class="op">=</span> <span class="dv">1</span> <span class="cf">do.</span> <span class="kw">y</span> <span class="cf">return.</span> <span class="cf">end.</span></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  half <span class="bu">=.</span> <span class="kw">n</span> <span class="op">%</span> <span class="dv">2</span></span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  index <span class="bu">=.</span> <span class="dv">2</span> <span class="op">*</span> <span class="op">i.</span> half</span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  even <span class="bu">=.</span> fft index <span class="op">{</span> <span class="kw">y</span></span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>  odd <span class="bu">=.</span> fft <span class="re">(</span><span class="dv">1</span> <span class="op">+</span> index<span class="re">)</span> <span class="op">{</span> <span class="kw">y</span></span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>  phase <span class="bu">=.</span> <span class="op">^</span> <span class="re">(</span><span class="dv">0j_1</span> <span class="op">*</span> <span class="op">o.</span> <span class="dv">2</span><span class="re">)</span> <span class="op">*</span> <span class="re">(</span><span class="op">i.</span> half<span class="re">)</span> <span class="op">%</span> <span class="kw">n</span></span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>  rotated <span class="bu">=.</span> phase <span class="op">*</span> odd</span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>  <span class="re">(</span>even <span class="op">+</span> rotated<span class="re">)</span> <span class="op">,</span> even <span class="op">-</span> rotated</span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="re">)</span></span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>chars <span class="bu">=:</span> <span class="re">(</span><span class="dv">1</span><span class="op">!:</span><span class="dv">1</span><span class="re">)</span> <span class="op">&lt;</span><span class="st">&#39;mdj-counts.txt&#39;</span></span>
-<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>chars <span class="bu">=:</span> <span class="st">&#39;_&#39;</span> <span class="re">(</span><span class="op">I.</span> chars <span class="op">=</span> <span class="st">&#39;-&#39;</span><span class="re">)</span> <span class="op">}</span> chars</span>
-<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>chars <span class="bu">=:</span> <span class="st">&#39; &#39;</span> <span class="re">(</span><span class="op">I.</span> chars <span class="op">=</span> <span class="dv">10</span> <span class="op">{</span> <span class="kw">a.</span><span class="re">)</span> <span class="op">}</span> chars</span>
-<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>counts <span class="bu">=:</span> <span class="dv">0</span> <span class="op">&quot;.</span> chars</span>
-<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>N <span class="bu">=:</span> <span class="op">#</span> counts</span>
-<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a><span class="kw">x</span> <span class="bu">=:</span> counts <span class="op">-</span> <span class="re">(</span><span class="op">+/</span> counts<span class="re">)</span> <span class="op">%</span> N</span>
-<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>half <span class="bu">=:</span> N <span class="op">%</span> <span class="dv">2</span></span>
-<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>bins <span class="bu">=:</span> <span class="op">i.</span> <span class="dv">1</span> <span class="op">+</span> half</span>
-<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>frequency <span class="bu">=:</span> <span class="re">(</span><span class="dv">20</span> <span class="op">*</span> bins<span class="re">)</span> <span class="op">%</span> N</span>
-<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>spectrum <span class="bu">=:</span> fft <span class="kw">x</span></span>
-<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>amplitude <span class="bu">=:</span> <span class="re">(</span><span class="dv">2</span> <span class="op">*</span> <span class="op">|</span> bins <span class="op">{</span> spectrum<span class="re">)</span> <span class="op">%</span> N</span>
-<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>endpoints <span class="bu">=:</span> <span class="dv">0</span> <span class="op">,</span> half</span>
-<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>amplitude <span class="bu">=:</span> <span class="re">((</span>endpoints <span class="op">{</span> amplitude<span class="re">)</span> <span class="op">%</span> <span class="dv">2</span><span class="re">)</span> endpoints <span class="op">}</span> amplitude</span>
-<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a>output <span class="bu">=:</span> frequency <span class="op">,.</span> amplitude</span>
-<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a><span class="re">(</span><span class="op">,</span> <span class="re">(</span><span class="dv">0j12</span> <span class="op">&quot;:</span> output<span class="re">)</span> <span class="op">,.</span> <span class="dv">10</span> <span class="op">{</span> <span class="kw">a.</span><span class="re">)</span> <span class="re">(</span><span class="dv">1</span><span class="op">!:</span><span class="dv">2</span><span class="re">)</span> <span class="op">&lt;</span><span class="st">&#39;mdj-j-spectrum.txt&#39;</span></span></code></pre></div>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a>freq <span class="op">=</span> np.fft.rfftfreq(N, d<span class="op">=</span><span class="dv">1</span><span class="op">/</span><span class="dv">20</span>)</span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a>amplitude <span class="op">=</span> <span class="dv">2</span> <span class="op">*</span> np.<span class="bu">abs</span>(fast[:N<span class="op">//</span><span class="dv">2</span> <span class="op">+</span> <span class="dv">1</span>]) <span class="op">/</span> N</span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a>amplitude[[<span class="dv">0</span>, <span class="op">-</span><span class="dv">1</span>]] <span class="op">/=</span> <span class="dv">2</span></span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a>np.savetxt(<span class="st">&quot;mdj-python-spectrum.txt&quot;</span>,</span>
+<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a>           np.column_stack((freq, amplitude)), fmt<span class="op">=</span><span class="st">&quot;</span><span class="sc">%.12f</span><span class="st">&quot;</span>)</span></code></pre></div>
 <p><strong>후속 실습 — 냉전기 관측 기록에도 같은 FFT를
 적용한다.</strong> 컬럼비아대 라몬트–도허티 지구관측소의 보로보예(BRV)
 아카이브에는 1966–1996년 지하 핵실험 711건의 디지털 파형이 CSS 3.0
@@ -10906,12 +10865,10 @@ AH 파형 목록</a></p>
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mi>s</mi></msub><annotation encoding="application/x-tex">f_s</annotation></semantics></math>,
 선택한 시작 표본을 함께 적는다. 압축을 푼 AH 파일은 ObsPy의 AH 읽기
 기능으로 열고, 한 트레이스 안의 연속 표본 4,096개를 고른다. 그 길이가
-없으면 더 짧은 2의 거듭제곱 길이를 택해 두 구현에 똑같이 넣는다.
-Python에서는 위 코드의 기록 읽기 부분 대신 이 표본을 사용하고, J에는
-표본의 소수부를 보존한 텍스트를 넘긴다. 두 코드의 20 Hz 상수를 해당
-기록의
+없으면 더 짧은 2의 거듭제곱 길이를 택한다. Python 코드의 기록 읽기 부분
+대신 이 표본을 사용하고, 코드의 20 Hz 상수를 해당 기록의
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mi>s</mi></msub><annotation encoding="application/x-tex">f_s</annotation></semantics></math>로
-바꾸며, 마지막 주파수 칸은
+바꾼다. 마지막 주파수 칸은
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>s</mi></msub><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">f_s/2</annotation></semantics></math>다.</p>
 <p>평균을 뺀 같은 표본에 직접 DFT와 FFT를 적용하고, 스펙트럼의 상대
 차이와 파일 읽기를 제외한 계산 시간을 각각 비교한다. 기록마다 표본률이
@@ -11028,59 +10985,59 @@ JPEG 라이브러리 버전에 따라 조금 달라질 수 있다.</p>
 <code>jpeg-demo/</code>에 원본 PNG, 압축된 JPEG 두 개, 각각을 복원한
 PNG와 비교 그림을 만든다. 비교 그림의 마지막 칸은 품질 15의 절대오차를
 네 배로 밝게 해서 오차가 생긴 위치를 보여 준다.</p>
-<div class="sourceCode" id="cb5"><pre
-class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> PIL <span class="im">import</span> Image, ImageDraw</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>out <span class="op">=</span> Path(<span class="st">&quot;jpeg-demo&quot;</span>)</span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>out.mkdir(exist_ok<span class="op">=</span><span class="va">True</span>)</span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>size <span class="op">=</span> <span class="dv">256</span></span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>y, x <span class="op">=</span> np.indices((size, size))</span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>pixels <span class="op">=</span> <span class="dv">40</span> <span class="op">+</span> <span class="fl">0.45</span><span class="op">*</span>x <span class="op">+</span> <span class="fl">0.20</span><span class="op">*</span>y <span class="op">+</span> <span class="dv">12</span><span class="op">*</span>np.sin(x<span class="op">/</span><span class="dv">10</span>)</span>
-<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>pixels[(x<span class="op">-</span><span class="dv">80</span>)<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> (y<span class="op">-</span><span class="dv">75</span>)<span class="op">**</span><span class="dv">2</span> <span class="op">&lt;</span> <span class="dv">39</span><span class="op">**</span><span class="dv">2</span>] <span class="op">+=</span> <span class="dv">50</span></span>
-<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>patch <span class="op">=</span> (x <span class="op">&gt;=</span> <span class="dv">128</span>) <span class="op">&amp;</span> (x <span class="op">&lt;</span> <span class="dv">224</span>) <span class="op">&amp;</span> (y <span class="op">&gt;=</span> <span class="dv">128</span>) <span class="op">&amp;</span> (y <span class="op">&lt;</span> <span class="dv">224</span>)</span>
-<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>pixels[patch] <span class="op">+=</span> <span class="dv">25</span> <span class="op">*</span> (<span class="dv">2</span> <span class="op">*</span> ((x[patch]<span class="op">//</span><span class="dv">3</span> <span class="op">+</span> y[patch]<span class="op">//</span><span class="dv">3</span>) <span class="op">%</span> <span class="dv">2</span>) <span class="op">-</span> <span class="dv">1</span>)</span>
-<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>src <span class="op">=</span> np.clip(np.rint(pixels), <span class="dv">0</span>, <span class="dv">255</span>).astype(np.uint8)</span>
-<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>original <span class="op">=</span> Image.fromarray(src)</span>
-<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>original.save(out <span class="op">/</span> <span class="st">&quot;original.png&quot;</span>)</span>
-<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a><span class="co"># Orthonormal 8-point DCT matrix and one block inside the textured region.</span></span>
-<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>k <span class="op">=</span> np.arange(<span class="dv">8</span>)[:, <span class="va">None</span>]</span>
-<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>n <span class="op">=</span> np.arange(<span class="dv">8</span>)</span>
-<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>D <span class="op">=</span> np.sqrt(<span class="dv">2</span><span class="op">/</span><span class="dv">8</span>) <span class="op">*</span> np.cos(np.pi <span class="op">*</span> k <span class="op">*</span> (<span class="dv">2</span><span class="op">*</span>n <span class="op">+</span> <span class="dv">1</span>) <span class="op">/</span> <span class="dv">16</span>)</span>
-<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>D[<span class="dv">0</span>] <span class="op">/=</span> np.sqrt(<span class="dv">2</span>)</span>
-<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>block <span class="op">=</span> src[<span class="dv">128</span>:<span class="dv">136</span>, <span class="dv">128</span>:<span class="dv">136</span>].astype(<span class="bu">float</span>) <span class="op">-</span> <span class="dv">128</span></span>
-<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>coeff <span class="op">=</span> D <span class="op">@</span> block <span class="op">@</span> D.T</span>
-<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a>panels <span class="op">=</span> [(<span class="st">&quot;Original&quot;</span>, original)]</span>
-<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> quality <span class="kw">in</span> (<span class="dv">85</span>, <span class="dv">15</span>):</span>
-<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a>    path <span class="op">=</span> out <span class="op">/</span> <span class="ss">f&quot;quality-</span><span class="sc">{</span>quality<span class="sc">}</span><span class="ss">.jpg&quot;</span></span>
-<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a>    original.save(path, <span class="st">&quot;JPEG&quot;</span>, quality<span class="op">=</span>quality)</span>
-<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> Image.<span class="bu">open</span>(path) <span class="im">as</span> jpeg:</span>
-<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a>        restored <span class="op">=</span> np.asarray(jpeg.convert(<span class="st">&quot;L&quot;</span>))</span>
-<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a>        table <span class="op">=</span> np.asarray(jpeg.quantization[<span class="dv">0</span>]).reshape(<span class="dv">8</span>, <span class="dv">8</span>)</span>
-<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a>    decoded <span class="op">=</span> Image.fromarray(restored)</span>
-<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a>    decoded.save(out <span class="op">/</span> <span class="ss">f&quot;decoded-</span><span class="sc">{</span>quality<span class="sc">}</span><span class="ss">.png&quot;</span>)</span>
-<span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a>    error <span class="op">=</span> restored.astype(<span class="bu">float</span>) <span class="op">-</span> src</span>
-<span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a>    mse <span class="op">=</span> np.mean(error<span class="op">**</span><span class="dv">2</span>)</span>
-<span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1"></a>    psnr <span class="op">=</span> <span class="dv">10</span> <span class="op">*</span> np.log10(<span class="dv">255</span><span class="op">**</span><span class="dv">2</span> <span class="op">/</span> mse)</span>
-<span id="cb5-38"><a href="#cb5-38" aria-hidden="true" tabindex="-1"></a>    zeros <span class="op">=</span> np.count_nonzero(np.rint(coeff <span class="op">/</span> table) <span class="op">==</span> <span class="dv">0</span>)</span>
-<span id="cb5-39"><a href="#cb5-39" aria-hidden="true" tabindex="-1"></a>    length <span class="op">=</span> path.stat().st_size</span>
-<span id="cb5-40"><a href="#cb5-40" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>quality<span class="sc">:2d}</span><span class="ss">  </span><span class="sc">{</span>length<span class="sc">:5d}</span><span class="ss"> bytes  </span><span class="sc">{</span>src<span class="sc">.</span>nbytes<span class="op">/</span>length<span class="sc">:5.2f}</span><span class="ss">:1&quot;</span></span>
-<span id="cb5-41"><a href="#cb5-41" aria-hidden="true" tabindex="-1"></a>          <span class="ss">f&quot;  MSE=</span><span class="sc">{</span>mse<span class="sc">:6.2f}</span><span class="ss">  PSNR=</span><span class="sc">{</span>psnr<span class="sc">:5.2f}</span><span class="ss"> dB  block zeros=</span><span class="sc">{</span>zeros<span class="sc">}</span><span class="ss">/64&quot;</span>)</span>
-<span id="cb5-42"><a href="#cb5-42" aria-hidden="true" tabindex="-1"></a>    panels.append((<span class="ss">f&quot;JPEG quality </span><span class="sc">{</span>quality<span class="sc">}</span><span class="ss">&quot;</span>, decoded))</span>
-<span id="cb5-43"><a href="#cb5-43" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-44"><a href="#cb5-44" aria-hidden="true" tabindex="-1"></a>difference <span class="op">=</span> Image.fromarray(np.clip(<span class="dv">4</span><span class="op">*</span>np.<span class="bu">abs</span>(error), <span class="dv">0</span>, <span class="dv">255</span>).astype(np.uint8))</span>
-<span id="cb5-45"><a href="#cb5-45" aria-hidden="true" tabindex="-1"></a>panels.append((<span class="st">&quot;Quality 15 error x4&quot;</span>, difference))</span>
-<span id="cb5-46"><a href="#cb5-46" aria-hidden="true" tabindex="-1"></a>preview <span class="op">=</span> Image.new(<span class="st">&quot;RGB&quot;</span>, (<span class="dv">2</span><span class="op">*</span>size, <span class="dv">2</span><span class="op">*</span>(size<span class="op">+</span><span class="dv">22</span>)), <span class="st">&quot;white&quot;</span>)</span>
-<span id="cb5-47"><a href="#cb5-47" aria-hidden="true" tabindex="-1"></a>draw <span class="op">=</span> ImageDraw.Draw(preview)</span>
-<span id="cb5-48"><a href="#cb5-48" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> index, (label, panel) <span class="kw">in</span> <span class="bu">enumerate</span>(panels):</span>
-<span id="cb5-49"><a href="#cb5-49" aria-hidden="true" tabindex="-1"></a>    left, top <span class="op">=</span> (index <span class="op">%</span> <span class="dv">2</span>)<span class="op">*</span>size, (index <span class="op">//</span> <span class="dv">2</span>)<span class="op">*</span>(size<span class="op">+</span><span class="dv">22</span>)</span>
-<span id="cb5-50"><a href="#cb5-50" aria-hidden="true" tabindex="-1"></a>    draw.text((left<span class="op">+</span><span class="dv">6</span>, top<span class="op">+</span><span class="dv">4</span>), label, fill<span class="op">=</span><span class="st">&quot;black&quot;</span>)</span>
-<span id="cb5-51"><a href="#cb5-51" aria-hidden="true" tabindex="-1"></a>    preview.paste(panel, (left, top<span class="op">+</span><span class="dv">22</span>))</span>
-<span id="cb5-52"><a href="#cb5-52" aria-hidden="true" tabindex="-1"></a>preview.save(out <span class="op">/</span> <span class="st">&quot;comparison.png&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> PIL <span class="im">import</span> Image, ImageDraw</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>out <span class="op">=</span> Path(<span class="st">&quot;jpeg-demo&quot;</span>)</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>out.mkdir(exist_ok<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>size <span class="op">=</span> <span class="dv">256</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>y, x <span class="op">=</span> np.indices((size, size))</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>pixels <span class="op">=</span> <span class="dv">40</span> <span class="op">+</span> <span class="fl">0.45</span><span class="op">*</span>x <span class="op">+</span> <span class="fl">0.20</span><span class="op">*</span>y <span class="op">+</span> <span class="dv">12</span><span class="op">*</span>np.sin(x<span class="op">/</span><span class="dv">10</span>)</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>pixels[(x<span class="op">-</span><span class="dv">80</span>)<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> (y<span class="op">-</span><span class="dv">75</span>)<span class="op">**</span><span class="dv">2</span> <span class="op">&lt;</span> <span class="dv">39</span><span class="op">**</span><span class="dv">2</span>] <span class="op">+=</span> <span class="dv">50</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>patch <span class="op">=</span> (x <span class="op">&gt;=</span> <span class="dv">128</span>) <span class="op">&amp;</span> (x <span class="op">&lt;</span> <span class="dv">224</span>) <span class="op">&amp;</span> (y <span class="op">&gt;=</span> <span class="dv">128</span>) <span class="op">&amp;</span> (y <span class="op">&lt;</span> <span class="dv">224</span>)</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>pixels[patch] <span class="op">+=</span> <span class="dv">25</span> <span class="op">*</span> (<span class="dv">2</span> <span class="op">*</span> ((x[patch]<span class="op">//</span><span class="dv">3</span> <span class="op">+</span> y[patch]<span class="op">//</span><span class="dv">3</span>) <span class="op">%</span> <span class="dv">2</span>) <span class="op">-</span> <span class="dv">1</span>)</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>src <span class="op">=</span> np.clip(np.rint(pixels), <span class="dv">0</span>, <span class="dv">255</span>).astype(np.uint8)</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>original <span class="op">=</span> Image.fromarray(src)</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>original.save(out <span class="op">/</span> <span class="st">&quot;original.png&quot;</span>)</span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a><span class="co"># Orthonormal 8-point DCT matrix and one block inside the textured region.</span></span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>k <span class="op">=</span> np.arange(<span class="dv">8</span>)[:, <span class="va">None</span>]</span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>n <span class="op">=</span> np.arange(<span class="dv">8</span>)</span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>D <span class="op">=</span> np.sqrt(<span class="dv">2</span><span class="op">/</span><span class="dv">8</span>) <span class="op">*</span> np.cos(np.pi <span class="op">*</span> k <span class="op">*</span> (<span class="dv">2</span><span class="op">*</span>n <span class="op">+</span> <span class="dv">1</span>) <span class="op">/</span> <span class="dv">16</span>)</span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>D[<span class="dv">0</span>] <span class="op">/=</span> np.sqrt(<span class="dv">2</span>)</span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>block <span class="op">=</span> src[<span class="dv">128</span>:<span class="dv">136</span>, <span class="dv">128</span>:<span class="dv">136</span>].astype(<span class="bu">float</span>) <span class="op">-</span> <span class="dv">128</span></span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>coeff <span class="op">=</span> D <span class="op">@</span> block <span class="op">@</span> D.T</span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a>panels <span class="op">=</span> [(<span class="st">&quot;Original&quot;</span>, original)]</span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> quality <span class="kw">in</span> (<span class="dv">85</span>, <span class="dv">15</span>):</span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a>    path <span class="op">=</span> out <span class="op">/</span> <span class="ss">f&quot;quality-</span><span class="sc">{</span>quality<span class="sc">}</span><span class="ss">.jpg&quot;</span></span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>    original.save(path, <span class="st">&quot;JPEG&quot;</span>, quality<span class="op">=</span>quality)</span>
+<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> Image.<span class="bu">open</span>(path) <span class="im">as</span> jpeg:</span>
+<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a>        restored <span class="op">=</span> np.asarray(jpeg.convert(<span class="st">&quot;L&quot;</span>))</span>
+<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a>        table <span class="op">=</span> np.asarray(jpeg.quantization[<span class="dv">0</span>]).reshape(<span class="dv">8</span>, <span class="dv">8</span>)</span>
+<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a>    decoded <span class="op">=</span> Image.fromarray(restored)</span>
+<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a>    decoded.save(out <span class="op">/</span> <span class="ss">f&quot;decoded-</span><span class="sc">{</span>quality<span class="sc">}</span><span class="ss">.png&quot;</span>)</span>
+<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a>    error <span class="op">=</span> restored.astype(<span class="bu">float</span>) <span class="op">-</span> src</span>
+<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a>    mse <span class="op">=</span> np.mean(error<span class="op">**</span><span class="dv">2</span>)</span>
+<span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a>    psnr <span class="op">=</span> <span class="dv">10</span> <span class="op">*</span> np.log10(<span class="dv">255</span><span class="op">**</span><span class="dv">2</span> <span class="op">/</span> mse)</span>
+<span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a>    zeros <span class="op">=</span> np.count_nonzero(np.rint(coeff <span class="op">/</span> table) <span class="op">==</span> <span class="dv">0</span>)</span>
+<span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a>    length <span class="op">=</span> path.stat().st_size</span>
+<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>quality<span class="sc">:2d}</span><span class="ss">  </span><span class="sc">{</span>length<span class="sc">:5d}</span><span class="ss"> bytes  </span><span class="sc">{</span>src<span class="sc">.</span>nbytes<span class="op">/</span>length<span class="sc">:5.2f}</span><span class="ss">:1&quot;</span></span>
+<span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a>          <span class="ss">f&quot;  MSE=</span><span class="sc">{</span>mse<span class="sc">:6.2f}</span><span class="ss">  PSNR=</span><span class="sc">{</span>psnr<span class="sc">:5.2f}</span><span class="ss"> dB  block zeros=</span><span class="sc">{</span>zeros<span class="sc">}</span><span class="ss">/64&quot;</span>)</span>
+<span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1"></a>    panels.append((<span class="ss">f&quot;JPEG quality </span><span class="sc">{</span>quality<span class="sc">}</span><span class="ss">&quot;</span>, decoded))</span>
+<span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a>difference <span class="op">=</span> Image.fromarray(np.clip(<span class="dv">4</span><span class="op">*</span>np.<span class="bu">abs</span>(error), <span class="dv">0</span>, <span class="dv">255</span>).astype(np.uint8))</span>
+<span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1"></a>panels.append((<span class="st">&quot;Quality 15 error x4&quot;</span>, difference))</span>
+<span id="cb4-46"><a href="#cb4-46" aria-hidden="true" tabindex="-1"></a>preview <span class="op">=</span> Image.new(<span class="st">&quot;RGB&quot;</span>, (<span class="dv">2</span><span class="op">*</span>size, <span class="dv">2</span><span class="op">*</span>(size<span class="op">+</span><span class="dv">22</span>)), <span class="st">&quot;white&quot;</span>)</span>
+<span id="cb4-47"><a href="#cb4-47" aria-hidden="true" tabindex="-1"></a>draw <span class="op">=</span> ImageDraw.Draw(preview)</span>
+<span id="cb4-48"><a href="#cb4-48" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> index, (label, panel) <span class="kw">in</span> <span class="bu">enumerate</span>(panels):</span>
+<span id="cb4-49"><a href="#cb4-49" aria-hidden="true" tabindex="-1"></a>    left, top <span class="op">=</span> (index <span class="op">%</span> <span class="dv">2</span>)<span class="op">*</span>size, (index <span class="op">//</span> <span class="dv">2</span>)<span class="op">*</span>(size<span class="op">+</span><span class="dv">22</span>)</span>
+<span id="cb4-50"><a href="#cb4-50" aria-hidden="true" tabindex="-1"></a>    draw.text((left<span class="op">+</span><span class="dv">6</span>, top<span class="op">+</span><span class="dv">4</span>), label, fill<span class="op">=</span><span class="st">&quot;black&quot;</span>)</span>
+<span id="cb4-51"><a href="#cb4-51" aria-hidden="true" tabindex="-1"></a>    preview.paste(panel, (left, top<span class="op">+</span><span class="dv">22</span>))</span>
+<span id="cb4-52"><a href="#cb4-52" aria-hidden="true" tabindex="-1"></a>preview.save(out <span class="op">/</span> <span class="st">&quot;comparison.png&quot;</span>)</span></code></pre></div>
 <h4
 id="표본을-취한다는-것-연속-신호와-유한-벡터-사이의-다리-sampling">107.7
 표본을 취한다는 것 — 연속 신호와 유한 벡터 사이의 다리 (sampling)</h4>
@@ -12025,26 +11982,26 @@ e^{-\kappa t\|\boldsymbol\omega\|^2}\widehat u(0,\boldsymbol\omega).</annotation
 좌표 간격이 각각
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>N</mi></mrow><annotation encoding="application/x-tex">1/N</annotation></semantics></math>인
 단위 길이 주기 격자다.</p>
-<div class="sourceCode" id="cb6"><pre
-class="sourceCode python"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>N <span class="op">=</span> <span class="dv">32</span></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.arange(N) <span class="op">/</span> N</span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>X, Y <span class="op">=</span> np.meshgrid(x, x, indexing<span class="op">=</span><span class="st">&quot;ij&quot;</span>)</span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>f <span class="op">=</span> np.cos(<span class="dv">2</span><span class="op">*</span>np.pi<span class="op">*</span>(<span class="dv">2</span><span class="op">*</span>X <span class="op">+</span> Y))</span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>F <span class="op">=</span> np.fft.fft2(f)</span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>F_axes <span class="op">=</span> np.fft.fft(np.fft.fft(f, axis<span class="op">=</span><span class="dv">0</span>), axis<span class="op">=</span><span class="dv">1</span>)</span>
-<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>np.testing.assert_allclose(F, F_axes, atol<span class="op">=</span><span class="fl">1e-10</span>)</span>
-<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>np.testing.assert_allclose(np.fft.ifft2(F).real, f, atol<span class="op">=</span><span class="fl">1e-12</span>)</span>
-<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>k <span class="op">=</span> np.fft.fftfreq(N, d<span class="op">=</span><span class="dv">1</span><span class="op">/</span>N)</span>
-<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>p, q <span class="op">=</span> np.where(np.<span class="bu">abs</span>(F) <span class="op">&gt;</span> <span class="fl">1e-8</span>)</span>
-<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">list</span>(<span class="bu">zip</span>(k[p], k[q])))  <span class="co"># (2,1), (-2,-1)</span></span>
-<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>KX, KY <span class="op">=</span> np.meshgrid(<span class="dv">2</span><span class="op">*</span>np.pi<span class="op">*</span>k, <span class="dv">2</span><span class="op">*</span>np.pi<span class="op">*</span>k, indexing<span class="op">=</span><span class="st">&quot;ij&quot;</span>)</span>
-<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>lap <span class="op">=</span> np.fft.ifft2(<span class="op">-</span>(KX<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> KY<span class="op">**</span><span class="dv">2</span>) <span class="op">*</span> F).real</span>
-<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>np.testing.assert_allclose(lap, <span class="op">-</span><span class="dv">20</span><span class="op">*</span>np.pi<span class="op">**</span><span class="dv">2</span><span class="op">*</span>f, atol<span class="op">=</span><span class="fl">1e-9</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>N <span class="op">=</span> <span class="dv">32</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.arange(N) <span class="op">/</span> N</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>X, Y <span class="op">=</span> np.meshgrid(x, x, indexing<span class="op">=</span><span class="st">&quot;ij&quot;</span>)</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>f <span class="op">=</span> np.cos(<span class="dv">2</span><span class="op">*</span>np.pi<span class="op">*</span>(<span class="dv">2</span><span class="op">*</span>X <span class="op">+</span> Y))</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>F <span class="op">=</span> np.fft.fft2(f)</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>F_axes <span class="op">=</span> np.fft.fft(np.fft.fft(f, axis<span class="op">=</span><span class="dv">0</span>), axis<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>np.testing.assert_allclose(F, F_axes, atol<span class="op">=</span><span class="fl">1e-10</span>)</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>np.testing.assert_allclose(np.fft.ifft2(F).real, f, atol<span class="op">=</span><span class="fl">1e-12</span>)</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>k <span class="op">=</span> np.fft.fftfreq(N, d<span class="op">=</span><span class="dv">1</span><span class="op">/</span>N)</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>p, q <span class="op">=</span> np.where(np.<span class="bu">abs</span>(F) <span class="op">&gt;</span> <span class="fl">1e-8</span>)</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">list</span>(<span class="bu">zip</span>(k[p], k[q])))  <span class="co"># (2,1), (-2,-1)</span></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>KX, KY <span class="op">=</span> np.meshgrid(<span class="dv">2</span><span class="op">*</span>np.pi<span class="op">*</span>k, <span class="dv">2</span><span class="op">*</span>np.pi<span class="op">*</span>k, indexing<span class="op">=</span><span class="st">&quot;ij&quot;</span>)</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>lap <span class="op">=</span> np.fft.ifft2(<span class="op">-</span>(KX<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> KY<span class="op">**</span><span class="dv">2</span>) <span class="op">*</span> F).real</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>np.testing.assert_allclose(lap, <span class="op">-</span><span class="dv">20</span><span class="op">*</span>np.pi<span class="op">**</span><span class="dv">2</span><span class="op">*</span>f, atol<span class="op">=</span><span class="fl">1e-9</span>)</span></code></pre></div>
 <p>마지막 계산은
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi mathvariant="bold-italic">𝝎</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>π</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo stretchy="false" form="prefix">(</mo><msup><mn>2</mn><mn>2</mn></msup><mo>+</mo><msup><mn>1</mn><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>20</mn><msup><mi>π</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\|\boldsymbol\omega\|^2=(2\pi)^2(2^2+1^2)=20\pi^2</annotation></semantics></math>이므로
 가능한 검산이다. 이 예에서는 나이퀴스트 주파수보다 훨씬 낮은 주기적
