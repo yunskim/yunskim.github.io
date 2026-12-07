@@ -1,0 +1,1961 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ko" xml:lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>제15부 부록 — 엔트로피</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" data-external="1" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400..700&amp;family=Noto+Serif+KR:wght@400..700&amp;display=swap">
+  <style>
+    /* Adapt the Tufte CSS layout to Pandoc's flat book markup. */
+    html {
+      --book-serif: "Noto Serif KR", "Noto Serif CJK KR", serif;
+      --book-sans: "Noto Sans KR", "Noto Sans CJK KR", sans-serif;
+      --reading-width: 42rem;
+      color: #111;
+      background: #fffff8;
+      color-scheme: light;
+      font-family: var(--book-serif);
+    }
+
+    body {
+      box-sizing: border-box;
+      max-width: 88rem;
+      padding: 3rem clamp(1.25rem, 10vw, 9rem) 5rem;
+      font-size: 1.0625rem;
+      line-height: 1.75;
+      word-break: keep-all;
+    }
+
+    body > :is(header, nav, p, ul, ol, dl, blockquote, pre, hr, h1, h2, h3, h4, h5, h6) {
+      max-width: var(--reading-width);
+    }
+
+    h1, h2, h3, h4, h5 {
+      font-family: var(--book-serif);
+    }
+
+    h6, table, figcaption {
+      font-family: var(--book-sans);
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      line-height: 1.35;
+    }
+
+    h1 {
+      font-weight: 400;
+      margin-top: 4rem;
+      margin-bottom: 1.5rem;
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      font-style: italic;
+      font-weight: 400;
+      margin-top: 2.1rem;
+      margin-bottom: 1.4rem;
+    }
+
+    h3 {
+      font-size: 1.7rem;
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1;
+      margin-top: 2rem;
+      margin-bottom: 1.4rem;
+    }
+
+    #title-block-header {
+      margin-bottom: 3.5rem;
+      text-align: left;
+    }
+
+    #title-block-header h1 {
+      margin: 0;
+      font-size: clamp(2.3rem, 5vw, 3.7rem);
+      font-weight: 400;
+      letter-spacing: -0.035em;
+    }
+
+    a:any-link {
+      color: inherit;
+      font-style: italic;
+      text-decoration-line: underline;
+      text-decoration-skip-ink: auto;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.18em;
+    }
+
+    a:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 0.15em;
+    }
+
+    body > hr {
+      width: min(100%, var(--reading-width));
+      margin: 1em 0;
+      border: 0;
+      border-top: 1px solid #ccc;
+    }
+
+    body > table {
+      max-width: 100%;
+      font-size: 0.9em;
+      line-height: 1.5;
+    }
+
+    body > figure {
+      max-width: var(--reading-width);
+      margin: 1.6rem 0;
+    }
+
+    figcaption {
+      margin-top: 0.6rem;
+      color: #555;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+
+    p:has(> math[display="block"]) {
+      overflow-x: auto;
+    }
+
+    @media screen and (min-width: 68rem) {
+      body > figure:has(> figcaption) {
+        display: grid;
+        grid-template-columns: minmax(0, var(--reading-width)) minmax(8rem, 14rem);
+        gap: 1.75rem;
+        max-width: 57.75rem;
+        align-items: start;
+      }
+
+      body > figure > figcaption {
+        margin-top: 0.2rem;
+      }
+    }
+
+    @media screen and (max-width: 48rem) {
+      body {
+        padding: 1.6rem 1.25rem 3rem;
+        font-size: 1rem;
+      }
+    }
+
+    @media print {
+      html {
+        background: #fff;
+      }
+
+      body {
+        max-width: none;
+        padding: 0;
+      }
+
+      body > :is(header, nav, p, ul, ol, dl, blockquote, pre, hr, figure, h1, h2, h3, h4, h5, h6) {
+        max-width: none;
+      }
+
+      body > figure {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">제15부 부록 — 엔트로피</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#제15부-부록-엔트로피" id="toc-제15부-부록-엔트로피">제15부
+부록 — 엔트로피</a>
+<ul>
+<li><a href="#a.1-정보량과-연쇄법칙"
+id="toc-a.1-정보량과-연쇄법칙">125A.1 정보량과 연쇄법칙</a></li>
+<li><a href="#a.2-옌센-부등식과-d_mathrmklge0"
+id="toc-a.2-옌센-부등식과-d_mathrmklge0">125A.2 옌센 부등식과
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mrow><mi mathvariant="normal">K</mi><mi mathvariant="normal">L</mi></mrow></msub><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">D_{\mathrm{KL}}\ge0</annotation></semantics></math></a></li>
+<li><a href="#a.3-상호정보" id="toc-a.3-상호정보">125A.3
+상호정보</a></li>
+<li><a href="#a.4-세는-엔트로피와-확률의-엔트로피"
+id="toc-a.4-세는-엔트로피와-확률의-엔트로피">125A.4 세는 엔트로피와
+확률의 엔트로피</a>
+<ul>
+<li><a href="#a.4.1-자유도와-fisher-계량으로-집중을-유도한다"
+id="toc-a.4.1-자유도와-fisher-계량으로-집중을-유도한다">125A.4.1
+자유도와 Fisher 계량으로 집중을 유도한다</a></li>
+<li><a href="#a.4.2-지수족-라플라스-변환-로그-분배함수"
+id="toc-a.4.2-지수족-라플라스-변환-로그-분배함수">125A.4.2 지수족,
+라플라스 변환, 로그 분배함수</a></li>
+</ul></li>
+<li><a href="#a.5-전형적인-수열과-치우친-빈도의-확률"
+id="toc-a.5-전형적인-수열과-치우친-빈도의-확률">125A.5 전형적인 수열과
+치우친 빈도의 확률</a></li>
+<li><a href="#a.6-드문-일은-무엇으로-재나-π에-3이-연달아-나올-때"
+id="toc-a.6-드문-일은-무엇으로-재나-π에-3이-연달아-나올-때">125A.6 드문
+일은 무엇으로 재나 — π에 3이 연달아 나올 때</a>
+<ul>
+<li><a href="#a.6a-연속-공간에서는-기준-측도를-먼저-정한다"
+id="toc-a.6a-연속-공간에서는-기준-측도를-먼저-정한다">125A.6A 연속
+공간에서는 기준 측도를 먼저 정한다</a></li>
+</ul></li>
+<li><a href="#a.7-선형대수와-만나는-엔트로피"
+id="toc-a.7-선형대수와-만나는-엔트로피">125A.7 선형대수와 만나는
+엔트로피</a></li>
+<li><a href="#a.8-엔트로피-세-개념을-정보기하학으로-이해하기"
+id="toc-a.8-엔트로피-세-개념을-정보기하학으로-이해하기">125A.8 엔트로피
+세 개념을 정보기하학으로 이해하기</a>
+<ul>
+<li><a href="#a.8.1-공식보다-먼저-발생-확률과-평가할-눈금은-다른-것이다"
+id="toc-a.8.1-공식보다-먼저-발생-확률과-평가할-눈금은-다른-것이다">125A.8.1
+공식보다 먼저: 발생 확률과 평가할 눈금은 다른 것이다</a></li>
+<li><a href="#a.8.2-음의-엔트로피의-접평면을-직접-계산하기"
+id="toc-a.8.2-음의-엔트로피의-접평면을-직접-계산하기">125A.8.2 음의
+엔트로피의 접평면을 직접 계산하기</a></li>
+<li><a href="#a.8.3-fisher-계량은-왜-확률로-나누는가"
+id="toc-a.8.3-fisher-계량은-왜-확률로-나누는가">125A.8.3 Fisher 계량은
+왜 확률로 나누는가?</a></li>
+<li><a href="#a.8.4-제곱근-좌표가-보여주는-기하학"
+id="toc-a.8.4-제곱근-좌표가-보여주는-기하학">125A.8.4 제곱근 좌표가
+보여주는 기하학</a></li>
+<li><a
+href="#a.8.5-모수를-움직인다는-것은-확률분포의-점을-움직인다는-뜻이다"
+id="toc-a.8.5-모수를-움직인다는-것은-확률분포의-점을-움직인다는-뜻이다">125A.8.5
+모수를 움직인다는 것은 확률분포의 점을 움직인다는 뜻이다</a></li>
+<li><a href="#a.8.6-사영을-직접-계산하며-방향의-효과를-확인한다"
+id="toc-a.8.6-사영을-직접-계산하며-방향의-효과를-확인한다">125A.8.6
+사영을 직접 계산하며 방향의 효과를 확인한다</a></li>
+<li><a href="#a.8.7-관측-자료와-학습의-손실"
+id="toc-a.8.7-관측-자료와-학습의-손실">125A.8.7 관측 자료와 학습의
+손실</a></li>
+<li><a href="#a.8.8-스스로-설명해-보기"
+id="toc-a.8.8-스스로-설명해-보기">125A.8.8 스스로 설명해 보기</a></li>
+</ul></li>
+<li><a href="#a.9-켈리-기준-반복적인-곱셈에서-정보의-의미"
+id="toc-a.9-켈리-기준-반복적인-곱셈에서-정보의-의미">125A.9 켈리 기준 —
+반복적인 곱셈에서 정보의 의미</a>
+<ul>
+<li><a href="#a.9.1-무엇을-최대화하는가"
+id="toc-a.9.1-무엇을-최대화하는가">125A.9.1 무엇을
+최대화하는가?</a></li>
+<li><a href="#a.9.2-배당을-바꾸면-무엇이-바뀌는가"
+id="toc-a.9.2-배당을-바꾸면-무엇이-바뀌는가">125A.9.2 배당을 바꾸면
+무엇이 바뀌는가?</a></li>
+<li><a href="#a.9.3-교차-엔트로피로-읽는-성장-손실"
+id="toc-a.9.3-교차-엔트로피로-읽는-성장-손실">125A.9.3 교차 엔트로피로
+읽는 성장 손실</a></li>
+<li><a href="#a.9.4-가장-중요한-연결-자산이-밀도비가-된다"
+id="toc-a.9.4-가장-중요한-연결-자산이-밀도비가-된다">125A.9.4 가장
+중요한 연결 — 자산이 밀도비가 된다</a></li>
+<li><a href="#a.9.5-정보의-유무를-계산해-본다"
+id="toc-a.9.5-정보의-유무를-계산해-본다">125A.9.5 정보의 유무를 계산해
+본다</a></li>
+<li><a href="#a.9.6-변동성-위험중립-측도-옵션과-로그-최적화"
+id="toc-a.9.6-변동성-위험중립-측도-옵션과-로그-최적화">125A.9.6 변동성,
+위험중립 측도, 옵션과 로그 최적화</a></li>
+<li><a href="#a.9.7-소프edward-o.-thorp는-유리함을-어디에서-발견했는가"
+id="toc-a.9.7-소프edward-o.-thorp는-유리함을-어디에서-발견했는가">125A.9.7
+소프(Edward O. Thorp)는 유리함을 어디에서 발견했는가?</a></li>
+</ul></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="제15부-부록-엔트로피">제15부 부록 — 엔트로피</h1>
+<p><span>본편 목차</span>. 125A장의 계산과 수치를 절 번호를 따라 적는다.
+로그의 밑은 2이고 단위는 비트다. 저장소 루트에서
+<code>python examples/entropy.py</code>를 실행하면 아래의 수치가 절
+번호와 함께 출력된다. <span>Python 풀이</span></p>
+<h2 id="a.1-정보량과-연쇄법칙">125A.1 정보량과 연쇄법칙</h2>
+<p>확률
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>인
+결과의 정보량을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mn>2</mn></msub><mi>p</mi></mrow><annotation encoding="application/x-tex">-\log_2p</annotation></semantics></math>로
+둔다. 확률이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><annotation encoding="application/x-tex">\tfrac12</annotation></semantics></math>이면
+1비트,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>4</mn></mfrac></mstyle><annotation encoding="application/x-tex">\tfrac14</annotation></semantics></math>이면
+2비트다. 독립인 두 결과의 확률은 곱해지므로 정보량은 더해진다. 55장에서
+로그가 곱셈을 덧셈으로 바꾼 일이 그대로 일어난다. 엔트로피
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><msub><mo>∑</mo><mi>x</mi></msub><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mn>2</mn></msub><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">H(X)=-\sum_xp(x)\log_2p(x)</annotation></semantics></math>는
+정보량의 평균이다.</p>
+<p>독립이 아니어도 덧셈은 남는다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo>∣</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p(x,y)=p(x)\,p(y\mid x)</annotation></semantics></math>의
+로그를 취해 평균하면</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>,</mo><mi>Y</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>Y</mi><mo>∣</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">H(X,Y)=H(X)+H(Y\mid X)</annotation></semantics></math></p>
+<p>다. 125.5절의 예로 확인한다. 동전 두 번의 순서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>는
+2비트다. 앞면 횟수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>의
+분포는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>4</mn></mfrac></mstyle><mo>,</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo>,</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>4</mn></mfrac></mstyle><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(\tfrac14,\tfrac12,\tfrac14)</annotation></semantics></math>라
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>K</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1.5</mn></mrow><annotation encoding="application/x-tex">H(K)=1.5</annotation></semantics></math>비트이고,
+횟수를 알고 나서 순서에 남는 불확실성은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo>∣</mo><mi>K</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">H(S\mid K)=0.5</annotation></semantics></math>비트다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.5</mn><mo>+</mo><mn>0.5</mn><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">1.5+0.5=2</annotation></semantics></math>로
+맞는다. 순서를 정보 두 덩어리로 나누어 받은 것이다.</p>
+<h2 id="a.2-옌센-부등식과-d_mathrmklge0">125A.2 옌센 부등식과
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mrow><mi mathvariant="normal">K</mi><mi mathvariant="normal">L</mi></mrow></msub><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">D_{\mathrm{KL}}\ge0</annotation></semantics></math></h2>
+<p><strong>옌센 부등식.</strong> 아래로 볼록한 함수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>φ</mi><annotation encoding="application/x-tex">\varphi</annotation></semantics></math>에
+대해
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>φ</mi><mo stretchy="false" form="prefix">(</mo><mi mathvariant="double-struck">𝔼</mi><mo stretchy="false" form="prefix">[</mo><mi>Z</mi><mo stretchy="false" form="postfix">]</mo><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mi mathvariant="double-struck">𝔼</mi><mo stretchy="false" form="prefix">[</mo><mi>φ</mi><mo stretchy="false" form="prefix">(</mo><mi>Z</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">\varphi(\mathbb E[Z])\le\mathbb E[\varphi(Z)]</annotation></semantics></math>다.
+그래프 위의 두 점을 잇는 선분이 그래프보다 위에 있다는 사실을 확률
+가중치로 평균한 것이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">log</mi><annotation encoding="application/x-tex">\log</annotation></semantics></math>는
+위로 볼록하므로 부등호가 반대가 된다:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="double-struck">𝔼</mi><mo stretchy="false" form="prefix">[</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>Z</mi><mo stretchy="false" form="postfix">]</mo><mo>≤</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi mathvariant="double-struck">𝔼</mi><mo stretchy="false" form="prefix">[</mo><mi>Z</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">\mathbb E[\log Z]\le\log\mathbb E[Z]</annotation></semantics></math>.</p>
+<p><strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mrow><mi mathvariant="normal">K</mi><mi mathvariant="normal">L</mi></mrow></msub><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">D_{\mathrm{KL}}\ge0</annotation></semantics></math>.</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">p(x)&gt;0</annotation></semantics></math>인데
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">q(x)=0</annotation></semantics></math>인
+곳이 있으면 KL은 무한대이다. 그 밖의 경우
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>=</mo><mi>q</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">Z=q(X)/p(X)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>∼</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">X\sim p</annotation></semantics></math>로
+놓고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">p&gt;0</annotation></semantics></math>인
+지지집합에서 평균을 내면</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><msub><mi>D</mi><mrow><mi mathvariant="normal">K</mi><mi mathvariant="normal">L</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">‖</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi mathvariant="double-struck">𝔼</mi><mi>p</mi></msub><mo minsize="180%" maxsize="180%" stretchy="true" form="prefix">[</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mfrac><mi>q</mi><mi>p</mi></mfrac><mo minsize="180%" maxsize="180%" stretchy="true" form="postfix">]</mo><mo>≤</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><msub><mi mathvariant="double-struck">𝔼</mi><mi>p</mi></msub><mo minsize="180%" maxsize="180%" stretchy="true" form="prefix">[</mo><mfrac><mi>q</mi><mi>p</mi></mfrac><mo minsize="180%" maxsize="180%" stretchy="true" form="postfix">]</mo><mo>=</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><munder><mo>∑</mo><mrow><mi>x</mi><mo>:</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>&gt;</mo><mn>0</mn></mrow></munder><mi>q</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">-D_{\mathrm{KL}}(p\Vert q)=\mathbb E_p\Bigl[\log\frac{q}{p}\Bigr]\le\log\mathbb E_p\Bigl[\frac qp\Bigr]=\log\sum_{x:p(x)&gt;0}q(x)\le0</annotation></semantics></math></p>
+<p>이다. 등호는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">p=q</annotation></semantics></math>일
+때만 성립한다. 97장에서 계산한
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.189</mn><annotation encoding="application/x-tex">0.189</annotation></semantics></math>비트가
+음수가 될 수 없는 이유다.</p>
+<p><strong>균등분포가 엔트로피를 가장 크게 한다.</strong> 결과가
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>개일
+때
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>를
+균등분포
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>로
+두면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mrow><mi mathvariant="normal">K</mi><mi mathvariant="normal">L</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">‖</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mn>2</mn></msub><mi>k</mi><mo>−</mo><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">D_{\mathrm{KL}}(p\Vert u)=\log_2k-H(p)</annotation></semantics></math>다.
+따라서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mn>2</mn></msub><mi>k</mi></mrow><annotation encoding="application/x-tex">H(p)\le\log_2k</annotation></semantics></math>다.
+97장의 치우친 동전에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mstyle displaystyle="false"><mfrac><mn>3</mn><mn>4</mn></mfrac></mstyle><mo>,</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>4</mn></mfrac></mstyle><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0.811</mn></mrow><annotation encoding="application/x-tex">H(\tfrac34,\tfrac14)=0.811</annotation></semantics></math>비트이고,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mn>0.189</mn><mo>=</mo><mn>0.811</mn></mrow><annotation encoding="application/x-tex">1-0.189=0.811</annotation></semantics></math>로
+맞는다. 122.5절의 최대 엔트로피 원리도 같은 부등식이다. 평균과 분산을
+고정하면 정규분포가 균등분포 자리에 온다.</p>
+<h2 id="a.3-상호정보">125A.3 상호정보</h2>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>;</mo><mi>Y</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>∣</mo><mi>Y</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">I(X;Y)=H(X)-H(X\mid Y)</annotation></semantics></math>는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math>를
+알려 주어
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>의
+불확실성이 줄어든 양이다. 연쇄법칙을 두 방향으로 쓰면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>;</mo><mi>Y</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>Y</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>Y</mi><mo>∣</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">I(X;Y)=H(Y)-H(Y\mid X)</annotation></semantics></math>로
+대칭이고,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>;</mo><mi>Y</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>D</mi><mrow><mi mathvariant="normal">K</mi><mi mathvariant="normal">L</mi></mrow></msub><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">‖</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">I(X;Y)=D_{\mathrm{KL}}\bigl(p(x,y)\Vert p(x)p(y)\bigr)\ge0</annotation></semantics></math>이다.
+결합분포가 독립인 경우에서 얼마나 떨어졌는지를 재는 양이다.</p>
+<p>첫 동전
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>와
+앞면 횟수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>의
+상호정보를 구한다. 횟수가 0이나 2이면 첫 동전이 정해지고, 1이면 첫
+동전은 1비트 불확실하다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>∣</mo><mi>K</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo>⋅</mo><mn>1</mn><mo>=</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">H(X\mid K)=\tfrac12\cdot1=0.5</annotation></semantics></math>이므로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>;</mo><mi>K</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn><mo>−</mo><mn>0.5</mn><mo>=</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">I(X;K)=1-0.5=0.5</annotation></semantics></math>비트다.
+반대 방향으로는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>K</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>K</mi><mo>∣</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1.5</mn><mo>−</mo><mn>1</mn><mo>=</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">H(K)-H(K\mid X)=1.5-1=0.5</annotation></semantics></math>비트로
+같다.</p>
+<h2 id="a.4-세는-엔트로피와-확률의-엔트로피">125A.4 세는 엔트로피와
+확률의 엔트로피</h2>
+<p>동전
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>번
+가운데 앞면이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>번인
+순서의 수는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>n</mi><mi>k</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\binom nk</annotation></semantics></math>다.
+스털링 근사
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>n</mi><mi>!</mi><mo>≈</mo><mi>n</mi><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>n</mi><mo>−</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">\log n!\approx n\log n-n</annotation></semantics></math>을
+쓰면</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mi>n</mi></mfrac><msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>n</mi><mi>k</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.278em"></mspace><mo>→</mo><mspace width="0.278em"></mspace><mi>H</mi><mo minsize="180%" maxsize="180%" stretchy="true" form="prefix">(</mo><mfrac><mi>k</mi><mi>n</mi></mfrac><mo>,</mo><mspace width="0.167em"></mspace><mn>1</mn><mo>−</mo><mfrac><mi>k</mi><mi>n</mi></mfrac><mo minsize="180%" maxsize="180%" stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\frac1n\log_2\binom nk\;\longrightarrow\;H\Bigl(\frac kn,\,1-\frac kn\Bigr)</annotation></semantics></math></p>
+<p>이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mi>/</mi><mi>n</mi><mo>=</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>4</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">k/n=\tfrac14</annotation></semantics></math>에서
+왼쪽은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">n=100</annotation></semantics></math>일
+때
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.777</mn><annotation encoding="application/x-tex">0.777</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>1000</mn></mrow><annotation encoding="application/x-tex">n=1000</annotation></semantics></math>일
+때
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.806</mn><annotation encoding="application/x-tex">0.806</annotation></semantics></math>이고
+오른쪽은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.811</mn><annotation encoding="application/x-tex">0.811</annotation></semantics></math>이다.
+82A.12절의 아인슈타인 고체에서 센 미시상태 수의 로그는, 길이당으로 보면
+이 섀넌 엔트로피다. 열역학 엔트로피는 세는 쪽에서, 섀넌 엔트로피는 확률
+쪽에서 출발했지만 같은 양에 이른다.</p>
+<p><strong>엔트로피 집중 정리(Jaynes 1982).</strong> 위의 셈을 제약이
+있는 경우로 넓힌다. 이 단락만 엔트로피를 자연로그(나트)로 잰다.
+브랜다이스 주사위(129D.5절, <a href="causal-cornfield.html">인과 분석
+부록</a>)처럼 평균만 4.5로 알려진 주사위에서, 면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>의
+확률에
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>i</mi></msub><mo>∝</mo><msup><mi>e</mi><mrow><mi>λ</mi><mi>i</mi></mrow></msup></mrow><annotation encoding="application/x-tex">p_i\propto e^{\lambda i}</annotation></semantics></math>
+꼴을 두고 평균이 4.5가 되도록
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>를
+풀면</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold-italic">𝒑</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>0.0544</mn><mo>,</mo><mspace width="0.167em"></mspace><mn>0.0788</mn><mo>,</mo><mspace width="0.167em"></mspace><mn>0.1142</mn><mo>,</mo><mspace width="0.167em"></mspace><mn>0.1654</mn><mo>,</mo><mspace width="0.167em"></mspace><mn>0.2398</mn><mo>,</mo><mspace width="0.167em"></mspace><mn>0.3475</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>H</mi><mi mathvariant="normal">max</mi></msub><mo>=</mo><mn>1.6136</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathbf p=(0.0544,\,0.0788,\,0.1142,\,0.1654,\,0.2398,\,0.3475),\qquad H_{\max}=1.6136.</annotation></semantics></math></p>
+<p>Jaynes(1982)의 집중 정리: 면이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>개,
+선형 제약이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>개일
+때, 제약을 만족하는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>번
+시행의 결과를 다항계수로 세면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>N</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>H</mi><mi mathvariant="normal">max</mi></msub><mo>−</mo><mi>H</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">2N(H_{\max}-H)</annotation></semantics></math>는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>이
+클 때 독립인 제약
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>개,
+내부 최대점, 실현 가능한 격자와 균등 미시상태 가중 등 정규성 조건에서
+점근적으로 자유도
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>−</mo><mi>m</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k-m-1</annotation></semantics></math>의
+카이제곱을 따른다. 여기서는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mo>−</mo><mn>1</mn><mo>−</mo><mn>1</mn><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">6-1-1=4</annotation></semantics></math>이고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>χ</mi><mrow><mn>4</mn><mo>,</mo><mn>0.95</mn></mrow><mn>2</mn></msubsup><mo>=</mo><mn>9.488</mn></mrow><annotation encoding="application/x-tex">\chi^2_{4,0.95}=9.488</annotation></semantics></math>이므로</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>1000</mn><mo>:</mo><mspace width="1.0em"></mspace><mi>H</mi><mo>&gt;</mo><msub><mi>H</mi><mi mathvariant="normal">max</mi></msub><mo>−</mo><mfrac><mn>9.488</mn><mn>2000</mn></mfrac><mo>=</mo><mn>1.6088</mn></mrow><annotation encoding="application/x-tex">N=1000:\quad H&gt;H_{\max}-\frac{9.488}{2000}=1.6088</annotation></semantics></math></p>
+<p>인 결과가 전체의 95%다. 정확히 세어 본다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>60</mn></mrow><annotation encoding="application/x-tex">N=60</annotation></semantics></math>에서
+눈의 합이 270인 빈도벡터는 28,862개이고, 각 벡터를 다항계수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>60</mn><mi>!</mi><mi>/</mi><mo>∏</mo><msub><mi>n</mi><mi>i</mi></msub><mi>!</mi></mrow><annotation encoding="application/x-tex">60!/\prod n_i!</annotation></semantics></math>로
+가중하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>N</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>H</mi><mi mathvariant="normal">max</mi></msub><mo>−</mo><mi>H</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mn>9.488</mn></mrow><annotation encoding="application/x-tex">2N(H_{\max}-H)\le9.488</annotation></semantics></math>인
+몫이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.938</mn><annotation encoding="application/x-tex">0.938</annotation></semantics></math>이다.
+가중치가 가장 큰 빈도벡터는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0.050</mn><mo>,</mo><mn>0.083</mn><mo>,</mo><mn>0.117</mn><mo>,</mo><mn>0.167</mn><mo>,</mo><mn>0.233</mn><mo>,</mo><mn>0.350</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0.050,0.083,0.117,0.167,0.233,0.350)</annotation></semantics></math>로
+최대 엔트로피 분포에 가장 가까운 정수 꼴이다.</p>
+<p>엔트로피가 가장 큰 분포를 고른다는 것은 “가장 그럴듯한 하나”를 찍는
+일이 아니라, 제약을 만족하는 결과의 거의 전부가 그 근처에 있다는 셈의
+결과다. 그 셈이 틀리는 경우, 곧 제약 밖의 정보(주사위 면의 물리적 비대칭
+등)가 있으면 집중의 중심도 옮겨 간다. 수치는
+<code>python examples/jaynes.py</code>가 검산한다. <span>Python
+풀이</span></p>
+<h3 id="a.4.1-자유도와-fisher-계량으로-집중을-유도한다">125A.4.1
+자유도와 Fisher 계량으로 집중을 유도한다</h3>
+<p>확률벡터
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>의
+제약을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>p</mi><mo>=</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">Ap=b</annotation></semantics></math>로
+적는다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>의
+첫 행은 모두 1이고 나머지 행은 관측한 통계량이다. 주사위에서는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>5</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>6</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">A=\begin{pmatrix}1&amp;1&amp;1&amp;1&amp;1&amp;1\\1&amp;2&amp;3&amp;4&amp;5&amp;6\end{pmatrix}</annotation></semantics></math>이다.
+가능한 변화
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>δ</mi><annotation encoding="application/x-tex">\delta</annotation></semantics></math>는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">ker</mi><mo>&#8289;</mo></mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">\ker A</annotation></semantics></math>에
+놓이고 차원은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mo>−</mo><mn>2</mn><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">6-2=4</annotation></semantics></math>다.
+독립 제약이 아니라면 행 수 대신
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">rank</mi><mo>&#8289;</mo></mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">\operatorname{rank} A</annotation></semantics></math>를
+쓴다.</p>
+<p>내부 최대점
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>p</mi><mo>*</mo></msup><annotation encoding="application/x-tex">p^*</annotation></semantics></math>에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∇</mi><mi>H</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>p</mi><mo>*</mo></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\nabla H(p^*)</annotation></semantics></math>는
+행공간에 있으므로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∇</mi><mi>H</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>p</mi><mo>*</mo></msup><msup><mo stretchy="false" form="postfix">)</mo><mi mathvariant="sans-serif">𝖳</mi></msup><mi>δ</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\nabla H(p^*)^\mathsf T\delta=0</annotation></semantics></math>이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>를
+핵의 기저 행렬로 두고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>=</mo><mi>B</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">\delta=Bz</annotation></semantics></math>라
+쓰면
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>p</mi><mo>*</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>H</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>p</mi><mo>*</mo></msup><mo>+</mo><mi>B</mi><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><msup><mi>z</mi><mi mathvariant="sans-serif">𝖳</mi></msup><msup><mi>B</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mrow><mi mathvariant="normal">diag</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mi>/</mi><msubsup><mi>p</mi><mi>i</mi><mo>*</mo></msubsup><mo stretchy="false" form="postfix">)</mo><mi>B</mi><mi>z</mi><mo>+</mo><mi>o</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="postfix">∥</mo><mi>z</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">H(p^*)-H(p^*+Bz)=\tfrac12 z^\mathsf T B^\mathsf T\operatorname{diag}(1/p_i^*)Bz+o(\|z\|^2).</annotation></semantics></math>
+이 행렬은 125B장의 Fisher 계량을 제약 공간으로 제한한 것이다. 다항계수의
+주 지수항은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">exp</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>N</mi><mi>H</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\exp(NH)</annotation></semantics></math>다.
+스털링 근사의 나머지 인자가 최대점 근처에서 매끄럽게 변하고 격자합이
+적분으로 수렴하면,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mi>N</mi></msqrt><mi>z</mi></mrow><annotation encoding="application/x-tex">\sqrt N z</annotation></semantics></math>의
+조건부 극한밀도는 위 행렬을 정밀도 행렬로 하는 정규밀도이다. 이 행렬의
+양의 제곱근을 곱하면 4차원 표준 정규벡터가 되고 제곱 노름이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>χ</mi><mn>4</mn><mn>2</mn></msubsup><annotation encoding="application/x-tex">\chi^2_4</annotation></semantics></math>이다.
+경계 최대점, 종속 제약, 실현 불가능한 제약에서는 이 결론을 기계적으로
+사용할 수 없다.</p>
+<p>정확한 조건부 표본을 모의해 비교했다. 최대 엔트로피 분포에서 다항
+표본을 20만 번 만들고 합이 정확히
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4.5</mn><mi>N</mi></mrow><annotation encoding="application/x-tex">4.5N</annotation></semantics></math>인
+표본만 남겼다. 조건부 확률은 균등 기준과 같다(지수 가중치는 합이
+고정되면 상수다).</p>
+<table>
+<thead>
+<tr>
+<th
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math></th>
+<th style="text-align: right;">채택 표본</th>
+<th style="text-align: right;">카이제곱 95% 영역의 비율</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">11576</td>
+<td style="text-align: right;">0.9239</td>
+</tr>
+<tr>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">6754</td>
+<td style="text-align: right;">0.9436</td>
+</tr>
+<tr>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">3714</td>
+<td style="text-align: right;">0.9472</td>
+</tr>
+<tr>
+<td style="text-align: right;">1000</td>
+<td style="text-align: right;">1630</td>
+<td style="text-align: right;">0.9521</td>
+</tr>
+</tbody>
+</table>
+<p>채택 표본이 줄어드므로 큰
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>에서는
+모의 오차가 커진다는 점도 기억한다.</p>
+<p>미시상태가 기준 분포
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>에서
+독립 추출되면 빈도벡터의 가중치는 다항계수에
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∏</mo><msubsup><mi>q</mi><mi>i</mi><mrow><mi>N</mi><msub><mi>p</mi><mi>i</mi></msub></mrow></msubsup></mrow><annotation encoding="application/x-tex">\prod q_i^{Np_i}</annotation></semantics></math>를
+곱한다. 로그의 주항은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>N</mi><mi>D</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">‖</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">-ND(p\Vert q)</annotation></semantics></math>이고,
+집중 중심은 제약 내 상대 엔트로피 최소점이다. 균등
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>일
+때만 Shannon 엔트로피 최대화와 같다. 이것은 참 분포가 자동으로
+발견된다는 주장이 아니라 명시한 기준 가중치와 제약하에서의 집중이다.</p>
+<h3 id="a.4.2-지수족-라플라스-변환-로그-분배함수">125A.4.2 지수족,
+라플라스 변환, 로그 분배함수</h3>
+<p><a id="xref-125a-4-2"></a></p>
+<p>기준 분포
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mi>i</mi></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">q_i&gt;0</annotation></semantics></math>와
+통계량 벡터
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>i</mi></msub><annotation encoding="application/x-tex">T_i</annotation></semantics></math>를
+두고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mi>p</mi></msub><mi>T</mi><mo>=</mo><mi>μ</mi></mrow><annotation encoding="application/x-tex">E_p T=\mu</annotation></semantics></math>라는
+정보가 주어졌다고 하자.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">‖</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">D(p\Vert q)</annotation></semantics></math>를
+최소화하면서 정규화와 평균을 라그랑주 승수로 강제하면
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>λ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>q</mi><mi>i</mi></msub><msup><mi>e</mi><mrow><msup><mi>λ</mi><mi mathvariant="sans-serif">𝖳</mi></msup><msub><mi>T</mi><mi>i</mi></msub><mo>−</mo><mi>A</mi><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup><mo>,</mo><mspace width="2.0em"></mspace><mi>Z</mi><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>q</mi><mi>i</mi></msub><msup><mi>e</mi><mrow><msup><mi>λ</mi><mi mathvariant="sans-serif">𝖳</mi></msup><msub><mi>T</mi><mi>i</mi></msub></mrow></msup><mo>,</mo><mspace width="2.0em"></mspace><mi>A</mi><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>Z</mi><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">p_\lambda(i)=q_i e^{\lambda^\mathsf T T_i-A(\lambda)},\qquad
+Z(\lambda)=\sum_i q_i e^{\lambda^\mathsf T T_i},\qquad A(\lambda)=\log Z(\lambda).</annotation></semantics></math>
+의도는 확률벡터의 수많은 자유도를 관측한 평균의 개수만큼인 모수로
+표현하는 것이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>의
+모멘트 생성함수(부호 관례에 따라 양방향 라플라스 변환), 허수 인수에서는
+특성함수이다. 유한 지지집합에서는 모두 존재하지만 일반 연속 분포에서
+실수 인수의 적분은 존재 영역을 확인해야 한다.</p>
+<p>미분하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∇</mi><mi>Z</mi><mi>/</mi><mi>Z</mi><mo>=</mo><msub><mi>E</mi><mi>λ</mi></msub><mi>T</mi></mrow><annotation encoding="application/x-tex">\nabla Z/Z=E_\lambda T</annotation></semantics></math>이고
+다시 미분하면
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∇</mi><mi>A</mi><mo>=</mo><msub><mi>E</mi><mi>λ</mi></msub><mi>T</mi><mo>,</mo><mspace width="2.0em"></mspace><msup><mi>∇</mi><mn>2</mn></msup><mi>A</mi><mo>=</mo><msub><mi>E</mi><mi>λ</mi></msub><mo stretchy="false" form="prefix">[</mo><mi>T</mi><msup><mi>T</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mo stretchy="false" form="postfix">]</mo><mo>−</mo><msub><mi>E</mi><mi>λ</mi></msub><mo stretchy="false" form="prefix">[</mo><mi>T</mi><mo stretchy="false" form="postfix">]</mo><msub><mi>E</mi><mi>λ</mi></msub><mo stretchy="false" form="prefix">[</mo><mi>T</mi><msup><mo stretchy="false" form="postfix">]</mo><mi mathvariant="sans-serif">𝖳</mi></msup><mo>=</mo><msub><mrow><mi mathvariant="normal">Cov</mi><mo>&#8289;</mo></mrow><mi>λ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\nabla A=E_\lambda T,\qquad \nabla^2 A=E_\lambda[TT^\mathsf T]-E_\lambda[T]E_\lambda[T]^\mathsf T=\operatorname{Cov}_\lambda(T).</annotation></semantics></math>
+같은 평균 제약을 만족하는 임의의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>에
+대해
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>p</mi><mi>λ</mi></msub><mi>/</mi><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>λ</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>T</mi><mo>−</mo><mi>A</mi><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\log(p_\lambda/q)=\lambda^\mathsf TT-A(\lambda)</annotation></semantics></math>의
+평균은 모두 같다. 따라서
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">‖</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>D</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">‖</mo><msub><mi>p</mi><mi>λ</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>D</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>p</mi><mi>λ</mi></msub><mo stretchy="false" form="postfix">‖</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">D(p\Vert q)=D(p\Vert p_\lambda)+D(p_\lambda\Vert q)</annotation></semantics></math>
+가 정확하게 성립한다. 이 KL 피타고라스 항등식은 정류 조건이 충분조건인
+이유를 말해 준다: 첫째 항은 항상 0 이상이고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><msub><mi>p</mi><mi>λ</mi></msub></mrow><annotation encoding="application/x-tex">p=p_\lambda</annotation></semantics></math>에서만
+0이다. 이것이 최소 판별 정보(minimum discrimination information)의
+원리다. 유클리드 직교사영처럼 일반적인 거리를 사용한 것은 아니지만, 제약
+공간에서 정보 손실을 최소화한 점이라는 의미는 정확하다.</p>
+<p>score는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>−</mo><mi>∇</mi><mi>A</mi></mrow><annotation encoding="application/x-tex">T-\nabla A</annotation></semantics></math>이므로
+같은 행렬이 Fisher 정보다. 따라서 뉴턴법은 평균 오차를 공분산의 역으로
+보정한다. 통계량이 선형 종속이면 공분산에 핵이 생겨 중복 모수를 제거해야
+한다. 독립 합의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>는
+곱해져
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>는
+더해진다. 이것이 누적량을 얻는 이유다.</p>
+<p>평균 모수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math>를
+고정한 최적값은
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mo>*</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>μ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mi mathvariant="normal">sup</mi><mi>λ</mi></munder><mo stretchy="false" form="prefix">[</mo><msup><mi>λ</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>μ</mi><mo>−</mo><mi>A</mi><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mi>D</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>p</mi><mi>λ</mi></msub><mo stretchy="false" form="postfix">‖</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">A^*(\mu)=\sup_\lambda[\lambda^\mathsf T\mu-A(\lambda)]=D(p_\lambda\Vert q).</annotation></semantics></math>
+내부에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∇</mi><mi>A</mi><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>μ</mi></mrow><annotation encoding="application/x-tex">\nabla A(\lambda)=\mu</annotation></semantics></math>이고
+Hessian이 가역이면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∇</mi><msup><mi>A</mi><mo>*</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>μ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>λ</mi></mrow><annotation encoding="application/x-tex">\nabla A^*(\mu)=\lambda</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>∇</mi><mn>2</mn></msup><msup><mi>A</mi><mo>*</mo></msup><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>∇</mi><mn>2</mn></msup><mi>A</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\nabla^2 A^*=(\nabla^2 A)^{-1}</annotation></semantics></math>이다.
+르장드르 변환은 자연모수와 평균모수를 교환한다. 균등 기준이면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>p</mi><mi>λ</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>k</mi><mo>−</mo><msup><mi>A</mi><mo>*</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>μ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">H(p_\lambda)=\log k-A^*(\mu)</annotation></semantics></math>.
+같은 식으로 통계역학의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mi>E</mi></mrow><annotation encoding="application/x-tex">T=E</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mi>−</mi><mi>β</mi></mrow><annotation encoding="application/x-tex">\lambda=-\beta</annotation></semantics></math>를
+읽으면 분배함수와 에너지 평균 및 변동이 나온다.</p>
+<p>수치로는 자연모수 0.371049, 평균 4.500000, 분산 2.298175, 균등 기준
+KL 0.178178나트이다. 코드에서 로그 분배함수의 유한차분과 직접 계산한
+평균·분산을 대조한다. 주사위 평균 4.5의 예는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>
+하나를 찾아
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∇</mi><mi>A</mi><mo>=</mo><mn>4.5</mn></mrow><annotation encoding="application/x-tex">\nabla A=4.5</annotation></semantics></math>를
+맞춘 것이다. 확률분포를 선택하는 MaxEnt와 자료의 우도를 곱하는 베이즈
+갱신은 일반적으로 다른 문제다. 전자는 제약과 기준 분포를 입력으로,
+후자는 사전과 자료 생성모형을 입력으로 한다. 두 결과가 일치할 수 있지만
+제약만으로 우도가 결정되지는 않는다.</p>
+<h2 id="a.5-전형적인-수열과-치우친-빈도의-확률">125A.5 전형적인 수열과
+치우친 빈도의 확률</h2>
+<p>독립으로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>번
+뽑은 수열의 확률의 로그를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>으로
+나누면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mstyle displaystyle="false"><mfrac><mn>1</mn><mi>n</mi></mfrac></mstyle><msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mn>2</mn></msub><mi>P</mi><mo>=</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mi>n</mi></mfrac></mstyle><msub><mo>∑</mo><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>−</mi><msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mn>2</mn></msub><mi>p</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">-\tfrac1n\log_2P=\tfrac1n\sum_i(-\log_2p(X_i))</annotation></semantics></math>이고,
+124장 큰수의 법칙에 따라
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>로
+간다. 그래서 수열 대부분은 확률이 약
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mrow><mi>−</mi><mi>n</mi><mi>H</mi></mrow></msup><annotation encoding="application/x-tex">2^{-nH}</annotation></semantics></math>이고
+그런 수열은 약
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mrow><mi>n</mi><mi>H</mi></mrow></msup><annotation encoding="application/x-tex">2^{nH}</annotation></semantics></math>개다.
+앞면 확률
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mstyle displaystyle="false"><mfrac><mn>3</mn><mn>4</mn></mfrac></mstyle><annotation encoding="application/x-tex">\tfrac34</annotation></semantics></math>인
+동전 100번에서는 가능한
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mn>100</mn></msup><annotation encoding="application/x-tex">2^{100}</annotation></semantics></math>개
+가운데 약
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mn>81</mn></msup><annotation encoding="application/x-tex">2^{81}</annotation></semantics></math>개가
+확률의 거의 전부를 차지한다.</p>
+<p>반대로 공정한 동전 100번에서 앞면이 25번만 나올 확률은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mn>100</mn><mn>25</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><msup><mn>2</mn><mn>100</mn></msup><mo>≈</mo><mn>1.9</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>7</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\binom{100}{25}/2^{100}\approx1.9\times10^{-7}</annotation></semantics></math>이다.
+이 값의 로그를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>으로
+나누면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.223</mn><annotation encoding="application/x-tex">0.223</annotation></semantics></math>비트이고,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mrow><mi mathvariant="normal">K</mi><mi mathvariant="normal">L</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>4</mn></mfrac></mstyle><mo stretchy="false" form="postfix">‖</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0.189</mn></mrow><annotation encoding="application/x-tex">D_{\mathrm{KL}}(\tfrac14\Vert\tfrac12)=0.189</annotation></semantics></math>비트에
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>이
+커질수록 가까워진다. <strong>빈도가
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>로
+치우친 수열이 나올 확률은 약
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mrow><mi>−</mi><mi>n</mi><mi>D</mi><mo stretchy="false" form="prefix">(</mo><mi>q</mi><mo stretchy="false" form="postfix">‖</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup><annotation encoding="application/x-tex">2^{-nD(q\Vert p)}</annotation></semantics></math></strong>다.
+이는 지수적 감소율을 말하는 근사다. 유한 알파벳 크기
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>에서
+실현 가능한 유형은
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mi>k</mi></mrow></msup><msup><mn>2</mn><mrow><mi>−</mi><mi>n</mi><mi>D</mi><mo stretchy="false" form="prefix">(</mo><mi>q</mi><mo stretchy="false" form="postfix">‖</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup><mo>≤</mo><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mover><mi>p</mi><mo accent="true">̂</mo></mover><mo>=</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><msup><mn>2</mn><mrow><mi>−</mi><mi>n</mi><mi>D</mi><mo stretchy="false" form="prefix">(</mo><mi>q</mi><mo stretchy="false" form="postfix">‖</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup></mrow><annotation encoding="application/x-tex">(n+1)^{-k}2^{-nD(q\Vert p)}\le P(\hat p=q)\le2^{-nD(q\Vert p)}</annotation></semantics></math>
+의 경계를 만족한다. 유형들의 집합을 합하면 대편차 원리(Sanov 정리)가
+나온다. 닫힌 집합에는 로그확률의 상한, 열린 집합에는 하한이 각각
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mrow><mi mathvariant="normal">inf</mi><mo>&#8289;</mo></mrow><mi>D</mi><mo stretchy="false" form="prefix">(</mo><mi>q</mi><mo stretchy="false" form="postfix">‖</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">-\inf D(q\Vert p)</annotation></semantics></math>로
+주어지고 두 infimum이 같을 때 극한이 일치한다. 이 식을 유형의
+방법(method of types)이라 한다. 다음 절에서 드문 일의 크기를 재는 자로
+쓴다.</p>
+<p><strong>JPEG 파일로 확인하기 — 엔트로피는 모형에 따라
+달라진다.</strong> 107.6절의 256×256 회색조 이미지를 8×8 블록으로 나누어
+DCT를 하고, 실제 JPEG 파일에서 읽은 양자화표로 계수를 반올림한다. 계수
+65,536개의 경험적 분포로 엔트로피를 구하면, 그 계수들을 부호로 적는 데
+필요한 최소 비트를 가늠할 수 있다. 다만 “계수를 어떤 단위로 묶어
+보느냐”에 따라 답이 다르다. 아래 표는 바이트 단위이고, JPEG은 헤더
+318바이트를 뺀 부호 부분만 적었다.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;">품질</th>
+<th style="text-align: right;">계수를 모두 서로 독립으로 볼 때</th>
+<th style="text-align: right;">DC는 이웃 블록과의 차, AC는 따로 볼
+때</th>
+<th style="text-align: right;">JPEG 기본 허프먼표</th>
+<th style="text-align: right;">이 이미지에 맞춘 허프먼표</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">85</td>
+<td style="text-align: right;">8,736</td>
+<td style="text-align: right;">7,626</td>
+<td style="text-align: right;">6,778</td>
+<td style="text-align: right;">6,176</td>
+</tr>
+<tr>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">2,717</td>
+<td style="text-align: right;">1,735</td>
+<td style="text-align: right;">1,949</td>
+<td style="text-align: right;">1,349</td>
+</tr>
+</tbody>
+</table>
+<p>JPEG 파일이 왼쪽 두 열의 엔트로피보다 작다고 해서 엔트로피의 한계를
+넘은 것은 아니다. 품질 85에서 계수의 88%, 품질 15에서 97%가 0이고, 0은
+블록 안의 높은 주파수 쪽에 몰려 있다. 계수들은 서로 독립이 아니다.
+JPEG은 계수 하나하나 대신 “앞에 0이 몇 개 이어졌고 그 다음 계수의 크기가
+얼마인가”라는 쌍을 하나의 기호로 부호화한다. 이 모형은 계수 사이의
+의존을 담으므로 기호당 엔트로피가 더 낮다. 125A.1절의 연쇄법칙에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>,</mo><mi>Y</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>Y</mi><mo>∣</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>Y</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">H(X,Y)=H(X)+H(Y\mid X)\le H(X)+H(Y)</annotation></semantics></math>인
+것이 이 차이다. 오른쪽 두 열의 차이는 허프먼표가 기호의 실제 빈도에
+맞춰졌는지에서 온다. 기본표는 여러 이미지의 평균에 맞춘 표라 품질
+15에서는 둘째 열보다도 크다. 엔트로피는 <strong>정해진 모형
+안에서</strong> 넘을 수 없는 한계이고, 더 나은 모형은 그 한계 자체를
+낮춘다. 계산에는 부동소수점 DCT를 썼으므로 libjpeg의 정수 DCT로 얻은
+실제 계수와는 일부 값이 다를 수 있다.</p>
+<h2 id="a.6-드문-일은-무엇으로-재나-π에-3이-연달아-나올-때">125A.6 드문
+일은 무엇으로 재나 — π에 3이 연달아 나올 때</h2>
+<p><a
+href="../index.html#115b2-%ED%99%95%EB%A5%A0%EC%B8%A1%EB%8F%84%EC%99%80-%ED%9D%AC%EA%B7%80%EC%84%B1%EC%9D%98-%EA%B8%B0%EC%A4%80--%CF%80%EC%97%90%EC%84%9C-%EB%93%9C%EB%AC%B8-%EC%88%AB%EC%9E%90%EC%97%B4%EC%9D%84-%EC%B0%BE%EB%8A%94%EB%8B%A4">115B.2절</a>로
+본 설명과 100만 자리 실측 표를 옮겼다. 먼저 비교할 확률측도·사건·검색
+기회를 정한다는 원칙을 베르트랑의 역설과 함께 설명한다. 이곳에서는 그
+연결인 정보량, 경험적 엔트로피, 연속 공간의 기준 측도를 이어서
+읽는다.</p>
+<h3 id="a.6a-연속-공간에서는-기준-측도를-먼저-정한다">125A.6A 연속
+공간에서는 기준 측도를 먼저 정한다</h3>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>∼</mo><mi>U</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">X\sim U(0,1)</annotation></semantics></math>을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mo>=</mo><mi>a</mi><mi>X</mi></mrow><annotation encoding="application/x-tex">Y=aX</annotation></semantics></math>로
+바꾸면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mi>Y</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mn>2</mn></msub><mi>a</mi></mrow><annotation encoding="application/x-tex">h(Y)=h(X)+\log_2 a</annotation></semantics></math>다.
+일반적인 가역 미분가능 좌표변환에서는 Jacobian 로그의 평균만큼 바뀐다.
+물리적 정보가 늘어난 것이 아니라 길이 눈금이 바뀐 것이다. 두 확률측도를
+함께 밀어 옮기면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false" form="prefix">(</mo><mi>P</mi><mo stretchy="false" form="postfix">‖</mo><mi>Q</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo>∫</mo><msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mn>2</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mi>P</mi><mi>/</mi><mi>d</mi><mi>Q</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>P</mi></mrow><annotation encoding="application/x-tex">D(P\Vert Q)=\int\log_2(dP/dQ)\,dP</annotation></semantics></math>는
+불변이다. 밀도를 최대 엔트로피로 선택할 때는 따라서 기준 측도(또는 기준
+확률
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>)와
+제약을 함께 밝힌다. 97장의 측도변환, 122.5절의 정규분포, 129M장의 대칭
+사전분포가 연결되는 지점이다.</p>
+<h2 id="a.7-선형대수와-만나는-엔트로피">125A.7 선형대수와 만나는
+엔트로피</h2>
+<p><strong>가우스 분포의 엔트로피.</strong> 공분산
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Σ</mi><annotation encoding="application/x-tex">\Sigma</annotation></semantics></math>인
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>차원
+정규분포의 미분 엔트로피는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mn>2</mn></msub><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>π</mi><mi>e</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>n</mi></msup><mrow><mi mathvariant="normal">det</mi><mo>&#8289;</mo></mrow><mi mathvariant="normal">Σ</mi><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">h=\tfrac12\log_2\bigl((2\pi e)^n\det\Sigma\bigr)</annotation></semantics></math>이다.
+79.5절처럼
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Σ</mi><annotation encoding="application/x-tex">\Sigma</annotation></semantics></math>를
+대각화하면 엔트로피는 고유값마다 일차원 정규분포의 엔트로피를 더한 것이
+된다. 로그가 행렬식(고유값의 곱)을 합으로 바꾼다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Σ</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">\Sigma=\begin{bmatrix}2&amp;1\\1&amp;2\end{bmatrix}</annotation></semantics></math>이면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">det</mi><mo>&#8289;</mo></mrow><mi mathvariant="normal">Σ</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">\det\Sigma=3</annotation></semantics></math>이라
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>≈</mo><mn>4.887</mn></mrow><annotation encoding="application/x-tex">h\approx4.887</annotation></semantics></math>비트다.
+상관을 없앤
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">g</mi></mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathrm{diag}(2,2)</annotation></semantics></math>에서는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">det</mi><mo>&#8289;</mo></mrow><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">\det=4</annotation></semantics></math>라
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>5.094</mn><annotation encoding="application/x-tex">5.094</annotation></semantics></math>비트다.
+상관이 있으면 엔트로피가 작다. 122.5절에서 평균과 분산을 고정했을 때
+정규분포가 엔트로피를 가장 크게 했던 계산의 다변량 판이다.</p>
+<p><strong>양자 상태의 엔트로피.</strong> 165A–165B장의 스핀 상태를
+블로흐 벡터
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>=</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo>+</mo><mi>r</mi><mo>⋅</mo><mi>σ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\rho=\tfrac12(I+r\cdot\sigma)</annotation></semantics></math>라
+쓰면, 고유값은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>±</mo><mo stretchy="false" form="prefix">|</mo><mi>r</mi><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">(1\pm|r|)/2</annotation></semantics></math>다.
+폰 노이만 엔트로피
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mrow><mi mathvariant="normal">tr</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>ρ</mi><msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mn>2</mn></msub><mi>ρ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">-\operatorname{tr}(\rho\log_2\rho)</annotation></semantics></math>는
+41.3절처럼 고유값에 함수를 적용하고 23A장의 대각합을 취한 것이며, 결국
+고유값에 섀넌 공식을 쓴 값이다. 구 표면의 순수
+상태(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>r</mi><mo stretchy="false" form="prefix">|</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">|r|=1</annotation></semantics></math>)는
+0비트,
+중심(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">r=0</annotation></semantics></math>)은
+1비트,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>r</mi><mo stretchy="false" form="prefix">|</mo><mo>=</mo><mn>0.6</mn></mrow><annotation encoding="application/x-tex">|r|=0.6</annotation></semantics></math>이면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mn>0.8</mn><mo>,</mo><mn>0.2</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0.722</mn></mrow><annotation encoding="application/x-tex">H(0.8,0.2)=0.722</annotation></semantics></math>비트다.</p>
+<h2 id="a.8-엔트로피-세-개념을-정보기하학으로-이해하기">125A.8 엔트로피
+세 개념을 정보기하학으로 이해하기</h2>
+<p>본문 분리 이후 125B장에 대응한다. 기존 노트 번호와 링크는
+보존한다.</p>
+<p><a href="../index.html#xref-125b">본문 125B장</a>의 계산을 한 번 더
+자세히 한다. 이 절에서는 계량과 Hessian의 식을 단순하게 쓰기 위해
+자연로그(나트)를 사용한다. 앞 절의 비트 값으로 바꾸려면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mn>2</mn></mrow><annotation encoding="application/x-tex">\log 2</annotation></semantics></math>로
+나누면 된다.</p>
+<h3
+id="a.8.1-공식보다-먼저-발생-확률과-평가할-눈금은-다른-것이다">125A.8.1
+공식보다 먼저: 발생 확률과 평가할 눈금은 다른 것이다</h3>
+<p>실제 확률
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>는
+결과가 얼마나 자주 나타나는지를 결정하고, 모형 확률
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>는
+각 결과에 어떤 로그 손실을 부여할지를 결정한다. 두 역할을 섞으면
+cross-entropy라는 단어를 기억해도 무엇을 계산하는지 알기 어렵다.</p>
+<table>
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+</colgroup>
+<thead>
+<tr>
+<th>결과</th>
+<th style="text-align: right;">실제 빈도
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mi>i</mi></msub><annotation encoding="application/x-tex">p_i</annotation></semantics></math></th>
+<th style="text-align: right;">모형
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mi>i</mi></msub><annotation encoding="application/x-tex">q_i</annotation></semantics></math></th>
+<th style="text-align: right;">실제 눈금
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><msub><mi>p</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">-\log p_i</annotation></semantics></math></th>
+<th style="text-align: right;">모형 눈금
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><msub><mi>q</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">-\log q_i</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H</td>
+<td style="text-align: right;">0.75</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">0.287682</td>
+<td style="text-align: right;">0.693147</td>
+</tr>
+<tr>
+<td>T</td>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">1.386294</td>
+<td style="text-align: right;">0.693147</td>
+</tr>
+</tbody>
+</table>
+<p>두 번째 열로 가중합을 만들면</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0.562335</mn><mo>,</mo><mspace width="2.0em"></mspace><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>,</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0.693147</mn><mo>,</mo><mspace width="2.0em"></mspace><mi>D</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">‖</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0.130812</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">H(p)=0.562335,\qquad H(p,q)=0.693147,
+\qquad D(p\Vert q)=0.130812.</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>와
+동일한 눈금을 선택하면 더 줄일 수 없는 평균 로그 손실
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">H(p)</annotation></semantics></math>가
+남는다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>가
+다르면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">‖</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">D(p\Vert q)</annotation></semantics></math>만큼
+평균 손실이 더 생긴다. 개별 결과의 손실은 실제 눈금보다 작아질 수 있다.
+T에서는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.693147</mn><mo>&lt;</mo><mn>1.386294</mn></mrow><annotation encoding="application/x-tex">0.693147&lt;1.386294</annotation></semantics></math>이다.
+그러나 <strong>전체를 실제 확률로 합하면</strong> 음의 추가 손실을 만들
+수 없다. 실제 빈도와 평가의 눈금을 따로 정한 뒤 곱하고 더하는 과정이 이
+개념의 핵심이다.</p>
+<p>세 식은 벡터의 평가쌍으로도 쓸 수 있다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>p</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>p</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">H(p)=p^{\mathsf T}(-\log p)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>,</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>p</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>q</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">H(p,q)=p^{\mathsf T}(-\log q)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">‖</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>p</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>p</mi><mo>−</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>q</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">D(p\Vert q)=p^{\mathsf T}(\log p-\log q)</annotation></semantics></math>이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>는
+가중치 벡터이고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>q</mi></mrow><annotation encoding="application/x-tex">-\log q</annotation></semantics></math>는
+결과별 평가 규칙이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>로
+평균하면 다른 질문에 답한다.</p>
+<h3 id="a.8.2-음의-엔트로피의-접평면을-직접-계산하기">125A.8.2 음의
+엔트로피의 접평면을 직접 계산하기</h3>
+<p>양의 확률 벡터 영역에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>p</mi><mi>i</mi></msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><msub><mi>p</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">F(p)=\sum_i p_i\log p_i</annotation></semantics></math>로
+놓는다. 확률 단체의 안쪽에서는</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∇</mi><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><msub><mi>p</mi><mi>i</mi></msub><msub><mo stretchy="false" form="postfix">)</mo><mi>i</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><msup><mi>∇</mi><mn>2</mn></msup><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">diag</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mi>/</mi><msub><mi>p</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\nabla F(p)=(1+\log p_i)_i,\qquad
+\nabla^2F(p)=\operatorname{diag}(1/p_i).</annotation></semantics></math></p>
+<p>접평면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>q</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>∇</mi><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>q</mi><msup><mo stretchy="false" form="postfix">)</mo><mi mathvariant="sans-serif">𝖳</mi></msup><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>−</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">L_q(p)=F(q)+\nabla F(q)^{\mathsf T}(p-q)</annotation></semantics></math>에
+대입하면</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><msub><mi>L</mi><mi>q</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>q</mi><mi>i</mi></msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><msub><mi>q</mi><mi>i</mi></msub><mo>+</mo><munder><mo>∑</mo><mi>i</mi></munder><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><msub><mi>q</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>p</mi><mi>i</mi></msub><mo>−</mo><msub><mi>q</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>p</mi><mi>i</mi></msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><msub><mi>q</mi><mi>i</mi></msub><mo>=</mo><mi>−</mi><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>,</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mi>L</mi><mi>q</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>p</mi><mi>i</mi></msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>p</mi><mi>i</mi></msub><mi>/</mi><msub><mi>q</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>D</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">‖</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+L_q(p)
+&amp;=\sum_i q_i\log q_i+
+\sum_i(1+\log q_i)(p_i-q_i)\\
+&amp;=\sum_i p_i\log q_i
+=-H(p,q),\\
+F(p)-L_q(p)&amp;=\sum_i p_i\log(p_i/q_i)=D(p\Vert q).
+\end{aligned}</annotation></semantics></math></p>
+<p>중간에 1에 해당하는 항은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>p</mi><mi>i</mi></msub><mo>−</mo><msub><mi>q</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\sum(p_i-q_i)=0</annotation></semantics></math>이므로
+사라진다. 59장의 아핀 근사와 65장의 이차미분이 여기서 다시 나온다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>가
+엄격하게 볼록하므로 접평면 아래에는 그래프가 없고 내부에서 등호는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">p=q</annotation></semantics></math>일
+때만 성립한다. 경계에서는 125A.2절의 지지집합을 고려해야 한다.</p>
+<figure>
+<img src="../assets/entropy-kl-tangent.svg"
+alt="음의 엔트로피에서 접선과 함수값 사이의 차이" />
+<figcaption aria-hidden="true">음의 엔트로피에서 접선과 함수값 사이의
+차이</figcaption>
+</figure>
+<p>KL은 Bregman 발산의 한 사례이다. 접평면을 그리는 점의 위치를 바꾸면
+경사도도 달라지므로 방향을 바꾼 손실이 같을 이유가 없다. 스칼라
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">F(x)=x^2</annotation></semantics></math>처럼
+Hessian이 일정한 이차함수에서의 Bregman 발산은 제곱거리지만, 음의
+엔트로피의 Hessian은 분포 자체에 따라 변한다.</p>
+<h3 id="a.8.3-fisher-계량은-왜-확률로-나누는가">125A.8.3 Fisher 계량은
+왜 확률로 나누는가?</h3>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>를
+고정하고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mi>p</mi><mo>+</mo><mi>δ</mi></mrow><annotation encoding="application/x-tex">q=p+\delta</annotation></semantics></math>로
+움직이자.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>δ</mi><mi>i</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\sum_i\delta_i=0</annotation></semantics></math>이다.
+자연로그를 전개하면</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>D</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">‖</mo><mi>p</mi><mo>+</mo><mi>δ</mi><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>−</mi><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>p</mi><mi>i</mi></msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><msub><mi>δ</mi><mi>i</mi></msub><mi>/</mi><msub><mi>p</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>−</mi><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>δ</mi><mi>i</mi></msub><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><munder><mo>∑</mo><mi>i</mi></munder><mfrac><msubsup><mi>δ</mi><mi>i</mi><mn>2</mn></msubsup><msub><mi>p</mi><mi>i</mi></msub></mfrac><mo>+</mo><mi>o</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="postfix">∥</mo><mi>δ</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><munder><mo>∑</mo><mi>i</mi></munder><mfrac><msubsup><mi>δ</mi><mi>i</mi><mn>2</mn></msubsup><msub><mi>p</mi><mi>i</mi></msub></mfrac><mo>+</mo><mi>o</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="postfix">∥</mo><mi>δ</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+D(p\Vert p+\delta)
+&amp;=-\sum_i p_i\log(1+\delta_i/p_i)\\
+&amp;=-\sum_i\delta_i+\frac12\sum_i\frac{\delta_i^2}{p_i}+o(\|\delta\|^2)\\
+&amp;=\frac12\sum_i\frac{\delta_i^2}{p_i}+o(\|\delta\|^2).
+\end{aligned}</annotation></semantics></math></p>
+<p>확률을 전부 같은 배율로 늘릴 수 없어서 일차항이 없어진다. 대신 남은
+이차항이 접공간의 내적을 결정한다. 두 접벡터
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>,</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">u,v</annotation></semantics></math>
+(성분 합 0)에 대해
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>p</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>u</mi><mi>i</mi></msub><msub><mi>v</mi><mi>i</mi></msub><mi>/</mi><msub><mi>p</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">g_p(u,v)=\sum_i u_i v_i/p_i</annotation></semantics></math>이다.
+37장의 가중 내적이 이제 점
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>마다
+다른 행렬
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">diag</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mi>/</mi><msub><mi>p</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">G(p)=\operatorname{diag}(1/p_i)</annotation></semantics></math>로
+나타난다.</p>
+<p>Bernoulli에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>θ</mi><mo>,</mo><mn>1</mn><mo>−</mo><mi>θ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p=(\theta,1-\theta)</annotation></semantics></math>이면</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>θ</mi></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mi>θ</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>θ</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">g_\theta=\frac1{\theta(1-\theta)}.</annotation></semantics></math></p>
+<table>
+<colgroup>
+<col style="width: 27%" />
+<col style="width: 36%" />
+<col style="width: 36%" />
+</colgroup>
+<thead>
+<tr>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi><mo>→</mo><mi>θ</mi><mo>+</mo><mn>0.02</mn></mrow><annotation encoding="application/x-tex">\theta\to\theta+0.02</annotation></semantics></math></th>
+<th style="text-align: right;">정확한 KL</th>
+<th style="text-align: right;">이차근사
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><msub><mi>g</mi><mi>θ</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>0.02</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\tfrac12g_\theta(0.02)^2</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.50 → 0.52</td>
+<td style="text-align: right;">0.00080064</td>
+<td style="text-align: right;">0.00080000</td>
+</tr>
+<tr>
+<td>0.10 → 0.12</td>
+<td style="text-align: right;">0.00199341</td>
+<td style="text-align: right;">0.00222222</td>
+</tr>
+<tr>
+<td>0.01 → 0.03</td>
+<td style="text-align: right;">0.00921866</td>
+<td style="text-align: right;">0.02020202</td>
+</tr>
+</tbody>
+</table>
+<p>마지막 경우처럼 변화가 기준 확률보다 클 수도 있으면 이차근사는
+부정확하다. Fisher 계량은 <strong>국소적인</strong> 길이다. 이를 전역
+KL과 혼동하면 안 된다.</p>
+<h3 id="a.8.4-제곱근-좌표가-보여주는-기하학">125A.8.4 제곱근 좌표가
+보여주는 기하학</h3>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mi>i</mi></msub><mo>=</mo><mn>2</mn><msqrt><msub><mi>p</mi><mi>i</mi></msub></msqrt></mrow><annotation encoding="application/x-tex">z_i=2\sqrt{p_i}</annotation></semantics></math>로
+표시하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>i</mi></msub><msubsup><mi>z</mi><mi>i</mi><mn>2</mn></msubsup><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">\sum_i z_i^2=4</annotation></semantics></math>이고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><msub><mi>z</mi><mi>i</mi></msub><mo>=</mo><mi>d</mi><msub><mi>p</mi><mi>i</mi></msub><mi>/</mi><msqrt><msub><mi>p</mi><mi>i</mi></msub></msqrt></mrow><annotation encoding="application/x-tex">dz_i=dp_i/\sqrt{p_i}</annotation></semantics></math>이므로</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>∑</mo><mi>i</mi></munder><mi>d</mi><msubsup><mi>z</mi><mi>i</mi><mn>2</mn></msubsup><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><mfrac><mrow><mi>d</mi><msubsup><mi>p</mi><mi>i</mi><mn>2</mn></msubsup></mrow><msub><mi>p</mi><mi>i</mi></msub></mfrac><mo>=</mo><mi>d</mi><msup><mi>s</mi><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">\sum_i dz_i^2=\sum_i\frac{dp_i^2}{p_i}=ds^2.</annotation></semantics></math></p>
+<p>제곱근 좌표에서는 Fisher 계량이 반지름 2인 구의 양의 부분에 유도된
+유클리드 계량과 같다. 원래 확률을 평평한 단체에 그렸지만 정보의 길이로
+재면 곡률이 있는 공간이었다. 완전한 양의 유한 범주 분포족에서 이 계량의
+두 점 사이 최단 경로 길이(Fisher–Rao 거리)는</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">R</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>,</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>2</mn><mrow><mi mathvariant="normal">arccos</mi><mo>&#8289;</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><munder><mo>∑</mo><mi>i</mi></munder><msqrt><mrow><msub><mi>p</mi><mi>i</mi></msub><msub><mi>q</mi><mi>i</mi></msub></mrow></msqrt><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">d_{\mathrm{FR}}(p,q)=2\arccos\left(\sum_i\sqrt{p_iq_i}\right).</annotation></semantics></math></p>
+<p>이는 구 위의 큰 원 호 길이이다. Cauchy–Schwarz로 괄호의 값은 1을 넘지
+않는다. KL과는 다른 대칭적인 거리이다. 제약이 있는 부분 모형에서는 그
+모형 내부의 최단 경로를 따로 구해야 할 수 있다.</p>
+<h3
+id="a.8.5-모수를-움직인다는-것은-확률분포의-점을-움직인다는-뜻이다">125A.8.5
+모수를 움직인다는 것은 확률분포의 점을 움직인다는 뜻이다</h3>
+<p>정규분포의 평균을 바꾸거나 로지스틱 회귀의 계수를 바꾸면 확률 벡터
+전체가 새로운 점으로 변한다. 매끄러운 양의 유한 범주 모형에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>i</mi></msub><mo>=</mo><msub><mi>p</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>θ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p_i=p_i(\theta)</annotation></semantics></math>로
+두자. 작은 모수 변화
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>θ</mi></mrow><annotation encoding="application/x-tex">d\theta</annotation></semantics></math>에</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><msub><mi>p</mi><mi>i</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>∇</mi><mi>θ</mi></msub><msub><mi>p</mi><mi>i</mi></msub><msup><mo stretchy="false" form="postfix">)</mo><mi mathvariant="sans-serif">𝖳</mi></msup><mi>d</mi><mi>θ</mi><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>∇</mi><mi>θ</mi></msub><msub><mi>p</mi><mi>i</mi></msub><mo>=</mo><msub><mi>p</mi><mi>i</mi></msub><msub><mi>s</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>θ</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>s</mi><mi>i</mi></msub><mo>=</mo><msub><mi>∇</mi><mi>θ</mi></msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><msub><mi>p</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">dp_i=(\nabla_\theta p_i)^{\mathsf T}d\theta,
+\qquad
+\nabla_\theta p_i=p_i s_i(\theta),
+\qquad s_i=\nabla_\theta\log p_i</annotation></semantics></math></p>
+<p>이므로 Fisher 계량은</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>d</mi><msup><mi>s</mi><mn>2</mn></msup></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>p</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>d</mi><msup><mi>θ</mi><mi mathvariant="sans-serif">𝖳</mi></msup><msub><mi>s</mi><mi>i</mi></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>d</mi><msup><mi>θ</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>I</mi><mo stretchy="false" form="prefix">(</mo><mi>θ</mi><mo stretchy="false" form="postfix">)</mo><mi>d</mi><mi>θ</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>I</mi><mo stretchy="false" form="prefix">(</mo><mi>θ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>p</mi><mi>i</mi></msub><msub><mi>s</mi><mi>i</mi></msub><msubsup><mi>s</mi><mi>i</mi><mi mathvariant="sans-serif">𝖳</mi></msubsup><mo>=</mo><msub><mi mathvariant="double-struck">𝔼</mi><mi>θ</mi></msub><mo stretchy="false" form="prefix">[</mo><msub><mi>s</mi><mi>θ</mi></msub><msubsup><mi>s</mi><mi>θ</mi><mi mathvariant="sans-serif">𝖳</mi></msubsup><mo stretchy="false" form="postfix">]</mo><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+ds^2&amp;=\sum_i p_i(d\theta^{\mathsf T}s_i)^2\\
+&amp;=d\theta^{\mathsf T}I(\theta)d\theta,\qquad
+I(\theta)=\sum_i p_i s_i s_i^{\mathsf T}
+=\mathbb E_\theta[s_\theta s_\theta^{\mathsf T}].
+\end{aligned}</annotation></semantics></math></p>
+<p>이것이 score로 정의하는 Fisher 정보 행렬이다. 129장에서 점별로 관측된
+score를 계산했다면, 여기서는 그 바깥곱을 확률로 가중평균하여 계량을 만든
+것이다. 정규화 조건을 미분하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="double-struck">𝔼</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>s</mi><mi>θ</mi></msub><mo stretchy="false" form="postfix">]</mo><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><mi>∇</mi><msub><mi>p</mi><mi>i</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\mathbb E[s_\theta]=\sum_i\nabla p_i=0</annotation></semantics></math>이다.
+따라서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math>는
+score의 공분산이기도 하다. 정칙성 아래 연속밀도에서도 적분으로 확장되고,
+미분과 적분의 교환이 가능할 때
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>=</mo><mi>−</mi><mi mathvariant="double-struck">𝔼</mi><mo stretchy="false" form="prefix">[</mo><msubsup><mi>∇</mi><mi>θ</mi><mn>2</mn></msubsup><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><msub><mi>p</mi><mi>θ</mi></msub><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">I=-\mathbb E[\nabla_\theta^2\log p_\theta]</annotation></semantics></math>이다.
+식별 가능성이 부족하면 행렬은 특이할 수 있으며 양의 정부호인 지점에서
+진정한 국소 계량으로 쓴다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>p</mi><mi>θ</mi></msub><mo stretchy="false" form="postfix">‖</mo><msub><mi>p</mi><mrow><mi>θ</mi><mo>+</mo><mi>h</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><msup><mi>h</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>I</mi><mo stretchy="false" form="prefix">(</mo><mi>θ</mi><mo stretchy="false" form="postfix">)</mo><mi>h</mi><mo>+</mo><mi>o</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="postfix">∥</mo><mi>h</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">D(p_\theta\Vert p_{\theta+h})
+=\tfrac12 h^{\mathsf T}I(\theta)h+o(\|h\|^2).</annotation></semantics></math></p>
+<p>Bernoulli의 모수 score는 H에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>θ</mi></mrow><annotation encoding="application/x-tex">1/\theta</annotation></semantics></math>,
+T에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>θ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">-1/(1-\theta)</annotation></semantics></math>이다.
+제곱하고 가중평균하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi><mi>/</mi><msup><mi>θ</mi><mn>2</mn></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>θ</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>θ</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>=</mo><mn>1</mn><mi>/</mi><mo stretchy="false" form="prefix">[</mo><mi>θ</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>θ</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">\theta/\theta^2+(1-\theta)/(1-\theta)^2=1/[\theta(1-\theta)]</annotation></semantics></math>이다.
+125A.8.3의 전개와 값이 같다. 입력
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>의
+위치에 대한 미분(79.6절)과 모수 미분을 구분한다.</p>
+<p><strong>Fisher scoring과 자연그래디언트(natural gradient)의
+동기.</strong> 보통 경사하강은 좌표값의 유클리드 길이를 기준으로
+움직인다. 그러나 정보의 같은 크기를 움직이려면 국소 제약
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>h</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>I</mi><mi>h</mi><mo>≤</mo><msup><mi>ε</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">h^{\mathsf T}Ih\le\varepsilon^2</annotation></semantics></math>
+아래 손실의 일차변화
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∇</mi><msup><mi>L</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>h</mi></mrow><annotation encoding="application/x-tex">\nabla L^{\mathsf T}h</annotation></semantics></math>를
+줄여야 한다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math>가
+양의 정부호이면 그 방향은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><msup><mi>I</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi>∇</mi><mi>L</mi></mrow><annotation encoding="application/x-tex">-I^{-1}\nabla L</annotation></semantics></math>에
+비례한다. 이것은 계량으로 여벡터
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>L</mi></mrow><annotation encoding="application/x-tex">dL</annotation></semantics></math>을
+벡터로 바꾸는 63장의 gradient 해석이다. Fisher scoring은 로그우도의 기대
+곡률을 사용하는 최대화 알고리즘으로, 이 국소 기하학과 관련되지만
+보폭·가정·최적화 목표까지 항상 같다는 뜻은 아니다.</p>
+<h3 id="a.8.6-사영을-직접-계산하며-방향의-효과를-확인한다">125A.8.6
+사영을 직접 계산하며 방향의 효과를 확인한다</h3>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>0.8</mn><mo>,</mo><mn>0.1</mn><mo>,</mo><mn>0.1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p=(0.8,0.1,0.1)</annotation></semantics></math>에서
+허용 모형
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>a</mi><mo>,</mo><mn>1</mn><mo>−</mo><mn>2</mn><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">q(a)=(a,a,1-2a)</annotation></semantics></math>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>a</mi><mo>&lt;</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">0&lt;a&lt;1/2</annotation></semantics></math>)을
+생각한다.</p>
+<figure>
+<img src="../assets/entropy-simplex-projection.svg"
+alt="확률 단체와 두 KL 최적점" />
+<figcaption aria-hidden="true">확률 단체와 두 KL 최적점</figcaption>
+</figure>
+<p><strong>Forward KL.</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">‖</mo><mi>q</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">D(p\Vert q(a))</annotation></semantics></math>는
+상수를 제외하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>0.9</mn><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>a</mi><mo>−</mo><mn>0.1</mn><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mn>2</mn><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">-0.9\log a-0.1\log(1-2a)</annotation></semantics></math>이다.
+미분하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>0.9</mn><mi>/</mi><mi>a</mi><mo>+</mo><mn>0.2</mn><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mn>2</mn><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">-0.9/a+0.2/(1-2a)</annotation></semantics></math>이고
+0으로 두면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>0.45</mn></mrow><annotation encoding="application/x-tex">a=0.45</annotation></semantics></math>이다.
+이차미분은 양수이므로 유일한 최솟값이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mi>F</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>0.45</mn><mo>,</mo><mn>0.45</mn><mo>,</mo><mn>0.1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">q_F=(0.45,0.45,0.1)</annotation></semantics></math>에서
+KL은 0.309884나트이다.</p>
+<p><strong>Reverse KL.</strong> 반대로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false" form="prefix">(</mo><mi>q</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">‖</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">D(q(a)\Vert p)</annotation></semantics></math>를
+최소화하면 미분은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msup><mi>a</mi><mn>2</mn></msup><mi>/</mi><mn>0.08</mn><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mn>2</mn><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mn>2</mn><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>0.1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\log(a^2/0.08)-2\log((1-2a)/0.1)</annotation></semantics></math>이다.
+따라서</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mfrac><msqrt><mn>0.08</mn></msqrt><mrow><mn>0.1</mn><mo>+</mo><mn>2</mn><msqrt><mn>0.08</mn></msqrt></mrow></mfrac><mo>≈</mo><mn>0.424889</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">a=\frac{\sqrt{0.08}}{0.1+2\sqrt{0.08}}\approx0.424889.</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mi>R</mi></msub><mo>≈</mo><mo stretchy="false" form="prefix">(</mo><mn>0.424889</mn><mo>,</mo><mn>0.424889</mn><mo>,</mo><mn>0.150221</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">q_R\approx(0.424889,0.424889,0.150221)</annotation></semantics></math>에서
+역방향 KL은 0.406938나트이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>q</mi><mi>F</mi></msub><mo stretchy="false" form="postfix">‖</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mo>≈</mo><mn>0.417921</mn></mrow><annotation encoding="application/x-tex">D(q_F\Vert p)\approx0.417921</annotation></semantics></math>보다
+작다. 두 방향의 최솟값은 각각 다른 질문에 대한 답이다.</p>
+<p><strong>이 예의 피타고라스 관계.</strong> 모형 안의 임의의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>,</mo><mi>b</mi><mo>,</mo><mn>1</mn><mo>−</mo><mn>2</mn><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">r=(b,b,1-2b)</annotation></semantics></math>에
+대해</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">‖</mo><mi>r</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>D</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">‖</mo><msub><mi>q</mi><mi>F</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>p</mi><mi>i</mi></msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>q</mi><mrow><mi>F</mi><mo>,</mo><mi>i</mi></mrow></msub><mi>/</mi><msub><mi>r</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">D(p\Vert r)-D(p\Vert q_F)
+=\sum_i p_i\log(q_{F,i}/r_i).</annotation></semantics></math></p>
+<p>첫 두 성분의 로그비가 같고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mn>1</mn></msub><mo>+</mo><msub><mi>p</mi><mn>2</mn></msub><mo>=</mo><msub><mi>q</mi><mrow><mi>F</mi><mo>,</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>q</mi><mrow><mi>F</mi><mo>,</mo><mn>2</mn></mrow></msub><mo>=</mo><mn>0.9</mn></mrow><annotation encoding="application/x-tex">p_1+p_2=q_{F,1}+q_{F,2}=0.9</annotation></semantics></math>이며
+마지막 성분도 같다. 따라서 우변에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mi>i</mi></msub><annotation encoding="application/x-tex">p_i</annotation></semantics></math>
+대신
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mrow><mi>F</mi><mo>,</mo><mi>i</mi></mrow></msub><annotation encoding="application/x-tex">q_{F,i}</annotation></semantics></math>를
+사용해도 같아서</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">‖</mo><mi>r</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>D</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">‖</mo><msub><mi>q</mi><mi>F</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>D</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>q</mi><mi>F</mi></msub><mo stretchy="false" form="postfix">‖</mo><mi>r</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">D(p\Vert r)=D(p\Vert q_F)+D(q_F\Vert r).</annotation></semantics></math></p>
+<p>39장의 제곱오차 직교분해가 떠오르는 항등식이다. 이 예에서는 모형의
+구조 때문에 정확히 성립했다. 일반 KL에서 임의의 부분공간과 세 분포에
+대해 이런 등식이 자동으로 성립하는 것은 아니며, 정보기하학의 쌍대 평탄
+구조와 적절한 사영 조건을 더 공부하면 일반화할 수 있다.</p>
+<h3 id="a.8.7-관측-자료와-학습의-손실">125A.8.7 관측 자료와 학습의
+손실</h3>
+<p>설명용으로 관측 10개 중 첫 범주 8개, 둘째와 셋째가 각각 1개라면
+경험분포가 위의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>이다.
+제약이 없는 범주 모형은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>를
+그대로 선택할 수 있고, 제약
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mn>1</mn></msub><mo>=</mo><msub><mi>q</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">q_1=q_2</annotation></semantics></math>가
+있는 모형은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mi>F</mi></msub><annotation encoding="application/x-tex">q_F</annotation></semantics></math>를
+선택한다. 평균 음의 로그우도는 각각
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0.639032</mn></mrow><annotation encoding="application/x-tex">H(p)=0.639032</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>,</mo><msub><mi>q</mi><mi>F</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0.948915</mn></mrow><annotation encoding="application/x-tex">H(p,q_F)=0.948915</annotation></semantics></math>이다.
+전체 음의 로그우도가 증가한 값은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mi>D</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">‖</mo><msub><mi>q</mi><mi>F</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>3.098836</mn></mrow><annotation encoding="application/x-tex">10D(p\Vert q_F)=3.098836</annotation></semantics></math>이다.
+제약을 가해 설명력을 잃은 양을 실제 관측 횟수로 환산한 셈이다.</p>
+<p>입력마다 예측확률이 다른 분류 문제에서는 각 관측의 정답 one-hot 벡터
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>와
+예측
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">q(x)</annotation></semantics></math>로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>y</mi><mi>i</mi></msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><msub><mi>q</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">-\sum_i y_i\log q_i(x)</annotation></semantics></math>를
+계산한 뒤 자료 전체를 평균한다. 입력별 조건부분포에 대한 최대우도와 같은
+계산이다. softmax 점수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>z</mi><mi>i</mi></msub><annotation encoding="application/x-tex">z_i</annotation></semantics></math>를
+쓴다면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mi>i</mi></msub><mo>=</mo><msup><mi>e</mi><msub><mi>z</mi><mi>i</mi></msub></msup><mi>/</mi><msub><mo>∑</mo><mi>j</mi></msub><msup><mi>e</mi><msub><mi>z</mi><mi>j</mi></msub></msup></mrow><annotation encoding="application/x-tex">q_i=e^{z_i}/\sum_j e^{z_j}</annotation></semantics></math>이고</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mi>−</mi><msup><mi>y</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>z</mi><mo>+</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><munder><mo>∑</mo><mi>j</mi></munder><msup><mi>e</mi><msub><mi>z</mi><mi>j</mi></msub></msup><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>∇</mi><mi>z</mi></msub><mi>L</mi><mo>=</mo><mi>q</mi><mo>−</mo><mi>y</mi><mo>,</mo><mspace width="1.0em"></mspace><msubsup><mi>∇</mi><mi>z</mi><mn>2</mn></msubsup><mi>L</mi><mo>=</mo><mrow><mi mathvariant="normal">diag</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>q</mi><msup><mi>q</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">L=-y^{\mathsf T}z+\log\sum_j e^{z_j},\quad
+\nabla_zL=q-y,\quad
+\nabla_z^2 L=\operatorname{diag}(q)-qq^{\mathsf T}.</annotation></semantics></math></p>
+<p>첫 미분은 예측과 정답의 차이이고, 두 번째 미분은 범주 one-hot 벡터의
+공분산, 곧 점수 좌표에서의 Fisher 정보 행렬이다. 모든 점수에 같은 상수를
+더해도 확률은 그대로여서 이 행렬의 상수 방향은 핵이다. 21장의 관측에서
+사라지는 방향과 65장의 Hessian, 129장의 score가 다시 만난다.</p>
+<h3 id="a.8.8-스스로-설명해-보기">125A.8.8 스스로 설명해 보기</h3>
+<ol type="1">
+<li>기준 분포의 확률이 0인 사건이 실제로 일어난다면 왜 KL이 무한대인가?
+모형이 불가능하다고 판단한 사건에 무한한 로그 손실을 부여했기
+때문이다.</li>
+<li>교차 엔트로피를 최소화하는 것은 엔트로피 자체를 줄인다는 말인가?
+그렇지 않다. 실제 분포
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>를
+고정하면 그 엔트로피는 변하지 않는다. 줄이는 것은 모형의 추가
+손실이다.</li>
+<li>KL의 방향을 바꾸면 왜 답이 바뀌는가? 평균을 내는 가중치와 접평면을
+그리는 기준점이 함께 바뀐다.</li>
+<li>확률분포 공간에서 왜 계량이 필요한가? 확률 좌표의 절대 변화가 같아도
+관측을 설명하는 데 생기는 손실이 같지 않다.</li>
+<li>공식을 기억하지 못하면 무엇부터 쓰는가? 실제 확률로 가중합을 만든다.
+그 합에서 모형의 로그 눈금과 실제 눈금을 각각 쓰고 두 합을 뺀다. 그다음
+작은 변화에 Taylor 전개를 적용하면 일차항이 사라지고 Fisher 계량이
+남는다.</li>
+</ol>
+<p><a href="../index.html#xref-125a">125A장 본문</a> · <a
+href="../index.html#xref-37">37장 내적</a> · <a
+href="../index.html#xref-63">63장 gradient</a> · <a
+href="../index.html#xref-97">97장 라돈–니코딤</a> · <a
+href="../index.html#xref-129">129장 최대우도와 Fisher scoring</a> ·
+<span>거리·노름 노트</span></p>
+<h2 id="a.9-켈리-기준-반복적인-곱셈에서-정보의-의미">125A.9 켈리 기준 —
+반복적인 곱셈에서 정보의 의미</h2>
+<p>본문 분리 이후 125C장에 대응한다. 기존 노트 번호와 링크는
+보존한다.</p>
+<p><a href="../index.html#xref-125c">125C장 본문</a>의 수학 모형을
+자세히 읽는다. 여기에서는 실제 도박이나 투자법을 주장하지 않고,
+확률·로그·정보가 어떻게 연결되는지에만 관심을 둔다. 로그는 자연로그이며
+단위는 나트이다.</p>
+<h3 id="a.9.1-무엇을-최대화하는가">125A.9.1 무엇을 최대화하는가?</h3>
+<p><strong>왜 로그의 안에 1을 더하는가? — 수익률과 자산 배율을
+구분한다.</strong> 수익률
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>W</mi><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">w</mi></mrow></msub><mo>−</mo><mi>W</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>W</mi></mrow><annotation encoding="application/x-tex">r=(W_{\mathrm{new}}-W)/W</annotation></semantics></math>는
+원래 자산에 대한 증가분의 비율이다. 반복해서 곱하는 것은 증가분이 아니라
+새 자산과 원래 자산의 비율이다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">w</mi></mrow></msub><mo>=</mo><mi>W</mi><mo>+</mo><mi>W</mi><mi>r</mi><mo>=</mo><mi>W</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>r</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><mfrac><msub><mi>W</mi><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">w</mi></mrow></msub><mi>W</mi></mfrac><mo>=</mo><mn>1</mn><mo>+</mo><mi>r</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">W_{\mathrm{new}}=W+Wr=W(1+r),\qquad
+\frac{W_{\mathrm{new}}}{W}=1+r.</annotation></semantics></math></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">수익률
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math></th>
+<th style="text-align: right;">원금을 포함한 배율
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">1+r</annotation></semantics></math></th>
+<th style="text-align: right;">100단위의 자산이</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">+20%</td>
+<td style="text-align: right;">1.2</td>
+<td style="text-align: right;">120</td>
+</tr>
+<tr>
+<td style="text-align: right;">0%</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">100</td>
+</tr>
+<tr>
+<td style="text-align: right;">-20%</td>
+<td style="text-align: right;">0.8</td>
+<td style="text-align: right;">80</td>
+</tr>
+<tr>
+<td style="text-align: right;">-100%</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>자산의 일부
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>만
+수익률
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>인
+대상에 배정하고 나머지는 변하지 않는다고 가정하면</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><msub><mi>W</mi><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">w</mi></mrow></msub></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>f</mi><mo stretchy="false" form="postfix">)</mo><mi>W</mi><mo>+</mo><mi>f</mi><mi>W</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>r</mi><mo stretchy="false" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>W</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>f</mi><mi>r</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+W_{\mathrm{new}}&amp;=(1-f)W+fW(1+r)\\
+&amp;=W(1+fr).
+\end{aligned}</annotation></semantics></math></p>
+<p>예를 들어 100 중 20만큼을 배정했는데 그 부분이 50% 증가하면, 배정하지
+않은 80과 30을 합쳐 110이다. 전체 자산의 배율은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mn>0.2</mn><mo stretchy="false" form="prefix">(</mo><mn>0.5</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1.1</mn></mrow><annotation encoding="application/x-tex">1+0.2(0.5)=1.1</annotation></semantics></math>이다.
+그래서 로그 성장량은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>f</mi><mi>r</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\log(1+fr)</annotation></semantics></math>이다.
+수익률이 0이면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mn>1</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\log1=0</annotation></semantics></math>이고,
+배율이 0이면 자산의 소멸에 해당하므로 로그 성장량은 극한의 의미에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>∞</mi></mrow><annotation encoding="application/x-tex">-\infty</annotation></semantics></math>이다.
+자산 배율이 양수인 경우에 유한한 로그를 사용한다.</p>
+<p><strong>한 줄 기억법:</strong> 수익률은 증가분이고, 1을 더하면 원금을
+포함하여 다음 단계의 자산에 곱할 배율이 된다. 75장의 상대 변화율, 76장의
+누적 성장과 같은 구별이다.</p>
+<p>자산을 시행마다 배율
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>t</mi></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">R_t&gt;0</annotation></semantics></math>만큼
+곱하여
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mi>n</mi></msub><mo>=</mo><msub><mi>W</mi><mn>0</mn></msub><msubsup><mo>∏</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></msubsup><msub><mi>R</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">W_n=W_0\prod_{t=1}^nR_t</annotation></semantics></math>로
+바꾼다고 하자. 산술평균
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo stretchy="false" form="prefix">[</mo><mi>R</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">E[R]</annotation></semantics></math>은
+한 번의 평균 배율이고, 기하평균
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mi>E</mi><mo stretchy="false" form="prefix">[</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>R</mi><mo stretchy="false" form="postfix">]</mo></mrow></msup><annotation encoding="application/x-tex">e^{E[\log R]}</annotation></semantics></math>은
+독립 동일분포 시행에서 관측 경로의 장기 평균 배율이다. 양의 배율을 가진
+고정된 모형에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="double-struck">𝔼</mi><mo stretchy="false" form="prefix">|</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>R</mi><mo stretchy="false" form="prefix">|</mo><mo>&lt;</mo><mi>∞</mi></mrow><annotation encoding="application/x-tex">\mathbb E|\log R|&lt;\infty</annotation></semantics></math>라면
+큰수의 법칙으로</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mi>n</mi></mfrac><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>W</mi><mi>n</mi></msub><mi>/</mi><msub><mi>W</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>→</mo><mi>E</mi><mo stretchy="false" form="prefix">[</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>R</mi><mo stretchy="false" form="postfix">]</mo><mspace width="1.0em"></mspace><mtext mathvariant="normal">almost surely</mtext><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac1n\log(W_n/W_0)\to E[\log R]
+\quad\text{almost surely}.</annotation></semantics></math></p>
+<p>켈리 기준은 <strong>복리로 곱해지는 양의 장기 로그 성장률을
+최대화</strong>한다. 그 자체가 가장 큰 한 번의 평균 수익, 가장 작은 분산
+또는 최소의 최대 손실을 보장하는 기준은 아니다.</p>
+<p>앞면 확률 0.6인 설명용 동전에서 순이익 배당이 1 대 1이고 자산의 비율
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>를
+앞면 쪽에 놓으면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>H</mi></msub><mo>=</mo><mn>1</mn><mo>+</mo><mi>f</mi></mrow><annotation encoding="application/x-tex">R_H=1+f</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>T</mi></msub><mo>=</mo><mn>1</mn><mo>−</mo><mi>f</mi></mrow><annotation encoding="application/x-tex">R_T=1-f</annotation></semantics></math>이다.
+최대 로그 성장률과 표본의 경로는 별도로 읽는다.</p>
+<figure>
+<img src="../assets/kelly-log-growth.svg"
+alt="배분의 크기와 평균 로그 성장률" />
+<figcaption aria-hidden="true">배분의 크기와 평균 로그
+성장률</figcaption>
+</figure>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>=</mo><mn>0.2</mn></mrow><annotation encoding="application/x-tex">f=0.2</annotation></semantics></math>일
+때 평균 로그 성장률은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.0201355</mn><annotation encoding="application/x-tex">0.0201355</annotation></semantics></math>이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>=</mo><mn>0.4</mn></mrow><annotation encoding="application/x-tex">f=0.4</annotation></semantics></math>이면
+앞면이 더 자주 나오는 데도 평균 로그 성장률이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>0.0024469</mn></mrow><annotation encoding="application/x-tex">-0.0024469</annotation></semantics></math>이다.
+산술평균 배율
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mn>0.2</mn><mi>f</mi></mrow><annotation encoding="application/x-tex">1+0.2f</annotation></semantics></math>는
+오히려 늘어난다. 평균 자산의 증가와 전형적인 복리 경로의 감소가 동시에
+일어날 수도 있다는 것이다.</p>
+<p>두 고정된 배분
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>f</mi><mo>*</mo></msup><mo>,</mo><mi>f</mi></mrow><annotation encoding="application/x-tex">f^*,f</annotation></semantics></math>를
+<strong>같은 동전 결과열</strong>에서 비교하면</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mi>n</mi></mfrac><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mfrac><mrow><msub><mi>W</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><msup><mi>f</mi><mo>*</mo></msup><mo stretchy="false" form="postfix">)</mo></mrow><mrow><msub><mi>W</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>f</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mo>→</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>f</mi><mo>*</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>f</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac1n\log\frac{W_n(f^*)}{W_n(f)}
+\to g(f^*)-g(f).</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>f</mi><mo>*</mo></msup><annotation encoding="application/x-tex">f^*</annotation></semantics></math>가
+유일한 최적점이고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>≠</mo><msup><mi>f</mi><mo>*</mo></msup></mrow><annotation encoding="application/x-tex">f\ne f^*</annotation></semantics></math>이면
+우변은 양수이다. 따라서 이 모형에서 고정된 다른 배분과 비교할 때 장기
+비율이 지수적으로 커진다. 이것이 ’결국 무엇을 하게 되는가’에 대한 엄밀한
+답이다. 유한 시점마다 우위에 있다거나, 한 번도 자산이 줄지 않는다는 뜻이
+아니다.</p>
+<h3 id="a.9.2-배당을-바꾸면-무엇이-바뀌는가">125A.9.2 배당을 바꾸면
+무엇이 바뀌는가?</h3>
+<p>설명용 이진 모형에서 성공할 때 걸어 둔 금액의 순이익 배율이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">c&gt;0</annotation></semantics></math>이고
+실패하면 그 금액을 잃는다고 하자.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>f</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>p</mi><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>c</mi><mi>f</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>f</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">g(f)=p\log(1+cf)+(1-p)\log(1-f)</annotation></semantics></math>이다.
+미분하여 내부 최대점을 얻으면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>f</mi><mo>*</mo></msup><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mi>p</mi><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>c</mi></mrow><annotation encoding="application/x-tex">f^*=(cp-(1-p))/c</annotation></semantics></math>이다.
+배분 제약이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>f</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0\le f&lt;1</annotation></semantics></math>이고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>p</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0&lt;p&lt;1</annotation></semantics></math>이면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mi>p</mi><mo>≤</mo><mn>1</mn><mo>−</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">cp\le1-p</annotation></semantics></math>에서
+최대는 0이다. 여기서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&gt;</mo><mn>1</mn><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p&gt;1/(1+c)</annotation></semantics></math>인
+조건은 한 번의 기대 순이익이 양수라는 조건이다. 이 조건이 있다고 모든
+배분에서 장기 로그 성장률이 양수가 되는 것은 아니다.</p>
+<p>공정한 완전 배당 모형에서는 결과
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>에
+대한 원금 포함 지급률을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><msub><mi>q</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">1/q_i</annotation></semantics></math>로
+놓을 수 있고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>q</mi><mi>i</mi></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\sum_iq_i=1</annotation></semantics></math>이다.
+만약 실제 배당의 역수 합이 1이 아니라면 역수를 확률로 정규화하는 과정의
+상수도 성장식에 포함해야 한다. 예를 들어 지급률
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>o</mi><mi>i</mi></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">o_i&gt;0</annotation></semantics></math>에
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><mn>1</mn><mi>/</mi><msub><mi>o</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">Z=\sum_i1/o_i</annotation></semantics></math>라
+두고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mi>i</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mi>/</mi><msub><mi>o</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>Z</mi></mrow><annotation encoding="application/x-tex">q_i=(1/o_i)/Z</annotation></semantics></math>라
+정의하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>o</mi><mi>i</mi></msub><mo>=</mo><mn>1</mn><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>Z</mi><msub><mi>q</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">o_i=1/(Zq_i)</annotation></semantics></math>이고,
+전액 배분 모형에서 최대 성장률은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">‖</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>Z</mi></mrow><annotation encoding="application/x-tex">D(p\Vert q)-\log Z</annotation></semantics></math>이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">Z&gt;1</annotation></semantics></math>이면
+그 차이만으로 성장률이 감소한다. 현금을 남길 수 있는 모형은 허용된 배분
+자체가 달라져 별도로 최적화한다.</p>
+<h3 id="a.9.3-교차-엔트로피로-읽는-성장-손실">125A.9.3 교차 엔트로피로
+읽는 성장 손실</h3>
+<p>완전 배당 모형에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>가
+실제 분포
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>를
+잘못 표현했을 때</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>D</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">‖</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">g(p)-g(b)=D(p\Vert b)=H(p,b)-H(p).</annotation></semantics></math></p>
+<p>125A.8절에서 교차 엔트로피는 올바른 눈금에 비해 얼마나 더 큰 평균
+손실이 생겼는지 나타냈다. 여기서 그 차이는 시행당 장기 로그 성장률의
+손실이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mi>p</mi><mo>+</mo><mi>δ</mi></mrow><annotation encoding="application/x-tex">b=p+\delta</annotation></semantics></math>가
+충분히 가까우면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">‖</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>≈</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msub><mo>∑</mo><mi>i</mi></msub><msubsup><mi>δ</mi><mi>i</mi><mn>2</mn></msubsup><mi>/</mi><msub><mi>p</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">D(p\Vert b)\approx\frac12\sum_i\delta_i^2/p_i</annotation></semantics></math>이므로
+모형의 작은 오류가 성장에 미치는 손실은 Fisher 계량의 이차형식으로
+읽힌다. 반대로 실제로 가능한 사건에
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mi>i</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">b_i=0</annotation></semantics></math>을
+부여하면 그 사건에서 배율이 0이 되고 평균 로그 성장률은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>∞</mi></mrow><annotation encoding="application/x-tex">-\infty</annotation></semantics></math>이다.</p>
+<p><strong>정보기하학적 해석:</strong> 실제 분포
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>와
+가격의 기준 분포
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>를
+고정하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">‖</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">D(p\Vert q)</annotation></semantics></math>는
+우리가 배분을 바꾸어도 변하지 않는다. 따라서 허용된 배분의 집합
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="script">ℬ</mi><annotation encoding="application/x-tex">\mathcal B</annotation></semantics></math>에서
+켈리 기준은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>b</mi><mo>*</mo></msup><mo>=</mo><mrow><mi mathvariant="normal">arg</mi><mo>&#8289;</mo></mrow><msub><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mrow><mi>b</mi><mo>∈</mo><mi mathvariant="script">ℬ</mi></mrow></msub><mi>D</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">‖</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">b^*=\arg\min_{b\in\mathcal B}D(p\Vert b)</annotation></semantics></math>이다.
+실제 분포를 행동으로 표현할 수 있는 공간에 KL 발산으로 사영한다는
+의미이다. 모든 분포를 표현할 수 있다면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">b=p</annotation></semantics></math>이고,
+표현하지 못한 만큼 최적 성장률에서 손실이 생긴다. 작은 배분 오차
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>δ</mi><annotation encoding="application/x-tex">\delta</annotation></semantics></math>에
+따른 손실은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">‖</mo><mi>p</mi><mo>+</mo><mi>δ</mi><mo stretchy="false" form="postfix">)</mo><mo>≈</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msub><mo>∑</mo><mi>i</mi></msub><msubsup><mi>δ</mi><mi>i</mi><mn>2</mn></msubsup><mi>/</mi><msub><mi>p</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">D(p\Vert p+\delta)\approx\frac12\sum_i\delta_i^2/p_i</annotation></semantics></math>로
+Fisher 계량의 이차형식이다. 이렇게 보면 켈리 기준은 확률 예측의 정확성을
+반복적인 곱셈의 성장 손실로 바꾸어 읽는 정보기하학적 최적화이다.</p>
+<p><strong>세 점을 수치로 구별한다.</strong> 공정한 기준
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>0.5</mn><mo>,</mo><mn>0.5</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">q=(0.5,0.5)</annotation></semantics></math>와
+실제
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>0.6</mn><mo>,</mo><mn>0.4</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p=(0.6,0.4)</annotation></semantics></math>인
+가상 모형에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">‖</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0.0201355</mn></mrow><annotation encoding="application/x-tex">D(p\Vert q)=0.0201355</annotation></semantics></math>나트이다.
+같은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>,</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">p,q</annotation></semantics></math>를
+고정하고 행동으로 표현하는 분포
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>만
+바꾸어 보자.</p>
+<table>
+<thead>
+<tr>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math></th>
+<th
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">‖</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">D(p\Vert b)</annotation></semantics></math>
+— 배분의 오차</th>
+<th
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>D</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">‖</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>D</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">‖</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">G(b)=D(p\Vert q)-D(p\Vert b)</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0.5</mn><mo>,</mo><mn>0.5</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0.5,0.5)</annotation></semantics></math></td>
+<td style="text-align: right;">0.0201355</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0.55</mn><mo>,</mo><mn>0.45</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0.55,0.45)</annotation></semantics></math></td>
+<td style="text-align: right;">0.0050936</td>
+<td style="text-align: right;">0.0150419</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0.6</mn><mo>,</mo><mn>0.4</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0.6,0.4)</annotation></semantics></math></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.0201355</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0.7</mn><mo>,</mo><mn>0.3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0.7,0.3)</annotation></semantics></math></td>
+<td style="text-align: right;">0.0225824</td>
+<td style="text-align: right;">-0.0024469</td>
+</tr>
+</tbody>
+</table>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">b=q</annotation></semantics></math>이면
+어느 상태에서도 배율이 1이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">b=p</annotation></semantics></math>이면
+배분 오차가 0이 되어 가능한 성장률을 모두 얻는다. 예를 들어 제약이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mn>1</mn></msub><mo>≤</mo><mn>0.55</mn></mrow><annotation encoding="application/x-tex">b_1\le0.55</annotation></semantics></math>라면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>를
+온전히 표현할 수 없다. 이때
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">‖</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">D(p\Vert b)</annotation></semantics></math>의
+최소점은 경계
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>0.55</mn><mo>,</mo><mn>0.45</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">b=(0.55,0.45)</annotation></semantics></math>이며,
+제약 때문에 0.0050936나트의 성장률 손실이 남는다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mn>1</mn></msub><mo>=</mo><mn>0.7</mn></mrow><annotation encoding="application/x-tex">b_1=0.7</annotation></semantics></math>처럼
+실제 분포보다 더 강하게 한쪽에 치우치면 손실이 기회 자체보다 커질 수
+있다. 이 계산은 이상적인 수학 모형의 결과이지 실제 시장의 수익이나
+배분을 예측하는 것이 아니다.</p>
+<p><strong>구별:</strong> Fisher 계량에 의한 이차 손실식은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">b=p</annotation></semantics></math>가
+허용되는 경우 그 점 근방에서의 전개이다. 제약된 최적점
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>b</mi><mo>*</mo></msup><mo>≠</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">b^*\ne p</annotation></semantics></math>에서는
+일반적으로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">‖</mo><msup><mi>b</mi><mo>*</mo></msup><mo>+</mo><mi>δ</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>D</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">‖</mo><msup><mi>b</mi><mo>*</mo></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">D(p\Vert b^*+\delta)-D(p\Vert b^*)</annotation></semantics></math>를
+따로 전개해야 한다. 제약의 경계에서 일차항이 남을 수 있다. 이를 유클리드
+직교사영과 혼동하지 않는다.</p>
+<p><span>소프 논문 독립 노트 3절</span>에서 확률 단체, KL 사영, Fisher
+계량 및 위험중립 가격의 예산조건을 하나씩 유도한다. 같은 노트에서는
+Rotando–Thorp(1992)의 보고 모형을 수치적으로 다시 계산하고, 원문의 경계
+논증도 검토한다.</p>
+<h3 id="a.9.4-가장-중요한-연결-자산이-밀도비가-된다">125A.9.4 가장
+중요한 연결 — 자산이 밀도비가 된다</h3>
+<p>실제 분포
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>와
+배당의 기준 분포
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
+모두 양수라고 하자. 독립 동일분포인
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>개
+결과의 경로 확률을 각각
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>n</mi></msub><mo>,</mo><msub><mi>Q</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">P_n,Q_n</annotation></semantics></math>이라
+쓰면, 특정 경로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>x</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(x_1,\ldots,x_n)</annotation></semantics></math>에서</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>d</mi><msub><mi>P</mi><mi>n</mi></msub></mrow><mrow><mi>d</mi><msub><mi>Q</mi><mi>n</mi></msub></mrow></mfrac><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>x</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munderover><mo>∏</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mfrac><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>t</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mi>q</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>t</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{dP_n}{dQ_n}(x_1,\ldots,x_n)
+=\prod_{t=1}^n\frac{p(x_t)}{q(x_t)}.</annotation></semantics></math></p>
+<p>최적 배분
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">b=p</annotation></semantics></math>에서
+자산 배율도
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∏</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>t</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>q</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>t</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\prod p(x_t)/q(x_t)</annotation></semantics></math>이다.
+따라서 이 이상적인 모형에서는</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><mfrac><msub><mi>W</mi><mi>n</mi></msub><msub><mi>W</mi><mn>0</mn></msub></mfrac><mo>=</mo><mfrac><mrow><mi>d</mi><msub><mi>P</mi><mi>n</mi></msub></mrow><mrow><mi>d</mi><msub><mi>Q</mi><mi>n</mi></msub></mrow></mfrac><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">\boxed{\frac{W_n}{W_0}=\frac{dP_n}{dQ_n}.}</annotation></semantics></math></p>
+<p>97장의 라돈–니코딤 도함수가 시간에 따라 곱해지는 것이다. 로그를
+취하면 경로의 로그우도비가 된다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>
+아래에서는 각 단계의 조건부 기대 배율이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>q</mi><mi>i</mi></msub><msub><mi>p</mi><mi>i</mi></msub><mi>/</mi><msub><mi>q</mi><mi>i</mi></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\sum_iq_i p_i/q_i=1</annotation></semantics></math>이므로
+이 자산 과정은 비음수 마팅게일이다. 반면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+아래에서는 로그 배율의 기댓값이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>P</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">‖</mo><msub><mi>Q</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">D(P_1\Vert Q_1)</annotation></semantics></math>이고
+큰수의 법칙으로 장기 로그 성장률을 얻는다. <strong>무슨 확률에서 평균을
+내는가</strong>에 따라 같은 경로에 대한 해석이 달라진다.</p>
+<p>예를 들어
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>0.6</mn><mo>,</mo><mn>0.4</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p=(0.6,0.4)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>0.5</mn><mo>,</mo><mn>0.5</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">q=(0.5,0.5)</annotation></semantics></math>에서
+10번의 결과가 H 6회, T 4회이면 우도비는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>1.2</mn><mn>6</mn></msup><msup><mn>0.8</mn><mn>4</mn></msup><mo>=</mo><mn>1.223059</mn></mrow><annotation encoding="application/x-tex">1.2^6 0.8^4=1.223059</annotation></semantics></math>이다.
+그 경로의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+확률은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>에서보다
+약 1.223배 크다. 이상적인 모형에서의 자산 증가와 경로의 우도비가 같은
+계산이었다.</p>
+<p>이것을 더 일반적으로 보면, 예측분포가 과거 정보에 따라 변해도 기준
+모형
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>와
+예측 모형의 조건부 확률비를 차례로 곱하면 각 단계의 조건부 평균이 1인
+밀도비 과정이 생긴다(공통 양의 지지집합 등 적절한 조건). 126.6절의
+마팅게일과 126B장의 경로 확률 변경에 이어지는 구조다.</p>
+<h3 id="a.9.5-정보의-유무를-계산해-본다">125A.9.5 정보의 유무를 계산해
+본다</h3>
+<p>결과
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mi>H</mi><mo>,</mo><mi>T</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">X\in\{H,T\}</annotation></semantics></math>의
+주변분포는 공정하고 배당도 공정하다고 하자. 사전에 얻는 이진 신호
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math>가
+X를 맞힐 확률이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">3/4</annotation></semantics></math>인
+대칭적인 모형이다. 즉
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>Y</mi><mo>=</mo><mi>X</mi><mo>∣</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>3</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">P(Y=X\mid X)=3/4</annotation></semantics></math>이고
+두 값의 주변확률은 각각 1/2이다.</p>
+<p>신호 없이 보면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>X</mi></msub><mo>=</mo><mi>q</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo>,</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p_X=q=(1/2,1/2)</annotation></semantics></math>여서
+최대 로그 성장률은 0이다. 신호를 보면 그 신호와 일치하는 결과의 조건부
+확률이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">3/4</annotation></semantics></math>,
+반대가
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">1/4</annotation></semantics></math>이므로
+이상적 배분의 조건부 성장률은</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>3</mn><mn>4</mn></mfrac><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1.5</mn><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>0.5</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0.130812</mn></mrow><annotation encoding="application/x-tex">\frac34\log(1.5)+\frac14\log(0.5)
+=0.130812</annotation></semantics></math></p>
+<p>나트, 즉 0.188722비트이다. 어느 신호가 나와도 값이 같다. 엔트로피는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">H(X)=1</annotation></semantics></math>비트,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>∣</mo><mi>Y</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0.811278</mn></mrow><annotation encoding="application/x-tex">H(X\mid Y)=0.811278</annotation></semantics></math>비트이고,
+차이는 똑같이 0.188722비트이다.</p>
+<p>일반적으로 완전 배당과 동일한 기준
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>를
+유지할 때, 신호가 있어서 얻는 추가 최대 로그 성장률은</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><msub><mi mathvariant="double-struck">𝔼</mi><mi>Y</mi></msub><mo stretchy="false" form="prefix">[</mo><mi>D</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>p</mi><mrow><mi>X</mi><mo>∣</mo><mi>Y</mi></mrow></msub><mo stretchy="false" form="postfix">‖</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo><mo>−</mo><mi>D</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>p</mi><mi>X</mi></msub><mo stretchy="false" form="postfix">‖</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>∣</mo><mi>Y</mi><mo stretchy="false" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>I</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>;</mo><mi>Y</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+\mathbb E_Y[D(p_{X\mid Y}\Vert q)]-D(p_X\Vert q)
+&amp;=H(X)-H(X\mid Y)\\
+&amp;=I(X;Y).
+\end{aligned}</annotation></semantics></math></p>
+<p>이 등식은 신호가 실제 조건부분포를 얼마나 바꿀 수 있는지를 측정한다.
+확신이 커졌다고 정보가 늘어난 것이 아니다. 잘못된 확신으로 배분하면 이전
+절의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">‖</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">D(p\Vert b)</annotation></semantics></math>와
+같은 손실이 남는다.</p>
+<p><strong>한 줄 정리:</strong> 켈리 기준은 정보 우위를 만들어 내지
+않는다. 독립 반복과 주어진 배당 구조에서 실제 분포를 잘 표현한 배분이
+어떤 장기 로그 성장률을 갖는지 보여 준다. 완전 배당 모형에서 최적화한
+자산 배율은 경로의 우도비이고, 정보의 가치는 그 로그의 평균으로
+나타난다.</p>
+<p><strong>참고:</strong> J. L. Kelly Jr., <a
+href="https://doi.org/10.1002/j.1538-7305.1956.tb03809.x">A New
+Interpretation of Information Rate</a>, <em>Bell System Technical
+Journal</em> 35(4), 917–926 (1956). <a
+href="../index.html#xref-97">97장</a> 라돈–니코딤 도함수 · <a
+href="../index.html#xref-126">126.6절</a> 마팅게일 · <a
+href="../index.html#xref-126b">126B장</a> 측도변환 · <span>Fisher 정보
+통합 노트</span>.</p>
+<h3 id="a.9.6-변동성-위험중립-측도-옵션과-로그-최적화">125A.9.6 변동성,
+위험중립 측도, 옵션과 로그 최적화</h3>
+<p><a href="../index.html#xref-125c">본문 125C.6절</a>과 <a
+href="../index.html#xref-126b">126B장</a>의 관계를 직접 계산한다. 이
+절은 이상적인 금융수학 모형의 정리이지 실측 자료를 이용한 투자 권고가
+아니다.</p>
+<h4
+id="변동성이-같아도-실제-기대수익률이-다르면-최적점은-다르다">변동성이
+같아도 실제 기대수익률이 다르면 최적점은 다르다</h4>
+<p>실제 확률
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><msub><mi>S</mi><mi>t</mi></msub><mi>/</mi><msub><mi>S</mi><mi>t</mi></msub><mo>=</mo><mi>μ</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mo>+</mo><mi>σ</mi><mspace width="0.167em"></mspace><mi>d</mi><msubsup><mi>W</mi><mi>t</mi><mi>P</mi></msubsup></mrow><annotation encoding="application/x-tex">dS_t/S_t=\mu\,dt+\sigma\,dW_t^P</annotation></semantics></math>이고
+무위험 이자율
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>이
+일정하다고 하자. 매 순간 현 자산의 비율
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>를
+주식에 두고 나머지는 무위험 자산에 둔다. 마찰 없는 자기금융 포트폴리오를
+가정하면</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><msub><mi>W</mi><mi>t</mi></msub><mo>=</mo><mi>f</mi><msub><mi>W</mi><mi>t</mi></msub><mfrac><mrow><mi>d</mi><msub><mi>S</mi><mi>t</mi></msub></mrow><msub><mi>S</mi><mi>t</mi></msub></mfrac><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>f</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>W</mi><mi>t</mi></msub><mi>r</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">dW_t=fW_t\frac{dS_t}{S_t}+(1-f)W_t r\,dt.</annotation></semantics></math></p>
+<p>원금 비율을 유지하기 위해 자산이 바뀔 때 포트폴리오도 재조정한다는
+뜻이다. 최초의 주식 수를 끝까지 그대로 두는 방식은 이 과정과 다르다. Itô
+공식에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo stretchy="false" form="prefix">[</mo><mi>W</mi><msub><mo stretchy="false" form="postfix">]</mo><mi>t</mi></msub><mo>=</mo><msup><mi>f</mi><mn>2</mn></msup><msup><mi>σ</mi><mn>2</mn></msup><msubsup><mi>W</mi><mi>t</mi><mn>2</mn></msubsup><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">d[W]_t=f^2\sigma^2W_t^2dt</annotation></semantics></math>이고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">log</mi><annotation encoding="application/x-tex">\log</annotation></semantics></math>의
+이차미분은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn><mi>/</mi><msubsup><mi>W</mi><mi>t</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">-1/W_t^2</annotation></semantics></math>이므로</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><msub><mi>W</mi><mi>t</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo>+</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>μ</mi><mo>−</mo><mi>r</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>f</mi><mn>2</mn></msup><msup><mi>σ</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>d</mi><mi>t</mi><mo>+</mo><mi>f</mi><mi>σ</mi><mspace width="0.167em"></mspace><mi>d</mi><msubsup><mi>W</mi><mi>t</mi><mi>P</mi></msubsup><mi>.</mi></mrow><annotation encoding="application/x-tex">d\log W_t=\left(r+f(\mu-r)-\frac12 f^2\sigma^2\right)dt+f\sigma\,dW_t^P.</annotation></semantics></math></p>
+<p>이차항이 음수인 것은 로그가 오목하기 때문이다. 산술평균 배율을
+최대화하는 것이 아니라 기하평균 배율을 최대화한다는 125A.9.1절의
+연속시간 형태이다. 상수 계수 모형에서 한 기간의 기대 로그 성장률을
+최대화하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>f</mi><mo>*</mo></msup><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>μ</mi><mo>−</mo><mi>r</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><msup><mi>σ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">f^*=(\mu-r)/\sigma^2</annotation></semantics></math>이고
+제약 없는 최대 초과 로그 성장률은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>μ</mi><mo>−</mo><mi>r</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><msup><mi>σ</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(\mu-r)^2/(2\sigma^2)</annotation></semantics></math>이다.</p>
+<p>126B장의 설명용 수치
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>=</mo><mn>0.08</mn></mrow><annotation encoding="application/x-tex">\mu=0.08</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>0.03</mn></mrow><annotation encoding="application/x-tex">r=0.03</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>=</mo><mn>0.20</mn></mrow><annotation encoding="application/x-tex">\sigma=0.20</annotation></semantics></math>을
+그대로 사용하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>P</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>f</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0.03</mn><mo>+</mo><mn>0.05</mn><mi>f</mi><mo>−</mo><mn>0.02</mn><msup><mi>f</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">g_P(f)=0.03+0.05f-0.02f^2</annotation></semantics></math>이다.
+이차식의 꼭짓점은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>=</mo><mn>1.25</mn></mrow><annotation encoding="application/x-tex">f=1.25</annotation></semantics></math>이다.
+이는 제약 없는 수학적 모형의 값이며 차입을 허용하지 않는 제약
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>f</mi><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0\le f\le1</annotation></semantics></math>에서는
+꼭짓점을 선택할 수 없어 허용된 최대점은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">f=1</annotation></semantics></math>이다.
+실제 운용에서 이 숫자를 사용하자는 뜻이 아니다. 이 수치가 <strong>추정된
+기대수익률과 허용된 거래 조건에 의존</strong>한다는 것을 확인하는
+예이다.</p>
+<p>여러 위험자산이라면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>−</mo><mi>r</mi><mn mathvariant="bold">𝟏</mn></mrow><annotation encoding="application/x-tex">\mu-r\mathbf1</annotation></semantics></math>을
+초과수익 벡터,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Σ</mi><annotation encoding="application/x-tex">\Sigma</annotation></semantics></math>를
+순간 수익률의 공분산 행렬,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>를
+비중 벡터로 놓고</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>P</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>f</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>r</mi><mo>+</mo><msup><mi>f</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mo stretchy="false" form="prefix">(</mo><mi>μ</mi><mo>−</mo><mi>r</mi><mn mathvariant="bold">𝟏</mn><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>f</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi mathvariant="normal">Σ</mi><mi>f</mi></mrow><annotation encoding="application/x-tex">g_P(f)=r+f^{\mathsf T}(\mu-r\mathbf1)-\frac12f^{\mathsf T}\Sigma f</annotation></semantics></math></p>
+<p>를 얻는다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Σ</mi><annotation encoding="application/x-tex">\Sigma</annotation></semantics></math>가
+양의 정부호이고 제약이 없으면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>f</mi><mo>*</mo></msup><mo>=</mo><msup><mi mathvariant="normal">Σ</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo stretchy="false" form="prefix">(</mo><mi>μ</mi><mo>−</mo><mi>r</mi><mn mathvariant="bold">𝟏</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f^*=\Sigma^{-1}(\mu-r\mathbf1)</annotation></semantics></math>이다.
+한 종목의 변동성만으로는 다른 종목과의 공동변동을 알 수 없다. 이차형식과
+역행렬이 등장하는 이유는 65장의 Hessian, 63장의 계량을 이용한 gradient와
+같다. 모형의 추정오류·거래비용·제약은 별도의 판단 대상이다.</p>
+<h4 id="위험중립-확률로-바꾸어도-위험이-사라지지-않는다">위험중립 확률로
+바꾸어도 위험이 사라지지 않는다</h4>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>μ</mi><mo>−</mo><mi>r</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>σ</mi></mrow><annotation encoding="application/x-tex">\lambda=(\mu-r)/\sigma</annotation></semantics></math>를
+위험 가격의 계수라고 두고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>W</mi><mi>t</mi><mi>Q</mi></msubsup><mo>=</mo><msubsup><mi>W</mi><mi>t</mi><mi>P</mi></msubsup><mo>+</mo><mi>λ</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">W_t^Q=W_t^P+\lambda t</annotation></semantics></math>가
+새 측도에서 브라운 운동이 되도록
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>를
+정한다(126B장의 Girsanov 정리). 그러면</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><msub><mi>S</mi><mi>t</mi></msub><mi>/</mi><msub><mi>S</mi><mi>t</mi></msub><mo>=</mo><mi>r</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mo>+</mo><mi>σ</mi><mspace width="0.167em"></mspace><mi>d</mi><msubsup><mi>W</mi><mi>t</mi><mi>Q</mi></msubsup><mi>.</mi></mrow><annotation encoding="application/x-tex">dS_t/S_t=r\,dt+\sigma\,dW_t^Q.</annotation></semantics></math></p>
+<p>따라서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mi>−</mi><mi>r</mi><mi>t</mi></mrow></msup><msub><mi>S</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">e^{-rt}S_t</annotation></semantics></math>는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>
+아래서 마팅게일이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>로
+바꾸어도 주식은 확률적으로 움직인다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>에서
+무위험 이자율이 나타나는 것은 가격결정의 조건이고 물리적으로 위험이
+제거되었다는 뜻이 아니다. 동일한 최적화 문제에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>를
+사용하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>Q</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>f</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>r</mi><mo>−</mo><msup><mi>f</mi><mn>2</mn></msup><msup><mi>σ</mi><mn>2</mn></msup><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">g_Q(f)=r-f^2\sigma^2/2</annotation></semantics></math>이므로
+위험자산 비중 0이 최대점이다.
+<strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>를
+실제 기대수익률 예측으로 대신 사용하면 원래 물어본 문제 자체가
+달라진다.</strong></p>
+<h4 id="두-상태에서-옵션의-가격과-최적-지급액을-구별한다">두 상태에서
+옵션의 가격과 최적 지급액을 구별한다</h4>
+<p>설명용 1기간 이항 모형에서 주식의 현재 가격이 100, 다음 가격이 U
+상태에서 120, D 상태에서 90이고 무위험 배율이 1.05라고 하자. 위험중립
+확률은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>120</mn><mi>q</mi><mo>+</mo><mn>90</mn><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>105</mn></mrow><annotation encoding="application/x-tex">120q+90(1-q)=105</annotation></semantics></math>를
+만족하는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">q=1/2</annotation></semantics></math>이다.
+만기 행사 가격이 100인 콜옵션의 지급액은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>20</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(20,0)</annotation></semantics></math>이고,
+무차익 가격은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>20</mn><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>1.05</mn><mo>≈</mo><mn>9.5238</mn></mrow><annotation encoding="application/x-tex">(20/2)/1.05\approx9.5238</annotation></semantics></math>이다.
+이 계산에서는 실제 상승 확률을 지정하지 않았다.</p>
+<p>반면 켈리 기준의 상태별 지급액 선택에서는 실제 확률
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>가
+필요하다. 예를 들어
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>0.6</mn><mo>,</mo><mn>0.4</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P=(0.6,0.4)</annotation></semantics></math>라고
+<strong>추가 가정</strong>하고 초기 자산을 100이라고 하면, 제약 없는
+완전시장에서 최적 할인 배율은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0.6</mn><mi>/</mi><mn>0.5</mn><mo>,</mo><mn>0.4</mn><mi>/</mi><mn>0.5</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1.2</mn><mo>,</mo><mn>0.8</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0.6/0.5,0.4/0.5)=(1.2,0.8)</annotation></semantics></math>이다.
+만기 자산은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>126</mn><mo>,</mo><mn>84</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(126,84)</annotation></semantics></math>이다.
+이 지급액의 복제비용은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>126</mn><mo>+</mo><mn>84</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>⋅</mo><mn>1.05</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">(126+84)/(2\cdot1.05)=100</annotation></semantics></math>으로
+예산을 정확히 사용한다. 둘 다 상태별 지급액을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>로
+평가하지만 목적이 다르다.</p>
+<table>
+<thead>
+<tr>
+<th>비교</th>
+<th>콜옵션 가격결정</th>
+<th>로그 최적 자산</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>입력</td>
+<td>지급액
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>20</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(20,0)</annotation></semantics></math></td>
+<td>초기 예산 100과 실제 확률
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>구하는 것</td>
+<td>현재 가격 9.5238</td>
+<td>만기 자산
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>126</mn><mo>,</mo><mn>84</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(126,84)</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>공통 요소</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>로
+현재 비용 계산</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>로
+현재 비용 계산</td>
+</tr>
+<tr>
+<td>목적</td>
+<td>지급액을 복제</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>에서의
+기대 로그를 최대화</td>
+</tr>
+</tbody>
+</table>
+<p>옵션을 거래해야만 켈리 최적화를 할 수 있는 것은 아니다. 이 예에서는
+주식과 무위험 자산만으로 상태별 지급액을 복제할 수 있는 이상적
+이항시장을 가정했다. 실제 시장에서는 거래 제약과 마찰이 복제 가능성을
+제한한다.</p>
+<h4
+id="라돈니코딤-도함수와-최댓값을-연속시간에서도-확인한다">라돈–니코딤
+도함수와 최댓값을 연속시간에서도 확인한다</h4>
+<p>완전시장과
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>,</mo><mi>Q</mi></mrow><annotation encoding="application/x-tex">P,Q</annotation></semantics></math>
+동등성, 양의 복제 가능한 지급액, 예산조건 및 유한한 로그 기댓값을 가정해
+본문의 Jensen 증명을 적용하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>W</mi><mi>T</mi><mo>*</mo></msubsup><mo>=</mo><msub><mi>W</mi><mn>0</mn></msub><msup><mi>e</mi><mrow><mi>r</mi><mi>T</mi></mrow></msup><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mi>P</mi><mi>/</mi><mi>d</mi><mi>Q</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">W_T^*=W_0e^{rT}(dP/dQ)</annotation></semantics></math>이다.
+상수 계수의 브라운 운동 모형에서는</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>P</mi></mrow><mrow><mi>d</mi><mi>Q</mi></mrow></mfrac><mo>=</mo><mrow><mi mathvariant="normal">exp</mi><mo>&#8289;</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>λ</mi><msubsup><mi>W</mi><mi>T</mi><mi>Q</mi></msubsup><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>λ</mi><mn>2</mn></msup><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mi mathvariant="normal">exp</mi><mo>&#8289;</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>λ</mi><msubsup><mi>W</mi><mi>T</mi><mi>P</mi></msubsup><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>λ</mi><mn>2</mn></msup><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{dP}{dQ}=\exp\left(\lambda W_T^Q-\frac12\lambda^2T\right)
+=\exp\left(\lambda W_T^P+\frac12\lambda^2T\right).</annotation></semantics></math></p>
+<p>따라서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>에서
+로그의 평균은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>λ</mi><mn>2</mn></msup><mi>T</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\lambda^2T/2</annotation></semantics></math>이고,
+이는 위의 최적 초과 로그 성장률에 기간
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>를
+곱한 것과 정확히 같다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>로
+평균하면 할인 자산 배율은 평균 1인 밀도비 과정이다. <a
+href="../index.html#xref-126">126.6절</a>의 마팅게일과 97장의 측도변환이
+다시 등장한다.</p>
+<p><strong>복원 질문:</strong> 무엇을 가격으로 계산하는가? 지급액을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>에서
+평균하고 할인한다. 무엇을 최적화하는가?
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>에서
+로그를 평균한다. 그 두 측도 사이의 비율을 사용하면 두 절차를 연결할 수
+있다. 변동성만 알고 실제 드리프트를 모르면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>의
+최적화 문제는 아직 결정되지 않았다.</p>
+<p><strong>참고:</strong> <a
+href="https://www.math.kth.se/matstat/fofu/Equilibrium%20Course%20Lecture%20Notes.pdf">KTH
+금융수학 강의 2.5절</a>, <a
+href="https://www.math.cmu.edu/~gautam/sj/teaching/2019-20/944-scalc-finance1/pdfs/notes.pdf">CMU
+위험중립 가격결정 강의</a>.</p>
+<h3
+id="a.9.7-소프edward-o.-thorp는-유리함을-어디에서-발견했는가">125A.9.7
+소프(Edward O. Thorp)는 유리함을 어디에서 발견했는가?</h3>
+<p>켈리 기준을 인용한다고 해서 그 사람이 자동으로 유리한 거래를 찾아내는
+것은 아니다. 소프의 사례는 <strong>기회의 존재를 확인하는 과정과 배분을
+계산하는 과정을 분리</strong>해야 하는 이유를 보여 준다.</p>
+<p>소프는 1965년 무렵 워런트(일정 조건으로 주식을 살 수 있는 권리)의
+가격 자료를 공부하며 기초 주식과 파생증권의 가격을 함께 보았다. 경제학자
+Sheen Kassouf와 함께 1967년 《Beat the Market》을 출간했고, 소프 자신의
+회고에 따르면 같은 시기 위험중립 가정을 적용한 옵션 평가식을 독립적으로
+연구했다. 이후 1969년 Jay Regan과 설립한 Convertible Hedge
+Associates(나중의 Princeton-Newport Partners)는 주식과 워런트, 장외
+옵션, 전환채권·전환우선주 등을 함께 살피는 시장중립적 전략을 운용했다.
+공식적인 Black–Scholes 논문의 출판은 1973년이었다. 소프가 먼저 얻었다고
+회고한 평가식의 역사적 주장과 출판된 무차익 정당화는 구별한다.</p>
+<p><strong>어떤 질문을 했는가?</strong> 주식 자체의 미래 가격을 하나로
+맞히는 것보다, 같은 주식에 연결된 증권들의 가격 관계가 일관적인지를
+검사했다. 소프가 자신의 회고에서 설명한 검토 방법은 다음 세
+가지였다.</p>
+<ul>
+<li>이론적 가격을 계산하되 배당, 공매도 대금의 이자 귀속 등 실제 계약
+조건을 반영한다.</li>
+<li>파생증권과 기초 주식, 또는 두 파생증권의 관측 가격 관계를 시간에
+따라 비교한다.</li>
+<li>같은 시점에서 비슷한 증권들의 가격을 표준화하여 횡단면으로
+비교한다.</li>
+</ul>
+<p>이 방법들은 이론적 가격과 시장 가격의 차이가 단순한 모형 오류인지,
+경제적인 계약 조건의 차이인지, 검토할 가치가 있는 상대가격 차이인지
+판단하기 위한 절차였다. 방향성 위험을 줄이기 위해 델타 중립 헤지를
+사용했지만 델타가 0이라는 사실만으로 모든 위험이 없어진 것은 아니다.
+곡률·변동성·거래비용·공매도 비용·유동성 등 다른 위험이 남는다. <a
+href="../index.html#xref-126b">126B장</a>의 위험중립 가격결정과 65장의
+선형·이차 근사를 함께 읽는다.</p>
+<p>나중에는 가격과 거래량 등 관측 자료에서 통계적 관계를 찾는 통계적
+차익거래도 연구했다. 그는 2011년 인터뷰에서 경쟁자가 늘며 그 전략의
+우위가 줄어들었다고 회고했다. 과거의 가격 관계가 미래에도 지속된다는
+보장이 없으며, 모형을 발견했다는 것만으로 영구적인 이익이 생기는 것은
+아니다.</p>
+<p><strong>우리 교재의 결론:</strong> 확률 또는 가격의 유리함을 발견하는
+단계에서는 모형을 만들고 실제 자료로 검증한다. 켈리 기준은 그 결과를
+입력으로 받은 뒤 장기 로그 성장률을 목표로 배분을 선택하는 별개의
+단계이다. 산술평균과 기하평균, 리밸런싱, 모형의 추정 오류를 구별한 <a
+href="../index.html#xref-125c">125C.7절 본문</a>을 함께 읽는다.</p>
+<h4 id="어떤-논문부터-읽을까">어떤 논문부터 읽을까?</h4>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>문헌</th>
+<th>읽을 이유</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a
+href="https://www.edwardothorp.com/wp-content/uploads/2016/11/TheKellyCriterionAndTheStockMarket.pdf">L.
+M. Rotando · E. O. Thorp, The Kelly Criterion and the Stock
+Market</a></td>
+<td>동전의 기대자산 최대화와 장기 복리 성장을 구별하고 연속적인 수익률로
+일반화하는 해설 논문</td>
+</tr>
+<tr>
+<td><a
+href="https://www.edwardothorp.com/wp-content/uploads/2016/11/ExtensionsOfTheBlack-scholesOptionModel.pdf">E.
+O. Thorp, Extensions of the Black-Scholes Option Model</a></td>
+<td>실제 파생상품의 계약·배당 조건이 평가식과 헤지에 어떤 차이를
+만드는지</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/B978-044453248-0.50015-0">E. O.
+Thorp, The Kelly Criterion in Blackjack, Sports Betting, and the Stock
+Market</a></td>
+<td>유리함을 찾는 문제와 자본을 배분하는 문제를 실제 역사와 함께
+설명</td>
+</tr>
+<tr>
+<td><a href="https://megasociety.org/noesis/178">E. O. Thorp, Option
+Theory: What I Knew and When I Knew It, Part 2</a></td>
+<td>소프 자신이 설명한 가격 공식, 시간에 따른 산점도, 동일 시점의 비교
+및 초기 운용 역사</td>
+</tr>
+<tr>
+<td><a
+href="https://dev.investmentsandwealth.org/getmedia/6e48c82e-be42-437a-b9af-65f47549621d/JIC121-MastersSeriesThorp.pdf">2011년
+소프 인터뷰, The Journal of Investment Consulting</a></td>
+<td>워런트를 연구하기 시작한 동기와 나중의 통계적 차익거래에 대한 본인의
+회고</td>
+</tr>
+</tbody>
+</table>
+<p><strong>1992년 논문의 실제 자료 사용 방식.</strong> Rotando와 Thorp는
+1926–1984년의 59개 연간 S&amp;P 500 초과 총수익 관측을 사용했다. 논문
+927–928쪽에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>E</mi><msub><mi>R</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\log(1+ER_i)</annotation></semantics></math>의
+표본평균 0.058과 표본표준편차 0.2160을 보고한다. 이는 연간 로그
+초과수익의 통계량이지 연속시간 주가의 산술적 드리프트
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>−</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">\mu-r</annotation></semantics></math>를
+직접 측정한 값과 같은 것이 아니다. 이후 반환분포를 가정하고 기대 로그
+성장률을 수치적으로 최적화한다. 저자들은 마지막에 시장 여건의 변화와
+극단적 사건을 그 모형이 충분히 반영하지 못할 수 있다고 지적한다.
+원자료를 다시 구하여 검산한 것이 아니라 <a
+href="https://www.edwardothorp.com/wp-content/uploads/2016/11/TheKellyCriterionAndTheStockMarket.pdf">논문에
+보고된 수치</a>를 읽은 것이다. 이 사례는 변동성을 계산했더라도 평균과
+분포의 미래 지속성에 관한 별도의 가정이 필요하다는 사실을 드러낸다.</p>
+<p>소프의 <a href="https://www.edwardothorp.com/articles/">공식 논문
+목록</a>에서 다른 금융수학 논문도 찾아볼 수 있다. 이 자료는 역사적으로
+어떤 문제가 수학의 응용을 촉발했는지를 이해하기 위해 읽으며, 현재의
+거래전략을 권하는 자료가 아니다.</p>
+</body>
+</html>

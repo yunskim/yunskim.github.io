@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ko" xml:lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>다층회귀 실습 — 여섯 실제 자료에서 빈도주의와 베이즈를 비교하기</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" data-external="1" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400..700&amp;family=Noto+Serif+KR:wght@400..700&amp;display=swap">
+  <style>
+    /* Adapt the Tufte CSS layout to Pandoc's flat book markup. */
+    html {
+      --book-serif: "Noto Serif KR", "Noto Serif CJK KR", serif;
+      --book-sans: "Noto Sans KR", "Noto Sans CJK KR", sans-serif;
+      --reading-width: 42rem;
+      color: #111;
+      background: #fffff8;
+      color-scheme: light;
+      font-family: var(--book-serif);
+    }
+
+    body {
+      box-sizing: border-box;
+      max-width: 88rem;
+      padding: 3rem clamp(1.25rem, 10vw, 9rem) 5rem;
+      font-size: 1.0625rem;
+      line-height: 1.75;
+      word-break: keep-all;
+    }
+
+    body > :is(header, nav, p, ul, ol, dl, blockquote, pre, hr, h1, h2, h3, h4, h5, h6) {
+      max-width: var(--reading-width);
+    }
+
+    h1, h2, h3, h4, h5 {
+      font-family: var(--book-serif);
+    }
+
+    h6, table, figcaption {
+      font-family: var(--book-sans);
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      line-height: 1.35;
+    }
+
+    h1 {
+      font-weight: 400;
+      margin-top: 4rem;
+      margin-bottom: 1.5rem;
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      font-style: italic;
+      font-weight: 400;
+      margin-top: 2.1rem;
+      margin-bottom: 1.4rem;
+    }
+
+    h3 {
+      font-size: 1.7rem;
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1;
+      margin-top: 2rem;
+      margin-bottom: 1.4rem;
+    }
+
+    #title-block-header {
+      margin-bottom: 3.5rem;
+      text-align: left;
+    }
+
+    #title-block-header h1 {
+      margin: 0;
+      font-size: clamp(2.3rem, 5vw, 3.7rem);
+      font-weight: 400;
+      letter-spacing: -0.035em;
+    }
+
+    a:any-link {
+      color: inherit;
+      font-style: italic;
+      text-decoration-line: underline;
+      text-decoration-skip-ink: auto;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.18em;
+    }
+
+    a:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 0.15em;
+    }
+
+    body > hr {
+      width: min(100%, var(--reading-width));
+      margin: 1em 0;
+      border: 0;
+      border-top: 1px solid #ccc;
+    }
+
+    body > table {
+      max-width: 100%;
+      font-size: 0.9em;
+      line-height: 1.5;
+    }
+
+    body > figure {
+      max-width: var(--reading-width);
+      margin: 1.6rem 0;
+    }
+
+    figcaption {
+      margin-top: 0.6rem;
+      color: #555;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+
+    p:has(> math[display="block"]) {
+      overflow-x: auto;
+    }
+
+    @media screen and (min-width: 68rem) {
+      body > figure:has(> figcaption) {
+        display: grid;
+        grid-template-columns: minmax(0, var(--reading-width)) minmax(8rem, 14rem);
+        gap: 1.75rem;
+        max-width: 57.75rem;
+        align-items: start;
+      }
+
+      body > figure > figcaption {
+        margin-top: 0.2rem;
+      }
+    }
+
+    @media screen and (max-width: 48rem) {
+      body {
+        padding: 1.6rem 1.25rem 3rem;
+        font-size: 1rem;
+      }
+    }
+
+    @media print {
+      html {
+        background: #fff;
+      }
+
+      body {
+        max-width: none;
+        padding: 0;
+      }
+
+      body > :is(header, nav, p, ul, ol, dl, blockquote, pre, hr, figure, h1, h2, h3, h4, h5, h6) {
+        max-width: none;
+      }
+
+      body > figure {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">다층회귀 실습 — 여섯 실제 자료에서 빈도주의와 베이즈를
+비교하기</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a
+href="#다층회귀-실습-여섯-실제-자료에서-빈도주의와-베이즈를-비교하기"
+id="toc-다층회귀-실습-여섯-실제-자료에서-빈도주의와-베이즈를-비교하기">다층회귀
+실습 — 여섯 실제 자료에서 빈도주의와 베이즈를 비교하기</a>
+<ul>
+<li><a href="#분석-전에-정할-것-어떤-집단의-어떤-결과인가"
+id="toc-분석-전에-정할-것-어떤-집단의-어떤-결과인가">1. 분석 전에 정할
+것 — 어떤 집단의 어떤 결과인가?</a></li>
+<li><a href="#선형대수와-계산-방식부터-맞춘다"
+id="toc-선형대수와-계산-방식부터-맞춘다">2. 선형대수와 계산 방식부터
+맞춘다</a></li>
+<li><a href="#사전분포와-비교의-한계" id="toc-사전분포와-비교의-한계">3.
+사전분포와 비교의 한계</a></li>
+<li><a href="#실제-사례-①-수면박탈과-반응시간-기존-사람과-새-사람"
+id="toc-실제-사례-①-수면박탈과-반응시간-기존-사람과-새-사람">4. 실제
+사례 ① 수면박탈과 반응시간 — 기존 사람과 새 사람</a></li>
+<li><a href="#실제-사례-②-라돈-작은-카운티의-추정을-안정화하기"
+id="toc-실제-사례-②-라돈-작은-카운티의-추정을-안정화하기">5. 실제 사례 ②
+라돈 — 작은 카운티의 추정을 안정화하기</a></li>
+<li><a href="#실제-사례-③-8개-학교-분산-0은-확실한-동질성인가"
+id="toc-실제-사례-③-8개-학교-분산-0은-확실한-동질성인가">6. 실제 사례 ③
+8개 학교 — 분산 0은 확실한 동질성인가?</a></li>
+<li><a href="#실제-사례-④-cbpp-감염-분모와-무리-효과를-함께-넣기"
+id="toc-실제-사례-④-cbpp-감염-분모와-무리-효과를-함께-넣기">7. 실제 사례
+④ CBPP 감염 — 분모와 무리 효과를 함께 넣기</a></li>
+<li><a
+href="#실제-사례-⑤-방글라데시-피임-사용-지역과-개인-입력을-분리하기"
+id="toc-실제-사례-⑤-방글라데시-피임-사용-지역과-개인-입력을-분리하기">8.
+실제 사례 ⑤ 방글라데시 피임 사용 — 지역과 개인 입력을 분리하기</a></li>
+<li><a href="#실제-사례-⑥-발전설비-펌프-고장-횟수를-운영시간으로-나누기"
+id="toc-실제-사례-⑥-발전설비-펌프-고장-횟수를-운영시간으로-나누기">9.
+실제 사례 ⑥ 발전설비 펌프 — 고장 횟수를 운영시간으로 나누기</a></li>
+<li><a href="#수치-검증과-보류-평가를-혼동하지-않는다"
+id="toc-수치-검증과-보류-평가를-혼동하지-않는다">10. 수치 검증과 보류
+평가를 혼동하지 않는다</a></li>
+<li><a href="#재현과-다음-확장" id="toc-재현과-다음-확장">11. 재현과
+다음 확장</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1
+id="다층회귀-실습-여섯-실제-자료에서-빈도주의와-베이즈를-비교하기">다층회귀
+실습 — 여섯 실제 자료에서 빈도주의와 베이즈를 비교하기</h1>
+<p>본문 129I–129J장에서 이어진다. 여기서는 <strong>정규 다층회귀와 이항
+GLMM을 두 방식으로 모두 적합</strong>하고, 포아송–감마 계층모형으로
+노출량과 수축을 확인한다. 같은 생성 모형을 두되 고정효과·분산 성분의
+추정과 불확실성 처리가 어떻게 다른지 비교한다. 수치와 분석 선택을 본문에
+적고 <span>재현 코드</span>와 <span>전체 수치</span>를 함께
+제공한다.</p>
+<h2 id="분석-전에-정할-것-어떤-집단의-어떤-결과인가">1. 분석 전에 정할
+것 — 어떤 집단의 어떤 결과인가?</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>실제 자료</th>
+<th>관측과 집단</th>
+<th>이 실습의 평균식</th>
+<th>특히 남는 질문</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>sleepstudy</td>
+<td>180개 일별 반응시간, 18명</td>
+<td>공통 일수 기울기 + 사람별 절편</td>
+<td>사람별 기울기·시간 잔차도 다른가?</td>
+</tr>
+<tr>
+<td>Minnesota radon</td>
+<td>919개 주택, 85개 카운티</td>
+<td>층 지시변수 + 카운티별 절편</td>
+<td>토양·선택·공간 구조를 더 설명해야 하나?</td>
+</tr>
+<tr>
+<td>8개 학교</td>
+<td>교육효과 추정치·표준오차 8쌍</td>
+<td>공통 효과 + 학교별 편차</td>
+<td>작은 집단 수에서 분산을 얼마나 알 수 있나?</td>
+</tr>
+<tr>
+<td>cbpp</td>
+<td>무리·시기 56행, 15개 무리</td>
+<td>시기의 선형 로짓 추세 + 무리 절편</td>
+<td>시기를 범주로 쓰면 달라지는가?</td>
+</tr>
+<tr>
+<td>Contraception</td>
+<td>1,934명, 60개 지역</td>
+<td>도시 지시변수 + 지역 절편</td>
+<td>나이·자녀 수·조사 설계·선택을 더 고려해야 하나?</td>
+</tr>
+<tr>
+<td>발전설비 펌프</td>
+<td>10개 펌프의 고장·운영시간</td>
+<td>노출당 발생률의 감마 계층</td>
+<td>새 펌프의 평균과 시간가중 평균은 같은가?</td>
+</tr>
+</tbody>
+</table>
+<p>실제 데이터를 썼다고 분석이 실무에서 승인된 것은 아니다. 이 노트는
+집단 구조와 계산·추론의 비교를 위한 분석이다. 의료·교육·신뢰성에 대한
+현재 정책·개입 권고를 내리지 않는다. 교육용 단순화와 원논문의 분석을
+구분한다.</p>
+<h2 id="선형대수와-계산-방식부터-맞춘다">2. 선형대수와 계산 방식부터
+맞춘다</h2>
+<p>정규 모형은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>X</mi><mi>β</mi><mo>+</mo><mi>Z</mi><mi>u</mi><mo>+</mo><mi>ε</mi></mrow><annotation encoding="application/x-tex">y=X\beta+Zu+\varepsilon</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>∼</mo><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><msup><mi>τ</mi><mn>2</mn></msup><mi>I</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">u\sim N(0,\tau^2I)</annotation></semantics></math>를
+사용한다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>의
+한 행은 그 관측이 속한 집단 열에 1을 갖는다. 집단별 행을 묶으면 주변
+공분산은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>σ</mi><mn>2</mn></msup><mi>I</mi><mo>+</mo><msup><mi>τ</mi><mn>2</mn></msup><mi>Z</mi><msup><mi>Z</mi><mi mathvariant="sans-serif">𝖳</mi></msup></mrow><annotation encoding="application/x-tex">\sigma^2I+\tau^2ZZ^{\mathsf T}</annotation></semantics></math>이고,
+그 역작용을 집단별 합과 작은 연립방정식으로 계산할 수 있다. 코드에서는
+이 구조를 이용하며 작은 자료의 <strong>밀집 공분산행렬을 직접 푼 결과와
+대조</strong>했다.</p>
+<p>빈도주의는 같은 주변 정규 모형을 ML·REML로 적합한다. 베이즈는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>β</mi><annotation encoding="application/x-tex">\beta</annotation></semantics></math>를
+해석적으로 적분하고,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo>,</mo><mi>σ</mi></mrow><annotation encoding="application/x-tex">\tau,\sigma</annotation></semantics></math>를
+로그 좌표의 격자로 적분한다. 로그 좌표의 Jacobian을 포함한다. 공통
+계수의 조건부 정규분포를 다시 혼합하여 사후평균과 구간을 계산한다. 격자
+적분이므로 MCMC의 수렴 지표를 보고하지 않는다.</p>
+<p>이항 모형은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mrow><mi>j</mi><mi>t</mi></mrow></msub><mo>∼</mo><mrow><mi mathvariant="normal">Binomial</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>n</mi><mrow><mi>j</mi><mi>t</mi></mrow></msub><mo>,</mo><msub><mi>p</mi><mrow><mi>j</mi><mi>t</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">Y_{jt}\sim\operatorname{Binomial}(n_{jt},p_{jt})</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">logit</mi><mo>&#8289;</mo></mrow><msub><mi>p</mi><mrow><mi>j</mi><mi>t</mi></mrow></msub><mo>=</mo><msubsup><mi>x</mi><mrow><mi>j</mi><mi>t</mi></mrow><mi mathvariant="sans-serif">𝖳</mi></msubsup><mi>β</mi><mo>+</mo><msub><mi>u</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">\operatorname{logit}p_{jt}=x_{jt}^{\mathsf T}\beta+u_j</annotation></semantics></math>다.
+무리·지역별 무작위 절편의 적분에 <strong>고정 Gauss–Hermite
+구적</strong>을 사용한다. 빈도주의는 이 주변우도를 최대화하고, 베이즈는
+그 바깥의 두 회귀계수·집단 표준편차를 격자 적분한다. 원 소프트웨어의
+Laplace·적응형 구적과 동일한 알고리즘이라고 부르지 않는다.</p>
+<h2 id="사전분포와-비교의-한계">3. 사전분포와 비교의 한계</h2>
+<p>정규 실습은 척도화한 결과에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>β</mi><mi>k</mi></msub><mo>∼</mo><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><msup><mn>2.5</mn><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\beta_k\sim N(0,2.5^2)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo>,</mo><mi>σ</mi><mo>∼</mo><mrow><mi mathvariant="normal">HalfNormal</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\tau,\sigma\sim\operatorname{HalfNormal}(1)</annotation></semantics></math>을
+사용한다. 수면은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>R</mi><mi>e</mi><mi>a</mi><mi>c</mi><mi>t</mi><mi>i</mi><mi>o</mi><mi>n</mi><mo>−</mo><mn>250</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>100</mn></mrow><annotation encoding="application/x-tex">y=(Reaction-250)/100</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>D</mi><mi>a</mi><mi>y</mi><mi>s</mi><mo>−</mo><mn>4.5</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>5</mn></mrow><annotation encoding="application/x-tex">x=(Days-4.5)/5</annotation></semantics></math>다.
+라돈은 제공된 로그 농도를 그대로 쓰고 층 지시변수만 더한다. 학교
+효과·표준오차는 모두 10으로 나누므로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>τ</mi><annotation encoding="application/x-tex">\tau</annotation></semantics></math>의
+기본 사전 척도는 원 단위에서 10점이다. 학교의 알려진 관측 분산을 별도
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>σ</mi><annotation encoding="application/x-tex">\sigma</annotation></semantics></math>로
+재추정하지 않는다.</p>
+<p>이항 실습은 절편
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><msup><mn>2.5</mn><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">N(0,2.5^2)</annotation></semantics></math>,
+기울기
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">N(0,1)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo>∼</mo><mrow><mi mathvariant="normal">HalfNormal</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\tau\sim\operatorname{HalfNormal}(1)</annotation></semantics></math>이다.
+공통 기울기 설명변수는 cbpp에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>e</mi><mi>r</mi><mi>i</mi><mi>o</mi><mi>d</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">period-1</annotation></semantics></math>,
+피임 자료에서 도시 지시변수다. 나이·자녀 수 등을 생략한 계수가 충분히
+보정된 인과효과인 것은 아니다.</p>
+<p>기본 사전 척도를 정한 뒤
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>τ</mi><annotation encoding="application/x-tex">\tau</annotation></semantics></math>의
+반정규 척도를 2.5로 늘려 비교한다. 펌프의 사전분포는 9절에서 따로
+적는다. 집단 수가 적을 때 사전의 영향이 클 수 있으므로 ’약정보’라는
+이름만으로 정당화를 끝내지 않는다.</p>
+<p>표의 빈도주의 구간은 별도 표시한 <strong>모형 기반 Wald
+근사</strong>다. 정규 모형에서는 추정 분산을 대입하므로 분산 추정의
+변동을 충분히 반영하지 않는다. 이항에서는 주변 로그우도의 수치
+Hessian으로 계수의 근사 공분산을 계산했다. 작은 집단 수·경계에서는
+프로파일·부트스트랩 등의 추가 점검이 필요하다. 베이즈 95% 구간은 명시한
+사전과 모형 아래의 등꼬리 신용구간이다. 두 구간의 해석을 바꾸어 읽지
+않는다.</p>
+<h2 id="실제-사례-①-수면박탈과-반응시간-기존-사람과-새-사람">4. 실제
+사례 ① 수면박탈과 반응시간 — 기존 사람과 새 사람</h2>
+<p><a href="https://lme4.github.io/lme4/reference/sleepstudy.html">lme4
+원자료 설명</a>에 따르면 18명의 10일간 일별 평균 반응시간이다. 초기
+적응·훈련과 기준일이 포함되어 있으며 실제 수면제한은 day 2 뒤에
+시작되었다. 원 연구는 반응속도와 범주형 날짜를 분석했다. 여기의 반응시간
+직선 모형은 그 전체 분석을 재현하지 않는다.</p>
+<p><strong>풀 문제:</strong> 사람마다 기본 반응시간이 다를 때 같은
+사람의 다음 날과 새 사람의 반응시간을 예측한다.</p>
+<p>원 단위의 공통 일수 기울기는 REML 10.467 ms/day, 베이즈 사후평균
+10.465 ms/day로 비슷하다. REML의 모형 기반 95% Wald 구간은 약
+[8.89,12.04], 베이즈 구간은 [8.87,12.06]이다. 집단 표준편차는 REML
+37.12ms, 베이즈 중앙값 38.89ms, 95% 구간 [27.41,58.96]ms다.</p>
+<p>대상자 308의 공통 추세에서 벗어난 평균 잔차는 43.63ms다. 부분 풀링한
+편차는 REML 40.78ms, 베이즈 평균 40.93ms다. 관측이 10개 있어 개인 차이를
+상당히 유지한다. 개인의 평균 편차 구간과 새 날의 관측 예측구간은
+다르다.</p>
+<p><strong>집단에 맞춰 나눈 보류 평가.</strong></p>
+<table>
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+</colgroup>
+<thead>
+<tr>
+<th>예측 문제</th>
+<th style="text-align: right;">학습/시험 관측</th>
+<th style="text-align: right;">완전 풀링 OLS RMSE</th>
+<th style="text-align: right;">REML RMSE</th>
+<th style="text-align: right;">베이즈 RMSE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>같은 사람의 day 8–9</td>
+<td style="text-align: right;">144 / 36</td>
+<td style="text-align: right;">62.50ms</td>
+<td style="text-align: right;">44.09ms</td>
+<td style="text-align: right;">44.07ms</td>
+</tr>
+<tr>
+<td>사람 4명 전체 보류</td>
+<td style="text-align: right;">140 / 40</td>
+<td style="text-align: right;">50.61ms</td>
+<td style="text-align: right;">50.61ms</td>
+<td style="text-align: right;">50.63ms</td>
+</tr>
+</tbody>
+</table>
+<p>기존 사람의 관측을 활용하면 개선이 있지만 새 사람의 편차는 아직
+모른다. 이 균형 잡힌 자료와 공통 기울기 모형에서는 새 사람의 중심 예측이
+완전 풀링과 같거나 가깝다. 계층 구조가 모든 새 집단 예측을 자동 개선하지
+않는다. 무작위 기울기와 날짜별 잔차 패턴을 추가로 살펴야 한다.</p>
+<h2 id="실제-사례-②-라돈-작은-카운티의-추정을-안정화하기">5. 실제 사례 ②
+라돈 — 작은 카운티의 추정을 안정화하기</h2>
+<p><a
+href="https://vincentarelbundock.github.io/Rdatasets/doc/HLMdiag/radon.html">HLMdiag의
+자료 설명</a>은 미네소타 85개 카운티, 919개 주택의 로그 라돈 농도다.
+변수 이름은 basement지만 문서의 부호는 0=지하층, 1=1층이므로 이름만 보고
+방향을 반대로 해석하지 않는다. 제공된 log.radon을 사용하며, 토양 우라늄
+열은 이번 단순 비교에서 쓰지 않는다.</p>
+<p><strong>풀 문제:</strong> 측정 주택이 적은 카운티도 별도 평균을 주되,
+적은 관측만으로 극단적인 값을 확정하지 않는다.</p>
+<p>층 계수는 REML −0.6930, 베이즈 평균 −0.6922다. 95% 구간도 각각 약
+[−0.831,−0.555], [−0.831,−0.554]로 비슷하다. 공통 잔차 분산을 둔 로그
+모형의 예측 대비에서 1층의 농도비는 약
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mi>−</mi><mn>0.693</mn></mrow></msup><mo>≃</mo><mn>0.50</mn></mrow><annotation encoding="application/x-tex">e^{-0.693}\simeq0.50</annotation></semantics></math>이다.
+주택을 1층으로 바꾸면 농도가 절반이 된다는 인과 주장과는 다르다.</p>
+<p>집단 표준편차는 REML 0.3282, 베이즈 중앙값 0.3319, 95% 구간
+[0.2469,0.4371]이다. 4개 관측을 가진 AITKIN의 평균 잔차 −0.628은
+REML에서 −0.270으로 수축한다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>τ</mi><mn>2</mn></msup><mi>/</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>τ</mi><mn>2</mn></msup><mo>+</mo><msup><mi>σ</mi><mn>2</mn></msup><mi>/</mi><mn>4</mn><mo stretchy="false" form="postfix">)</mo><mo>≃</mo><mn>0.43</mn></mrow><annotation encoding="application/x-tex">\tau^2/(\tau^2+\sigma^2/4)\simeq0.43</annotation></semantics></math>이므로
+작은 집단의 잔차 평균을 그대로 쓰지 않는다.</p>
+<table>
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+</colgroup>
+<thead>
+<tr>
+<th>예측 문제</th>
+<th style="text-align: right;">학습/시험 관측</th>
+<th style="text-align: right;">완전 풀링 RMSE</th>
+<th style="text-align: right;">REML RMSE</th>
+<th style="text-align: right;">베이즈 RMSE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>일부 주택을 보류</td>
+<td style="text-align: right;">735 / 184</td>
+<td style="text-align: right;">0.7548</td>
+<td style="text-align: right;">0.6878</td>
+<td style="text-align: right;">0.6878</td>
+</tr>
+<tr>
+<td>카운티 전체 보류</td>
+<td style="text-align: right;">686 / 233</td>
+<td style="text-align: right;">0.7134</td>
+<td style="text-align: right;">0.7010</td>
+<td style="text-align: right;">0.7009</td>
+</tr>
+</tbody>
+</table>
+<p>RMSE는 로그 농도 척도다. 주택 보류는 행 번호의 고정된 규칙에 의한
+같은 카운티 내 보간 성격의 평가이며 시간 외삽이 아니다. 실제 새 지역
+예측에서는 카운티 전체를 보류하는 쪽이 목표에 가깝다. 공간
+상관·표집·토양 설명변수와 원 농도 척도에서의 불확실성도 남는다.</p>
+<h2 id="실제-사례-③-8개-학교-분산-0은-확실한-동질성인가">6. 실제 사례 ③
+8개 학교 — 분산 0은 확실한 동질성인가?</h2>
+<p><a
+href="https://search.r-project.org/CRAN/refmans/bayesmeta/html/Rubin1981.html">Rubin1981
+자료 설명</a>은 SAT 코칭 실험의 학교별 효과 추정치와 표준오차다. 개인
+학생 원자료가 아니라 <strong>추정값과 그 측정 오차</strong>를
+모형화한다.</p>
+<table>
+<thead>
+<tr>
+<th>학교</th>
+<th style="text-align: right;">효과 추정</th>
+<th style="text-align: right;">표준오차</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr>
+<td>B</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>C</td>
+<td style="text-align: right;">−3</td>
+<td style="text-align: right;">16</td>
+</tr>
+<tr>
+<td>D</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr>
+<td>E</td>
+<td style="text-align: right;">−1</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>F</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr>
+<td>G</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>H</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">18</td>
+</tr>
+</tbody>
+</table>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>j</mi></msub><mo>∣</mo><msub><mi>θ</mi><mi>j</mi></msub><mo>∼</mo><mi>N</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>θ</mi><mi>j</mi></msub><mo>,</mo><msubsup><mi>s</mi><mi>j</mi><mn>2</mn></msubsup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">y_j\mid\theta_j\sim N(\theta_j,s_j^2)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mi>j</mi></msub><mo>∼</mo><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mi>μ</mi><mo>,</mo><msup><mi>τ</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\theta_j\sim N(\mu,\tau^2)</annotation></semantics></math>로
+두며
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>s</mi><mi>j</mi></msub><annotation encoding="application/x-tex">s_j</annotation></semantics></math>는
+주어진 값이다. <strong>비슷해 보이는 효과의 차이가 실제 이질성인지 큰
+표준오차 때문인지</strong>가 문제다.</p>
+<p>ML·REML의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>τ</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\widehat\tau</annotation></semantics></math>는
+0이고 공통 효과는 7.686점이다. 이 점추정 아래는 여덟 학교를 완전
+풀링한다. 베이즈 공통 효과의 사후평균은 7.593점, 95% 구간은
+[−1.382,16.628]점이다. 학교 A의 별도 추정 28점은 기본 베이즈 모형에서
+평균 약 9.94점으로 수축한다.</p>
+<p>기본 반정규 척도 10점 아래
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>τ</mi><annotation encoding="application/x-tex">\tau</annotation></semantics></math>의
+사후 중앙값은 4.03점, 95% 구간은 [0.19,14.07]점이다. 척도를 25점으로
+늘리면 중앙값 4.91점, 95% 구간 [0.23,18.58]점으로 바뀐다. 집단이
+여덟뿐이라 큰 이질성을 얼마나 허용하는지가 구간의 위쪽을 움직인다.</p>
+<p><strong>주의:</strong> 연속적인 양의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>τ</mi><annotation encoding="application/x-tex">\tau</annotation></semantics></math>
+사전에는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\tau=0</annotation></semantics></math>의
+확률 질량이 없다. 그래서 등꼬리 구간의 아래끝이 0보다 크다는 사실만으로
+이질성을 입증할 수 없다. 동질성 가설의 모형 비교는 0에 별도 질량을 둔
+모형 등 다른 구성이 필요하다. 반대로 ML의 경계 추정만으로 동질성을
+확정하지 않는다. 이 사례에는 독립된 미래 시험 자료가 없어 예측 성능의
+승자를 정하지 않는다.</p>
+<h2 id="실제-사례-④-cbpp-감염-분모와-무리-효과를-함께-넣기">7. 실제 사례
+④ CBPP 감염 — 분모와 무리 효과를 함께 넣기</h2>
+<p><a href="https://lme4.github.io/lme4/reference/cbpp.html">원자료
+설명</a>은 에티오피아 15개 무리의 소에서 관측한 감염이다. 56행은
+무리·시기별 집계이며 분모는 해당 기간 시작의 무리 크기다. 반복 기간의
+분모 합을 고유한 소의 수로 읽지 않는다. 탈락과 무리 내 전파가 남아 있어
+조건부 이항 모형의 적합성을 추가 점검해야 한다.</p>
+<p>평균식은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">logit</mi><mo>&#8289;</mo></mrow><msub><mi>p</mi><mrow><mi>j</mi><mi>t</mi></mrow></msub><mo>=</mo><msub><mi>β</mi><mn>0</mn></msub><mo>+</mo><msub><mi>β</mi><mn>1</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mi>e</mi><mi>r</mi><mi>i</mi><mi>o</mi><mi>d</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mi>u</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">\operatorname{logit}p_{jt}=\beta_0+\beta_1(period-1)+u_j</annotation></semantics></math>다.
+시기를 범주로 쓰는 lme4의 대표 예제와 달리, 여기서는 저차원 비교를 위해
+선형 로짓 추세를 택했다. 원 예제의 네 고정효과 계수를 재현한 결과가
+아니다.</p>
+<table>
+<thead>
+<tr>
+<th>양</th>
+<th style="text-align: right;">주변 ML</th>
+<th style="text-align: right;">베이즈</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>절편</td>
+<td style="text-align: right;">−1.4924</td>
+<td style="text-align: right;">평균 −1.4943</td>
+</tr>
+<tr>
+<td>시기 한 단위 계수</td>
+<td style="text-align: right;">−0.5590</td>
+<td style="text-align: right;">평균 −0.5575</td>
+</tr>
+<tr>
+<td>집단 표준편차</td>
+<td style="text-align: right;">0.6692</td>
+<td style="text-align: right;">중앙값 0.7248</td>
+</tr>
+<tr>
+<td>시기 계수 95% 구간</td>
+<td style="text-align: right;">Wald [−0.8009,−0.3171]</td>
+<td style="text-align: right;">신용 [−0.8073,−0.3180]</td>
+</tr>
+</tbody>
+</table>
+<p>집단 표준편차의 베이즈 95% 구간은 [0.4015,1.2210]이다. 반정규 척도를
+2.5로 바꾸면 중앙값 약 0.7529, 위쪽 끝 약 1.3083이 된다.</p>
+<p>첫 시기에서 무리 1의 관측으로 갱신한 감염 확률은 ML 대입 적분 0.2882,
+베이즈 적분 0.2902다. <strong>아직 관측하지 않은 새 무리</strong>의
+확률은 각각 0.2030, 0.2101이다. 여기에는 무리 효과를 반응 척도에서
+적분했다. 단순히
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">u=0</annotation></semantics></math>을
+넣는 확률과 구분한다.</p>
+<p>무리 3개 전체를 보류했다(학습 12개, 시험 분모 합 208).</p>
+<table>
+<thead>
+<tr>
+<th>모형</th>
+<th style="text-align: right;">시험 Brier</th>
+<th style="text-align: right;">시험 로그손실</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>집단 효과 없는 로지스틱</td>
+<td style="text-align: right;">0.10061</td>
+<td style="text-align: right;">0.36465</td>
+</tr>
+<tr>
+<td>혼합모형 ML</td>
+<td style="text-align: right;">0.09959</td>
+<td style="text-align: right;">0.35587</td>
+</tr>
+<tr>
+<td>베이즈 혼합모형</td>
+<td style="text-align: right;">0.09984</td>
+<td style="text-align: right;">0.35465</td>
+</tr>
+</tbody>
+</table>
+<p>Brier에서는 ML이, 로그손실에서는 베이즈가 조금 더 좋다. 무리 3개 한
+분할의 작은 차이로 우월성을 확정하지 않는다. 시험 점수는 개체별 이항
+손실을 집계한 것으로, 무리들을 동일하게 가중한 점수와 다르다.</p>
+<h2 id="실제-사례-⑤-방글라데시-피임-사용-지역과-개인-입력을-분리하기">8.
+실제 사례 ⑤ 방글라데시 피임 사용 — 지역과 개인 입력을 분리하기</h2>
+<p><a
+href="https://search.r-project.org/CRAN/refmans/mlmRev/html/Contraception.html">mlmRev
+원자료 설명</a>은 <strong>1988 Bangladesh Fertility Survey</strong>의
+1,934명, 60개 지역이다. 이번 평균식은 도시 여부와 지역 무작위 절편만
+포함한다. 나이·생존 자녀 수는 데이터에 있지만 이 비교에서는 생략했다.
+도시 계수를 충분히 보정된 인과효과로 보고하지 않는다.</p>
+<p>도시의 조건부 로그 오즈 계수는 주변 ML 0.6494, 베이즈 평균
+0.6397이다. 조건부 오즈비는 각각 약 1.91, 1.90이다. 확률비가 아니며,
+지역들을 평균한 주변 오즈비와도 일반적으로 다르다. 계수의 95% 구간은 ML
+Wald [0.4230,0.8758], 베이즈 [0.4094,0.8718]이다. 지역 표준편차는 ML
+0.4374, 베이즈 중앙값 0.4544, 신용구간 [0.3084,0.6390]이다.</p>
+<p>지역 12개 전체, 480명을 시험에 남기고 48개 지역으로 적합했다.</p>
+<table>
+<thead>
+<tr>
+<th>모형</th>
+<th style="text-align: right;">시험 Brier</th>
+<th style="text-align: right;">시험 로그손실</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>완전 풀링 로지스틱</td>
+<td style="text-align: right;">0.23181</td>
+<td style="text-align: right;">0.65603</td>
+</tr>
+<tr>
+<td>혼합모형 ML</td>
+<td style="text-align: right;">0.22977</td>
+<td style="text-align: right;">0.65192</td>
+</tr>
+<tr>
+<td>베이즈 혼합모형</td>
+<td style="text-align: right;">0.22969</td>
+<td style="text-align: right;">0.65178</td>
+</tr>
+</tbody>
+</table>
+<p>두 혼합모형은 비슷하고 기준보다 조금 개선된다. 사전분포를 바꾸거나
+변수를 더 넣고 같은 시험을 반복해 최선만 고르면 이 비교의 의미가
+달라진다. 지역별 선택·표본 가중·누락 변수를 다루기 전에는 전국 비율이나
+정책 효과를 추론하지 않는다.</p>
+<p>같은 원자료로 나이·자녀 수까지 입력하는 <a
+href="two-layer-adjoint.html">두 층 신경망 실습</a>을 별도로 둔다. 그
+실습은 입력·학습 표본·검증 절차가 달라 위 표와 직접 순위를 비교하지
+않는다.</p>
+<h2 id="실제-사례-⑥-발전설비-펌프-고장-횟수를-운영시간으로-나누기">9.
+실제 사례 ⑥ 발전설비 펌프 — 고장 횟수를 운영시간으로 나누기</h2>
+<p><a
+href="https://search.r-project.org/CRAN/refmans/bang/html/pump.html">Gaver·O’Muircheartaigh
+자료 설명</a>과 <a
+href="https://mambajl.readthedocs.io/en/latest/examples/pumps.html">Mamba/OpenBUGS
+예제</a>에 쓰인 열 개 펌프 자료다. 이 실습은 후자의 공개 예제에 적힌
+반올림 운영시간을 사용한다. 시간 단위는
+<strong>1,000시간</strong>이다.</p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mi>j</mi></msub><mo>∣</mo><msub><mi>λ</mi><mi>j</mi></msub><mo>∼</mo><mrow><mi mathvariant="normal">Poisson</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mi>j</mi></msub><msub><mi>λ</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">Y_j\mid\lambda_j\sim\operatorname{Poisson}(t_j\lambda_j)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mi>j</mi></msub><mo>∼</mo><mrow><mi mathvariant="normal">Gamma</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\lambda_j\sim\operatorname{Gamma}(a,b)</annotation></semantics></math>로
+두며
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>는
+rate다. 모집단 평균 발생률을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>=</mo><mi>a</mi><mi>/</mi><mi>b</mi></mrow><annotation encoding="application/x-tex">\mu=a/b</annotation></semantics></math>로
+쓴다. 포아송의 분모가 단순 표본 수가 아니라 노출시간이다.</p>
+<p>주변 ML로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>μ</mi><mo>,</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(\mu,a)</annotation></semantics></math>를
+추정하고, 대입한 집단별 평균을
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>λ</mi><mo accent="true">̂</mo></mover><mi>j</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>Y</mi><mi>j</mi></msub><mo>+</mo><mover><mi>a</mi><mo accent="true">̂</mo></mover></mrow><mrow><msub><mi>t</mi><mi>j</mi></msub><mo>+</mo><mover><mi>b</mi><mo accent="true">̂</mo></mover></mrow></mfrac><mo>=</mo><mfrac><msub><mi>t</mi><mi>j</mi></msub><mrow><msub><mi>t</mi><mi>j</mi></msub><mo>+</mo><mover><mi>b</mi><mo accent="true">̂</mo></mover></mrow></mfrac><mfrac><msub><mi>Y</mi><mi>j</mi></msub><msub><mi>t</mi><mi>j</mi></msub></mfrac><mo>+</mo><mfrac><mover><mi>b</mi><mo accent="true">̂</mo></mover><mrow><msub><mi>t</mi><mi>j</mi></msub><mo>+</mo><mover><mi>b</mi><mo accent="true">̂</mo></mover></mrow></mfrac><mover><mi>μ</mi><mo accent="true">̂</mo></mover></mrow><annotation encoding="application/x-tex">\widehat\lambda_j=\frac{Y_j+\widehat a}{t_j+\widehat b}
+=\frac{t_j}{t_j+\widehat b}\frac{Y_j}{t_j}
++\frac{\widehat b}{t_j+\widehat b}\widehat\mu</annotation></semantics></math>
+로 구한다. <strong>시간에 따른 정밀도와 공통 발생률을 결합한 신뢰도
+가중평균</strong>이다. 감마–포아송에서는 정규 벌점의 블록 방정식 대신
+켤레 갱신이 계산을 단순화한다.</p>
+<table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr>
+<th>펌프</th>
+<th style="text-align: right;">고장</th>
+<th style="text-align: right;">운영시간</th>
+<th style="text-align: right;">개별
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mi>/</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">Y/t</annotation></semantics></math></th>
+<th style="text-align: right;">ML 대입 부분 풀링</th>
+<th style="text-align: right;">베이즈 평균</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">94.3</td>
+<td style="text-align: right;">0.0530</td>
+<td style="text-align: right;">0.0609</td>
+<td style="text-align: right;">0.0609</td>
+</tr>
+<tr>
+<td>2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">15.7</td>
+<td style="text-align: right;">0.0637</td>
+<td style="text-align: right;">0.1075</td>
+<td style="text-align: right;">0.1062</td>
+</tr>
+<tr>
+<td>7</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1.05</td>
+<td style="text-align: right;">0.9524</td>
+<td style="text-align: right;">0.7886</td>
+<td style="text-align: right;">0.7560</td>
+</tr>
+<tr>
+<td>9</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2.10</td>
+<td style="text-align: right;">1.9048</td>
+<td style="text-align: right;">1.4347</td>
+<td style="text-align: right;">1.3874</td>
+</tr>
+<tr>
+<td>10</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">10.5</td>
+<td style="text-align: right;">2.0952</td>
+<td style="text-align: right;">1.9405</td>
+<td style="text-align: right;">1.9068</td>
+</tr>
+</tbody>
+</table>
+<p>완전 풀링 발생률은 총고장/총시간=0.2141이다. 계층분포의 평균
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math>는
+ML 0.6523이다. 서로 다른 집단 평균과 노출 가중 평균을 혼동하지 않는다.
+긴 운영시간을 가진 낮은 발생률 펌프들이 시간 가중 평균에 큰 영향을 준다.
+또 운영시간·정비·고장률의 독립성 가정이 타당한지 실제 신뢰성 문제에서
+확인해야 한다.</p>
+<p>베이즈는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>μ</mi><mo>∼</mo><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mn>0.1</mn><mo>,</mo><msup><mn>1.5</mn><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\log\mu\sim N(\log0.1,1.5^2)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>a</mi><mo>∼</mo><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><msup><mn>1.5</mn><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\log a\sim N(0,1.5^2)</annotation></semantics></math>를
+쓴다. <strong>이는 원 BUGS 예제의 사전분포와 다르다.</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math>의
+사후 중앙값은 0.5842, 95% 구간 [0.2790,1.3830]이다. 두 사전 표준편차를
+2.5로 늘리면 중앙값 0.6374, 구간 [0.2955,1.6578]로 바뀐다. 현재 열 개
+펌프의 정보를 과신하지 않게 하는 비교다. 독립된 새 고장 관측은 없어 외부
+예측 승자를 정하지 않는다.</p>
+<h2 id="수치-검증과-보류-평가를-혼동하지-않는다">10. 수치 검증과 보류
+평가를 혼동하지 않는다</h2>
+<ul>
+<li>정규 모형의 블록·집단별 합 계산을 작은 밀집 공분산의 GLS와
+대조했다.</li>
+<li>이항 구적을 별도의 적응 수치 적분과 작은 예에서 비교했다.</li>
+<li>실제 이항 ML 점에서 Gauss–Hermite 41·81노드의 로그우도 차이는 CBPP
+약
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4.6</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>8</mn></mrow></msup></mrow><annotation encoding="application/x-tex">4.6\times10^{-8}</annotation></semantics></math>,
+피임 약
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5.6</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>6</mn></mrow></msup></mrow><annotation encoding="application/x-tex">5.6\times10^{-6}</annotation></semantics></math>였다.</li>
+<li>전체 모수 격자 61·81에서 공통 계수의 사후평균 변화를 확인했다. 정규
+사례는 거의 같고 이항 사례도 최대 약
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>6</mn></mrow></msup></mrow><annotation encoding="application/x-tex">5\times10^{-6}</annotation></semantics></math>
+이하였다. 구간은 격자 주변분포를 보간한 수치 근사이며 끝자리까지 정확한
+값이 아니다.</li>
+<li>기본 사후의 격자 가장자리 질량도 기록했다. 이것은 격자 밖 질량의
+엄밀한 상한이 아니다. 넓힌 사전의 꼬리, 더 높은 차원과 다른 자료에서는
+범위를 다시 확인해야 한다.</li>
+<li>예측 평가는 네 사례에 고정 분할 하나씩을 사용했다. 신뢰구간의 반복
+포함률, 다양한 집단 분할, 잔차·꼬리·표집 오류까지 모두 검증한 것은
+아니다.</li>
+</ul>
+<p>기본 설정과 모델 수렴을 확인하는 것, 보류 표본에서 예측하는 것, 실제
+의사결정에 채택하는 것은 각각 다른 단계다(129E장). 표의 작은 점수
+차이에는 집단 단위 성능 차이의 불확실성을 추가해야 한다.</p>
+<h2 id="재현과-다음-확장">11. 재현과 다음 확장</h2>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> examples/hierarchical-regression.py <span class="at">--grid</span> 81 <span class="at">--output</span> /tmp/hierarchical-regression.json</span></code></pre></div>
+<p>NumPy·SciPy·pandas를 사용한다. 네 CSV는 Rdatasets의 공개 패키지
+자료를 임시 캐시에 받고 SHA-256으로 판본을 확인한다. 학교·펌프의 공개
+요약값은 코드와 위 표에 명시했다. 개인 식별이나 외부 개인자료 연결을
+하지 않는다.</p>
+<p>무작위 기울기, 집단내·집단간 설명변수 분해, 지역 공간상관, 조사 가중
+다층모형, 과산포와 제로 인플레이션, 새 시점 검증은 해당 사례의 다음
+과제다. 이 구조를 고용주·병원·설비에 옮길 때는 실제 집단 자료와 노출을
+확보하고, 예제의 분산값을 그대로 사용하지 않는다.</p>
+<p><strong>주요 참고:</strong> <a
+href="https://lme4.github.io/lme4/articles/lmer.html">lme4의 LMM
+설명</a>, <a
+href="https://lme4.github.io/lme4/reference/glmer.html">GLMM 적분·근사
+문서</a>, <a
+href="https://mc-stan.org/docs/stan-users-guide/regression.html">Stan
+계층 회귀 문서</a>, <a
+href="https://doi.org/10.3102/10769986006004377">Rubin (1981)</a>, <a
+href="https://doi.org/10.1080/00401706.1987.10488178">Gaver·O’Muircheartaigh
+(1987)</a>.</p>
+</body>
+</html>

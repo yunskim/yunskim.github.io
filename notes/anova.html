@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ko" xml:lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>분산분석을 한 번 하고, 같은 분석을 회귀로 다시 하기</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" data-external="1" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400..700&amp;family=Noto+Serif+KR:wght@400..700&amp;display=swap">
+  <style>
+    /* Adapt the Tufte CSS layout to Pandoc's flat book markup. */
+    html {
+      --book-serif: "Noto Serif KR", "Noto Serif CJK KR", serif;
+      --book-sans: "Noto Sans KR", "Noto Sans CJK KR", sans-serif;
+      --reading-width: 42rem;
+      color: #111;
+      background: #fffff8;
+      color-scheme: light;
+      font-family: var(--book-serif);
+    }
+
+    body {
+      box-sizing: border-box;
+      max-width: 88rem;
+      padding: 3rem clamp(1.25rem, 10vw, 9rem) 5rem;
+      font-size: 1.0625rem;
+      line-height: 1.75;
+      word-break: keep-all;
+    }
+
+    body > :is(header, nav, p, ul, ol, dl, blockquote, pre, hr, h1, h2, h3, h4, h5, h6) {
+      max-width: var(--reading-width);
+    }
+
+    h1, h2, h3, h4, h5 {
+      font-family: var(--book-serif);
+    }
+
+    h6, table, figcaption {
+      font-family: var(--book-sans);
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      line-height: 1.35;
+    }
+
+    h1 {
+      font-weight: 400;
+      margin-top: 4rem;
+      margin-bottom: 1.5rem;
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      font-style: italic;
+      font-weight: 400;
+      margin-top: 2.1rem;
+      margin-bottom: 1.4rem;
+    }
+
+    h3 {
+      font-size: 1.7rem;
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1;
+      margin-top: 2rem;
+      margin-bottom: 1.4rem;
+    }
+
+    #title-block-header {
+      margin-bottom: 3.5rem;
+      text-align: left;
+    }
+
+    #title-block-header h1 {
+      margin: 0;
+      font-size: clamp(2.3rem, 5vw, 3.7rem);
+      font-weight: 400;
+      letter-spacing: -0.035em;
+    }
+
+    a:any-link {
+      color: inherit;
+      font-style: italic;
+      text-decoration-line: underline;
+      text-decoration-skip-ink: auto;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.18em;
+    }
+
+    a:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 0.15em;
+    }
+
+    body > hr {
+      width: min(100%, var(--reading-width));
+      margin: 1em 0;
+      border: 0;
+      border-top: 1px solid #ccc;
+    }
+
+    body > table {
+      max-width: 100%;
+      font-size: 0.9em;
+      line-height: 1.5;
+    }
+
+    body > figure {
+      max-width: var(--reading-width);
+      margin: 1.6rem 0;
+    }
+
+    figcaption {
+      margin-top: 0.6rem;
+      color: #555;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+
+    p:has(> math[display="block"]) {
+      overflow-x: auto;
+    }
+
+    @media screen and (min-width: 68rem) {
+      body > figure:has(> figcaption) {
+        display: grid;
+        grid-template-columns: minmax(0, var(--reading-width)) minmax(8rem, 14rem);
+        gap: 1.75rem;
+        max-width: 57.75rem;
+        align-items: start;
+      }
+
+      body > figure > figcaption {
+        margin-top: 0.2rem;
+      }
+    }
+
+    @media screen and (max-width: 48rem) {
+      body {
+        padding: 1.6rem 1.25rem 3rem;
+        font-size: 1rem;
+      }
+    }
+
+    @media print {
+      html {
+        background: #fff;
+      }
+
+      body {
+        max-width: none;
+        padding: 0;
+      }
+
+      body > :is(header, nav, p, ul, ol, dl, blockquote, pre, hr, figure, h1, h2, h3, h4, h5, h6) {
+        max-width: none;
+      }
+
+      body > figure {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">분산분석을 한 번 하고, 같은 분석을 회귀로 다시
+하기</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#분산분석을-한-번-하고-같은-분석을-회귀로-다시-하기"
+id="toc-분산분석을-한-번-하고-같은-분석을-회귀로-다시-하기">분산분석을
+한 번 하고, 같은 분석을 회귀로 다시 하기</a>
+<ul>
+<li><a href="#첫-번째-분석-1.-어떤-차이를-알고-싶은가"
+id="toc-첫-번째-분석-1.-어떤-차이를-알고-싶은가">첫 번째 분석 1. 어떤
+차이를 알고 싶은가?</a></li>
+<li><a href="#첫-번째-분석-2.-전체-변동을-두-부분으로-나누기"
+id="toc-첫-번째-분석-2.-전체-변동을-두-부분으로-나누기">첫 번째 분석 2.
+전체 변동을 두 부분으로 나누기</a></li>
+<li><a href="#첫-번째-분석-3.-왜-평균을-비교하면서-분산의-비를-구하는가"
+id="toc-첫-번째-분석-3.-왜-평균을-비교하면서-분산의-비를-구하는가">첫
+번째 분석 3. 왜 평균을 비교하면서 분산의 비를 구하는가?</a></li>
+<li><a href="#첫-번째-분석-4.-가정을-확인해야-결과의-의미가-정해진다"
+id="toc-첫-번째-분석-4.-가정을-확인해야-결과의-의미가-정해진다">첫 번째
+분석 4. 가정을 확인해야 결과의 의미가 정해진다</a></li>
+<li><a href="#첫-번째-분석-5.-어느-차이가-얼마나-큰가"
+id="toc-첫-번째-분석-5.-어느-차이가-얼마나-큰가">첫 번째 분석 5. 어느
+차이가 얼마나 큰가?</a></li>
+<li><a href="#첫-번째-분석-6.-베이지안으로-같은-집단-평균을-비교하기"
+id="toc-첫-번째-분석-6.-베이지안으로-같은-집단-평균을-비교하기">첫 번째
+분석 6. 베이지안으로 같은 집단 평균을 비교하기</a></li>
+<li><a href="#두-번째-분석-1.-같은-자료를-지시변수로-다시-적기"
+id="toc-두-번째-분석-1.-같은-자료를-지시변수로-다시-적기">두 번째 분석
+1. 같은 자료를 지시변수로 다시 적기</a>
+<ul>
+<li><a href="#같은-계수가-나오는-이유를-계산으로-확인하기"
+id="toc-같은-계수가-나오는-이유를-계산으로-확인하기">같은 계수가 나오는
+이유를 계산으로 확인하기</a></li>
+<li><a href="#평균-차이와-그-불확실성도-다시-구하기"
+id="toc-평균-차이와-그-불확실성도-다시-구하기">평균 차이와 그 불확실성도
+다시 구하기</a></li>
+<li><a href="#베이지안-풀이도-같은-모형으로-옮기기"
+id="toc-베이지안-풀이도-같은-모형으로-옮기기">베이지안 풀이도 같은
+모형으로 옮기기</a></li>
+</ul></li>
+<li><a href="#두-번째-분석-2.-선형대수가-맡는-일"
+id="toc-두-번째-분석-2.-선형대수가-맡는-일">두 번째 분석 2. 선형대수가
+맡는 일</a></li>
+<li><a
+href="#확장-사례-1.-표본-수와-분산이-다르면-chickwts의-welch-분석"
+id="toc-확장-사례-1.-표본-수와-분산이-다르면-chickwts의-welch-분석">확장
+사례 1. 표본 수와 분산이 다르면: chickwts의 Welch 분석</a></li>
+<li><a href="#확장-사례-2.-두-요인과-상호작용-toothgrowth"
+id="toc-확장-사례-2.-두-요인과-상호작용-toothgrowth">확장 사례 2. 두
+요인과 상호작용: ToothGrowth</a></li>
+<li><a href="#확장-사례-3.-시작점이-다르면-ancova와-공통-기울기의-실패"
+id="toc-확장-사례-3.-시작점이-다르면-ancova와-공통-기울기의-실패">확장
+사례 3. 시작점이 다르면: ANCOVA와 공통 기울기의 실패</a></li>
+<li><a href="#확장-사례-4.-같은-사람을-여러-번-측정하면-반복측정"
+id="toc-확장-사례-4.-같은-사람을-여러-번-측정하면-반복측정">확장 사례 4.
+같은 사람을 여러 번 측정하면: 반복측정</a></li>
+<li><a href="#더-일반화할-때-무엇을-바꾸는가"
+id="toc-더-일반화할-때-무엇을-바꾸는가">더 일반화할 때 무엇을
+바꾸는가?</a></li>
+<li><a href="#베이지안-비교의-계산과-재현"
+id="toc-베이지안-비교의-계산과-재현">베이지안 비교의 계산과
+재현</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="분산분석을-한-번-하고-같은-분석을-회귀로-다시-하기">분산분석을
+한 번 하고, 같은 분석을 회귀로 다시 하기</h1>
+<p>본문 129N장의 실제 자료 실습이다. <strong>처음에는 집단 평균과
+변동만으로 분석을 끝낸다. 그다음 같은 자료를 다시 풀면서 회귀·선형대수와
+연결한다.</strong> 확장 사례도 어떤 가정이 바뀌는지 확인하면서 진행한다.
+<span>코드</span>, <span>전체 수치</span>, <a
+href="chi-square.html">카이제곱 계산 해설</a>을 제공한다.</p>
+<figure>
+<img src="../assets/notes/figures/anova-real-cases.svg"
+alt="집단 비교에서 조건부 비교와 반복측정으로" />
+<figcaption aria-hidden="true">집단 비교에서 조건부 비교와
+반복측정으로</figcaption>
+</figure>
+<h2 id="첫-번째-분석-1.-어떤-차이를-알고-싶은가">첫 번째 분석 1. 어떤
+차이를 알고 싶은가?</h2>
+<p><a
+href="https://www.stat.ethz.ch/R-manual/R-devel/RHOME/library/datasets/html/PlantGrowth.html">PlantGrowth</a>는
+대조군과 두 처리군에서 건조 식물 중량을 측정한 30개 관측이다. 알고 싶은
+것은 <strong>세 모집단 평균이 모두 같은가</strong>, 다르다면
+<strong>어느 평균이 얼마만큼 다른가</strong>다. 집단별 관측이
+10개씩이다. 이 단계에는 설계행렬이 필요하지 않다.</p>
+<table>
+<thead>
+<tr>
+<th>집단</th>
+<th style="text-align: right;">관측 수</th>
+<th style="text-align: right;">평균</th>
+<th style="text-align: right;">집단 내 표본분산</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ctrl</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">5.032</td>
+<td style="text-align: right;">0.339996</td>
+</tr>
+<tr>
+<td>trt1</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">4.661</td>
+<td style="text-align: right;">0.629921</td>
+</tr>
+<tr>
+<td>trt2</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">5.526</td>
+<td style="text-align: right;">0.195871</td>
+</tr>
+</tbody>
+</table>
+<p>독립 실험 단위가 무엇인지 먼저 확인해야 한다. 같은 화분의 여러 잎을
+각각 독립 관측으로 세면 표본 수가 부풀려진다. 공개 표에는
+배치·화분·무작위화의 모든 메타데이터가 없으므로 아래 모형의 가정과
+확인할 수 없는 설계 정보를 구분한다. 정규성 검정이 그 정보를 복구하지는
+못한다.</p>
+<h2 id="첫-번째-분석-2.-전체-변동을-두-부분으로-나누기">첫 번째 분석 2.
+전체 변동을 두 부분으로 나누기</h2>
+<p>각 관측에서 전체 평균까지의 차이를 집단 안의 차이와 집단 평균의
+차이로 나눈다.
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>−</mo><mover><mi>y</mi><mo accent="true">‾</mo></mover><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>y</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>−</mo><msub><mover><mi>y</mi><mo accent="true">‾</mo></mover><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mo stretchy="false" form="prefix">(</mo><msub><mover><mi>y</mi><mo accent="true">‾</mo></mover><mi>j</mi></msub><mo>−</mo><mover><mi>y</mi><mo accent="true">‾</mo></mover><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">y_{ij}-\bar y=(y_{ij}-\bar y_j)+(\bar y_j-\bar y).</annotation></semantics></math>
+집단 내 편차 합이 0이라 교차항이 사라져
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><msub><mi>S</mi><mi>T</mi></msub><mo>=</mo><mi>S</mi><msub><mi>S</mi><mi>W</mi></msub><mo>+</mo><mi>S</mi><msub><mi>S</mi><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">SS_T=SS_W+SS_B</annotation></semantics></math>
+가 된다. 자료의 전체 평균은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>y</mi><mo accent="true">‾</mo></mover><mo>=</mo><mn>5.073</mn></mrow><annotation encoding="application/x-tex">\bar y=5.073</annotation></semantics></math>이다.
+집단 간 제곱합은
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><msub><mi>S</mi><mi>B</mi></msub><mo>=</mo><mn>10</mn><mo stretchy="false" form="prefix">(</mo><mn>5.032</mn><mo>−</mo><mn>5.073</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>+</mo><mn>10</mn><mo stretchy="false" form="prefix">(</mo><mn>4.661</mn><mo>−</mo><mn>5.073</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>+</mo><mn>10</mn><mo stretchy="false" form="prefix">(</mo><mn>5.526</mn><mo>−</mo><mn>5.073</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>=</mo><mn>3.76634</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">SS_B=10(5.032-5.073)^2+10(4.661-5.073)^2+10(5.526-5.073)^2
+=3.76634.</annotation></semantics></math> 각 식물이 자기 집단 평균에서
+벗어난 차이의 제곱을 모두 합하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><msub><mi>S</mi><mi>W</mi></msub><mo>=</mo><mn>10.49209</mn></mrow><annotation encoding="application/x-tex">SS_W=10.49209</annotation></semantics></math>다.
+따라서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><msub><mi>S</mi><mi>T</mi></msub><mo>=</mo><mn>14.25843</mn></mrow><annotation encoding="application/x-tex">SS_T=14.25843</annotation></semantics></math>이다.
+집단 간 제곱합이 크다는 사실만으로는 판단하기 어렵다. 집단을 늘리거나
+관측 수를 늘려도 커질 수 있으므로 독립적으로 변할 수 있는 차원의 수, 즉
+자유도로 나눈다.</p>
+<h2 id="첫-번째-분석-3.-왜-평균을-비교하면서-분산의-비를-구하는가">첫
+번째 분석 3. 왜 평균을 비교하면서 분산의 비를 구하는가?</h2>
+<p>귀무가설은 <span class="math inline">$H_0:\mu_{\rm ctrl}=\mu_{\rm
+trt1}=\mu_{\rm trt2}$</span>다. 각 집단의 독립 오차가 정규분포이고 공통
+분산
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>σ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\sigma^2</annotation></semantics></math>라면,
+귀무가설 아래 집단 간 평균제곱과 집단 내 평균제곱이 모두 같은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>σ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\sigma^2</annotation></semantics></math>를
+추정한다. 평균 차이가 있으면 집단 간 값에는 그 차이까지 들어간다.</p>
+<table>
+<thead>
+<tr>
+<th>변동 원천</th>
+<th style="text-align: right;">제곱합 SS</th>
+<th style="text-align: right;">자유도 df</th>
+<th style="text-align: right;">평균제곱 MS</th>
+<th style="text-align: right;">F</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>집단 간</td>
+<td style="text-align: right;">3.76634</td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>−</mo><mn>1</mn><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">3-1=2</annotation></semantics></math></td>
+<td style="text-align: right;">1.88317</td>
+<td style="text-align: right;">4.84609</td>
+</tr>
+<tr>
+<td>집단 내</td>
+<td style="text-align: right;">10.49209</td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>30</mn><mo>−</mo><mn>3</mn><mo>=</mo><mn>27</mn></mrow><annotation encoding="application/x-tex">30-3=27</annotation></semantics></math></td>
+<td style="text-align: right;">0.388596</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>전체</td>
+<td style="text-align: right;">14.25843</td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>30</mn><mo>−</mo><mn>1</mn><mo>=</mo><mn>29</mn></mrow><annotation encoding="application/x-tex">30-1=29</annotation></semantics></math></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>=</mo><mn>1.88317</mn><mi>/</mi><mn>0.388596</mn><mo>=</mo><mn>4.84609</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">F=1.88317/0.388596=4.84609.</annotation></semantics></math>
+귀무가설과 오차 가정 아래
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>F</mi><mrow><mn>2</mn><mo>,</mo><mn>27</mn></mrow></msub><annotation encoding="application/x-tex">F_{2,27}</annotation></semantics></math>의
+오른쪽 면적은 0.01591이다. 5% 유의수준을 정했다면 같은 평균이라는 가설을
+기각한다. 모든 쌍이 다르다거나 효과가 실용적으로 크다는 결론은 아직
+없다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>η</mi><mn>2</mn></msup><mo>=</mo><mi>S</mi><msub><mi>S</mi><mi>B</mi></msub><mi>/</mi><mi>S</mi><msub><mi>S</mi><mi>T</mi></msub><mo>=</mo><mn>0.2641</mn></mrow><annotation encoding="application/x-tex">\eta^2=SS_B/SS_T=0.2641</annotation></semantics></math>,
+편향을 줄이는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>ω</mi><mn>2</mn></msup><mo>=</mo><mn>0.2041</mn></mrow><annotation encoding="application/x-tex">\omega^2=0.2041</annotation></semantics></math>도
+함께 제시하되, 이 표본의 효과 크기를 다른 환경에 그대로 옮기지
+않는다.</p>
+<p>왜 F분포가 나오는지는 <a href="chi-square.html">카이제곱 노트</a>의
+정규오차 제곱합에서 유도한다. 이것은 정규성 검정이 아니라 평균에 대한
+검정이다.</p>
+<h2 id="첫-번째-분석-4.-가정을-확인해야-결과의-의미가-정해진다">첫 번째
+분석 4. 가정을 확인해야 결과의 의미가 정해진다</h2>
+<p>각 관측에서 <strong>자기 집단 평균</strong>을 빼 잔차를 만든다. 전체
+중량 분포가 여러 봉우리여도 집단 평균이 다르면 자연스럽다. 정규오차
+가정은 각 집단 평균 주변의 조건부 분포에 관한 말이다.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>점검</th>
+<th>왜 필요한가?</th>
+<th>이 자료에서의 확인과 한계</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>독립 실험 단위</td>
+<td>같은 대상을 여러 번 세면 F의 기준 분포가 달라진다</td>
+<td>설계·배치 정보로 확인해야 하며 표만으로 증명할 수 없다</td>
+</tr>
+<tr>
+<td>집단별 퍼짐</td>
+<td>공통 MS가 오차 분산을 대표해야 한다</td>
+<td>분산은 약 0.196–0.630, 중앙값 Levene p=0.3412</td>
+</tr>
+<tr>
+<td>조건부 분포의 꼬리</td>
+<td>작은 표본 F·t의 정확성에 필요하다</td>
+<td>잔차 Shapiro의 통상 p=0.4379, 재적합 모의 점검 약 0.436</td>
+</tr>
+<tr>
+<td>영향 관측</td>
+<td>결론이 한 관측에 의존하는지 알아야 한다</td>
+<td>최대 Cook 거리 약 0.198, 원자료·민감도를 확인한다</td>
+</tr>
+</tbody>
+</table>
+<p>큰 p값은 정규성·등분산·독립성의 증명이 아니다. 집단당 10개로는 약한
+이탈을 찾기 어렵다. 잔차는 추정 때문에 제약되고 서로 상관될 수 있으므로
+통상의 Shapiro p값을 정확한 독립 오차 검정처럼 해석하지 않는다. 코드의
+재적합 모의 진단은 같은 집단 구조에서 정상 오차 자료를 만들고 집단
+평균을 다시 구한다.</p>
+<p>등분산에 의존하지 않는 Welch 분석도 사전에 정한 민감도 비교로
+진행한다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>≃</mo><mn>5.1810</mn></mrow><annotation encoding="application/x-tex">F\simeq5.1810</annotation></semantics></math>,
+자유도
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>17.1284</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2,17.1284)</annotation></semantics></math>,
+p=0.01739로 이 사례의 큰 결론은 비슷하다. Levene을 통과했을 때만 고전
+ANOVA를 쓰는 자동 분기 규칙으로 만들지 않는다.</p>
+<h2 id="첫-번째-분석-5.-어느-차이가-얼마나-큰가">첫 번째 분석 5. 어느
+차이가 얼마나 큰가?</h2>
+<p>공통 집단 내 분산을 쓰면 두 평균 차이의 표준오차는
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>E</mi><mo stretchy="false" form="prefix">(</mo><msub><mover><mi>y</mi><mo accent="true">‾</mo></mover><mi>a</mi></msub><mo>−</mo><msub><mover><mi>y</mi><mo accent="true">‾</mo></mover><mi>b</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msqrt><mrow><mi>M</mi><msub><mi>S</mi><mi>W</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mi>/</mi><msub><mi>n</mi><mi>a</mi></msub><mo>+</mo><mn>1</mn><mi>/</mi><msub><mi>n</mi><mi>b</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow></msqrt><mo>=</mo><mn>0.278782</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">SE(\bar y_a-\bar y_b)=\sqrt{MS_W(1/n_a+1/n_b)}=0.278782.</annotation></semantics></math>
+세 쌍을 모두 조사하므로 p값은 Holm 방식으로 보정한다. 아래 신뢰구간은
+<strong>개별 대비의 95% 구간</strong>이며 동시 신뢰구간이 아니다.</p>
+<table>
+<thead>
+<tr>
+<th>대비</th>
+<th style="text-align: right;">평균 차이</th>
+<th>개별 95% 신뢰구간</th>
+<th style="text-align: right;">Holm p</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>trt1−ctrl</td>
+<td style="text-align: right;">−0.371</td>
+<td>[−0.9430, 0.2010]</td>
+<td style="text-align: right;">0.1944</td>
+</tr>
+<tr>
+<td>trt2−ctrl</td>
+<td style="text-align: right;">0.494</td>
+<td>[−0.0780, 1.0660]</td>
+<td style="text-align: right;">0.1754</td>
+</tr>
+<tr>
+<td>trt2−trt1</td>
+<td style="text-align: right;">0.865</td>
+<td>[0.2930, 1.4370]</td>
+<td style="text-align: right;">0.01338</td>
+</tr>
+</tbody>
+</table>
+<p>집단 전체 검정이 작아도 대조군과의 두 비교가 모두 작아야 하는 것은
+아니다. 관심이 대조군과의 비교뿐이라면 그 대비 집합을 먼저 정하는 편이
+목적에 맞다. 보정 방식과 실질적으로 의미 있는 차이의 크기도 결과를 보기
+전에 정한다.</p>
+<h2 id="첫-번째-분석-6.-베이지안으로-같은-집단-평균을-비교하기">첫 번째
+분석 6. 베이지안으로 같은 집단 평균을 비교하기</h2>
+<p>여전히
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>∼</mo><mi>N</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>μ</mi><mi>j</mi></msub><mo>,</mo><msup><mi>σ</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">y_{ij}\sim N(\mu_j,\sigma^2)</annotation></semantics></math>를
+쓴다. 관점을 바꿔도 독립·공통분산·정규오차 가정은 남는다. 교육용의
+proper 사전분포는 자료의 중량 단위에서
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>σ</mi><mn>2</mn></msup><mo>∼</mo><mi>I</mi><mi>G</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>μ</mi><mi>j</mi></msub><mo>∣</mo><msup><mi>σ</mi><mn>2</mn></msup><mo>∼</mo><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mn>5</mn><mo>,</mo><mn>4</mn><msup><mi>σ</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\sigma^2\sim IG(2,1),\qquad\mu_j\mid\sigma^2\sim N(5,4\sigma^2)</annotation></semantics></math>
+이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mi>G</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">IG(a,b)</annotation></semantics></math>의
+밀도는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>v</mi><mrow><mi>−</mi><mi>a</mi><mo>−</mo><mn>1</mn></mrow></msup><mrow><mi mathvariant="normal">exp</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mi>b</mi><mi>/</mi><mi>v</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">v^{-a-1}\exp(-b/v)</annotation></semantics></math>에
+비례한다. 집단 평균에 대해 대칭이고, 유일한 객관적 사전분포라고 주장하지
+않는다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>μ</mi><mi>j</mi></msub><annotation encoding="application/x-tex">\mu_j</annotation></semantics></math>는
+공통 평균에서 수축하는 미지의 상위 분산을 학습하는 다층모형은
+아니다.</p>
+<p>정규–역감마 결합성으로 사후분포와 평균 차이의 Student t 분포를 직접
+구한다. MCMC 수렴 문제는 없다. trt2−trt1의 사후 평균은 0.8439, 95%
+사후구간은 [0.2977, 1.3901], 양수일 사후확률은 0.99826이다. 빈도주의의
+0.865와 비슷하지만 같은 해석의 수치는 아니다. 사후구간은 가정한
+우도·사전분포 아래 매개변수에 대한 구간이며, 위 신뢰구간은 정해진 절차의
+반복표집 보장이다.</p>
+<p>연속 사전분포에서는 정확한 평균 일치 사건의 사후확률이 0이다. 이것을
+효과가 확실히 존재한다는 증거로 쓰지 않는다. 예를 들어 실제로 의미 있는
+최소 차이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>δ</mi><annotation encoding="application/x-tex">\delta</annotation></semantics></math>를
+정해
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>μ</mi><mn>2</mn></msub><mo>−</mo><msub><mi>μ</mi><mn>1</mn></msub><mo>&gt;</mo><mi>δ</mi><mo>∣</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P(\mu_2-\mu_1&gt;\delta\mid y)</annotation></semantics></math>를
+구하거나, 점귀무가설의 사후확률이 필요하면 모형에 별도의 점질량을
+명시해야 한다. 여러 대비 중 선택한 것만 보고하는 문제도 사후확률이
+자동으로 해결하지 않는다.</p>
+<p>여기까지가 <strong>집단 비교로만 진행한 첫 번째 ANOVA의
+끝</strong>이다. 계산·가정·효과·불확실성·민감도를 확인했다. 새
+실험에서의 재현성이나 식물 배양의 실제 의사결정 기준은 별도 확인이
+필요하다.</p>
+<h2 id="두-번째-분석-1.-같은-자료를-지시변수로-다시-적기">두 번째 분석
+1. 같은 자료를 지시변수로 다시 적기</h2>
+<p>이제 앞의 분석을 회귀로 <strong>다시</strong> 한다. ctrl에서는 두
+지시변수가 0, trt1에서는 첫 지시변수가 1, trt2에서는 둘째 지시변수가
+1이다. <span class="math display">$$y_i=\beta_0+\beta_1I_{\rm
+trt1,i}+\beta_2I_{\rm trt2,i}+\varepsilon_i.$$</span> <span
+class="math display">$$X_{\rm ctrl}=(1,0,0),\quad X_{\rm
+trt1}=(1,1,0),\quad X_{\rm trt2}=(1,0,1).$$</span> 30행·3열 행렬로
+최소제곱을 풀면
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>β</mi><mo accent="true">̂</mo></mover><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>5.032</mn><mo>,</mo><mi>−</mi><mn>0.371</mn><mo>,</mo><mn>0.494</mn><msup><mo stretchy="false" form="postfix">)</mo><mi mathvariant="sans-serif">𝖳</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">\hat\beta=(5.032,-0.371,0.494)^{\mathsf T}.</annotation></semantics></math>
+예측은 각 집단 평균과 같고 SSE=10.49209로 첫 계산과 일치한다. 집단
+효과가 없다는 말은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>β</mi><mn>1</mn></msub><mo>=</mo><msub><mi>β</mi><mn>2</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\beta_1=\beta_2=0</annotation></semantics></math>이라는
+말이다. 절편만 있는 모형의 SSE=14.25843에서 두 열을 추가하면 3.76634만큼
+줄어든다. 이를 두 자유도로 나눠 기존의 MSW와 비교하면 F=4.84609가 다시
+나온다.</p>
+<p>기준 집단을 바꾸면 계수의 이름과 값은 바뀌지만 집단별 예측과 정해진
+평균 대비는 바뀌지 않는다. 사전분포까지 같은 모형으로 유지하려면 좌표
+변경에 따라 사전분포도 함께 변환해야 한다. 새 계수마다 같은 독립
+사전분포를 다시 지정하면 다른 베이지안 모형이 될 수 있다.</p>
+<h3 id="같은-계수가-나오는-이유를-계산으로-확인하기">같은 계수가 나오는
+이유를 계산으로 확인하기</h3>
+<p>회귀는 직선을 그리는 계산에만 쓰이지 않는다. 여기서 입력은 집단을
+구분하는 두 지시변수다. 최소화할 제곱합을 집단별로 쓰면 <span
+class="math display">$$S(\beta)=
+\sum_{\rm ctrl}(y_i-\beta_0)^2+
+\sum_{\rm trt1}(y_i-\beta_0-\beta_1)^2+
+\sum_{\rm trt2}(y_i-\beta_0-\beta_2)^2.$$</span> <span
+class="math inline">$\mu_{\rm ctrl}=\beta_0$</span>, <span
+class="math inline">$\mu_{\rm trt1}=\beta_0+\beta_1$</span>, <span
+class="math inline">$\mu_{\rm trt2}=\beta_0+\beta_2$</span>로 바꾸면 각
+집단에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><msub><mi>μ</mi><mi>j</mi></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\sum(y_i-\mu_j)^2</annotation></semantics></math>를
+최소화하는 문제다. 각 합은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>μ</mi><mi>j</mi></msub><mo>=</mo><msub><mover><mi>y</mi><mo accent="true">‾</mo></mover><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">\mu_j=\bar y_j</annotation></semantics></math>에서
+최소가 된다. 따라서 회귀가 집단 평균을 재현하는 것은 이 자료에서 우연히
+수치가 맞아서가 아니다. 집단마다 관측이 하나 이상 있다면 표본 수가
+달라도 이 관계는 성립한다.</p>
+<p>실제 숫자를 행렬에 넣으면
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>X</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>X</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>30</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>10</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>10</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>10</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>10</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>10</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>10</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msup><mi>X</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>y</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>152.19</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>46.61</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>55.26</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">X^{\mathsf T}X=
+\begin{pmatrix}
+30&amp;10&amp;10\\
+10&amp;10&amp;0\\
+10&amp;0&amp;10
+\end{pmatrix},
+\qquad
+X^{\mathsf T}y=
+\begin{pmatrix}152.19\\46.61\\55.26\end{pmatrix}.</annotation></semantics></math>
+정규방정식의 둘째 행은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mo stretchy="false" form="prefix">(</mo><msub><mover><mi>β</mi><mo accent="true">̂</mo></mover><mn>0</mn></msub><mo>+</mo><msub><mover><mi>β</mi><mo accent="true">̂</mo></mover><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>46.61</mn></mrow><annotation encoding="application/x-tex">10(\hat\beta_0+\hat\beta_1)=46.61</annotation></semantics></math>,
+셋째 행은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mo stretchy="false" form="prefix">(</mo><msub><mover><mi>β</mi><mo accent="true">̂</mo></mover><mn>0</mn></msub><mo>+</mo><msub><mover><mi>β</mi><mo accent="true">̂</mo></mover><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>55.26</mn></mrow><annotation encoding="application/x-tex">10(\hat\beta_0+\hat\beta_2)=55.26</annotation></semantics></math>이다.
+첫째 행에서 이 두 행을 빼면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><msub><mover><mi>β</mi><mo accent="true">̂</mo></mover><mn>0</mn></msub><mo>=</mo><mn>50.32</mn></mrow><annotation encoding="application/x-tex">10\hat\beta_0=50.32</annotation></semantics></math>가
+남는다. 그래서 앞의 세 계수가 나온다. 이 작은 행렬은 뜻을 확인하기 위한
+것이며 실제 수치 구현은 최소제곱 풀이를 쓴다.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>첫 번째 풀이에서 한 일</th>
+<th>두 번째 풀이의 같은 계산</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>전체 평균 5.073만으로 설명</td>
+<td>절편만 있는 모형
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>y</mi><mo accent="true">̂</mo></mover><mi>i</mi></msub><mo>=</mo><mn>5.073</mn></mrow><annotation encoding="application/x-tex">\hat y_i=5.073</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>집단별 평균 5.032·4.661·5.526으로 설명</td>
+<td>지시변수 두 개를 추가한 모형
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mover><mi>β</mi><mo accent="true">̂</mo></mover></mrow><annotation encoding="application/x-tex">X\hat\beta</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>집단 내 제곱합
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><msub><mi>S</mi><mi>W</mi></msub><mo>=</mo><mn>10.49209</mn></mrow><annotation encoding="application/x-tex">SS_W=10.49209</annotation></semantics></math></td>
+<td>전체 모형의 잔차 제곱합
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>S</mi><msub><mi>E</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">SSE_1</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>전체 제곱합
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><msub><mi>S</mi><mi>T</mi></msub><mo>=</mo><mn>14.25843</mn></mrow><annotation encoding="application/x-tex">SS_T=14.25843</annotation></semantics></math></td>
+<td>절편 모형의 잔차 제곱합
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>S</mi><msub><mi>E</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">SSE_0</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>집단 간 제곱합
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><msub><mi>S</mi><mi>B</mi></msub><mo>=</mo><mn>3.76634</mn></mrow><annotation encoding="application/x-tex">SS_B=3.76634</annotation></semantics></math></td>
+<td>두 설명변수를 추가해 줄어든
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>S</mi><msub><mi>E</mi><mn>0</mn></msub><mo>−</mo><mi>S</mi><mi>S</mi><msub><mi>E</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">SSE_0-SSE_1</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p>따라서 회귀로 다시 계산한 검정도
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>=</mo><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><mn>14.25843</mn><mo>−</mo><mn>10.49209</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn></mrow><mrow><mn>10.49209</mn><mi>/</mi><mn>27</mn></mrow></mfrac><mo>=</mo><mn>4.84609</mn><mo>,</mo><mspace width="2.0em"></mspace><mi>p</mi><mo>=</mo><mn>0.01591</mn></mrow><annotation encoding="application/x-tex">F=\frac{(14.25843-10.49209)/2}{10.49209/27}
+=4.84609,\qquad p=0.01591</annotation></semantics></math> 이다. 같은
+반응 자료, 같은 평균 모형, 같은 오차 가정으로 같은 가설을 검사했다. 이를
+독립된 두 실험에서 확인된 증거처럼 세지 않는다.</p>
+<h3 id="평균-차이와-그-불확실성도-다시-구하기">평균 차이와 그 불확실성도
+다시 구하기</h3>
+<p>첫 풀이에서 관심을 둔 trt2−trt1은 회귀 좌표에서
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>β</mi><mn>0</mn></msub><mo>+</mo><msub><mi>β</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>β</mi><mn>0</mn></msub><mo>+</mo><msub><mi>β</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>β</mi><mn>2</mn></msub><mo>−</mo><msub><mi>β</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">(\beta_0+\beta_2)-(\beta_0+\beta_1)=\beta_2-\beta_1</annotation></semantics></math>
+이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mi mathvariant="sans-serif">𝖳</mi></msup></mrow><annotation encoding="application/x-tex">c=(0,-1,1)^{\mathsf T}</annotation></semantics></math>라
+두면 추정값은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>c</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mover><mi>β</mi><mo accent="true">̂</mo></mover><mo>=</mo><mn>0.865</mn></mrow><annotation encoding="application/x-tex">c^{\mathsf T}\hat\beta=0.865</annotation></semantics></math>이고,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi mathvariant="normal">Cov</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="prefix">(</mo><mover><mi>β</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>M</mi><msub><mi>S</mi><mi>W</mi></msub><mo stretchy="false" form="prefix">(</mo><msup><mi>X</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>X</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo>,</mo><mspace width="2.0em"></mspace><mi>S</mi><mi>E</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>c</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mover><mi>β</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msqrt><mrow><msup><mi>c</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mover><mi mathvariant="normal">Cov</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="prefix">(</mo><mover><mi>β</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="postfix">)</mo><mi>c</mi></mrow></msqrt><mo>=</mo><mn>0.278782</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\widehat{\operatorname{Cov}}(\hat\beta)
+=MS_W(X^{\mathsf T}X)^{-1},
+\qquad
+SE(c^{\mathsf T}\hat\beta)
+=\sqrt{c^{\mathsf T}\widehat{\operatorname{Cov}}(\hat\beta)c}
+=0.278782.</annotation></semantics></math> 이 계산에는 계수 사이의
+공분산도 들어간다. 두 계수의 표준오차를 그냥 더하지 않는다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0.865</mn><mi>/</mi><mn>0.278782</mn><mo>=</mo><mn>3.10279</mn></mrow><annotation encoding="application/x-tex">t=0.865/0.278782=3.10279</annotation></semantics></math>,
+자유도 27의 개별 95% 구간은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>0.29299</mn><mo>,</mo><mn>1.43701</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0.29299,1.43701]</annotation></semantics></math>로
+첫 풀이와 같다. 같은 세 대비에 같은 Holm 보정을 적용하면 보정 p값도
+같다.</p>
+<h3 id="베이지안-풀이도-같은-모형으로-옮기기">베이지안 풀이도 같은
+모형으로 옮기기</h3>
+<p>첫 풀이의 사전분포는 집단 평균 좌표에서, 공통
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>σ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\sigma^2</annotation></semantics></math>를
+조건으로 독립인
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mn>5</mn><mo>,</mo><mn>4</mn><msup><mi>σ</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">N(5,4\sigma^2)</annotation></semantics></math>였다.
+<span class="math inline">$\mu=(\mu_{\rm ctrl},\mu_{\rm trt1},\mu_{\rm
+trt2})^{\mathsf T}$</span>라 두면
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mi>A</mi><mi>μ</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\beta=A\mu,\qquad
+A=\begin{pmatrix}1&amp;0&amp;0\\-1&amp;1&amp;0\\-1&amp;0&amp;1\end{pmatrix}.</annotation></semantics></math>
+따라서 같은 사전분포를 회귀 좌표로 옮긴 결과는
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>∣</mo><msup><mi>σ</mi><mn>2</mn></msup><mo>∼</mo><mi>N</mi><mrow><mo stretchy="true" form="prefix">(</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>5</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="0.167em"></mspace><mn>4</mn><msup><mi>σ</mi><mn>2</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\beta\mid\sigma^2\sim N\left(
+\begin{pmatrix}5\\0\\0\end{pmatrix},
+\,4\sigma^2
+\begin{pmatrix}1&amp;-1&amp;-1\\-1&amp;2&amp;1\\-1&amp;1&amp;2\end{pmatrix}
+\right).</annotation></semantics></math> 차이 계수 둘은 같은 대조군
+평균을 빼므로 조건부로도 서로 상관된다. 회귀 계수 세 개에 독립
+사전분포를 새로 주면 첫 번째 분석과 다른 모형이 된다.</p>
+<p>이 변환된 사전분포와 같은 역감마 분산 사전을 쓰면 trt2−trt1의 사후
+평균 0.8439와 사후구간도 첫 번째 분석과 일치한다. 집단 평균 좌표에서는
+사후 평균이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>10</mn><msub><mover><mi>y</mi><mo accent="true">‾</mo></mover><mi>j</mi></msub><mo>+</mo><mn>0.25</mn><mo>×</mo><mn>5</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>10</mn><mo>+</mo><mn>0.25</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(10\bar y_j+0.25\times5)/(10+0.25)</annotation></semantics></math>이므로
+차이는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mo stretchy="false" form="prefix">(</mo><mn>5.526</mn><mo>−</mo><mn>4.661</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>10.25</mn><mo>=</mo><mn>0.843902</mn></mrow><annotation encoding="application/x-tex">10(5.526-4.661)/10.25=0.843902</annotation></semantics></math>로
+직접 확인할 수 있다. <strong>좌표를 바꾸어 같은 분석을 다시 한 것인지,
+가정까지 바꿔 새 분석을 한 것인지</strong>를 여기서 구분한다.</p>
+<h2 id="두-번째-분석-2.-선형대수가-맡는-일">두 번째 분석 2. 선형대수가
+맡는 일</h2>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mi>X</mi></msub><annotation encoding="application/x-tex">P_X</annotation></semantics></math>를
+열공간으로의 직교투영,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mn>1</mn></msub><annotation encoding="application/x-tex">P_1</annotation></semantics></math>을
+전체 평균으로의 투영이라 하면
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><msub><mi>S</mi><mi>B</mi></msub><mo>=</mo><msup><mi>y</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mo stretchy="false" form="prefix">(</mo><msub><mi>P</mi><mi>X</mi></msub><mo>−</mo><msub><mi>P</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo><mi>y</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>S</mi><msub><mi>S</mi><mi>W</mi></msub><mo>=</mo><msup><mi>y</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo>−</mo><msub><mi>P</mi><mi>X</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>y</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">SS_B=y^{\mathsf T}(P_X-P_1)y,\qquad SS_W=y^{\mathsf T}(I-P_X)y.</annotation></semantics></math>
+집단 평균을 맞추는 평면과 남는 공간을 나눈 것이다. 중첩된 설명변수를
+더하는 일반적 비교는
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>=</mo><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mi>S</mi><msub><mi>E</mi><mn>0</mn></msub><mo>−</mo><mi>S</mi><mi>S</mi><msub><mi>E</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>q</mi></mrow><mrow><mi>S</mi><mi>S</mi><msub><mi>E</mi><mn>1</mn></msub><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><msub><mi>p</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">F=\frac{(SSE_0-SSE_1)/q}{SSE_1/(n-p_1)}</annotation></semantics></math>
+이며
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mrow><mi mathvariant="normal">rank</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mrow><mi mathvariant="normal">rank</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">q=\operatorname{rank}(X_1)-\operatorname{rank}(X_0)</annotation></semantics></math>다.
+이것이 회귀와 ANOVA의 연결이다. 실제 계산은 QR·최소제곱으로 하고 큰
+투영행렬을 직접 만들 필요는 없다. 완전한 집단 지시변수와 절편을 동시에
+모두 넣으면 열이 종속하므로 계수가 유일하지 않다.</p>
+<p>일반 선형가설
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mi>β</mi><mo>=</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">R\beta=r</annotation></semantics></math>은
+‘이 두 집단의 평균이 같다’, ‘이 두 기울기가 같다’, ’상호작용 항들이 모두
+0이다’를 한 언어로 표현한다. 공분산을 바꾸면 고전 F 대신 Wald·강건
+공분산·GLS에 맞는 기준을 써야 한다. 유의한 항을 하나씩 지우는 절차가 이
+가설을 대신하지는 못한다.</p>
+<h2 id="확장-사례-1.-표본-수와-분산이-다르면-chickwts의-welch-분석">확장
+사례 1. 표본 수와 분산이 다르면: chickwts의 Welch 분석</h2>
+<p><a
+href="https://www.stat.ethz.ch/R-manual/R-devel/library/datasets/html/chickwts.html">chickwts</a>는
+여섯 사료에 무작위 배정한 닭 71마리의 6주 체중 자료다. 집단별 수는
+10–14, 표본분산은 약 1,492–4,212다. 고전 ANOVA는 F=15.3648,
+p=<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5.94</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>10</mn></mrow></msup></mrow><annotation encoding="application/x-tex">5.94\times10^{-10}</annotation></semantics></math>,
+Welch는 F=19.6617, 자유도
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>5</mn><mo>,</mo><mn>29.9520</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(5,29.9520)</annotation></semantics></math>,
+p=<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.18</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>8</mn></mrow></msup></mrow><annotation encoding="application/x-tex">1.18\times10^{-8}</annotation></semantics></math>다.</p>
+<p>Welch는 각 평균의 불확실성을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>s</mi><mi>j</mi><mn>2</mn></msubsup><mi>/</mi><msub><mi>n</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">s_j^2/n_j</annotation></semantics></math>로
+따로 평가한다. 가중치는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>j</mi></msub><mo>=</mo><msub><mi>n</mi><mi>j</mi></msub><mi>/</mi><msubsup><mi>s</mi><mi>j</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">w_j=n_j/s_j^2</annotation></semantics></math>,
+가중 평균은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>y</mi><mo accent="true">‾</mo></mover><mi>w</mi></msub><mo>=</mo><mo>∑</mo><msub><mi>w</mi><mi>j</mi></msub><msub><mover><mi>y</mi><mo accent="true">‾</mo></mover><mi>j</mi></msub><mi>/</mi><mo>∑</mo><msub><mi>w</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">\bar y_w=\sum w_j\bar y_j/\sum w_j</annotation></semantics></math>다.
+가중 집단 간 변동에 유한 표본 보정을 하고 Satterthwaite 자유도를
+사용한다. 독립성과 평균 추정의 분포 근사는 여전히 필요하다. 모든 분포가
+달라도 자동으로 정확한 검정은 아니다.</p>
+<p>중앙값 Levene p=0.5896이므로 이 표본에서 등분산 위반이 강하게
+검출되지는 않았다. Welch가 필요한 상황을 설명하는 민감도 사례이지 위반이
+증명된 자료라고 쓰지 않는다. 공통분산 베이지안과 집단별
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>σ</mi><mi>j</mi><mn>2</mn></msubsup><annotation encoding="application/x-tex">\sigma_j^2</annotation></semantics></math>를
+둔 독립 정규–역감마 분석도 함께 계산한다. 예를 들어 sunflower−casein의
+별도분산 사후구간은 약 [−39.96, 50.98] g이다. 전체 사료 효과가 뚜렷해도
+이 두 사료의 우열이 뚜렷한 것은 아니다. 이 비교는 50,000개의 독립
+사후추출로 구했으며 MCMC가 아니다.</p>
+<h2 id="확장-사례-2.-두-요인과-상호작용-toothgrowth">확장 사례 2. 두
+요인과 상호작용: ToothGrowth</h2>
+<p><a
+href="https://www.stat.ethz.ch/R-manual/R-devel/library/datasets/html/ToothGrowth.html">ToothGrowth</a>는
+기니피그 60마리, 투여 형태 두 가지(OJ·VC), 용량 세 가지(0.5·1·2 mg/day),
+칸마다 10마리다. 반응은 치아 성장에 관련된 세포 길이다. 처음부터 용량
+반응이 직선이라고 가정하지 않고 범주 세 개로 비교한다.</p>
+<p>질문은 ’OJ와 VC의 차이가 모든 용량에서 같은가?’다. 단순 가법 모형의
+SSE=820.425, 상호작용을 허용한 모형의 SSE=712.106이다. 자유도 두 개를 더
+쓴 결과 F=4.10699, p=0.02186이다. 따라서 평균 효과 하나로 요약하는
+것보다 용량별 차이를 보여 줄 이유가 있다.</p>
+<table style="width:99%;">
+<colgroup>
+<col style="width: 22%" />
+<col style="width: 22%" />
+<col style="width: 16%" />
+<col style="width: 22%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;">용량</th>
+<th style="text-align: right;">OJ−VC</th>
+<th>개별 95% 신뢰구간</th>
+<th style="text-align: right;">세 대비 Holm p</th>
+<th>베이지안 95% 사후구간</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">5.25</td>
+<td>[1.994, 8.506]</td>
+<td style="text-align: right;">0.00418</td>
+<td>[2.409, 8.399]</td>
+</tr>
+<tr>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">5.93</td>
+<td>[2.674, 9.186]</td>
+<td style="text-align: right;">0.00177</td>
+<td>[2.536, 8.854]</td>
+</tr>
+<tr>
+<td style="text-align: right;">2.0</td>
+<td style="text-align: right;">−0.08</td>
+<td>[−3.336, 3.176]</td>
+<td style="text-align: right;">0.96089</td>
+<td>[−3.270, 3.049]</td>
+</tr>
+</tbody>
+</table>
+<p>상호작용 모형도 계수에 대해서는 선형이므로 같은 최소제곱 계산으로
+적합할 수 있다.</p>
+<p>상호작용이 있다고 해서 각 용량 효과를 한 번씩 검정하는 것과 상호작용
+검정이 같은 것은 아니다. ’한쪽에서 유의, 다른 쪽에서 비유의’만으로 두
+효과가 다르다고 판정하지 않는다. 차이의 차이를 직접 비교한다.</p>
+<p>불균형 설계에서는 어떤 항을 먼저 넣느냐에 따라 Type I 순차 제곱합이
+달라진다. 교육용으로 원자료의 OJ·저용량 첫 6행만 제외하면, 가법 모형에서
+OJ/VC 항의 SS가 먼저 넣을 때 357.5351, 용량 뒤에 넣을 때 110.7543으로
+달라진다. <strong>이는 실제 관측을 선택해 만든 불균형 시연이며 원 실험의
+별도 결과가 아니다.</strong></p>
+<p>Type II는 관련 상호작용을 제외한 다른 항에 대해 조정하고, Type III는
+다른 항을 포함한 상태의 가설을 검사한다. 번호가 커질수록 좋은 분석이
+되는 것이 아니다. 특히 상호작용·빈 칸·비대칭 표본 수가 있으면 기준 집단
+효과인지 균등 가중 주변 평균 효과인지 먼저 정하고 추정 가능한 대비를
+적어야 한다. 이 노트의 결론은 용량별 대비에 둔다.</p>
+<h2 id="확장-사례-3.-시작점이-다르면-ancova와-공통-기울기의-실패">확장
+사례 3. 시작점이 다르면: ANCOVA와 공통 기울기의 실패</h2>
+<p><a
+href="https://stat.ethz.ch/R-manual/R-devel/library/MASS/html/anorexia.html">anorexia</a>는
+72명의 치료 전후 체중과 세 치료군 자료다. 단위는 <strong>lb</strong>다.
+치료 후 체중을 비교할 때 치료 전 체중을 함께 고려하고 싶다. 변화량
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">Post</mtext><mo>−</mo><mtext mathvariant="normal">Pre</mtext></mrow><annotation encoding="application/x-tex">\text{Post}-\text{Pre}</annotation></semantics></math>만
+비교하면 회귀 표현상 기저 체중의 계수를 1로 고정하는 제약이 생기므로
+ANCOVA와 같은 분석이 아니다.</p>
+<p>먼저 치료군마다 같은 기울기를 둔다. 기저 체중만 있는 모형과 비교한
+치료군 전체 F=7.8681, p=0.000844다. 하지만 공통 기울기와 집단별 기울기를
+비교하면 F=5.4112, p=0.00667이다. 공통 기울기의 처리 효과 하나에서
+멈추면 중요한 구조를 놓친다.</p>
+<p>집단별 기울기를 허용하고 FT−Cont를 다시 계산한다.</p>
+<table>
+<colgroup>
+<col style="width: 23%" />
+<col style="width: 23%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;">기저 체중</th>
+<th style="text-align: right;">차이(lb)</th>
+<th>개별 95% 신뢰구간</th>
+<th>HC3 민감도 구간</th>
+<th>베이지안 95% 사후구간</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">80 lb</td>
+<td style="text-align: right;">6.241</td>
+<td>[1.585, 10.897]</td>
+<td>[−0.896, 13.378]</td>
+<td>[1.755, 10.647]</td>
+</tr>
+<tr>
+<td style="text-align: right;">90 lb</td>
+<td style="text-align: right;">16.675</td>
+<td>[9.512, 23.839]</td>
+<td>[10.586, 22.765]</td>
+<td>[9.542, 23.208]</td>
+</tr>
+</tbody>
+</table>
+<p>80 lb에서 HC3 구간은 0을 포함한다. 사후구간과 고전 구간이 비슷해도
+공통 정규오차 가정에 의존한다는 점이 남는다. HC3는 평균 모형·독립성·작은
+표본의 문제를 모두 고치는 도구가 아니다. 80·90 lb는 모든 군의 관측 범위
+안이지만 이 표만으로 개별 치료 배정 과정의 인과적 교환 가능성까지
+확인하지는 못한다. 여러 시작 체중을 결과 뒤에 골라 보고하면 선택과 동시
+추론도 별도로 다뤄야 한다.</p>
+<h2 id="확장-사례-4.-같은-사람을-여러-번-측정하면-반복측정">확장 사례 4.
+같은 사람을 여러 번 측정하면: 반복측정</h2>
+<p><a
+href="https://lme4.github.io/lme4/reference/sleepstudy.html">sleepstudy</a>는
+18명의 첫 10일 일평균 반응시간, 총 180행이다. 행 180개를 독립 사람
+180명처럼 처리하지 않는다. 현행 원자료 설명은 0–1일을 적응·훈련, 2일을
+기준일로 설명하므로 모든 날을 동일한 수면박탈 노출일로 해석하지
+않는다.</p>
+<p>사람별 평균과 날짜별 평균을 분리한 반복측정 ANOVA는 F=18.7027, 자유도
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>9</mn><mo>,</mo><mn>153</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(9,153)</annotation></semantics></math>다.
+통상의 p값은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9.00</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>21</mn></mrow></msup></mrow><annotation encoding="application/x-tex">9.00\times10^{-21}</annotation></semantics></math>이지만,
+이 기준에는 <strong>구형성</strong>, 즉 모든 날짜 쌍 차이의 분산이
+같다는 조건이 필요하다. 정규성이나 날짜별 분산이 같다는 조건과는
+다르다.</p>
+<p>추정 Greenhouse–Geisser
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϵ</mi><mo>=</mo><mn>0.36903</mn></mrow><annotation encoding="application/x-tex">\epsilon=0.36903</annotation></semantics></math>으로
+두 자유도를 줄이면
+p=<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5.46</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>9</mn></mrow></msup></mrow><annotation encoding="application/x-tex">5.46\times10^{-9}</annotation></semantics></math>다.
+보정은 시간별 변화가 있다는 큰 결론을 유지하면서도 원래 기준 분포에
+강하게 의존한 수치를 완화한다. 코드는 statsmodels의 기본 반복측정 F와
+직접 계산한 F를 대조하고, 그 함수가 제공하지 않는 GG 보정은 피험자
+공분산에서 별도 계산한다. 날짜별 결측이 있는 실제 자료에는 이 완전 균형
+공식을 그대로 쓰지 않는다.</p>
+<p>단일한 날짜9−날짜0 대비를 사람별로 먼저 만들면 18개의 독립 사람
+차이가 된다. 평균은 94.20 ms, t구간은 [65.63,122.76], 베이지안
+사후구간은 [63.95,121.87]이다. 단일 대비에는 다차원 구형성 가정이 필요
+없지만 차이의 분포·독립 사람·선택된 대비라는 조건은 남는다. 추세
+기울기·결측·개인별 변화 속도는 <a
+href="hierarchical-regression.html">혼합모형 노트</a>에서 다룬다. 랜덤
+절편 하나가 모든 시간 상관을 해결한다고 가정하지 않는다.</p>
+<h2 id="더-일반화할-때-무엇을-바꾸는가">더 일반화할 때 무엇을
+바꾸는가?</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>문제가 달라지는 지점</th>
+<th>확장</th>
+<th>새로 명시할 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>집단별 분산이 다르다</td>
+<td>Welch·GLS·이분산 모형</td>
+<td>평균별 오차 분산·가중치의 근거</td>
+</tr>
+<tr>
+<td>공변량과 상호작용이 있다</td>
+<td>ANCOVA·일반 선형가설</td>
+<td>평균 구조·기울기·관심 대비</td>
+</tr>
+<tr>
+<td>같은 사람·기관이 반복된다</td>
+<td>반복측정·혼합모형</td>
+<td>피험자 단위·공분산·결측 과정</td>
+</tr>
+<tr>
+<td>반응이 확률·횟수다</td>
+<td>GLM의 우도비·deviance 비교</td>
+<td>이항·Poisson 등의 분포와 과산포</td>
+</tr>
+<tr>
+<td>반응이 벡터다</td>
+<td>MANOVA</td>
+<td>반응 사이 공분산·검정할 평균 벡터</td>
+</tr>
+</tbody>
+</table>
+<p>MANOVA는 반응 하나의 오차 분포를 바꾸는 것과 다르다. 서로 관련된 여러
+연속 반응을 함께 분석하고 가설·오차의 제곱합 및 교차곱 행렬을 비교한다.
+여기서 MANOVA의 실자료 분석까지 수행했다고 주장하지 않는다. 이항·횟수
+확장은 본문 129장·129J장과 기존 실습으로 연결한다. 어느 확장도 검정
+출력만 보고 인과 효과를 선언하는 절차는 아니다.</p>
+<h2 id="베이지안-비교의-계산과-재현">베이지안 비교의 계산과 재현</h2>
+<p>모든 정규 실습은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mi>/</mi><mi>s</mi><mo>=</mo><mi>X</mi><mi>b</mi><mo>+</mo><mi>e</mi></mrow><annotation encoding="application/x-tex">y/s=Xb+e</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mrow><mi mathvariant="normal">Var</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>e</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">v=\operatorname{Var}(e)</annotation></semantics></math>에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>∼</mo><mi>I</mi><mi>G</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">v\sim IG(2,1)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>∣</mo><mi>v</mi><mo>∼</mo><mi>N</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>m</mi><mn>0</mn></msub><mo>,</mo><mn>4</mn><mi>v</mi><mi>I</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">b\mid v\sim N(m_0,4vI)</annotation></semantics></math>를
+기본으로 사용한다. 스케일과 사전 중심을 명시한다.</p>
+<table>
+<colgroup>
+<col style="width: 30%" />
+<col style="width: 40%" />
+<col style="width: 30%" />
+</colgroup>
+<thead>
+<tr>
+<th>사례</th>
+<th
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>m</mi><mn>0</mn></msub><annotation encoding="application/x-tex">m_0</annotation></semantics></math>와
+좌표</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PlantGrowth</td>
+<td style="text-align: right;">1</td>
+<td>집단별 평균 좌표에 모두 5</td>
+</tr>
+<tr>
+<td>chickwts</td>
+<td style="text-align: right;">60 g</td>
+<td>집단별 평균 좌표에 모두
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>250</mn><mi>/</mi><mn>60</mn></mrow><annotation encoding="application/x-tex">250/60</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>ToothGrowth</td>
+<td style="text-align: right;">5</td>
+<td>절편 4, 나머지 0; OJ·0.5 mg 기준 지시변수와 상호작용</td>
+</tr>
+<tr>
+<td>anorexia</td>
+<td style="text-align: right;">10 lb</td>
+<td>절편 8, 나머지 0; CBT 기준, 기저 체중은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mtext mathvariant="normal">Pre</mtext><mo>−</mo><mn>80</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>10</mn></mrow><annotation encoding="application/x-tex">(\text{Pre}-80)/10</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>sleepstudy 단일 대비</td>
+<td style="text-align: right;">100 ms</td>
+<td>차이 평균 좌표 0</td>
+</tr>
+</tbody>
+</table>
+<p>집단별 별도분산 분석은 각 집단에 같은 형태의 독립 사전분포를 둔다.
+공통분산과 별도분산은 다른 우도다. 모형 선택의 승자를 판정하는 Bayes
+factor를 계산한 것은 아니다. 사전 예측·민감도와 사후예측 점검을 더 깊게
+따라갈 주 사례는 <a href="normal-validation.html">정규오차 검증
+노트</a>다.</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="va">OPENBLAS_NUM_THREADS</span><span class="op">=</span>1 <span class="va">OMP_NUM_THREADS</span><span class="op">=</span>1 <span class="ex">python</span> examples/normal-anova.py <span class="at">--output</span> examples/results/normal-anova.json <span class="at">--figures</span> notes/figures</span></code></pre></div>
+<p>자료는 Rdatasets의 원 CSV를 읽고 SHA256을 확인한다. 원자료 설명은
+위의 R·MASS·lme4 공식 문서, 계산 규약은 <a
+href="https://www.statsmodels.org/stable/generated/statsmodels.stats.anova.anova_lm.html">statsmodels
+ANOVA</a>, <a
+href="https://www.statsmodels.org/stable/generated/statsmodels.stats.oneway.anova_oneway.html">Welch</a>,
+<a
+href="https://www.statsmodels.org/stable/generated/statsmodels.stats.anova.AnovaRM.html">반복측정
+구현의 지원 범위</a>를 참고한다. 교재로는 Rutherford의 <em>ANOVA and
+ANCOVA: A GLM Approach</em>와 기존 회귀·다층회귀 참고자료를 함께
+읽는다.</p>
+</body>
+</html>
