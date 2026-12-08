@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ko" xml:lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>제5편 미분과 적분으로 대상을 분석하다</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" data-external="1" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400..700&amp;family=Noto+Serif+KR:wght@400..700&amp;display=swap">
+  <style>
+    /* Adapt the Tufte CSS layout to Pandoc's flat book markup. */
+    html {
+      --book-serif: "Noto Serif KR", "Noto Serif CJK KR", serif;
+      --book-sans: "Noto Sans KR", "Noto Sans CJK KR", sans-serif;
+      --book-mono: Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      --reading-width: 42rem;
+      color: #111;
+      background: #fffff8;
+      color-scheme: light;
+      font-family: var(--book-serif);
+    }
+
+    body {
+      box-sizing: border-box;
+      max-width: 88rem;
+      padding: 3rem clamp(1.25rem, 10vw, 9rem) 5rem;
+      font-size: 1.0625rem;
+      line-height: 1.75;
+      word-break: keep-all;
+    }
+
+    body > :is(header, nav, p, ul, ol, dl, blockquote, pre, div.sourceCode, hr, h1, h2, h3, h4, h5, h6) {
+      max-width: var(--reading-width);
+    }
+
+    h1, h2, h3, h4, h5 {
+      font-family: var(--book-serif);
+    }
+
+    h6, table, figcaption {
+      font-family: var(--book-sans);
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      line-height: 1.35;
+    }
+
+    h1 {
+      font-weight: 400;
+      margin-top: 4rem;
+      margin-bottom: 1.5rem;
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      font-style: italic;
+      font-weight: 400;
+      margin-top: 2.1rem;
+      margin-bottom: 1.4rem;
+    }
+
+    h3 {
+      font-size: 1.7rem;
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1;
+      margin-top: 2rem;
+      margin-bottom: 1.4rem;
+    }
+
+    #title-block-header {
+      margin-bottom: 3.5rem;
+      text-align: left;
+    }
+
+    #title-block-header h1 {
+      margin: 0;
+      font-size: clamp(2.3rem, 5vw, 3.7rem);
+      font-weight: 400;
+      letter-spacing: -0.035em;
+    }
+
+    a:any-link {
+      color: inherit;
+      font-style: italic;
+      text-decoration-line: underline;
+      text-decoration-skip-ink: auto;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.18em;
+    }
+
+    a:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 0.15em;
+    }
+
+    body > hr {
+      width: min(100%, var(--reading-width));
+      margin: 1em 0;
+      border: 0;
+      border-top: 1px solid #ccc;
+    }
+
+    body > table {
+      max-width: 100%;
+      font-size: 0.9em;
+      line-height: 1.5;
+    }
+
+    body > figure {
+      max-width: var(--reading-width);
+      margin: 1.6rem 0;
+    }
+
+    figcaption {
+      margin-top: 0.6rem;
+      color: #555;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+
+    pre,
+    pre > code {
+      font-family: var(--book-mono);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      font-variant-ligatures: none;
+      tab-size: 4;
+    }
+
+    pre > code.sourceCode > span {
+      line-height: inherit;
+    }
+
+    @media screen {
+      div.sourceCode {
+        overflow: visible;
+      }
+
+      pre {
+        box-sizing: border-box;
+        max-width: 100%;
+        padding-inline: 0.75rem;
+        overflow-x: auto;
+        white-space: pre;
+        word-break: normal;
+        overflow-wrap: normal;
+      }
+
+      pre > code,
+      pre > code.sourceCode {
+        white-space: pre;
+        word-break: normal;
+        overflow-wrap: normal;
+      }
+    }
+
+    .fullwidth > figure {
+      max-width: 62rem;
+      margin: 1.6rem 0;
+    }
+
+    .fullwidth img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .margin-toggle {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+    }
+
+    .margin-toggle + label {
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 0.15em;
+    }
+
+    .margin-toggle:focus-visible + label {
+      outline: 2px solid currentColor;
+      outline-offset: 0.15em;
+    }
+
+    .sidenote-number,
+    .sidenote > sup {
+      font-size: 0.75em;
+      vertical-align: super;
+      line-height: 0;
+    }
+
+    .sidenote,
+    .marginnote {
+      display: none;
+      color: #555;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+
+    .margin-toggle:checked + label + :is(.sidenote, .marginnote) {
+      display: block;
+      margin: 0.5rem 0;
+    }
+
+    @media screen and (min-width: 68rem) {
+      p:has(> .margin-toggle) {
+        position: relative;
+      }
+
+      p > :is(.sidenote, .marginnote),
+      p > .margin-toggle:checked + label + :is(.sidenote, .marginnote) {
+        display: block;
+        position: absolute;
+        top: 0;
+        left: calc(100% + 1.75rem);
+        width: min(14rem, calc(80vw - 44rem));
+        margin: 0;
+      }
+
+      .margin-toggle,
+      .margin-toggle + label:not(.sidenote-number) {
+        display: none;
+      }
+
+      .margin-toggle + .sidenote-number {
+        cursor: auto;
+        text-decoration: none;
+      }
+    }
+
+    p:has(> math[display="block"]) {
+      overflow-x: auto;
+    }
+
+    @media screen and (min-width: 68rem) {
+      body > figure:has(> figcaption) {
+        display: grid;
+        grid-template-columns: minmax(0, var(--reading-width)) minmax(8rem, 14rem);
+        gap: 1.75rem;
+        max-width: 57.75rem;
+        align-items: start;
+      }
+
+      body > figure > figcaption {
+        margin-top: 0.2rem;
+      }
+    }
+
+    @media screen and (max-width: 48rem) {
+      body {
+        padding: 1.6rem 1.25rem 3rem;
+        font-size: 1rem;
+      }
+    }
+
+    @media print {
+      html {
+        background: #fff;
+      }
+
+      body {
+        max-width: none;
+        padding: 0;
+      }
+
+      body > :is(header, nav, p, ul, ol, dl, blockquote, pre, hr, figure, h1, h2, h3, h4, h5, h6) {
+        max-width: none;
+      }
+
+      .margin-toggle,
+      .margin-toggle + label {
+        display: none;
+      }
+
+      .sidenote,
+      .marginnote {
+        display: block;
+      }
+
+      body > figure,
+      .fullwidth > figure {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">제5편 미분과 적분으로 대상을 분석하다</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#제5편-미분과-적분으로-대상을-분석하다"
+id="toc-제5편-미분과-적분으로-대상을-분석하다">제5편 미분과 적분으로
+대상을 분석하다</a>
+<ul>
+<li><a href="#a장-최대-마진-분류-support-vector-machine"
+id="toc-a장-최대-마진-분류-support-vector-machine">74A장 최대 마진 분류
+(Support Vector Machine)</a></li>
+<li><a href="#b장-손실함수와-로지스틱-회귀-logistic-regression"
+id="toc-b장-손실함수와-로지스틱-회귀-logistic-regression">74B장
+손실함수와 로지스틱 회귀 (Logistic Regression)</a></li>
+<li><a href="#c장-가우시안-혼합과-em-gaussian-mixture-and-em"
+id="toc-c장-가우시안-혼합과-em-gaussian-mixture-and-em">74C장 가우시안
+혼합과 EM (Gaussian Mixture and EM)</a></li>
+<li><a
+href="#d장-커널-회귀와-가우시안-과정-kernel-regression-and-gaussian-process"
+id="toc-d장-커널-회귀와-가우시안-과정-kernel-regression-and-gaussian-process">74D장
+커널 회귀와 가우시안 과정 (Kernel Regression and Gaussian
+Process)</a></li>
+<li><a href="#e장-신경망과-역전파-neural-networks-and-backpropagation"
+id="toc-e장-신경망과-역전파-neural-networks-and-backpropagation">74E장
+신경망과 역전파 (Neural Networks and Backpropagation)</a></li>
+</ul></li>
+</ul>
+</nav>
+<p><a href="../volumes/03.html">이전 편</a> · <a
+href="../index.html">전체 목차</a> · <a href="../volumes/04.html">다음
+편</a></p>
+<h1 id="제5편-미분과-적분으로-대상을-분석하다">제5편 미분과 적분으로
+대상을 분석하다</h1>
+<p><strong>선택 응용 편.</strong> 미분으로 목적함수의 변화를 읽고,
+적분과 합으로 모형의 평균적인 오차를 정의한다. 제약의 경계에서 최적해를
+판정하고 숨은 집단과 관측하지 않은 값을 추정한다. 필요한 확률 표현은
+해당 장에서 정의하며 엄밀한 확률론은 후반에 다시 읽는다. 제3편을 생략한
+독자를 위해 필요한 선형대수도 짧게 복습한다. 이 편을 건너뛰고 <a
+href="04.html#xref-75">75장</a>으로 넘어가도 된다.</p>
+<p>참고: Gilbert Strang, <a
+href="https://math.mit.edu/~gs/learningfromdata/">Linear Algebra and
+Learning from Data (2019)</a>. 이 책의 행렬분해·고유값·최적화 관점을
+참고하되, 여기서는 앞에서 배운 도구로 각 문제를 직접 구성하는 순서를
+따른다.</p>
+<h3 id="a장-최대-마진-분류-support-vector-machine">74A장 최대 마진 분류
+(Support Vector Machine)</h3>
+<p><a id="xref-74a"></a></p>
+<p><strong>핵심 질문:</strong> 두 집단을 분리하는 초평면이 여러 개라면
+어느 것을 선택해야 하는가?</p>
+<h4 id="a.1-거리를-최대화하는-초평면">74A.1 거리를 최대화하는
+초평면</h4>
+<p>분류 경계
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>w</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>x</mi><mo>+</mo><mi>b</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">w^{\mathsf T}x+b=0</annotation></semantics></math>에서
+점의 부호 있는 거리는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msup><mi>w</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>x</mi><mo>+</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mo stretchy="false" form="postfix">∥</mo><mi>w</mi><mo stretchy="false" form="postfix">∥</mo></mrow><annotation encoding="application/x-tex">(w^{\mathsf T}x+b)/\|w\|</annotation></semantics></math>이다.
+분류에 사용되는 부호는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>,</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">w,b</annotation></semantics></math>를
+동시에 양수배해도 바뀌지 않는다. 가장 가까운 점의 부호 있는 점수의
+절댓값이 1이 되도록 정하면 두 마진 평면 사이의 거리는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mo stretchy="false" form="postfix">∥</mo><mi>w</mi><mo stretchy="false" form="postfix">∥</mo></mrow><annotation encoding="application/x-tex">2/\|w\|</annotation></semantics></math>이다.</p>
+<p>따라서 라벨
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>i</mi></msub><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">y_i\in\{-1,1\}</annotation></semantics></math>에
+대해</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mi mathvariant="normal">min</mi><mrow><mi>w</mi><mo>,</mo><mi>b</mi></mrow></munder><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><msup><mi>w</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>w</mi><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>y</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><msup><mi>w</mi><mi mathvariant="sans-serif">𝖳</mi></msup><msub><mi>x</mi><mi>i</mi></msub><mo>+</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\min_{w,b}\tfrac12 w^{\mathsf T}w,\qquad y_i(w^{\mathsf T}x_i+b)\ge1.</annotation></semantics></math></p>
+<p><a href="03.html#xref-66a">66A장</a>의 볼록 이차계획이다.</p>
+<h4 id="a.2-직접-풀기">74A.2 직접 풀기</h4>
+<p>음성 점
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,0),(0,2)</annotation></semantics></math>,
+양성 점
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2,0),(2,2)</annotation></semantics></math>라
+하자. 같은 높이 0의 두 점을 비교하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mi>w</mi><mn>1</mn></msub><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">2w_1\ge2</annotation></semantics></math>,
+즉
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mn>1</mn></msub><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">w_1\ge1</annotation></semantics></math>이다.
+그러므로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>w</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\|w\|^2\ge1</annotation></semantics></math>이며
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>b</mi><mo>=</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">w=(1,0),b=-1</annotation></semantics></math>은
+네 제약을 만족한다. 최적 경계는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x_1=1</annotation></semantics></math>,
+마진 폭은 2다. 네 점은 모두 마진에 닿는다. 점
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(4,1)</annotation></semantics></math>을
+양성으로 추가해도 최적 경계는 그대로다. 분류에 중요한 것은 전체 평균이
+아니라 가까운 경계의 관측이다.</p>
+<figure>
+<img src="../assets/data-analysis-svm.svg"
+alt="마진에 닿은 네 점과 최적 분류 경계. 멀리 떨어진 양성 점을 추가해도 경계가 변하지 않는다." />
+<figcaption aria-hidden="true">마진에 닿은 네 점과 최적 분류 경계. 멀리
+떨어진 양성 점을 추가해도 경계가 변하지 않는다.</figcaption>
+</figure>
+<h4 id="a.3-kkt와-그람-행렬">74A.3 KKT와 그람 행렬</h4>
+<p>제약의 승수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>α</mi><mi>i</mi></msub><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\alpha_i\ge0</annotation></semantics></math>를
+두면 라그랑지안의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>,</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">w,b</annotation></semantics></math>에
+대한 정지 조건은</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>α</mi><mi>i</mi></msub><msub><mi>y</mi><mi>i</mi></msub><msub><mi>x</mi><mi>i</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>α</mi><mi>i</mi></msub><msub><mi>y</mi><mi>i</mi></msub><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">w=\sum_i\alpha_i y_i x_i,\qquad \sum_i\alpha_i y_i=0.</annotation></semantics></math></p>
+<p>상보성은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>α</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">[</mo><msub><mi>y</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><msup><mi>w</mi><mi mathvariant="sans-serif">𝖳</mi></msup><msub><mi>x</mi><mi>i</mi></msub><mo>+</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\alpha_i[y_i(w^{\mathsf T}x_i+b)-1]=0</annotation></semantics></math>이다.
+마진 바깥의 점은 승수가 0이고 양의 승수를 가진 점만
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>의
+구성에 들어간다. 쌍대 문제는</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mi mathvariant="normal">max</mi><mi>α</mi></munder><mrow><mo stretchy="true" form="prefix">(</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>α</mi><mi>i</mi></msub><mo>−</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><munder><mo>∑</mo><mrow><mi>i</mi><mo>,</mo><mi>j</mi></mrow></munder><msub><mi>α</mi><mi>i</mi></msub><msub><mi>α</mi><mi>j</mi></msub><msub><mi>y</mi><mi>i</mi></msub><msub><mi>y</mi><mi>j</mi></msub><msubsup><mi>x</mi><mi>i</mi><mi mathvariant="sans-serif">𝖳</mi></msubsup><msub><mi>x</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\max_\alpha\left(\sum_i\alpha_i-\tfrac12\sum_{i,j}\alpha_i\alpha_j y_i y_j x_i^{\mathsf T}x_j\right)</annotation></semantics></math></p>
+<p>이며 위의 비음수·등식 제약이 붙는다. 예에서 높이 0인 음성과 양성에
+각각
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math>의
+승수를 주고 나머지를 0으로 두면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">w=(1,0)</annotation></semantics></math>,
+쌍대 목적값
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math>를
+얻어 원 문제와 같다. 이 값이 최적임을 확인하는 증명이다. 승수 표현이
+유일할 필요는 없다.</p>
+<h4 id="a.4-겹치는-집단과-커널">74A.4 겹치는 집단과 커널</h4>
+<p>분리가 불가능하면 여유변수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ξ</mi><mi>i</mi></msub><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\xi_i\ge0</annotation></semantics></math>를
+두고 제약을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><msup><mi>w</mi><mi mathvariant="sans-serif">𝖳</mi></msup><msub><mi>x</mi><mi>i</mi></msub><mo>+</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mn>1</mn><mo>−</mo><msub><mi>ξ</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">y_i(w^{\mathsf T}x_i+b)\ge1-\xi_i</annotation></semantics></math>로
+바꾸며 목적함수에
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>ξ</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">C\sum_i\xi_i</annotation></semantics></math>를
+추가한다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>는
+큰 마진과 훈련 위반의 비용 사이의 선택이다. 쌍대 문제에는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><msub><mi>α</mi><mi>i</mi></msub><mo>≤</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">0\le\alpha_i\le C</annotation></semantics></math>가
+생긴다.</p>
+<p>특징사상
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ϕ</mi><annotation encoding="application/x-tex">\phi</annotation></semantics></math>를
+사용하면 내적은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">⟨</mo><mi>ϕ</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>ϕ</mi><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">⟩</mo></mrow><annotation encoding="application/x-tex">K(x,z)=\langle\phi(x),\phi(z)\rangle</annotation></semantics></math>로
+바뀐다. 예를 들어
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><msub><mi>x</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><msub><mi>x</mi><mn>2</mn></msub><mo>,</mo><msub><mi>x</mi><mn>1</mn></msub><msub><mi>x</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\phi(x_1,x_2)=(x_1,x_2,x_1x_2)</annotation></semantics></math>에서
+마지막 좌표의 부호는 입력
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>±</mi><mn>1</mn><mo>,</mo><mi>±</mi><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(\pm1,\pm1)</annotation></semantics></math>에서
+두 성분의 부호가 같은 집단과 다른 집단을 나눈다. 원래 평면에서 직선으로
+분리할 수 없는 XOR 문제다. 커널 그람 행렬은 양의 준정부호여야 같은
+볼록성 논리가 유지된다. 학습에 사용하지 않은 자료로 분류 오차를 확인해야
+한다.</p>
+<p><a href="../examples/data-analysis.py">Python 공통 계산 실습</a></p>
+<h3 id="b장-손실함수와-로지스틱-회귀-logistic-regression">74B장
+손실함수와 로지스틱 회귀 (Logistic Regression)</h3>
+<p><a id="xref-74b"></a></p>
+<p><strong>핵심 질문:</strong> 분류 점수의 부호뿐 아니라 확률로 읽을 수
+있는 값을 출력하려면 어떤 손실을 최소화해야 하는가?</p>
+<h4 id="b.1-선형-점수를-0과-1-사이로-옮기기">74B.1 선형 점수를 0과 1
+사이로 옮기기</h4>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>t</mi></mrow></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\sigma(t)=1/(1+e^{-t})</annotation></semantics></math>를
+사용해
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>i</mi></msub><mo>=</mo><mi>σ</mi><mo stretchy="false" form="prefix">(</mo><msubsup><mi>x</mi><mi>i</mi><mi mathvariant="sans-serif">𝖳</mi></msubsup><mi>β</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p_i=\sigma(x_i^{\mathsf T}\beta)</annotation></semantics></math>로
+놓는다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>i</mi></msub><mo>=</mo><mn>0</mn><mo>,</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">y_i=0,1</annotation></semantics></math>일
+때 관측한 결과에 부여한 확률은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>p</mi><mi>i</mi><msub><mi>y</mi><mi>i</mi></msub></msubsup><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>p</mi><mi>i</mi></msub><msup><mo stretchy="false" form="postfix">)</mo><mrow><mn>1</mn><mo>−</mo><msub><mi>y</mi><mi>i</mi></msub></mrow></msup></mrow><annotation encoding="application/x-tex">p_i^{y_i}(1-p_i)^{1-y_i}</annotation></semantics></math>이다.
+독립 관측이라는 가정 아래 이를 곱하고 음의 로그를 취하면 손실이
+더해진다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo stretchy="false" form="prefix">(</mo><mi>β</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><mo stretchy="false" form="prefix">[</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow><msubsup><mi>x</mi><mi>i</mi><mi mathvariant="sans-serif">𝖳</mi></msubsup><mi>β</mi></mrow></msup><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mi>y</mi><mi>i</mi></msub><msubsup><mi>x</mi><mi>i</mi><mi mathvariant="sans-serif">𝖳</mi></msubsup><mi>β</mi><mo stretchy="false" form="postfix">]</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">L(\beta)=\sum_i[\log(1+e^{x_i^{\mathsf T}\beta})-y_i x_i^{\mathsf T}\beta].</annotation></semantics></math></p>
+<p>연쇄법칙으로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∇</mi><mi>L</mi><mo>=</mo><msup><mi>X</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>−</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\nabla L=X^{\mathsf T}(p-y)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>∇</mi><mn>2</mn></msup><mi>L</mi><mo>=</mo><msup><mi>X</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mrow><mi mathvariant="normal">diag</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>p</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>p</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mi>X</mi></mrow><annotation encoding="application/x-tex">\nabla^2L=X^{\mathsf T}\operatorname{diag}(p_i(1-p_i))X</annotation></semantics></math>를
+얻는다. 이 Hessian이 양의 준정부호인 이유는 제곱합이다.</p>
+<h4 id="b.2-한-번의-뉴턴-계산">74B.2 한 번의 뉴턴 계산</h4>
+<p>상수항 없이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">x=(-1,0,1)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">y=(0,1,1)</annotation></semantics></math>에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\beta=0</annotation></semantics></math>으로
+시작하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo>,</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo>,</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p=(1/2,1/2,1/2)</annotation></semantics></math>,
+기울기
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math>,
+Hessian
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math>이다.
+뉴턴 갱신은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\beta=2</annotation></semantics></math>다.
+손실은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mn>2</mn><mo>≈</mo><mn>2.0794</mn></mrow><annotation encoding="application/x-tex">3\log2\approx2.0794</annotation></semantics></math>에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow><mi>−</mi><mn>2</mn></mrow></msup><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mn>2</mn><mo>≈</mo><mn>0.9470</mn></mrow><annotation encoding="application/x-tex">2\log(1+e^{-2})+\log2\approx0.9470</annotation></semantics></math>으로
+감소한다. 이 예에서는 양 끝 점이 완전히 분리되어 계수가 유한한 최솟값에
+도달하지 않는다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><msup><mi>β</mi><mn>2</mn></msup><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\lambda\beta^2/2</annotation></semantics></math>를
+더하면 기울기에
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mi>β</mi></mrow><annotation encoding="application/x-tex">\lambda\beta</annotation></semantics></math>가
+붙어 유한한 해가 생긴다. 단순히 수치 알고리즘을 더 오래 돌리는 것이
+아니라 목적함수의 성질을 먼저 읽어야 한다.</p>
+<p><a href="../examples/data-analysis.py">Python 공통 계산 실습</a></p>
+<h3 id="c장-가우시안-혼합과-em-gaussian-mixture-and-em">74C장 가우시안
+혼합과 EM (Gaussian Mixture and EM)</h3>
+<p><a id="xref-74c"></a></p>
+<p><strong>핵심 질문:</strong> 관측값을 한 집단에 단정적으로 배정할 수
+없다면 어떻게 집단의 중심과 소속 정도를 함께 추정하는가?</p>
+<h4 id="c.1-가중-평균으로-중심을-다시-계산하기">74C.1 가중 평균으로
+중심을 다시 계산하기</h4>
+<p>집단
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>의
+비중
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>π</mi><mi>k</mi></msub><annotation encoding="application/x-tex">\pi_k</annotation></semantics></math>와
+정규밀도
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>;</mo><msub><mi>μ</mi><mi>k</mi></msub><mo>,</mo><msubsup><mi>s</mi><mi>k</mi><mn>2</mn></msubsup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\phi(x;\mu_k,s_k^2)</annotation></semantics></math>를
+두고 관측 밀도를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mo>∑</mo><mi>k</mi></msub><msub><mi>π</mi><mi>k</mi></msub><mi>ϕ</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>;</mo><msub><mi>μ</mi><mi>k</mi></msub><mo>,</mo><msubsup><mi>s</mi><mi>k</mi><mn>2</mn></msubsup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p(x)=\sum_k\pi_k\phi(x;\mu_k,s_k^2)</annotation></semantics></math>로
+정의한다. 정규밀도는 전체 적분이 1인 종 모양 함수다. 두 집단 모두 분산
+1, 비중 1/2, 평균 0과 2인 경우 관측
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">x=0,2</annotation></semantics></math>가
+첫 집단에 속할 책임도(responsibility)는 각각</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mn>11</mn></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow><mi>−</mi><mn>2</mn></mrow></msup></mrow></mfrac><mo>≈</mo><mn>0.8808</mn><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>r</mi><mn>21</mn></msub><mo>=</mo><mfrac><msup><mi>e</mi><mrow><mi>−</mi><mn>2</mn></mrow></msup><mrow><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow><mi>−</mi><mn>2</mn></mrow></msup></mrow></mfrac><mo>≈</mo><mn>0.1192</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">r_{11}=\frac{1}{1+e^{-2}}\approx0.8808,\qquad
+r_{21}=\frac{e^{-2}}{1+e^{-2}}\approx0.1192.</annotation></semantics></math></p>
+<p>둘째 집단 책임도는 각각 1에서 이 값을 뺀 것이다. 숨은 집단을 확률적인
+가중치로 바꾸는 것이 E단계다.</p>
+<h4 id="c.2-미분으로-갱신식을-얻기">74C.2 미분으로 갱신식을 얻기</h4>
+<p>분산과 비중을 고정하면 평균에 대한 가중 음의 로그우도의 변수 부분은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>r</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><msub><mi>μ</mi><mi>k</mi></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><msubsup><mi>s</mi><mi>k</mi><mn>2</mn></msubsup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\sum_i r_{ik}(x_i-\mu_k)^2/(2s_k^2)</annotation></semantics></math>이다.
+미분하여 0으로 두면 새 평균은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>r</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><msub><mi>x</mi><mi>i</mi></msub><mi>/</mi><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>r</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\sum_i r_{ik}x_i/\sum_i r_{ik}</annotation></semantics></math>이다.
+앞 예에서 첫 평균은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.2384</mn><annotation encoding="application/x-tex">0.2384</annotation></semantics></math>,
+둘째 평균은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1.7616</mn><annotation encoding="application/x-tex">1.7616</annotation></semantics></math>으로
+옮겨진다. 비중도 갱신한다면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>π</mi><mi>k</mi></msub><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>r</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><mi>/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">\pi_k=\sum_i r_{ik}/n</annotation></semantics></math>이며
+분산은 새 평균 주변의 가중 제곱거리로 갱신한다. 이 과정이 M단계다.</p>
+<p>EM(expectation-maximization)은 현재 책임도를 이용한 보조함수를 개선해
+관측 로그우도를 감소시키지 않는다. 이는 로그의 오목성에서 얻는 하한을
+현재 모형에 맞춘 뒤 최대화한 결과다. 전역 최적해가 보장되지는 않는다.
+분산을 자유롭게 두면 한 점에 분포가 붕괴하면서 밀도가 무한히 커지는
+문제도 있어 분산 하한이나 정규화가 필요하다. 확률적 해석과 우도는 후반의
+확률·통계 편에서 다시 다룬다.</p>
+<p><a href="../examples/data-analysis.py">Python 공통 계산 실습</a></p>
+<h3
+id="d장-커널-회귀와-가우시안-과정-kernel-regression-and-gaussian-process">74D장
+커널 회귀와 가우시안 과정 (Kernel Regression and Gaussian Process)</h3>
+<p><a id="xref-74d"></a></p>
+<p><strong>핵심 질문:</strong> 여러 입력에서 얻은 관측을 바탕으로 아직
+관측하지 않은 위치의 값을 추정하고 그 불확실성도 표시할 수 있는가?</p>
+<h4 id="d.1-관측점-사이의-관계를-행렬로-두기">74D.1 관측점 사이의 관계를
+행렬로 두기</h4>
+<p>특징벡터의 내적을 커널
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">k(x,z)</annotation></semantics></math>로
+쓰면 관측점의 그람 행렬
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>를
+만들 수 있다. Ridge 회귀를 특징공간에서 하되 해를 관측 특징벡터의
+선형결합으로 쓰면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>K</mi><mo>+</mo><mi>λ</mi><mi>I</mi><mo stretchy="false" form="postfix">)</mo><mi>α</mi><mo>=</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">(K+\lambda I)\alpha=y</annotation></semantics></math>,
+새 점의 예측은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>k</mi><mo>*</mo><mi mathvariant="sans-serif">𝖳</mi></msubsup><mi>α</mi></mrow><annotation encoding="application/x-tex">k_*^{\mathsf T}\alpha</annotation></semantics></math>다.
+특징공간의 차원이 커도 관측 개수 크기의 선형계를 푼다.</p>
+<p>예를 들어
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn><mi>/</mi><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn><mi>/</mi><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">K=\begin{bmatrix}1&amp;1/2\\1/2&amp;1\end{bmatrix}</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">y=(1,2)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\lambda=1/2</annotation></semantics></math>를
+놓으면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mi>/</mi><mn>4</mn><mo>,</mo><mn>5</mn><mi>/</mi><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\alpha=(1/4,5/4)</annotation></semantics></math>이다.
+새 점의 내적 벡터를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>k</mi><mo>*</mo></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo>,</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">k_*=(1/2,1/2)</annotation></semantics></math>로
+두면 예측은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">3/4</annotation></semantics></math>이다.</p>
+<h4 id="d.2-확률적-해석과-조건부-공분산">74D.2 확률적 해석과 조건부
+공분산</h4>
+<p>평균 0인 가우시안 과정은 임의의 유한 관측점에서 함수값의 벡터가 공동
+정규분포를 따르며 공분산이 커널로 주어진다는 모형이다. 독립 정규
+관측오차의 분산이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>일
+때 새 점의 조건부 평균은 위의 커널 회귀 예측과 같다. 새 잠재 함수값의
+분산은</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mo>*</mo></msub><mo>,</mo><msub><mi>x</mi><mo>*</mo></msub><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msubsup><mi>k</mi><mo>*</mo><mi mathvariant="sans-serif">𝖳</mi></msubsup><mo stretchy="false" form="prefix">(</mo><mi>K</mi><mo>+</mo><mi>λ</mi><mi>I</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>1</mn></mrow></msup><msub><mi>k</mi><mo>*</mo></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">k(x_*,x_*)-k_*^{\mathsf T}(K+\lambda I)^{-1}k_*.</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mo>*</mo></msub><mo>,</mo><msub><mi>x</mi><mo>*</mo></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k(x_*,x_*)=1</annotation></semantics></math>이라고
+하면 위 예에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>K</mi><mo>+</mo><mi>λ</mi><mi>I</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>1</mn></mrow></msup><msub><mi>k</mi><mo>*</mo></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mi>/</mi><mn>4</mn><mo>,</mo><mn>1</mn><mi>/</mi><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(K+\lambda I)^{-1}k_*=(1/4,1/4)</annotation></semantics></math>이므로
+분산은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">3/4</annotation></semantics></math>이다.
+관측과 관련 있는 방향의 불확실성을 제거한 결과다. 이 공식의 엄밀한
+확률적 유도는 후반의 공동 정규분포를 읽은 뒤 이해할 수 있다. 지금은 블록
+공분산의 Schur 보완이라는 선형대수 구조에 주목한다. 커널 선택과 오차
+분산에 따라 불확실성도 달라지며 그 수치가 실제 오차를 자동 보장하지는
+않는다.</p>
+<p><a href="../examples/data-analysis.py">Python 공통 계산 실습</a></p>
+<h3 id="e장-신경망과-역전파-neural-networks-and-backpropagation">74E장
+신경망과 역전파 (Neural Networks and Backpropagation)</h3>
+<p><a id="xref-74e"></a></p>
+<p><strong>핵심 질문:</strong> 여러 선형사상과 비선형 함수가 합성되어
+있을 때 앞쪽 계수를 어떻게 바꿔야 오차가 줄어드는지 알아낼 수
+있는가?</p>
+<h4 id="e.1-합성사상과-수반으로-오차-읽기">74E.1 합성사상과 수반으로
+오차 읽기</h4>
+<p>입력
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">x=(1,2)</annotation></semantics></math>,
+첫 행렬
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">W=\begin{bmatrix}1&amp;0\\0&amp;1\end{bmatrix}</annotation></semantics></math>,
+활성화 함수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>i</mi></msub><mo>=</mo><msubsup><mi>z</mi><mi>i</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">h_i=z_i^2</annotation></semantics></math>와
+출력행
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">v=(2,1)</annotation></semantics></math>을
+두자.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mi>W</mi><mi>x</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">z=Wx=(1,2)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">h=(1,4)</annotation></semantics></math>,
+출력
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>y</mi><mo accent="true">̂</mo></mover><mo>=</mo><mi>v</mi><mi>h</mi><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">\hat y=vh=6</annotation></semantics></math>이다.
+목표
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">y=5</annotation></semantics></math>에
+대한 손실은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mover><mi>y</mi><mo accent="true">̂</mo></mover><mo>−</mo><mi>y</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mi>/</mi><mn>2</mn><mo>=</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">(\hat y-y)^2/2=1/2</annotation></semantics></math>이다.</p>
+<p><a href="03.html#xref-62">62장</a>의 연쇄법칙과 <a
+href="02.html#xref-40">40장</a>의 수반을 사용한다. 출력에서 시작한
+미분은 1,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>에서의
+미분은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>v</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mi mathvariant="sans-serif">𝖳</mi></msup></mrow><annotation encoding="application/x-tex">v^{\mathsf T}=(2,1)^{\mathsf T}</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>에서의
+미분은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">diag</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mi mathvariant="sans-serif">𝖳</mi></msup><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mo>,</mo><mn>4</mn><msup><mo stretchy="false" form="postfix">)</mo><mi mathvariant="sans-serif">𝖳</mi></msup></mrow><annotation encoding="application/x-tex">\operatorname{diag}(2,4)(2,1)^{\mathsf T}=(4,4)^{\mathsf T}</annotation></semantics></math>이다.
+따라서</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>∇</mi><mi>W</mi></msub><mi>L</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>8</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>8</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>∇</mi><mi>v</mi></msub><mi>L</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\nabla_W L=\begin{bmatrix}4\\4\end{bmatrix}\begin{bmatrix}1&amp;2\end{bmatrix}
+=\begin{bmatrix}4&amp;8\\4&amp;8\end{bmatrix},\qquad
+\nabla_v L=(1,4).</annotation></semantics></math></p>
+<p>학습률 0.01로 같이 한 번 갱신하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>W</mi><mo>′</mo></msup><mo>=</mo><mi>W</mi><mo>−</mo><mn>0.01</mn><msub><mi>∇</mi><mi>W</mi></msub><mi>L</mi></mrow><annotation encoding="application/x-tex">W&#39;=W-0.01\nabla_W L</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>v</mi><mo>′</mo></msup><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1.99</mn><mo>,</mo><mn>0.96</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">v&#39;=(1.99,0.96)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>z</mi><mo>′</mo></msup><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>0.8</mn><mo>,</mo><mn>1.8</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">z&#39;=(0.8,1.8)</annotation></semantics></math>이며
+새 출력은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.99</mn><mo stretchy="false" form="prefix">(</mo><mn>0.64</mn><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>0.96</mn><mo stretchy="false" form="prefix">(</mo><mn>3.24</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>4.384</mn></mrow><annotation encoding="application/x-tex">1.99(0.64)+0.96(3.24)=4.384</annotation></semantics></math>이다.
+새 손실
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.189728</mn><annotation encoding="application/x-tex">0.189728</annotation></semantics></math>은
+처음보다 작다. 큰 보폭에서는 오히려 손실이 증가할 수 있다.</p>
+<h4 id="e.2-학습과-검증">74E.2 학습과 검증</h4>
+<p>여러 관측에서는 각 손실을 평균한다. 관측의 분포에 밀도
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p(x,y)</annotation></semantics></math>가
+있다면 모집단 손실은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo stretchy="false" form="prefix">(</mo><mi>θ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo>∫</mo><mi>L</mi><mo stretchy="false" form="prefix">(</mo><mi>θ</mi><mo>;</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">R(\theta)=\int L(\theta;x,y)p(x,y)\,dx\,dy</annotation></semantics></math>이다.
+미지의 밀도 대신 관측 손실의 평균을 사용한다는 것이 경험적 위험 최소화의
+출발점이다. 관측을 무작위로 뽑아 평균 기울기를 근사하는 방법은 확률적
+경사하강법이다. 연산의 합성은 비선형이지만 각 지점에서의 미분은
+선형사상이며 그 수반이 오차 정보를 거꾸로 전달한다. 이는 역행렬을
+적용하는 것이 아니다. <a href="../notes/two-layer-adjoint.html">두 층
+신경망 실습 부록</a>에서 더 큰 행렬의 계산을 확인한다.</p>
+<p><strong>마무리:</strong> 수학적 목적함수의 감소는 관측하지 않은
+자료에서의 성능 향상과 같은 말이 아니다. 모형 선택의 기준과 확률적
+판단은 후반에서 다시 만난다. 이 편을 읽지 않아도 <a
+href="04.html#xref-75">75장</a>부터 이어지는 변화율의 전개를 읽을 수
+있다.</p>
+<p><a href="../examples/data-analysis.py">Python 공통 계산 실습</a></p>
+<p><a href="../volumes/03.html">이전 편</a> · <a
+href="../index.html">전체 목차</a> · <a href="../volumes/04.html">다음
+편</a></p>
+<div id="feedback-05" class="volume-feedback">
+<p><a
+href="mailto:addition.and.multiplication@gmail.com?subject=%E3%80%8A%EB%8D%94%ED%95%98%EA%B8%B0%EC%99%80%20%EA%B3%B1%ED%95%98%EA%B8%B0%E3%80%8B%20%EC%A0%9C5%ED%8E%B8%EC%97%90%20%EB%8C%80%ED%95%9C%20%EC%9D%98%EA%B2%AC">이
+편에 의견 보내기</a></p>
+</div>
+</body>
+</html>
