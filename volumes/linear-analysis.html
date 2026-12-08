@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ko" xml:lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>제3편 선형대수로 대상을 분석하다</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" data-external="1" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400..700&amp;family=Noto+Serif+KR:wght@400..700&amp;display=swap">
+  <style>
+    /* Adapt the Tufte CSS layout to Pandoc's flat book markup. */
+    html {
+      --book-serif: "Noto Serif KR", "Noto Serif CJK KR", serif;
+      --book-sans: "Noto Sans KR", "Noto Sans CJK KR", sans-serif;
+      --book-mono: Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      --reading-width: 42rem;
+      color: #111;
+      background: #fffff8;
+      color-scheme: light;
+      font-family: var(--book-serif);
+    }
+
+    body {
+      box-sizing: border-box;
+      max-width: 88rem;
+      padding: 3rem clamp(1.25rem, 10vw, 9rem) 5rem;
+      font-size: 1.0625rem;
+      line-height: 1.75;
+      word-break: keep-all;
+    }
+
+    body > :is(header, nav, p, ul, ol, dl, blockquote, pre, div.sourceCode, hr, h1, h2, h3, h4, h5, h6) {
+      max-width: var(--reading-width);
+    }
+
+    h1, h2, h3, h4, h5 {
+      font-family: var(--book-serif);
+    }
+
+    h6, table, figcaption {
+      font-family: var(--book-sans);
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      line-height: 1.35;
+    }
+
+    h1 {
+      font-weight: 400;
+      margin-top: 4rem;
+      margin-bottom: 1.5rem;
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      font-style: italic;
+      font-weight: 400;
+      margin-top: 2.1rem;
+      margin-bottom: 1.4rem;
+    }
+
+    h3 {
+      font-size: 1.7rem;
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1;
+      margin-top: 2rem;
+      margin-bottom: 1.4rem;
+    }
+
+    #title-block-header {
+      margin-bottom: 3.5rem;
+      text-align: left;
+    }
+
+    #title-block-header h1 {
+      margin: 0;
+      font-size: clamp(2.3rem, 5vw, 3.7rem);
+      font-weight: 400;
+      letter-spacing: -0.035em;
+    }
+
+    a:any-link {
+      color: inherit;
+      font-style: italic;
+      text-decoration-line: underline;
+      text-decoration-skip-ink: auto;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.18em;
+    }
+
+    a:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 0.15em;
+    }
+
+    body > hr {
+      width: min(100%, var(--reading-width));
+      margin: 1em 0;
+      border: 0;
+      border-top: 1px solid #ccc;
+    }
+
+    body > table {
+      max-width: 100%;
+      font-size: 0.9em;
+      line-height: 1.5;
+    }
+
+    body > figure {
+      max-width: var(--reading-width);
+      margin: 1.6rem 0;
+    }
+
+    figcaption {
+      margin-top: 0.6rem;
+      color: #555;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+
+    pre,
+    pre > code {
+      font-family: var(--book-mono);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      font-variant-ligatures: none;
+      tab-size: 4;
+    }
+
+    pre > code.sourceCode > span {
+      line-height: inherit;
+    }
+
+    @media screen {
+      div.sourceCode {
+        overflow: visible;
+      }
+
+      pre {
+        box-sizing: border-box;
+        max-width: 100%;
+        padding-inline: 0.75rem;
+        overflow-x: auto;
+        white-space: pre;
+        word-break: normal;
+        overflow-wrap: normal;
+      }
+
+      pre > code,
+      pre > code.sourceCode {
+        white-space: pre;
+        word-break: normal;
+        overflow-wrap: normal;
+      }
+    }
+
+    .fullwidth > figure {
+      max-width: 62rem;
+      margin: 1.6rem 0;
+    }
+
+    .fullwidth img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .margin-toggle {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+    }
+
+    .margin-toggle + label {
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 0.15em;
+    }
+
+    .margin-toggle:focus-visible + label {
+      outline: 2px solid currentColor;
+      outline-offset: 0.15em;
+    }
+
+    .sidenote-number,
+    .sidenote > sup {
+      font-size: 0.75em;
+      vertical-align: super;
+      line-height: 0;
+    }
+
+    .sidenote,
+    .marginnote {
+      display: none;
+      color: #555;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+
+    .margin-toggle:checked + label + :is(.sidenote, .marginnote) {
+      display: block;
+      margin: 0.5rem 0;
+    }
+
+    @media screen and (min-width: 68rem) {
+      p:has(> .margin-toggle) {
+        position: relative;
+      }
+
+      p > :is(.sidenote, .marginnote),
+      p > .margin-toggle:checked + label + :is(.sidenote, .marginnote) {
+        display: block;
+        position: absolute;
+        top: 0;
+        left: calc(100% + 1.75rem);
+        width: min(14rem, calc(80vw - 44rem));
+        margin: 0;
+      }
+
+      .margin-toggle,
+      .margin-toggle + label:not(.sidenote-number) {
+        display: none;
+      }
+
+      .margin-toggle + .sidenote-number {
+        cursor: auto;
+        text-decoration: none;
+      }
+    }
+
+    p:has(> math[display="block"]) {
+      overflow-x: auto;
+    }
+
+    @media screen and (min-width: 68rem) {
+      body > figure:has(> figcaption) {
+        display: grid;
+        grid-template-columns: minmax(0, var(--reading-width)) minmax(8rem, 14rem);
+        gap: 1.75rem;
+        max-width: 57.75rem;
+        align-items: start;
+      }
+
+      body > figure > figcaption {
+        margin-top: 0.2rem;
+      }
+    }
+
+    @media screen and (max-width: 48rem) {
+      body {
+        padding: 1.6rem 1.25rem 3rem;
+        font-size: 1rem;
+      }
+    }
+
+    @media print {
+      html {
+        background: #fff;
+      }
+
+      body {
+        max-width: none;
+        padding: 0;
+      }
+
+      body > :is(header, nav, p, ul, ol, dl, blockquote, pre, hr, figure, h1, h2, h3, h4, h5, h6) {
+        max-width: none;
+      }
+
+      .margin-toggle,
+      .margin-toggle + label {
+        display: none;
+      }
+
+      .sidenote,
+      .marginnote {
+        display: block;
+      }
+
+      body > figure,
+      .fullwidth > figure {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">제3편 선형대수로 대상을 분석하다</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#제3편-선형대수로-대상을-분석하다"
+id="toc-제3편-선형대수로-대상을-분석하다">제3편 선형대수로 대상을
+분석하다</a>
+<ul>
+<li><a href="#c장-데이터-행렬과-최소제곱-data-matrix-and-least-squares"
+id="toc-c장-데이터-행렬과-최소제곱-data-matrix-and-least-squares">43C장
+데이터 행렬과 최소제곱 (Data Matrix and Least Squares)</a></li>
+<li><a href="#d장-주성분과-저랭크-근사-pca-and-low-rank-approximation"
+id="toc-d장-주성분과-저랭크-근사-pca-and-low-rank-approximation">43D장
+주성분과 저랭크 근사 (PCA and Low-Rank Approximation)</a></li>
+<li><a href="#e장-선형판별과-정준상관-lda-and-cca"
+id="toc-e장-선형판별과-정준상관-lda-and-cca">43E장 선형판별과 정준상관
+(LDA and CCA)</a></li>
+<li><a href="#f장-거리와-군집화-k-means-clustering"
+id="toc-f장-거리와-군집화-k-means-clustering">43F장 거리와 군집화
+(K-means Clustering)</a></li>
+<li><a href="#g장-그래프와-스펙트럼-군집화-spectral-clustering"
+id="toc-g장-그래프와-스펙트럼-군집화-spectral-clustering">43G장 그래프와
+스펙트럼 군집화 (Spectral Clustering)</a></li>
+<li><a href="#h장-행렬-완성과-비음수-분해-matrix-completion-and-nmf"
+id="toc-h장-행렬-완성과-비음수-분해-matrix-completion-and-nmf">43H장
+행렬 완성과 비음수 분해 (Matrix Completion and NMF)</a></li>
+</ul></li>
+</ul>
+</nav>
+<p><a href="../volumes/02.html">이전 편</a> · <a
+href="../index.html">전체 목차</a> · <a href="../volumes/03.html">다음
+편</a></p>
+<h1 id="제3편-선형대수로-대상을-분석하다">제3편 선형대수로 대상을
+분석하다</h1>
+<p><strong>선택 응용 편.</strong> 선형대수에서 만든 도구를 실제 데이터에
+사용한다. 행은 관측, 열은 측정 항목으로 놓고, 어떤 방향을 읽을지, 어떤
+벡터를 가까운 것으로 볼지, 어떤 구조를 남길지 정한다. 미분 없이 제곱합의
+항등식, 직교사영, 고유값과 SVD를 사용한다. 이 편을 읽지 않고 <a
+href="03.html#xref-44">44장</a>으로 넘어가도 된다.</p>
+<p>참고: Gilbert Strang, <a
+href="https://math.mit.edu/~gs/learningfromdata/">Linear Algebra and
+Learning from Data (2019)</a>. 이 책의 행렬분해·고유값·최적화 관점을
+참고하되, 여기서는 앞에서 배운 도구로 각 문제를 직접 구성하는 순서를
+따른다.</p>
+<p>Strang의 I.9–I.10(주성분, Rayleigh 몫과 일반화 고유값),
+I.12(행렬분해), III.5(행렬 완성), IV.6(그래프 라플라시안)을 <a
+href="https://math.mit.edu/~gs/learningfromdata/dsla_toc.pdf">원서
+목차</a>에서 찾아 함께 읽을 수 있다.</p>
+<h3 id="c장-데이터-행렬과-최소제곱-data-matrix-and-least-squares">43C장
+데이터 행렬과 최소제곱 (Data Matrix and Least Squares)</h3>
+<p><a id="xref-43c"></a></p>
+<p><strong>핵심 질문:</strong> 관측벡터를 설명하는 가장 단순한 선형
+모형은 어떻게 고르는가?</p>
+<h4 id="c.1-관측을-행렬로-쌓기">43C.1 관측을 행렬로 쌓기</h4>
+<p>세 번 관측한 입력이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">x=(0,1,2)</annotation></semantics></math>이고
+출력이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>5</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">y=(1,2,5)</annotation></semantics></math>라
+하자. 상수항과 기울기를 구하는 일은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>β</mi><mo>=</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">A\beta=y</annotation></semantics></math>의
+근사해를 구하는 일로 바뀐다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><mi>y</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>5</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">A=\begin{bmatrix}1&amp;0\\1&amp;1\\1&amp;2\end{bmatrix},\quad
+y=\begin{bmatrix}1\\2\\5\end{bmatrix}.</annotation></semantics></math></p>
+<p>세 점을 모두 지나는 직선은 없다. <a href="02.html#xref-43">43장</a>의
+직교사영을 사용해
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>의
+열공간에 사영한다. 잔차가 두 열에 수직이어야 하므로</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>A</mi><mi>β</mi><mo>=</mo><msup><mi>A</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>y</mi><mo>,</mo><mspace width="2.0em"></mspace><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>5</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mi>β</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>8</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>12</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">A^{\mathsf T}A\beta=A^{\mathsf T}y,\qquad
+\begin{bmatrix}3&amp;3\\3&amp;5\end{bmatrix}\beta
+=\begin{bmatrix}8\\12\end{bmatrix}.</annotation></semantics></math></p>
+<p>해는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>/</mi><mn>3</mn><mo>,</mo><mn>2</mn><msup><mo stretchy="false" form="postfix">)</mo><mi mathvariant="sans-serif">𝖳</mi></msup></mrow><annotation encoding="application/x-tex">\beta=(2/3,2)^{\mathsf T}</annotation></semantics></math>,
+예측은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>/</mi><mn>3</mn><mo>,</mo><mn>8</mn><mi>/</mi><mn>3</mn><mo>,</mo><mn>14</mn><mi>/</mi><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2/3,8/3,14/3)</annotation></semantics></math>,
+잔차는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mi>/</mi><mn>3</mn><mo>,</mo><mi>−</mi><mn>2</mn><mi>/</mi><mn>3</mn><mo>,</mo><mn>1</mn><mi>/</mi><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1/3,-2/3,1/3)</annotation></semantics></math>이다.
+잔차의 제곱합은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">2/3</annotation></semantics></math>이다.
+다른 계수로 바꾸면 두 직교하는 오차의 제곱 길이가 더해지므로 더 작아질
+수 없다.</p>
+<h4 id="c.2-정규화와-새-관측">43C.2 정규화와 새 관측</h4>
+<p>측정 항목이 거의 같은 열이면 계수가 큰 폭으로 바뀔 수 있다. Ridge
+회귀는 잔차뿐 아니라 계수의 길이를 부담으로 계산한다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\lambda&gt;0</annotation></semantics></math>에서
+세로로 쌓은 행렬
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>A</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><msqrt><mi>λ</mi></msqrt><mi>I</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">\begin{bmatrix}A\\\sqrt\lambda I\end{bmatrix}</annotation></semantics></math>에
+같은 사영을 적용하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msup><mi>A</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>A</mi><mo>+</mo><mi>λ</mi><mi>I</mi><mo stretchy="false" form="postfix">)</mo><mi>β</mi><mo>=</mo><msup><mi>A</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>y</mi></mrow><annotation encoding="application/x-tex">(A^{\mathsf T}A+\lambda I)\beta=A^{\mathsf T}y</annotation></semantics></math>가
+된다. 계수의 크기를 제한하는 대가로 훈련 오차는 커질 수 있다. 실제
+계산은 정규방정식의 역행렬보다 QR 또는 SVD가 안정적이다. 상수항은 필요에
+따라 벌점에서 제외한다.</p>
+<p>새 입력
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">x=3</annotation></semantics></math>의
+예측은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">20/3</annotation></semantics></math>이다.
+예측의 정확함은 새 관측에서 따로 확인해야 한다. 선형 모형의 사영 성질은
+훈련 오차의 최솟값만 보장한다. <a href="../notes/regression.html">회귀
+부록</a>은 실제 자료의 분석으로 이어진다.</p>
+<p><a href="../examples/data-analysis.py">Python 공통 계산 실습</a></p>
+<h3 id="d장-주성분과-저랭크-근사-pca-and-low-rank-approximation">43D장
+주성분과 저랭크 근사 (PCA and Low-Rank Approximation)</h3>
+<p><a id="xref-43d"></a></p>
+<p><strong>핵심 질문:</strong> 두 측정값을 하나로 줄일 때 어느 방향을
+남겨야 하는가?</p>
+<h4 id="d.1-사영을-고유값-문제로-바꾸기">43D.1 사영을 고유값 문제로
+바꾸기</h4>
+<p>평균을 뺀 관측이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>2</mn><mo>,</mo><mi>−</mi><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo>,</mo><mi>−</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2,1),(-2,-1),(1,2),(-1,-2)</annotation></semantics></math>이면
+데이터 행렬
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>의
+그람 행렬은</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>X</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>X</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>10</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>8</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>8</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>10</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">X^{\mathsf T}X=\begin{bmatrix}10&amp;8\\8&amp;10\end{bmatrix}.</annotation></semantics></math></p>
+<p>단위벡터
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>에
+사영한 좌표는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mi>u</mi></mrow><annotation encoding="application/x-tex">Xu</annotation></semantics></math>,
+그 제곱 길이는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>u</mi><mi mathvariant="sans-serif">𝖳</mi></msup><msup><mi>X</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>X</mi><mi>u</mi></mrow><annotation encoding="application/x-tex">u^{\mathsf T}X^{\mathsf T}Xu</annotation></semantics></math>다.
+고유기저에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mi>a</mi><msub><mi>v</mi><mn>1</mn></msub><mo>+</mo><mi>b</mi><msub><mi>v</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">u=a v_1+b v_2</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">a^2+b^2=1</annotation></semantics></math>로
+쓰면 길이는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>18</mn><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><msup><mi>b</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">18a^2+2b^2</annotation></semantics></math>이다.
+최대 18은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mn>1</mn></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><msqrt><mn>2</mn></msqrt></mrow><annotation encoding="application/x-tex">v_1=(1,1)/\sqrt2</annotation></semantics></math>에서
+얻는다. 전체 제곱 길이 20 중 90%를 남긴다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2,1)</annotation></semantics></math>의
+사영 복원은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1.5</mn><mo>,</mo><mn>1.5</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1.5,1.5)</annotation></semantics></math>이고
+잃은 제곱 길이는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.5</mn><annotation encoding="application/x-tex">0.5</annotation></semantics></math>이다.
+네 관측의 잔차 제곱합은 2다.</p>
+<figure>
+<img src="../assets/data-analysis-pca.svg"
+alt="네 관측벡터와 첫 주성분 방향에 대한 직교사영. 점선의 제곱 길이 합이 버린 정보다." />
+<figcaption aria-hidden="true">네 관측벡터와 첫 주성분 방향에 대한
+직교사영. 점선의 제곱 길이 합이 버린 정보다.</figcaption>
+</figure>
+<h4 id="d.2-svd와-복원">43D.2 SVD와 복원</h4>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mi>U</mi><mi mathvariant="normal">Σ</mi><msup><mi>V</mi><mi mathvariant="sans-serif">𝖳</mi></msup></mrow><annotation encoding="application/x-tex">X=U\Sigma V^{\mathsf T}</annotation></semantics></math>에서
+앞의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>개
+특잇값만 남기면 Frobenius 노름에서 가장 가까운 랭크
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+행렬을 얻는다. 이는 <a href="02.html#xref-43">43장</a>의 분해를 데이터
+압축에 사용한 것이다. 주성분 분석(principal component analysis)은 평균을
+먼저 빼고 가장 큰 변동 방향을 고른다. 단위가 다른 열은 표준화 여부에
+따라 결론이 달라진다. 변동이 작은 방향에 분류에 필요한 신호가 있을 수도
+있다. 다음 장에서는 그 차이를 확인한다.</p>
+<p><a href="../examples/data-analysis.py">Python 공통 계산 실습</a></p>
+<h3 id="e장-선형판별과-정준상관-lda-and-cca">43E장 선형판별과 정준상관
+(LDA and CCA)</h3>
+<p><a id="xref-43e"></a></p>
+<p><strong>핵심 질문:</strong> 가장 많이 변하는 방향이 아니라 두 집단을
+잘 구별하거나 두 측정 묶음이 함께 움직이는 방향을 찾으려면 어떻게 해야
+하는가?</p>
+<h4 id="e.1-집단-내부와-집단-사이의-변동">43E.1 집단 내부와 집단 사이의
+변동</h4>
+<p>두 집단의 평균 차이를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>,
+집단 내부 산포 행렬을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mi>W</mi></msub><annotation encoding="application/x-tex">S_W</annotation></semantics></math>라
+두면 방향
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>에서
+평균 차이의 제곱은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msup><mi>u</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>d</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">(u^{\mathsf T}d)^2</annotation></semantics></math>,
+내부 산포는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>u</mi><mi mathvariant="sans-serif">𝖳</mi></msup><msub><mi>S</mi><mi>W</mi></msub><mi>u</mi></mrow><annotation encoding="application/x-tex">u^{\mathsf T}S_Wu</annotation></semantics></math>다.
+Fisher 선형판별(linear discriminant analysis)은 그 비를 최대화한다.</p>
+<p>예를 들어
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">d=(2,2)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>W</mi></msub><mo>=</mo><mrow><mi mathvariant="normal">diag</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">S_W=\operatorname{diag}(4,1)</annotation></semantics></math>이면
+첫 축에서 비는 1, 둘째 축에서는 4다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>S</mi><mi>W</mi><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msubsup><mi>u</mi><mo>=</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">S_W^{1/2}u=v</annotation></semantics></math>로
+좌표를 바꾸면 비는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msup><mi>v</mi><mi mathvariant="sans-serif">𝖳</mi></msup><msubsup><mi>S</mi><mi>W</mi><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msubsup><mi>d</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mi>/</mi><mo stretchy="false" form="postfix">∥</mo><mi>v</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">(v^{\mathsf T}S_W^{-1/2}d)^2/\|v\|^2</annotation></semantics></math>이다.
+슈바르츠 부등식의 등호 조건에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>S</mi><mi>W</mi><mrow><mi>−</mi><mn>1</mn></mrow></msubsup><mi>d</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">S_W^{-1}d=(1/2,2)</annotation></semantics></math>에
+비례한다. 최댓값은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>d</mi><mi mathvariant="sans-serif">𝖳</mi></msup><msubsup><mi>S</mi><mi>W</mi><mrow><mi>−</mi><mn>1</mn></mrow></msubsup><mi>d</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">d^{\mathsf T}S_W^{-1}d=5</annotation></semantics></math>다.
+내부 산포가 큰 첫 축을 덜 읽는다. 여러 집단에서는 집단 간 산포
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mi>B</mi></msub><annotation encoding="application/x-tex">S_B</annotation></semantics></math>를
+만들어 일반화 고유값 문제
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>B</mi></msub><mi>u</mi><mo>=</mo><mi>λ</mi><msub><mi>S</mi><mi>W</mi></msub><mi>u</mi></mrow><annotation encoding="application/x-tex">S_Bu=\lambda S_Wu</annotation></semantics></math>를
+푼다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mi>W</mi></msub><annotation encoding="application/x-tex">S_W</annotation></semantics></math>가
+특이하면 축소 또는 정규화가 필요하다.</p>
+<h4 id="e.2-두-묶음을-같이-읽기">43E.2 두 묶음을 같이 읽기</h4>
+<p>중심화된 두 데이터 행렬
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>,</mo><mi>Y</mi></mrow><annotation encoding="application/x-tex">X,Y</annotation></semantics></math>에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mi>u</mi><mo>,</mo><mi>Y</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">Xu,Yv</annotation></semantics></math>의
+내적을 각각의 길이로 나눈 값이 정준상관(canonical correlation)이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mrow><mi>X</mi><mi>X</mi></mrow></msub><mo>=</mo><msup><mi>X</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>X</mi></mrow><annotation encoding="application/x-tex">C_{XX}=X^{\mathsf T}X</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mrow><mi>Y</mi><mi>Y</mi></mrow></msub><mo>=</mo><msup><mi>Y</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>Y</mi></mrow><annotation encoding="application/x-tex">C_{YY}=Y^{\mathsf T}Y</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mrow><mi>X</mi><mi>Y</mi></mrow></msub><mo>=</mo><msup><mi>X</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>Y</mi></mrow><annotation encoding="application/x-tex">C_{XY}=X^{\mathsf T}Y</annotation></semantics></math>라
+두자. 두 내부 그람 행렬이 정부호이면</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><msubsup><mi>C</mi><mrow><mi>X</mi><mi>X</mi></mrow><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msubsup><msub><mi>C</mi><mrow><mi>X</mi><mi>Y</mi></mrow></msub><msubsup><mi>C</mi><mrow><mi>Y</mi><mi>Y</mi></mrow><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msubsup></mrow><annotation encoding="application/x-tex">M=C_{XX}^{-1/2}C_{XY}C_{YY}^{-1/2}</annotation></semantics></math></p>
+<p>의 가장 큰 특잇값과 특이벡터가 답이다. 각 묶음의 길이를 먼저 단위화한
+다음 서로 가장 잘 맞는 방향을 고르는 것이다.</p>
+<p>예를 들어
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mrow><mi>X</mi><mi>X</mi></mrow></msub><mo>=</mo><mrow><mi mathvariant="normal">diag</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">C_{XX}=\operatorname{diag}(4,1)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mrow><mi>Y</mi><mi>Y</mi></mrow></msub><mo>=</mo><mrow><mi mathvariant="normal">diag</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>9</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">C_{YY}=\operatorname{diag}(1,9)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mrow><mi>X</mi><mi>Y</mi></mrow></msub><mo>=</mo><mrow><mi mathvariant="normal">diag</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1.6</mn><mo>,</mo><mn>1.5</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">C_{XY}=\operatorname{diag}(1.6,1.5)</annotation></semantics></math>이면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><mrow><mi mathvariant="normal">diag</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>0.8</mn><mo>,</mo><mn>0.5</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">M=\operatorname{diag}(0.8,0.5)</annotation></semantics></math>다.
+원래 교차곱의 크기가 아니라 각 묶음의 길이를 보정한 0.8과 0.5를
+비교한다. 표본이 적으면 훈련 상관이 과장될 수 있으므로 새 자료에서
+확인한다.</p>
+<p><a href="../examples/data-analysis.py">Python 공통 계산 실습</a></p>
+<h3 id="f장-거리와-군집화-k-means-clustering">43F장 거리와 군집화
+(K-means Clustering)</h3>
+<p><a id="xref-43f"></a></p>
+<p><strong>핵심 질문:</strong> 집단의 이름을 모를 때 가까운 관측끼리
+묶고 각 집단을 대표하는 벡터는 어떻게 구하는가?</p>
+<h4 id="f.1-평균이-대표점인-이유">43F.1 평균이 대표점인 이유</h4>
+<p>한 집단의 평균을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>x</mi><mo accent="true">‾</mo></mover><annotation encoding="application/x-tex">\bar x</annotation></semantics></math>라
+하면 임의의 대표점
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>에
+대해</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>∑</mo><mi>i</mi></munder><mo stretchy="false" form="postfix">∥</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mi>c</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><mo stretchy="false" form="postfix">∥</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mover><mi>x</mi><mo accent="true">‾</mo></mover><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mo>+</mo><mi>n</mi><mo stretchy="false" form="postfix">∥</mo><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo>−</mo><mi>c</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">\sum_i\|x_i-c\|^2=\sum_i\|x_i-\bar x\|^2+n\|\bar x-c\|^2.</annotation></semantics></math></p>
+<p>평균을 뺀 벡터들의 합이 0이므로 교차항이 사라진다. 미분하지 않아도
+평균이 제곱거리 합을 최소화함을 알 수 있다.</p>
+<h4 id="f.2-두-계산을-번갈아-하기">43F.2 두 계산을 번갈아 하기</h4>
+<p>관측
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>10</mn><mo>,</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">0,2,3,10,12</annotation></semantics></math>에서
+중심을 0과 3으로 시작한다. 가장 가까운 중심에 배정하면 첫 집단은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{0\}</annotation></semantics></math>,
+둘째는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>10</mn><mo>,</mo><mn>12</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{2,3,10,12\}</annotation></semantics></math>이고
+중심은 0, 6.75가 된다. 다시 배정하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{0,2,3\}</annotation></semantics></math>과
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>10</mn><mo>,</mo><mn>12</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{10,12\}</annotation></semantics></math>,
+중심은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">5/3</annotation></semantics></math>과
+11이다. 다시 배정해도 같다. 최종 제곱거리 합은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">20/3</annotation></semantics></math>이다.</p>
+<figure>
+<img src="../assets/data-analysis-kmeans.svg"
+alt="관측은 원으로, 현재 중심은 십자로 표시한다. 중심과 배정을 번갈아 갱신한다." />
+<figcaption aria-hidden="true">관측은 원으로, 현재 중심은 십자로
+표시한다. 중심과 배정을 번갈아 갱신한다.</figcaption>
+</figure>
+<p>고정된 중심에서는 가까운 쪽에 배정하는 것이 최선이고, 고정된
+배정에서는 평균을 고르는 것이 최선이다. 두 단계 모두 목적값을 증가시키지
+않는다. 이것이 교대 최소화(alternating minimization)다. 초기 중심에 따라
+서로 다른 국소 해에 도달할 수 있고 빈 집단이나 동점 처리 규칙도
+필요하다. 길고 휘어진 집단이나 크기가 다른 집단에서는 유클리드 거리로
+묶는 방식 자체가 적합하지 않을 수 있다.</p>
+<p><a href="../examples/data-analysis.py">Python 공통 계산 실습</a></p>
+<h3 id="g장-그래프와-스펙트럼-군집화-spectral-clustering">43G장 그래프와
+스펙트럼 군집화 (Spectral Clustering)</h3>
+<p><a id="xref-43g"></a></p>
+<p><strong>핵심 질문:</strong> 좌표상 가까운 정도보다 연결 관계가 집단을
+정의할 때 무엇을 분해해야 하는가?</p>
+<h4 id="g.1-연결을-이차형식으로-표현하기">43G.1 연결을 이차형식으로
+표현하기</h4>
+<p>관측 네 개가 경로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mn>2</mn><mo>−</mo><mn>3</mn><mo>−</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">1-2-3-4</annotation></semantics></math>로
+연결되어 있다고 하자. 인접행렬
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>와
+차수행렬
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mi>D</mi><mo>−</mo><mi>W</mi></mrow><annotation encoding="application/x-tex">L=D-W</annotation></semantics></math>를
+만들면</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">L=\begin{bmatrix}1&amp;-1&amp;0&amp;0\\-1&amp;2&amp;-1&amp;0\\0&amp;-1&amp;2&amp;-1\\0&amp;0&amp;-1&amp;1\end{bmatrix}.</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>L</mi><mi>x</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo>−</mo><msub><mi>x</mi><mn>2</mn></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mn>2</mn></msub><mo>−</mo><msub><mi>x</mi><mn>3</mn></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mn>3</mn></msub><mo>−</mo><msub><mi>x</mi><mn>4</mn></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">x^{\mathsf T}Lx=(x_1-x_2)^2+(x_2-x_3)^2+(x_3-x_4)^2</annotation></semantics></math>이다.
+연결된 노드에 비슷한 값을 주면 에너지가 작다. 상수벡터는 에너지가 0이라
+집단을 구별하지 못한다. 상수벡터에 직교하고 길이가 1인 벡터 중 에너지가
+가장 작은 것은 두 번째 고유값의 고유벡터이다(<a
+href="02.html#xref-41">41장</a>).</p>
+<p>이 예의 두 번째 고유값은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>−</mo><msqrt><mn>2</mn></msqrt></mrow><annotation encoding="application/x-tex">2-\sqrt2</annotation></semantics></math>이며
+대응 단위벡터는 대략
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0.6533</mn><mo>,</mo><mn>0.2706</mn><mo>,</mo><mi>−</mi><mn>0.2706</mn><mo>,</mo><mi>−</mi><mn>0.6533</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0.6533,0.2706,-0.2706,-0.6533)</annotation></semantics></math>이다.
+부호를 기준으로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{1,2\}</annotation></semantics></math>와
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{3,4\}</annotation></semantics></math>가
+나뉜다. 이산 분할을 연속 벡터 문제로 완화한 결과이며 언제나 원래 분할
+문제의 정확한 최적해를 보장하지는 않는다.</p>
+<figure>
+<img src="../assets/data-analysis-spectral.svg"
+alt="경로 그래프의 두 번째 고유벡터. 부호가 다른 두 집단을 가르는 연결은 가운데 하나다." />
+<figcaption aria-hidden="true">경로 그래프의 두 번째 고유벡터. 부호가
+다른 두 집단을 가르는 연결은 가운데 하나다.</figcaption>
+</figure>
+<h4 id="g.2-연결의-선택이-분석을-바꾼다">43G.2 연결의 선택이 분석을
+바꾼다</h4>
+<p>실제 데이터에서는 거리로 가중치
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>W</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">W_{ij}</annotation></semantics></math>를
+정하고 필요하면 가까운 이웃만 연결한다. 차수 차이가 크면 정규화
+라플라시안
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>−</mo><msup><mi>D</mi><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msup><mi>W</mi><msup><mi>D</mi><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">I-D^{-1/2}WD^{-1/2}</annotation></semantics></math>을
+사용하기도 한다. 여러 집단은 여러 작은 고유값의 고유벡터를 열로 모아 그
+행을 새 좌표로 보고 K-means를 적용한다. 고립 노드는 따로 다루어야 하며
+이웃 수와 가중치가 결과를 바꾼다. 핵심은 원래 좌표가 아니라 연결 관계가
+만든 공간에서 군집을 읽는 것이다.</p>
+<p><a href="../examples/data-analysis.py">Python 공통 계산 실습</a></p>
+<h3 id="h장-행렬-완성과-비음수-분해-matrix-completion-and-nmf">43H장
+행렬 완성과 비음수 분해 (Matrix Completion and NMF)</h3>
+<p><a id="xref-43h"></a></p>
+<p><strong>핵심 질문:</strong> 관측하지 않은 성분이 있거나 원소가 음수가
+될 수 없다면 보통 SVD의 저랭크 근사를 그대로 써도 되는가?</p>
+<h4 id="h.1-보이지-않는-성분을-저랭크로-추정하기">43H.1 보이지 않는
+성분을 저랭크로 추정하기</h4>
+<p>행렬
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>?</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">\begin{bmatrix}2&amp;4\\3&amp;?\end{bmatrix}</annotation></semantics></math>가
+랭크 1이라고 가정하면 두 행은 비례한다. 둘째 행은 첫째 행의 1.5배이므로
+빈 칸은 6이다. 같은 조건은 행렬식
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>z</mi><mo>−</mo><mn>12</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">2z-12=0</annotation></semantics></math>으로도
+읽힌다. 랭크 1이라는 가정이 없으면 빈 칸은 무엇이든 될 수 있다.</p>
+<p>일반 행렬에서는 관측 위치 집합
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Ω</mi><annotation encoding="application/x-tex">\Omega</annotation></semantics></math>에
+대해
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mi mathvariant="normal">Ω</mi></msub><annotation encoding="application/x-tex">P_\Omega</annotation></semantics></math>가
+나머지 성분을 0으로 만드는 사영이라고 하자.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><msub><mi>P</mi><mi mathvariant="normal">Ω</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>M</mi><mo>−</mo><mi>U</mi><msup><mi>V</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mo stretchy="false" form="postfix">)</mo><msubsup><mo stretchy="false" form="postfix">∥</mo><mi>F</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">\|P_\Omega(M-UV^{\mathsf T})\|_F^2</annotation></semantics></math>를
+작게 만들도록 두 행렬을 번갈아 고정하고 관측된 행 또는 열에서 최소제곱을
+푼다. 빈 칸을 실제 0으로 취급하는 SVD와 다르다. 관측 위치가 부족하거나
+한 행 전체가 없으면 답이 식별되지 않을 수 있다.</p>
+<h4 id="h.2-음수가-없는-재료를-찾기">43H.2 음수가 없는 재료를 찾기</h4>
+<p>비음수 행렬분해(nonnegative matrix factorization)는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>≈</mo><mi>W</mi><mi>H</mi></mrow><annotation encoding="application/x-tex">M\approx WH</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>,</mo><mi>H</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">W,H\ge0</annotation></semantics></math>를
+요구한다. 예를 들어</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\begin{bmatrix}2&amp;0&amp;2\\0&amp;3&amp;3\end{bmatrix}
+=\begin{bmatrix}2&amp;0\\0&amp;3\end{bmatrix}
+\begin{bmatrix}1&amp;0&amp;1\\0&amp;1&amp;1\end{bmatrix}.</annotation></semantics></math></p>
+<p>열은 두 재료의 음이 아닌 조합으로 해석된다. SVD는 최적의 직교 저랭크
+근사를 주지만 이 음이 아닌 조합을 보장하지 않는다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>
+또는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>를
+고정하고 비음수 최소제곱을 풀 수 있다. 각 블록의 문제는 볼록이지만 전체
+문제는 일반적으로 비볼록이며 인수는 유일하지 않다. 제약을 포함한 계산은
+<a href="03.html#xref-66a">66A장</a>에서 다시 만난다.</p>
+<p><strong>다시 생각하기:</strong> 지금까지 사영·고유값·거리·제약으로
+관측을 분석했다. 이 편은 수학의 기본 전개와 독립적이다. 다음 <a
+href="03.html#xref-44">44장</a>은 무한한 계산과 공간의 완비성을
+다룬다.</p>
+<p><a href="../examples/data-analysis.py">Python 공통 계산 실습</a></p>
+<p><a href="../volumes/02.html">이전 편</a> · <a
+href="../index.html">전체 목차</a> · <a href="../volumes/03.html">다음
+편</a></p>
+<div id="feedback-03" class="volume-feedback">
+<p><a
+href="mailto:addition.and.multiplication@gmail.com?subject=%E3%80%8A%EB%8D%94%ED%95%98%EA%B8%B0%EC%99%80%20%EA%B3%B1%ED%95%98%EA%B8%B0%E3%80%8B%20%EC%A0%9C3%ED%8E%B8%EC%97%90%20%EB%8C%80%ED%95%9C%20%EC%9D%98%EA%B2%AC">이
+편에 의견 보내기</a></p>
+</div>
+</body>
+</html>
