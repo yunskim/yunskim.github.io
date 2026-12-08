@@ -448,7 +448,8 @@
       margin: 0.5rem 0;
     }
 
-    @media screen and (min-width: 68rem) {
+    /* Leave room for the reading column, note gap, and outer gutter. */
+    @media screen and (min-width: 60rem) {
       p:has(> .margin-toggle) {
         position: relative;
       }
@@ -459,7 +460,7 @@
         position: absolute;
         top: 0;
         left: calc(100% + 1.75rem);
-        width: min(14rem, calc(80vw - 44rem));
+        width: min(14rem, calc(90vw - var(--reading-width) - 3rem));
         margin: 0;
       }
 
@@ -643,6 +644,9 @@ href="#장-고유값-고유벡터와-대각화-eigenvalues-eigenvectors-and-diag
 id="toc-장-고유값-고유벡터와-대각화-eigenvalues-eigenvectors-and-diagonalization">35장
 고유값, 고유벡터와 대각화 (Eigenvalues, Eigenvectors and
 Diagonalization)</a></li>
+<li><a href="#a장-케일리해밀턴-정리-cayleyhamilton-theorem"
+id="toc-a장-케일리해밀턴-정리-cayleyhamilton-theorem">35A장
+케일리–해밀턴 정리 (Cayley–Hamilton Theorem)</a></li>
 <li><a
 href="#장-최소다항식과-jordan-정규형-minimal-polynomial-and-jordan-canonical-form"
 id="toc-장-최소다항식과-jordan-정규형-minimal-polynomial-and-jordan-canonical-form">36장
@@ -15511,19 +15515,45 @@ href="#xref-29">29</a>–<a href="#xref-30">30장</a>은 첫 독서에서 건너
 읽을 수 있다.</p>
 <p><strong>핵심 질문:</strong> 두 입력의 쌍선형성을 한 공간에서의
 선형성으로 옮길 수 있는가?</p>
-<p>직사각형의 넓이
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>b</mi></mrow><annotation encoding="application/x-tex">ab</annotation></semantics></math>는
-한 변을 고정하면 다른 변에 선형이다. 그런데 두 변을 함께 두 배로 하면
-넓이는 네 배다. 따라서 순서쌍
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(a,b)</annotation></semantics></math>를
-두 배로 했을 때 출력도 두 배가 되는 선형사상으로는 넓이를 계산할 수
-없다. 텐서곱에서는 두 입력을
+<p>가로가 2, 세로가 3인 직사각형의 넓이는 6이다. 세로를 3으로 고정하면
+가로가 한 단위 늘어날 때마다 넓이 3인 띠가 하나씩 붙는다. 가로를 두 배로
+하면 넓이도 12로 두 배가 된다. 가로를 고정하고 세로만 두 배로 해도
+마찬가지다. 이처럼 <strong>한 변을 고정한 채 다른 변을 바꾸면 넓이는
+선형적으로 바뀐다.</strong> 두 입력 각각에 대해 선형이라는 뜻에서 이
+성질을 <strong>쌍선형(bilinear)</strong>이라고 한다.</p>
+<p><strong>두 변을 함께 늘리면 어떻게 될까?</strong> 두 변을 모두 두
+배로 하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2,3)</annotation></semantics></math>은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mo>,</mo><mn>6</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(4,6)</annotation></semantics></math>이
+된다. 큰 직사각형에는 원래 직사각형이 가로로 두 개, 세로로 두 개
+들어가므로 넓이는 24, 곧 네 배다. 그런데 순서쌍의 공간에서는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mo>,</mo><mn>6</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(4,6)=2(2,3)</annotation></semantics></math>이다.
+넓이를 주는 선형사상
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>이
+이 공간에 있다면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mo>,</mo><mn>6</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>2</mn><mi>L</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">L(4,6)=2L(2,3)=12</annotation></semantics></math>여야
+한다. 따라서 순서쌍에 그대로 선형사상을 적용해서는 넓이를 구할 수
+없다.</p>
+<p><strong>텐서로 묶으면 두 배가 어떻게 달라지는가?</strong> 이번에는 두
+변을 텐서
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>⊗</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a\otimes b</annotation></semantics></math>로
-묶는다.
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>⊗</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>4</mn><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>⊗</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2a)\otimes(2b)=4(a\otimes b)</annotation></semantics></math>이므로,
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>⊗</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a\otimes b</annotation></semantics></math>에
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>b</mi></mrow><annotation encoding="application/x-tex">ab</annotation></semantics></math>를
-대응시키는 선형사상이 바로 이 배율을 살린다.</p>
+묶는다. 텐서곱에서는 가로에서 나온 배율도, 세로에서 나온 배율도 묶음
+바깥으로 꺼낼 수 있다.
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>⊗</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>2</mn><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><mi>a</mi><mo>⊗</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo><mo>=</mo><mn>4</mn><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>⊗</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">(2a)\otimes(2b)
+=2\bigl(a\otimes(2b)\bigr)
+=4(a\otimes b).</annotation></semantics></math> 따라서 가로만 두 배로
+하면 텐서가 두 배가 되고, 두 변을 함께 두 배로 하면 텐서가 네 배가
+된다.</p>
+<p>이 예에서 각 변의 길이는 실수 하나이므로,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>⊗</mo><mi>b</mi><mo>=</mo><mi>a</mi><mi>b</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>⊗</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">a\otimes b=ab(1\otimes1)</annotation></semantics></math>이다.
+<strong>단위 정사각형에 해당하는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>⊗</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">1\otimes1</annotation></semantics></math>을
+1로 읽는 선형사상</strong>을 정하면,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>⊗</mo><mn>3</mn><mo>=</mo><mn>6</mn><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>⊗</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">2\otimes3=6(1\otimes1)</annotation></semantics></math>에서는
+6을 읽고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>⊗</mo><mn>6</mn><mo>=</mo><mn>24</mn><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>⊗</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">4\otimes6=24(1\otimes1)</annotation></semantics></math>에서는
+24를 읽는다. 텐서로 묶는 단계에서 두 변의 배율이 이미 곱해졌으므로,
+그다음에는 선형사상으로 넓이를 읽을 수 있다.</p>
 <p><strong>왜 순서쌍으로는 부족한가 — 두 입력의 상호작용을 하나의 선형
 계산으로 모으고 싶다.</strong>
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>,</mo><mi>y</mi><mo>∈</mo><msup><mi mathvariant="double-struck">ℝ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">x,y\in\mathbb R^2</annotation></semantics></math>의
@@ -15600,18 +15630,94 @@ id="보편성-쌍선형사상이-유일한-선형사상으로-이어지는-성�
 linear map)</h4>
 <p><a id="xref-29-3"></a></p>
 <p><a id="293-보편성-쌍선형사상이-유일한-선형사상으로-이어지는-성질"></a></p>
-<p>임의의 쌍선형사상
+<p><strong>정의 (텐서곱, Tensor product).</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>,</mo><mi>W</mi></mrow><annotation encoding="application/x-tex">V,W</annotation></semantics></math>를
+같은 체
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="double-struck">𝔽</mi><annotation encoding="application/x-tex">\mathbb F</annotation></semantics></math>
+위의 벡터공간이라 하자.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>와
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>의
+텐서곱은 벡터공간
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>와
+쌍선형사상
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo>:</mo><mi>V</mi><mo>×</mo><mi>W</mi><mo>→</mo><mi>T</mi></mrow><annotation encoding="application/x-tex">\tau:V\times W\to T</annotation></semantics></math>의
+쌍
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo>,</mo><mi>τ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(T,\tau)</annotation></semantics></math>으로,
+다음 조건을 만족한다. 임의의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="double-struck">𝔽</mi><annotation encoding="application/x-tex">\mathbb F</annotation></semantics></math>-벡터공간
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>와
+임의의 쌍선형사상
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>:</mo><mi>V</mi><mo>×</mo><mi>W</mi><mo>→</mo><mi>Z</mi></mrow><annotation encoding="application/x-tex">B:V\times W\to Z</annotation></semantics></math>에
 대해
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mover><mi>B</mi><mo accent="true">̃</mo></mover><mo>∘</mo><mi>τ</mi></mrow><annotation encoding="application/x-tex">B=\widetilde B\circ\tau</annotation></semantics></math>
+를 만족하는 선형사상
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>B</mi><mo accent="true">̃</mo></mover><mo>:</mo><mi>T</mi><mo>→</mo><mi>Z</mi></mrow><annotation encoding="application/x-tex">\widetilde B:T\to Z</annotation></semantics></math>가
+<strong>정확히 하나</strong> 존재한다. 이 조건을 텐서곱의 <strong>보편
+성질(universal property)</strong>이라 한다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>⊗</mo><mi>W</mi></mrow><annotation encoding="application/x-tex">V\otimes W</annotation></semantics></math>로,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo>,</mo><mi>w</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\tau(v,w)</annotation></semantics></math>를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>⊗</mo><mi>w</mi></mrow><annotation encoding="application/x-tex">v\otimes w</annotation></semantics></math>로
+적으면, 위 식은 모든
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>,</mo><mi>w</mi></mrow><annotation encoding="application/x-tex">v,w</annotation></semantics></math>에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>B</mi><mo accent="true">̃</mo></mover><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo>⊗</mo><mi>w</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>B</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo>,</mo><mi>w</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\widetilde B(v\otimes w)=B(v,w)</annotation></semantics></math>라는
+뜻이다.</p>
+<p><strong>왜 ‘곱’을 이렇게 정의하는가?</strong> 수의 곱셈에서는 두 수를
+넣으면 답이 하나로 정해진다. 벡터 두 개를 받으면 먼저 무엇을 계산할지
+정해야 한다. 예를 들어
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>,</mo><mi>w</mi><mo>∈</mo><msup><mi mathvariant="double-struck">ℝ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">v,w\in\mathbb R^2</annotation></semantics></math>에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mn>1</mn></msub><msub><mi>w</mi><mn>1</mn></msub><mo>+</mo><msub><mi>v</mi><mn>2</mn></msub><msub><mi>w</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">v_1w_1+v_2w_2</annotation></semantics></math>를
+계산할 수도 있고,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mn>1</mn></msub><msub><mi>w</mi><mn>2</mn></msub><mo>−</mo><msub><mi>v</mi><mn>2</mn></msub><msub><mi>w</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">v_1w_2-v_2w_1</annotation></semantics></math>을
+계산할 수도 있다. 두 규칙은 같은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>⊗</mo><mi>w</mi></mrow><annotation encoding="application/x-tex">v\otimes w</annotation></semantics></math>의
+네 곱 성분을 사용한다. 첫 규칙은 첫째와 넷째 성분을 더하고, 둘째 규칙은
+둘째 성분에서 셋째 성분을 뺀다. <strong>두 입력을 결합하는 단계는
+공통이고, 결과를 읽는 선형사상은 계산 목적에 따라 고른다.</strong>
+그래서 정의에서 출력 공간
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>와
+쌍선형 규칙
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>를
+모두 임의로 둔다.</p>
+<p>어떤 등식을 허용할지도 이 목적에서 정해진다. 예를 들어
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>τ</mi><annotation encoding="application/x-tex">\tau</annotation></semantics></math>의
+쌍선형성에 의해
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>⊗</mo><mi>w</mi><mo>=</mo><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo>⊗</mo><mi>w</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>v</mi><mo>⊗</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>w</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2v)\otimes w=2(v\otimes w)=v\otimes(2w)</annotation></semantics></math>
+이다. 순서쌍
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>v</mi><mo>,</mo><mi>w</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2v,w)</annotation></semantics></math>와
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo>,</mo><mn>2</mn><mi>w</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(v,2w)</annotation></semantics></math>는
+일반적으로 다르지만, 어느 쪽을 사용해도 모든 쌍선형사상
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>에서
+같은 값
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>B</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo>,</mo><mi>w</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">2B(v,w)</annotation></semantics></math>가
+나온다. 텐서곱은 이 둘을 같은 벡터로 다룬다. 직사각형에서도 가로를 두
+배로 하든 세로를 두 배로 하든 넓이는 똑같이 두 배가 된다.</p>
+<p><strong>앞 절의 구성이 이 정의를 만족하는 이유.</strong> 곱기저에서
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>B</mi><mo accent="true">̃</mo></mover><mo stretchy="false" form="prefix">(</mo><msub><mi>e</mi><mi>i</mi></msub><mo>⊗</mo><msub><mi>f</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>B</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>e</mi><mi>i</mi></msub><mo>,</mo><msub><mi>f</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\widetilde B(e_i\otimes f_j)=B(e_i,f_j)</annotation></semantics></math>로
-정의하고 선형 확장하면
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>B</mi><mo accent="true">̃</mo></mover><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>⊗</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>B</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\widetilde B(x\otimes y)=B(x,y)</annotation></semantics></math>이다.
-곱기저의 값이 이미 정해졌으므로 유일하다. 이 보편성 때문에 서로 다른
-기저로 만든 텐서곱도 단순텐서의 대응을 보존하는 유일한 동형으로
-연결된다. 예를 들어 내적의 실수판
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>x</mi><mn>1</mn></msub><msub><mi>y</mi><mn>1</mn></msub><mo>+</mo><msub><mi>x</mi><mn>2</mn></msub><msub><mi>y</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">B(x,y)=x_1y_1+x_2y_2</annotation></semantics></math>는
-네 좌표에서 첫째와 넷째만 읽어 더하는 선형범함수가 된다. 여러 입력의
-문제를 선형사상 하나로 옮겼다.</p>
+값을 정하고 선형적으로 확장한다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>,</mo><mi>w</mi></mrow><annotation encoding="application/x-tex">v,w</annotation></semantics></math>를
+각자의 기저로 펼치면,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>B</mi><mo accent="true">̃</mo></mover><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo>⊗</mo><mi>w</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\widetilde B(v\otimes w)</annotation></semantics></math>와
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo>,</mo><mi>w</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">B(v,w)</annotation></semantics></math>
+모두 각
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>e</mi><mi>i</mi></msub><mo>,</mo><msub><mi>f</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">B(e_i,f_j)</annotation></semantics></math>에
+같은 계수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>i</mi></msub><msub><mi>w</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">v_iw_j</annotation></semantics></math>를
+붙여 더한 값이 된다. 따라서 원하는 선형사상이 존재한다. 그 사상은 곱기저
+위의 값이 모두 정해져 있으므로 유일하다.</p>
+<p>앞 절에서는 기저를 골라 텐서곱을 만들었지만, 정의에는 기저가 등장하지
+않는다. 두 가지 구성
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo>,</mo><mi>τ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(T,\tau)</annotation></semantics></math>와
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msup><mi>T</mi><mo>′</mo></msup><mo>,</mo><msup><mi>τ</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(T&#39;,\tau&#39;)</annotation></semantics></math>가
+있다면, 보편 성질로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo>,</mo><mi>w</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\tau(v,w)</annotation></semantics></math>를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>τ</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo>,</mo><mi>w</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\tau&#39;(v,w)</annotation></semantics></math>에
+보내는 선형사상과 그 반대 방향의 선형사상이 각각 생긴다. 어느 쪽으로
+왕복해도 처음 결합한 벡터로 돌아온다. 항등사상도 같은 일을 하므로,
+유일성에 의해 두 왕복 합성은 각 공간의 항등사상이다. 따라서 어느 기저로
+만들든
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>⊗</mo><mi>w</mi></mrow><annotation encoding="application/x-tex">v\otimes w</annotation></semantics></math>의
+대응을 보존하는 동형이 정해진다.</p>
 <p><strong>실제 적용 — 두 개의 독립 축에 작용하는 변환.</strong> 2×2
 이미지의 각 행과 각 열에 서로 다른 선형변환을 적용하고 싶다면, 이미지 네
 성분을 하나의 벡터로 보는 텐서곱 공간에서 표현할 수 있다. 예를 들어 첫
@@ -16170,6 +16276,75 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a hr
 따라서 교환 하나마다
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math>이
 곱해진다.</p>
+<p><strong>3차원 예 — 세 벡터를 한 자리씩 옮겨 보자.</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi mathvariant="double-struck">ℝ</mi><mn>3</mn></msup><annotation encoding="application/x-tex">\mathbb R^3</annotation></semantics></math>의
+세 좌표축 방향을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">a,b,c</annotation></semantics></math>라고
+부르자.
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>b</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>c</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">a=\begin{bmatrix}1\\0\\0\end{bmatrix},\qquad
+b=\begin{bmatrix}0\\1\\0\end{bmatrix},\qquad
+c=\begin{bmatrix}0\\0\\1\end{bmatrix}.</annotation></semantics></math>
+이 순서에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">f(a,b,c)=1</annotation></semantics></math>인
+교대 삼중선형형식을 생각하자. 이런 형식을 실제로 만들 수 있는 이유는 <a
+href="#xref-31-3">다음 절</a>에서 확인한다. 셋째 자리의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>를
+그대로 두고 첫째와 둘째 자리에 모두
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a+b</annotation></semantics></math>를
+넣어 보자. 두 입력이 같으므로 값은 0이다. 첫째 자리에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>와
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>를
+하나씩 고르고 둘째 자리에서도 하나씩 고르면 네 항이 나온다.
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mn>0</mn><mo>=</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>,</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><munder><munder><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>a</mi><mo>,</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo></mrow><mo accent="true">⏟</mo></munder><mn>0</mn></munder><mo>+</mo><munder><munder><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo></mrow><mo accent="true">⏟</mo></munder><mn>1</mn></munder></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mspace width="1.0em"></mspace><mo>+</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>,</mo><mi>a</mi><mo>,</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><munder><munder><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo></mrow><mo accent="true">⏟</mo></munder><mn>0</mn></munder><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+0=f(a+b,a+b,c)
+&amp;=\underbrace{f(a,a,c)}_{0}+\underbrace{f(a,b,c)}_{1}\\
+&amp;\quad +f(b,a,c)+\underbrace{f(b,b,c)}_{0}.
+\end{aligned}</annotation></semantics></math> 따라서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>,</mo><mi>a</mi><mo>,</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">f(b,a,c)=-1</annotation></semantics></math>이다.
+이제
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>,</mo><mi>a</mi><mo>,</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(b,a,c)</annotation></semantics></math>의
+둘째와 셋째 자리에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">a,c</annotation></semantics></math>를
+바꾸면 부호가 한 번 더 바뀌어
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo>,</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">f(b,c,a)=1</annotation></semantics></math>이
+된다.</p>
+<table>
+<thead>
+<tr>
+<th>벡터를 넣는 순서</th>
+<th>바로 앞 순서에서 한 일</th>
+<th style="text-align: right;">값</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">a,b,c</annotation></semantics></math></td>
+<td>처음 순서</td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math></td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>,</mo><mi>a</mi><mo>,</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">b,a,c</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>와
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>를
+바꾼다</td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math></td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>,</mo><mi>c</mi><mo>,</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">b,c,a</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>와
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>를
+바꾼다</td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p>맨 앞에 있던
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>를
+한 자리씩 오른쪽으로 보내 맨 뒤에 놓았다. 두 번 바꿨으므로 처음 부호로
+돌아온다.</p>
 <p><a href="#xref-31-1a">31.1A절</a>에서 어떤 재배열도 두 자리 교환으로
 쪼갤 수 있고 교환 횟수의 홀짝은 일정함을 보았다. 그러므로 교대형식에서
 입력을
@@ -16177,11 +16352,10 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a hr
 순서로 재배열하면</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>v</mi><mrow><mi>σ</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>v</mi><mrow><mi>σ</mi><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">sgn</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>σ</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>f</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>v</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>v</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f(v_{\sigma(1)},\ldots,v_{\sigma(k)})
 =\operatorname{sgn}(\sigma)\,f(v_1,\ldots,v_k)</annotation></semantics></math></p>
-<p>가 된다. 예를 들어
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mspace width="0.167em"></mspace><mn>2</mn><mspace width="0.167em"></mspace><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1\,2\,3)</annotation></semantics></math>은
-교환 두 개의 합성이므로, 세 입력을
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>v</mi><mn>2</mn></msub><mo>,</mo><msub><mi>v</mi><mn>3</mn></msub><mo>,</mo><msub><mi>v</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(v_2,v_3,v_1)</annotation></semantics></math>로
-돌려도 값은 그대로다. 반면 두 입력만 맞바꾸면 부호가 바뀐다.</p>
+<p>가 된다. 위 표에서 처음 순서가 마지막 순서로 바뀌는 것이 세 자리의
+순환
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mspace width="0.167em"></mspace><mn>2</mn><mspace width="0.167em"></mspace><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1\,2\,3)</annotation></semantics></math>에
+해당한다.</p>
 <h4
 id="교대형식의-차원-최고차에서는-왜-수-하나면-충분한가-alternating-form-dimension">31.3
 교대형식의 차원 — 최고차에서는 왜 수 하나면 충분한가? (alternating form;
@@ -16598,6 +16772,71 @@ href="#matrix-transpose">22.1절</a>에서 정의한 전치행렬은 행과 열�
 열에 대해 성립한 교대성·열 연산·전개가 행에도 성립한다. <a
 href="#inverse-permutation">31.1절의 역순열 예</a>와 <span>순열 부록
 7.1절</span>에서 같은 대응을 확인할 수 있다.</p>
+<p><strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>×</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">3\times3</annotation></semantics></math>
+계산 — 소행렬식(minor)으로 첫째 행을 전개한다.</strong> 다음 행렬의 첫째
+행에 있는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">2,1,3</annotation></semantics></math>을
+차례로 고르자.
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">A=\begin{bmatrix}
+2&amp;1&amp;3\\
+1&amp;0&amp;2\\
+4&amp;1&amp;1
+\end{bmatrix}.</annotation></semantics></math> 앞의 전개식에서는 각 행과
+각 열에서 한 칸씩 골랐다. 예를 들어 첫째 행의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>를
+골랐다면, 나머지 두 칸은 첫째 행과 첫째 열을 지우고 남은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">2\times2</annotation></semantics></math>에서
+골라야 한다. 남은 작은 행렬의 행렬식을 그 칸의
+<strong>소행렬식</strong>이라 한다. 첫째 행에서는 왼쪽부터
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mo>,</mo><mi>−</mi><mo>,</mo><mi>+</mi></mrow><annotation encoding="application/x-tex">+,-,+</annotation></semantics></math>를
+붙인다. 고른 열을 맨 앞으로 옮기려면 왼쪽 칸과 각각 0번, 1번, 2번
+교환하기 때문이다. 소행렬식에 이 부호까지 붙인 값이
+<strong>여인수(cofactor)</strong>다.</p>
+<table style="width:99%;">
+<colgroup>
+<col style="width: 30%" />
+<col style="width: 23%" />
+<col style="width: 23%" />
+<col style="width: 23%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;">첫째 행에서 고른 수</th>
+<th>함께 지우는 열</th>
+<th>남은 소행렬식</th>
+<th>부호를 붙여 곱한 값</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math></td>
+<td>첫째 열</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">∣</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">∣</mo></mrow><mo>=</mo><mn>0</mn><mo>⋅</mo><mn>1</mn><mo>−</mo><mn>2</mn><mo>⋅</mo><mn>1</mn><mo>=</mo><mi>−</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\begin{vmatrix}0&amp;2\\1&amp;1\end{vmatrix}=0\cdot1-2\cdot1=-2</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">+2(-2)=-4</annotation></semantics></math></td>
+</tr>
+<tr>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math></td>
+<td>둘째 열</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">∣</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">∣</mo></mrow><mo>=</mo><mn>1</mn><mo>⋅</mo><mn>1</mn><mo>−</mo><mn>2</mn><mo>⋅</mo><mn>4</mn><mo>=</mo><mi>−</mi><mn>7</mn></mrow><annotation encoding="application/x-tex">\begin{vmatrix}1&amp;2\\4&amp;1\end{vmatrix}=1\cdot1-2\cdot4=-7</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>7</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">-1(-7)=7</annotation></semantics></math></td>
+</tr>
+<tr>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3</mn><annotation encoding="application/x-tex">3</annotation></semantics></math></td>
+<td>셋째 열</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">∣</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">∣</mo></mrow><mo>=</mo><mn>1</mn><mo>⋅</mo><mn>1</mn><mo>−</mo><mn>0</mn><mo>⋅</mo><mn>4</mn><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\begin{vmatrix}1&amp;0\\4&amp;1\end{vmatrix}=1\cdot1-0\cdot4=1</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>3</mn><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">+3(1)=3</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p>마지막 열의 값을 더하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">det</mi><mo>&#8289;</mo></mrow><mi>A</mi><mo>=</mo><mi>−</mi><mn>4</mn><mo>+</mo><mn>7</mn><mo>+</mo><mn>3</mn><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">\det A=-4+7+3=6</annotation></semantics></math>이다.
+각
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">2\times2</annotation></semantics></math>
+소행렬식에서 곱이 두 개씩 나오므로, 앞에서 본 여섯 항을 첫째 행에서 고른
+칸에 따라 두 개씩 묶은 계산이다.</p>
 <h4
 id="측정값으로-다항식의-좌표를-되찾는다-vandermonde-행렬-polynomial-coordinates">32.5
 측정값으로 다항식의 좌표를 되찾는다 — Vandermonde 행렬 (polynomial;
@@ -17048,6 +17287,25 @@ alt="같은 사상을 두 기저로 적는다. 기존 인사·회계 기저에�
 계산할 수 있다. 주어진 기저에서 삼각행렬이 나온다는 사실만으로 다른
 분할도 불가능하다고 판단할 수는 없다. 두 분할에서 각각 어떤 계산을
 하는지는 <a href="#xref-34-4a">34.4A절</a>에서 따라가 보자.</p>
+<p><strong>기저를 잘 고르면 어디까지 단순해지는가?</strong> 회사
+예에서는 회계 방향이 불변이다. 기존 기저에서 회계를 먼저, 인사를 둘째에
+놓기만 하면 같은 사상의 행렬이 아래삼각에서 <strong>위삼각(upper
+triangular)</strong>으로 바뀐다.
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mrow><mspace width="-0.167em"></mspace><mo stretchy="false" form="prefix">(</mo><mtext mathvariant="normal">인사</mtext><mo>,</mo><mtext mathvariant="normal">회계</mtext><mo stretchy="false" form="postfix">)</mo></mrow></msub><mspace width="1.0em"></mspace><mo>→</mo><mspace width="1.0em"></mspace><msub><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mrow><mspace width="-0.167em"></mspace><mo stretchy="false" form="prefix">(</mo><mtext mathvariant="normal">회계</mtext><mo>,</mo><mtext mathvariant="normal">인사</mtext><mo stretchy="false" form="postfix">)</mo></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">\begin{bmatrix}2&amp;0\\1&amp;3\end{bmatrix}_{\!(\text{인사},\text{회계})}
+\quad\longrightarrow\quad
+\begin{bmatrix}3&amp;1\\0&amp;2\end{bmatrix}_{\!(\text{회계},\text{인사})}.</annotation></semantics></math>
+첫째 열 아래의 0은 회계에서 시작한 변화가 인사로 넘어가지 않는다는
+뜻이다. 둘째 열 위의 1은 인사에서 시작한 변화가 회계에는 여전히
+반영된다는 뜻이다.</p>
+<p>일반적으로 <strong>복소수 위의 유한차원 선형사상은 기저를 알맞게
+고르면 항상 위삼각행렬로 쓸 수 있다.</strong> 이 기저에서는 첫 번째
+벡터가 만드는 직선, 첫 두 벡터가 만드는 평면, 첫 세 벡터가 만드는 공간이
+차례로 불변이다. 대각선 위에 남은 항은 뒤쪽 성분에서 앞쪽 성분으로
+영향이 전달되는 것을 보여 준다. 위 그림의 오른쪽처럼 두 성분을 서로
+독립적으로 계산할 수 있는지는 별도로 살펴야 한다. 실수 기저만 허용하면
+90도 회전처럼 보존되는 실수 직선이 없어 위삼각화할 수 없는 경우도 있다.
+<a href="#xref-35">35장</a>에서 이 회전을, <a
+href="#xref-41-4">41.4절</a>에서 복소수 위의 위삼각화를 다룬다.</p>
 <p><strong>성분을 먼저 고를까, 변환을 먼저 할까?</strong> <a
 href="#xref-25-7">25.3.1절</a>에서는 두 사영을 결합했다. 이번에는 직합
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><mi>U</mi><mo>⊕</mo><mi>W</mi></mrow><annotation encoding="application/x-tex">V=U\oplus W</annotation></semantics></math>에서
@@ -17406,6 +17664,73 @@ href="05.html#xref-107">107장</a>의 순환이동은 복소 고유기저가 생
 두 좌표축을 각각 보존한다. 각 고유방향에서는 반복 계산이
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>λ</mi><mi>k</mi></msup><annotation encoding="application/x-tex">\lambda^k</annotation></semantics></math>의
 스칼라 곱이 된다.</p>
+<figure>
+<img src="../assets/fibonacci-sunflower.svg"
+alt="같은 해바라기 씨앗 배열에서 반대 방향으로 감기는 두 나선 무리. 34갈래와 55갈래 중 각각 7갈래를 표시했다." />
+<figcaption aria-hidden="true">같은 해바라기 씨앗 배열에서 반대 방향으로
+감기는 두 나선 무리. 34갈래와 55갈래 중 각각 7갈래를
+표시했다.</figcaption>
+</figure>
+<p><strong>해바라기에서 보는 피보나치 수.</strong> 그림은 씨앗을
+중심에서부터 바깥으로 배치하면서, 새 씨앗을 놓을 때마다 약
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>137.5</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">137.5^\circ</annotation></semantics></math>씩
+돌아간 모형이다. 배치 순서에서 34칸씩 건너뛰어 이으면 한쪽으로 감기는
+나선 무리가, 55칸씩 건너뛰면 반대쪽으로 감기는 나선 무리가 보인다. 34와
+55는 연속한 피보나치 수다. 이 수들이 어떤 반복 규칙에서 나오는지 행렬로
+살펴보자.</p>
+<p><strong>피보나치 행렬 — 주어진 두 벡터가 고유기저인지
+확인한다.</strong> 피보나치 수열의 연속한 두 항
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>F</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>,</mo><msub><mi>F</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(F_{k+1},F_k)</annotation></semantics></math>을
+다음 쌍
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>F</mi><mrow><mi>k</mi><mo>+</mo><mn>2</mn></mrow></msub><mo>,</mo><msub><mi>F</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(F_{k+2},F_{k+1})</annotation></semantics></math>으로
+보내는 행렬은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">A=\begin{bmatrix}1&amp;1\\1&amp;0\end{bmatrix}</annotation></semantics></math>이다.
+다음 두 열벡터를 새 좌표축 후보로 놓자.
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>ϕ</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>ϕ</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>v</mi><mi>ψ</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>ψ</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>ϕ</mi><mo>=</mo><mfrac><mrow><mn>1</mn><mo>+</mo><msqrt><mn>5</mn></msqrt></mrow><mn>2</mn></mfrac><mo>,</mo><mspace width="1.0em"></mspace><mi>ψ</mi><mo>=</mo><mfrac><mrow><mn>1</mn><mo>−</mo><msqrt><mn>5</mn></msqrt></mrow><mn>2</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">v_\phi=\begin{bmatrix}\phi\\1\end{bmatrix},
+\qquad v_\psi=\begin{bmatrix}\psi\\1\end{bmatrix},
+\qquad
+\phi=\frac{1+\sqrt5}{2},\quad \psi=\frac{1-\sqrt5}{2}.</annotation></semantics></math></p>
+<ul>
+<li><strong>평면 전체를 생성하는가?</strong> 두 벡터의 차는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>ϕ</mi><mo>−</mo><mi>ψ</mi><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(\phi-\psi,0)</annotation></semantics></math>이므로
+가로축을 생성한다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>v</mi><mi>ϕ</mi></msub><annotation encoding="application/x-tex">v_\phi</annotation></semantics></math>에서
+가로 성분
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>ϕ</mi><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(\phi,0)</annotation></semantics></math>을
+빼면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,1)</annotation></semantics></math>도
+얻는다. 따라서 두 벡터의 선형결합으로 평면의 모든 벡터를 만들 수
+있다.</li>
+<li><strong>선형독립인가?</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><msub><mi>v</mi><mi>ϕ</mi></msub><mo>+</mo><mi>d</mi><msub><mi>v</mi><mi>ψ</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">cv_\phi+dv_\psi=0</annotation></semantics></math>이라고
+하자. 둘째 좌표에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>+</mo><mi>d</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">c+d=0</annotation></semantics></math>이고,
+이를 첫째 좌표에 대입하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mi>ϕ</mi><mo>−</mo><mi>ψ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">c(\phi-\psi)=0</annotation></semantics></math>이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mo>≠</mo><mi>ψ</mi></mrow><annotation encoding="application/x-tex">\phi\ne\psi</annotation></semantics></math>이므로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mi>d</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">c=d=0</annotation></semantics></math>이다.
+따라서 두 벡터는 기저를 이룬다.</li>
+<li><strong>각 축에서는 스칼라배만 일어나는가?</strong> 두 수의 값을
+대입하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>ϕ</mi><mn>2</mn></msup><mo>=</mo><mi>ϕ</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\phi^2=\phi+1</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>ψ</mi><mn>2</mn></msup><mo>=</mo><mi>ψ</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\psi^2=\psi+1</annotation></semantics></math>임을
+확인할 수 있다. 직접 행렬을 곱해 보면
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><msub><mi>v</mi><mi>ϕ</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>ϕ</mi><mo>+</mo><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>ϕ</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mi>ϕ</mi><msub><mi>v</mi><mi>ϕ</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><mi>A</mi><msub><mi>v</mi><mi>ψ</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>ψ</mi><mo>+</mo><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>ψ</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mi>ψ</mi><msub><mi>v</mi><mi>ψ</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">Av_\phi=\begin{bmatrix}\phi+1\\\phi\end{bmatrix}=\phi v_\phi,
+\qquad
+Av_\psi=\begin{bmatrix}\psi+1\\\psi\end{bmatrix}=\psi v_\psi.</annotation></semantics></math>
+따라서 원래 벡터가
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><msub><mi>v</mi><mi>ϕ</mi></msub><mo>+</mo><mi>d</mi><msub><mi>v</mi><mi>ψ</mi></msub></mrow><annotation encoding="application/x-tex">cv_\phi+dv_\psi</annotation></semantics></math>라면,
+변환 뒤에는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>ϕ</mi><mi>c</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>v</mi><mi>ϕ</mi></msub><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>ψ</mi><mi>d</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>v</mi><mi>ψ</mi></msub></mrow><annotation encoding="application/x-tex">(\phi c)v_\phi+(\psi d)v_\psi</annotation></semantics></math>가
+된다. <strong>새 기저에서의 좌표
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(c,d)</annotation></semantics></math>는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>ϕ</mi><mi>c</mi><mo>,</mo><mi>ψ</mi><mi>d</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(\phi c,\psi d)</annotation></semantics></math>로
+바뀐다.</strong> 각 축에 따로 스칼라를 곱하는 행렬이므로, 새 기저에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">diag</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>ϕ</mi><mo>,</mo><mi>ψ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\operatorname{diag}(\phi,\psi)</annotation></semantics></math>이다.</li>
+</ul>
+<p>지금은 제시한 두 방향이 고유기저인지 확인했다. 행렬만 주어졌을 때
+이런 방향을 어떻게 찾는지 다음 절에서 살펴본다.</p>
 <h4
 id="특성다항식과-고유값-행렬식과-체의-선택.-characteristic-polynomial-determinant-eigenvalue">35.2
 특성다항식과 고유값: 행렬식과 체의 선택. (characteristic polynomial;
@@ -17448,6 +17773,29 @@ href="#xref-32-3">32.3절</a>에 의해 이는
 <p>을 만들고 그 근을 찾는다. 이것이 특성다항식을 만드는 목적이다. 변수
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>는
 시험해 볼 배율이며, 다항식의 근은 실제 고유값이다.</p>
+<p><strong>앞 절의 피보나치 고유기저를 직접 찾는다.</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">A=\begin{bmatrix}1&amp;1\\1&amp;0\end{bmatrix}</annotation></semantics></math>에
+대해
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">det</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mi>I</mi><mo>−</mo><mi>A</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>t</mi><mn>2</mn></msup><mo>−</mo><mi>t</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\det(tI-A)=t^2-t-1</annotation></semantics></math>을
+계산하면 두 근
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mo>,</mo><mi>ψ</mi></mrow><annotation encoding="application/x-tex">\phi,\psi</annotation></semantics></math>를
+얻는다. 그중 한 근을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>라
+하고,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>v</mi><mo>=</mo><mi>λ</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">Av=\lambda v</annotation></semantics></math>를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>a</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>b</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">v=\begin{bmatrix}a\\b\end{bmatrix}</annotation></semantics></math>에
+대해 풀어 보자. 둘째 줄에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mi>λ</mi><mi>b</mi></mrow><annotation encoding="application/x-tex">a=\lambda b</annotation></semantics></math>다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">b=0</annotation></semantics></math>이면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>도
+0이므로, 고유벡터 하나를 얻으려면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">b=1</annotation></semantics></math>로
+두면 된다. 첫째 줄은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>+</mo><mn>1</mn><mo>=</mo><msup><mi>λ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\lambda+1=\lambda^2</annotation></semantics></math>가
+되어 두 근에서 모두 성립한다. 이렇게
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>v</mi><mi>ϕ</mi></msub><annotation encoding="application/x-tex">v_\phi</annotation></semantics></math>와
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>v</mi><mi>ψ</mi></msub><annotation encoding="application/x-tex">v_\psi</annotation></semantics></math>를
+하나씩 얻는다.</p>
 <p><strong>실제 계산.</strong>
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">A=\begin{pmatrix}2&amp;1\\1&amp;2\end{pmatrix}</annotation></semantics></math>이면</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><msub><mi>p</mi><mi>A</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mrow><mi mathvariant="normal">det</mi><mo>&#8289;</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>t</mi><mo>−</mo><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>t</mi><mo>−</mo><mn>2</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>−</mo><mn>2</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>−</mo><mn>1</mn><mo>=</mo><msup><mi>t</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>t</mi><mo>+</mo><mn>3</mn><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>−</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
@@ -17470,20 +17818,9 @@ alt="특성다항식의 근과 해당 고유방향의 변화" />
 각각 하나의 방향을 0으로 보낸다. 모든 다른 실수
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>에서
 행렬식은 0이 아니므로 자명하지 않은 핵이 없다.</p>
-<p><strong>그런데 왜 이 다항식이 더 중요한가?</strong> 처음에는 스칼라
-고유값을 찾으려고 만들었다. 그런데 <a href="#xref-35-7">35.7절</a>에서는
-스칼라
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
-대신 행렬
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
-자체를 대입해도 영행렬이 된다는 것을 증명한다.</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>A</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>A</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>A</mi><mo>+</mo><mn>3</mn><mi>I</mi><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">p_A(A)=A^2-4A+3I=0.</annotation></semantics></math></p>
-<p>실제로
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mn>2</mn></msup><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>5</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>5</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>4</mn><mi>A</mi><mo>−</mo><mn>3</mn><mi>I</mi></mrow><annotation encoding="application/x-tex">A^2=\begin{pmatrix}5&amp;4\\4&amp;5\end{pmatrix}=4A-3I</annotation></semantics></math>이다.
-즉 특성다항식은 고유값을 알려 줄 뿐 아니라 행렬 자체가 만족하는 대수적
-관계까지 알려 준다. 이 두 사실은 구별한다. 고유값을 모두 찾았다고 해서
-고유벡터가 기저를 이룬다는 보장은 없으므로, Cayley–Hamilton 정리는 그
-경우에도 성립하는 별도의 정리다.</p>
+<p>특성다항식은 고유값을 찾는 데 쓰인다. <a
+href="#xref-35-7">35.7절</a>에서는 같은 다항식으로 행렬의 높은
+거듭제곱을 줄이는 방법을 본다.</p>
 <p><strong>기억법:</strong> 배율을 시험한다 →
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mi>I</mi><mo>−</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">tI-A</annotation></semantics></math>로
 차이를 구한다 → 0이 아닌 방향이 사라지는지 행렬식으로 조사한다 →
@@ -17509,79 +17846,6 @@ id="독립적인-고유벡터와-대각화-가능한-조건.-eigenvector-diagona
 diagonalization)</h4>
 <p><a id="xref-35-3"></a></p>
 <p><a id="353-독립적인-고유벡터와-대각화-가능한-조건"></a></p>
-<figure>
-<img src="../assets/fibonacci-sunflower.svg"
-alt="같은 해바라기 씨앗 배열에서 반대 방향으로 감기는 두 나선 무리. 34갈래와 55갈래 중 각각 7갈래를 표시했다." />
-<figcaption aria-hidden="true">같은 해바라기 씨앗 배열에서 반대 방향으로
-감기는 두 나선 무리. 34갈래와 55갈래 중 각각 7갈래를
-표시했다.</figcaption>
-</figure>
-<p><strong>해바라기에서 보는 피보나치 수.</strong> 그림은 씨앗을
-중심에서부터 바깥으로 배치하면서, 새 씨앗을 놓을 때마다 약
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>137.5</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">137.5^\circ</annotation></semantics></math>씩
-돌아간 모형이다. 배치 순서에서 34칸씩 건너뛰어 이으면 한쪽으로 감기는
-나선 무리가, 55칸씩 건너뛰면 반대쪽으로 감기는 나선 무리가 보인다. 34와
-55는 연속한 피보나치 수다. 이 수들이 어떤 반복 규칙에서 나오는지 행렬로
-살펴보자.</p>
-<p><strong>피보나치 행렬에서 실제로 기저를 바꿔 보자.</strong> 피보나치
-수열의 연속한 두 항
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>F</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>,</mo><msub><mi>F</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(F_{k+1},F_k)</annotation></semantics></math>을
-다음 쌍
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>F</mi><mrow><mi>k</mi><mo>+</mo><mn>2</mn></mrow></msub><mo>,</mo><msub><mi>F</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(F_{k+2},F_{k+1})</annotation></semantics></math>으로
-보내는 행렬은
-<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">A=\begin{bmatrix}1&amp;1\\1&amp;0\end{bmatrix}</annotation></semantics></math>
-이다. 표준기저로 쓰면 첫째 출력 좌표는 두 입력 좌표의 합이다. 두 좌표가
-제각기 일정한 배율로만 변하는 기저를 찾아보자.</p>
-<ol type="1">
-<li><strong>배율을 찾는다.</strong>
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">det</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mi>I</mi><mo>−</mo><mi>A</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>t</mi><mn>2</mn></msup><mo>−</mo><mi>t</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\det(tI-A)=t^2-t-1</annotation></semantics></math>의
-두 근을
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><msqrt><mn>5</mn></msqrt><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\phi=(1+\sqrt5)/2</annotation></semantics></math>,
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ψ</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msqrt><mn>5</mn></msqrt><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\psi=(1-\sqrt5)/2</annotation></semantics></math>라
-하자.</li>
-<li><strong>각 배율에 맞는 방향을 찾는다.</strong> 고유벡터를
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>a</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>b</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">v=\begin{bmatrix}a\\b\end{bmatrix}</annotation></semantics></math>로
-쓰면
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>v</mi><mo>=</mo><mi>λ</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">Av=\lambda v</annotation></semantics></math>의
-둘째 줄은
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mi>λ</mi><mi>b</mi></mrow><annotation encoding="application/x-tex">a=\lambda b</annotation></semantics></math>이다.
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">b=1</annotation></semantics></math>로
-잡으면 첫째 줄은
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>+</mo><mn>1</mn><mo>=</mo><msup><mi>λ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\lambda+1=\lambda^2</annotation></semantics></math>가
-되어 두 근에서 모두 성립한다. 따라서
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>ϕ</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>ϕ</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">v_\phi=\begin{bmatrix}\phi\\1\end{bmatrix}</annotation></semantics></math>와
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>ψ</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>ψ</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">v_\psi=\begin{bmatrix}\psi\\1\end{bmatrix}</annotation></semantics></math>를
-얻는다.</li>
-<li><strong>두 방향을 새 좌표축으로 삼는다.</strong> 두 벡터를 열에 놓은
-행렬
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>ϕ</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>ψ</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">P=\begin{bmatrix}\phi&amp;\psi\\1&amp;1\end{bmatrix}</annotation></semantics></math>는
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">det</mi><mo>&#8289;</mo></mrow><mi>P</mi><mo>=</mo><mi>ϕ</mi><mo>−</mo><mi>ψ</mi><mo>=</mo><msqrt><mn>5</mn></msqrt></mrow><annotation encoding="application/x-tex">\det P=\phi-\psi=\sqrt5</annotation></semantics></math>이므로
-가역이다. 새 좌표
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>c</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>d</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">x=\begin{bmatrix}c\\d\end{bmatrix}</annotation></semantics></math>를
-원래 벡터
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mi>x</mi><mo>=</mo><mi>c</mi><msub><mi>v</mi><mi>ϕ</mi></msub><mo>+</mo><mi>d</mi><msub><mi>v</mi><mi>ψ</mi></msub></mrow><annotation encoding="application/x-tex">Px=cv_\phi+dv_\psi</annotation></semantics></math>로
-바꾸고,
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>를
-적용한 다음
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>P</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><annotation encoding="application/x-tex">P^{-1}</annotation></semantics></math>로
-새 좌표를 읽으면
-<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>P</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi>A</mi><mi>P</mi><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>c</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>d</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><msup><mi>P</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mi>ϕ</mi><msub><mi>v</mi><mi>ϕ</mi></msub><mo>+</mo><mi>d</mi><mi>ψ</mi><msub><mi>v</mi><mi>ψ</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>ϕ</mi><mi>c</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>ψ</mi><mi>d</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msup><mi>P</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi>A</mi><mi>P</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>ϕ</mi></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>ψ</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">P^{-1}AP\begin{bmatrix}c\\d\end{bmatrix}
-=P^{-1}(c\phi v_\phi+d\psi v_\psi)
-=\begin{bmatrix}\phi c\\\psi d\end{bmatrix},
-\qquad P^{-1}AP=\begin{bmatrix}\phi&amp;0\\0&amp;\psi\end{bmatrix}.</annotation></semantics></math>
-이제 새 좌표에서 한 번 전진할 때 두 성분이 각각
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ϕ</mi><annotation encoding="application/x-tex">\phi</annotation></semantics></math>배,
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ψ</mi><annotation encoding="application/x-tex">\psi</annotation></semantics></math>배가
-된다.
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>번
-전진하면 각각
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ϕ</mi><mi>k</mi></msup><annotation encoding="application/x-tex">\phi^k</annotation></semantics></math>배,
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ψ</mi><mi>k</mi></msup><annotation encoding="application/x-tex">\psi^k</annotation></semantics></math>배다.</li>
-</ol>
-<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>v</mi><mo>=</mo><mi>λ</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">Av=\lambda v</annotation></semantics></math>는
-원래 좌표에서도 성립하는 관계다. 기저변환이 하는 일은 그 관계를 만족하는
-벡터들로 좌표축을 채워, 임의의 벡터에 대한 계산을 각 축의 스칼라곱으로
-바꾸는 것이다.</p>
 <p><strong>언제 모든 축을 고유방향으로 잡을 수 있는가?</strong>
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>차원에서
 독립인 고유벡터를
@@ -17620,37 +17884,48 @@ alt="같은 해바라기 씨앗 배열에서 반대 방향으로 감기는 두 �
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">diag</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo>,</mo><mi>−</mi><mi>i</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\operatorname{diag}(i,-i)</annotation></semantics></math>로
 대각화한다.</td>
 </tr>
-<tr>
-<td>이차 이하 다항식의 미분
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math></td>
-<td>유일한 고유값은 0이고 고유공간은 상수 다항식의 1차원 공간이다.
-실수와 복소수 어느 쪽에서도 고유벡터 세 개로 기저를 채울 수 없다.</td>
-</tr>
 </tbody>
 </table>
-<p><strong>미분에서는 어디까지 단순화할 수 있을까?</strong> 기저
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mi>t</mi><mo>,</mo><msup><mi>t</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,t,t^2)</annotation></semantics></math>에서는
+<p><strong>미분 행렬 — 고유벡터 하나로 어디까지 단순화할 수
+있을까?</strong> 이차 이하 실수 다항식의 공간에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>p</mi><mo>′</mo></msup></mrow><annotation encoding="application/x-tex">D(p)=p&#39;</annotation></semantics></math>라
+하자. 먼저 기저
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mi>t</mi><mo>,</mo><msup><mi>t</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,t,t^2)</annotation></semantics></math>의
+세 벡터를 각각 미분한다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">D(1)=0</annotation></semantics></math>,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">D(t)=1</annotation></semantics></math>,
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>t</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>2</mn><mi>t</mi></mrow><annotation encoding="application/x-tex">D(t^2)=2t</annotation></semantics></math>이므로,
-마지막 기저벡터를
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>t</mi><mn>2</mn></msup><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">t^2/2</annotation></semantics></math>로
-바꾸면 두 연결의 계수가 모두 1이 된다.
-<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>D</mi><msub><mo stretchy="false" form="postfix">]</mo><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mi>t</mi><mo>,</mo><msup><mi>t</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mspace width="1.0em"></mspace><mo>→</mo><mspace width="1.0em"></mspace><mo stretchy="false" form="prefix">[</mo><mi>D</mi><msub><mo stretchy="false" form="postfix">]</mo><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mi>t</mi><mo>,</mo><msup><mi>t</mi><mn>2</mn></msup><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mfrac><msup><mi>t</mi><mn>2</mn></msup><mn>2</mn></mfrac><mover><mo>→</mo><mi>D</mi></mover><mi>t</mi><mover><mo>→</mo><mi>D</mi></mover><mn>1</mn><mover><mo>→</mo><mi>D</mi></mover><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">[D]_{(1,t,t^2)}
-=\begin{bmatrix}0&amp;1&amp;0\\0&amp;0&amp;2\\0&amp;0&amp;0\end{bmatrix}
-\quad\longrightarrow\quad
-[D]_{(1,t,t^2/2)}
-=\begin{bmatrix}0&amp;1&amp;0\\0&amp;0&amp;1\\0&amp;0&amp;0\end{bmatrix},
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>t</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>2</mn><mi>t</mi></mrow><annotation encoding="application/x-tex">D(t^2)=2t</annotation></semantics></math>이다.
+이 결과의 기저 좌표를 순서대로 열에 넣으면 미분 행렬을 얻는다.
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>D</mi><msub><mo stretchy="false" form="postfix">]</mo><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mi>t</mi><mo>,</mo><msup><mi>t</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">[D]_{(1,t,t^2)}=\begin{bmatrix}0&amp;1&amp;0\\0&amp;0&amp;2\\0&amp;0&amp;0\end{bmatrix}.</annotation></semantics></math></p>
+<p><strong>고유벡터를 하나 제시해 보자.</strong> 상수 다항식
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn><mo>⋅</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">D(1)=0\cdot1</annotation></semantics></math>이므로
+고유값 0의 고유벡터다. 이 행렬의 대각은 모두 0이어서 고유값은 0뿐이고,
+미분해서 0이 되는 다항식은 상수뿐이다. 따라서 고유벡터는 모두
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>이
+만드는 한 방향에 놓인다. 세 축을 고유벡터로 채우려면 독립인 방향이 세 개
+필요하므로 대각화할 수 없다.</p>
+<p><strong>그 한 방향을 살려 새 기저를 놓아 보자.</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mi>t</mi><mo>,</mo><msup><mi>t</mi><mn>2</mn></msup><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,t,t^2/2)</annotation></semantics></math>를
+제시한다. 원래 기저의 마지막 벡터에 0이 아닌 스칼라를 곱했으므로 여전히
+기저다. 다시 하나씩 미분해 확인하면
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><msup><mi>t</mi><mn>2</mn></msup><mn>2</mn></mfrac><mover><mo>→</mo><mi>D</mi></mover><mi>t</mi><mover><mo>→</mo><mi>D</mi></mover><mn>1</mn><mover><mo>→</mo><mi>D</mi></mover><mn>0</mn><mo>,</mo><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">[</mo><mi>D</mi><msub><mo stretchy="false" form="postfix">]</mo><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mi>t</mi><mo>,</mo><msup><mi>t</mi><mn>2</mn></msup><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{t^2}{2}\xrightarrow{D}t\xrightarrow{D}1\xrightarrow{D}0,
 \qquad
-\frac{t^2}{2}\xrightarrow{D}t\xrightarrow{D}1\xrightarrow{D}0.</annotation></semantics></math>
-피보나치 행렬에서는 두 축이 각각 자기 배율로 움직였다. 미분에서는 세
-축이 한 사슬을 이룬다. 이 사슬을 더 짧은 사슬들로 쪼갤 수도 없다. 길이가
-최대 2인 사슬들만 있으면 두 번 미분했을 때 모두 0이 되어야 하지만,
-실제로는
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>D</mi><mn>2</mn></msup><mo stretchy="false" form="prefix">(</mo><msup><mi>t</mi><mn>2</mn></msup><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">D^2(t^2/2)=1</annotation></semantics></math>이기
-때문이다. 세 번 미분하면 모든 입력이 0이 되므로
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>D</mi><mn>3</mn></msup><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">D^3=0</annotation></semantics></math>이다.
-이렇게 거듭제곱을 하면 결국 영사상이 되는 연산자를
-<strong>멱영(nilpotent)</strong>이라고 한다.</p>
+[D]_{(1,t,t^2/2)}=\begin{bmatrix}0&amp;1&amp;0\\0&amp;0&amp;1\\0&amp;0&amp;0\end{bmatrix}.</annotation></semantics></math>
+고유벡터
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>
+앞에서 사슬이 끝난다. 나머지 두 벡터는 미분할 때 각각 바로 앞 벡터로
+가므로, 남은 두 연결의 계수를 모두 1로 맞출 수 있다.</p>
+<p><strong>이 예에서는 세 칸짜리 사슬이 최선이다.</strong> 세 번
+미분하면 어떤 입력도 0이 되지만, 두 번 미분하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>D</mi><mn>2</mn></msup><mo stretchy="false" form="prefix">(</mo><msup><mi>t</mi><mn>2</mn></msup><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">D^2(t^2/2)=1</annotation></semantics></math>이
+남는다. 기저를 바꿔 길이가 최대 두 칸인 사슬들로 나눌 수 있었다면 어떤
+입력도 두 번 만에 0이 되었을 것이다. 따라서 이 세 칸은 한 블록으로 함께
+다뤄야 한다. 이렇게 거듭제곱을 하면 결국 영사상이 되는 연산자를
+<strong>멱영(nilpotent)</strong>이라고 한다. 이 절에서는 제시한 기저에서
+실제로 무슨 일이 일어나는지 확인했다. 고유벡터에 이어질 사슬을 어떻게
+찾아 기저를 만드는지, 그리고 그런 기저가 왜 존재하는지는 <a
+href="#xref-36-3">36.3절</a>에서 다룬다.</p>
 <p><strong>다른 행렬에서는 어디까지 갈 수 있는가?</strong> 복소수
 위에서는 모든 정사각행렬을 기저를 바꿔 <strong>위삼각행렬</strong>로 쓸
 수 있다. 대각에는 고유값이 놓이고, 대각선 위에는 한 좌표가 앞쪽 좌표에
@@ -17846,9 +18121,72 @@ href="../notes/strang-applications.html">PageRank 계산 실습</a></p>
 총생산은
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo>−</mo><mi>A</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi>d</mi></mrow><annotation encoding="application/x-tex">(I-A)^{-1}d</annotation></semantics></math>다(<a
 href="03.html#xref-48-4">48.4절</a>).</p>
-<h4 id="cayleyhamilton-정리-반복되는-변환을-유한한-관계로-압축한다">35.7
-Cayley–Hamilton 정리 — 반복되는 변환을 유한한 관계로 압축한다</h4>
+<h4 id="케일리해밀턴-정리-높은-거듭제곱을-줄이는-관계">35.7
+케일리–해밀턴 정리 — 높은 거듭제곱을 줄이는 관계</h4>
 <p><a id="xref-35-7"></a></p>
+<p><strong>정리 (케일리–해밀턴, Cayley–Hamilton).</strong> 정사각행렬
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>의
+특성다항식을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>A</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">det</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mi>I</mi><mo>−</mo><mi>A</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p_A(t)=\det(tI-A)</annotation></semantics></math>라
+하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>A</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">p_A(A)=0</annotation></semantics></math>이다.
+상수항에는 항등행렬
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math>를
+곱하고, 오른쪽의 0은 영행렬이다. 이 정리는 고유벡터가 기저를 이루지
+못하는 경우에도 성립한다.</p>
+<p>예를 들어 피보나치 행렬의 특성다항식은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>t</mi><mn>2</mn></msup><mo>−</mo><mi>t</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t^2-t-1</annotation></semantics></math>이었다.
+정리를 적용하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mn>2</mn></msup><mo>=</mo><mi>A</mi><mo>+</mo><mi>I</mi></mrow><annotation encoding="application/x-tex">A^2=A+I</annotation></semantics></math>를
+얻는다. 따라서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mn>3</mn></msup><mo>=</mo><msup><mi>A</mi><mn>2</mn></msup><mo>+</mo><mi>A</mi><mo>=</mo><mn>2</mn><mi>A</mi><mo>+</mo><mi>I</mi></mrow><annotation encoding="application/x-tex">A^3=A^2+A=2A+I</annotation></semantics></math>이고,
+같은 관계를 반복해서 쓰면 더 높은 거듭제곱도
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math>와
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>의
+선형결합으로 줄일 수 있다. <a href="#xref-35a">35A장</a>에서 정리의
+증명과 응용을 다룬다.</p>
+<p><strong><a href="#xref-23a">23A장</a> 연결:</strong> 대각화할 수
+있으면 대각 표현에서 Trace가 고유값의 합으로 나타난다. 일반적으로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">det</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mi>I</mi><mo>−</mo><mi>A</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\det(\lambda I-A)</annotation></semantics></math>의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>λ</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><annotation encoding="application/x-tex">\lambda^{n-1}</annotation></semantics></math>
+계수는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">r</mi></mrow><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">-\mathrm{tr}(A)</annotation></semantics></math>다.
+특성다항식이 분해되는 체에서 대수적 중복도까지 셀 때 Trace는 고유값의
+합, 행렬식은 그 곱이다.</p>
+<p><strong>남는 질문:</strong> 전단
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">A=\begin{bmatrix}1&amp;1\\0&amp;1\end{bmatrix}</annotation></semantics></math>은
+고유값이 1 하나뿐이고, 방향이 그대로인 벡터도
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,0)</annotation></semantics></math>
+방향 하나뿐이다. 대각화할 고유벡터가 모자란다. 그런데
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mi>n</mi></msup><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>n</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">A^n=\begin{bmatrix}1&amp;n\\0&amp;1\end{bmatrix}</annotation></semantics></math>은
+고유값의 거듭제곱
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>1</mn><mi>n</mi></msup><annotation encoding="application/x-tex">1^n</annotation></semantics></math>으로는
+설명되지 않게
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>에
+비례해 자란다. 고유벡터가 부족할 때 반복 적용을 무엇으로 계산할까? → <a
+href="#xref-36">36장</a> Jordan 형</p>
+<p><strong>선행:</strong> <a href="#xref-21">21</a>·<a
+href="#xref-23">23</a>·<a href="#xref-32">32</a>·<a
+href="#xref-34">34장</a> 핵, 기저변환, 행렬식, 불변공간; 복소수의 근에는
+<a href="01.html#xref-15">15장</a>. Trace 연결은 <a
+href="#xref-23a-2">23A.2절</a>을 참조한다.</p>
+<p><strong>다시 만나는 곳:</strong> <a href="#xref-41">41장</a>의 직교
+대각화, <a href="04.html#xref-81">81장</a>의 선형시스템, <a
+href="05.html#xref-106">106</a>–<a href="05.html#xref-107">107장</a>의
+고유함수와 푸리에 기저에 사용한다.</p>
+<p><strong>응용 실습.</strong> 두 지역의 인구 이동에서 정상 비율과 그
+비율에 가까워지는 속도를 두 고유값으로 읽는다. <a
+href="../notes/strang-applications.html">Strang의 마르코프 행렬에서
+이어지는 실습</a></p>
+<h3 id="a장-케일리해밀턴-정리-cayleyhamilton-theorem">35A장
+케일리–해밀턴 정리 (Cayley–Hamilton Theorem)</h3>
+<p><a id="xref-35a"></a></p>
+<p><strong>선택 심화</strong></p>
+<p><strong>핵심 질문:</strong> 행렬이 만족하는 다항식으로 반복 계산과
+관측값의 변화를 어떻게 설명할 수 있는가?</p>
+<h4 id="a.1-케일리해밀턴-정리의-진술과-증명">35A.1 케일리–해밀턴 정리의
+진술과 증명</h4>
+<p><a id="xref-35a-1"></a></p>
 <p><strong>무엇을 해결하려는가?</strong> <a href="#xref-33">33장</a>에서
 연산자의 다항식
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p(A)</annotation></semantics></math>를
@@ -18028,9 +18366,9 @@ c_0I+c_1A+\cdots+c_{n-1}A^{n-1}+A^n
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Q</mi><mi>j</mi></msub><annotation encoding="application/x-tex">Q_j</annotation></semantics></math>들이
 상쇄되고 특성다항식의 행렬값만 남는다.</p>
 <h4
-id="cayleyhamilton-정리의-응용-당연한-계산에서-예상하지-못한-결과까지">35.8
-Cayley–Hamilton 정리의 응용 — 당연한 계산에서 예상하지 못한
-결과까지</h4>
+id="a.2-케일리해밀턴-정리의-응용-당연한-계산에서-예상하지-못한-결과까지">35A.2
+케일리–해밀턴 정리의 응용 — 당연한 계산에서 예상하지 못한 결과까지</h4>
+<p><a id="xref-35a-2"></a></p>
 <p>이 정리를 왜 배워야 하는지 실제 문제에서 확인하자. 공통 발상은
 하나다.
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mi>n</mi></msup><annotation encoding="application/x-tex">A^n</annotation></semantics></math>
@@ -18384,8 +18722,9 @@ href="06.html#xref-126a">126A장</a>의 상태 추정으로 이어지는
 무한히 늘지 않는다. 높은 거듭제곱이 이미 가진 연산들의 선형결합으로
 돌아온다면 역산, 사영, 시간발전, 관측 시계열에도 그 관계를 사용할 수
 있는지 물어보자.</p>
-<h4 id="실측실제-기록으로-확인하는-cayleyhamilton-정리">35.9 실측·실제
-기록으로 확인하는 Cayley–Hamilton 정리</h4>
+<h4 id="a.3-실측실제-기록으로-확인하는-케일리해밀턴-정리">35A.3
+실측·실제 기록으로 확인하는 케일리–해밀턴 정리</h4>
+<p><a id="xref-35a-3"></a></p>
 <p>앞 절의 설명용 행렬에서 벗어나, 실제 관측 또는 역사적 기록으로 구성한
 행렬에서도 같은 구조가 어떻게 나타나는지 확인해 보자. 중요한 구별이
 있다. <strong>정리는 일단 정해진 행렬에 정확하게 성립하지만, 자료에
@@ -18736,39 +19075,6 @@ w_{k+15}={}&amp;20w_{k+13}+6w_{k+12}-139w_{k+11}
 정확한 등식을 확인한다. 세 문제의 차이를 기억하자. 정리는 언제나 정해진
 행렬에 적용되지만 <strong>행렬을 만드는 방식, 자료의 의미와 계산의
 정확도</strong>에 따라 응용 결과를 해석하는 방법은 다르다.</p>
-<p><strong><a href="#xref-23a">23A장</a> 연결:</strong> 대각화할 수
-있으면 대각 표현에서 Trace가 고유값의 합으로 나타난다. 일반적으로
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">det</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mi>I</mi><mo>−</mo><mi>A</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\det(\lambda I-A)</annotation></semantics></math>의
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>λ</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><annotation encoding="application/x-tex">\lambda^{n-1}</annotation></semantics></math>
-계수는
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">r</mi></mrow><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">-\mathrm{tr}(A)</annotation></semantics></math>다.
-특성다항식이 분해되는 체에서 대수적 중복도까지 셀 때 Trace는 고유값의
-합, 행렬식은 그 곱이다.</p>
-<p><strong>남는 질문:</strong> 전단
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">A=\begin{bmatrix}1&amp;1\\0&amp;1\end{bmatrix}</annotation></semantics></math>은
-고유값이 1 하나뿐이고, 방향이 그대로인 벡터도
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,0)</annotation></semantics></math>
-방향 하나뿐이다. 대각화할 고유벡터가 모자란다. 그런데
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mi>n</mi></msup><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>n</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">A^n=\begin{bmatrix}1&amp;n\\0&amp;1\end{bmatrix}</annotation></semantics></math>은
-고유값의 거듭제곱
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>1</mn><mi>n</mi></msup><annotation encoding="application/x-tex">1^n</annotation></semantics></math>으로는
-설명되지 않게
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>에
-비례해 자란다. 고유벡터가 부족할 때 반복 적용을 무엇으로 계산할까? → <a
-href="#xref-36">36장</a> Jordan 형</p>
-<p><strong>선행:</strong> <a href="#xref-21">21</a>·<a
-href="#xref-23">23</a>·<a href="#xref-32">32</a>·<a
-href="#xref-34">34장</a> 핵, 기저변환, 행렬식, 불변공간; 복소수의 근에는
-<a href="01.html#xref-15">15장</a>. Trace 연결은 <a
-href="#xref-23a-2">23A.2절</a>을 참조한다.</p>
-<p><strong>다시 만나는 곳:</strong> <a href="#xref-41">41장</a>의 직교
-대각화, <a href="04.html#xref-81">81장</a>의 선형시스템, <a
-href="05.html#xref-106">106</a>–<a href="05.html#xref-107">107장</a>의
-고유함수와 푸리에 기저에 사용한다.</p>
-<p><strong>응용 실습.</strong> 두 지역의 인구 이동에서 정상 비율과 그
-비율에 가까워지는 속도를 두 고유값으로 읽는다. <a
-href="../notes/strang-applications.html">Strang의 마르코프 행렬에서
-이어지는 실습</a></p>
 <h3
 id="장-최소다항식과-jordan-정규형-minimal-polynomial-and-jordan-canonical-form">36장
 최소다항식과 Jordan 정규형 (Minimal Polynomial and Jordan Canonical
@@ -18818,7 +19124,7 @@ id="최소다항식-반복되는-연산을-얼마나-짧은-관계로-설명할-
 쓰면
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">r(T)=0</annotation></semantics></math>이므로
 나머지는 0이다. 즉 모든 소거다항식은 최소다항식의 배수다. <a
-href="#xref-35-7">35.7절</a>에서 직접 증명했듯 특성다항식도
+href="#xref-35a-1">35A.1절</a>에서 직접 증명했듯 특성다항식도
 소거다항식이므로
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>m</mi><mi>T</mi></msub><annotation encoding="application/x-tex">m_T</annotation></semantics></math>는
 그 다항식을 나눈다. 최소다항식의 존재와 유일성에는 그 정리가 필요하지
@@ -18929,7 +19235,7 @@ operator)</h4>
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>에서
 모든 복소 고유값이 0이라는 조건은 멱영성과 동치다. 특성다항식이
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>N</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>t</mi><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">p_N(t)=t^n</annotation></semantics></math>이면
-<a href="#xref-35">35.7절</a>의 Cayley–Hamilton 정리에 의해
+<a href="#xref-35-7">35.7절</a>의 Cayley–Hamilton 정리에 의해
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>N</mi><mi>n</mi></msup><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">N^n=0</annotation></semantics></math>이다.
 반대로 멱영이고
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mi>v</mi><mo>=</mo><mi>λ</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">Nv=\lambda v</annotation></semantics></math>인
@@ -19115,7 +19421,7 @@ href="10.html#xref-159-2">159.2절</a>의 임계감쇠에서 다시 만난다.</
 <h4 id="다항식으로-반복-계산을-줄인다.-polynomial">36.5 다항식으로 반복
 계산을 줄인다. (polynomial)</h4>
 <p><a id="365-다항식으로-반복-계산을-줄인다"></a></p>
-<p><strong><a href="#xref-35-7">35.7절</a>에서 Jordan 형 없이 증명한
+<p><strong><a href="#xref-35a-1">35A.1절</a>에서 Jordan 형 없이 증명한
 Cayley–Hamilton 정리를 이제 Jordan 형으로 다시 해석한다.</strong> <a
 href="#xref-36-3">36.3절</a>의 분해에서
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mi>λ</mi></msub><mo>=</mo><mrow><mi mathvariant="normal">dim</mi><mo>&#8289;</mo></mrow><msub><mi>V</mi><mi>λ</mi></msub></mrow><annotation encoding="application/x-tex">d_\lambda=\dim V_\lambda</annotation></semantics></math>라
@@ -19143,8 +19449,8 @@ href="#xref-36-3">36.3절</a>의 분해에서
 특성다항식을 나눈다. 실수 행렬도 복소화하여 같은 결과를 얻고 실수
 부분공간으로 제한하면 된다. 일반 체에서는 분해체로 스칼라를 확장한 뒤
 같은 논리를 적용하고 원래 행렬의 성분으로 돌아오면 된다. <a
-href="#xref-35-7">35.7절</a>의 직접 증명은 Jordan 형에 의존하지 않는다.
-이 절의 별도 증명도 최소다항식의 존재에서 Jordan 형을 독립적으로
+href="#xref-35a-1">35A.1절</a>의 직접 증명은 Jordan 형에 의존하지
+않는다. 이 절의 별도 증명도 최소다항식의 존재에서 Jordan 형을 독립적으로
 구성하였으므로 논리적 순환이 없다. 예를 들어
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">T=\begin{bmatrix}1&amp;1\\0&amp;1\end{bmatrix}</annotation></semantics></math>에서
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo>−</mo><mi>I</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">(T-I)^2=0</annotation></semantics></math>이므로
