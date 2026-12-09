@@ -19833,9 +19833,9 @@ href="https://networkx.org/documentation/stable/reference/generated/networkx.gen
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>를
 곱해도 모든 점수가 같은 배율로 바뀐다. 바로
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>x</mi><mo>=</mo><mi>λ</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">Ax=\lambda x</annotation></semantics></math>다.
-여기서 가장 큰 고유값 <span
-class="math inline">$\lambdapprox65.026$</span>은 전체 행렬의 공통
-배율이고, 인물별 점수는 고유벡터
+여기서 가장 큰 고유값
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>≈</mo><mn>65.026</mn></mrow><annotation encoding="application/x-tex">\lambda\approx65.026</annotation></semantics></math>은
+전체 행렬의 공통 배율이고, 인물별 점수는 고유벡터
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>의
 각 성분이다. 이 점수를 <strong>고유벡터 중심성(eigenvector
 centrality)</strong>이라 한다.</p>
@@ -21288,6 +21288,28 @@ class="marginnote"><strong>이 분해를 하려고 베주 항등식을
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>e</mi><mn>2</mn></msub><annotation encoding="application/x-tex">e_2</annotation></semantics></math>는
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><msub><mi>e</mi><mn>2</mn></msub><mo>=</mo><mn>5</mn><msub><mi>e</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">Ae_2=5e_2</annotation></semantics></math>이므로
 크기 1의 블록을 이룬다.</p>
+<p><a id="jordan-form-python"></a></p>
+<p><strong>Python으로 같은 행렬을 계산해 보자.</strong> <a
+href="https://docs.sympy.org/latest/modules/matrices/matrices.html#sympy.matrices.matrixbase.MatrixBase.jordan_form">SymPy의
+<code>jordan_form()</code> 문서</a>에 따라 예 3의 행렬을 정수 성분
+그대로 입력한다. 반환값
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>의
+열은 새 기저벡터이고,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math>는
+그 기저에서 본 행렬이다.</p>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sympy <span class="im">import</span> Matrix</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> Matrix([[<span class="dv">2</span>, <span class="dv">0</span>, <span class="dv">4</span>],</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>            [<span class="dv">0</span>, <span class="dv">5</span>, <span class="dv">0</span>],</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>            [<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">2</span>]])</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>P, J <span class="op">=</span> A.jordan_form()</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(J.tolist())  <span class="co"># [[2, 1, 0], [0, 2, 0], [0, 0, 5]]</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> A <span class="op">==</span> P <span class="op">*</span> J <span class="op">*</span> P.inv()</span></code></pre></div>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>의
+열은 손으로 고른 기저와 스칼라배만큼 다를 수 있다. 예를 들어 사슬 전체를
+같은 0 아닌 수로 곱하면, 앞 벡터를 계수 1로 얻는 관계가 유지된다.</p>
 <h4 id="거듭제곱과-시간발전에서-jordan-블록이-하는-일.">36.4 거듭제곱과
 시간발전에서 Jordan 블록이 하는 일.</h4>
 <p><a id="xref-36-4"></a></p>
@@ -26597,7 +26619,7 @@ BY 4.0
 class="sidenote"><sup>1</sup> <a
 href="https://doi.org/10.24432/C56C76">Fisher, Iris, UCI, CC BY
 4.0</a></span></p>
-<div class="sourceCode" id="cb6"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> matrix-decompositions.py</span></code></pre></div>
+<div class="sourceCode" id="cb7"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> matrix-decompositions.py</span></code></pre></div>
 <p>이 여섯 개체의 중심화한 데이터에서 특잇값은 약
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4.644979</mn><mo>,</mo><mspace width="0.222em"></mspace><mn>1.013657</mn></mrow><annotation encoding="application/x-tex">4.644979,\ 1.013657</annotation></semantics></math>이다.
 첫 방향 하나만 남기면 프로베니우스 노름 오차는 약
@@ -26751,37 +26773,37 @@ Jordan 형 (<a href="#xref-35">35</a>–<a href="#xref-36">36장</a>)</td>
 </tbody>
 </table>
 <p><strong>Python (NumPy)</strong></p>
-<div class="sourceCode" id="cb7"><pre
-class="sourceCode python"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>upper <span class="op">=</span> np.array([[<span class="dv">2</span>, <span class="dv">1</span>], [<span class="dv">0</span>, <span class="dv">3</span>]])</span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>lower <span class="op">=</span> upper.T</span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>symmetric <span class="op">=</span> np.array([[<span class="dv">2</span>, <span class="dv">1</span>], [<span class="dv">1</span>, <span class="dv">2</span>]])</span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>coupled <span class="op">=</span> np.array([[<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>], [<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>], [<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">2</span>]])</span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>separate <span class="op">=</span> np.array([[<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">0</span>], [<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>], [<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">2</span>]])</span>
-<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>diagonal <span class="op">=</span> np.diag([<span class="dv">2</span>, <span class="dv">3</span>])</span>
-<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>projection <span class="op">=</span> np.ones((<span class="dv">2</span>, <span class="dv">2</span>)) <span class="op">/</span> <span class="dv">2</span></span>
-<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>swap <span class="op">=</span> np.array([[<span class="dv">0</span>, <span class="dv">1</span>], [<span class="dv">1</span>, <span class="dv">0</span>]])</span>
-<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>transition <span class="op">=</span> np.array([[<span class="dv">3</span><span class="op">/</span><span class="dv">4</span>, <span class="dv">1</span><span class="op">/</span><span class="dv">4</span>], [<span class="dv">1</span><span class="op">/</span><span class="dv">2</span>, <span class="dv">1</span><span class="op">/</span><span class="dv">2</span>]])</span>
-<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> show(label, vector):</span>
-<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(label, <span class="op">*</span>vector)</span>
-<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.array([<span class="dv">2</span>, <span class="dv">1</span>])</span>
-<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>last <span class="op">=</span> np.array([<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>])</span>
-<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>start_a <span class="op">=</span> np.array([<span class="dv">1</span>, <span class="dv">0</span>])  <span class="co"># Probability is a row vector.</span></span>
-<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>show(<span class="st">&quot;upper&quot;</span>, upper <span class="op">@</span> x)</span>
-<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>show(<span class="st">&quot;lower&quot;</span>, lower <span class="op">@</span> x)</span>
-<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>show(<span class="st">&quot;symmetric_same&quot;</span>, symmetric <span class="op">@</span> [<span class="dv">1</span>, <span class="dv">1</span>])</span>
-<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a>show(<span class="st">&quot;symmetric_opposite&quot;</span>, symmetric <span class="op">@</span> [<span class="dv">1</span>, <span class="op">-</span><span class="dv">1</span>])</span>
-<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>show(<span class="st">&quot;block_coupled&quot;</span>, coupled <span class="op">@</span> last)</span>
-<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>show(<span class="st">&quot;block_separate&quot;</span>, separate <span class="op">@</span> last)</span>
-<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a>show(<span class="st">&quot;diagonal&quot;</span>, diagonal <span class="op">@</span> x)</span>
-<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a>show(<span class="st">&quot;projection_once&quot;</span>, projection <span class="op">@</span> x)</span>
-<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a>show(<span class="st">&quot;projection_twice&quot;</span>, projection <span class="op">@</span> (projection <span class="op">@</span> x))</span>
-<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a>show(<span class="st">&quot;swap_once&quot;</span>, swap <span class="op">@</span> x)</span>
-<span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a>show(<span class="st">&quot;swap_twice&quot;</span>, swap <span class="op">@</span> (swap <span class="op">@</span> x))</span>
-<span id="cb7-30"><a href="#cb7-30" aria-hidden="true" tabindex="-1"></a>show(<span class="st">&quot;transition_from_A&quot;</span>, start_a <span class="op">@</span> transition)</span></code></pre></div>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>upper <span class="op">=</span> np.array([[<span class="dv">2</span>, <span class="dv">1</span>], [<span class="dv">0</span>, <span class="dv">3</span>]])</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>lower <span class="op">=</span> upper.T</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>symmetric <span class="op">=</span> np.array([[<span class="dv">2</span>, <span class="dv">1</span>], [<span class="dv">1</span>, <span class="dv">2</span>]])</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>coupled <span class="op">=</span> np.array([[<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>], [<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>], [<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">2</span>]])</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>separate <span class="op">=</span> np.array([[<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">0</span>], [<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>], [<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">2</span>]])</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>diagonal <span class="op">=</span> np.diag([<span class="dv">2</span>, <span class="dv">3</span>])</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>projection <span class="op">=</span> np.ones((<span class="dv">2</span>, <span class="dv">2</span>)) <span class="op">/</span> <span class="dv">2</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>swap <span class="op">=</span> np.array([[<span class="dv">0</span>, <span class="dv">1</span>], [<span class="dv">1</span>, <span class="dv">0</span>]])</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>transition <span class="op">=</span> np.array([[<span class="dv">3</span><span class="op">/</span><span class="dv">4</span>, <span class="dv">1</span><span class="op">/</span><span class="dv">4</span>], [<span class="dv">1</span><span class="op">/</span><span class="dv">2</span>, <span class="dv">1</span><span class="op">/</span><span class="dv">2</span>]])</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> show(label, vector):</span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(label, <span class="op">*</span>vector)</span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.array([<span class="dv">2</span>, <span class="dv">1</span>])</span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>last <span class="op">=</span> np.array([<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>])</span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>start_a <span class="op">=</span> np.array([<span class="dv">1</span>, <span class="dv">0</span>])  <span class="co"># Probability is a row vector.</span></span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a>show(<span class="st">&quot;upper&quot;</span>, upper <span class="op">@</span> x)</span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a>show(<span class="st">&quot;lower&quot;</span>, lower <span class="op">@</span> x)</span>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a>show(<span class="st">&quot;symmetric_same&quot;</span>, symmetric <span class="op">@</span> [<span class="dv">1</span>, <span class="dv">1</span>])</span>
+<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a>show(<span class="st">&quot;symmetric_opposite&quot;</span>, symmetric <span class="op">@</span> [<span class="dv">1</span>, <span class="op">-</span><span class="dv">1</span>])</span>
+<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a>show(<span class="st">&quot;block_coupled&quot;</span>, coupled <span class="op">@</span> last)</span>
+<span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a>show(<span class="st">&quot;block_separate&quot;</span>, separate <span class="op">@</span> last)</span>
+<span id="cb8-25"><a href="#cb8-25" aria-hidden="true" tabindex="-1"></a>show(<span class="st">&quot;diagonal&quot;</span>, diagonal <span class="op">@</span> x)</span>
+<span id="cb8-26"><a href="#cb8-26" aria-hidden="true" tabindex="-1"></a>show(<span class="st">&quot;projection_once&quot;</span>, projection <span class="op">@</span> x)</span>
+<span id="cb8-27"><a href="#cb8-27" aria-hidden="true" tabindex="-1"></a>show(<span class="st">&quot;projection_twice&quot;</span>, projection <span class="op">@</span> (projection <span class="op">@</span> x))</span>
+<span id="cb8-28"><a href="#cb8-28" aria-hidden="true" tabindex="-1"></a>show(<span class="st">&quot;swap_once&quot;</span>, swap <span class="op">@</span> x)</span>
+<span id="cb8-29"><a href="#cb8-29" aria-hidden="true" tabindex="-1"></a>show(<span class="st">&quot;swap_twice&quot;</span>, swap <span class="op">@</span> (swap <span class="op">@</span> x))</span>
+<span id="cb8-30"><a href="#cb8-30" aria-hidden="true" tabindex="-1"></a>show(<span class="st">&quot;transition_from_A&quot;</span>, start_a <span class="op">@</span> transition)</span></code></pre></div>
 <p><strong>선행:</strong> <a href="#xref-25">25장</a> 직합, <a
 href="#xref-34">34</a>–<a href="#xref-43">43장</a> 불변부분공간과 행렬
 분해, <a href="#xref-43a">43A장</a> 행렬 분해의 지도.</p>
