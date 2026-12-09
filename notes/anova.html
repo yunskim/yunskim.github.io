@@ -475,18 +475,15 @@
 
     /* Leave room for the reading column, note gap, and outer gutter. */
     @media screen and (min-width: 60rem) {
-      p:has(> .margin-toggle) {
-        position: relative;
-      }
-
-      p > :is(.sidenote, .marginnote),
-      p > .margin-toggle:checked + label + :is(.sidenote, .marginnote) {
+      :is(p, li) > :is(.sidenote, .marginnote),
+      :is(p, li) > .margin-toggle:checked + label + :is(.sidenote, .marginnote) {
+        --note-width: min(14rem, calc(90vw - var(--reading-width) - 3rem));
         display: block;
-        position: absolute;
-        top: 0;
-        left: calc(100% + 1.75rem);
-        width: min(14rem, calc(90vw - var(--reading-width) - 3rem));
-        margin: 0;
+        float: right;
+        clear: right;
+        width: var(--note-width);
+        margin: 0 calc(-1.75rem - var(--note-width)) 0.5rem 0;
+        overflow-wrap: anywhere;
       }
 
       .math-statement,
@@ -640,12 +637,13 @@ alt="집단 비교에서 조건부 비교와 반복측정으로" />
 </figure>
 <h2 id="첫-번째-분석-1.-어떤-차이를-알고-싶은가">1. 첫 번째 분석 1. 어떤
 차이를 알고 싶은가?</h2>
-<p><a
-href="https://www.stat.ethz.ch/R-manual/R-devel/RHOME/library/datasets/html/PlantGrowth.html">PlantGrowth</a>는
-대조군과 두 처리군에서 건조 식물 중량을 측정한 30개 관측이다. 알고 싶은
-것은 <strong>세 모집단 평균이 모두 같은가</strong>, 다르다면
-<strong>어느 평균이 얼마만큼 다른가</strong>다. 집단별 관측이
-10개씩이다. 이 단계에는 설계행렬이 필요하지 않다.</p>
+<p>PlantGrowth는 대조군과 두 처리군에서 건조 식물 중량을 측정한 30개
+관측이다. 알고 싶은 것은 <strong>세 모집단 평균이 모두 같은가</strong>,
+다르다면 <strong>어느 평균이 얼마만큼 다른가</strong>다. 집단별 관측이
+10개씩이다. 이 단계에는 설계행렬이 필요하지 않다.
+<input type="checkbox" id="sn-notes-anova-ref-1" class="margin-toggle"><label for="sn-notes-anova-ref-1" class="sidenote-number" aria-label="출처 1 열기">1</label><span
+class="sidenote"><sup>1</sup> <a
+href="https://www.stat.ethz.ch/R-manual/R-devel/RHOME/library/datasets/html/PlantGrowth.html">PlantGrowth</a></span></p>
 <table>
 <thead>
 <tr>
@@ -1059,14 +1057,15 @@ A=\begin{pmatrix}1&amp;0&amp;0\\-1&amp;1&amp;0\\-1&amp;0&amp;1\end{pmatrix}.</an
 가설을 대신하지는 못한다.</p>
 <h2 id="확장-사례-1.-표본-수와-분산이-다르면-chickwts의-welch-분석">9.
 확장 사례 1. 표본 수와 분산이 다르면: chickwts의 Welch 분석</h2>
-<p><a
-href="https://www.stat.ethz.ch/R-manual/R-devel/library/datasets/html/chickwts.html">chickwts</a>는
-여섯 사료에 무작위 배정한 닭 71마리의 6주 체중 자료다. 집단별 수는
-10–14, 표본분산은 약 1,492–4,212다. 고전 ANOVA는 F=15.3648,
+<p>chickwts는 여섯 사료에 무작위 배정한 닭 71마리의 6주 체중 자료다.
+집단별 수는 10–14, 표본분산은 약 1,492–4,212다. 고전 ANOVA는 F=15.3648,
 p=<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5.94</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>10</mn></mrow></msup></mrow><annotation encoding="application/x-tex">5.94\times10^{-10}</annotation></semantics></math>,
 Welch는 F=19.6617, 자유도
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>5</mn><mo>,</mo><mn>29.9520</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(5,29.9520)</annotation></semantics></math>,
-p=<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.18</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>8</mn></mrow></msup></mrow><annotation encoding="application/x-tex">1.18\times10^{-8}</annotation></semantics></math>다.</p>
+p=<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.18</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>8</mn></mrow></msup></mrow><annotation encoding="application/x-tex">1.18\times10^{-8}</annotation></semantics></math>다.
+<input type="checkbox" id="sn-notes-anova-ref-2" class="margin-toggle"><label for="sn-notes-anova-ref-2" class="sidenote-number" aria-label="출처 2 열기">2</label><span
+class="sidenote"><sup>2</sup> <a
+href="https://www.stat.ethz.ch/R-manual/R-devel/library/datasets/html/chickwts.html">chickwts</a></span></p>
 <p>Welch는 각 평균의 불확실성을
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>s</mi><mi>j</mi><mn>2</mn></msubsup><mi>/</mi><msub><mi>n</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">s_j^2/n_j</annotation></semantics></math>로
 따로 평가한다. 가중치는
@@ -1086,11 +1085,13 @@ p=<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><
 사후추출로 구했으며 MCMC가 아니다.</p>
 <h2 id="확장-사례-2.-두-요인과-상호작용-toothgrowth">10. 확장 사례 2. 두
 요인과 상호작용: ToothGrowth</h2>
-<p><a
-href="https://www.stat.ethz.ch/R-manual/R-devel/library/datasets/html/ToothGrowth.html">ToothGrowth</a>는
-기니피그 60마리, 투여 형태 두 가지(OJ·VC), 용량 세 가지(0.5·1·2 mg/day),
-칸마다 10마리다. 반응은 치아 성장에 관련된 세포 길이다. 처음부터 용량
-반응이 직선이라고 가정하지 않고 범주 세 개로 비교한다.</p>
+<p>ToothGrowth는 기니피그 60마리, 투여 형태 두 가지(OJ·VC), 용량 세
+가지(0.5·1·2 mg/day), 칸마다 10마리다. 반응은 치아 성장에 관련된 세포
+길이다. 처음부터 용량 반응이 직선이라고 가정하지 않고 범주 세 개로
+비교한다.
+<input type="checkbox" id="sn-notes-anova-ref-3" class="margin-toggle"><label for="sn-notes-anova-ref-3" class="sidenote-number" aria-label="출처 3 열기">3</label><span
+class="sidenote"><sup>3</sup> <a
+href="https://www.stat.ethz.ch/R-manual/R-devel/library/datasets/html/ToothGrowth.html">ToothGrowth</a></span></p>
 <p>질문은 ’OJ와 VC의 차이가 모든 용량에서 같은가?’다. 단순 가법 모형의
 SSE=820.425, 상호작용을 허용한 모형의 SSE=712.106이다. 자유도 두 개를 더
 쓴 결과 F=4.10699, p=0.02186이다. 따라서 평균 효과 하나로 요약하는
@@ -1153,13 +1154,15 @@ OJ/VC 항의 SS가 먼저 넣을 때 357.5351, 용량 뒤에 넣을 때 110.7543
 적어야 한다. 이 노트의 결론은 용량별 대비에 둔다.</p>
 <h2 id="확장-사례-3.-시작점이-다르면-ancova와-공통-기울기의-실패">11.
 확장 사례 3. 시작점이 다르면: ANCOVA와 공통 기울기의 실패</h2>
-<p><a
-href="https://stat.ethz.ch/R-manual/R-devel/library/MASS/html/anorexia.html">anorexia</a>는
-72명의 치료 전후 체중과 세 치료군 자료다. 단위는 <strong>lb</strong>다.
-치료 후 체중을 비교할 때 치료 전 체중을 함께 고려하고 싶다. 변화량
+<p>anorexia는 72명의 치료 전후 체중과 세 치료군 자료다. 단위는
+<strong>lb</strong>다. 치료 후 체중을 비교할 때 치료 전 체중을 함께
+고려하고 싶다. 변화량
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">Post</mtext><mo>−</mo><mtext mathvariant="normal">Pre</mtext></mrow><annotation encoding="application/x-tex">\text{Post}-\text{Pre}</annotation></semantics></math>만
 비교하면 회귀 표현상 기저 체중의 계수를 1로 고정하는 제약이 생기므로
-ANCOVA와 같은 분석이 아니다.</p>
+ANCOVA와 같은 분석이 아니다.
+<input type="checkbox" id="sn-notes-anova-ref-4" class="margin-toggle"><label for="sn-notes-anova-ref-4" class="sidenote-number" aria-label="출처 4 열기">4</label><span
+class="sidenote"><sup>4</sup> <a
+href="https://stat.ethz.ch/R-manual/R-devel/library/MASS/html/anorexia.html">anorexia</a></span></p>
 <p>먼저 치료군마다 같은 기울기를 둔다. 기저 체중만 있는 모형과 비교한
 치료군 전체 F=7.8681, p=0.000844다. 하지만 공통 기울기와 집단별 기울기를
 비교하면 F=5.4112, p=0.00667이다. 공통 기울기의 처리 효과 하나에서
@@ -1207,12 +1210,13 @@ ANCOVA와 같은 분석이 아니다.</p>
 추론도 별도로 다뤄야 한다.</p>
 <h2 id="확장-사례-4.-같은-사람을-여러-번-측정하면-반복측정">12. 확장
 사례 4. 같은 사람을 여러 번 측정하면: 반복측정</h2>
-<p><a
-href="https://lme4.github.io/lme4/reference/sleepstudy.html">sleepstudy</a>는
-18명의 첫 10일 일평균 반응시간, 총 180행이다. 행 180개를 독립 사람
-180명처럼 처리하지 않는다. 현행 원자료 설명은 0–1일을 적응·훈련, 2일을
-기준일로 설명하므로 모든 날을 동일한 수면박탈 노출일로 해석하지
-않는다.</p>
+<p>sleepstudy는 18명의 첫 10일 일평균 반응시간, 총 180행이다. 행 180개를
+독립 사람 180명처럼 처리하지 않는다. 현행 원자료 설명은 0–1일을
+적응·훈련, 2일을 기준일로 설명하므로 모든 날을 동일한 수면박탈 노출일로
+해석하지 않는다.
+<input type="checkbox" id="sn-notes-anova-ref-5" class="margin-toggle"><label for="sn-notes-anova-ref-5" class="sidenote-number" aria-label="출처 5 열기">5</label><span
+class="sidenote"><sup>5</sup> <a
+href="https://lme4.github.io/lme4/reference/sleepstudy.html">sleepstudy</a></span></p>
 <p>사람별 평균과 날짜별 평균을 분리한 반복측정 ANOVA는 F=18.7027, 자유도
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>9</mn><mo>,</mo><mn>153</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(9,153)</annotation></semantics></math>다.
 통상의 p값은
@@ -1345,15 +1349,18 @@ factor를 계산한 것은 아니다. 사전 예측·민감도와 사후예측 �
 <div class="sourceCode" id="cb1"><pre
 class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="va">OPENBLAS_NUM_THREADS</span><span class="op">=</span>1 <span class="va">OMP_NUM_THREADS</span><span class="op">=</span>1 <span class="ex">python</span> examples/normal-anova.py <span class="at">--output</span> examples/results/normal-anova.json <span class="at">--figures</span> notes/figures</span></code></pre></div>
 <p>자료는 Rdatasets의 원 CSV를 읽고 SHA256을 확인한다. 원자료 설명은
-위의 R·MASS·lme4 공식 문서, 계산 규약은 <a
+위의 R·MASS·lme4 공식 문서, 계산 규약은 statsmodels ANOVA, Welch,
+반복측정 구현의 지원 범위를 참고한다. 교재로는 Rutherford의 <em>ANOVA
+and ANCOVA: A GLM Approach</em>와 기존 회귀·다층회귀 참고자료를 함께
+읽는다.
+<input type="checkbox" id="sn-notes-anova-ref-6" class="margin-toggle"><label for="sn-notes-anova-ref-6" class="sidenote-number" aria-label="출처 6 열기">6</label><span
+class="sidenote"><sup>6</sup> <a
 href="https://www.statsmodels.org/stable/generated/statsmodels.stats.anova.anova_lm.html">statsmodels
-ANOVA</a>, <a
-href="https://www.statsmodels.org/stable/generated/statsmodels.stats.oneway.anova_oneway.html">Welch</a>,
-<a
+ANOVA</a> · <a
+href="https://www.statsmodels.org/stable/generated/statsmodels.stats.oneway.anova_oneway.html">Welch</a>
+· <a
 href="https://www.statsmodels.org/stable/generated/statsmodels.stats.anova.AnovaRM.html">반복측정
-구현의 지원 범위</a>를 참고한다. 교재로는 Rutherford의 <em>ANOVA and
-ANCOVA: A GLM Approach</em>와 기존 회귀·다층회귀 참고자료를 함께
-읽는다.</p>
+구현의 지원 범위</a></span></p>
 <div id="feedback-note" class="volume-feedback">
 <p><a
 href="mailto:addition.and.multiplication@gmail.com?subject=%E3%80%8A%EB%8D%94%ED%95%98%EA%B8%B0%EC%99%80%20%EA%B3%B1%ED%95%98%EA%B8%B0%E3%80%8B%20%EB%B6%84%EC%82%B0%EB%B6%84%EC%84%9D%EA%B3%BC%20%ED%9A%8C%EA%B7%80%20%EC%8B%A4%EC%8A%B5%20%EB%B6%80%EB%A1%9D%EC%97%90%20%EB%8C%80%ED%95%9C%20%EC%9D%98%EA%B2%AC">이

@@ -475,18 +475,15 @@
 
     /* Leave room for the reading column, note gap, and outer gutter. */
     @media screen and (min-width: 60rem) {
-      p:has(> .margin-toggle) {
-        position: relative;
-      }
-
-      p > :is(.sidenote, .marginnote),
-      p > .margin-toggle:checked + label + :is(.sidenote, .marginnote) {
+      :is(p, li) > :is(.sidenote, .marginnote),
+      :is(p, li) > .margin-toggle:checked + label + :is(.sidenote, .marginnote) {
+        --note-width: min(14rem, calc(90vw - var(--reading-width) - 3rem));
         display: block;
-        position: absolute;
-        top: 0;
-        left: calc(100% + 1.75rem);
-        width: min(14rem, calc(90vw - var(--reading-width) - 3rem));
-        margin: 0;
+        float: right;
+        clear: right;
+        width: var(--note-width);
+        margin: 0 calc(-1.75rem - var(--note-width)) 0.5rem 0;
+        overflow-wrap: anywhere;
       }
 
       .math-statement,
@@ -689,9 +686,11 @@ id="a.0-궤도에서-상태-사이의-관계로-관측-자료에서-행렬을-�
 주기 궤도의 Fourier 계수를 상태 쌍의 진동수와 진폭으로 재해석했다.
 보른은 그 곱셈이 행렬곱임을 알아보았고 요르단과 함께 정식화했다. 1926년
 슈뢰딩거의 파동역학은 같은 양자역학을 다른 표현으로 다룰 수 있게 했다.
-<a
+Born–Jordan 논문 해설을 참고한다.
+<input type="checkbox" id="sn-notes-quantum-ref-1" class="margin-toggle"><label for="sn-notes-quantum-ref-1" class="sidenote-number" aria-label="출처 1 열기">1</label><span
+class="sidenote"><sup>1</sup> <a
 href="https://people.isy.liu.se/icg/jalar/kurser/QF/references/onBornJordan1925.pdf">Born–Jordan
-논문 해설</a>을 참고한다.</p>
+논문 해설</a></span></p>
 <h4 id="이미-아는-곱셈을-어떻게-바꾸는가">165A.0.1 이미 아는 곱셈을
 어떻게 바꾸는가?</h4>
 <p>고전적 주기함수
@@ -736,10 +735,14 @@ href="https://people.isy.liu.se/icg/jalar/kurser/QF/references/onBornJordan1925.
 Trace와 165D.3절).</p>
 <h4 id="실습-1-실제-수소-분광-자료에서-에너지-행렬을-얻는다">165A.0.2
 실습 1 — 실제 수소 분광 자료에서 에너지 행렬을 얻는다</h4>
-<p><a href="https://www.andrews.edu/~wheelerj/lab10/index.html">Andrews
+<p>Andrews University, Wheeler·McMearty·Plantak, Lab 10: Atomic Spectra,
+2012, Part 2의 공개 분광기 측정표를 그대로 사용한다. 아래 값은 학생
+실험에서 보고한 정수 nm 단위의 파장이지 이론으로 생성한 값이 아니다.
+<input type="checkbox" id="sn-notes-quantum-ref-2" class="margin-toggle"><label for="sn-notes-quantum-ref-2" class="sidenote-number" aria-label="출처 2 열기">2</label><span
+class="sidenote"><sup>2</sup> <a
+href="https://www.andrews.edu/~wheelerj/lab10/index.html">Andrews
 University, Wheeler·McMearty·Plantak, Lab 10: Atomic Spectra, 2012, Part
-2</a>의 공개 분광기 측정표를 그대로 사용한다. 아래 값은 학생 실험에서
-보고한 정수 nm 단위의 파장이지 이론으로 생성한 값이 아니다.</p>
+2</a></span></p>
 <table>
 <thead>
 <tr>
@@ -834,9 +837,7 @@ eV이다. 마지막
 성분을 알려면 세기와 연결되는 별도의 물리 법칙이 필요하다. 원시
 스펙트럼의 밝기에는 상부 준위 점유수, 검출기의 파장별 감도, 광자 에너지
 등이 영향을 준다. 단순히 밝기의 제곱근을 취해서는 안 된다.</p>
-<p><a
-href="https://physics.nist.gov/PhysRefData/Handbook/Tables/hydrogentable3.htm">NIST의
-수소 지속선 표</a>에서 분해된 Lyman-alpha 두 선을 택한다. 파장과
+<p>NIST의 수소 지속선 표에서 분해된 Lyman-alpha 두 선을 택한다. 파장과
 자발방출 계수
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mrow><mi>k</mi><mi>i</mi></mrow></msub><annotation encoding="application/x-tex">A_{ki}</annotation></semantics></math>는
 편찬된 분광학 자료이며
@@ -845,12 +846,17 @@ href="https://physics.nist.gov/PhysRefData/Handbook/Tables/hydrogentable3.htm">N
 각운동량
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>J</mi><mi>k</mi></msub><annotation encoding="application/x-tex">J_k</annotation></semantics></math>로부터
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>k</mi></msub><mo>=</mo><mn>2</mn><msub><mi>J</mi><mi>k</mi></msub><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">g_k=2J_k+1</annotation></semantics></math>을
-얻는다. <a href="https://physics.nist.gov/Pubs/AtSpec/latex.html">NIST의
-E1 변환식</a>은 파장 Å, 전이율
+얻는다. NIST의 E1 변환식은 파장 Å, 전이율
 s<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><annotation encoding="application/x-tex">^{-1}</annotation></semantics></math>,
 선 세기
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
-원자단위에서</p>
+원자단위에서
+<input type="checkbox" id="sn-notes-quantum-ref-3" class="margin-toggle"><label for="sn-notes-quantum-ref-3" class="sidenote-number" aria-label="출처 3 열기">3</label><span
+class="sidenote"><sup>3</sup> <a
+href="https://physics.nist.gov/PhysRefData/Handbook/Tables/hydrogentable3.htm">NIST의
+수소 지속선 표</a> · <a
+href="https://physics.nist.gov/Pubs/AtSpec/latex.html">NIST의 E1
+변환식</a></span></p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mrow><mi>k</mi><mi>i</mi></mrow></msub><mo>=</mo><mfrac><mrow><mn>2.0261</mn><mo>×</mo><msup><mn>10</mn><mn>18</mn></msup></mrow><mrow><msub><mi>g</mi><mi>k</mi></msub><msup><mi>λ</mi><mn>3</mn></msup></mrow></mfrac><msub><mi>S</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><mo>,</mo><mspace width="2.0em"></mspace><msqrt><msub><mi>S</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub></msqrt><mo>=</mo><msqrt><mfrac><mrow><msub><mi>A</mi><mrow><mi>k</mi><mi>i</mi></mrow></msub><msub><mi>g</mi><mi>k</mi></msub><msup><mi>λ</mi><mn>3</mn></msup></mrow><mrow><mn>2.0261</mn><mo>×</mo><msup><mn>10</mn><mn>18</mn></msup></mrow></mfrac></msqrt><mi>.</mi></mrow><annotation encoding="application/x-tex">A_{ki}=\frac{2.0261\times10^{18}}{g_k\lambda^3}S_{ik},
 \qquad \sqrt{S_{ik}}=\sqrt{\frac{A_{ki}g_k\lambda^3}{2.0261\times10^{18}}}.</annotation></semantics></math></p>
 <table>
@@ -1140,9 +1146,11 @@ href="../volumes/02.html#xref-37">37장</a>의 복소 내적을 양자역학에�
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mrow><mi>x</mi><mo>+</mo></mrow></msub><annotation encoding="application/x-tex">P_{x+}</annotation></semantics></math>와
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mrow><mi>z</mi><mo>+</mo></mrow></msub><annotation encoding="application/x-tex">P_{z+}</annotation></semantics></math>가
 가환하지 않아서 적용하는 순서가 결과를 바꾼다. 필터를 직렬로 잇는 실험의
-구성은 <a
+구성은 Feynman III권 5–3절에서 스핀 1로 다룬다.
+<input type="checkbox" id="sn-notes-quantum-ref-4" class="margin-toggle"><label for="sn-notes-quantum-ref-4" class="sidenote-number" aria-label="출처 4 열기">4</label><span
+class="sidenote"><sup>4</sup> <a
 href="https://www.feynmanlectures.caltech.edu/III_05.html">Feynman III권
-5–3절</a>에서 스핀 1로 다룬다.</p>
+5–3절</a></span></p>
 <h2 id="b-스핀-3차원-회전을-22-복소행렬로">165B 스핀 — 3차원 회전을 2×2
 복소행렬로</h2>
 <h3 id="b.1165b.3-벡터를-행렬로-회전을-켤레변환으로">165B.1–165B.3
@@ -1503,9 +1511,11 @@ href="https://www.feynmanlectures.caltech.edu/III_05.html">Feynman III권
 확률은 처음으로 돌아오지만 상태는
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ψ</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mi>ψ</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\psi(1)=-\psi(0)</annotation></semantics></math>이다.
 한 바퀴 돈 스핀과 돌지 않은 스핀을 겹치면 이 부호가 간섭 무늬로
-드러난다. 1975년 중성자 간섭계 실험이 이 부호 반전을 관측했다. <a
+드러난다. 1975년 중성자 간섭계 실험이 이 부호 반전을 관측했다.
+<input type="checkbox" id="sn-notes-quantum-ref-5" class="margin-toggle"><label for="sn-notes-quantum-ref-5" class="sidenote-number" aria-label="출처 5 열기">5</label><span
+class="sidenote"><sup>5</sup> <a
 href="https://doi.org/10.1103/PhysRevLett.35.1053">Werner 외, <em>Phys.
-Rev. Lett.</em> 35, 1053</a></p>
+Rev. Lett.</em> 35, 1053</a></span></p>
 <p>평균값의 변화는 교환자로 계산한다.
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mi>d</mi><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo stretchy="false" form="prefix">⟨</mo><mi>ψ</mi><mo>,</mo><mi>A</mi><mi>ψ</mi><mo stretchy="false" form="postfix">⟩</mo><mo>=</mo><mo stretchy="false" form="prefix">⟨</mo><mi>ψ</mi><mo>,</mo><mi>i</mi><mo stretchy="false" form="prefix">[</mo><mi>H</mi><mo>,</mo><mi>A</mi><mo stretchy="false" form="postfix">]</mo><mi>ψ</mi><mo stretchy="false" form="postfix">⟩</mo></mrow><annotation encoding="application/x-tex">\frac{d}{dt}\langle\psi,A\psi\rangle=\langle\psi,i[H,A]\psi\rangle</annotation></semantics></math>이고,
 파울리 행렬은
@@ -1905,9 +1915,11 @@ id="d.2165d.3-조화진동자-멱급수-사다리-연산자-유한-행렬이-지
 없다(빌란트–빈트너 정리, 선택 심화). 그래서
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>와
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>를
-101장의 힐베르트 공간 위에 둘 때는 104장처럼 정의역을 정해야 한다. <a
+101장의 힐베르트 공간 위에 둘 때는 104장처럼 정의역을 정해야 한다.
+<input type="checkbox" id="sn-notes-quantum-ref-6" class="margin-toggle"><label for="sn-notes-quantum-ref-6" class="sidenote-number" aria-label="출처 6 열기">6</label><span
+class="sidenote"><sup>6</sup> <a
 href="https://doi.org/10.1007/978-1-4614-7116-5">Hall, 9장 「Unbounded
-Self-Adjoint Operators」</a></p>
+Self-Adjoint Operators」</a></span></p>
 <h3
 id="d.3a-불확정성-원리-분산은-벡터의-길이이고-교환자는-내적의-허수부다">165D.3A
 불확정성 원리 — 분산은 벡터의 길이이고, 교환자는 내적의 허수부다</h3>
@@ -2365,9 +2377,11 @@ style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>마다
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>i</mi><mi>λ</mi><mi mathvariant="normal">Δ</mi><mi>t</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>i</mi><mi>λ</mi><mi mathvariant="normal">Δ</mi><mi>t</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1-i\lambda\Delta t/2)/(1+i\lambda\Delta t/2)</annotation></semantics></math>를
 곱한다. 이 복소수는 분자와 분모가 켤레라서 절댓값이 1이다. 57장의 단위원
-위의 수이므로 이 단계 행렬은 유니터리다. <a
+위의 수이므로 이 단계 행렬은 유니터리다.
+<input type="checkbox" id="sn-notes-quantum-ref-7" class="margin-toggle"><label for="sn-notes-quantum-ref-7" class="sidenote-number" aria-label="출처 7 열기">7</label><span
+class="sidenote"><sup>7</sup> <a
 href="https://doi.org/10.1119/1.1973991">Goldberg·Schey·Schwartz,
-<em>Am. J. Phys.</em> 35, 177</a></p>
+<em>Am. J. Phys.</em> 35, 177</a></span></p>
 <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>−</mi><mn>40</mn><mo>,</mo><mn>40</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">[-40,40)</annotation></semantics></math>을
 4000칸으로 나누고
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>t</mi><mo>=</mo><mn>0.01</mn></mrow><annotation encoding="application/x-tex">\Delta t=0.01</annotation></semantics></math>로
@@ -3734,11 +3748,14 @@ alt="165D.10C에서 계산한 두 블로흐 밴드" />
 </tr>
 </tbody>
 </table>
-<p>값은 온도·결정형 등에 따라 달라진다. 출처: <a
+<p>값은 온도·결정형 등에 따라 달라진다. 출처: OpenStax, Band Theory of
+Solids, Toshiba, What is a wide-band-gap semiconductor?.
+<input type="checkbox" id="sn-notes-quantum-ref-8" class="margin-toggle"><label for="sn-notes-quantum-ref-8" class="sidenote-number" aria-label="출처 8 열기">8</label><span
+class="sidenote"><sup>8</sup> <a
 href="https://openstax.org/books/university-physics-volume-3/pages/9-5-band-theory-of-solids">OpenStax,
-Band Theory of Solids</a>, <a
+Band Theory of Solids</a> · <a
 href="https://toshiba.semicon-storage.com/ap-en/semiconductor/knowledge/faq/diode_sic-sbd/sic-sbd001.html">Toshiba,
-What is a wide-band-gap semiconductor?</a>.</p>
+What is a wide-band-gap semiconductor?</a></span></p>
 <p><strong>인버터와 어떻게 연결되는가?</strong> <span>인버터 노트
 159A.14절</span>에서 비교한 SiC MOSFET과 GaN 전력소자는 넓은 밴드갭의
 물질을 이용한다. 넓은 밴드갭은 열적 여기 억제와 관련되며, SiC와 GaN은

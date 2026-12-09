@@ -410,18 +410,15 @@
 
     /* Leave room for the reading column, note gap, and outer gutter. */
     @media screen and (min-width: 60rem) {
-      p:has(> .margin-toggle) {
-        position: relative;
-      }
-
-      p > :is(.sidenote, .marginnote),
-      p > .margin-toggle:checked + label + :is(.sidenote, .marginnote) {
+      :is(p, li) > :is(.sidenote, .marginnote),
+      :is(p, li) > .margin-toggle:checked + label + :is(.sidenote, .marginnote) {
+        --note-width: min(14rem, calc(90vw - var(--reading-width) - 3rem));
         display: block;
-        position: absolute;
-        top: 0;
-        left: calc(100% + 1.75rem);
-        width: min(14rem, calc(90vw - var(--reading-width) - 3rem));
-        margin: 0;
+        float: right;
+        clear: right;
+        width: var(--note-width);
+        margin: 0 calc(-1.75rem - var(--note-width)) 0.5rem 0;
+        overflow-wrap: anywhere;
       }
 
       .math-statement,
@@ -1094,9 +1091,11 @@ MW가 0.14% 안에서 같고 세 시각에서 일정하다. 전력의 73%가 도
 <code>python examples/power-grid.py</code>(NumPy)를 실행한다. 9모선 예는
 MATPOWER의 공개 시험계통에서 선로의 양 끝 모선·리액턴스, 부하, 2·3번
 모선 발전 출력을 가져온다. 1번 모선이 전력 수지를 맞춘다. 상태추정의
-계측값과 나머지 장치·제어 입력은 실습용 모형값이다. <a
+계측값과 나머지 장치·제어 입력은 실습용 모형값이다.
+<input type="checkbox" id="sn-notes-power-grid-ref-1" class="margin-toggle"><label for="sn-notes-power-grid-ref-1" class="sidenote-number" aria-label="출처 1 열기">1</label><span
+class="sidenote"><sup>1</sup> <a
 href="https://github.com/MATPOWER/matpower/blob/8.1/data/case9.m">MATPOWER
-8.1 case9</a></p>
+8.1 case9</a></span></p>
 <p><strong>선행.</strong> 64장 야코비안과 뉴턴법, 57장 복소지수, 161장
 패러데이 법칙을 연결한다. 주파수 제어에는 미분방정식의 시간적분을 쓴다.
 발전기 출력 배분의 KKT 선형계와 활성제약은 66A.4–66A.5에서 먼저
@@ -7983,29 +7982,37 @@ PV는 pandas와 SimBench 자료를 쓴다. 예비력 가격은 배율마다 정�
 </table>
 <p><strong>자료의 출처와 성격.</strong></p>
 <ul>
-<li><p><a
+<li><p>MATPOWER 8.1 case1888rte: RTE의 프랑스 초고압 송전망 스냅샷이다.
+원 파일에 “운전이나 계획에 쓰지 말 것”이라는 문구가 있다. 인용: C. Josz,
+S. Fliscounakis, J. Maeght, P. Panciatici, “AC Power Flow Data in
+MATPOWER and QCQP Format: iTesla, RTE Snapshots, and PEGASE”
+(arXiv:1603.01533). 라이선스는 CC BY 4.0이다.
+<input type="checkbox" id="sn-notes-power-grid-ref-2" class="margin-toggle"><label for="sn-notes-power-grid-ref-2" class="sidenote-number" aria-label="출처 2 열기">2</label><span
+class="sidenote"><sup>2</sup> <a
 href="https://github.com/MATPOWER/matpower/blob/8.1/data/case1888rte.m">MATPOWER
-8.1 case1888rte</a>: RTE의 프랑스 초고압 송전망 스냅샷이다. 원 파일에
-“운전이나 계획에 쓰지 말 것”이라는 문구가 있다. 인용: C. Josz, S.
-Fliscounakis, J. Maeght, P. Panciatici, “AC Power Flow Data in MATPOWER
-and QCQP Format: iTesla, RTE Snapshots, and PEGASE” (arXiv:1603.01533).
-라이선스는 CC BY 4.0이다.</p></li>
+8.1 case1888rte</a></span></p></li>
 <li><p>SimBench 2016년 15분 시계열: PV 8종, 풍력 12종, 표준 부하
 프로파일 96종. 부하는 표준 프로파일 기반이고 재생에너지는 날씨 기반으로
 만든 시계열이라 실측 계량 데이터가 아니다. 부하 곡선의 저차원성은
 실측보다 과장될 수 있다. 배포 라이선스는 확인이 필요하다.</p></li>
-<li><p><a
-href="https://github.com/AlexLiang230410/nem-battery-arbitrage">AEMO
-VIC1 5분 가격·수요, 2024년 12월–2025년 11월</a> —
+<li><p>AEMO VIC1 5분 가격·수요, 2024년 12월–2025년 11월 —
 <code>nem-battery-arbitrage</code> 저장소가 재배포한 CSV다(스크립트가
-복제해 읽음). 재배포 라이선스는 확인하지 못했다.</p></li>
-<li><p><a href="https://github.com/GridMod/RTS-GMLC">RTS-GMLC</a>:
-발전기 사양·시계열의 합성 시험계통이다. 실제 사업자의 계량 자료가
-아니다. 라이선스는 확인하지 못했다.</p></li>
-<li><p><a href="https://github.com/coek34/PyACDCPF">PyACDCPF</a>:
-MatACDC(J. Beerten, KU Leuven)의 파이썬 이식본이다. 사례
-파일(case24_ieee_rts1996_MTDC)의 설명이 IEEE RTS-1996 교류 사례와 함께
-쓰는 직류 사례라고 밝힌다. 라이선스는 확인하지 못했다.</p></li>
+복제해 읽음). 재배포 라이선스는 확인하지 못했다.
+<input type="checkbox" id="sn-notes-power-grid-ref-3" class="margin-toggle"><label for="sn-notes-power-grid-ref-3" class="sidenote-number" aria-label="출처 3 열기">3</label><span
+class="sidenote"><sup>3</sup> <a
+href="https://github.com/AlexLiang230410/nem-battery-arbitrage">AEMO
+VIC1 5분 가격·수요, 2024년 12월–2025년 11월</a></span></p></li>
+<li><p>RTS-GMLC: 발전기 사양·시계열의 합성 시험계통이다. 실제 사업자의
+계량 자료가 아니다. 라이선스는 확인하지 못했다.
+<input type="checkbox" id="sn-notes-power-grid-ref-4" class="margin-toggle"><label for="sn-notes-power-grid-ref-4" class="sidenote-number" aria-label="출처 4 열기">4</label><span
+class="sidenote"><sup>4</sup> <a
+href="https://github.com/GridMod/RTS-GMLC">RTS-GMLC</a></span></p></li>
+<li><p>PyACDCPF: MatACDC(J. Beerten, KU Leuven)의 파이썬 이식본이다.
+사례 파일(case24_ieee_rts1996_MTDC)의 설명이 IEEE RTS-1996 교류 사례와
+함께 쓰는 직류 사례라고 밝힌다. 라이선스는 확인하지 못했다.
+<input type="checkbox" id="sn-notes-power-grid-ref-5" class="margin-toggle"><label for="sn-notes-power-grid-ref-5" class="sidenote-number" aria-label="출처 5 열기">5</label><span
+class="sidenote"><sup>5</sup> <a
+href="https://github.com/coek34/PyACDCPF">PyACDCPF</a></span></p></li>
 <li><p>162.12.25–162.12.26의 망은 기존 MATPOWER 8.1 case1888rte(앞의
 항목)다. 계측값은 참값에 잡음을 더한 합성값이고, FTR의 일별 가격은 이
 망과 VIC1 부하 모양을 합친 합성 시나리오다.</p></li>
@@ -8013,29 +8020,35 @@ MatACDC(J. Beerten, KU Leuven)의 파이썬 이식본이다. 사례
 VIC1(기존 항목)이다. 둘의 상관은 자료에 없고 코퓰라로 넣었다.</p></li>
 <li><p>162.12.28의 발전기 사양은 RTS-GMLC <code>gen.csv</code>의 FOR,
 MTTF, MTTR이다(기존 항목).</p></li>
-<li><p>참고 문헌. 링크를 확인한 것: W. W. Hogan, “<a
+<li><p>참고 문헌. 링크를 확인한 것: W. W. Hogan, “Contract networks for
+electric power transmission,” J. Regulatory Economics 4(3), 1992
+(162.12.26). P. A. Löf, T. Smed, G. Andersson, D. J. Hill, “Fast
+calculation of a voltage stability index,” IEEE Trans. Power Syst., 1992
+(162.11.21). J. F. Hauer, C. J. Demeure, L. L. Scharf, “Initial results
+in Prony analysis of power system response signals,” IEEE Trans. Power
+Syst. 5(1), 1990 (162.11.22). E. Bitar, R. Rajagopal, P. Khargonekar, K.
+Poolla, P. Varaiya, “Bringing wind energy to market,” IEEE Trans. Power
+Syst., 2012 (162.12.27). P. M. Ashton, C. S. Saunders, G. A. Taylor, A.
+M. Carter, M. E. Bradley, “Inertia estimation of the GB power system
+using synchrophasor measurements,” IEEE Trans. Power Syst. 30(2), 2015
+(162.12.29). M. Kamon, M. J. Tsuk, J. White, “FASTHENRY: a
+multipole-accelerated 3-D inductance extraction program,” IEEE Trans.
+Microwave Theory Tech. 42(9), 1994 (162.11.23, 필라멘트 방법).
+<input type="checkbox" id="sn-notes-power-grid-ref-6" class="margin-toggle"><label for="sn-notes-power-grid-ref-6" class="sidenote-number" aria-label="출처 6 열기">6</label><span
+class="sidenote"><sup>6</sup> <a
 href="https://econpapers.repec.org/RePEc:kap:regeco:v:4:y:1992:i:3:p:211-42">Contract
-networks for electric power transmission</a>,” J. Regulatory Economics
-4(3), 1992 (162.12.26). P. A. Löf, T. Smed, G. Andersson, D. J. Hill,
-“<a
+networks for electric power transmission</a> · <a
 href="https://www.scilit.net/publications/d24ac2dc37e4335f54d56d31eabc6a63">Fast
-calculation of a voltage stability index</a>,” IEEE Trans. Power Syst.,
-1992 (162.11.21). J. F. Hauer, C. J. Demeure, L. L. Scharf, “<a
+calculation of a voltage stability index</a> · <a
 href="https://mountainscholar.org/items/30fc643b-615e-49bf-8d62-5e11cbaea896/full">Initial
-results in Prony analysis of power system response signals</a>,” IEEE
-Trans. Power Syst. 5(1), 1990 (162.11.22). E. Bitar, R. Rajagopal, P.
-Khargonekar, K. Poolla, P. Varaiya, “<a
+results in Prony analysis of power system response signals</a> · <a
 href="https://www.scilit.net/publications/e9c3f158790975484740803ce74fd9fa">Bringing
-wind energy to market</a>,” IEEE Trans. Power Syst., 2012 (162.12.27).
-P. M. Ashton, C. S. Saunders, G. A. Taylor, A. M. Carter, M. E. Bradley,
-“<a href="https://bura.brunel.ac.uk/handle/2438/9063">Inertia estimation
-of the GB power system using synchrophasor measurements</a>,” IEEE
-Trans. Power Syst. 30(2), 2015 (162.12.29). M. Kamon, M. J. Tsuk, J.
-White, “<a
+wind energy to market</a> · <a
+href="https://bura.brunel.ac.uk/handle/2438/9063">Inertia estimation of
+the GB power system using synchrophasor measurements</a> · <a
 href="https://scilit.com/publications/195778df529fc9f0a9a8e62287b0674f">FASTHENRY:
-a multipole-accelerated 3-D inductance extraction program</a>,” IEEE
-Trans. Microwave Theory Tech. 42(9), 1994 (162.11.23, 필라멘트
-방법).</p></li>
+a multipole-accelerated 3-D inductance extraction
+program</a></span></p></li>
 <li><p>링크를 확인하지 못해 서지만 적는 것(확인 필요): A. Abur, A. Gómez
 Expósito, <em>Power System State Estimation: Theory and
 Implementation</em> (CRC, 2004); R. Billinton, R. N. Allan,
@@ -8057,37 +8070,47 @@ decomposition of numerical and experimental data,” J. Fluid Mech. 656,
 182일 밀어 계절을 맞춘 것이다(독일 기상 기반이므로 지역·시각이 VIC1
 수요와 맞는다는 보장은 없다). 162.12.34는 SimBench 중압 배전망
 MV1.101이다.</p></li>
-<li><p>관련 문헌. F. Dörfler, F. Bullo, “<a
-href="https://arxiv.org/abs/1102.2950">Kron reduction of graphs with
-applications to electrical networks</a>,” IEEE Trans. Circuits Syst. I
-60(1), 2013 (162.11.24). B. Gustavsen, A. Semlyen, “<a
-href="https://ieeexplore.ieee.org/document/772353">Rational
-approximation of frequency domain responses by vector fitting</a>,” IEEE
+<li><p>관련 문헌. F. Dörfler, F. Bullo, “Kron reduction of graphs with
+applications to electrical networks,” IEEE Trans. Circuits Syst. I
+60(1), 2013 (162.11.24). B. Gustavsen, A. Semlyen, “Rational
+approximation of frequency domain responses by vector fitting,” IEEE
 Trans. Power Delivery 14(3), 1999 (162.11.28). M. E. Baran, F. F. Wu,
-“<a href="https://www.osti.gov/biblio/6326041">Optimal capacitor
-placement on radial distribution systems</a>,” IEEE Trans. Power
-Delivery 4(1), 1989 (162.12.34, 방사형 망의 조류식). IEEE Std 80-2013,
-“<a href="https://standards.ieee.org/ieee/80/4089/">Guide for Safety in
-AC Substation Grounding</a>” (162.11.27).</p></li>
+“Optimal capacitor placement on radial distribution systems,” IEEE
+Trans. Power Delivery 4(1), 1989 (162.12.34, 방사형 망의 조류식). IEEE
+Std 80-2013, “Guide for Safety in AC Substation Grounding” (162.11.27).
+<input type="checkbox" id="sn-notes-power-grid-ref-7" class="margin-toggle"><label for="sn-notes-power-grid-ref-7" class="sidenote-number" aria-label="출처 7 열기">7</label><span
+class="sidenote"><sup>7</sup> <a
+href="https://arxiv.org/abs/1102.2950">Kron reduction of graphs with
+applications to electrical networks</a> · <a
+href="https://ieeexplore.ieee.org/document/772353">Rational
+approximation of frequency domain responses by vector fitting</a> · <a
+href="https://www.osti.gov/biblio/6326041">Optimal capacitor placement
+on radial distribution systems</a> · <a
+href="https://standards.ieee.org/ieee/80/4089/">Guide for Safety in AC
+Substation Grounding</a></span></p></li>
 <li><p>162.11.29–31은 MATPOWER case1888rte, 162.11.32는 이론 모형,
 162.12.33은 AEMO VIC1의 5분 가격이다.</p></li>
-<li><p>관련 문헌. R. Koenker, G. Bassett, “<a
+<li><p>관련 문헌. R. Koenker, G. Bassett, “Regression quantiles,”
+Econometrica 46(1), 1978 (162.12.33). D. J. Klein, M. Randić,
+“Resistance distance,” J. Math. Chem. 12, 1993 (162.11.31). X. Jiang,
+L.-H. Lim, Y. Yao, Y. Ye, “Statistical ranking and combinatorial Hodge
+theory,” Math. Program. 127, 2011 (162.11.29, 호지 분해의 그래프 판). A.
+Ghosh, S. Boyd, A. Saberi, “Minimizing effective resistance of a graph,”
+SIAM Review 50(1), 2008 (162.11.31, 유효저항, 푸스터 정리와 선로 추가).
+D. Aldous, J. A. Fill, Reversible Markov chains and random walks on
+graphs, 3장 (162.11.31, 푸스터 정리).
+<input type="checkbox" id="sn-notes-power-grid-ref-8" class="margin-toggle"><label for="sn-notes-power-grid-ref-8" class="sidenote-number" aria-label="출처 8 열기">8</label><span
+class="sidenote"><sup>8</sup> <a
 href="https://www.econometricsociety.org/publications/econometrica/browse/1978/01/01/regression-quantiles">Regression
-quantiles</a>,” Econometrica 46(1), 1978 (162.12.33). D. J. Klein, M.
-Randić, “<a
+quantiles</a> · <a
 href="https://link.springer.com/doi/10.1007/BF01164627">Resistance
-distance</a>,” J. Math. Chem. 12, 1993 (162.11.31). X. Jiang, L.-H. Lim,
-Y. Yao, Y. Ye, “<a
+distance</a> · <a
 href="https://link.springer.com/doi/10.1007/s10107-010-0419-x">Statistical
-ranking and combinatorial Hodge theory</a>,” Math. Program. 127, 2011
-(162.11.29, 호지 분해의 그래프 판). A. Ghosh, S. Boyd, A. Saberi, “<a
+ranking and combinatorial Hodge theory</a> · <a
 href="https://web.stanford.edu/~boyd/papers/pdf/eff_res.pdf">Minimizing
-effective resistance of a graph</a>,” SIAM Review 50(1), 2008
-(162.11.31, 유효저항, 푸스터 정리와 선로 추가). D. Aldous, J. A. Fill,
-<a
+effective resistance of a graph</a> · <a
 href="https://www.stat.berkeley.edu/~aldous/RWG/Book_Ralph/Ch3.S3.html">Reversible
-Markov chains and random walks on graphs, 3장</a> (162.11.31, 푸스터
-정리).</p></li>
+Markov chains and random walks on graphs, 3장</a></span></p></li>
 </ul>
 <p><strong>가정값.</strong></p>
 <table>

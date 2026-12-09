@@ -475,18 +475,15 @@
 
     /* Leave room for the reading column, note gap, and outer gutter. */
     @media screen and (min-width: 60rem) {
-      p:has(> .margin-toggle) {
-        position: relative;
-      }
-
-      p > :is(.sidenote, .marginnote),
-      p > .margin-toggle:checked + label + :is(.sidenote, .marginnote) {
+      :is(p, li) > :is(.sidenote, .marginnote),
+      :is(p, li) > .margin-toggle:checked + label + :is(.sidenote, .marginnote) {
+        --note-width: min(14rem, calc(90vw - var(--reading-width) - 3rem));
         display: block;
-        position: absolute;
-        top: 0;
-        left: calc(100% + 1.75rem);
-        width: min(14rem, calc(90vw - var(--reading-width) - 3rem));
-        margin: 0;
+        float: right;
+        clear: right;
+        width: var(--note-width);
+        margin: 0 calc(-1.75rem - var(--note-width)) 0.5rem 0;
+        overflow-wrap: anywhere;
       }
 
       .math-statement,
@@ -734,11 +731,14 @@ Hessian으로 계수의 근사 공분산을 계산했다. 작은 집단 수·경
 않는다.</p>
 <h2 id="실제-사례-①-수면박탈과-반응시간-기존-사람과-새-사람">4. 실제
 사례 ① 수면박탈과 반응시간 — 기존 사람과 새 사람</h2>
-<p><a href="https://lme4.github.io/lme4/reference/sleepstudy.html">lme4
-원자료 설명</a>에 따르면 18명의 10일간 일별 평균 반응시간이다. 초기
+<p>lme4 원자료 설명에 따르면 18명의 10일간 일별 평균 반응시간이다. 초기
 적응·훈련과 기준일이 포함되어 있으며 실제 수면제한은 day 2 뒤에
 시작되었다. 원 연구는 반응속도와 범주형 날짜를 분석했다. 여기의 반응시간
-직선 모형은 그 전체 분석을 재현하지 않는다.</p>
+직선 모형은 그 전체 분석을 재현하지 않는다.
+<input type="checkbox" id="sn-notes-hierarchical-regression-ref-1" class="margin-toggle"><label for="sn-notes-hierarchical-regression-ref-1" class="sidenote-number" aria-label="출처 1 열기">1</label><span
+class="sidenote"><sup>1</sup> <a
+href="https://lme4.github.io/lme4/reference/sleepstudy.html">lme4 원자료
+설명</a></span></p>
 <p><strong>풀 문제:</strong> 사람마다 기본 반응시간이 다를 때 같은
 사람의 다음 날과 새 사람의 반응시간을 예측한다.</p>
 <p>원 단위의 공통 일수 기울기는 REML 10.467 ms/day, 베이즈 사후평균
@@ -790,12 +790,14 @@ Hessian으로 계수의 근사 공분산을 계산했다. 작은 집단 수·경
 않는다. 무작위 기울기와 날짜별 잔차 패턴을 추가로 살펴야 한다.</p>
 <h2 id="실제-사례-②-라돈-작은-카운티의-추정을-안정화하기">5. 실제 사례 ②
 라돈 — 작은 카운티의 추정을 안정화하기</h2>
-<p><a
+<p>HLMdiag의 자료 설명은 미네소타 85개 카운티, 919개 주택의 로그 라돈
+농도다. 변수 이름은 basement지만 문서의 부호는 0=지하층, 1=1층이므로
+이름만 보고 방향을 반대로 해석하지 않는다. 제공된 log.radon을 사용하며,
+토양 우라늄 열은 이번 단순 비교에서 쓰지 않는다.
+<input type="checkbox" id="sn-notes-hierarchical-regression-ref-2" class="margin-toggle"><label for="sn-notes-hierarchical-regression-ref-2" class="sidenote-number" aria-label="출처 2 열기">2</label><span
+class="sidenote"><sup>2</sup> <a
 href="https://vincentarelbundock.github.io/Rdatasets/doc/HLMdiag/radon.html">HLMdiag의
-자료 설명</a>은 미네소타 85개 카운티, 919개 주택의 로그 라돈 농도다.
-변수 이름은 basement지만 문서의 부호는 0=지하층, 1=1층이므로 이름만 보고
-방향을 반대로 해석하지 않는다. 제공된 log.radon을 사용하며, 토양 우라늄
-열은 이번 단순 비교에서 쓰지 않는다.</p>
+자료 설명</a></span></p>
 <p><strong>풀 문제:</strong> 측정 주택이 적은 카운티도 별도 평균을 주되,
 적은 관측만으로 극단적인 값을 확정하지 않는다.</p>
 <p>층 계수는 REML −0.6930, 베이즈 평균 −0.6922다. 95% 구간도 각각 약
@@ -848,11 +850,13 @@ REML에서 −0.270으로 수축한다.
 상관·표집·토양 설명변수와 원 농도 척도에서의 불확실성도 남는다.</p>
 <h2 id="실제-사례-③-8개-학교-분산-0은-확실한-동질성인가">6. 실제 사례 ③
 8개 학교 — 분산 0은 확실한 동질성인가?</h2>
-<p><a
+<p>Rubin1981 자료 설명은 SAT 코칭 실험의 학교별 효과 추정치와
+표준오차다. 개인 학생 원자료가 아니라 <strong>추정값과 그 측정
+오차</strong>를 모형화한다.
+<input type="checkbox" id="sn-notes-hierarchical-regression-ref-3" class="margin-toggle"><label for="sn-notes-hierarchical-regression-ref-3" class="sidenote-number" aria-label="출처 3 열기">3</label><span
+class="sidenote"><sup>3</sup> <a
 href="https://search.r-project.org/CRAN/refmans/bayesmeta/html/Rubin1981.html">Rubin1981
-자료 설명</a>은 SAT 코칭 실험의 학교별 효과 추정치와 표준오차다. 개인
-학생 원자료가 아니라 <strong>추정값과 그 측정 오차</strong>를
-모형화한다.</p>
+자료 설명</a></span></p>
 <table>
 <thead>
 <tr>
@@ -932,11 +936,14 @@ href="https://search.r-project.org/CRAN/refmans/bayesmeta/html/Rubin1981.html">R
 승자를 정하지 않는다.</p>
 <h2 id="실제-사례-④-cbpp-감염-분모와-무리-효과를-함께-넣기">7. 실제 사례
 ④ CBPP 감염 — 분모와 무리 효과를 함께 넣기</h2>
-<p><a href="https://lme4.github.io/lme4/reference/cbpp.html">원자료
-설명</a>은 에티오피아 15개 무리의 소에서 관측한 감염이다. 56행은
+<p>원자료 설명은 에티오피아 15개 무리의 소에서 관측한 감염이다. 56행은
 무리·시기별 집계이며 분모는 해당 기간 시작의 무리 크기다. 반복 기간의
 분모 합을 고유한 소의 수로 읽지 않는다. 탈락과 무리 내 전파가 남아 있어
-조건부 이항 모형의 적합성을 추가 점검해야 한다.</p>
+조건부 이항 모형의 적합성을 추가 점검해야 한다.
+<input type="checkbox" id="sn-notes-hierarchical-regression-ref-4" class="margin-toggle"><label for="sn-notes-hierarchical-regression-ref-4" class="sidenote-number" aria-label="출처 4 열기">4</label><span
+class="sidenote"><sup>4</sup> <a
+href="https://lme4.github.io/lme4/reference/cbpp.html">원자료
+설명</a></span></p>
 <p>평균식은
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">logit</mi><mo>&#8289;</mo></mrow><msub><mi>p</mi><mrow><mi>j</mi><mi>t</mi></mrow></msub><mo>=</mo><msub><mi>β</mi><mn>0</mn></msub><mo>+</mo><msub><mi>β</mi><mn>1</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mi>e</mi><mi>r</mi><mi>i</mi><mi>o</mi><mi>d</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mi>u</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">\operatorname{logit}p_{jt}=\beta_0+\beta_1(period-1)+u_j</annotation></semantics></math>다.
 시기를 범주로 쓰는 lme4의 대표 예제와 달리, 여기서는 저차원 비교를 위해
@@ -1013,12 +1020,15 @@ href="https://search.r-project.org/CRAN/refmans/bayesmeta/html/Rubin1981.html">R
 손실을 집계한 것으로, 무리들을 동일하게 가중한 점수와 다르다.</p>
 <h2 id="실제-사례-⑤-방글라데시-피임-사용-지역과-개인-입력을-분리하기">8.
 실제 사례 ⑤ 방글라데시 피임 사용 — 지역과 개인 입력을 분리하기</h2>
-<p><a
+<p>mlmRev 원자료 설명은 <strong>1988 Bangladesh Fertility
+Survey</strong>의 1,934명, 60개 지역이다. 이번 평균식은 도시 여부와 지역
+무작위 절편만 포함한다. 나이·생존 자녀 수는 데이터에 있지만 이
+비교에서는 생략했다. 도시 계수를 충분히 보정된 인과효과로 보고하지
+않는다.
+<input type="checkbox" id="sn-notes-hierarchical-regression-ref-5" class="margin-toggle"><label for="sn-notes-hierarchical-regression-ref-5" class="sidenote-number" aria-label="출처 5 열기">5</label><span
+class="sidenote"><sup>5</sup> <a
 href="https://search.r-project.org/CRAN/refmans/mlmRev/html/Contraception.html">mlmRev
-원자료 설명</a>은 <strong>1988 Bangladesh Fertility Survey</strong>의
-1,934명, 60개 지역이다. 이번 평균식은 도시 여부와 지역 무작위 절편만
-포함한다. 나이·생존 자녀 수는 데이터에 있지만 이 비교에서는 생략했다.
-도시 계수를 충분히 보정된 인과효과로 보고하지 않는다.</p>
+원자료 설명</a></span></p>
 <p>도시의 조건부 로그 오즈 계수는 주변 ML 0.6494, 베이즈 평균
 0.6397이다. 조건부 오즈비는 각각 약 1.91, 1.90이다. 확률비가 아니며,
 지역들을 평균한 주변 오즈비와도 일반적으로 다르다. 계수의 95% 구간은 ML
@@ -1061,13 +1071,15 @@ href="two-layer-adjoint.html">두 층 신경망 실습</a>을 별도로 둔다. 
 않는다.</p>
 <h2 id="실제-사례-⑥-발전설비-펌프-고장-횟수를-운영시간으로-나누기">9.
 실제 사례 ⑥ 발전설비 펌프 — 고장 횟수를 운영시간으로 나누기</h2>
-<p><a
+<p>Gaver·O’Muircheartaigh 자료 설명과 Mamba/OpenBUGS 예제에 쓰인 열 개
+펌프 자료다. 이 실습은 후자의 공개 예제에 적힌 반올림 운영시간을
+사용한다. 시간 단위는 <strong>1,000시간</strong>이다.
+<input type="checkbox" id="sn-notes-hierarchical-regression-ref-6" class="margin-toggle"><label for="sn-notes-hierarchical-regression-ref-6" class="sidenote-number" aria-label="출처 6 열기">6</label><span
+class="sidenote"><sup>6</sup> <a
 href="https://search.r-project.org/CRAN/refmans/bang/html/pump.html">Gaver·O’Muircheartaigh
-자료 설명</a>과 <a
+자료 설명</a> · <a
 href="https://mambajl.readthedocs.io/en/latest/examples/pumps.html">Mamba/OpenBUGS
-예제</a>에 쓰인 열 개 펌프 자료다. 이 실습은 후자의 공개 예제에 적힌
-반올림 운영시간을 사용한다. 시간 단위는
-<strong>1,000시간</strong>이다.</p>
+예제</a></span></p>
 <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mi>j</mi></msub><mo>∣</mo><msub><mi>λ</mi><mi>j</mi></msub><mo>∼</mo><mrow><mi mathvariant="normal">Poisson</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mi>j</mi></msub><msub><mi>λ</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">Y_j\mid\lambda_j\sim\operatorname{Poisson}(t_j\lambda_j)</annotation></semantics></math>,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mi>j</mi></msub><mo>∼</mo><mrow><mi mathvariant="normal">Gamma</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\lambda_j\sim\operatorname{Gamma}(a,b)</annotation></semantics></math>로
 두며
@@ -1199,16 +1211,19 @@ class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="
 다층모형, 과산포와 제로 인플레이션, 새 시점 검증은 해당 사례의 다음
 과제다. 이 구조를 고용주·병원·설비에 옮길 때는 실제 집단 자료와 노출을
 확보하고, 예제의 분산값을 그대로 사용하지 않는다.</p>
-<p><strong>주요 참고:</strong> <a
+<p><strong>주요 참고:</strong> lme4의 LMM 설명, GLMM 적분·근사 문서,
+Stan 계층 회귀 문서, Rubin (1981), Gaver·O’Muircheartaigh (1987).
+<input type="checkbox" id="sn-notes-hierarchical-regression-ref-7" class="margin-toggle"><label for="sn-notes-hierarchical-regression-ref-7" class="sidenote-number" aria-label="출처 7 열기">7</label><span
+class="sidenote"><sup>7</sup> <a
 href="https://lme4.github.io/lme4/articles/lmer.html">lme4의 LMM
-설명</a>, <a
+설명</a> · <a
 href="https://lme4.github.io/lme4/reference/glmer.html">GLMM 적분·근사
-문서</a>, <a
+문서</a> · <a
 href="https://mc-stan.org/docs/stan-users-guide/regression.html">Stan
-계층 회귀 문서</a>, <a
-href="https://doi.org/10.3102/10769986006004377">Rubin (1981)</a>, <a
+계층 회귀 문서</a> · <a
+href="https://doi.org/10.3102/10769986006004377">Rubin (1981)</a> · <a
 href="https://doi.org/10.1080/00401706.1987.10488178">Gaver·O’Muircheartaigh
-(1987)</a>.</p>
+(1987)</a></span></p>
 <div id="feedback-note" class="volume-feedback">
 <p><a
 href="mailto:addition.and.multiplication@gmail.com?subject=%E3%80%8A%EB%8D%94%ED%95%98%EA%B8%B0%EC%99%80%20%EA%B3%B1%ED%95%98%EA%B8%B0%E3%80%8B%20%EB%8B%A4%EC%B8%B5%ED%9A%8C%EA%B7%80%EC%99%80%20%EB%B9%88%EB%8F%84%EC%A3%BC%EC%9D%98%C2%B7%EB%B2%A0%EC%9D%B4%EC%A6%88%20%EB%B9%84%EA%B5%90%20%EC%8B%A4%EC%8A%B5%20%EB%B6%80%EB%A1%9D%EC%97%90%20%EB%8C%80%ED%95%9C%20%EC%9D%98%EA%B2%AC">이
