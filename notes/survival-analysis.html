@@ -475,18 +475,15 @@
 
     /* Leave room for the reading column, note gap, and outer gutter. */
     @media screen and (min-width: 60rem) {
-      p:has(> .margin-toggle) {
-        position: relative;
-      }
-
-      p > :is(.sidenote, .marginnote),
-      p > .margin-toggle:checked + label + :is(.sidenote, .marginnote) {
+      :is(p, li) > :is(.sidenote, .marginnote),
+      :is(p, li) > .margin-toggle:checked + label + :is(.sidenote, .marginnote) {
+        --note-width: min(14rem, calc(90vw - var(--reading-width) - 3rem));
         display: block;
-        position: absolute;
-        top: 0;
-        left: calc(100% + 1.75rem);
-        width: min(14rem, calc(90vw - var(--reading-width) - 3rem));
-        margin: 0;
+        float: right;
+        clear: right;
+        width: var(--note-width);
+        margin: 0 calc(-1.75rem - var(--note-width)) 0.5rem 0;
+        overflow-wrap: anywhere;
       }
 
       .math-statement,
@@ -631,19 +628,24 @@ alt="폐암 생존곡선, 경쟁위험, 시험 자료의 보정" />
 보정</figcaption>
 </figure>
 <h2 id="무엇을-기준으로-점검했는가">1. 무엇을 기준으로 점검했는가?</h2>
-<p><a
+<p>Kleinbaum·Klein, <em>Survival Analysis: A Self-Learning Text</em>,
+3판의 공식 목차와 Klein·Moeschberger, <em>Survival Analysis: Techniques
+for Censored and Truncated Data</em>, 2판의 공식 목차를 대조했다.
+시간의존·경쟁위험은 R survival 저자의 시간의존 변수 문서와 다상태 문서로
+구체화했다. 현대 예측 평가는 scikit-survival 공식 안내와 연결한다.
+<input type="checkbox" id="sn-notes-survival-analysis-ref-1" class="margin-toggle"><label for="sn-notes-survival-analysis-ref-1" class="sidenote-number" aria-label="출처 1 열기">1</label><span
+class="sidenote"><sup>1</sup> <a
 href="https://link.springer.com/book/10.1007/978-1-4419-6646-9">Kleinbaum·Klein,
-<em>Survival Analysis: A Self-Learning Text</em>, 3판</a>의 공식 목차와
-<a
+<em>Survival Analysis: A Self-Learning Text</em>, 3판</a> · <a
 href="https://link.springer.com/book/10.1007/b97377">Klein·Moeschberger,
 <em>Survival Analysis: Techniques for Censored and Truncated Data</em>,
-2판</a>의 공식 목차를 대조했다. 시간의존·경쟁위험은 R survival 저자의 <a
+2판</a> · <a
 href="https://stat.ethz.ch/R-manual/R-devel/library/survival/doc/timedep.pdf">시간의존
-변수 문서</a>와 <a
+변수 문서</a> · <a
 href="https://stat.ethz.ch/R-manual/R-devel/library/survival/doc/compete.pdf">다상태
-문서</a>로 구체화했다. 현대 예측 평가는 <a
+문서</a> · <a
 href="https://scikit-survival.readthedocs.io/en/stable/user_guide/evaluating-survival-models.html">scikit-survival
-공식 안내</a>와 연결한다.</p>
+공식 안내</a></span></p>
 <p>판정 기준은 <strong>이름이 한 번 등장했는가</strong>보다 <strong>왜
 필요한지·가정·계산 대상·진단으로 이어지는가</strong>다. 전문 교재의 모든
 증명·예제·소프트웨어 기능을 이 노트가 대체한다는 뜻은 아니다.</p>
@@ -837,17 +839,18 @@ frailty·Fine–Gray·반복사건·joint model은 도입 이유·가정·계산
 KM과 가깝지만 유한 표본에서 동일하지 않다. 같은 시각의 사건과 검열을
 위험집합에 어떻게 포함하는지도 정해야 한다. 이 코드는 사건 직전까지 관측
 중인 사람을 모두 분모에 넣고 사건 뒤 검열을 제거하는 관례를 따른다.</p>
-<p><a
-href="https://stat.ethz.ch/R-manual/R-devel/library/survival/html/lung.html">NCCTG
-진행성 폐암 자료</a>의 남성 138명에서 첫 남성 사건일인 11일에 세 명이
-사망했다. 따라서 KM은
+<p>NCCTG 진행성 폐암 자료의 남성 138명에서 첫 남성 사건일인 11일에 세
+명이 사망했다. 따라서 KM은
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mn>3</mn><mi>/</mi><mn>138</mn><mo>=</mo><mn>0.978261</mn></mrow><annotation encoding="application/x-tex">1-3/138=0.978261</annotation></semantics></math>,
 NA 증가량은
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>/</mi><mn>138</mn><mo>=</mo><mn>0.021739</mn></mrow><annotation encoding="application/x-tex">3/138=0.021739</annotation></semantics></math>다.
 다음 날 위험집합 135명에서 한 명이 사망해 KM은
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.978261</mn><mo stretchy="false" form="prefix">(</mo><mn>134</mn><mi>/</mi><mn>135</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0.971014</mn></mrow><annotation encoding="application/x-tex">0.978261(134/135)=0.971014</annotation></semantics></math>가
-된다. 이후 검열도 위험집합에서 빠지므로 단순한 사망자 비율과
-달라진다.</p>
+된다. 이후 검열도 위험집합에서 빠지므로 단순한 사망자 비율과 달라진다.
+<input type="checkbox" id="sn-notes-survival-analysis-ref-2" class="margin-toggle"><label for="sn-notes-survival-analysis-ref-2" class="sidenote-number" aria-label="출처 2 열기">2</label><span
+class="sidenote"><sup>2</sup> <a
+href="https://stat.ethz.ch/R-manual/R-devel/library/survival/html/lung.html">NCCTG
+진행성 폐암 자료</a></span></p>
 <p>Greenwood의 분산 추정은
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi mathvariant="normal">Var</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="prefix">(</mo><mover><mi>S</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mover><mi>S</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="prefix">(</mo><mi>t</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><munder><mo>∑</mo><mrow><msub><mi>t</mi><mi>j</mi></msub><mo>≤</mo><mi>t</mi></mrow></munder><mfrac><msub><mi>d</mi><mi>j</mi></msub><mrow><msub><mi>Y</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>Y</mi><mi>j</mi></msub><mo>−</mo><msub><mi>d</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\widehat{\operatorname{Var}}(\widehat S(t))=\widehat S(t)^2\sum_{t_j\le t}\frac{d_j}{Y_j(Y_j-d_j)}.</annotation></semantics></math>
 0–1 범위를 지키도록 log-minus-log 변환으로 <strong>점별</strong> 구간을
@@ -1176,11 +1179,13 @@ CIF는
 지수변환한 값은 현실의 CIF와 다르다. 관측 CIF의 식별에 잠재 원인별
 사건시간의 독립성을 추가로 요구하는 것은 아니다. ’다른 원인을
 제거했다면’이라는 인과 해석에는 별도 가정이 필요하다.</p>
-<p><a
-href="https://stat.ethz.ch/R-manual/R-devel/library/survival/html/pbc.html">PBC
-자료</a>는 418명이며 우측 검열 232·이식 25·사망 161이다. 첫 312명만
+<p>PBC 자료는 418명이며 우측 검열 232·이식 25·사망 161이다. 첫 312명만
 무작위시험에 참여했고 나머지 106명은 추적 관찰이다. 전원을 무작위 배정
-자료로 해석하지 않는다.</p>
+자료로 해석하지 않는다.
+<input type="checkbox" id="sn-notes-survival-analysis-ref-3" class="margin-toggle"><label for="sn-notes-survival-analysis-ref-3" class="sidenote-number" aria-label="출처 3 열기">3</label><span
+class="sidenote"><sup>3</sup> <a
+href="https://stat.ethz.ch/R-manual/R-devel/library/survival/html/pbc.html">PBC
+자료</a></span></p>
 <p>5년(1826.25일)의 Aalen–Johansen 계산은 사건 없음 0.663711, 이식 CIF
 0.044574, 이식 전 사망 CIF 0.291715로 합이 1이다. 이식을 단순 검열한
 사망 KM의
@@ -1313,13 +1318,17 @@ class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="
 변수·모수·반복사건·경쟁위험·설계까지의 학습 경로.</li>
 <li>Klein·Moeschberger 2판: 검열·절단·비모수 추론·가산위험·잔차
 진단·모수 및 다변량 생존의 통계적 기반.</li>
-<li>Therneau·Grambsch, <a
+<li>Therneau·Grambsch, <em>Modeling Survival Data: Extending the Cox
+Model</em>: Cox의 진단·복잡한 자료 구조를 깊게 공부하는 참고서.
+<input type="checkbox" id="sn-notes-survival-analysis-ref-4" class="margin-toggle"><label for="sn-notes-survival-analysis-ref-4" class="sidenote-number" aria-label="출처 4 열기">4</label><span
+class="sidenote"><sup>4</sup> <a
 href="https://doi.org/10.1007/978-1-4757-3294-8"><em>Modeling Survival
-Data: Extending the Cox Model</em></a>: Cox의 진단·복잡한 자료 구조를
-깊게 공부하는 참고서.</li>
-<li><a
+Data: Extending the Cox Model</em></a></span></li>
+<li>lifelines 생존회귀: 사용한 Cox·AFT 구현과 중심화·진단 규약.
+<input type="checkbox" id="sn-notes-survival-analysis-ref-5" class="margin-toggle"><label for="sn-notes-survival-analysis-ref-5" class="sidenote-number" aria-label="출처 5 열기">5</label><span
+class="sidenote"><sup>5</sup> <a
 href="https://lifelines.readthedocs.io/en/latest/Survival%20Regression.html">lifelines
-생존회귀</a>: 사용한 Cox·AFT 구현과 중심화·진단 규약.</li>
+생존회귀</a></span></li>
 <li>R survival 저자 문서와 scikit-survival 평가는 1절 링크를 따른다. 이
 노트의 모든 확장을 같은 Python 함수 하나가 지원한다고 가정하지
 않는다.</li>

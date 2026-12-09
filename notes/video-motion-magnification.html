@@ -475,18 +475,15 @@
 
     /* Leave room for the reading column, note gap, and outer gutter. */
     @media screen and (min-width: 60rem) {
-      p:has(> .margin-toggle) {
-        position: relative;
-      }
-
-      p > :is(.sidenote, .marginnote),
-      p > .margin-toggle:checked + label + :is(.sidenote, .marginnote) {
+      :is(p, li) > :is(.sidenote, .marginnote),
+      :is(p, li) > .margin-toggle:checked + label + :is(.sidenote, .marginnote) {
+        --note-width: min(14rem, calc(90vw - var(--reading-width) - 3rem));
         display: block;
-        position: absolute;
-        top: 0;
-        left: calc(100% + 1.75rem);
-        width: min(14rem, calc(90vw - var(--reading-width) - 3rem));
-        margin: 0;
+        float: right;
+        clear: right;
+        width: var(--note-width);
+        margin: 0 calc(-1.75rem - var(--note-width)) 0.5rem 0;
+        overflow-wrap: anywhere;
       }
 
       .math-statement,
@@ -756,9 +753,12 @@ Attention</a>, <a href="wavelet.html">웨이블릿</a>과 연결한다.</p>
 관찰한다는 뜻인가 — Eulerian과 Lagrangian</h2>
 <p>MIT 연구진의 2012년 논문 <em>Eulerian Video Magnification for
 Revealing Subtle Changes in the World</em>는 영상의 미세한 밝기 변화와
-운동을 확대하는 방법을 소개했다. <a
-href="https://people.csail.mit.edu/mrub/evm/">공식 프로젝트</a>에서 실제
-입력 및 출력 영상을 비교할 수 있다.</p>
+운동을 확대하는 방법을 소개했다. 공식 프로젝트에서 실제 입력 및 출력
+영상을 비교할 수 있다.
+<input type="checkbox" id="sn-notes-video-motion-magnification-ref-1" class="margin-toggle"><label for="sn-notes-video-motion-magnification-ref-1" class="sidenote-number" aria-label="출처 1 열기">1</label><span
+class="sidenote"><sup>1</sup> <a
+href="https://people.csail.mit.edu/mrub/evm/">공식
+프로젝트</a></span></p>
 <p><strong>추적하지 않고 어떻게 움직임을 확대하는가?</strong> 두 방법의
 차이를 먼저 선형대수의 문제로 읽자. 추적 기반의 대표적 국소 모형은 밝기
 변화에서 변위
@@ -1456,11 +1456,13 @@ Hessian이 큰 곳에서 근사 오차가 커지는 이유다. 카메라 자체�
 바꾸고 해당 주파수의 진폭은 유지하고 싶다면 밝기 자체의 선형 근사를
 늘리는 대신 회전각을 표현하는 좌표를 사용해야 한다. 복소수의 극좌표와
 회전행렬은 바로 그 목적에 맞는 표현이다.</p>
-<p><a
+<p>Phase-Based Video Motion Processing은 2013년의 후속 연구다. 공간의
+방향·스케일별 복소 필터를 이용하여 국소 위상을 처리한다. 원리는 하나의
+Fourier 성분에서 정확하게 볼 수 있다.
+<input type="checkbox" id="sn-notes-video-motion-magnification-ref-2" class="margin-toggle"><label for="sn-notes-video-motion-magnification-ref-2" class="sidenote-number" aria-label="출처 2 열기">2</label><span
+class="sidenote"><sup>2</sup> <a
 href="https://people.csail.mit.edu/nwadhwa/phase-video/">Phase-Based
-Video Motion Processing</a>은 2013년의 후속 연구다. 공간의 방향·스케일별
-복소 필터를 이용하여 국소 위상을 처리한다. 원리는 하나의 Fourier
-성분에서 정확하게 볼 수 있다.</p>
+Video Motion Processing</a></span></p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>a</mi><msup><mi>e</mi><mrow><mi>i</mi><mi>k</mi><mi>x</mi></mrow></msup><mo>,</mo><mspace width="2.0em"></mspace><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><mi>δ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>a</mi><msup><mi>e</mi><mrow><mi>i</mi><mi>k</mi><mi>x</mi></mrow></msup><msup><mi>e</mi><mrow><mi>−</mi><mi>i</mi><mi>k</mi><mi>δ</mi></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">f(x)=a e^{ikx},\qquad f(x-\delta)=a e^{ikx}e^{-ik\delta}.</annotation></semantics></math></p>
 <p>공간의 평행이동이 복소수 평면의 회전에 대응한다. 진폭은 그대로이고
 위상만 바뀐다.</p>
@@ -2064,8 +2066,11 @@ class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="
 </table>
 <h3 id="기준-모형-앞방향-연산의-설계-2012">13.1 기준 모형 — 앞방향
 연산의 설계 (2012)</h3>
-<p><a href="https://people.csail.mit.edu/mrub/papers/vidmag.pdf">원논문
-PDF</a>, SIGGRAPH 2012.</p>
+<p>원논문 PDF, SIGGRAPH 2012.
+<input type="checkbox" id="sn-notes-video-motion-magnification-ref-3" class="margin-toggle"><label for="sn-notes-video-motion-magnification-ref-3" class="sidenote-number" aria-label="출처 3 열기">3</label><span
+class="sidenote"><sup>3</sup> <a
+href="https://people.csail.mit.edu/mrub/papers/vidmag.pdf">원논문
+PDF</a></span></p>
 <p>3–6절이 2012년 방식의 핵심 대수적 해석이다. 이 구조에서 공간 대역을
 분리하는 이유는 공간 파장에 따라 접선 근사의 허용 범위가 다르기
 때문이며, 원 연구는 목적에 따라 공간 저역통과 처리 또는 Laplacian
@@ -2098,8 +2103,11 @@ href="../volumes/05.html#1095-%EB%8B%A4%EB%B3%80%EC%88%98-%ED%91%B8%EB%A6%AC%EC%
 사상
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>를
 바꾼다 — 전역에서 국소 복소 표현으로 (2013)</h3>
-<p><a href="https://people.csail.mit.edu/nwadhwa/phase-video/">논문과
-실험 영상</a>, SIGGRAPH 2013.</p>
+<p>논문과 실험 영상, SIGGRAPH 2013.
+<input type="checkbox" id="sn-notes-video-motion-magnification-ref-4" class="margin-toggle"><label for="sn-notes-video-motion-magnification-ref-4" class="sidenote-number" aria-label="출처 4 열기">4</label><span
+class="sidenote"><sup>4</sup> <a
+href="https://people.csail.mit.edu/nwadhwa/phase-video/">논문과 실험
+영상</a></span></p>
 <p>전역 Fourier 계수 하나는 전체 영상의 위치 정보를 섞어 담는다. 서로
 다른 물체가 서로 다른 방향으로 움직이는 상황에서는 어느 위치, 어느 방향,
 어느 스케일인지 구분하는 분석 사상이 필요하다. 순수 평면파에서는 위치
@@ -2154,10 +2162,12 @@ href="../volumes/05.html#1095-%EB%8B%A4%EB%B3%80%EC%88%98-%ED%91%B8%EB%A6%AC%EC%
 이용하는 데 성공했어도 방향별로 겹치는 중간 표현을 저장하고 처리하는
 비용이 남는다. 동일한 공간 패턴의 방향 정보를 더 적은 좌표로 표현할 수
 있는지를 묻는 것이 다음 연구의 동기다.</p>
-<p><a
+<p>원논문과 프로젝트, ICCP 2014, DOI.
+<input type="checkbox" id="sn-notes-video-motion-magnification-ref-5" class="margin-toggle"><label for="sn-notes-video-motion-magnification-ref-5" class="sidenote-number" aria-label="출처 5 열기">5</label><span
+class="sidenote"><sup>5</sup> <a
 href="https://people.csail.mit.edu/nwadhwa/riesz-pyramid/">원논문과
-프로젝트</a>, ICCP 2014, <a
-href="https://doi.org/10.1109/ICCPHOT.2014.6831820">DOI</a>.</p>
+프로젝트</a> · <a
+href="https://doi.org/10.1109/ICCPHOT.2014.6831820">DOI</a></span></p>
 <p>2013년 표현에서는 여러 방향의 복소 필터를 사용한다. 동일한 국소
 구조를 여러 방향에서 표현하므로 중복 계수와 계산 비용이 증가한다. 2014년
 연구는 방향별 중복을 줄이기 위해 비방향성 공간 대역을 만들고 그 안에서
@@ -2194,9 +2204,11 @@ transform은 두 개의 성분으로 확장되고 Fourier 승수는 (영주파�
 이어진다.</p>
 <h3 id="입력-좌표계를-바꾼다-큰-운동과-작은-운동-2015">13.6 입력
 좌표계를 바꾼다 — 큰 운동과 작은 운동 (2015)</h3>
-<p><a
+<p>Video Magnification in Presence of Large Motions, CVPR 2015.
+<input type="checkbox" id="sn-notes-video-motion-magnification-ref-6" class="margin-toggle"><label for="sn-notes-video-motion-magnification-ref-6" class="sidenote-number" aria-label="출처 6 열기">6</label><span
+class="sidenote"><sup>6</sup> <a
 href="https://www.cv-foundation.org/openaccess/content_cvpr_2015/html/Elgharib_Video_Magnification_in_2015_CVPR_paper.html">Video
-Magnification in Presence of Large Motions</a>, CVPR 2015.</p>
+Magnification in Presence of Large Motions</a></span></p>
 <p>이전 방식은 고정된 관측 위치 부근의 작은 운동을 가정한다. 큰 운동이
 함께 존재하면 같은 위치에서 관찰되는 패턴 자체가 계속 달라져 국소 위상
 변화만으로 작은 움직임을 읽기 어렵다. 이 연구는 큰 움직임을 고려하는
@@ -2213,10 +2225,13 @@ Eulerian 방식과 Lagrangian 방식이 서로 배타적일 필요는 없음을 
 일반적으로 비선형이다.</p>
 <h3 id="분석-표현-자체를-바꾼다-학습된-특징-2018">13.7 분석 표현 자체를
 바꾼다 — 학습된 특징 (2018)</h3>
-<p><a
+<p>Learning-based Video Motion Magnification, ECCV 2018.
+<input type="checkbox" id="sn-notes-video-motion-magnification-ref-7" class="margin-toggle"><label for="sn-notes-video-motion-magnification-ref-7" class="sidenote-number" aria-label="출처 7 열기">7</label><span
+class="sidenote"><sup>7</sup> <a
 href="https://www.ecva.net/papers/eccv_2018/papers_ECCV/html/Tae-Hyun_Oh_Learning-based_Video_Motion_ECCV_2018_paper.php">Learning-based
-Video Motion Magnification</a>, ECCV 2018. <a
-href="https://people.csail.mit.edu/tiam/deepmag/">MIT 프로젝트</a>.</p>
+Video Motion Magnification</a> · <a
+href="https://people.csail.mit.edu/tiam/deepmag/">MIT
+프로젝트</a></span></p>
 <p>앞선 연구들은 미분이나 위상에 적합한 필터를 설계하였다. 2018년 연구는
 합성 학습 자료와 두 프레임 입력을 사용해 convolutional neural network의
 표현을 학습한다. 연구진은 학습된 필터가 이전 연구의 미분형 필터와

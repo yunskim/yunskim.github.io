@@ -410,18 +410,15 @@
 
     /* Leave room for the reading column, note gap, and outer gutter. */
     @media screen and (min-width: 60rem) {
-      p:has(> .margin-toggle) {
-        position: relative;
-      }
-
-      p > :is(.sidenote, .marginnote),
-      p > .margin-toggle:checked + label + :is(.sidenote, .marginnote) {
+      :is(p, li) > :is(.sidenote, .marginnote),
+      :is(p, li) > .margin-toggle:checked + label + :is(.sidenote, .marginnote) {
+        --note-width: min(14rem, calc(90vw - var(--reading-width) - 3rem));
         display: block;
-        position: absolute;
-        top: 0;
-        left: calc(100% + 1.75rem);
-        width: min(14rem, calc(90vw - var(--reading-width) - 3rem));
-        margin: 0;
+        float: right;
+        clear: right;
+        width: var(--note-width);
+        margin: 0 calc(-1.75rem - var(--note-width)) 0.5rem 0;
+        overflow-wrap: anywhere;
       }
 
       .math-statement,
@@ -586,11 +583,13 @@ alt="자동차 실제 자료의 적합·잔차·모의 진단" />
 모의 진단을 사용한다.</p>
 <h2 id="목적관측-단위범위를-먼저-정한다">1. 목적·관측 단위·범위를 먼저
 정한다</h2>
-<p><a
-href="https://www.stat.ethz.ch/R-manual/R-devel/library/datasets/html/cars.html">cars</a>는
-1920년대 자동차의 속도(mph)와 제동거리(ft) 50개 관측이다. 여기서는
-관측된 속도 범위의 제동거리를 예측하는 교육용 분석을 한다. 현대 자동차의
-안전거리 기준이나 속도를 개입했을 때의 인과 효과를 추정하지 않는다.</p>
+<p>cars는 1920년대 자동차의 속도(mph)와 제동거리(ft) 50개 관측이다.
+여기서는 관측된 속도 범위의 제동거리를 예측하는 교육용 분석을 한다. 현대
+자동차의 안전거리 기준이나 속도를 개입했을 때의 인과 효과를 추정하지
+않는다.
+<input type="checkbox" id="sn-notes-normal-validation-ref-1" class="margin-toggle"><label for="sn-notes-normal-validation-ref-1" class="sidenote-number" aria-label="출처 1 열기">1</label><span
+class="sidenote"><sup>1</sup> <a
+href="https://www.stat.ethz.ch/R-manual/R-devel/library/datasets/html/cars.html">cars</a></span></p>
 <p>원자료에는 도로·차종·운전자·날씨·반복측정 식별자가 충분하지 않다.
 동일 속도의 행이 완전히 같은 실험 조건의 반복인지, 독립성이 보장되는지
 확인할 수 없다는 한계를 남긴다. 데이터 표를 보는 것과 생성 과정을 아는
@@ -651,9 +650,12 @@ ft다. 이는 코드가 주어진 모형을 풀었다는 확인이다. 모형이
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>14</mn><mo>,</mo><mn>18</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(14,18)</annotation></semantics></math>,
 p=0.3225다. 그러나 같은 속도라는 사실만으로 다른 조건까지 동일한 진짜
 반복 실험이라고 할 수 없다. 따라서 여기서는 보조적인 계산이다. 미기각이
-평균 구조의 정확성을 증명하지 않는다. <a
+평균 구조의 정확성을 증명하지 않는다. NIST의 lack-of-fit 설명은 조건이
+같은 반복 관측이 왜 필요한지 정리한다.
+<input type="checkbox" id="sn-notes-normal-validation-ref-2" class="margin-toggle"><label for="sn-notes-normal-validation-ref-2" class="sidenote-number" aria-label="출처 2 열기">2</label><span
+class="sidenote"><sup>2</sup> <a
 href="https://www.itl.nist.gov/div898/handbook/pmd/section4/pmd446.htm">NIST의
-lack-of-fit 설명</a>은 조건이 같은 반복 관측이 왜 필요한지 정리한다.</p>
+lack-of-fit 설명</a></span></p>
 <h2 id="퍼짐과-의존성을-따로-점검한다">5. 퍼짐과 의존성을 따로
 점검한다</h2>
 <p>잔차 크기가 적합값에 따라 커지는지 scale-location 그림을 본다.
@@ -878,14 +880,17 @@ prior predictive와 과학적 지식으로 선택해야 한다.</p>
 <p>다른 실제 예의 가정 변경과 베이지안 비교는 <a
 href="anova.html">ANOVA·Welch·요인·ANCOVA·반복측정 실습</a>, 범주 도수와
 카이제곱은 <a href="chi-square.html">별도 노트</a>를 따른다.</p>
-<p>참고: <a
+<p>참고: NIST 모형 검증, NIST 정규오차 점검, Stan 사전·사후예측 점검.
+Stan 문서는 점검의 논리를 참고한 것이며 이 코드는 Stan을 실행하지
+않는다.
+<input type="checkbox" id="sn-notes-normal-validation-ref-3" class="margin-toggle"><label for="sn-notes-normal-validation-ref-3" class="sidenote-number" aria-label="출처 3 열기">3</label><span
+class="sidenote"><sup>3</sup> <a
 href="https://www.itl.nist.gov/div898/handbook/pmd/section4/pmd44.htm">NIST
-모형 검증</a>, <a
+모형 검증</a> · <a
 href="https://www.itl.nist.gov/div898/handbook/pmd/section4/pmd445.htm">NIST
-정규오차 점검</a>, <a
+정규오차 점검</a> · <a
 href="https://mc-stan.org/docs/stan-users-guide/posterior-predictive-checks.html">Stan
-사전·사후예측 점검</a>. Stan 문서는 점검의 논리를 참고한 것이며 이
-코드는 Stan을 실행하지 않는다.</p>
+사전·사후예측 점검</a></span></p>
 <div id="feedback-note" class="volume-feedback">
 <p><a
 href="mailto:addition.and.multiplication@gmail.com?subject=%E3%80%8A%EB%8D%94%ED%95%98%EA%B8%B0%EC%99%80%20%EA%B3%B1%ED%95%98%EA%B8%B0%E3%80%8B%20%EC%A0%95%EA%B7%9C%EC%98%A4%EC%B0%A8%20%EB%AA%A8%ED%98%95%EC%9D%98%20%EA%B2%80%EC%A6%9D%20%EB%B6%80%EB%A1%9D%EC%97%90%20%EB%8C%80%ED%95%9C%20%EC%9D%98%EA%B2%AC">이
