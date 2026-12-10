@@ -533,7 +533,13 @@ id="toc-실제-자동차보험-자료-누적-지급-삼각형">4. 실제 자동�
 누적 지급 삼각형</a></li>
 <li><a href="#체인래더법-관측된-열-쌍으로-다음-열을-채운다"
 id="toc-체인래더법-관측된-열-쌍으로-다음-열을-채운다">5. 체인래더법 —
-관측된 열 쌍으로 다음 열을 채운다</a></li>
+관측된 열 쌍으로 다음 열을 채운다</a>
+<ul>
+<li><a
+href="#배열-언어로-읽는-체인래더-표를-어떻게-담느냐가-계산을-바꾼다"
+id="toc-배열-언어로-읽는-체인래더-표를-어떻게-담느냐가-계산을-바꾼다">5.1
+배열 언어로 읽는 체인래더 — 표를 어떻게 담느냐가 계산을 바꾼다</a></li>
+</ul></li>
 <li><a href="#당시에는-몰랐던-칸으로-예측을-확인한다"
 id="toc-당시에는-몰랐던-칸으로-예측을-확인한다">6. 당시에는 몰랐던
 칸으로 예측을 확인한다</a></li>
@@ -763,10 +769,10 @@ Schedule P 자료 설명</a>에서 사고연도와 누적 지급 항목의 정�
 반올림하고 계산에는 원래 비율을 사용한다.
 <input type="checkbox" id="sn-pc-chain-ladder" class="margin-toggle"><label for="sn-pc-chain-ladder" class="sidenote-number" aria-label="출처 3 열기">3</label><span
 class="sidenote"><sup>3</sup>
-<a href="https://vector.org.uk/using-j-for-actuarial-applications/">Using
-J for Actuarial Applications</a>에서도 진전 삼각형에서 최종 손해액과
-준비금을 계산하는 같은 절차를 소개합니다. 이 부록의 재현 실습은
-Python으로 제공합니다.</span></p>
+<a href="https://archive.vector.org.uk/art10501580">Using J for
+Actuarial Applications</a>에서도 진전 삼각형에서 최종 손해액과 준비금을
+계산하는 같은 절차를 소개합니다. 이 부록의 재현 실습은 Python으로
+제공합니다.</span></p>
 <p><strong>한 열에서 다음 열로 가는 배율을 맞춘다.</strong> 같은 연령의
 누계
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>와
@@ -785,6 +791,124 @@ Python으로 제공합니다.</span></p>
 잔차
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>−</mo><mi>f</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">y-fx</annotation></semantics></math>를
 모두 더한 값이 0이 된다는 점에서도 확인할 수 있다.</p>
+<h3
+id="배열-언어로-읽는-체인래더-표를-어떻게-담느냐가-계산을-바꾼다">5.1
+배열 언어로 읽는 체인래더 — 표를 어떻게 담느냐가 계산을 바꾼다</h3>
+<p>Jeremy Smith는 체인래더를 스프레드시트에서 만들 때 삼각형의 크기가
+바뀌면 계산 범위를 다시 맞추어야 한다는 점에 주목했다. 그의 J 구현은
+표를 열 단위로 다루고 모든 진전배율을 한 번에 구한다. Norman Thomson은
+이 글을 읽고, 처음부터 관측된 값만 담은 <strong>길이가 서로 다른 행들의
+목록</strong>으로 시작하면 어떻겠느냐고 제안했다. 오래된 사고연도는 긴
+행, 최근 사고연도는 짧은 행이다. 이 차이를 자료의 구조에 담아 두면,
+미래에 해당하는 빈칸을 찾아 지우는 일이 줄어든다.
+<input type="checkbox" id="sn-pc-thomson" class="margin-toggle"><label for="sn-pc-thomson" class="sidenote-number" aria-label="출처 4 열기">4</label><span
+class="sidenote"><sup>4</sup> Smith의
+<a href="https://archive.vector.org.uk/art10501580">체인래더 원문</a>은
+Mack의 10년 삼각형을 사용합니다. Thomson의
+<a href="https://archive.vector.org.uk/art10501720">J-ottings 59: Love
+Actuarily…</a>는 손으로 확인할 수 있는 작은 자료로 배열 연산을 풀어 보여
+줍니다.</span></p>
+<p><strong>작은 삼각형으로 분모를 만든다.</strong> 오래된 해부터 관측
+행이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>100</mn><mo>,</mo><mn>150</mn><mo>,</mo><mn>180</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(100,150,180)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>80</mn><mo>,</mo><mn>128</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(80,128)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>120</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(120)</annotation></semantics></math>이라고
+하자. 다음 연령의 열 합을 얻으려면 첫 열을 내려놓고 나머지 열을 더한다.
+그러면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>278</mn><mo>,</mo><mn>180</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(278,180)</annotation></semantics></math>이다.
+현재 연령의 열 합을 얻을 때는 <strong>각 행에서 마지막 값 하나씩을
+뺀다.</strong> 각 행의 마지막 값은 그 오른쪽에 관측값이 없기 때문이다.
+남은 행은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>100</mn><mo>,</mo><mn>150</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(100,150)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>80</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(80)</annotation></semantics></math>,
+빈 행이다. 열 합은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>180</mn><mo>,</mo><mn>150</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(180,150)</annotation></semantics></math>이다.</p>
+<table>
+<thead>
+<tr>
+<th>진전 구간</th>
+<th style="text-align: right;">다음 칸에서 더한 값</th>
+<th style="text-align: right;">현재 칸에서 더한 값</th>
+<th style="text-align: right;">배율</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1→2</td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>150</mn><mo>+</mo><mn>128</mn><mo>=</mo><mn>278</mn></mrow><annotation encoding="application/x-tex">150+128=278</annotation></semantics></math></td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn><mo>+</mo><mn>80</mn><mo>=</mo><mn>180</mn></mrow><annotation encoding="application/x-tex">100+80=180</annotation></semantics></math></td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>278</mn><mi>/</mi><mn>180</mn></mrow><annotation encoding="application/x-tex">278/180</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>2→3</td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>180</mn><annotation encoding="application/x-tex">180</annotation></semantics></math></td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>150</mn><annotation encoding="application/x-tex">150</annotation></semantics></math></td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>180</mn><mi>/</mi><mn>150</mn></mrow><annotation encoding="application/x-tex">180/150</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p>그다음 해의 마지막 관측액 128에는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>180</mn><mi>/</mi><mn>150</mn></mrow><annotation encoding="application/x-tex">180/150</annotation></semantics></math>만
+곱한다. 최근 해의 120에는 두 배율을 곱한다. 추정 누계는 오래된 해부터
+180, 153.6, 222.4이고, 각 행의 마지막 관측액을 빼면 추가 지급액은 0,
+25.6, 102.4다.</p>
+<p><strong>배율을 뒤에서부터 모은다.</strong> 배율이 차례로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mn>1</mn></msub><mo>,</mo><msub><mi>f</mi><mn>2</mn></msub><mo>,</mo><msub><mi>f</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">f_1,f_2,f_3</annotation></semantics></math>이면
+가장 오래된 해부터 필요한 곱은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>f</mi><mn>3</mn></msub><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>f</mi><mn>2</mn></msub><msub><mi>f</mi><mn>3</mn></msub><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>f</mi><mn>1</mn></msub><msub><mi>f</mi><mn>2</mn></msub><msub><mi>f</mi><mn>3</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,\ f_3,\ f_2f_3,\ f_1f_2f_3)</annotation></semantics></math>이다.
+1은 이미 마지막 연령에 도달한 행에 곱하는 빈 곱이다. J에서는 합이나 곱을
+배열에 적용하는 축약(reduction)과 구간을 하나씩 늘리며 적용하는 누적
+연산(scan)이 언어의 기본 연산이다. 이 예에서는 배율을 뒤집고 누적곱을
+구하면 모든 행에 필요한 곱이 나온다. NumPy에서도 열 합과 역순 누적곱으로
+같은 구조를 표현한다. R이나 Python의 체인래더 전용 패키지에서 준비금을
+구하는 호출 자체가 짧은 이유는 삼각형의 구성과 배율 추정이 이미
+라이브러리 안에 들어 있기 때문이다. 표현을 비교할 때는 어느 층의 코드를
+세고 있는지 확인해야 한다.
+<input type="checkbox" id="sn-pc-genins" class="margin-toggle"><label for="sn-pc-genins" class="sidenote-number" aria-label="출처 5 열기">5</label><span
+class="sidenote"><sup>5</sup> Smith가 사용한 Mack의 삼각형과 같은 입력을
+R의
+<a href="https://cloud.r-project.org/web/packages/ChainLadder/refman/ChainLadder.html#GenIns">GenIns</a>,
+Python의
+<a href="https://chainladder-python.readthedocs.io/main/getting_started/tutorials/development-tutorial.html">genins</a>에서도
+확인할 수 있습니다. 같은 자료와 같은 배율 추정 규칙을 쓰면 표현의 차이를
+비교할 수 있습니다.</span></p>
+<p><strong>관측된 0과 빈칸은 자료 구조에서 구별한다.</strong> 직사각형
+배열에 미래 칸을 0으로 채우면 열 합을 내기는 쉽다. 그러나 실제로 0을
+관측할 수도 있다. 예를 들어 어떤 사고연도에 첫해 지급은 0이고 둘째
+해에는 12를 지급했다면, 값이 0인 원소를 모두 지우는 순간 12가 첫해
+관측값으로 당겨질 수 있다. 좌표를 보존하려면 값과 함께 관측
+마스크(observation mask)를 둔다. 마스크는 어느 행의 양쪽 칸을 배율
+계산에 넣을지 결정한다. 길이가 다른 행으로 표현하는 방법은 관측이
+연속해서 시작하고 미래 칸만 행 끝에 붙는 자료에서 자연스럽다. 중간
+연령이 빠진 자료라면 연령을 명시하거나 마스크를 써야 한다. 8절의 Python
+실습은 사고연도와 진전연령을 키로 두고 평가일 이전의 칸을 선택한다.</p>
+<p><strong>함수의 입력을 한 칸에서 삼각형 하나로 바꾼다.</strong> J의
+boxed list는 길이나 모양이 다른 배열을 각각 하나의 원소로 묶는다.
+Thomson은 사고연도별 행을 이렇게 담았다. Smith가 제안한 다음 단계에서는
+삼각형 하나씩을 묶어 회사·담보별로 같은 계산을 적용한다. 여기서 회사별
+준비금을 계산해 더하는 작업과, 회사들의 지급액을 먼저 합쳐 하나의 배율을
+맞추는 작업은 서로 다른 추정이다. 첫째는 회사별 진전 속도를 허용하고,
+둘째는 합친 자료에서 공통 진전 속도를 추정한다. 일괄 적용이 쉬워져도
+어떤 단위에서 배율을 맞출지는 계리 판단으로 남는다.</p>
+<p><strong>Vaughan은 이 생각을 라이브러리로 확장했다.</strong> Richard
+L. Vaughan의 CAS 논문은 J의 배열 연산으로 계리 문제를 표현하는 방법을
+소개하고, 동반 스크립트인 <code>act.ijs</code>의 작은 유틸리티부터
+보고서 단위 함수까지 설명한다. 한 업무에서 사용한 계산을 일반화해 다음
+업무에서도 쓰자는 관점이다. 준비금에서는 이를 평가일에 맞춰 관측 칸을
+고르는 작업, 진전배율을 구하는 작업, 최종 누계와 미지급액을 조립하는
+작업으로 나누어 읽을 수 있다. 그래야 과거 평가일로 돌아가 볼 때 첫
+작업만 바꾸고, 나머지 절차를 같은 조건에서 반복할 수 있다.
+<input type="checkbox" id="sn-pc-vaughan" class="margin-toggle"><label for="sn-pc-vaughan" class="sidenote-number" aria-label="출처 6 열기">6</label><span
+class="sidenote"><sup>6</sup> Vaughan의
+<a href="https://www.casact.org/sites/default/files/2021-04/CompleteSummer2018.pdf#page=45">Actuarial
+Models in the Language J</a> §1.4와 §3은 동반 라이브러리의 구성과
+사용법을 설명합니다.</span></p>
 <h2 id="당시에는-몰랐던-칸으로-예측을-확인한다">6. 당시에는 몰랐던
 칸으로 예측을 확인한다</h2>
 <p>1997년 말 이후의 값은 배율을 구할 때 가려 두었다. 예측을 마친 다음
