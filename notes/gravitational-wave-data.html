@@ -1,0 +1,1724 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ko" xml:lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>GW150914 중력파 실측 분석 — 관측 벡터를 어떻게 읽는가? — 부록</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" data-external="1" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400..700&amp;family=Noto+Serif+KR:wght@400..700&amp;display=swap">
+  <style>
+    /* Adapt the Tufte CSS layout to Pandoc's flat book markup. */
+    html {
+      --book-serif: "Noto Serif KR", "Noto Serif CJK KR", serif;
+      --book-sans: "Noto Sans KR", "Noto Sans CJK KR", sans-serif;
+      --book-mono: Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      --reading-width: 42rem;
+      color: #111;
+      background: #fffff8;
+      color-scheme: light;
+      font-family: var(--book-serif);
+    }
+
+    body {
+      box-sizing: border-box;
+      max-width: 88rem;
+      padding: 3rem clamp(1.25rem, 10vw, 9rem) 5rem;
+      font-size: 1.0625rem;
+      line-height: 1.75;
+      word-break: keep-all;
+    }
+
+    body > :is(header, nav, p, ul, ol, dl, blockquote, pre, div.sourceCode, hr, h1, h2, h3, h4, h5, h6) {
+      max-width: var(--reading-width);
+    }
+
+    body > :is(ul, ol) {
+      box-sizing: border-box;
+    }
+
+    .math-statement,
+    .math-proof {
+      box-sizing: border-box;
+      max-width: var(--reading-width);
+      margin-block: 1.25rem;
+      padding: 0.65rem clamp(0.75rem, 2.5vw, 1.25rem);
+    }
+
+    .math-statement {
+      border-inline-start: 0.25rem solid #416858;
+      background: #edf3ed;
+    }
+
+    .math-proof {
+      border-inline-start: 0.125rem solid #a8b7af;
+    }
+
+    :is(.math-statement, .math-proof) > :first-child {
+      margin-top: 0;
+    }
+
+    :is(.math-statement, .math-proof) > :last-child {
+      margin-bottom: 0;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--book-serif);
+    }
+
+    table, figcaption {
+      font-family: var(--book-sans);
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      line-height: 1.35;
+    }
+
+    h1 {
+      font-weight: 400;
+      margin-top: 4rem;
+      margin-bottom: 1.5rem;
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      font-style: italic;
+      font-weight: 400;
+      margin-top: 2.1rem;
+      margin-bottom: 1.4rem;
+    }
+
+    h3 {
+      font-size: 1.7rem;
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1;
+      margin-top: 2rem;
+      margin-bottom: 1.4rem;
+    }
+
+    h1[id="노트"] {
+      font-size: 1.9rem;
+    }
+
+    h2.note-group-heading {
+      font-size: 1.25rem;
+      font-style: normal;
+      font-weight: 600;
+      margin-top: 1.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    #title-block-header {
+      margin-bottom: 3.5rem;
+      text-align: left;
+    }
+
+    #title-block-header h1 {
+      margin: 0;
+      font-size: clamp(2.3rem, 5vw, 3.7rem);
+      font-weight: 400;
+      letter-spacing: -0.035em;
+    }
+
+    a:any-link {
+      color: inherit;
+      font-style: italic;
+      text-decoration-line: underline;
+      text-decoration-skip-ink: auto;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.18em;
+    }
+
+    a:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 0.15em;
+    }
+
+    body > hr {
+      width: min(100%, var(--reading-width));
+      margin: 1em 0;
+      border: 0;
+      border-top: 1px solid #ccc;
+    }
+
+    body > table {
+      max-width: 100%;
+      font-size: 0.9em;
+      line-height: 1.5;
+    }
+
+    body > figure {
+      max-width: var(--reading-width);
+      margin: 1.6rem 0;
+    }
+
+    figcaption {
+      margin-top: 0.6rem;
+      color: #555;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+
+    pre,
+    pre > code {
+      font-family: var(--book-mono);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      font-variant-ligatures: none;
+      tab-size: 4;
+    }
+
+    pre > code.sourceCode > span {
+      line-height: inherit;
+    }
+
+    @media screen {
+      div.sourceCode {
+        overflow: visible;
+      }
+
+      pre {
+        box-sizing: border-box;
+        max-width: 100%;
+        padding-inline: 0.75rem;
+        overflow-x: auto;
+        white-space: pre;
+        word-break: normal;
+        overflow-wrap: normal;
+      }
+
+      pre > code,
+      pre > code.sourceCode {
+        white-space: pre;
+        word-break: normal;
+        overflow-wrap: normal;
+      }
+    }
+
+    .fullwidth > figure {
+      max-width: 62rem;
+      margin: 1.6rem 0;
+    }
+
+    .fullwidth img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .margin-toggle {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+    }
+
+    .margin-toggle + label {
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 0.15em;
+    }
+
+    .margin-toggle:focus-visible + label {
+      outline: 2px solid currentColor;
+      outline-offset: 0.15em;
+    }
+
+    .sidenote-number,
+    .sidenote > sup {
+      font-size: 0.75em;
+      vertical-align: super;
+      line-height: 0;
+    }
+
+    .sidenote,
+    .marginnote {
+      display: none;
+      color: #555;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+
+    .heading-with-sidenote > .sidenote {
+      font-weight: normal;
+      font-style: normal;
+    }
+
+    .margin-toggle:checked + label + :is(.sidenote, .marginnote) {
+      display: block;
+      margin: 0.5rem 0;
+    }
+
+    /* Leave room for the reading column, note gap, and outer gutter. */
+    @media screen and (min-width: 60rem) {
+      :is(p, li, .heading-with-sidenote) > :is(.sidenote, .marginnote),
+      :is(p, li, .heading-with-sidenote) > .margin-toggle:checked + label + :is(.sidenote, .marginnote) {
+        --note-width: min(14rem, calc(90vw - var(--reading-width) - 3rem));
+        display: block;
+        float: right;
+        clear: right;
+        width: var(--note-width);
+        margin: 0 calc(-1.75rem - var(--note-width)) 0.5rem 0;
+        overflow-wrap: anywhere;
+      }
+
+      .margin-toggle,
+      .margin-toggle + label:not(.sidenote-number) {
+        display: none;
+      }
+
+      .margin-toggle + .sidenote-number {
+        cursor: auto;
+        text-decoration: none;
+      }
+    }
+
+    math[display="block"] {
+      margin-block: 0.55rem;
+    }
+
+    p:has(> math[display="block"]) {
+      overflow-x: auto;
+    }
+
+    @media screen and (min-width: 68rem) {
+      body > figure:has(> figcaption) {
+        display: grid;
+        grid-template-columns: minmax(0, var(--reading-width)) minmax(8rem, 14rem);
+        gap: 1.75rem;
+        max-width: 57.75rem;
+        align-items: start;
+      }
+
+      body > figure > figcaption {
+        margin-top: 0.2rem;
+      }
+    }
+
+    @media screen and (max-width: 48rem) {
+      body {
+        padding: 1.6rem 1.25rem 3rem;
+        font-size: 1rem;
+      }
+    }
+
+    .page-jump {
+      position: fixed;
+      right: max(0.75rem, env(safe-area-inset-right));
+      bottom: max(0.75rem, env(safe-area-inset-bottom));
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid #a8b7af;
+      border-radius: 0.65rem;
+      background: #fffff8;
+      box-shadow: 0 2px 8px #20393022;
+    }
+
+    .page-jump button {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 34px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: #294c3e;
+      cursor: pointer;
+    }
+
+    .page-jump-icon {
+      display: grid;
+      grid-auto-rows: 5px;
+      align-items: center;
+    }
+
+    .page-jump-icon span {
+      box-sizing: border-box;
+      width: 8px;
+      height: 8px;
+      border-top: 2px solid currentColor;
+      border-left: 2px solid currentColor;
+      transform: translateY(2px) rotate(45deg);
+    }
+
+    .page-jump-icon.is-down {
+      transform: rotate(180deg);
+    }
+
+    .page-jump button + button {
+      border-block-start: 1px solid #d8e0d8;
+    }
+
+    .page-jump button:disabled {
+      color: #687870;
+      opacity: 0.55;
+      cursor: default;
+    }
+
+    .page-jump button:enabled:hover {
+      background: #edf3ed;
+    }
+
+    .page-jump button:focus-visible {
+      outline: 2px solid #416858;
+      outline-offset: -3px;
+    }
+
+    @media print {
+      .page-jump {
+        display: none;
+      }
+
+      html {
+        background: #fff;
+      }
+
+      body {
+        max-width: none;
+        padding: 0;
+      }
+
+      body > :is(header, nav, p, ul, ol, dl, blockquote, pre, hr, figure, h1, h2, h3, h4, h5, h6) {
+        max-width: none;
+      }
+
+      .math-statement,
+      .math-proof {
+        max-width: none;
+      }
+
+      .margin-toggle,
+      .margin-toggle + label {
+        display: none;
+      }
+
+      .sidenote,
+      .marginnote {
+        display: block;
+      }
+
+      body > figure,
+      .fullwidth > figure {
+        break-inside: avoid;
+      }
+    }
+  </style>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const controls = document.createElement("nav");
+      controls.className = "page-jump";
+      controls.setAttribute("aria-label", "페이지 이동");
+
+      const page = document.scrollingElement;
+      const chapters = [...document.querySelectorAll('a[id^="xref-"]')]
+        .filter(anchor => /^xref-[0-9]+[a-z]*$/.test(anchor.id))
+        .map(anchor => {
+          const parent = anchor.closest("p") ?? anchor;
+          const heading = parent.previousElementSibling;
+          return { anchor, start: heading?.matches("h3") ? heading : anchor };
+        });
+      const neighbors = document.getElementById("page-chapter-neighbors")?.dataset;
+      const buttons = new Map();
+
+      function chapterTarget(direction) {
+        if (!chapters.length) return null;
+        let first = 0;
+        let last = chapters.length;
+        while (first < last) {
+          const middle = Math.floor((first + last) / 2);
+          if (chapters[middle].start.getBoundingClientRect().top <= 8) first = middle + 1;
+          else last = middle;
+        }
+        const current = first - 1;
+        const index = direction === "previous" ? current - 1 : current + 1;
+        const chapter = chapters[index];
+        return chapter ? "#" + chapter.anchor.id : neighbors?.[direction] ?? null;
+      }
+
+      for (const [action, label, down, count] of [
+        ["top", "맨 위로", false, 2],
+        ["previous", "이전 장", false, 1],
+        ["next", "다음 장", true, 1],
+        ["bottom", "맨 아래로", true, 2],
+      ]) {
+        const button = document.createElement("button");
+        button.type = "button";
+        const icon = document.createElement("span");
+        icon.className = down ? "page-jump-icon is-down" : "page-jump-icon";
+        icon.setAttribute("aria-hidden", "true");
+        for (let i = 0; i < count; i++) icon.append(document.createElement("span"));
+        button.append(icon);
+        button.title = label;
+        button.setAttribute("aria-label", label);
+        button.addEventListener("click", () => {
+          if (action === "previous" || action === "next") {
+            const target = chapterTarget(action);
+            if (target) window.location.assign(target);
+          } else {
+            window.scrollTo({ top: action === "bottom" ? page.scrollHeight : 0, behavior: "instant" });
+          }
+        });
+        buttons.set(action, button);
+        controls.append(button);
+      }
+
+      function updateChapterButtons() {
+        for (const direction of ["previous", "next"]) {
+          buttons.get(direction).disabled = !chapterTarget(direction);
+        }
+      }
+
+      document.body.append(controls);
+      updateChapterButtons();
+      window.addEventListener("scroll", updateChapterButtons, { passive: true });
+      window.addEventListener("resize", updateChapterButtons);
+    });
+  </script>
+<meta name="description" content="《더하기와 곱하기》 — GW150914 중력파 실측 분석 — 관측 벡터를 어떻게 읽는가? — 부록. 주요 내용: 실제 무엇을 측정했는가?, 공개 데이터와 재현 조건, 왜 Fourier 변환을 하는가? — 잡음의 구조를 읽는다, 백색화 — 공분산이 정하는 거리에서 유클리드 거리로.">
+<link rel="canonical" href="https://yunskim.github.io/notes/gravitational-wave-data.html">
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">GW150914 중력파 실측 분석 — 관측 벡터를 어떻게 읽는가?
+— 부록</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#실제-무엇을-측정했는가" id="toc-실제-무엇을-측정했는가">1.
+실제 무엇을 측정했는가?</a></li>
+<li><a href="#공개-데이터와-재현-조건"
+id="toc-공개-데이터와-재현-조건">2. 공개 데이터와 재현 조건</a></li>
+<li><a href="#왜-fourier-변환을-하는가-잡음의-구조를-읽는다"
+id="toc-왜-fourier-변환을-하는가-잡음의-구조를-읽는다">3. 왜 Fourier
+변환을 하는가? — 잡음의 구조를 읽는다</a></li>
+<li><a href="#백색화-공분산이-정하는-거리에서-유클리드-거리로"
+id="toc-백색화-공분산이-정하는-거리에서-유클리드-거리로">4. 백색화 —
+공분산이 정하는 거리에서 유클리드 거리로</a></li>
+<li><a href="#정합-필터matched-filter-알려진-부분공간으로의-사영"
+id="toc-정합-필터matched-filter-알려진-부분공간으로의-사영">5. 정합
+필터(matched filter) — 알려진 부분공간으로의 사영</a></li>
+<li><a href="#실제-결과-두-관측소를-비교한다"
+id="toc-실제-결과-두-관측소를-비교한다">6. 실제 결과 — 두 관측소를
+비교한다</a></li>
+<li><a
+href="#실제-베이즈-질량-추정-격자에서-우도와-사전분포를-직접-계산한다"
+id="toc-실제-베이즈-질량-추정-격자에서-우도와-사전분포를-직접-계산한다">7.
+실제 베이즈 질량 추정 — 격자에서 우도와 사전분포를 직접 계산한다</a>
+<ul>
+<li><a
+href="#추정-문제부터-명확하게-정의한다-어떤-물리-모수를-남길-것인가"
+id="toc-추정-문제부터-명확하게-정의한다-어떤-물리-모수를-남길-것인가">7.1
+추정 문제부터 명확하게 정의한다 — 어떤 물리 모수를 남길 것인가?</a></li>
+<li><a
+href="#왜-우도를-먼저-만드는가-자료에-가까운-정도를-확률로-읽는다"
+id="toc-왜-우도를-먼저-만드는가-자료에-가까운-정도를-확률로-읽는다">7.2
+왜 우도를 먼저 만드는가? — 자료에 가까운 정도를 확률로 읽는다</a></li>
+<li><a href="#왜-진폭과-위상을-주변화하는가-우리가-원하는-것은-질량이다"
+id="toc-왜-진폭과-위상을-주변화하는가-우리가-원하는-것은-질량이다">7.3
+왜 진폭과 위상을 주변화하는가? — 우리가 원하는 것은 질량이다</a></li>
+<li><a href="#왜-fft를-사용하는가-도착시간도-합으로-없애야-한다"
+id="toc-왜-fft를-사용하는가-도착시간도-합으로-없애야-한다">7.4 왜 FFT를
+사용하는가? — 도착시간도 합으로 없애야 한다</a></li>
+<li><a
+href="#질량의-결합-사후분포를-어떻게-구하는가-적분을-유한합으로-바꾼다"
+id="toc-질량의-결합-사후분포를-어떻게-구하는가-적분을-유한합으로-바꾼다">7.5
+질량의 결합 사후분포를 어떻게 구하는가? — 적분을 유한합으로
+바꾼다</a></li>
+<li><a href="#실제-계산-결과-표와-그림으로-읽는다"
+id="toc-실제-계산-결과-표와-그림으로-읽는다">7.6 실제 계산 결과 — 표와
+그림으로 읽는다</a></li>
+<li><a
+href="#계산을-왜-다시-하는가-격자사전분포우도-대역의-영향을-구별한다"
+id="toc-계산을-왜-다시-하는가-격자사전분포우도-대역의-영향을-구별한다">7.7
+계산을 왜 다시 하는가? — 격자·사전분포·우도 대역의 영향을
+구별한다</a></li>
+<li><a href="#언제-mcmc나-nested-sampling이-필요한가"
+id="toc-언제-mcmc나-nested-sampling이-필요한가">7.8 언제 MCMC나 Nested
+Sampling이 필요한가?</a></li>
+</ul></li>
+<li><a href="#어떤-선형대수를-사용했는가"
+id="toc-어떤-선형대수를-사용했는가">8. 어떤 선형대수를
+사용했는가?</a></li>
+</ul>
+</nav>
+<p><a href="../index.html">전체 목차</a> · <a
+href="../index.html#노트">노트 목록</a></p>
+<span id="gw150914-중력파-실측-분석-관측-벡터를-어떻게-읽는가-부록"></span>
+<p><a
+href="../volumes/10.html#172a%EC%9E%A5-%EC%84%A0%ED%98%95%ED%99%94%EB%90%9C-%EC%A4%91%EB%A0%A5%EC%9E%A5%EA%B3%BC-%EC%A4%91%EB%A0%A5%ED%8C%8C">본편
+172A장 중력파</a> · 109.5절 다변수 Fourier 변환 · 110장 합성곱 · 39장
+사영 · 43장 최소제곱·SVD · 128장 회귀 · 129장 우도 · 129E장 검증</p>
+<p><strong>핵심 질문:</strong> 약
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>21</mn></mrow></msup><annotation encoding="application/x-tex">10^{-21}</annotation></semantics></math>
+크기의 진동이 훨씬 큰 관측 잡음 속에 있는지 어떻게 판단하는가? 새로운
+상대론의 이론을 개발하는 것이 아니라, 이미 익힌
+기저변환·공분산·내적·사영·최적화를 실제 공개 데이터에 적용한다. 알려진
+사건 GW150914를 분석해 관측소별 파형을 비교한다. 이것은 독립적인 중력파
+발견이나 전체 물리 모수 추론을 재현한 연구가 아니다. 7절에서는 스핀을
+0으로 고정한 물리 모형 아래 두 질량의 실제 격자 베이즈 추정도
+수행한다.</p>
+<h2 id="실제-무엇을-측정했는가">1. 실제 무엇을 측정했는가?</h2>
+<p>두 팔의 방향을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold-italic">𝒂</mi><mo>,</mo><mi mathvariant="bold-italic">𝒃</mi></mrow><annotation encoding="application/x-tex">\mathbf a,\mathbf b</annotation></semantics></math>라
+하면 본편에서 유도한 장파장 근사에서 검출기 응답은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>=</mo><msup><mi>D</mi><mrow><mi>i</mi><mi>j</mi></mrow></msup><msubsup><mi>h</mi><mrow><mi>i</mi><mi>j</mi></mrow><mrow><mi>T</mi><mi>T</mi></mrow></msubsup></mrow><annotation encoding="application/x-tex">h_{\mathrm{det}}=D^{ij}h^{TT}_{ij}</annotation></semantics></math>이고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>D</mi><mrow><mi>i</mi><mi>j</mi></mrow></msup><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>a</mi><mi>i</mi></msup><msup><mi>a</mi><mi>j</mi></msup><mo>−</mo><msup><mi>b</mi><mi>i</mi></msup><msup><mi>b</mi><mi>j</mi></msup><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">D^{ij}=(a^ia^j-b^ib^j)/2</annotation></semantics></math>다.
+검출기 하나는 텐서장의 모든 성분이 아니라 하나의 선형범함수 값을 시간에
+따라 측정한다. 실제 자료는 레이저에서 나온 광학 신호 자체가 아니라
+검출기의 응답을 보정한 무차원의 strain 시계열이다. 두 관측소는 방향과
+위치가 다르므로 응답의 부호·크기·위상이 서로 같을 필요는 없다.</p>
+<p>관측벡터를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold-italic">𝒅</mi><mo>=</mo><mi mathvariant="bold-italic">𝒉</mi><mo stretchy="false" form="prefix">(</mo><mi>ϑ</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi mathvariant="bold-italic">𝒏</mi></mrow><annotation encoding="application/x-tex">\mathbf d=\mathbf h(\vartheta)+\mathbf n</annotation></semantics></math>으로
+쓴다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="bold-italic">𝒉</mi><annotation encoding="application/x-tex">\mathbf h</annotation></semantics></math>는
+물리 모형이 예측한 검출기 응답,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ϑ</mi><annotation encoding="application/x-tex">\vartheta</annotation></semantics></math>는
+모수들,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="bold-italic">𝒏</mi><annotation encoding="application/x-tex">\mathbf n</annotation></semantics></math>은
+잡음이다. 여기서 가장 먼저 해야 할 일은 관측된 숫자와 물리 모형의 숫자가
+어떤 시간축과 단위에 있는지 일치시키는 것이다.</p>
+<h2 id="공개-데이터와-재현-조건">2. 공개 데이터와 재현 조건</h2>
+<p>GWOSC 사건 v2의 공개 관측 자료를 사용한다. 이 버전에서는 종전 4 kHz
+다운샘플링의 위상 오류가 수정되었다. 분석에 실제 사용한 HDF5 세 파일은
+GWOSC 공식 교육용 저장소에서 확보했다. 원시 광학 측정값이 아니라 공개된
+보정 strain임에 주의한다.
+<input type="checkbox" id="sn-notes-gravitational-wave-data-ref-1" class="margin-toggle"><label for="sn-notes-gravitational-wave-data-ref-1" class="sidenote-number" aria-label="출처 1 열기">1</label><span
+class="sidenote"><sup>1</sup> <a
+href="https://gwosc.org/eventapi/html/O1_O2-Preliminary/GW150914/v2/">GWOSC
+사건 v2</a> · <a
+href="https://github.com/gwosc-tutorial/LOSC_Event_tutorial">GWOSC 공식
+교육용 저장소</a></span></p>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>값</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>사건 기준 GPS</td>
+<td>1126259462.4 s</td>
+</tr>
+<tr>
+<td>자료 시작 GPS</td>
+<td>1126259446 s</td>
+</tr>
+<tr>
+<td>길이</td>
+<td>32 s</td>
+</tr>
+<tr>
+<td>표본률</td>
+<td>4096 Hz</td>
+</tr>
+<tr>
+<td>관측소별 표본 수</td>
+<td>131,072</td>
+</tr>
+<tr>
+<td>표본 간격</td>
+<td>약 0.24414 ms</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>파일</th>
+<th>실제 읽은 데이터</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H-H1_LOSC_4_V2-1126259446-32.hdf5</td>
+<td>Hanford(H1) strain</td>
+</tr>
+<tr>
+<td>L-L1_LOSC_4_V2-1126259446-32.hdf5</td>
+<td>Livingston(L1) strain</td>
+</tr>
+<tr>
+<td>GW150914_4_template.hdf5</td>
+<td>공식 튜토리얼의 plus·cross 파형</td>
+</tr>
+</tbody>
+</table>
+<p>두 관측 파일의 strain은 모두 유한하며, 32개의 1초 단위 데이터 품질
+마스크 값은 각각 127이었다. DATA 비트가 설정되어 있다는 사실과 모든
+가능한 잡음이 없다는 주장은 구별한다. 세 파일의 Git blob SHA-1을 공식
+저장소에서 얻은 값과 대조하여 동일한 바이트인지 확인했다. 사건 주변을
+선택한 교육용 자료이므로 이를 무작위로 뽑은 발견 탐색 자료처럼 해석하지
+않는다.</p>
+<p><strong>실행.</strong> 저장소 루트에서:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pip install numpy scipy matplotlib h5py</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> examples/gw150914-analysis.py <span class="at">--data</span> gwdata <span class="at">--out</span> gwdata</span></code></pre></div>
+<p><span>전체 Python 코드</span>는 필요한 파일이 없으면 공식 튜토리얼
+저장소에서 받아 파일 해시를 검사하고, 동일한 분석과 세 SVG 그림을
+생성한다. 실제 검산에서는 Linux HDF5 라이브러리를 통해 같은 HDF5 배열을
+읽었다. 중간 계산에서 strain에
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mn>21</mn></msup><annotation encoding="application/x-tex">10^{21}</annotation></semantics></math>을
+곱해 수치 크기를 조정하되 물리적 단위를 없애지 않는다. 아래 결과는 실제
+실행에서 얻은 값이다.</p>
+<h2 id="왜-fourier-변환을-하는가-잡음의-구조를-읽는다">3. 왜 Fourier
+변환을 하는가? — 잡음의 구조를 읽는다</h2>
+<p>먼저 보정 strain 자체를 시간축에 그리면 관심 신호보다 훨씬 큰 저주파
+변동이 지배한다. 이 상태에서 절댓값이나 보통 내적으로 파형을 비교하면
+잡음이 큰 주파수 성분에 의해 결론이 좌우될 수 있다. 시간 불변에 가까운
+잡음 공분산을 Fourier 기저에서 근사 대각화하는 107·110장의 방법이
+필요하다.</p>
+<p>32초 전체 중 시작 시각 이후 2–13초와 19–30초를 별도로 골라 사건
+주변을 제외한다. 2초 Hann 창, 50% 중첩으로 각각 Welch의 단측 PSD
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>f</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">S_n(f)</annotation></semantics></math>를
+구하고 두 추정값을 평균한다. 주파수 격자 간격은 0.5Hz이다. PSD의 단위는
+strain 제곱/Hz, 진폭 스펙트럼 밀도 ASD는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mrow><msub><mi>S</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>f</mi><mo stretchy="false" form="postfix">)</mo></mrow></msqrt><annotation encoding="application/x-tex">\sqrt{S_n(f)}</annotation></semantics></math>다.
+유한 기간 추정이므로 실제 잡음 공분산을 정확히 아는 것은 아니다.</p>
+<figure>
+<img src="../assets/notes/figures/gw150914-overview.svg"
+alt="실제 GW150914 strain, 잡음 ASD, 백색화와 정합필터 결과" />
+<figcaption aria-hidden="true">실제 GW150914 strain, 잡음 ASD, 백색화와
+정합필터 결과</figcaption>
+</figure>
+<p>그림의 왼쪽 위는 보정 strain, 오른쪽 위는 사건 밖 자료로 추정한
+ASD다. 큰 저주파 변동과 좁은 주파수의 잡음 봉우리를 볼 수 있다. 왼쪽
+아래는 같은 자료를 백색화한 뒤 관심 대역을 남긴 결과다. 오른쪽 아래의 큰
+봉우리는 5절에서 설명할 템플릿 부분공간의 사영 노름이다.</p>
+<h2 id="백색화-공분산이-정하는-거리에서-유클리드-거리로">4. 백색화 —
+공분산이 정하는 거리에서 유클리드 거리로</h2>
+<p>독립적이지 않은 잡음의 공분산을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mi>E</mi><mo stretchy="false" form="prefix">[</mo><mi mathvariant="bold-italic">𝒏</mi><msup><mi mathvariant="bold-italic">𝒏</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">C=E[\mathbf n\mathbf n^{\mathsf T}]</annotation></semantics></math>라
+하면 자연스러운 제곱 거리는</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi mathvariant="bold-italic">𝒅</mi><mo>−</mo><mi mathvariant="bold-italic">𝒉</mi><msubsup><mo stretchy="false" form="postfix">∥</mo><msup><mi>C</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mn>2</mn></msubsup><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi mathvariant="bold-italic">𝒅</mi><mo>−</mo><mi mathvariant="bold-italic">𝒉</mi><msup><mo stretchy="false" form="postfix">)</mo><mi mathvariant="sans-serif">𝖳</mi></msup><msup><mi>C</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo stretchy="false" form="prefix">(</mo><mi mathvariant="bold-italic">𝒅</mi><mo>−</mo><mi mathvariant="bold-italic">𝒉</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\|\mathbf d-\mathbf h\|_{C^{-1}}^2
+=(\mathbf d-\mathbf h)^{\mathsf T}C^{-1}(\mathbf d-\mathbf h).</annotation></semantics></math></p>
+<p>잡음 분산이 큰 방향은 낮은 가중치로 읽겠다는 뜻이다. 정상적인 잡음의
+큰 표본 순환 근사에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>≈</mo><msup><mi>F</mi><mo>*</mo></msup><mi mathvariant="normal">Λ</mi><mi>F</mi></mrow><annotation encoding="application/x-tex">C\approx F^*\Lambda F</annotation></semantics></math>이고,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Λ</mi><annotation encoding="application/x-tex">\Lambda</annotation></semantics></math>는
+주파수별 잡음의 크기를 나타낸다. 그러므로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>=</mo><msup><mi>F</mi><mo>*</mo></msup><msup><mi mathvariant="normal">Λ</mi><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msup><mi>F</mi></mrow><annotation encoding="application/x-tex">W=F^*\Lambda^{-1/2}F</annotation></semantics></math>를
+곱하면 가중 거리가 보통의 제곱 거리로 옮겨진다. 128.5절 일반화최소제곱의
+백색화와 같은 연산이다.</p>
+<p>이 실습에서는 표본률
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mi>s</mi></msub><annotation encoding="application/x-tex">f_s</annotation></semantics></math>,
+단측 PSD
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>f</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">S_n(f)</annotation></semantics></math>에
+대한 rFFT의 계수에</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo stretchy="false" form="prefix">(</mo><mi>f</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msqrt><mfrac><mrow><mn>2</mn><mi>b</mi><mo stretchy="false" form="prefix">(</mo><mi>f</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><msub><mi>f</mi><mi>s</mi></msub><msub><mi>S</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>f</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac></msqrt></mrow><annotation encoding="application/x-tex">w(f)=\sqrt{\frac{2b(f)}{f_s S_n(f)}}</annotation></semantics></math></p>
+<p>를 곱한 뒤 역변환한다. 여기서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo stretchy="false" form="prefix">(</mo><mi>f</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">b(f)</annotation></semantics></math>는
+35–350Hz에서 1, 25–35Hz와 350–400Hz에서 코사인 테이퍼, 나머지에서 0인
+비음수 가중치다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">b=1</annotation></semantics></math>인
+이상적인 백색화에서 잡음 분산은 대략 1이지만, 이 대역 제한을 함께 적용한
+후에는 전체 시간 표본의 RMS가 1일 이유가 없다. 실제 초기 off-event
+구간의 RMS는 H1 약 0.406, L1 약 0.403이었다.</p>
+<p>이 파형을 물리적 strain 자체라고 부르면 안 된다. 백색화된 좌표의
+값이며 주파수별로 다른 배율이 이미 적용되었다. 원본과 템플릿에
+<strong>같은 선형변환</strong>을 적용해야 비교가 의미가 있다. 경계
+불연속의 영향을 줄이기 위해 Tukey 창도 사용한다. 시간 상관관계가 완전히
+없어지는 것은 아니고, PSD 추정 오차·대역 제한·비정상 잡음이 남는다.</p>
+<p><strong>시간-주파수에서 chirp를 읽는다.</strong> 백색화된 L1 자료에
+512표본(0.125초) Hann 창을 두고 32표본씩 이동하며 단시간 Fourier
+변환(STFT)을 적용한다. 8Hz 간격의 주파수 좌표와 약 7.8ms 간격의 중심
+시각으로 지역별 주파수 성분을 읽는다.</p>
+<figure>
+<img src="../assets/notes/figures/gw150914-spectrogram.svg"
+alt="L1의 실제 단시간 Fourier 스펙트로그램" />
+<figcaption aria-hidden="true">L1의 실제 단시간 Fourier
+스펙트로그램</figcaption>
+</figure>
+<p>사건 무렵 주파수가 증가하는 밝은 흔적이 보인다. 이것은 한 대역에서
+일정하게 반복하는 정현파가 아니라 시간에 따라 순간 주파수가 달라지는
+chirp의 특징이다. 창 길이를 줄이면 시간 해상도는 좋아지지만 주파수
+해상도는 낮아진다. 이 그림은 진폭이 정확한 물리량으로 환산된 스펙트럼도
+아니고, 원 논문의 Q-transform 그림을 재현한 것도 아니다.</p>
+<h2 id="정합-필터matched-filter-알려진-부분공간으로의-사영">5. 정합
+필터(matched filter) — 알려진 부분공간으로의 사영</h2>
+<p>파형을 눈으로 확인했다고 해서 그것이 중력파라는 결론이 바로 나오지는
+않는다. 물리 모형에서 예측한 파형이 자료에 얼마나 포함되어 있는지
+정량화하자.</p>
+<p>교육용 공개 템플릿은 두 개의 파형
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mo>+</mo></msub><mo>,</mo><msub><mi>q</mi><mo>×</mo></msub></mrow><annotation encoding="application/x-tex">q_+,q_\times</annotation></semantics></math>를
+담는다. 각 관측소의 PSD 및 대역 가중치를 자료와 템플릿에 똑같이 적용한
+뒤, 특정 이동량
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ℓ</mi><annotation encoding="application/x-tex">\ell</annotation></semantics></math>에서의
+두 열을 모아</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mi>ℓ</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">[</mo><msub><mi>T</mi><mi>ℓ</mi></msub><mi>W</mi><msub><mi>q</mi><mo>+</mo></msub><mo>∣</mo><msub><mi>T</mi><mi>ℓ</mi></msub><mi>W</mi><msub><mi>q</mi><mo>×</mo></msub><mo stretchy="false" form="postfix">]</mo><mo>,</mo><mspace width="2.0em"></mspace><msub><mi mathvariant="bold-italic">𝒅</mi><mi>w</mi></msub><mo>=</mo><mi>W</mi><mi mathvariant="bold-italic">𝒅</mi></mrow><annotation encoding="application/x-tex">Q_\ell=[T_\ell W q_+\mid T_\ell W q_\times],\qquad
+\mathbf d_w=W\mathbf d</annotation></semantics></math></p>
+<p>로 정의한다. 이것이 실제 코드에서 먼저 창과 백색화를 적용하고 그
+결과를 순환이동하는 순서다. 순수한 Fourier 승수인 백색화 연산자는
+순환이동과 교환하지만 창은 일반적으로 이동과 교환하지 않는다. 사건은
+자료 중앙에 있고 분석하는 이동량은 약 0.4초이므로 내부 구간에서 이
+근사를 교육용 FFT 계산으로 사용한다.</p>
+<p>상관된 템플릿 두 열을 독립적인 정규직교기저라고 가정할 필요는 없다.
+최소제곱으로 두 계수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="bold-italic">𝒂</mi><annotation encoding="application/x-tex">\mathbf a</annotation></semantics></math>를
+정한다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><msub><mover><mi mathvariant="bold-italic">𝒂</mi><mo accent="true">̂</mo></mover><mi>ℓ</mi></msub></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mrow><mi mathvariant="normal">arg</mi><mo>&#8289;</mo></mrow><munder><mi mathvariant="normal">min</mi><mi mathvariant="bold-italic">𝒂</mi></munder><mo stretchy="false" form="postfix">∥</mo><msub><mi mathvariant="bold-italic">𝒅</mi><mi>w</mi></msub><mo>−</mo><msub><mi>Q</mi><mi>ℓ</mi></msub><mi mathvariant="bold-italic">𝒂</mi><msubsup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn><mn>2</mn></msubsup><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><msub><mi>G</mi><mi>ℓ</mi></msub></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><msubsup><mi>Q</mi><mi>ℓ</mi><mi mathvariant="sans-serif">𝖳</mi></msubsup><msub><mi>Q</mi><mi>ℓ</mi></msub><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>z</mi><mi>ℓ</mi></msub><mo>=</mo><msubsup><mi>Q</mi><mi>ℓ</mi><mi mathvariant="sans-serif">𝖳</mi></msubsup><msub><mi mathvariant="bold-italic">𝒅</mi><mi>w</mi></msub><mo>,</mo><mspace width="1.0em"></mspace><msub><mover><mi mathvariant="bold-italic">𝒂</mi><mo accent="true">̂</mo></mover><mi>ℓ</mi></msub><mo>=</mo><msubsup><mi>G</mi><mi>ℓ</mi><mrow><mi>−</mi><mn>1</mn></mrow></msubsup><msub><mi>z</mi><mi>ℓ</mi></msub><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+\widehat{\mathbf a}_\ell
+&amp;=\arg\min_{\mathbf a}\|\mathbf d_w-Q_\ell\mathbf a\|_2^2,\\
+G_\ell&amp;=Q_\ell^{\mathsf T}Q_\ell,\quad
+z_\ell=Q_\ell^{\mathsf T}\mathbf d_w,\quad
+\widehat{\mathbf a}_\ell=G_\ell^{-1}z_\ell .
+\end{aligned}</annotation></semantics></math></p>
+<p>여기서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">2\times2</annotation></semantics></math>
+Gram 행렬이지 중력 상수나 Einstein 텐서가 아니다. 사영행렬을 만들지 않고
+2차원 연립방정식을 푼다. 그 사영의 제곱 노름은</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>ρ</mi><mi>ℓ</mi><mn>2</mn></msubsup><mo>=</mo><mo stretchy="false" form="postfix">∥</mo><msub><mi>Q</mi><mi>ℓ</mi></msub><msub><mover><mi mathvariant="bold-italic">𝒂</mi><mo accent="true">̂</mo></mover><mi>ℓ</mi></msub><msubsup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn><mn>2</mn></msubsup><mo>=</mo><msubsup><mi>z</mi><mi>ℓ</mi><mi mathvariant="sans-serif">𝖳</mi></msubsup><msubsup><mi>G</mi><mi>ℓ</mi><mrow><mi>−</mi><mn>1</mn></mrow></msubsup><msub><mi>z</mi><mi>ℓ</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">\rho_\ell^2
+=\|Q_\ell\widehat{\mathbf a}_\ell\|_2^2
+=z_\ell^{\mathsf T}G_\ell^{-1}z_\ell.</annotation></semantics></math></p>
+<p>잡음 공분산이 정확히 알려진 이상적인 정규 모형에서 이것은 대응하는
+정합 필터 통계량과 연결된다. 여기서는 추정 PSD와 대역 테이퍼, 짧은
+알려진 사건 구간을 사용했으므로 <strong>교육용 사영 점수</strong>라고
+부른다. 통계적 유의성이나 발견 pipeline의 순위 통계량이 아니다.</p>
+<p>시간 이동을 하나씩 곱해서 비교하면 계산량이 크다. 110장의 상관·합성곱
+정리를 쓰면</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mi>ℓ</mi></msub><mo>=</mo><mrow><mi mathvariant="normal">IFFT</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">FFT</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi mathvariant="bold-italic">𝒅</mi><mi>w</mi></msub><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mover><mrow><mrow><mi mathvariant="normal">FFT</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>q</mi><mi>w</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><mo accent="true">¯</mo></mover><msub><mo stretchy="false" form="postfix">)</mo><mi>ℓ</mi></msub></mrow><annotation encoding="application/x-tex">z_\ell=\operatorname{IFFT}
+(\operatorname{FFT}(\mathbf d_w)\,
+\overline{\operatorname{FFT}(q_w)})_\ell</annotation></semantics></math></p>
+<p>형태로 모든 순환이동의 내적을 한꺼번에 읽을 수 있다. 여기서 inverse
+FFT에 관한 정규화는 NumPy의 기본 FFT 정의에 따른다. 순환이동은 같은 Gram
+행렬을 보존하므로 각 이동량에서 이를 다시 만들지 않는다. 시간 방향의
+탐색은 FFT, 각 시간에서의 파형 계수 추정은 선형대수라는 역할 분리가
+핵심이다.</p>
+<h2 id="실제-결과-두-관측소를-비교한다">6. 실제 결과 — 두 관측소를
+비교한다</h2>
+<p>공개 템플릿의 두 성분의 합성 진폭이 가장 큰 표본을 템플릿 기준
+시각으로 삼는다. 사건 기준 GPS 시각의 앞뒤 0.2초 안에서 사영 점수의
+최고점을 찾았다.</p>
+<table>
+<thead>
+<tr>
+<th>관측소</th>
+<th style="text-align: right;">템플릿의 진폭 최고점 시각 (GPS 기준 상대
+초)</th>
+<th style="text-align: right;">사영 점수</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H1</td>
+<td style="text-align: right;">+0.023584</td>
+<td style="text-align: right;">19.336</td>
+</tr>
+<tr>
+<td>L1</td>
+<td style="text-align: right;">+0.016504</td>
+<td style="text-align: right;">14.260</td>
+</tr>
+</tbody>
+</table>
+<p>H1의 최고점이 L1보다 약 0.007080초, 즉 <strong>7.08ms
+늦었다</strong>. 이 값은 물리적 병합 시각을 절대 정밀도로 측정한 결과가
+아니다. 템플릿의 진폭 기준점, 추정 PSD, 위상 적합, 이산 표본률에
+의존한다.</p>
+<figure>
+<img src="../assets/notes/figures/gw150914-template.svg"
+alt="실제 관측 자료와 공개 템플릿 사영, 남은 잔차" />
+<figcaption aria-hidden="true">실제 관측 자료와 공개 템플릿 사영, 남은
+잔차</figcaption>
+</figure>
+<p>색 선은 백색화된 관측, 어두운 선은 해당 시각의 추정 파형, 회색 선은
+잔차다. 이 방법은 plus·cross 템플릿의 계수와 시간 이동을 맞추었다.
+검출기별로 두 계수를 자유롭게 맞추므로 이는 교육용으로 간소화된
+모형이다. 실제 연립 추론은 두 검출기의 위치·응답과 두 편광의 공통 물리
+모수를 제약한다.</p>
+<p><strong>템플릿 없이도 비교해 본다.</strong> 사건 기준 -0.13초부터
++0.03초까지의 L1 자료와 H1 자료를 사용한다. 가능한 시간 지연을 ±10ms
+안에서 움직이며 평균을 뺀 백색화 자료의 정규화 내적을 최대 절댓값으로
+비교했다. 최대 절댓값은 H1이 L1보다 약 7.32ms 뒤일 때 얻어졌고
+상관계수는 약 -0.724였다. 이 방법은 동일 템플릿 선택을 전제로 하지
+않지만, 이미 사건 시각을 알고 있는 상태에서 같은 대역을 적용했으므로
+독립적 검출로 간주하지 않는다.</p>
+<p>음의 상관은 이 두 관측소에서 응답의 부호와 위상이 다르다는 점과
+어울린다. 이를 단순히 관측소의 방향만으로 설명하거나 보편적으로 모든
+사건의 부호를 반전시켜야 한다고 해석하지 않는다. 두 결과의 차이 1표본
+정도는 잡음과 분석 방법의 차이로 생길 수 있다. 4096Hz에서는 한 표본이 약
+0.244ms이다.</p>
+<p><strong>발표 결과와 대조한다.</strong> 최초 발견 논문의 도착 시각
+차이는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mn>6.9</mn><mrow><mi>−</mi><mn>0.4</mn></mrow><mrow><mi>+</mi><mn>0.5</mn></mrow></msubsup><annotation encoding="application/x-tex">6.9^{+0.5}_{-0.4}</annotation></semantics></math>
+ms(먼저 L1, 뒤이어 H1)이다. 우리의 두 방법에서 얻은 7.08ms와 7.32ms는 이
+범위 안에 있다. 같은 데이터를 사용하는 교육용 재계산이므로 독립적인 발견
+검증은 아니지만 처리 방식의 부호와 시간축이 합리적인지 확인하는 기준이
+된다.</p>
+<p>두 검출기의 위치 차를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold-italic">𝒃</mi><mo>=</mo><msub><mi mathvariant="bold-italic">𝒙</mi><mi mathvariant="normal">H</mi></msub><mo>−</mo><msub><mi mathvariant="bold-italic">𝒙</mi><mi mathvariant="normal">L</mi></msub></mrow><annotation encoding="application/x-tex">\mathbf b=\mathbf x_\mathrm{H}-\mathbf x_\mathrm{L}</annotation></semantics></math>,
+평면파 진행 방향의 단위벡터를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="bold-italic">𝒏</mi><annotation encoding="application/x-tex">\mathbf n</annotation></semantics></math>으로
+놓으면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>t</mi><mo>=</mo><mi mathvariant="bold-italic">𝒏</mi><mo>⋅</mo><mi mathvariant="bold-italic">𝒃</mi><mi>/</mi><mi>c</mi></mrow><annotation encoding="application/x-tex">\Delta t=\mathbf n\cdot\mathbf b/c</annotation></semantics></math>다.
+도착 시각 차이는 하늘 방향 전체를 정하지 않고 기선 방향으로의 사영
+하나만 측정한다. 두 관측소 사이의 최대 빛 이동시간이 약 10ms이므로
+7.08ms는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="bold-italic">𝒏</mi><annotation encoding="application/x-tex">\mathbf n</annotation></semantics></math>이
+기선 방향으로 약 0.71의 성분을 갖는 것과 대응한다. 이는 가능한 방향들이
+단위 구면과 평면의 교차인 고리 부근에 놓이는 이유다. 실제 위치
+추정에서는 검출기의 방향 응답, 잡음, 천구 좌표 및 추가 관측소의 정보가
+필요하다.</p>
+<h2
+id="실제-베이즈-질량-추정-격자에서-우도와-사전분포를-직접-계산한다">7.
+실제 베이즈 질량 추정 — 격자에서 우도와 사전분포를 직접 계산한다</h2>
+<p><strong>무엇을 추정하려는가?</strong> 앞의 정합필터는 이미 주어진
+하나의 예상 파형에 대해 시간·진폭·위상만 맞추었다. 그것만으로는 어떤
+질량의 두 블랙홀이 신호를 만들었는지 알 수 없다. 여기서는 질량을 바꿀 때
+예상 파형도 함께 바뀌도록 하고, 공개 strain으로부터 두 질량의 결합
+사후분포를 직접 구한다. 목표는 수치상대론의 파형 모형을 개발하는 것이
+아니라 우리가 이미 배운 우도, 적분, 선형대수, 베이즈 정리를 실제 문제에
+사용하는 것이다.</p>
+<h3
+id="추정-문제부터-명확하게-정의한다-어떤-물리-모수를-남길-것인가">7.1
+추정 문제부터 명확하게 정의한다 — 어떤 물리 모수를 남길 것인가?</h3>
+<p>두 질량을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mn>1</mn></msub><mo>≥</mo><msub><mi>m</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">m_1\ge m_2</annotation></semantics></math>로
+표기하고, 관측자(detector) 기준 질량을 사용한다. 광원의 적색편이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>에
+대해
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>m</mi><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">e</mi></mrow></msub></mrow><annotation encoding="application/x-tex">m_\mathrm{det}=(1+z)m_\mathrm{source}</annotation></semantics></math>이므로
+원천계 질량과 숫자를 곧바로 비교하지 않는다. 적색편이는 관측 시간 간격을
+원천계보다
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1+z)</annotation></semantics></math>배
+늘리고, 파형의 중력 시간 척도
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mi mathvariant="normal">N</mi></msub><mi>m</mi><mi>/</mi><msup><mi>c</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">G_\mathrm{N}m/c^3</annotation></semantics></math>는
+질량에 비례하므로 관측 파형에서 추정하는 질량 척도도 같은 비율로
+커진다.</p>
+<p>질량이 달라지면 위상 진화와 병합·ringdown의 모양도 달라진다. 이
+단계에는 검증된 LALSimulation의 IMRPhenomD 파형을 쓴다. 이 모형은
+inspiral, merger, ringdown을 연결하는 비세차 블랙홀 이중성의 주파수 영역
+파형 모형이다. 단순한 사인파나 앞 절에서 사용한 하나의 템플릿을 질량에
+따라 임의로 늘이는 것이 아니다.
+<input type="checkbox" id="sn-notes-gravitational-wave-data-ref-2" class="margin-toggle"><label for="sn-notes-gravitational-wave-data-ref-2" class="sidenote-number" aria-label="출처 2 열기">2</label><span
+class="sidenote"><sup>2</sup> <a
+href="https://lscsoft.docs.ligo.org/lalsuite/dev/lalsimulation/group___l_a_l_sim_i_m_r_phenom__c.html">LALSimulation</a>
+· <a href="https://arxiv.org/abs/1508.07253">Khan et al.,
+2016</a></span></p>
+<p>우리의 추론 코드는 파형 모형을 하나의 함수처럼 호출한다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>m</mi><mn>1</mn></msub><mo>,</mo><msub><mi>m</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>↦</mo><mover><mi>h</mi><mo accent="true">̃</mo></mover><mo stretchy="false" form="prefix">(</mo><mi>f</mi><mo>;</mo><msub><mi>m</mi><mn>1</mn></msub><mo>,</mo><msub><mi>m</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">(m_1,m_2)\longmapsto \tilde h(f;m_1,m_2).</annotation></semantics></math></p>
+<p><strong>이번 계산에서 정한 조건:</strong></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>대상</th>
+<th>처리 방법</th>
+<th>의도</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>두 질량</td>
+<td>15–70 태양질량,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mn>1</mn></msub><mo>≥</mo><msub><mi>m</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">m_1\ge m_2</annotation></semantics></math></td>
+<td>실제 추정할 모수</td>
+</tr>
+<tr>
+<td>두 블랙홀의 스핀</td>
+<td>모두 0으로 고정</td>
+<td>첫 실습을 두 질량에 집중</td>
+</tr>
+<tr>
+<td>파형의 기준 거리·경사각</td>
+<td>500Mpc, face-on</td>
+<td>파형의 진폭·위상 좌표를 정의하기 위한 기준(실제 거리 추정 아님)</td>
+</tr>
+<tr>
+<td>각 검출기의 두 실수 진폭 계수</td>
+<td>독립적인
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><msup><mn>2</mn><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">N(0,2^2)</annotation></semantics></math>
+사전분포</td>
+<td>실제 물리 진폭·위상을 단순화한 방해 모수</td>
+</tr>
+<tr>
+<td>두 관측소의 도착 시간</td>
+<td>사건 GPS 기준 ±0.12초, 상호 지연 ≤10ms</td>
+<td>알려진 사건 근방에서 두 관측소가 같은 사건이라는 시간 제약</td>
+</tr>
+<tr>
+<td>주파수</td>
+<td>30–350Hz</td>
+<td>분석할 대역을 명시</td>
+</tr>
+<tr>
+<td>잡음 PSD</td>
+<td>3절의 사건 밖 자료에서 추정</td>
+<td>주파수마다 다른 잡음 크기 반영</td>
+</tr>
+</tbody>
+</table>
+<p><a
+href="../volumes/10.html#172a6-%ED%8C%8C%ED%98%95%EC%9D%98-%EC%A3%BC%ED%8C%8C%EC%88%98%EB%8A%94-%EC%99%9C-%EB%86%92%EC%95%84%EC%A7%80%EB%8A%94%EA%B0%80--%EB%B6%84%EC%84%9D%ED%95%A0-%EC%8B%A0%ED%98%B8%EC%9D%98-%EA%B5%AC%EC%A1%B0">본문
+172A.6절</a>에서 본
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>∝</mo><mn>1</mn><mi>/</mi><mi>R</mi></mrow><annotation encoding="application/x-tex">h\propto 1/R</annotation></semantics></math>에
+따라, 다른 물리 조건을 고정하고 같은 방향 응답으로 비교하면 기준 거리
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mn>0</mn></msub><mo>=</mo><mn>500</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">c</mi></mrow></mrow><annotation encoding="application/x-tex">D_0=500\,\mathrm{Mpc}</annotation></semantics></math>의
+파형에 곱하는 진폭 크기는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mn>0</mn></msub><mi>/</mi><msub><mi>D</mi><mi>L</mi></msub></mrow><annotation encoding="application/x-tex">D_0/D_L</annotation></semantics></math>에
+비례한다(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mi>L</mi></msub><annotation encoding="application/x-tex">D_L</annotation></semantics></math>은
+광도거리). 따라서 7.3절에서 진폭 계수를 주변화하면 거리 변화가 만드는
+진폭 변화도 함께 흡수한다. 다만 두 직교 위상의 계수 크기
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mrow><msubsup><mi>a</mi><mi>I</mi><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>b</mi><mi>I</mi><mn>2</mn></msubsup></mrow></msqrt><annotation encoding="application/x-tex">\sqrt{a_I^2+b_I^2}</annotation></semantics></math>에는
+검출기 방향 응답과 위상·경사각의 영향도 섞이며, 독립 가우스 계수
+사전분포는 공통의 물리적 거리 사전분포와 같지 않다. 그러므로 여기서 거리
+자체를 물리적 사전분포로 주변화하거나 그 사후분포를 추정했다고 주장하지
+않는다.</p>
+<p>두 검출기의 진폭·위상에 독립적인 사전분포를 주므로 공통 하늘
+위치·거리·기울기로 응답을 완전히 제약하는 물리적 다검출기 모형은 아니다.
+스핀을 0으로 고정한 것은 실제 블랙홀의 스핀이 0임을 발견했다는 주장도
+아니다. <strong>따라서 얻게 될 분포는 이 단순화된 관측 모형에 조건부인
+질량 사후분포</strong>다. 이 제한을 이해하지 않고 최종 수치만 비교하면
+잘못된 결론을 낼 수 있다.</p>
+<h3 id="왜-우도를-먼저-만드는가-자료에-가까운-정도를-확률로-읽는다">7.2
+왜 우도를 먼저 만드는가? — 자료에 가까운 정도를 확률로 읽는다</h3>
+<p>128장에서 선형회귀는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>X</mi><mi>β</mi><mo>+</mo><mi>ε</mi></mrow><annotation encoding="application/x-tex">y=X\beta+\varepsilon</annotation></semantics></math>였다.
+여기서는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="bold-italic">𝒅</mi><mi>I</mi></msub><mo>=</mo><msub><mi mathvariant="bold-italic">𝒉</mi><mi>I</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>ϑ</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mi mathvariant="bold-italic">𝒏</mi><mi>I</mi></msub></mrow><annotation encoding="application/x-tex">\mathbf d_I=\mathbf h_I(\vartheta)+\mathbf n_I</annotation></semantics></math>로
+관측 모형을
+정한다(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math>는
+검출기). 정규 잡음 근사에서</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>L</mi><mo stretchy="false" form="prefix">(</mo><mi>ϑ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><munder><mo>∑</mo><mi>I</mi></munder><mo stretchy="false" form="prefix">(</mo><msub><mi mathvariant="bold-italic">𝒅</mi><mi>I</mi></msub><mo>−</mo><msub><mi mathvariant="bold-italic">𝒉</mi><mi>I</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>ϑ</mi><mo stretchy="false" form="postfix">)</mo><msup><mo stretchy="false" form="postfix">)</mo><mi mathvariant="sans-serif">𝖳</mi></msup><msubsup><mi>C</mi><mi>I</mi><mrow><mi>−</mi><mn>1</mn></mrow></msubsup><mo stretchy="false" form="prefix">(</mo><msub><mi mathvariant="bold-italic">𝒅</mi><mi>I</mi></msub><mo>−</mo><msub><mi mathvariant="bold-italic">𝒉</mi><mi>I</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>ϑ</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mtext mathvariant="normal">const.</mtext></mrow><annotation encoding="application/x-tex">\log L(\vartheta)=
+-\tfrac12\sum_I
+(\mathbf d_I-\mathbf h_I(\vartheta))^{\mathsf T}
+C_I^{-1}(\mathbf d_I-\mathbf h_I(\vartheta))+\text{const.}</annotation></semantics></math></p>
+<p>로 놓는다. 관측 자료는 고정되어 있고 물리 모수가 바뀔 때 예상
+파형과의 가중 거리가 변한다. 이 때문에 같은 자료에 대해 어떤 모수 후보가
+더 잘 맞는지 비교할 수 있다. PSD를 사건 밖에서 추정하고 고정했으며 두
+검출기의 잡음은 독립이라고 근사한다.</p>
+<p>실제 계산은 4절의 시간 백색화 내적을 주파수 영역에서 직접 쓴다. 실수
+시계열
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>의
+FFT에 표본 간격을 곱해
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>x</mi><mo accent="true">̃</mo></mover><annotation encoding="application/x-tex">\tilde x</annotation></semantics></math>를
+정의하고, 단측 PSD와 양의 주파수 격자를 사용하면</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="prefix">|</mo><mi>y</mi><msub><mo stretchy="false" form="postfix">)</mo><mi>I</mi></msub><mo>=</mo><mn>4</mn><mi mathvariant="normal">Δ</mi><mi>f</mi><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">Re</mi><mo>&#8289;</mo></mrow><munder><mo>∑</mo><mrow><msub><mi>f</mi><mi>k</mi></msub><mo>∈</mo><mo stretchy="false" form="prefix">[</mo><mn>30</mn><mo>,</mo><mn>350</mn><mo stretchy="false" form="postfix">]</mo></mrow></munder><mfrac><mrow><msub><mover><mi>x</mi><mo accent="true">̃</mo></mover><mi>k</mi></msub><mover><msub><mover><mi>y</mi><mo accent="true">̃</mo></mover><mi>k</mi></msub><mo accent="true">¯</mo></mover></mrow><mrow><msub><mi>S</mi><mrow><mi>n</mi><mo>,</mo><mi>I</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>f</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">(x|y)_I=4\Delta f\,\operatorname{Re}
+\sum_{f_k\in[30,350]}
+\frac{\tilde x_k\overline{\tilde y_k}}{S_{n,I}(f_k)}.</annotation></semantics></math></p>
+<p>이는 Fourier 좌표에서의 역공분산 가중 내적이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>f</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>32</mn></mrow><annotation encoding="application/x-tex">\Delta f=1/32</annotation></semantics></math>Hz다.
+원래 자료의 경계에는 Tukey 창을 적용한다. 창·PSD 추정·잡음의 비정상성이
+정확한 독립 주파수 정규 모형에서 벗어날 수 있으므로, 이것은 교육용 근사
+우도라는 점을 유지한다. 5절의 시각화용 연속 대역 테이퍼 대신 여기서는
+선택한 양의 주파수 격자들에 대한 우도를 정의한다.</p>
+<h3 id="왜-진폭과-위상을-주변화하는가-우리가-원하는-것은-질량이다">7.3
+왜 진폭과 위상을 주변화하는가? — 우리가 원하는 것은 질량이다</h3>
+<p>질량만 추정하려고 해도 관측소별 진폭·위상·도착시간은 미지수로 남는다.
+이들을 최적값으로 하나씩 고정하면 그 값을 완전히 안다고 가정하는 셈이다.
+베이즈에서는 관심 없는 미지수를 <strong>주변화</strong>하여 없애는 것이
+자연스럽다.</p>
+<p>고정된 질량과 시간에서 기준 파형의 양의 주파수 계수를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mn>1</mn></msub><mo>=</mo><mover><mi>h</mi><mo accent="true">̃</mo></mover></mrow><annotation encoding="application/x-tex">q_1=\tilde h</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mn>2</mn></msub><mo>=</mo><mi>i</mi><mover><mi>h</mi><mo accent="true">̃</mo></mover></mrow><annotation encoding="application/x-tex">q_2=i\tilde h</annotation></semantics></math>로
+정한다. 실제 strain에 대응하는 음의 주파수는 켤레대칭으로 완성된다. 두
+직교 위상을 선형결합하여 검출기의 예상 파형을</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>h</mi><mo accent="true">̃</mo></mover><mi>I</mi></msub><mo>=</mo><msub><mi>a</mi><mi>I</mi></msub><msub><mi>q</mi><mn>1</mn></msub><mo>+</mo><msub><mi>b</mi><mi>I</mi></msub><msub><mi>q</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">\tilde h_I=a_Iq_1+b_Iq_2</annotation></semantics></math></p>
+<p>로 쓴다. 시간 이동은 두 계수에 똑같이 적용된다. 5절의 두 템플릿 계수
+회귀와 같은 구조다. 이 경우 PSD 내적의 실수부를 취하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>q</mi><mn>1</mn></msub><mo stretchy="false" form="prefix">|</mo><msub><mi>q</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">(q_1|q_2)=0</annotation></semantics></math>이고
+두 제곱노름은 같다. 따라서 Gram 행렬은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>=</mo><mi>g</mi><msub><mi>I</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">G=gI_2</annotation></semantics></math>이다.</p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold-italic">𝒂</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><msup><mo stretchy="false" form="postfix">)</mo><mi mathvariant="sans-serif">𝖳</mi></msup></mrow><annotation encoding="application/x-tex">\mathbf a=(a,b)^{\mathsf T}</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mo stretchy="false" form="prefix">|</mo><msub><mi>q</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mo stretchy="false" form="prefix">|</mo><msub><mi>q</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo><msup><mo stretchy="false" form="postfix">)</mo><mi mathvariant="sans-serif">𝖳</mi></msup></mrow><annotation encoding="application/x-tex">z=((d|q_1),(d|q_2))^{\mathsf T}</annotation></semantics></math>라
+놓자. 신호 없는 모형에 대한 상대 로그우도는</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mi mathvariant="bold-italic">𝒂</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>z</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi mathvariant="bold-italic">𝒂</mi><mo>−</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><msup><mi mathvariant="bold-italic">𝒂</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>G</mi><mi mathvariant="bold-italic">𝒂</mi></mrow><annotation encoding="application/x-tex">\ell(\mathbf a)=z^{\mathsf T}\mathbf a-\tfrac12\mathbf a^{\mathsf T}G\mathbf a</annotation></semantics></math></p>
+<p>이다. 사전분포
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold-italic">𝒂</mi><mo>∼</mo><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><msubsup><mi>σ</mi><mi>a</mi><mn>2</mn></msubsup><mi>I</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathbf a\sim N(0,\sigma_a^2I)</annotation></semantics></math>를
+곱하면 이차형식의 정밀도 행렬은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><mi>G</mi><mo>+</mo><msubsup><mi>σ</mi><mi>a</mi><mrow><mi>−</mi><mn>2</mn></mrow></msubsup><mi>I</mi></mrow><annotation encoding="application/x-tex">H=G+\sigma_a^{-2}I</annotation></semantics></math>가
+된다. 완전제곱을 만들면</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><msup><mi mathvariant="bold-italic">𝒂</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>H</mi><mi mathvariant="bold-italic">𝒂</mi><mo>+</mo><msup><mi>z</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi mathvariant="bold-italic">𝒂</mi><mo>=</mo><mi>−</mi><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo stretchy="false" form="prefix">(</mo><mi mathvariant="bold-italic">𝒂</mi><mo>−</mo><msup><mi>H</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi>z</mi><msup><mo stretchy="false" form="postfix">)</mo><mi mathvariant="sans-serif">𝖳</mi></msup><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi mathvariant="bold-italic">𝒂</mi><mo>−</mo><msup><mi>H</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><msup><mi>z</mi><mi mathvariant="sans-serif">𝖳</mi></msup><msup><mi>H</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi>z</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">-\tfrac12\mathbf a^{\mathsf T}H\mathbf a+z^{\mathsf T}\mathbf a
+=-\tfrac12(\mathbf a-H^{-1}z)^{\mathsf T}
+H(\mathbf a-H^{-1}z)+\tfrac12z^{\mathsf T}H^{-1}z.</annotation></semantics></math></p>
+<p><a
+href="../volumes/06.html#107b%EC%9E%A5-%EB%B2%A0%EC%9D%B4%EC%A6%88-%EC%8A%A4%ED%8E%99%ED%8A%B8%EB%9F%BC-%EB%B6%84%EC%84%9D--%EC%A3%BC%EA%B8%B0%EB%8F%84%EB%8A%94-%EC%96%B8%EC%A0%9C-%EC%B6%A9%EB%B6%84%ED%95%98%EA%B3%A0-%EC%96%B8%EC%A0%9C-%EB%B6%80%EC%A1%B1%ED%95%9C%EA%B0%80">107B.1절</a>의
+사인·코사인 진폭 적분과 같은 구조다. <a
+href="../volumes/06.html#129b9-%EC%84%A0%ED%98%95-%EB%AA%A8%EC%88%98%EB%A5%BC-%EC%A0%81%EB%B6%84%EC%9C%BC%EB%A1%9C-%EC%97%86%EC%95%A0%EA%B3%A0-%EB%B9%84%EC%84%A0%ED%98%95-%EB%AA%A8%EC%88%98%EB%8A%94-%EA%B2%A9%EC%9E%90%EB%A1%9C-%EB%82%A8%EA%B8%B4%EB%8B%A4">129B.9절</a>의
+일반 가우스 주변우도 공식에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Σ</mi><mo>=</mo><msubsup><mi>σ</mi><mi>a</mi><mn>2</mn></msubsup><mi>I</mi></mrow><annotation encoding="application/x-tex">\Sigma=\sigma_a^2I</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>=</mo><mi>g</mi><msub><mi>I</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">G=gI_2</annotation></semantics></math>인
+특수한 경우다. 그 다변수 정규 적분을 적용하면</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mo>∫</mo><mi>L</mi><mo stretchy="false" form="prefix">(</mo><mi mathvariant="bold-italic">𝒂</mi><mo stretchy="false" form="postfix">)</mo><mi>π</mi><mo stretchy="false" form="prefix">(</mo><mi mathvariant="bold-italic">𝒂</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi mathvariant="bold-italic">𝒂</mi><mo>=</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><msup><mi>z</mi><mi mathvariant="sans-serif">𝖳</mi></msup><msup><mi>H</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi>z</mi><mo>−</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mrow><mi mathvariant="normal">det</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo>+</mo><msubsup><mi>σ</mi><mi>a</mi><mn>2</mn></msubsup><mi>G</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\log\int L(\mathbf a)\pi(\mathbf a)\,d\mathbf a
+=\tfrac12z^{\mathsf T}H^{-1}z
+-\tfrac12\log\det(I+\sigma_a^2G)</annotation></semantics></math></p>
+<p>를 얻는다. 여기서는</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msub><mi>ℓ</mi><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">g</mi></mrow></msub><mo>=</mo><mfrac><mrow><msubsup><mi>z</mi><mn>1</mn><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>z</mi><mn>2</mn><mn>2</mn></msubsup></mrow><mrow><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mi>g</mi><mo>+</mo><msubsup><mi>σ</mi><mi>a</mi><mrow><mi>−</mi><mn>2</mn></mrow></msubsup><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mo>−</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><msubsup><mi>σ</mi><mi>a</mi><mn>2</mn></msubsup><mi>g</mi><mo stretchy="false" form="postfix">)</mo></mrow></menclose><annotation encoding="application/x-tex">\boxed{\ell_\mathrm{marg}=
+\frac{z_1^2+z_2^2}{2(g+\sigma_a^{-2})}
+-\log(1+\sigma_a^2g)}</annotation></semantics></math></p>
+<p>로 단순해진다. 첫 항은 자료가 파형 부분공간에 잘 맞을수록 커지고,
+둘째 항은 사전분포와 적합 가능한 계수 영역의 크기를 반영한다. 최적화로
+가장 잘 맞는 진폭 하나만 고르는 프로파일 우도와 적분으로 모든 진폭을
+고려하는 주변우도는 다르다. 이 둘을 구별하는 이유가 바로 베이즈 추론을
+사용하는 데 있다.</p>
+<h3 id="왜-fft를-사용하는가-도착시간도-합으로-없애야-한다">7.4 왜 FFT를
+사용하는가? — 도착시간도 합으로 없애야 한다</h3>
+<p>도착시간이 달라지면 Fourier 방향마다
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mi>−</mi><mn>2</mn><mi>π</mi><mi>i</mi><mi>f</mi><mi>t</mi></mrow></msup><annotation encoding="application/x-tex">e^{-2\pi ift}</annotation></semantics></math>가
+곱해진다(106.2·110.3절). 따라서 주어진 질량에서 모든 시간 이동의 내적
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">z(t)</annotation></semantics></math>는
+주파수별 곱셈 후 역FFT로 한꺼번에 얻을 수 있다. 5절의 정합필터를 그대로
+활용한 것이다. 30–350Hz만 사용하므로 이 상관 계산의 시간 격자는 2048Hz로
+설정했다(원래 strain과 PSD 추정은 4096Hz).</p>
+<p>사건 기준 ±0.12초에는 각각 491개의 시간 후보가 있다. 두 관측소의
+도착시간 차이가 빛의 최대 이동시간 약 10ms를 넘지 않는다는 사전 제약을
+주면 정수 격자에서 19,711개의 시간 쌍이 남는다. 두 검출기별 진폭을
+적분한 주변우도를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ℓ</mi><mi>H</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mi>H</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>,</mo><msub><mi>ℓ</mi><mi>L</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mi>L</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\ell_H(t_H),\ell_L(t_L)</annotation></semantics></math>라
+할 때</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">s</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>m</mi><mn>1</mn></msub><mo>,</mo><msub><mi>m</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mo stretchy="false" form="prefix">|</mo><mi mathvariant="script">𝒯</mi><mo stretchy="false" form="prefix">|</mo></mrow></mfrac><munder><mo>∑</mo><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mi>H</mi></msub><mo>,</mo><msub><mi>t</mi><mi>L</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>∈</mo><mi mathvariant="script">𝒯</mi></mrow></munder><mrow><mi mathvariant="normal">exp</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">[</mo><msub><mi>ℓ</mi><mi>H</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mi>H</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mi>ℓ</mi><mi>L</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mi>L</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">L_\mathrm{mass}(m_1,m_2)
+=\frac1{|\mathcal T|}\sum_{(t_H,t_L)\in\mathcal T}
+\exp[\ell_H(t_H)+\ell_L(t_L)]</annotation></semantics></math></p>
+<p>로 계산한다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="script">𝒯</mi><annotation encoding="application/x-tex">\mathcal T</annotation></semantics></math>는
+허용된 시간 쌍의 집합이며 그 안에서 균일한 사전확률을 준다. 각 시간의
+최댓값에 해당하는 쌍 하나를 고르는 것이 아니다. 도착시간이 정확히 정해져
+있지 않다는 점까지 적분한 것이다.</p>
+<p>실제 코드에서는 한 검출기의 우도를 너비 41개 표본의
+이동합(합성곱)으로 만들고 다른 검출기의 우도와 내적한다. 이 계산이
+허용된 모든 쌍을 직접 더한 것과 같은지 검산했다. 지수함수가 너무 크거나
+작아 수치 오차가 생기지 않도록 검출기별 최대 로그우도를 먼저 뺀 후
+마지막에 되돌린다.</p>
+<h3
+id="질량의-결합-사후분포를-어떻게-구하는가-적분을-유한합으로-바꾼다">7.5
+질량의 결합 사후분포를 어떻게 구하는가? — 적분을 유한합으로 바꾼다</h3>
+<p>이제 각 질량 후보에 대해 방해 모수들이 제거된 상대 우도가 하나
+남았다. 질량의 사전분포는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>15</mn><mo>≤</mo><msub><mi>m</mi><mn>2</mn></msub><mo>≤</mo><msub><mi>m</mi><mn>1</mn></msub><mo>≤</mo><mn>70</mn></mrow><annotation encoding="application/x-tex">15\le m_2\le m_1\le70</annotation></semantics></math>인
+삼각형 위에 균일하게 둔다. 두 질량의 차이가 0이 되기 쉬운지, 혹은 큰
+질량을 더 선호하는지에 관한 물리적 인구집단 사전분포를 넣지는
+않았다.</p>
+<p>한 태양질량 간격의 작은 정사각형을 생각한 뒤 격자를 0.5 태양질량
+간격으로 줄인다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mn>1</mn></msub><mo>≥</mo><msub><mi>m</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">m_1\ge m_2</annotation></semantics></math>의
+대각선 위 셀은 삼각형 안에 면적의 절반만 있으므로 면적 가중치
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">w_{ij}=1/2</annotation></semantics></math>를
+주고 나머지 셀은 1을 준다. 같은 간격의 면적 상수는 정규화에서
+상쇄된다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>L</mi><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">s</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>m</mi><mi>i</mi></msub><mo>,</mo><msub><mi>m</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo><msub><mi>w</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow><mrow><munder><mo>∑</mo><mrow><mi>k</mi><mo>,</mo><mi>l</mi></mrow></munder><msub><mi>L</mi><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">s</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>m</mi><mi>k</mi></msub><mo>,</mo><msub><mi>m</mi><mi>l</mi></msub><mo stretchy="false" form="postfix">)</mo><msub><mi>w</mi><mrow><mi>k</mi><mi>l</mi></mrow></msub></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">P_{ij}=
+\frac{L_\mathrm{mass}(m_i,m_j)w_{ij}}
+{\sum_{k,l}L_\mathrm{mass}(m_k,m_l)w_{kl}}.</annotation></semantics></math></p>
+<p>이것은 115장의 확률 질량과 129장의 우도를 이용한 유한합 베이즈
+공식이다. 계산에서는 로그우도를 모은 배열에서 log-sum-exp를 빼고 지수로
+되돌린다. 모든 셀의 합이 1인지 확인하고, 행 방향이나 열 방향으로 더해서
+각 질량의 주변 사후확률을 얻는다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>m</mi><mn>1</mn></msub><mo>=</mo><msub><mi>m</mi><mi>i</mi></msub><mo>∣</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>P</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>,</mo><mspace width="2.0em"></mspace><mi>p</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>m</mi><mn>2</mn></msub><mo>=</mo><msub><mi>m</mi><mi>j</mi></msub><mo>∣</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>P</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">p(m_1=m_i\mid d)=\sum_jP_{ij},\qquad
+p(m_2=m_j\mid d)=\sum_iP_{ij}.</annotation></semantics></math></p>
+<p>두 질량이 결합분포에서 서로 상관될 수 있음을 잊지 않는다. 예를 들어
+chirp mass와 질량비는</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">ℳ</mi><mo>=</mo><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>m</mi><mn>1</mn></msub><msub><mi>m</mi><mn>2</mn></msub><msup><mo stretchy="false" form="postfix">)</mo><mrow><mn>3</mn><mi>/</mi><mn>5</mn></mrow></msup></mrow><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>m</mi><mn>1</mn></msub><mo>+</mo><msub><mi>m</mi><mn>2</mn></msub><msup><mo stretchy="false" form="postfix">)</mo><mrow><mn>1</mn><mi>/</mi><mn>5</mn></mrow></msup></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi>q</mi><mo>=</mo><mfrac><msub><mi>m</mi><mn>2</mn></msub><msub><mi>m</mi><mn>1</mn></msub></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathcal M=\frac{(m_1m_2)^{3/5}}{(m_1+m_2)^{1/5}},
+\qquad q=\frac{m_2}{m_1}.</annotation></semantics></math></p>
+<p>각 셀의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>m</mi><mn>1</mn></msub><mo>,</mo><msub><mi>m</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(m_1,m_2)</annotation></semantics></math>에서
+두 값을 계산해 그 셀의 확률을 새 값으로 옮겨 합산하면 된다. 116장의
+확률측도 이동을 수치적으로 구현한 것이다. 서로 다른 두 질량의 주변분포를
+임의로 곱해
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="script">ℳ</mi><annotation encoding="application/x-tex">\mathcal M</annotation></semantics></math>을
+구하면 결합구조를 잃는다.</p>
+<h3 id="실제-계산-결과-표와-그림으로-읽는다">7.6 실제 계산 결과 — 표와
+그림으로 읽는다</h3>
+<p><span>베이즈 분석 Python 코드</span>를 실행한다. 앞 절의 분석 코드가
+파일 읽기와 PSD 추정을 담당하고, 추가로 LALSimulation이 각 질량 조합의
+파형만 생성한다. 우도·정규화·주변화는 NumPy와 SciPy로 직접 계산한다.</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pip install numpy scipy matplotlib h5py lalsuite</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> examples/gw150914-bayes-grid.py <span class="at">--data</span> gwdata <span class="at">--out</span> gwdata</span></code></pre></div>
+<p>실제 계산에서 LALSuite 8.0.2( LALSimulation 7.0.1.1)를 사용했고,
+공개값과 같은 H1·L1 원본 파일을 사용했다. 0.5 태양질량 간격에서는 110개
+축 셀 중
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mn>1</mn></msub><mo>≥</mo><msub><mi>m</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">m_1\ge m_2</annotation></semantics></math>인
+6,105개 셀을 평가했다. FFT 내적과 직접 계산, 도착시간 합성곱과 직접
+이중합이 일치하는지 검산했다. 사후확률 합은 부동소수점 오차 범위에서
+1이었다.</p>
+<figure>
+<img src="../assets/notes/figures/gw150914-bayes-grid.svg"
+alt="GW150914 실제 관측에서 계산한 조건부 결합 사후분포와 주변분포" />
+<figcaption aria-hidden="true">GW150914 실제 관측에서 계산한 조건부 결합
+사후분포와 주변분포</figcaption>
+</figure>
+<table>
+<thead>
+<tr>
+<th>모수(관측자 기준)</th>
+<th style="text-align: right;">5%</th>
+<th style="text-align: right;">중앙값</th>
+<th style="text-align: right;">95%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mn>1</mn></msub><mi>/</mi><msub><mi>M</mi><mo>⊙</mo></msub></mrow><annotation encoding="application/x-tex">m_1/M_\odot</annotation></semantics></math></td>
+<td style="text-align: right;">36.25</td>
+<td style="text-align: right;">38.75</td>
+<td style="text-align: right;">43.25</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mn>2</mn></msub><mi>/</mi><msub><mi>M</mi><mo>⊙</mo></msub></mrow><annotation encoding="application/x-tex">m_2/M_\odot</annotation></semantics></math></td>
+<td style="text-align: right;">29.25</td>
+<td style="text-align: right;">33.75</td>
+<td style="text-align: right;">36.25</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>m</mi><mn>1</mn></msub><mo>+</mo><msub><mi>m</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo><mi>/</mi><msub><mi>M</mi><mo>⊙</mo></msub></mrow><annotation encoding="application/x-tex">(m_1+m_2)/M_\odot</annotation></semantics></math></td>
+<td style="text-align: right;">71.00</td>
+<td style="text-align: right;">72.50</td>
+<td style="text-align: right;">74.00</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">ℳ</mi><mi>/</mi><msub><mi>M</mi><mo>⊙</mo></msub></mrow><annotation encoding="application/x-tex">\mathcal M/M_\odot</annotation></semantics></math></td>
+<td style="text-align: right;">30.683</td>
+<td style="text-align: right;">31.339</td>
+<td style="text-align: right;">32.103</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math></td>
+<td style="text-align: right;">0.680</td>
+<td style="text-align: right;">0.871</td>
+<td style="text-align: right;">0.986</td>
+</tr>
+</tbody>
+</table>
+<p>표는 격자 셀 중심을 확률질량으로 보는 5·50·95% 분위수다. 소수
+자릿수는 재현 계산을 위한 표시일 뿐 물리적 측정 정밀도를 주장하는 값이
+아니다. 개별 질량의 중앙값을 합성하여 얻은 chirp mass는 결합분포에서
+직접 구한 중앙값과 일반적으로 다르다.</p>
+<p>결합분포의 긴 능선은 한 질량을 증가시키면 다른 질량을 감소시켜 비슷한
+파형을 얻을 수 있음을 보여 준다. 반면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="script">ℳ</mi><annotation encoding="application/x-tex">\mathcal M</annotation></semantics></math>은
+비교적 좁게 분포한다. 관측으로 잘 식별되는 방향과 그렇지 않은 방향이
+있다는 것이 선형대수적 해석이다. 128장의 공선성과 작은 특잇값, 61장의
+Jacobian·랭크에서 본 문제와 연결된다. 그림의 등고선은 셀 면적을 반영한
+밀도로 높은 곳부터 확률을 합해 얻은 이산 50%·90% 영역의 근사이며, 대각선
+셀을 화면에서는 정사각형으로 표시한다.</p>
+<p><strong>발표 결과와 비교하는 목적은 정확히 같은 숫자를 얻기 위해서가
+아니다.</strong> Properties of the Binary Black Hole Merger GW150914,
+Phys. Rev. Lett. 116, 241102 (2016)의 표 I은 관측자 기준 질량을 모형별로
+보고하므로 같은 기준의 값들을 비교할 수 있다. 아래는 중앙값과 90%
+신용구간이다(단위
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>M</mi><mo>⊙</mo></msub><annotation encoding="application/x-tex">M_\odot</annotation></semantics></math>).
+<input type="checkbox" id="sn-notes-gravitational-wave-data-ref-3" class="margin-toggle"><label for="sn-notes-gravitational-wave-data-ref-3" class="sidenote-number" aria-label="출처 3 열기">3</label><span
+class="sidenote"><sup>3</sup> <a
+href="https://doi.org/10.1103/PhysRevLett.116.241102">Properties of the
+Binary Black Hole Merger GW150914, Phys. Rev. Lett. 116, 241102
+(2016)</a></span></p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>모수</th>
+<th>우리 조건부 추정</th>
+<th>발표 EOBNR</th>
+<th>발표 IMRPhenom</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>m</mi><mn>1</mn></msub><annotation encoding="application/x-tex">m_1</annotation></semantics></math></td>
+<td>38.75 [36.25, 43.25]</td>
+<td>39.4 [34.5, 44.9]</td>
+<td>38.5 [34.9, 44.1]</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>m</mi><mn>2</mn></msub><annotation encoding="application/x-tex">m_2</annotation></semantics></math></td>
+<td>33.75 [29.25, 36.25]</td>
+<td>30.9 [26.5, 35.7]</td>
+<td>32.2 [27.4, 35.8]</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mn>1</mn></msub><mo>+</mo><msub><mi>m</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">m_1+m_2</annotation></semantics></math></td>
+<td>72.50 [71.00, 74.00]</td>
+<td>70.3 [65.5, 75.6]</td>
+<td>70.9 [67.0, 74.9]</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="script">ℳ</mi><annotation encoding="application/x-tex">\mathcal M</annotation></semantics></math></td>
+<td>31.34 [30.68, 32.10]</td>
+<td>30.2 [28.3, 32.7]</td>
+<td>30.6 [28.8, 32.4]</td>
+</tr>
+</tbody>
+</table>
+<p>발표의 두 열은 서로 다른 파형 모형의 결과다. 두 사후분포를 평균한
+Overall 열의 chirp mass 중앙값은 30.4이며 별도의 모형 간 계통오차 추정도
+보고되어 있다. 우리 계산이 사용한 zero-spin IMRPhenomD 조건부 모형은
+어느 발표 열과도 완전히 동일하지 않다. 특히 30Hz부터 분석한 우리 chirp
+mass 구간에는 발표한 두 모형의 중앙값이 모두 포함되지 않는다(30.6은 하한
+30.683과 가깝다). 반면 발표 자체의 구간은 우리 중앙값을 포함한다. 이는
+모형이 다른 결과를 대조하는 것이지 동일한 참값에 대한 신용구간의 포함
+여부를 검정하는 일이 아니다. 공식 분석은 스핀과 여러 물리 모수, 검출기
+응답 등을 함께 추론했다. 우리 사후분포가 더 좁아 보이는 것은 공식
+측정보다 정밀하다는 증거가 아니다. 조건부 불확실성과 더 넓은 물리 모형의
+불확실성을 구분해야 한다.</p>
+<h3
+id="계산을-왜-다시-하는가-격자사전분포우도-대역의-영향을-구별한다">7.7
+계산을 왜 다시 하는가? — 격자·사전분포·우도 대역의 영향을 구별한다</h3>
+<p>정규화된 사후분포를 하나 얻었다는 사실만으로 분석을 끝내면 안 된다.
+먼저 적분을 대신한 격자가 충분히 세밀한지, 그 다음 사전분포와 관측
+모형을 조금 바꾸면 결과가 얼마나 움직이는지 확인한다.</p>
+<table>
+<thead>
+<tr>
+<th>계산 조건</th>
+<th style="text-align: right;">chirp mass 5%</th>
+<th style="text-align: right;">중앙값</th>
+<th style="text-align: right;">95%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>간격 1, 30Hz부터,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mi>a</mi></msub><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\sigma_a=2</annotation></semantics></math></td>
+<td style="text-align: right;">30.723</td>
+<td style="text-align: right;">31.307</td>
+<td style="text-align: right;">32.179</td>
+</tr>
+<tr>
+<td>간격 0.5, 30Hz부터,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mi>a</mi></msub><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\sigma_a=2</annotation></semantics></math></td>
+<td style="text-align: right;">30.683</td>
+<td style="text-align: right;">31.339</td>
+<td style="text-align: right;">32.103</td>
+</tr>
+<tr>
+<td>간격 1, 30Hz부터,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mi>a</mi></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\sigma_a=1</annotation></semantics></math></td>
+<td style="text-align: right;">30.723</td>
+<td style="text-align: right;">31.307</td>
+<td style="text-align: right;">32.179</td>
+</tr>
+<tr>
+<td>간격 1, 35Hz부터,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mi>a</mi></msub><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\sigma_a=2</annotation></semantics></math></td>
+<td style="text-align: right;">29.378</td>
+<td style="text-align: right;">30.372</td>
+<td style="text-align: right;">31.249</td>
+</tr>
+</tbody>
+</table>
+<p>격자 간격을 절반으로 줄였을 때 분위수의 차이는 작았다. 그러나
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mi>a</mi></msub><mo>=</mo><mn>1</mn><mo>,</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\sigma_a=1,2</annotation></semantics></math>의
+결과가 비슷한 이유는 단순히 격자가 거칠어서가 아니다. 7.3절의 정규
+적분에서 사전분포의 척도가 어떤 역할을 하는지를 먼저 확인한다.</p>
+<p><strong>사전분포 척도가 왜 거의 상쇄되는가?</strong> Gram 행렬의
+고유값
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>는
+두 진폭 방향 각각에서 자료가 주는 우도의 정밀도이고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>σ</mi><mi>a</mi><mrow><mi>−</mi><mn>2</mn></mrow></msubsup><annotation encoding="application/x-tex">\sigma_a^{-2}</annotation></semantics></math>는
+사전 정밀도다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>σ</mi><mi>a</mi><mn>2</mn></msubsup><mi>g</mi><mo>≫</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\sigma_a^2g\gg1</annotation></semantics></math>일
+때</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><msubsup><mi>σ</mi><mi>a</mi><mn>2</mn></msubsup><mi>g</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><msubsup><mi>σ</mi><mi>a</mi><mn>2</mn></msubsup><mo>+</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>g</mi><mo>+</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><msubsup><mi>σ</mi><mi>a</mi><mrow><mi>−</mi><mn>2</mn></mrow></msubsup><mi>/</mi><mi>g</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\log(1+\sigma_a^2g)=\log\sigma_a^2+\log g
++\log(1+\sigma_a^{-2}/g).</annotation></semantics></math></p>
+<p>첫 항은 모든 질량·시간 셀에 공통인 상수이므로 사후분포의 정규화에서
+정확히 상쇄된다. 마지막 항은 사전 정밀도에 비해 자료의 정보량이 크면
+작은 보정이다. 다만 우도의 첫 항도 함께 조사해야 한다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>z</mi><msup><mo stretchy="false" form="prefix">|</mo><mn>2</mn></msup><mo>=</mo><msubsup><mi>z</mi><mn>1</mn><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>z</mi><mn>2</mn><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">|z|^2=z_1^2+z_2^2</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi mathvariant="bold-italic">𝒂</mi><mo accent="true">̂</mo></mover><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">L</mi></mrow></msub><mo>=</mo><mi>z</mi><mi>/</mi><mi>g</mi></mrow><annotation encoding="application/x-tex">\widehat{\mathbf a}_\mathrm{ML}=z/g</annotation></semantics></math>로
+쓰면</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ℓ</mi><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">g</mi></mrow></msub><mo>=</mo><mfrac><mrow><mo stretchy="false" form="prefix">|</mo><mi>z</mi><msup><mo stretchy="false" form="prefix">|</mo><mn>2</mn></msup></mrow><mrow><mn>2</mn><mi>g</mi></mrow></mfrac><mo>−</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>g</mi><mo>−</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><msubsup><mi>σ</mi><mi>a</mi><mn>2</mn></msubsup><mo>−</mo><mfrac><mrow><mo stretchy="false" form="postfix">∥</mo><msub><mover><mi mathvariant="bold-italic">𝒂</mi><mo accent="true">̂</mo></mover><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">L</mi></mrow></msub><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup></mrow><mrow><mn>2</mn><mo stretchy="false" form="prefix">(</mo><msubsup><mi>σ</mi><mi>a</mi><mn>2</mn></msubsup><mo>+</mo><mn>1</mn><mi>/</mi><mi>g</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mo>−</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><msubsup><mi>σ</mi><mi>a</mi><mrow><mi>−</mi><mn>2</mn></mrow></msubsup><mi>/</mi><mi>g</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\ell_\mathrm{marg}=
+\frac{|z|^2}{2g}-\log g-\log\sigma_a^2
+-\frac{\|\widehat{\mathbf a}_\mathrm{ML}\|^2}
+{2(\sigma_a^2+1/g)}
+-\log(1+\sigma_a^{-2}/g).</annotation></semantics></math></p>
+<p>따라서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>≫</mo><msubsup><mi>σ</mi><mi>a</mi><mrow><mi>−</mi><mn>2</mn></mrow></msubsup></mrow><annotation encoding="application/x-tex">g\gg\sigma_a^{-2}</annotation></semantics></math>라는
+조건만으로 사전분포의 영향이 완전히 사라진다고 결론 내릴 수는 없다.
+진폭의 적합값에 따라 남아 있는 보정이 질량 후보 사이에서 얼마나
+변하는지도 중요하다.</p>
+<p>실제 0.5 간격 사후분포의 근사 90% 고밀도 영역(92셀)에서 두 검출기의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>는
+약 670–1003이었다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mi>a</mi></msub><mo>=</mo><mn>1</mn><mo>,</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\sigma_a=1,2</annotation></semantics></math>의
+사전 정밀도 1과 0.25보다 훨씬 크다. 시간과 진폭을 적분한 두 상대
+로그우도의 차이에서 두 검출기에서 공통으로 생기는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mn>4</mn></mrow><annotation encoding="application/x-tex">2\log4</annotation></semantics></math>를
+빼면 이 영역 안에서 약 -0.272~-0.243만 남는다. 그 차이의 변동폭은 약
+0.03이다. 1 간격 전체 질량 격자에서 두 정규화된 사후분포의 총변동거리
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><msub><mo>∑</mo><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="false" form="prefix">|</mo><msubsup><mi>P</mi><mrow><mi>i</mi><mi>j</mi></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo>−</mo><msubsup><mi>P</mi><mrow><mi>i</mi><mi>j</mi></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">\tfrac12\sum_{ij}|P_{ij}^{(1)}-P_{ij}^{(2)}|</annotation></semantics></math>도
+약 0.00271이었다. <strong>사전척도가 주로 공통 상수로 작용하고 남은 진폭
+보정의 질량별 차이도 작기 때문에</strong>, 표의 분위수가 같게 나왔다.
+사전분포를 무조건 무시해도 된다는 뜻은 아니다. 예측 파형의 진폭 척도가
+질량에 따라 크게 달라지거나 관측 정보가 약한 문제에서는 이 결론이 달라질
+수 있다.</p>
+<p><strong>우도 대역을 바꾸면 무엇이 달라지는가?</strong> 낮은 주파수
+경계를 30Hz에서 35Hz로 변경한 동일한 1 간격 격자에서 중앙값은 31.307에서
+30.372로 약 0.935 태양질량 움직였다. 이는 세밀한 30Hz 격자의 90% 구간 폭
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>32.103</mn><mo>−</mo><mn>30.683</mn><mo>=</mo><mn>1.420</mn></mrow><annotation encoding="application/x-tex">32.103-30.683=1.420</annotation></semantics></math>
+태양질량과 같은 크기 차수다. 즉 대역 선택에 따른 분석 모형의 민감도가
+조건부 사후분포의 통계적 불확실성에 비해 무시할 크기가 아니다. 스핀을
+0으로 고정한 조건, 잡음 PSD 추정, 주파수 대역 및 파형 모형의 제한도
+가능한 계통적 차이의 원인이다. 이번 비교만으로 어느 한 원인이나 그
+편향의 방향을 특정할 수는 없다.</p>
+<p>최초 발견 논문 Fig. 1의 strain 그림도 시각화에 35–350Hz 대역 통과
+필터를 사용했다. 다만 그림을 그리기 위한 필터 대역과 공식 모수 추정의
+우도 주파수 범위는 같은 것이 아니다. 우리 35Hz 결과가 발표 중앙값에 더
+가깝다는 이유만으로 사후적으로 그 대역을 채택하지 않는다. 사후분포
+수치가 계산상 수렴했다는 사실과 물리 모형이 정확하다는 사실을 별개로
+본다.
+<input type="checkbox" id="sn-notes-gravitational-wave-data-ref-4" class="margin-toggle"><label for="sn-notes-gravitational-wave-data-ref-4" class="sidenote-number" aria-label="출처 4 열기">4</label><span
+class="sidenote"><sup>4</sup> <a
+href="https://doi.org/10.1103/PhysRevLett.116.061102">최초 발견 논문
+Fig. 1</a></span></p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> examples/gw150914-bayes-grid.py <span class="at">--step</span> 1 <span class="at">--no-plot</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> examples/gw150914-bayes-grid.py <span class="at">--step</span> 1 <span class="at">--sigma-amplitude</span> 1 <span class="at">--no-plot</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> examples/gw150914-bayes-grid.py <span class="at">--step</span> 1 <span class="at">--fmin</span> 35 <span class="at">--no-plot</span></span></code></pre></div>
+<h3 id="언제-mcmc나-nested-sampling이-필요한가">7.8 언제 MCMC나 Nested
+Sampling이 필요한가?</h3>
+<p><strong>무엇이 문제인가?</strong> 모수의 수가 늘어나면 새로운 베이즈
+정리가 필요한 것이 아니라 적분해야 할 셀의 수가 폭발적으로 늘어난다.
+110개의 후보를 가진 모수 하나는 110개, 독립 축 두 개는 12,100개, 세 개는
+1,331,000개다. 질량의 순서 제약은 일부를 줄여 주지만 지수적 성장은
+사라지지 않는다.</p>
+<p>이번 실습에서는 이미 진폭 네 개는 정규 적분으로, 도착시간 두 개는
+합성곱과 유한합으로 주변화했다. 이렇게 <strong>선형적으로 해결할 수 있는
+모수부터 제거하면 남는 비선형 질량 격자의 차원이 줄어든다.</strong>
+베이즈가 어려워졌다고 무조건 대형 샘플러를 써야 하는 것은 아니다.</p>
+<p>나중에 블랙홀의 스핀, 거리, 경사각, 하늘 위치를 함께 추정한다면 더
+높은 차원의 사후분포가 필요하다. 그때 전체 균일 격자를 만드는 대신
+Metropolis–Hastings의 사후밀도 비율을 이용해 후보점을 이동하거나, Nested
+Sampling으로 사전공간의 질량을 우도 순서에 따라 적분하는 방식을 사용할
+수 있다. 둘 다 베이즈 정리를 바꾸는 방법이 아니라 같은 정규화·주변
+적분을 효율적으로 근사하는 수치 알고리즘이다. 그 단계에서는 수렴, 상관된
+표본의 유효 표본 수, 독립 실행 결과, 파형 모형과 사전분포의 민감성을
+다시 살펴야 한다.</p>
+<p>이번 학습에서는 두 질량의 추론만으로 충분하다. 블랙홀 스핀 추정은
+별도의 후속 과제로 남겨 두고, MCMC나 Nested Sampling을 당장 사용하는
+것을 목표로 삼지 않는다.</p>
+<p><strong>주의:</strong> 이 실습은 이미 알려진 사건 주변을 선택하고 두
+질량을 조건부로 추정했다. 최초 발견의 오경보율을 독립적으로 계산한 것이
+아니다. 실제 발견은 많은 관측자료와 파형 후보를 검색하고 검출기 간
+일관성 및 잡음 배경을 평가한다. 최초 발견 논문과 LIGO–Virgo 데이터 분석
+지침을 참고한다.
+<input type="checkbox" id="sn-notes-gravitational-wave-data-ref-5" class="margin-toggle"><label for="sn-notes-gravitational-wave-data-ref-5" class="sidenote-number" aria-label="출처 5 열기">5</label><span
+class="sidenote"><sup>5</sup> <a
+href="https://doi.org/10.1103/PhysRevLett.116.061102">최초 발견 논문</a>
+· <a href="https://dcc.ligo.org/LIGO-P1900004/public">LIGO–Virgo 데이터
+분석 지침</a></span></p>
+<h2 id="어떤-선형대수를-사용했는가">8. 어떤 선형대수를 사용했는가?</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>질문</th>
+<th>적용한 도구</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>검출기에 실제로 들어온 양은 무엇인가?</td>
+<td>대칭 텐서와 관측의 선형범함수</td>
+</tr>
+<tr>
+<td>잡음이 큰 방향은 무엇인가?</td>
+<td>공분산과 Fourier 기저</td>
+</tr>
+<tr>
+<td>서로 다른 주파수의 오차를 어떻게 비교하는가?</td>
+<td>가중 내적 · 백색화</td>
+</tr>
+<tr>
+<td>파형이 관측에 얼마나 포함되어 있는가?</td>
+<td>사영 · Gram 행렬 · 최소제곱</td>
+</tr>
+<tr>
+<td>모든 시간 지연을 어떻게 계산하는가?</td>
+<td>상관과 FFT</td>
+</tr>
+<tr>
+<td>두 관측소는 같은 사건을 읽었는가?</td>
+<td>시간 지연 · 정규화 내적 · 관측 모형</td>
+</tr>
+<tr>
+<td>모수와 불확실성을 어떻게 다루는가?</td>
+<td>정규 적분 · 격자 사후분포 · 주변화</td>
+</tr>
+</tbody>
+</table>
+<p><strong>자기 설명 점검.</strong> 원래 strain에서 왜 신호가 잘 보이지
+않는가? 백색화는 무엇을 보존하고 무엇을 변경하는가? 두 템플릿이 직교하지
+않을 때 왜 Gram 행렬이 필요한가? 정합필터의 큰 값이 왜 발견 유의성을
+자동으로 결정하지 않는가? 프로파일 우도와 주변우도는 왜 다른가? 두
+질량보다 chirp mass가 좁게 정해지는 것을 결합 사후분포에서 어떻게
+읽는가? 사전 정밀도와 자료의 Gram 행렬을 비교하면 무엇을 알 수 있는가?
+격자 수렴과 우도 대역의 민감도는 왜 다른 검증인가? 이 질문에 답하면
+대부분의 계산이 지금까지 공부한 선형대수의 확장임을 알 수 있다.</p>
+<p><strong>출처 및 감사.</strong> 데이터는 LIGO Scientific Collaboration
+및 Virgo Collaboration의 공개 GWOSC 자료(doi: 10.7935/K5MW2F23, 공개
+데이터 페이지, CC BY 4.0)이며, 5절의 파형 템플릿은 GWOSC 공식 튜토리얼의
+것을 사용했다. 그림은 이 노트의 분석 코드로 다시 생성한 것이며 최초 발견
+논문의 그림을 복제한 것이 아니다.
+<input type="checkbox" id="sn-notes-gravitational-wave-data-ref-6" class="margin-toggle"><label for="sn-notes-gravitational-wave-data-ref-6" class="sidenote-number" aria-label="출처 6 열기">6</label><span
+class="sidenote"><sup>6</sup> <a
+href="https://doi.org/10.7935/K5MW2F23">10.7935/K5MW2F23</a> · <a
+href="https://gwosc.org/events/GW150914/">공개 데이터 페이지</a> · <a
+href="https://github.com/gwosc-tutorial/LOSC_Event_tutorial">GWOSC 공식
+튜토리얼</a></span></p>
+<div id="feedback-note" class="volume-feedback">
+<p><a
+href="mailto:addition.and.multiplication@gmail.com?subject=%E3%80%8A%EB%8D%94%ED%95%98%EA%B8%B0%EC%99%80%20%EA%B3%B1%ED%95%98%EA%B8%B0%E3%80%8B%20GW150914%20%EC%A4%91%EB%A0%A5%ED%8C%8C%20%EC%8B%A4%EC%B8%A1%20%EB%B6%84%EC%84%9D%20%E2%80%94%20%EA%B4%80%EC%B8%A1%20%EB%B2%A1%ED%84%B0%EB%A5%BC%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EC%9D%BD%EB%8A%94%EA%B0%80%3F%20%E2%80%94%20%EB%B6%80%EB%A1%9D%EC%97%90%20%EB%8C%80%ED%95%9C%20%EC%9D%98%EA%B2%AC">이
+부록에 의견 보내기</a></p>
+</div>
+</body>
+</html>

@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ko" xml:lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>라플라시안과 헤시안 — 왜 대각합으로 순유출을 알 수 있는가 — 부록</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" data-external="1" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400..700&amp;family=Noto+Serif+KR:wght@400..700&amp;display=swap">
+  <style>
+    /* Adapt the Tufte CSS layout to Pandoc's flat book markup. */
+    html {
+      --book-serif: "Noto Serif KR", "Noto Serif CJK KR", serif;
+      --book-sans: "Noto Sans KR", "Noto Sans CJK KR", sans-serif;
+      --book-mono: Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      --reading-width: 42rem;
+      color: #111;
+      background: #fffff8;
+      color-scheme: light;
+      font-family: var(--book-serif);
+    }
+
+    body {
+      box-sizing: border-box;
+      max-width: 88rem;
+      padding: 3rem clamp(1.25rem, 10vw, 9rem) 5rem;
+      font-size: 1.0625rem;
+      line-height: 1.75;
+      word-break: keep-all;
+    }
+
+    body > :is(header, nav, p, ul, ol, dl, blockquote, pre, div.sourceCode, hr, h1, h2, h3, h4, h5, h6) {
+      max-width: var(--reading-width);
+    }
+
+    body > :is(ul, ol) {
+      box-sizing: border-box;
+    }
+
+    .math-statement,
+    .math-proof {
+      box-sizing: border-box;
+      max-width: var(--reading-width);
+      margin-block: 1.25rem;
+      padding: 0.65rem clamp(0.75rem, 2.5vw, 1.25rem);
+    }
+
+    .math-statement {
+      border-inline-start: 0.25rem solid #416858;
+      background: #edf3ed;
+    }
+
+    .math-proof {
+      border-inline-start: 0.125rem solid #a8b7af;
+    }
+
+    :is(.math-statement, .math-proof) > :first-child {
+      margin-top: 0;
+    }
+
+    :is(.math-statement, .math-proof) > :last-child {
+      margin-bottom: 0;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--book-serif);
+    }
+
+    table, figcaption {
+      font-family: var(--book-sans);
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      line-height: 1.35;
+    }
+
+    h1 {
+      font-weight: 400;
+      margin-top: 4rem;
+      margin-bottom: 1.5rem;
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      font-style: italic;
+      font-weight: 400;
+      margin-top: 2.1rem;
+      margin-bottom: 1.4rem;
+    }
+
+    h3 {
+      font-size: 1.7rem;
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1;
+      margin-top: 2rem;
+      margin-bottom: 1.4rem;
+    }
+
+    h1[id="노트"] {
+      font-size: 1.9rem;
+    }
+
+    h2.note-group-heading {
+      font-size: 1.25rem;
+      font-style: normal;
+      font-weight: 600;
+      margin-top: 1.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    #title-block-header {
+      margin-bottom: 3.5rem;
+      text-align: left;
+    }
+
+    #title-block-header h1 {
+      margin: 0;
+      font-size: clamp(2.3rem, 5vw, 3.7rem);
+      font-weight: 400;
+      letter-spacing: -0.035em;
+    }
+
+    a:any-link {
+      color: inherit;
+      font-style: italic;
+      text-decoration-line: underline;
+      text-decoration-skip-ink: auto;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.18em;
+    }
+
+    a:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 0.15em;
+    }
+
+    body > hr {
+      width: min(100%, var(--reading-width));
+      margin: 1em 0;
+      border: 0;
+      border-top: 1px solid #ccc;
+    }
+
+    body > table {
+      max-width: 100%;
+      font-size: 0.9em;
+      line-height: 1.5;
+    }
+
+    body > figure {
+      max-width: var(--reading-width);
+      margin: 1.6rem 0;
+    }
+
+    figcaption {
+      margin-top: 0.6rem;
+      color: #555;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+
+    pre,
+    pre > code {
+      font-family: var(--book-mono);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      font-variant-ligatures: none;
+      tab-size: 4;
+    }
+
+    pre > code.sourceCode > span {
+      line-height: inherit;
+    }
+
+    @media screen {
+      div.sourceCode {
+        overflow: visible;
+      }
+
+      pre {
+        box-sizing: border-box;
+        max-width: 100%;
+        padding-inline: 0.75rem;
+        overflow-x: auto;
+        white-space: pre;
+        word-break: normal;
+        overflow-wrap: normal;
+      }
+
+      pre > code,
+      pre > code.sourceCode {
+        white-space: pre;
+        word-break: normal;
+        overflow-wrap: normal;
+      }
+    }
+
+    .fullwidth > figure {
+      max-width: 62rem;
+      margin: 1.6rem 0;
+    }
+
+    .fullwidth img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .margin-toggle {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+    }
+
+    .margin-toggle + label {
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 0.15em;
+    }
+
+    .margin-toggle:focus-visible + label {
+      outline: 2px solid currentColor;
+      outline-offset: 0.15em;
+    }
+
+    .sidenote-number,
+    .sidenote > sup {
+      font-size: 0.75em;
+      vertical-align: super;
+      line-height: 0;
+    }
+
+    .sidenote,
+    .marginnote {
+      display: none;
+      color: #555;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+
+    .heading-with-sidenote > .sidenote {
+      font-weight: normal;
+      font-style: normal;
+    }
+
+    .margin-toggle:checked + label + :is(.sidenote, .marginnote) {
+      display: block;
+      margin: 0.5rem 0;
+    }
+
+    /* Leave room for the reading column, note gap, and outer gutter. */
+    @media screen and (min-width: 60rem) {
+      :is(p, li, .heading-with-sidenote) > :is(.sidenote, .marginnote),
+      :is(p, li, .heading-with-sidenote) > .margin-toggle:checked + label + :is(.sidenote, .marginnote) {
+        --note-width: min(14rem, calc(90vw - var(--reading-width) - 3rem));
+        display: block;
+        float: right;
+        clear: right;
+        width: var(--note-width);
+        margin: 0 calc(-1.75rem - var(--note-width)) 0.5rem 0;
+        overflow-wrap: anywhere;
+      }
+
+      .margin-toggle,
+      .margin-toggle + label:not(.sidenote-number) {
+        display: none;
+      }
+
+      .margin-toggle + .sidenote-number {
+        cursor: auto;
+        text-decoration: none;
+      }
+    }
+
+    math[display="block"] {
+      margin-block: 0.55rem;
+    }
+
+    p:has(> math[display="block"]) {
+      overflow-x: auto;
+    }
+
+    @media screen and (min-width: 68rem) {
+      body > figure:has(> figcaption) {
+        display: grid;
+        grid-template-columns: minmax(0, var(--reading-width)) minmax(8rem, 14rem);
+        gap: 1.75rem;
+        max-width: 57.75rem;
+        align-items: start;
+      }
+
+      body > figure > figcaption {
+        margin-top: 0.2rem;
+      }
+    }
+
+    @media screen and (max-width: 48rem) {
+      body {
+        padding: 1.6rem 1.25rem 3rem;
+        font-size: 1rem;
+      }
+    }
+
+    .page-jump {
+      position: fixed;
+      right: max(0.75rem, env(safe-area-inset-right));
+      bottom: max(0.75rem, env(safe-area-inset-bottom));
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid #a8b7af;
+      border-radius: 0.65rem;
+      background: #fffff8;
+      box-shadow: 0 2px 8px #20393022;
+    }
+
+    .page-jump button {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 34px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: #294c3e;
+      cursor: pointer;
+    }
+
+    .page-jump-icon {
+      display: grid;
+      grid-auto-rows: 5px;
+      align-items: center;
+    }
+
+    .page-jump-icon span {
+      box-sizing: border-box;
+      width: 8px;
+      height: 8px;
+      border-top: 2px solid currentColor;
+      border-left: 2px solid currentColor;
+      transform: translateY(2px) rotate(45deg);
+    }
+
+    .page-jump-icon.is-down {
+      transform: rotate(180deg);
+    }
+
+    .page-jump button + button {
+      border-block-start: 1px solid #d8e0d8;
+    }
+
+    .page-jump button:disabled {
+      color: #687870;
+      opacity: 0.55;
+      cursor: default;
+    }
+
+    .page-jump button:enabled:hover {
+      background: #edf3ed;
+    }
+
+    .page-jump button:focus-visible {
+      outline: 2px solid #416858;
+      outline-offset: -3px;
+    }
+
+    @media print {
+      .page-jump {
+        display: none;
+      }
+
+      html {
+        background: #fff;
+      }
+
+      body {
+        max-width: none;
+        padding: 0;
+      }
+
+      body > :is(header, nav, p, ul, ol, dl, blockquote, pre, hr, figure, h1, h2, h3, h4, h5, h6) {
+        max-width: none;
+      }
+
+      .math-statement,
+      .math-proof {
+        max-width: none;
+      }
+
+      .margin-toggle,
+      .margin-toggle + label {
+        display: none;
+      }
+
+      .sidenote,
+      .marginnote {
+        display: block;
+      }
+
+      body > figure,
+      .fullwidth > figure {
+        break-inside: avoid;
+      }
+    }
+  </style>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const controls = document.createElement("nav");
+      controls.className = "page-jump";
+      controls.setAttribute("aria-label", "페이지 이동");
+
+      const page = document.scrollingElement;
+      const chapters = [...document.querySelectorAll('a[id^="xref-"]')]
+        .filter(anchor => /^xref-[0-9]+[a-z]*$/.test(anchor.id))
+        .map(anchor => {
+          const parent = anchor.closest("p") ?? anchor;
+          const heading = parent.previousElementSibling;
+          return { anchor, start: heading?.matches("h3") ? heading : anchor };
+        });
+      const neighbors = document.getElementById("page-chapter-neighbors")?.dataset;
+      const buttons = new Map();
+
+      function chapterTarget(direction) {
+        if (!chapters.length) return null;
+        let first = 0;
+        let last = chapters.length;
+        while (first < last) {
+          const middle = Math.floor((first + last) / 2);
+          if (chapters[middle].start.getBoundingClientRect().top <= 8) first = middle + 1;
+          else last = middle;
+        }
+        const current = first - 1;
+        const index = direction === "previous" ? current - 1 : current + 1;
+        const chapter = chapters[index];
+        return chapter ? "#" + chapter.anchor.id : neighbors?.[direction] ?? null;
+      }
+
+      for (const [action, label, down, count] of [
+        ["top", "맨 위로", false, 2],
+        ["previous", "이전 장", false, 1],
+        ["next", "다음 장", true, 1],
+        ["bottom", "맨 아래로", true, 2],
+      ]) {
+        const button = document.createElement("button");
+        button.type = "button";
+        const icon = document.createElement("span");
+        icon.className = down ? "page-jump-icon is-down" : "page-jump-icon";
+        icon.setAttribute("aria-hidden", "true");
+        for (let i = 0; i < count; i++) icon.append(document.createElement("span"));
+        button.append(icon);
+        button.title = label;
+        button.setAttribute("aria-label", label);
+        button.addEventListener("click", () => {
+          if (action === "previous" || action === "next") {
+            const target = chapterTarget(action);
+            if (target) window.location.assign(target);
+          } else {
+            window.scrollTo({ top: action === "bottom" ? page.scrollHeight : 0, behavior: "instant" });
+          }
+        });
+        buttons.set(action, button);
+        controls.append(button);
+      }
+
+      function updateChapterButtons() {
+        for (const direction of ["previous", "next"]) {
+          buttons.get(direction).disabled = !chapterTarget(direction);
+        }
+      }
+
+      document.body.append(controls);
+      updateChapterButtons();
+      window.addEventListener("scroll", updateChapterButtons, { passive: true });
+      window.addEventListener("resize", updateChapterButtons);
+    });
+  </script>
+<meta name="description" content="《더하기와 곱하기》 — 라플라시안과 헤시안 — 왜 대각합으로 순유출을 알 수 있는가 — 부록. 주요 내용: 헤시안은 전체 변화, 라플라시안은 순유출, 말로 먼저: 작은 사각형의 마주 보는 변을 비교한다, 교차항만 있는 예:.">
+<link rel="canonical" href="https://yunskim.github.io/notes/laplacian.html">
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">라플라시안과 헤시안 — 왜 대각합으로 순유출을 알 수
+있는가 — 부록</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#헤시안은-전체-변화-라플라시안은-순유출"
+id="toc-헤시안은-전체-변화-라플라시안은-순유출">1. 헤시안은 전체 변화,
+라플라시안은 순유출</a></li>
+<li><a href="#말로-먼저-작은-사각형의-마주-보는-변을-비교한다"
+id="toc-말로-먼저-작은-사각형의-마주-보는-변을-비교한다">2. 말로 먼저:
+작은 사각형의 마주 보는 변을 비교한다</a>
+<ul>
+<li><a href="#수식으로-확인" id="toc-수식으로-확인">2.1 수식으로
+확인</a></li>
+</ul></li>
+<li><a href="#교차항만-있는-예-fxyxy" id="toc-교차항만-있는-예-fxyxy">3.
+교차항만 있는 예:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>x</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">f(x,y)=xy</annotation></semantics></math></a></li>
+<li><a
+href="#주변-평균으로-다시-보기-교차항의-플러스와-마이너스가-상쇄된다"
+id="toc-주변-평균으로-다시-보기-교차항의-플러스와-마이너스가-상쇄된다">4.
+주변 평균으로 다시 보기: 교차항의 플러스와 마이너스가 상쇄된다</a></li>
+<li><a href="#선형대수로-확인-축을-돌려도-대각합은-같다"
+id="toc-선형대수로-확인-축을-돌려도-대각합은-같다">5. 선형대수로 확인:
+축을 돌려도 대각합은 같다</a></li>
+<li><a href="#미분-순서-교환과는-다른-이야기다"
+id="toc-미분-순서-교환과는-다른-이야기다">6. 미분 순서 교환과는 다른
+이야기다</a></li>
+<li><a href="#외미분과-연결" id="toc-외미분과-연결">7. 외미분과
+연결</a></li>
+</ul>
+</nav>
+<p><a href="../index.html">전체 목차</a> · <a
+href="../index.html#노트">노트 목록</a></p>
+<span id="라플라시안과-헤시안-왜-대각합으로-순유출을-알-수-있는가-부록"></span>
+<p><a href="../index.html">본편 목차</a> · 65.2–65.3절 고차미분 · 23A장
+Trace · 149.1절 벡터미적분</p>
+<p><strong>풀고 싶은 문제.</strong> 헤시안에는 교차미분까지 있는데,
+라플라시안은 왜 대각 성분만 더하는가? 교차항이 흐름에 영향을 준다면,
+그것을 빼고 어떻게 발산을 알 수 있는가? 먼저 경계의 유입·유출로
+설명하고, 같은 답을 주변 평균과 선형대수로 다시 확인한다. 아래는 표준
+유클리드 공간의 정규직교 직선좌표와 충분히 매끄러운 실숫값 함수에 관한
+설명이다.</p>
+<h2 id="헤시안은-전체-변화-라플라시안은-순유출">1. 헤시안은 전체 변화,
+라플라시안은 순유출</h2>
+<p>함수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f(x,y)</annotation></semantics></math>의
+기울기는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold-italic">𝑭</mi><mo>=</mo><mi>∇</mi><mi>f</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>f</mi><mi>x</mi></msub><mo>,</mo><msub><mi>f</mi><mi>y</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathbf F=\nabla f=(f_x,f_y)</annotation></semantics></math>다.
+이 기울기 벡터장의 미분 전체가 헤시안이다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>f</mi></msub><mo>=</mo><mi>D</mi><mo stretchy="false" form="prefix">(</mo><mi>∇</mi><mi>f</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><msub><mi>f</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub></mtd><mtd columnalign="center" style="text-align: center"><msub><mi>f</mi><mrow><mi>x</mi><mi>y</mi></mrow></msub></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><msub><mi>f</mi><mrow><mi>y</mi><mi>x</mi></mrow></msub></mtd><mtd columnalign="center" style="text-align: center"><msub><mi>f</mi><mrow><mi>y</mi><mi>y</mi></mrow></msub></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi mathvariant="normal">Δ</mi><mi>f</mi><mo>=</mo><mi>∇</mi><mo>⋅</mo><mi>∇</mi><mi>f</mi><mo>=</mo><mrow><mi mathvariant="normal">tr</mi><mo>&#8289;</mo></mrow><msub><mi>H</mi><mi>f</mi></msub><mo>=</mo><msub><mi>f</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub><mo>+</mo><msub><mi>f</mi><mrow><mi>y</mi><mi>y</mi></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">H_f=D(\nabla f)=\begin{pmatrix}f_{xx}&amp;f_{xy}\\f_{yx}&amp;f_{yy}\end{pmatrix},
+\qquad
+\Delta f=\nabla\cdot\nabla f=\operatorname{tr}H_f=f_{xx}+f_{yy}.</annotation></semantics></math></p>
+<p>헤시안은 방향별 이차 변화와 방향 사이의 결합을 담는다. 단위벡터
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>
+방향의 이계미분은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>u</mi><mi mathvariant="sans-serif">𝖳</mi></msup><msub><mi>H</mi><mi>f</mi></msub><mi>u</mi></mrow><annotation encoding="application/x-tex">u^{\mathsf T}H_fu</annotation></semantics></math>다.
+라플라시안은 이 정보를 하나의 숫자로 합쳐, 기울기의 국소 순유출을
+측정한다. 여기서 발산이 음수라는 것은 <strong>순유입</strong>이라는
+뜻이다. 모든 화살표가 한 점을 향하거나, 모든 입자의 궤적이 수렴한다는
+뜻은 아니다.</p>
+<h2 id="말로-먼저-작은-사각형의-마주-보는-변을-비교한다">2. 말로 먼저:
+작은 사각형의 마주 보는 변을 비교한다</h2>
+<p>왼쪽 변과 오른쪽 변을 가로지르는 것은 수평 성분
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mi>x</mi></msub><annotation encoding="application/x-tex">f_x</annotation></semantics></math>다.
+들어온 것보다 더 많이 나가는지 알려면, 왼쪽에서 오른쪽으로 갈 때 이
+성분이 얼마나 커지는지 보면 된다. 이것이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub><annotation encoding="application/x-tex">f_{xx}</annotation></semantics></math>다.
+아래와 위의 변을 가로지르는 수직 성분은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mi>y</mi></msub><annotation encoding="application/x-tex">f_y</annotation></semantics></math>이고,
+그 성분의 위아래 차이가
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mrow><mi>y</mi><mi>y</mi></mrow></msub><annotation encoding="application/x-tex">f_{yy}</annotation></semantics></math>다.</p>
+<table>
+<thead>
+<tr>
+<th>비교할 경계</th>
+<th>경계를 통과하는 성분</th>
+<th>그 성분의 차이를 정하는 미분</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>왼쪽·오른쪽</td>
+<td>수평 성분
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mi>x</mi></msub><annotation encoding="application/x-tex">f_x</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>∂</mi><mi>x</mi></msub><msub><mi>f</mi><mi>x</mi></msub><mo>=</mo><msub><mi>f</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\partial_x f_x=f_{xx}</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>아래·위</td>
+<td>수직 성분
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mi>y</mi></msub><annotation encoding="application/x-tex">f_y</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>∂</mi><mi>y</mi></msub><msub><mi>f</mi><mi>y</mi></msub><mo>=</mo><msub><mi>f</mi><mrow><mi>y</mi><mi>y</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\partial_y f_y=f_{yy}</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p>교차미분
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mrow><mi>x</mi><mi>y</mi></mrow></msub><annotation encoding="application/x-tex">f_{xy}</annotation></semantics></math>는
+높이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>에
+따라 수평 성분이 어떻게 변하는지를 나타낸다. 그 변화도 흐름의 모양을
+바꾸지만, 마주 보는 두 변 사이의 순유출을 직접 측정하는 변화는 아니다.
+<strong>흐름의 전체 모양을 알려면 헤시안 전체가 필요하지만, 순유출량에는
+대각합으로 충분하다.</strong></p>
+<h3 id="수식으로-확인">2.1 수식으로 확인</h3>
+<p>중심이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(x,y)</annotation></semantics></math>이고
+한 변의 길이가
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>인
+정사각형을 잡는다. 두 수직 변의 바깥쪽 법선은 각각
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,0)</annotation></semantics></math>과
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-1,0)</annotation></semantics></math>이므로,
+수평 방향의 순유출은 정확히</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mrow><mi>y</mi><mo>−</mo><mi>h</mi><mi>/</mi><mn>2</mn></mrow><mrow><mi>y</mi><mo>+</mo><mi>h</mi><mi>/</mi><mn>2</mn></mrow></msubsup><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>F</mi><mi>x</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mi>/</mi><mn>2</mn><mo>,</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mi>F</mi><mi>x</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><mi>h</mi><mi>/</mi><mn>2</mn><mo>,</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="true" form="postfix">]</mo></mrow><mi>d</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">\int_{y-h/2}^{y+h/2}
+\left[F_x(x+h/2,s)-F_x(x-h/2,s)\right]ds</annotation></semantics></math></p>
+<p>다. 이를 넓이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>h</mi><mn>2</mn></msup><annotation encoding="application/x-tex">h^2</annotation></semantics></math>로
+나누고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">h\to0</annotation></semantics></math>으로
+보내면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>∂</mi><mi>x</mi></msub><msub><mi>F</mi><mi>x</mi></msub></mrow><annotation encoding="application/x-tex">\partial_xF_x</annotation></semantics></math>다.
+위아래 변에서도
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>∂</mi><mi>y</mi></msub><msub><mi>F</mi><mi>y</mi></msub></mrow><annotation encoding="application/x-tex">\partial_yF_y</annotation></semantics></math>를
+얻는다. 따라서</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mi mathvariant="normal">lim</mi><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mtext mathvariant="normal">경계 전체의 순유출</mtext><msup><mi>h</mi><mn>2</mn></msup></mfrac><mo>=</mo><msub><mi>∂</mi><mi>x</mi></msub><msub><mi>F</mi><mi>x</mi></msub><mo>+</mo><msub><mi>∂</mi><mi>y</mi></msub><msub><mi>F</mi><mi>y</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">\lim_{h\to0}\frac{\text{경계 전체의 순유출}}{h^2}
+=\partial_xF_x+\partial_yF_y.</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold-italic">𝑭</mi><mo>=</mo><mi>∇</mi><mi>f</mi></mrow><annotation encoding="application/x-tex">\mathbf F=\nabla f</annotation></semantics></math>를
+대입하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub><mo>+</mo><msub><mi>f</mi><mrow><mi>y</mi><mi>y</mi></mrow></msub></mrow><annotation encoding="application/x-tex">f_{xx}+f_{yy}</annotation></semantics></math>가
+된다. 3차원에서도 마주 보는 면 세 쌍을 비교해
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub><mo>+</mo><msub><mi>f</mi><mrow><mi>y</mi><mi>y</mi></mrow></msub><mo>+</mo><msub><mi>f</mi><mrow><mi>z</mi><mi>z</mi></mrow></msub></mrow><annotation encoding="application/x-tex">f_{xx}+f_{yy}+f_{zz}</annotation></semantics></math>를
+얻는다.</p>
+<h2 id="교차항만-있는-예-fxyxy">3. 교차항만 있는 예:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>x</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">f(x,y)=xy</annotation></semantics></math></h2>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∇</mi><mi>f</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo>,</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>H</mi><mi>f</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi mathvariant="normal">Δ</mi><mi>f</mi><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\nabla f=(y,x),\qquad
+H_f=\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix},\qquad
+\Delta f=0.</annotation></semantics></math></p>
+<p>교차미분은 1이므로 분명히 남아 있다. 그런데 같은 높이에서는 수평 성분
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>가
+좌우 변에서 같다. 수평으로 한쪽에서 들어온 만큼 다른 쪽으로 나간다. 같은
+가로 위치에서는 수직 성분
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>가
+위아래 변에서 같다. 여기서도 들어온 만큼 나간다. 따라서 어느 작은 축
+정렬 사각형에서도 전체 순유출은 0이다.</p>
+<p>특히 원점 중심 정사각형에서는 오른쪽 변의 수평 성분이 위에서는 양수,
+아래에서는 음수다. 그 변 안에서도 유출과 유입이 상쇄된다. 흐름은
+사라지지 않고, <strong>부호를 붙여 합한 순유출이 0</strong>이다.</p>
+<h2
+id="주변-평균으로-다시-보기-교차항의-플러스와-마이너스가-상쇄된다">4.
+주변 평균으로 다시 보기: 교차항의 플러스와 마이너스가 상쇄된다</h2>
+<p>원점에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>=</mo><mi>x</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">f=xy</annotation></semantics></math>는
+0이다. 주변 네 점의 값을 계산하면 다음과 같다.</p>
+<table>
+<thead>
+<tr>
+<th>점</th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">xy</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo>,</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(h,h)</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>h</mi><mn>2</mn></msup><annotation encoding="application/x-tex">h^2</annotation></semantics></math></td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mi>h</mi><mo>,</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-h,h)</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><msup><mi>h</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">-h^2</annotation></semantics></math></td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mi>h</mi><mo>,</mo><mi>−</mi><mi>h</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-h,-h)</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>h</mi><mn>2</mn></msup><annotation encoding="application/x-tex">h^2</annotation></semantics></math></td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo>,</mo><mi>−</mi><mi>h</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(h,-h)</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><msup><mi>h</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">-h^2</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p>주변을 대칭적으로 평균하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>+</mi><annotation encoding="application/x-tex">+</annotation></semantics></math>와
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>−</mi><annotation encoding="application/x-tex">-</annotation></semantics></math>가
+상쇄된다. 반면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>x</mi><mn>2</mn></msup><annotation encoding="application/x-tex">x^2</annotation></semantics></math>나
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>y</mi><mn>2</mn></msup><annotation encoding="application/x-tex">y^2</annotation></semantics></math>는
+방향을 뒤집어도 부호가 바뀌지 않는다. <strong>교차미분 자체가 0이 되는
+것이 아니라, 교차항의 주변 평균이 0이 된다.</strong></p>
+<p>일반적인
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>C</mi><mn>2</mn></msup><annotation encoding="application/x-tex">C^2</annotation></semantics></math>
+함수에서 점
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+주변의 변위를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo>,</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(h,k)</annotation></semantics></math>라
+쓰면</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo>,</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mi>f</mi><mi>x</mi></msub><mi>h</mi><mo>+</mo><msub><mi>f</mi><mi>y</mi></msub><mi>k</mi><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msub><mi>f</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub><msup><mi>h</mi><mn>2</mn></msup><mo>+</mo><msub><mi>f</mi><mrow><mi>x</mi><mi>y</mi></mrow></msub><mi>h</mi><mi>k</mi><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msub><mi>f</mi><mrow><mi>y</mi><mi>y</mi></mrow></msub><msup><mi>k</mi><mn>2</mn></msup><mo>+</mo><mi>o</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>h</mi><mn>2</mn></msup><mo>+</mo><msup><mi>k</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">f(a+(h,k))=f(a)+f_xh+f_yk
++\frac12f_{xx}h^2+f_{xy}hk+\frac12f_{yy}k^2+o(h^2+k^2),</annotation></semantics></math></p>
+<p>이고, 오른쪽의 미분값은 모두
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>에서
+계산한다. 반지름
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>인
+원 위에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mi>r</mi><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mi>θ</mi></mrow><annotation encoding="application/x-tex">h=r\cos\theta</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mi>r</mi><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mi>θ</mi></mrow><annotation encoding="application/x-tex">k=r\sin\theta</annotation></semantics></math>로
+놓고 모든 각도를 고르게 평균하면</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">avg</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">avg</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">avg</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="2.0em"></mspace><mrow><mi mathvariant="normal">avg</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msup><mi>h</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">avg</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msup><mi>k</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><msup><mi>r</mi><mn>2</mn></msup><mn>2</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\operatorname{avg}(h)=\operatorname{avg}(k)=\operatorname{avg}(hk)=0,
+\qquad
+\operatorname{avg}(h^2)=\operatorname{avg}(k^2)=\frac{r^2}{2}.</annotation></semantics></math></p>
+<p>따라서 원 둘레 평균
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mi>r</mi></msub><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">M_r f(a)</annotation></semantics></math>에
+대해</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mi>r</mi></msub><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><msup><mi>r</mi><mn>2</mn></msup><mn>4</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>f</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub><mo>+</mo><msub><mi>f</mi><mrow><mi>y</mi><mi>y</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>o</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>r</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><menclose notation="box"><mrow><mi mathvariant="normal">Δ</mi><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mi mathvariant="normal">lim</mi><mrow><mi>r</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mn>4</mn><msup><mi>r</mi><mn>2</mn></msup></mfrac><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>M</mi><mi>r</mi></msub><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="true" form="postfix">]</mo></mrow></mrow></menclose><mi>.</mi></mrow><annotation encoding="application/x-tex">M_r f(a)-f(a)=\frac{r^2}{4}\left(f_{xx}+f_{yy}\right)(a)+o(r^2),
+\qquad
+\boxed{\Delta f(a)=\lim_{r\to0}\frac{4}{r^2}\left[M_r f(a)-f(a)\right]}.</annotation></semantics></math></p>
+<p>이것이 주변 평균을 비교할 때 대각합이 남는 이유다. 양의 라플라시안은
+작은 원의 평균이 가운데보다 높아지는 이차 경향, 음수는 낮아지는 이차
+경향을 뜻한다. 라플라시안이 0이면 이차항의 합이 0이라는 뜻이며, 한
+점에서 0인 것만으로 모든 반지름의 평균이 정확히 같다고 할 수는 없다.
+영역 전체에서 조화함수이면 별도의 평균값 정리가 성립한다.</p>
+<h2 id="선형대수로-확인-축을-돌려도-대각합은-같다">5. 선형대수로 확인:
+축을 돌려도 대각합은 같다</h2>
+<p>교차항이 있다는 사실 자체는 좌표 방향에 의존한다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>+</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><msqrt><mn>2</mn></msqrt></mrow><annotation encoding="application/x-tex">u=(x+y)/\sqrt2</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><msqrt><mn>2</mn></msqrt></mrow><annotation encoding="application/x-tex">v=(x-y)/\sqrt2</annotation></semantics></math>로
+축을 돌리면</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mi>y</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>u</mi><mn>2</mn></msup><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>v</mi><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">xy=\frac12u^2-\frac12v^2.</annotation></semantics></math></p>
+<p>이 좌표에서는 교차항 대신 두 대각 성분
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">1,-1</annotation></semantics></math>이
+나타난다. 한 방향의 휨과 다른 방향의 휨이 상쇄되어 여전히 라플라시안은
+0이다. 직교변환
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>
+아래 헤시안은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>Q</mi><mi mathvariant="sans-serif">𝖳</mi></msup><msub><mi>H</mi><mi>f</mi></msub><mi>Q</mi></mrow><annotation encoding="application/x-tex">Q^{\mathsf T}H_fQ</annotation></semantics></math>로
+바뀌지만 Trace는 같다. 따라서 라플라시안은 특정 좌표축에서 보이는
+교차항의 유무보다, <strong>모든 방향을 고르게 합쳤을 때 남는
+변화</strong>를 읽는다.</p>
+<h2 id="미분-순서-교환과는-다른-이야기다">6. 미분 순서 교환과는 다른
+이야기다</h2>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>C</mi><mn>2</mn></msup><annotation encoding="application/x-tex">C^2</annotation></semantics></math>
+함수에서 혼합편미분의 순서를 바꿀 수 있어
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mrow><mi>x</mi><mi>y</mi></mrow></msub><mo>=</mo><msub><mi>f</mi><mrow><mi>y</mi><mi>x</mi></mrow></msub></mrow><annotation encoding="application/x-tex">f_{xy}=f_{yx}</annotation></semantics></math>다.
+그러나 두 항이 같다는 사실은 두 항이 0이거나 서로 소거된다는 뜻이
+아니다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>=</mo><mi>x</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">f=xy</annotation></semantics></math>에서는
+둘 다 1이다. 일차 전미분 가능성만으로 이 순서 교환을 보장할 수는
+없다.</p>
+<p>라플라시안의 교차항에 대한 설명은 다음처럼 구분한다.</p>
+<ul>
+<li>헤시안에는 교차미분도 남아 있다.</li>
+<li>발산은 마주 보는 경계를 통과하는 양의 차이이므로 대각합으로
+정해진다.</li>
+<li>주변을 대칭적으로 평균하는 표현에서는 교차항의 양·음 기여가
+상쇄된다.</li>
+</ul>
+<h2 id="외미분과-연결">7. 외미분과 연결</h2>
+<p>외미분의 계산법과 일반 미분·헤시안의 차이는 <a
+href="exterior-derivative.html">외미분 계산 노트</a>에서 먼저 손으로
+확인한다.</p>
+<p>표준 방향과 유클리드 계량을 가진 3차원 공간에서</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>⋆</mi><mi>d</mi><mi>f</mi><mo>=</mo><msub><mi>f</mi><mi>x</mi></msub><mspace width="0.167em"></mspace><mi>d</mi><mi>y</mi><mo>∧</mo><mi>d</mi><mi>z</mi><mo>+</mo><msub><mi>f</mi><mi>y</mi></msub><mspace width="0.167em"></mspace><mi>d</mi><mi>z</mi><mo>∧</mo><mi>d</mi><mi>x</mi><mo>+</mo><msub><mi>f</mi><mi>z</mi></msub><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>∧</mo><mi>d</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">\star df=f_x\,dy\wedge dz+f_y\,dz\wedge dx+f_z\,dx\wedge dy</annotation></semantics></math></p>
+<p>는 기울기의 선속을 측정하는 2-형식이다. 외미분하면</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo stretchy="false" form="prefix">(</mo><mi>⋆</mi><mi>d</mi><mi>f</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>f</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub><mo>+</mo><msub><mi>f</mi><mrow><mi>y</mi><mi>y</mi></mrow></msub><mo>+</mo><msub><mi>f</mi><mrow><mi>z</mi><mi>z</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>∧</mo><mi>d</mi><mi>y</mi><mo>∧</mo><mi>d</mi><mi>z</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">d(\star df)=(f_{xx}+f_{yy}+f_{zz})\,dx\wedge dy\wedge dz.</annotation></semantics></math></p>
+<p>예를 들어
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>f</mi><mi>x</mi></msub><mspace width="0.167em"></mspace><mi>d</mi><mi>y</mi><mo>∧</mo><mi>d</mi><mi>z</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">d(f_x\,dy\wedge dz)</annotation></semantics></math>에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>와
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>로
+미분한 항은 같은 미분이 쐐기곱에 반복되어 0이고,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>로
+미분한 항만 부피형식으로 남는다. 다른 두 항도 같다. 이는 앞에서 경계에
+수직인 성분만 순유출에 기여한다고 설명한 것의 형식 표현이다. 여기서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo stretchy="false" form="prefix">(</mo><mi>⋆</mi><mi>d</mi><mi>f</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">d(\star df)</annotation></semantics></math>와
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mi>f</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">d(df)=0</annotation></semantics></math>은
+다른 식이다.</p>
+<p><strong>내 말로 설명하기.</strong> 헤시안은 기울기가 위치에 따라
+어떻게 변하는지 전부 담는다. 라플라시안은 그중 작은 영역의 순유출을 읽는
+대각합이다. 주변 평균으로 보면 교차항의 플러스와 마이너스가 상쇄되어
+같은 대각합이 남는다.</p>
+<div id="feedback-note" class="volume-feedback">
+<p><a
+href="mailto:addition.and.multiplication@gmail.com?subject=%E3%80%8A%EB%8D%94%ED%95%98%EA%B8%B0%EC%99%80%20%EA%B3%B1%ED%95%98%EA%B8%B0%E3%80%8B%20%EB%9D%BC%ED%94%8C%EB%9D%BC%EC%8B%9C%EC%95%88%EA%B3%BC%20%ED%97%A4%EC%8B%9C%EC%95%88%20%E2%80%94%20%EC%99%9C%20%EB%8C%80%EA%B0%81%ED%95%A9%EC%9C%BC%EB%A1%9C%20%EC%88%9C%EC%9C%A0%EC%B6%9C%EC%9D%84%20%EC%95%8C%20%EC%88%98%20%EC%9E%88%EB%8A%94%EA%B0%80%20%E2%80%94%20%EB%B6%80%EB%A1%9D%EC%97%90%20%EB%8C%80%ED%95%9C%20%EC%9D%98%EA%B2%AC">이
+부록에 의견 보내기</a></p>
+</div>
+</body>
+</html>

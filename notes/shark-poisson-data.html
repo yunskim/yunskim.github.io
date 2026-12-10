@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ko" xml:lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>실제 호주 상어 사고 기록으로 포아송 모형을 점검한다 부록</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" data-external="1" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400..700&amp;family=Noto+Serif+KR:wght@400..700&amp;display=swap">
+  <style>
+    /* Adapt the Tufte CSS layout to Pandoc's flat book markup. */
+    html {
+      --book-serif: "Noto Serif KR", "Noto Serif CJK KR", serif;
+      --book-sans: "Noto Sans KR", "Noto Sans CJK KR", sans-serif;
+      --book-mono: Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      --reading-width: 42rem;
+      color: #111;
+      background: #fffff8;
+      color-scheme: light;
+      font-family: var(--book-serif);
+    }
+
+    body {
+      box-sizing: border-box;
+      max-width: 88rem;
+      padding: 3rem clamp(1.25rem, 10vw, 9rem) 5rem;
+      font-size: 1.0625rem;
+      line-height: 1.75;
+      word-break: keep-all;
+    }
+
+    body > :is(header, nav, p, ul, ol, dl, blockquote, pre, div.sourceCode, hr, h1, h2, h3, h4, h5, h6) {
+      max-width: var(--reading-width);
+    }
+
+    body > :is(ul, ol) {
+      box-sizing: border-box;
+    }
+
+    .math-statement,
+    .math-proof {
+      box-sizing: border-box;
+      max-width: var(--reading-width);
+      margin-block: 1.25rem;
+      padding: 0.65rem clamp(0.75rem, 2.5vw, 1.25rem);
+    }
+
+    .math-statement {
+      border-inline-start: 0.25rem solid #416858;
+      background: #edf3ed;
+    }
+
+    .math-proof {
+      border-inline-start: 0.125rem solid #a8b7af;
+    }
+
+    :is(.math-statement, .math-proof) > :first-child {
+      margin-top: 0;
+    }
+
+    :is(.math-statement, .math-proof) > :last-child {
+      margin-bottom: 0;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--book-serif);
+    }
+
+    table, figcaption {
+      font-family: var(--book-sans);
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      line-height: 1.35;
+    }
+
+    h1 {
+      font-weight: 400;
+      margin-top: 4rem;
+      margin-bottom: 1.5rem;
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      font-style: italic;
+      font-weight: 400;
+      margin-top: 2.1rem;
+      margin-bottom: 1.4rem;
+    }
+
+    h3 {
+      font-size: 1.7rem;
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1;
+      margin-top: 2rem;
+      margin-bottom: 1.4rem;
+    }
+
+    h1[id="노트"] {
+      font-size: 1.9rem;
+    }
+
+    h2.note-group-heading {
+      font-size: 1.25rem;
+      font-style: normal;
+      font-weight: 600;
+      margin-top: 1.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    #title-block-header {
+      margin-bottom: 3.5rem;
+      text-align: left;
+    }
+
+    #title-block-header h1 {
+      margin: 0;
+      font-size: clamp(2.3rem, 5vw, 3.7rem);
+      font-weight: 400;
+      letter-spacing: -0.035em;
+    }
+
+    a:any-link {
+      color: inherit;
+      font-style: italic;
+      text-decoration-line: underline;
+      text-decoration-skip-ink: auto;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.18em;
+    }
+
+    a:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 0.15em;
+    }
+
+    body > hr {
+      width: min(100%, var(--reading-width));
+      margin: 1em 0;
+      border: 0;
+      border-top: 1px solid #ccc;
+    }
+
+    body > table {
+      max-width: 100%;
+      font-size: 0.9em;
+      line-height: 1.5;
+    }
+
+    body > figure {
+      max-width: var(--reading-width);
+      margin: 1.6rem 0;
+    }
+
+    figcaption {
+      margin-top: 0.6rem;
+      color: #555;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+
+    pre,
+    pre > code {
+      font-family: var(--book-mono);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      font-variant-ligatures: none;
+      tab-size: 4;
+    }
+
+    pre > code.sourceCode > span {
+      line-height: inherit;
+    }
+
+    @media screen {
+      div.sourceCode {
+        overflow: visible;
+      }
+
+      pre {
+        box-sizing: border-box;
+        max-width: 100%;
+        padding-inline: 0.75rem;
+        overflow-x: auto;
+        white-space: pre;
+        word-break: normal;
+        overflow-wrap: normal;
+      }
+
+      pre > code,
+      pre > code.sourceCode {
+        white-space: pre;
+        word-break: normal;
+        overflow-wrap: normal;
+      }
+    }
+
+    .fullwidth > figure {
+      max-width: 62rem;
+      margin: 1.6rem 0;
+    }
+
+    .fullwidth img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .margin-toggle {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+    }
+
+    .margin-toggle + label {
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 0.15em;
+    }
+
+    .margin-toggle:focus-visible + label {
+      outline: 2px solid currentColor;
+      outline-offset: 0.15em;
+    }
+
+    .sidenote-number,
+    .sidenote > sup {
+      font-size: 0.75em;
+      vertical-align: super;
+      line-height: 0;
+    }
+
+    .sidenote,
+    .marginnote {
+      display: none;
+      color: #555;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+
+    .heading-with-sidenote > .sidenote {
+      font-weight: normal;
+      font-style: normal;
+    }
+
+    .margin-toggle:checked + label + :is(.sidenote, .marginnote) {
+      display: block;
+      margin: 0.5rem 0;
+    }
+
+    /* Leave room for the reading column, note gap, and outer gutter. */
+    @media screen and (min-width: 60rem) {
+      :is(p, li, .heading-with-sidenote) > :is(.sidenote, .marginnote),
+      :is(p, li, .heading-with-sidenote) > .margin-toggle:checked + label + :is(.sidenote, .marginnote) {
+        --note-width: min(14rem, calc(90vw - var(--reading-width) - 3rem));
+        display: block;
+        float: right;
+        clear: right;
+        width: var(--note-width);
+        margin: 0 calc(-1.75rem - var(--note-width)) 0.5rem 0;
+        overflow-wrap: anywhere;
+      }
+
+      .margin-toggle,
+      .margin-toggle + label:not(.sidenote-number) {
+        display: none;
+      }
+
+      .margin-toggle + .sidenote-number {
+        cursor: auto;
+        text-decoration: none;
+      }
+    }
+
+    math[display="block"] {
+      margin-block: 0.55rem;
+    }
+
+    p:has(> math[display="block"]) {
+      overflow-x: auto;
+    }
+
+    @media screen and (min-width: 68rem) {
+      body > figure:has(> figcaption) {
+        display: grid;
+        grid-template-columns: minmax(0, var(--reading-width)) minmax(8rem, 14rem);
+        gap: 1.75rem;
+        max-width: 57.75rem;
+        align-items: start;
+      }
+
+      body > figure > figcaption {
+        margin-top: 0.2rem;
+      }
+    }
+
+    @media screen and (max-width: 48rem) {
+      body {
+        padding: 1.6rem 1.25rem 3rem;
+        font-size: 1rem;
+      }
+    }
+
+    .page-jump {
+      position: fixed;
+      right: max(0.75rem, env(safe-area-inset-right));
+      bottom: max(0.75rem, env(safe-area-inset-bottom));
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid #a8b7af;
+      border-radius: 0.65rem;
+      background: #fffff8;
+      box-shadow: 0 2px 8px #20393022;
+    }
+
+    .page-jump button {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 34px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: #294c3e;
+      cursor: pointer;
+    }
+
+    .page-jump-icon {
+      display: grid;
+      grid-auto-rows: 5px;
+      align-items: center;
+    }
+
+    .page-jump-icon span {
+      box-sizing: border-box;
+      width: 8px;
+      height: 8px;
+      border-top: 2px solid currentColor;
+      border-left: 2px solid currentColor;
+      transform: translateY(2px) rotate(45deg);
+    }
+
+    .page-jump-icon.is-down {
+      transform: rotate(180deg);
+    }
+
+    .page-jump button + button {
+      border-block-start: 1px solid #d8e0d8;
+    }
+
+    .page-jump button:disabled {
+      color: #687870;
+      opacity: 0.55;
+      cursor: default;
+    }
+
+    .page-jump button:enabled:hover {
+      background: #edf3ed;
+    }
+
+    .page-jump button:focus-visible {
+      outline: 2px solid #416858;
+      outline-offset: -3px;
+    }
+
+    @media print {
+      .page-jump {
+        display: none;
+      }
+
+      html {
+        background: #fff;
+      }
+
+      body {
+        max-width: none;
+        padding: 0;
+      }
+
+      body > :is(header, nav, p, ul, ol, dl, blockquote, pre, hr, figure, h1, h2, h3, h4, h5, h6) {
+        max-width: none;
+      }
+
+      .math-statement,
+      .math-proof {
+        max-width: none;
+      }
+
+      .margin-toggle,
+      .margin-toggle + label {
+        display: none;
+      }
+
+      .sidenote,
+      .marginnote {
+        display: block;
+      }
+
+      body > figure,
+      .fullwidth > figure {
+        break-inside: avoid;
+      }
+    }
+  </style>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const controls = document.createElement("nav");
+      controls.className = "page-jump";
+      controls.setAttribute("aria-label", "페이지 이동");
+
+      const page = document.scrollingElement;
+      const chapters = [...document.querySelectorAll('a[id^="xref-"]')]
+        .filter(anchor => /^xref-[0-9]+[a-z]*$/.test(anchor.id))
+        .map(anchor => {
+          const parent = anchor.closest("p") ?? anchor;
+          const heading = parent.previousElementSibling;
+          return { anchor, start: heading?.matches("h3") ? heading : anchor };
+        });
+      const neighbors = document.getElementById("page-chapter-neighbors")?.dataset;
+      const buttons = new Map();
+
+      function chapterTarget(direction) {
+        if (!chapters.length) return null;
+        let first = 0;
+        let last = chapters.length;
+        while (first < last) {
+          const middle = Math.floor((first + last) / 2);
+          if (chapters[middle].start.getBoundingClientRect().top <= 8) first = middle + 1;
+          else last = middle;
+        }
+        const current = first - 1;
+        const index = direction === "previous" ? current - 1 : current + 1;
+        const chapter = chapters[index];
+        return chapter ? "#" + chapter.anchor.id : neighbors?.[direction] ?? null;
+      }
+
+      for (const [action, label, down, count] of [
+        ["top", "맨 위로", false, 2],
+        ["previous", "이전 장", false, 1],
+        ["next", "다음 장", true, 1],
+        ["bottom", "맨 아래로", true, 2],
+      ]) {
+        const button = document.createElement("button");
+        button.type = "button";
+        const icon = document.createElement("span");
+        icon.className = down ? "page-jump-icon is-down" : "page-jump-icon";
+        icon.setAttribute("aria-hidden", "true");
+        for (let i = 0; i < count; i++) icon.append(document.createElement("span"));
+        button.append(icon);
+        button.title = label;
+        button.setAttribute("aria-label", label);
+        button.addEventListener("click", () => {
+          if (action === "previous" || action === "next") {
+            const target = chapterTarget(action);
+            if (target) window.location.assign(target);
+          } else {
+            window.scrollTo({ top: action === "bottom" ? page.scrollHeight : 0, behavior: "instant" });
+          }
+        });
+        buttons.set(action, button);
+        controls.append(button);
+      }
+
+      function updateChapterButtons() {
+        for (const direction of ["previous", "next"]) {
+          buttons.get(direction).disabled = !chapterTarget(direction);
+        }
+      }
+
+      document.body.append(controls);
+      updateChapterButtons();
+      window.addEventListener("scroll", updateChapterButtons, { passive: true });
+      window.addEventListener("resize", updateChapterButtons);
+    });
+  </script>
+<meta name="description" content="《더하기와 곱하기》 — 실제 호주 상어 사고 기록으로 포아송 모형을 점검한다 부록. 주요 내용: 자료와 관측 단위, 일정한 발생률과 계절별 발생률을 비교한다, 가장 사건이 많았던 달은 이상한가?, 보지 않은 연도를 예측할 수 있는가?.">
+<link rel="canonical" href="https://yunskim.github.io/notes/shark-poisson-data.html">
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">실제 호주 상어 사고 기록으로 포아송 모형을 점검한다
+부록</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#자료와-관측-단위" id="toc-자료와-관측-단위">1. 자료와 관측
+단위</a></li>
+<li><a href="#일정한-발생률과-계절별-발생률을-비교한다"
+id="toc-일정한-발생률과-계절별-발생률을-비교한다">2. 일정한 발생률과
+계절별 발생률을 비교한다</a></li>
+<li><a href="#가장-사건이-많았던-달은-이상한가"
+id="toc-가장-사건이-많았던-달은-이상한가">3. 가장 사건이 많았던 달은
+이상한가?</a></li>
+<li><a href="#보지-않은-연도를-예측할-수-있는가"
+id="toc-보지-않은-연도를-예측할-수-있는가">4. 보지 않은 연도를 예측할 수
+있는가?</a></li>
+</ul>
+</nav>
+<p><a href="../index.html">전체 목차</a> · <a
+href="../index.html#노트">노트 목록</a></p>
+<span id="실제-호주-상어-사고-기록으로-포아송-모형을-점검한다-부록"></span>
+<p><strong>질문:</strong> 사고가 특정 시기에 몰리는 것은 일정한 발생률의
+포아송 과정으로 충분히 설명되는가? 계절성이나 장기간의 변화가
+필요한가?</p>
+<p>121.3A절의 2001년 플로리다 논쟁에서 출발하되, 아래 자료는 호주 사고
+기록이다. 플로리다의 논쟁 자체를 검증하는 분석은 아니다.</p>
+<h2 id="자료와-관측-단위">1. 자료와 관측 단위</h2>
+<p>Australian Shark-Incident Database (ASID), 2026-09-03 고정판: <a
+href="https://publicdata.au/d/au-shark-incidents/v/2026-09-03/data.csv">CSV</a>,
+공식 소개, 자료의 보존본과 라이선스. Taronga Conservation Society
+Australia, with Flinders University and the NSW Department of Primary
+Industries, Australian Shark-Incident Database, sourced 5 December 2026,
+https://doi.org/10.5281/zenodo.5612259, CC BY 4.0. 분석에서는 날짜와
+분류 열만 사용하고 개인별 기록을 재배포하지 않는다.
+<input type="checkbox" id="sn-notes-shark-poisson-data-ref-1" class="margin-toggle"><label for="sn-notes-shark-poisson-data-ref-1" class="sidenote-number" aria-label="출처 1 열기">1</label><span
+class="sidenote"><sup>1</sup> <a
+href="https://www.taronga.org.au/wildlife-and-conservation/the-institute/australian-shark-incident-database">공식
+소개</a> · <a href="https://zenodo.org/records/23077622">자료의 보존본과
+라이선스</a></span></p>
+<p>전체 1,306행에서 2000–2024년의 완결된 25개 달력 연도를 택하면
+535행이다. 비유발(unprovoked)로 분류된 383건을 사용했으며 이 범위에서는
+월 결측 0건이다. 자료에 사건의 <strong>연도와 월만 있고 일자 열은
+없다.</strong> 따라서 정확한 발생 간격의 지수분포 검정이나 일 단위
+Hawkes 적합을 한 것처럼 주장하지 않는다. 300개월을 관측 단위로 정한다.
+사고가 0건인 달도 포함한다. 실제 기록 건수를 분석하며 개인의 해수욕 또는
+서핑 노출당 위험은 별도로 자료가 필요하다.</p>
+<figure>
+<img src="../assets/shark-poisson-counts.svg"
+alt="호주 비유발 상어 사고의 연도별 건수와 월별 평균" />
+<figcaption aria-hidden="true">호주 비유발 상어 사고의 연도별 건수와
+월별 평균</figcaption>
+</figure>
+<table style="width:99%;">
+<colgroup>
+<col style="width: 5%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+</colgroup>
+<thead>
+<tr>
+<th>월</th>
+<th style="text-align: right;">1</th>
+<th style="text-align: right;">2</th>
+<th style="text-align: right;">3</th>
+<th style="text-align: right;">4</th>
+<th style="text-align: right;">5</th>
+<th style="text-align: right;">6</th>
+<th style="text-align: right;">7</th>
+<th style="text-align: right;">8</th>
+<th style="text-align: right;">9</th>
+<th style="text-align: right;">10</th>
+<th style="text-align: right;">11</th>
+<th style="text-align: right;">12</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>25년간 건수</td>
+<td style="text-align: right;">49</td>
+<td style="text-align: right;">48</td>
+<td style="text-align: right;">37</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">34</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">40</td>
+</tr>
+</tbody>
+</table>
+<p>월별 평균은 1.2767, 표본분산은 1.5185이다. 분산이 평균보다 크다는
+사실만으로 자기여기나 위험률 상승을 결론 내릴 수 없다.</p>
+<h2 id="일정한-발생률과-계절별-발생률을-비교한다">2. 일정한 발생률과
+계절별 발생률을 비교한다</h2>
+<p>모형 M0에서 월별 건수는 독립 Poisson이고 평균은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>μ</mi><mi>i</mi></msub><mo>=</mo><mi>λ</mi><msub><mi>d</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\mu_i=\lambda d_i</annotation></semantics></math>이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>d</mi><mi>i</mi></msub><annotation encoding="application/x-tex">d_i</annotation></semantics></math>는
+실제 월의 일수로 윤년도 반영한다. 전체 건수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>383</mn></mrow><annotation encoding="application/x-tex">N=383</annotation></semantics></math>이므로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>λ</mi><mo accent="true">̂</mo></mover><mo>=</mo><mi>N</mi><mi>/</mi><mo>∑</mo><msub><mi>d</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\hat\lambda=N/\sum d_i</annotation></semantics></math>이다.
+M1에서는 월별 계절 패턴을 허용해
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>μ</mi><mrow><mi>y</mi><mi>m</mi></mrow></msub><mo>=</mo><msub><mi>λ</mi><mi>m</mi></msub><msub><mi>d</mi><mrow><mi>y</mi><mi>m</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\mu_{ym}=\lambda_m d_{ym}</annotation></semantics></math>로
+놓는다. 같은 달력상 월의 전체 건수를 해당 월의 총 일수로 나누어
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>λ</mi><mi>m</mi></msub><annotation encoding="application/x-tex">\lambda_m</annotation></semantics></math>을
+구한다. 둘 다 기록된 사건의 달력 시간당 발생률을 모델링한다.</p>
+<p>각 모형에서 관측과 예측의 차이를 Pearson 통계량
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>n</mi><mi>i</mi></msub><mo>−</mo><msub><mi>μ</mi><mi>i</mi></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mi>/</mi><msub><mi>μ</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">Q=\sum_i(n_i-\mu_i)^2/\mu_i</annotation></semantics></math>로
+읽는다. 작은 평균에서는 카이제곱 근사에만 의존하지 않고 조건부 모의실험
+10,000회를 시행한다. M0의 전체 건수를 고정하면 각 월의 사건 수 벡터는
+일수 비례의 다항분포를 따르고, M1은 달력 월별 총건수를 고정하여 각
+연도의 해당 월 일수에 비례해 다항분포로 할당한다. 이 조건화로 추정한 총
+발생률의 영향을 제거한다. 모의 p값은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>#</mi><mo stretchy="false" form="prefix">{</mo><msub><mi>Q</mi><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">m</mi></mrow></msub><mo>≥</mo><msub><mi>Q</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub><mo stretchy="false" form="postfix">}</mo><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>10001</mn></mrow><annotation encoding="application/x-tex">(1+\#\{Q_\mathrm{sim}\ge Q_\mathrm{obs}\})/10001</annotation></semantics></math>이다.</p>
+<table>
+<thead>
+<tr>
+<th>모형</th>
+<th style="text-align: right;">Pearson Q</th>
+<th style="text-align: right;">제약 후 자유도</th>
+<th style="text-align: right;">모의 p값</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M0 일정 일별 발생률</td>
+<td style="text-align: right;">359.0026</td>
+<td style="text-align: right;">299</td>
+<td style="text-align: right;">0.0112</td>
+</tr>
+<tr>
+<td>M1 달력 월별 발생률</td>
+<td style="text-align: right;">319.7345</td>
+<td style="text-align: right;">288</td>
+<td style="text-align: right;">0.1026</td>
+</tr>
+</tbody>
+</table>
+<p>일정 발생률은 관측의 변동을 설명하기에 약한 편이다. 계절성을 반영하면
+이 통계량으로는 명확한 불일치를 확인하지 못한다. 그러나 p값이 크다고
+계절 모형이 참이라는 뜻은 아니다. 월별 총건수를 조건으로 했으므로 계절성
+자체가 맞는지 독립적으로 검정한 것도 아니다.</p>
+<h2 id="가장-사건이-많았던-달은-이상한가">3. 가장 사건이 많았던 달은
+이상한가?</h2>
+<p>300개월 중 최댓값은 6건이며 2015년 7월과 2018년 11월에 관측된다. 각
+모형의 모의자료에서도 300개월 전체 중의 최댓값을 구한다. 6건 이상인 달이
+적어도 하나 존재했던 비율(조건부 모의 p값)은 M0에서 약 0.4621, M1에서 약
+0.6545였다. 사후에 가장 극단적인 달을 골랐을 때는 한 달의 꼬리확률이
+아니라 전체 검색 범위에서의 최댓값을 비교해야 한다. 이 기준만 보면
+6건이라는 극단값 자체는 놀랍지 않다. 전체 패턴의 적합성 검정과 특정
+군집의 검정은 서로 다른 질문이다.</p>
+<h2 id="보지-않은-연도를-예측할-수-있는가">4. 보지 않은 연도를 예측할 수
+있는가?</h2>
+<p>2000–2019년만 사용해 M0와 M1의 발생률을 정한 뒤 2020–2024년의
+60개월을 예측한다. 월별 Poisson 확률질량의 음의 로그를 평균한 값은
+작을수록 해당 모형이 실제 관측값에 더 높은 확률을 부여한 것이다.</p>
+<table>
+<thead>
+<tr>
+<th>모형</th>
+<th style="text-align: right;">5년의 예측 평균 건수</th>
+<th style="text-align: right;">실제 건수</th>
+<th style="text-align: right;">월평균 음의 로그점수</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M0</td>
+<td style="text-align: right;">70.03</td>
+<td style="text-align: right;">103</td>
+<td style="text-align: right;">1.7322</td>
+</tr>
+<tr>
+<td>M1</td>
+<td style="text-align: right;">70.05</td>
+<td style="text-align: right;">103</td>
+<td style="text-align: right;">1.6807</td>
+</tr>
+</tbody>
+</table>
+<p>계절 모형의 예측 점수는 개선되지만 총건수는 두 모형 모두
+과소예측했다. 따라서 계절성만으로 모든 변화가 해결됐다고 판단하지
+않는다. 장기 추세, 해수욕·서핑 노출량, 공간별 위험, 기록 수집의 변화 등
+대안적인 설명을 검토해야 한다. Hawkes 과정의 자기여기나 일별 발생 간격은
+현재 자료의 해상도로 직접 식별하지 못한다. 월별 자료의 결과만으로 사람의
+안전에 관한 판단이나 원인 판정을 내리지 않는다.</p>
+<p><strong>재현:</strong> <span>Python 코드</span> —
+<code>python examples/shark_poisson.py</code> (고정판 다운로드), 이미
+받은 파일을 쓰려면 <code>--csv asid.csv</code>, 그림 생성은
+<code>--plot</code>. NumPy, pandas, SciPy, 그림에는 Matplotlib을
+사용한다. 난수 씨앗은 42다.</p>
+<div id="feedback-note" class="volume-feedback">
+<p><a
+href="mailto:addition.and.multiplication@gmail.com?subject=%E3%80%8A%EB%8D%94%ED%95%98%EA%B8%B0%EC%99%80%20%EA%B3%B1%ED%95%98%EA%B8%B0%E3%80%8B%20%EC%8B%A4%EC%A0%9C%20%ED%98%B8%EC%A3%BC%20%EC%83%81%EC%96%B4%20%EC%82%AC%EA%B3%A0%20%EA%B8%B0%EB%A1%9D%EC%9C%BC%EB%A1%9C%20%ED%8F%AC%EC%95%84%EC%86%A1%20%EB%AA%A8%ED%98%95%EC%9D%84%20%EC%A0%90%EA%B2%80%ED%95%9C%EB%8B%A4%20%EB%B6%80%EB%A1%9D%EC%97%90%20%EB%8C%80%ED%95%9C%20%EC%9D%98%EA%B2%AC">이
+부록에 의견 보내기</a></p>
+</div>
+</body>
+</html>

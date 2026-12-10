@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ko" xml:lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>CT 복원의 선형대수 부록</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" data-external="1" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400..700&amp;family=Noto+Serif+KR:wght@400..700&amp;display=swap">
+  <style>
+    /* Adapt the Tufte CSS layout to Pandoc's flat book markup. */
+    html {
+      --book-serif: "Noto Serif KR", "Noto Serif CJK KR", serif;
+      --book-sans: "Noto Sans KR", "Noto Sans CJK KR", sans-serif;
+      --book-mono: Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      --reading-width: 42rem;
+      color: #111;
+      background: #fffff8;
+      color-scheme: light;
+      font-family: var(--book-serif);
+    }
+
+    body {
+      box-sizing: border-box;
+      max-width: 88rem;
+      padding: 3rem clamp(1.25rem, 10vw, 9rem) 5rem;
+      font-size: 1.0625rem;
+      line-height: 1.75;
+      word-break: keep-all;
+    }
+
+    body > :is(header, nav, p, ul, ol, dl, blockquote, pre, div.sourceCode, hr, h1, h2, h3, h4, h5, h6) {
+      max-width: var(--reading-width);
+    }
+
+    body > :is(ul, ol) {
+      box-sizing: border-box;
+    }
+
+    .math-statement,
+    .math-proof {
+      box-sizing: border-box;
+      max-width: var(--reading-width);
+      margin-block: 1.25rem;
+      padding: 0.65rem clamp(0.75rem, 2.5vw, 1.25rem);
+    }
+
+    .math-statement {
+      border-inline-start: 0.25rem solid #416858;
+      background: #edf3ed;
+    }
+
+    .math-proof {
+      border-inline-start: 0.125rem solid #a8b7af;
+    }
+
+    :is(.math-statement, .math-proof) > :first-child {
+      margin-top: 0;
+    }
+
+    :is(.math-statement, .math-proof) > :last-child {
+      margin-bottom: 0;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--book-serif);
+    }
+
+    table, figcaption {
+      font-family: var(--book-sans);
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      line-height: 1.35;
+    }
+
+    h1 {
+      font-weight: 400;
+      margin-top: 4rem;
+      margin-bottom: 1.5rem;
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      font-style: italic;
+      font-weight: 400;
+      margin-top: 2.1rem;
+      margin-bottom: 1.4rem;
+    }
+
+    h3 {
+      font-size: 1.7rem;
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1;
+      margin-top: 2rem;
+      margin-bottom: 1.4rem;
+    }
+
+    h1[id="노트"] {
+      font-size: 1.9rem;
+    }
+
+    h2.note-group-heading {
+      font-size: 1.25rem;
+      font-style: normal;
+      font-weight: 600;
+      margin-top: 1.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    #title-block-header {
+      margin-bottom: 3.5rem;
+      text-align: left;
+    }
+
+    #title-block-header h1 {
+      margin: 0;
+      font-size: clamp(2.3rem, 5vw, 3.7rem);
+      font-weight: 400;
+      letter-spacing: -0.035em;
+    }
+
+    a:any-link {
+      color: inherit;
+      font-style: italic;
+      text-decoration-line: underline;
+      text-decoration-skip-ink: auto;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.18em;
+    }
+
+    a:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 0.15em;
+    }
+
+    body > hr {
+      width: min(100%, var(--reading-width));
+      margin: 1em 0;
+      border: 0;
+      border-top: 1px solid #ccc;
+    }
+
+    body > table {
+      max-width: 100%;
+      font-size: 0.9em;
+      line-height: 1.5;
+    }
+
+    body > figure {
+      max-width: var(--reading-width);
+      margin: 1.6rem 0;
+    }
+
+    figcaption {
+      margin-top: 0.6rem;
+      color: #555;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+
+    pre,
+    pre > code {
+      font-family: var(--book-mono);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      font-variant-ligatures: none;
+      tab-size: 4;
+    }
+
+    pre > code.sourceCode > span {
+      line-height: inherit;
+    }
+
+    @media screen {
+      div.sourceCode {
+        overflow: visible;
+      }
+
+      pre {
+        box-sizing: border-box;
+        max-width: 100%;
+        padding-inline: 0.75rem;
+        overflow-x: auto;
+        white-space: pre;
+        word-break: normal;
+        overflow-wrap: normal;
+      }
+
+      pre > code,
+      pre > code.sourceCode {
+        white-space: pre;
+        word-break: normal;
+        overflow-wrap: normal;
+      }
+    }
+
+    .fullwidth > figure {
+      max-width: 62rem;
+      margin: 1.6rem 0;
+    }
+
+    .fullwidth img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .margin-toggle {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+    }
+
+    .margin-toggle + label {
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 0.15em;
+    }
+
+    .margin-toggle:focus-visible + label {
+      outline: 2px solid currentColor;
+      outline-offset: 0.15em;
+    }
+
+    .sidenote-number,
+    .sidenote > sup {
+      font-size: 0.75em;
+      vertical-align: super;
+      line-height: 0;
+    }
+
+    .sidenote,
+    .marginnote {
+      display: none;
+      color: #555;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+
+    .heading-with-sidenote > .sidenote {
+      font-weight: normal;
+      font-style: normal;
+    }
+
+    .margin-toggle:checked + label + :is(.sidenote, .marginnote) {
+      display: block;
+      margin: 0.5rem 0;
+    }
+
+    /* Leave room for the reading column, note gap, and outer gutter. */
+    @media screen and (min-width: 60rem) {
+      :is(p, li, .heading-with-sidenote) > :is(.sidenote, .marginnote),
+      :is(p, li, .heading-with-sidenote) > .margin-toggle:checked + label + :is(.sidenote, .marginnote) {
+        --note-width: min(14rem, calc(90vw - var(--reading-width) - 3rem));
+        display: block;
+        float: right;
+        clear: right;
+        width: var(--note-width);
+        margin: 0 calc(-1.75rem - var(--note-width)) 0.5rem 0;
+        overflow-wrap: anywhere;
+      }
+
+      .margin-toggle,
+      .margin-toggle + label:not(.sidenote-number) {
+        display: none;
+      }
+
+      .margin-toggle + .sidenote-number {
+        cursor: auto;
+        text-decoration: none;
+      }
+    }
+
+    math[display="block"] {
+      margin-block: 0.55rem;
+    }
+
+    p:has(> math[display="block"]) {
+      overflow-x: auto;
+    }
+
+    @media screen and (min-width: 68rem) {
+      body > figure:has(> figcaption) {
+        display: grid;
+        grid-template-columns: minmax(0, var(--reading-width)) minmax(8rem, 14rem);
+        gap: 1.75rem;
+        max-width: 57.75rem;
+        align-items: start;
+      }
+
+      body > figure > figcaption {
+        margin-top: 0.2rem;
+      }
+    }
+
+    @media screen and (max-width: 48rem) {
+      body {
+        padding: 1.6rem 1.25rem 3rem;
+        font-size: 1rem;
+      }
+    }
+
+    .page-jump {
+      position: fixed;
+      right: max(0.75rem, env(safe-area-inset-right));
+      bottom: max(0.75rem, env(safe-area-inset-bottom));
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid #a8b7af;
+      border-radius: 0.65rem;
+      background: #fffff8;
+      box-shadow: 0 2px 8px #20393022;
+    }
+
+    .page-jump button {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 34px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: #294c3e;
+      cursor: pointer;
+    }
+
+    .page-jump-icon {
+      display: grid;
+      grid-auto-rows: 5px;
+      align-items: center;
+    }
+
+    .page-jump-icon span {
+      box-sizing: border-box;
+      width: 8px;
+      height: 8px;
+      border-top: 2px solid currentColor;
+      border-left: 2px solid currentColor;
+      transform: translateY(2px) rotate(45deg);
+    }
+
+    .page-jump-icon.is-down {
+      transform: rotate(180deg);
+    }
+
+    .page-jump button + button {
+      border-block-start: 1px solid #d8e0d8;
+    }
+
+    .page-jump button:disabled {
+      color: #687870;
+      opacity: 0.55;
+      cursor: default;
+    }
+
+    .page-jump button:enabled:hover {
+      background: #edf3ed;
+    }
+
+    .page-jump button:focus-visible {
+      outline: 2px solid #416858;
+      outline-offset: -3px;
+    }
+
+    @media print {
+      .page-jump {
+        display: none;
+      }
+
+      html {
+        background: #fff;
+      }
+
+      body {
+        max-width: none;
+        padding: 0;
+      }
+
+      body > :is(header, nav, p, ul, ol, dl, blockquote, pre, hr, figure, h1, h2, h3, h4, h5, h6) {
+        max-width: none;
+      }
+
+      .math-statement,
+      .math-proof {
+        max-width: none;
+      }
+
+      .margin-toggle,
+      .margin-toggle + label {
+        display: none;
+      }
+
+      .sidenote,
+      .marginnote {
+        display: block;
+      }
+
+      body > figure,
+      .fullwidth > figure {
+        break-inside: avoid;
+      }
+    }
+  </style>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const controls = document.createElement("nav");
+      controls.className = "page-jump";
+      controls.setAttribute("aria-label", "페이지 이동");
+
+      const page = document.scrollingElement;
+      const chapters = [...document.querySelectorAll('a[id^="xref-"]')]
+        .filter(anchor => /^xref-[0-9]+[a-z]*$/.test(anchor.id))
+        .map(anchor => {
+          const parent = anchor.closest("p") ?? anchor;
+          const heading = parent.previousElementSibling;
+          return { anchor, start: heading?.matches("h3") ? heading : anchor };
+        });
+      const neighbors = document.getElementById("page-chapter-neighbors")?.dataset;
+      const buttons = new Map();
+
+      function chapterTarget(direction) {
+        if (!chapters.length) return null;
+        let first = 0;
+        let last = chapters.length;
+        while (first < last) {
+          const middle = Math.floor((first + last) / 2);
+          if (chapters[middle].start.getBoundingClientRect().top <= 8) first = middle + 1;
+          else last = middle;
+        }
+        const current = first - 1;
+        const index = direction === "previous" ? current - 1 : current + 1;
+        const chapter = chapters[index];
+        return chapter ? "#" + chapter.anchor.id : neighbors?.[direction] ?? null;
+      }
+
+      for (const [action, label, down, count] of [
+        ["top", "맨 위로", false, 2],
+        ["previous", "이전 장", false, 1],
+        ["next", "다음 장", true, 1],
+        ["bottom", "맨 아래로", true, 2],
+      ]) {
+        const button = document.createElement("button");
+        button.type = "button";
+        const icon = document.createElement("span");
+        icon.className = down ? "page-jump-icon is-down" : "page-jump-icon";
+        icon.setAttribute("aria-hidden", "true");
+        for (let i = 0; i < count; i++) icon.append(document.createElement("span"));
+        button.append(icon);
+        button.title = label;
+        button.setAttribute("aria-label", label);
+        button.addEventListener("click", () => {
+          if (action === "previous" || action === "next") {
+            const target = chapterTarget(action);
+            if (target) window.location.assign(target);
+          } else {
+            window.scrollTo({ top: action === "bottom" ? page.scrollHeight : 0, behavior: "instant" });
+          }
+        });
+        buttons.set(action, button);
+        controls.append(button);
+      }
+
+      function updateChapterButtons() {
+        for (const direction of ["previous", "next"]) {
+          buttons.get(direction).disabled = !chapterTarget(direction);
+        }
+      }
+
+      document.body.append(controls);
+      updateChapterButtons();
+      window.addEventListener("scroll", updateChapterButtons, { passive: true });
+      window.addEventListener("resize", updateChapterButtons);
+    });
+  </script>
+<meta name="description" content="《더하기와 곱하기》 — CT 복원의 선형대수 부록. 주요 내용: 라돈 변환에서 행렬로, 작은 특잇값과 조기 종료, ART와 SART — 광선으로부터 영상을 고친다, CGLS와 LSQR — 같은 횟수로 잔차를 얼마나 줄일까, 절단 SVD와 티호노프 — 버릴 방향과 약하게 쓸 방향.">
+<link rel="canonical" href="https://yunskim.github.io/notes/ct-reconstruction.html">
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">CT 복원의 선형대수 부록</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#라돈-변환에서-행렬로" id="toc-라돈-변환에서-행렬로">1.
+라돈 변환에서 행렬로</a></li>
+<li><a href="#작은-특잇값과-조기-종료"
+id="toc-작은-특잇값과-조기-종료">2. 작은 특잇값과 조기 종료</a></li>
+<li><a href="#art와-sart-광선으로부터-영상을-고친다"
+id="toc-art와-sart-광선으로부터-영상을-고친다">3. ART와 SART —
+광선으로부터 영상을 고친다</a></li>
+<li><a href="#cgls와-lsqr-같은-횟수로-잔차를-얼마나-줄일까"
+id="toc-cgls와-lsqr-같은-횟수로-잔차를-얼마나-줄일까">4. CGLS와 LSQR —
+같은 횟수로 잔차를 얼마나 줄일까</a></li>
+<li><a href="#절단-svd와-티호노프-버릴-방향과-약하게-쓸-방향"
+id="toc-절단-svd와-티호노프-버릴-방향과-약하게-쓸-방향">5. 절단 SVD와
+티호노프 — 버릴 방향과 약하게 쓸 방향</a></li>
+<li><a href="#광자계수-ct-실측-예-두-에너지로-판의-두께를-구한다"
+id="toc-광자계수-ct-실측-예-두-에너지로-판의-두께를-구한다">6. 광자계수
+CT 실측 예 — 두 에너지로 판의 두께를 구한다</a>
+<ul>
+<li><a href="#계수값에서-두-재료의-두께로"
+id="toc-계수값에서-두-재료의-두께로">6.1 계수값에서 두 재료의
+두께로</a></li>
+<li><a href="#교정에-쓴-판과-검증할-판을-나눈다"
+id="toc-교정에-쓴-판과-검증할-판을-나눈다">6.2 교정에 쓴 판과 검증할
+판을 나눈다</a></li>
+<li><a href="#호두에서는-각도를-더한다"
+id="toc-호두에서는-각도를-더한다">6.3 호두에서는 각도를 더한다</a></li>
+</ul></li>
+<li><a href="#네트워크-토모그래피-두-경로로-갈라진-승객"
+id="toc-네트워크-토모그래피-두-경로로-갈라진-승객">7. 네트워크
+토모그래피 — 두 경로로 갈라진 승객</a>
+<ul>
+<li><a href="#역-집계와-구간-집계가-보는-것"
+id="toc-역-집계와-구간-집계가-보는-것">7.1 역 집계와 구간 집계가 보는
+것</a></li>
+<li><a href="#관측비용과-측정-오차" id="toc-관측비용과-측정-오차">7.2
+관측비용과 측정 오차</a></li>
+</ul></li>
+<li><a href="#전압을-재서-전류원이-있는-곳을-찾는다"
+id="toc-전압을-재서-전류원이-있는-곳을-찾는다">8. 전압을 재서 전류원이
+있는 곳을 찾는다</a></li>
+<li><a href="#식은-온도에서-처음의-온도-분포를-되찾는다"
+id="toc-식은-온도에서-처음의-온도-분포를-되찾는다">9. 식은 온도에서
+처음의 온도 분포를 되찾는다</a></li>
+</ul>
+</nav>
+<p><a href="../index.html">전체 목차</a> · <a
+href="../index.html#노트">노트 목록</a></p>
+<span id="ct-복원의-선형대수-부록"></span>
+<p><a
+href="../volumes/05.html#109a%EC%9E%A5-%EB%9D%BC%EB%8F%88-%EB%B3%80%ED%99%98%EA%B3%BC-ct-%EB%B3%B5%EC%9B%90">109A장
+라돈 변환과 CT 복원</a>에서 이어진다. 같은 관측
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>를
+앞에 두고 먼저 묻는 것은 두 가지다. 어떤 픽셀 변화가 실제로 검출기에
+나타나는가? 그 변화를 되찾으려면 순투영과 역투영을 몇 번 해야
+하는가?</p>
+<h2 id="라돈-변환에서-행렬로">1. 라돈 변환에서 행렬로</h2>
+<p><strong>왜 역투영은 전치인가?</strong> 한 X선은 각 칸의 감쇠계수에
+통과 길이를 곱해 더한다. 전치
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mi mathvariant="sans-serif">𝖳</mi></msup><annotation encoding="application/x-tex">A^{\mathsf T}</annotation></semantics></math>는
+검출기 값 하나를 같은 길이 가중치로 그 X선이 지나간 칸에 나눠 보낸다.
+연속 모형에서는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>s</mi><msub><mi>n</mi><mi>θ</mi></msub><mo>+</mo><mi>t</mi><msubsup><mi>n</mi><mi>θ</mi><mo>⟂</mo></msubsup></mrow><annotation encoding="application/x-tex">x=sn_\theta+tn_\theta^\perp</annotation></semantics></math>로
+변수변환하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><mi>R</mi><mi>f</mi><mo>,</mo><mi>g</mi><mo stretchy="false" form="postfix">⟩</mo><mo>=</mo><mo stretchy="false" form="prefix">⟨</mo><mi>f</mi><mo>,</mo><msup><mi>R</mi><mo>*</mo></msup><mi>g</mi><mo stretchy="false" form="postfix">⟩</mo></mrow><annotation encoding="application/x-tex">\langle Rf,g\rangle=\langle f,R^\ast g\rangle</annotation></semantics></math>이고,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>R</mi><mo>*</mo></msup><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>π</mi></msubsup><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>θ</mi><mo>,</mo><mi>x</mi><mo>⋅</mo><msub><mi>n</mi><mi>θ</mi></msub><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>θ</mi></mrow><annotation encoding="application/x-tex">R^\ast g(x)=\int_0^\pi g(\theta,x\cdot n_\theta)\,d\theta</annotation></semantics></math>다.
+수반은 측정 공간에서 영상 공간으로 정보를 되돌리는 연산이다. 한 측정값을
+선 전체에 펼치므로, 그대로 되돌린
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>R</mi><mo>*</mo></msup><mi>R</mi><mi>f</mi></mrow><annotation encoding="application/x-tex">R^\ast Rf</annotation></semantics></math>에서는
+한 점의 신호가 주변으로 퍼진다.</p>
+<p><strong>왜 여과가 필요한가?</strong> 모든 각도의 이상적인 평행빔
+자료에서는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>R</mi><mo>*</mo></msup><mi>R</mi></mrow><annotation encoding="application/x-tex">R^\ast R</annotation></semantics></math>이
+0이 아닌 주파수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ξ</mi><annotation encoding="application/x-tex">\xi</annotation></semantics></math>에
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mo stretchy="false" form="prefix">|</mo><mi>ξ</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">1/|\xi|</annotation></semantics></math>를
+곱하는 효과를 낸다. 역변환을 극좌표로 쓸 때 필요한 면적 요소가 단순
+역투영에 빠져 있기 때문이다. 각 투영에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>σ</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">|\sigma|</annotation></semantics></math>를
+곱하는 램프 여과는 그 요소를 복구한다. 유한 검출기와 각도에서는 보간과
+이산화 오차가 남고, 고주파 측정 잡음도 함께 강조된다. 램프를 고주파에서
+완만하게 줄이면 잡음은 덜 커지고 가는 구조도 흐려진다. 촬영하지 않은
+각도의 정보는 여과만으로 채울 수 없다.</p>
+<p><strong>같은 단면으로 계산비용을 비교한다.</strong> 24×24 격자에 큰
+원 하나와 밝고 어두운 작은 원을 놓는다. 각도 60개, 각도마다 검출기 칸
+37개를 쓴다. 합성 순투영은 픽셀 중심을 검출기에 사영해 양옆 두 칸에 선형
+가중치로 나눈다. 비용을 줄인 모형이며, 109A.2의 정확한 픽셀 통과 길이와
+차이가 있다. 세 풀이가 같은 행렬과 그 전치를 사용하므로 관측의 차이를
+제거하고 알고리즘을 비교할 수 있다.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>단계</th>
+<th>목적과 이유</th>
+<th>비용과 한계</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>취득과 로그 변환</td>
+<td>투과 강도를 감쇠계수의 선적분으로 바꿔 선형 관측을 만든다.</td>
+<td>촬영이 길어지거나 선량이 커질 수 있다. 입사 강도 보정이 필요하고,
+투과 광자가 적으면 로그 변환 후 오차가 커진다. 합성 실습은 로그 변환
+이후의 자료에서 시작한다.</td>
+</tr>
+<tr>
+<td>순투영과 단순 역투영</td>
+<td>순투영
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">Ax</annotation></semantics></math>는
+영상이 만들 관측을 예측한다. 역투영
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>y</mi></mrow><annotation encoding="application/x-tex">A^{\mathsf T}y</annotation></semantics></math>는
+어느 칸들이 관측과 연결되는지 보여 준다.</td>
+<td>각각 행렬을 한 번 적용한다. 역투영 한 번은 빠르지만 흐림과 크기
+편향이 남는다.</td>
+</tr>
+<tr>
+<td>여과 역투영</td>
+<td>먼저 각 투영을 램프로 여과한 뒤 한 번 역투영한다. 완전한 각도 범위의
+평행빔에서 직접 복원하는 근사다.</td>
+<td>길이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi></mrow></msub><annotation encoding="application/x-tex">D_\mathrm{pad}</annotation></semantics></math>로
+늘린 투영의 FFT를 각도마다 한 번씩 왕복하고 역투영을 한 번 한다. 좁은
+각도 범위와 고주파 잡음에 취약하다.</td>
+</tr>
+<tr>
+<td>란트베버 반복</td>
+<td>순투영으로 예측한 값과 관측값의 차이를 전치로 되돌려 영상을
+갱신한다. 촬영 기하가 달라지면 그에 맞는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>를
+쓴다.</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>번
+갱신하면 순투영과 역투영이 각각
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>번
+필요하다. 많이 반복하면 관측 잔차는 작아질 수 있지만 약한 방향의 잡음도
+영상에 들어온다.</td>
+</tr>
+</tbody>
+</table>
+<p>각도 수를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>,
+영상의 한 변 픽셀 수를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>,
+검출기 칸 수를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>라
+하면, 두 검출기 칸만 쓰는 이 모형의 행렬 적용은 희소하게 구현할 때
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>M</mi><msup><mi>N</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(MN^2)</annotation></semantics></math>다.
+Python 실습은 가중치를 직접 확인할 수 있는 밀집 행렬을 써서 저장량과
+적용 비용이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>M</mi><mi>D</mi><msup><mi>N</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(MDN^2)</annotation></semantics></math>다.
+Python은 여과에 FFT를 써서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>M</mi><msub><mi>D</mi><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi></mrow></msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><msub><mi>D</mi><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(MD_\mathrm{pad}\log D_\mathrm{pad})</annotation></semantics></math>가
+든다. 큰 영상에서는 행렬을 희소하게 저장하거나 가중치를 필요할 때
+계산하는 편이 낫다.</p>
+<p><strong>잔차가 작아도 영상 오차는 클 수 있다.</strong> 180°와 120°
+범위에서 각각 60개 각도를 균등하게 쓰고, 같은 사인 교란을 더하기 전후를
+비교한다. 교란 진폭 1은 로그 변환 이후 투영에 넣는 모의 오차이며 실제
+광자 잡음 모형을 뜻하지 않는다. 각 셀은 상대 영상 오차
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>x</mi><mo>−</mo><msub><mi>x</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi></mrow></msub><mo stretchy="false" form="postfix">∥</mo><mi>/</mi><mo stretchy="false" form="postfix">∥</mo><msub><mi>x</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi></mrow></msub><mo stretchy="false" form="postfix">∥</mo></mrow><annotation encoding="application/x-tex">\|x-x_\mathrm{ref}\|/\|x_\mathrm{ref}\|</annotation></semantics></math>와
+상대 관측 잔차
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>A</mi><mi>x</mi><mo>−</mo><mi>y</mi><mo stretchy="false" form="postfix">∥</mo><mi>/</mi><mo stretchy="false" form="postfix">∥</mo><mi>y</mi><mo stretchy="false" form="postfix">∥</mo></mrow><annotation encoding="application/x-tex">\|Ax-y\|/\|y\|</annotation></semantics></math>
+순서다.</p>
+<table>
+<thead>
+<tr>
+<th>각도 범위와 교란</th>
+<th style="text-align: right;">여과 역투영</th>
+<th style="text-align: right;">반복 20번</th>
+<th style="text-align: right;">반복 120번</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>180°, 없음</td>
+<td style="text-align: right;">0.1602 / 0.0423</td>
+<td style="text-align: right;">0.1914 / 0.0349</td>
+<td style="text-align: right;">0.1042 / 0.0070</td>
+</tr>
+<tr>
+<td>180°, 진폭 1</td>
+<td style="text-align: right;">0.2137 / 0.0681</td>
+<td style="text-align: right;">0.2067 / 0.0688</td>
+<td style="text-align: right;">0.2928 / 0.0446</td>
+</tr>
+<tr>
+<td>120°, 없음</td>
+<td style="text-align: right;">0.4874 / 0.3337</td>
+<td style="text-align: right;">0.2872 / 0.0406</td>
+<td style="text-align: right;">0.2187 / 0.0085</td>
+</tr>
+<tr>
+<td>120°, 진폭 1</td>
+<td style="text-align: right;">0.4985 / 0.3381</td>
+<td style="text-align: right;">0.2990 / 0.0710</td>
+<td style="text-align: right;">0.3346 / 0.0473</td>
+</tr>
+</tbody>
+</table>
+<p>120°에 교란을 더한 경우, 20번에서 120번으로 늘리면 관측 잔차가
+0.0710에서 0.0473으로 줄고 영상 오차는 0.2990에서 0.3346으로 커진다.
+촬영하지 않은 방향의 주파수 정보가 약할수록 자료를 잘 맞추는 영상이 여러
+개 남을 수 있다. 실측에서는 참 영상으로 오차를 재기 어려워, 검증
+투영이나 잡음 크기 같은 별도의 기준으로 반복을 멈출 시점을 정한다.</p>
+<figure>
+<img src="../assets/ct-reconstruction.png"
+alt="같은 단면의 기준 영상, 단순 역투영, 여과 역투영, 반복복원 비교" />
+<figcaption aria-hidden="true">같은 단면의 기준 영상, 단순 역투영, 여과
+역투영, 반복복원 비교</figcaption>
+</figure>
+<p>위는 180° 무교란, 아래는 120° 교란 자료다. 단순 역투영만 최대 밝기를
+맞춰 표시했으며 나머지 열에는 같은 밝기 척도를 적용했다. 호두 실측에
+나오는 부채꼴 자료는 다음 절에서 그 촬영 기하의 희소 행렬로 다룬다.
+<span>Python 실습</span></p>
+<h2 id="작은-특잇값과-조기-종료">2. 작은 특잇값과 조기 종료</h2>
+<p><strong>각도가 비슷하면 어떤 변화가 희미해질까?</strong> 109A.1의 네
+칸을 위에서부터 행 순서로 펼친다. 한 변을 1로 두고 가로·세로 네 관측에,
+왼쪽에서 오른쪽으로 올라가는 기울기 0.1의 X선을 하나 더한다. 이 선은
+왼쪽 경계에서 0.02만큼 지난 뒤 두 행을 가르는 경계를 넘어간다. 추가 행은
+칸 안의 통과 길이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mn>1.01</mn></msqrt><mo stretchy="false" form="prefix">(</mo><mn>0.98</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>0.02</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\sqrt{1.01}(0.98,1,0.02,0)</annotation></semantics></math>이다.
+네 칸이 모두 식별되지만 가장 작은 특잇값은 약 0.01525다. 그 오른쪽
+특이벡터는 부호 선택에 따라 약
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>0.504</mn><mo>,</mo><mn>0.496</mn><mo>,</mo><mn>0.501</mn><mo>,</mo><mi>−</mi><mn>0.499</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-0.504,0.496,0.501,-0.499)</annotation></semantics></math>이므로
+여전히 바둑판 방향이다. 이 방향으로 영상의 크기를 1만큼 바꾸어도 투영은
+노름 0.01525만큼만 달라진다. 두 후보 투영에 각각 노름 0.01 이하의 측정
+오차를 허용하면 가능한 관측값이 겹친다.</p>
+<p><strong>반복을 일찍 멈추면.</strong> 영벡터에서 시작한 란트베버
+반복에서 특잇값
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>σ</mi><annotation encoding="application/x-tex">\sigma</annotation></semantics></math>
+방향의 복원 계수는 완전히 수렴한 계수의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>τ</mi><msup><mi>σ</mi><mn>2</mn></msup><msup><mo stretchy="false" form="postfix">)</mo><mi>k</mi></msup></mrow><annotation encoding="application/x-tex">1-(1-\tau\sigma^2)^k</annotation></semantics></math>배다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo>=</mo><mn>0.1</mn></mrow><annotation encoding="application/x-tex">\tau=0.1</annotation></semantics></math>로
+100번 갱신하면 가장 큰 특잇값 방향은 거의 전부 복원되지만 가장 약한
+방향은 약 0.23%만 반영된다. 약한 방향과 짝인 왼쪽 특이벡터에 크기 0.01의
+오차를 넣으면, 수렴한 해에서는 영상 오차가 약 0.656까지 커진다. 조기
+종료는 그 증폭을 줄이는 동시에 실제 영상의 약한 성분도 늦게 받아들인다.
+이 작은 관측 행렬에서 먼저 확인한다. <span>Python 실습</span></p>
+<h2 id="art와-sart-광선으로부터-영상을-고친다">3. ART와 SART —
+광선으로부터 영상을 고친다</h2>
+<p><strong>ART.</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>번째
+행을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>a</mi><mi>i</mi><mi mathvariant="sans-serif">𝖳</mi></msubsup><annotation encoding="application/x-tex">a_i^\mathsf T</annotation></semantics></math>로
+쓰자. 관측 하나
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>a</mi><mi>i</mi><mi mathvariant="sans-serif">𝖳</mi></msubsup><mi>x</mi><mo>=</mo><msub><mi>y</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">a_i^\mathsf T x=y_i</annotation></semantics></math>를
+만족시키는 영상은 초평면을 이룬다. 현재 영상에서 그 초평면으로 가장 짧게
+움직이는 방향은 법선
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>i</mi></msub><annotation encoding="application/x-tex">a_i</annotation></semantics></math>다.
+따라서 길이가 0이 아닌 행에 대해 한 번의 갱신은</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>←</mo><mi>x</mi><mo>+</mo><mi>ω</mi><mfrac><mrow><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><msubsup><mi>a</mi><mi>i</mi><mi mathvariant="sans-serif">𝖳</mi></msubsup><mi>x</mi></mrow><mrow><msubsup><mi>a</mi><mi>i</mi><mi mathvariant="sans-serif">𝖳</mi></msubsup><msub><mi>a</mi><mi>i</mi></msub></mrow></mfrac><mspace width="0.167em"></mspace><msub><mi>a</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">x\leftarrow x+\omega\frac{y_i-a_i^\mathsf T x}{a_i^\mathsf T a_i}\,a_i</annotation></semantics></math></p>
+<p>다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\omega=1</annotation></semantics></math>이면
+그 관측을 정확히 맞추며,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ω</mi><annotation encoding="application/x-tex">\omega</annotation></semantics></math>를
+작게 두면 한 번의 수정이 완만해진다. 광선이 지나는 픽셀만 바뀐다. 실제
+자료에는 서로 모순되는 관측도 있어 다음 광선에 대한 수정이 이전 잔차를
+다시 키울 수 있다. 한 번의 전체 순회 비용은 희소 구현에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">z</mi></mrow><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(\mathrm{nnz}(A))</annotation></semantics></math>이고,
+순서와 완화 계수에 따라 같은 순회 수에서 결과가 달라진다.</p>
+<p>네 칸을 행 순서로 놓고 참 영상을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2,1,1,2)</annotation></semantics></math>라
+하자. 영벡터에서 시작해 윗줄 관측
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><msub><mi>x</mi><mn>2</mn></msub><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">x_1+x_2=3</annotation></semantics></math>을
+먼저 맞추면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1.5</mn><mo>,</mo><mn>1.5</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1.5,1.5,0,0)</annotation></semantics></math>이다.
+다음에 왼쪽 위에서 오른쪽 아래로 가는 대각선 관측
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mn>2</mn></msqrt><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><msub><mi>x</mi><mn>4</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>4</mn><msqrt><mn>2</mn></msqrt></mrow><annotation encoding="application/x-tex">\sqrt2(x_1+x_4)=4\sqrt2</annotation></semantics></math>를
+맞추면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2.75</mn><mo>,</mo><mn>1.5</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>1.25</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2.75,1.5,0,1.25)</annotation></semantics></math>가
+된다. 대각선 관측은 정확히 맞고, 먼저 맞춘 윗줄 합은 4.25로 바뀐다. 이
+작은 계산에서 순차 사영이 왜 여러 번 필요한지 볼 수 있다.</p>
+<p><strong>SART.</strong> 보통 한 촬영 각도의 광선들을 블록
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>로
+묶고, 같은 현재 영상에서 계산한 잔차를 한꺼번에 되돌린다. 블록 행렬을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>B</mi></msub><annotation encoding="application/x-tex">A_B</annotation></semantics></math>라
+놓고, 광선별 가중치 합의 역수를 대각행렬
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mi>r</mi></msub><annotation encoding="application/x-tex">D_r</annotation></semantics></math>,
+픽셀별 가중치 합의 역수를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mi>c</mi></msub><annotation encoding="application/x-tex">D_c</annotation></semantics></math>에
+두면</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>←</mo><mi>x</mi><mo>+</mo><mi>ω</mi><msub><mi>D</mi><mi>c</mi></msub><msubsup><mi>A</mi><mi>B</mi><mi mathvariant="sans-serif">𝖳</mi></msubsup><msub><mi>D</mi><mi>r</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>y</mi><mi>B</mi></msub><mo>−</mo><msub><mi>A</mi><mi>B</mi></msub><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">x\leftarrow x+\omega D_c A_B^\mathsf T D_r(y_B-A_Bx)</annotation></semantics></math></p>
+<p>다. 가중치 합이 0인 항은 갱신에서 제외한다. 행 정규화는 광선의 길이
+차이를, 열 정규화는 픽셀마다 받는 관측량 차이를 반영한다. 한 각도의
+계산을 묶기 쉽지만 각도 순서와 반복 횟수는 여전히 영향을 준다. 전체
+각도를 한 번 훑는 비용은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">z</mi></mrow><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(\mathrm{nnz}(A))</annotation></semantics></math>
+규모다.</p>
+<h2 id="cgls와-lsqr-같은-횟수로-잔차를-얼마나-줄일까">4. CGLS와 LSQR —
+같은 횟수로 잔차를 얼마나 줄일까</h2>
+<p>란트베버는 현재의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>r</mi></mrow><annotation encoding="application/x-tex">A^\mathsf T r</annotation></semantics></math>
+방향으로 간다. CGLS는 이전 방향을 함께 써서, 지금까지 만든 부분공간에서
+잔차 노름을 최소화한다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x_0=0</annotation></semantics></math>이면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>번째
+부분공간은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>y</mi></mrow><annotation encoding="application/x-tex">A^\mathsf Ty</annotation></semantics></math>에
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>A</mi></mrow><annotation encoding="application/x-tex">A^\mathsf T A</annotation></semantics></math>를
+반복 적용해서 얻는 크릴로프 부분공간이다. 행렬
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>A</mi></mrow><annotation encoding="application/x-tex">A^\mathsf T A</annotation></semantics></math>를
+직접 만들 필요 없이 다음과 같이 계산한다.</p>
+<ol type="1">
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mi>y</mi><mo>−</mo><mi>A</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">r=y-Ax</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>=</mo><msup><mi>A</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>r</mi></mrow><annotation encoding="application/x-tex">g=A^\mathsf T r</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mi>g</mi></mrow><annotation encoding="application/x-tex">p=g</annotation></semantics></math>에서
+시작한다.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mi>A</mi><mi>p</mi></mrow><annotation encoding="application/x-tex">q=Ap</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>g</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>g</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>q</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>q</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\alpha=(g^\mathsf Tg)/(q^\mathsf Tq)</annotation></semantics></math>를
+계산해서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>←</mo><mi>x</mi><mo>+</mo><mi>α</mi><mi>p</mi></mrow><annotation encoding="application/x-tex">x\leftarrow x+\alpha p</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>←</mo><mi>r</mi><mo>−</mo><mi>α</mi><mi>q</mi></mrow><annotation encoding="application/x-tex">r\leftarrow r-\alpha q</annotation></semantics></math>로
+갱신한다.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">w</mi></mrow></msub><mo>=</mo><msup><mi>A</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>r</mi></mrow><annotation encoding="application/x-tex">g_\mathrm{new}=A^\mathsf T r</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msubsup><mi>g</mi><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">w</mi></mrow><mi mathvariant="sans-serif">𝖳</mi></msubsup><msub><mi>g</mi><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">w</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>g</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>g</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\beta=(g_\mathrm{new}^\mathsf T g_\mathrm{new})/(g^\mathsf Tg)</annotation></semantics></math>를
+구하고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>←</mo><msub><mi>g</mi><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">w</mi></mrow></msub><mo>+</mo><mi>β</mi><mi>p</mi></mrow><annotation encoding="application/x-tex">p\leftarrow g_\mathrm{new}+\beta p</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>←</mo><msub><mi>g</mi><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">w</mi></mrow></msub></mrow><annotation encoding="application/x-tex">g\leftarrow g_\mathrm{new}</annotation></semantics></math>로
+둔다. 잔차의 기울기가 0이면 멈춘다.</li>
+</ol>
+<p>초기화에 역투영 한 번이 들고, 이후 한 반복에 순투영·역투영 한 번씩과
+벡터 내적이 든다. LSQR은 같은 최소제곱 문제를 골럽–카한 이중대각화로
+풀며, 정확한 산술에서는 같은 시작점에서 CGLS와 같은 반복해를 낸다. 유한
+정밀도에서 두 계산의 동작은 달라질 수 있다.</p>
+<p>위의 24×24 영상과 같은 초기값·관측을 쓰고, 순투영과 역투영을 각 20번
+수행한 값을 비교했다. CGLS에서 마지막 역투영은 다음 방향을 준비하는
+계산이므로 20번째 영상에는 영향을 주지 않는다. 각 셀은 상대 영상 오차와
+상대 관측 잔차 순이다.</p>
+<table>
+<thead>
+<tr>
+<th>60개 각도의 범위와 교란</th>
+<th style="text-align: right;">란트베버 20번</th>
+<th style="text-align: right;">CGLS 20번</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>180°, 없음</td>
+<td style="text-align: right;">0.1914 / 0.0349</td>
+<td style="text-align: right;">0.0743 / 0.0016</td>
+</tr>
+<tr>
+<td>180°, 진폭 1</td>
+<td style="text-align: right;">0.2067 / 0.0688</td>
+<td style="text-align: right;">0.4400 / 0.0402</td>
+</tr>
+<tr>
+<td>120°, 없음</td>
+<td style="text-align: right;">0.2872 / 0.0406</td>
+<td style="text-align: right;">0.1839 / 0.0041</td>
+</tr>
+<tr>
+<td>120°, 진폭 1</td>
+<td style="text-align: right;">0.2990 / 0.0710</td>
+<td style="text-align: right;">0.4738 / 0.0433</td>
+</tr>
+</tbody>
+</table>
+<p>교란이 없을 때는 같은 예산에서 CGLS의 영상 오차가 더 작았다. 진폭
+1에서는 CGLS가 관측을 더 잘 맞추면서 영상 오차를 키웠다. 빠른 수렴도
+반복 중단이나 명시적 정규화가 필요한 이유다. 실제 영상에서는 참 영상과
+비교할 수 없으므로 잡음 크기, 남겨 둔 투영, 또는 복원 목적을 반영하는
+검증 자료를 쓴다.</p>
+<h2 id="절단-svd와-티호노프-버릴-방향과-약하게-쓸-방향">5. 절단 SVD와
+티호노프 — 버릴 방향과 약하게 쓸 방향</h2>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mi>U</mi><mi mathvariant="normal">Σ</mi><msup><mi>V</mi><mi mathvariant="sans-serif">𝖳</mi></msup></mrow><annotation encoding="application/x-tex">A=U\Sigma V^\mathsf T</annotation></semantics></math>에서
+관측 방향
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>u</mi><mi>i</mi></msub><annotation encoding="application/x-tex">u_i</annotation></semantics></math>의
+계수를 영상 방향
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>v</mi><mi>i</mi></msub><annotation encoding="application/x-tex">v_i</annotation></semantics></math>로
+옮기려면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mi>i</mi></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\sigma_i&gt;0</annotation></semantics></math>에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>u</mi><mi>i</mi><mi mathvariant="sans-serif">𝖳</mi></msubsup><mi>y</mi></mrow><annotation encoding="application/x-tex">u_i^\mathsf T y</annotation></semantics></math>를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>σ</mi><mi>i</mi></msub><annotation encoding="application/x-tex">\sigma_i</annotation></semantics></math>로
+나눈다. 작은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>σ</mi><mi>i</mi></msub><annotation encoding="application/x-tex">\sigma_i</annotation></semantics></math>는
+약한 신호와 측정 오차를 함께 키운다. <strong>절단 SVD</strong>는 문턱
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math>보다
+큰 특잇값만 써서</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>ε</mi></msub><mo>=</mo><munder><mo>∑</mo><mrow><msub><mi>σ</mi><mi>i</mi></msub><mo>&gt;</mo><mi>ε</mi></mrow></munder><mfrac><mrow><msubsup><mi>u</mi><mi>i</mi><mi mathvariant="sans-serif">𝖳</mi></msubsup><mi>y</mi></mrow><msub><mi>σ</mi><mi>i</mi></msub></mfrac><mspace width="0.167em"></mspace><msub><mi>v</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">x_\varepsilon=\sum_{\sigma_i&gt;\varepsilon}\frac{u_i^\mathsf T y}{\sigma_i}\,v_i</annotation></semantics></math></p>
+<p>를 구한다. 네 칸 예에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>=</mo><mn>0.02</mn></mrow><annotation encoding="application/x-tex">\varepsilon=0.02</annotation></semantics></math>면
+작은 특잇값 0.01525의 방향을 통째로 버린다. 그 방향의 모의 오차도
+사라지지만, 영상에 실제로 들어 있던 바둑판 성분도 복원에서 빠진다. 작은
+모형에서는 무엇을 버렸는지 직접 볼 수 있다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>행
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>열의
+밀집 행렬 전체를 분해하는 비용은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mi>n</mi><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo>,</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(mn\min(m,n))</annotation></semantics></math>
+규모라 큰 CT에서 그대로 적용하기 어렵다.</p>
+<p><strong>티호노프 정규화</strong>는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>A</mi><mi>x</mi><mo>−</mo><mi>y</mi><msubsup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn><mn>2</mn></msubsup><mo>+</mo><mi>λ</mi><mo stretchy="false" form="postfix">∥</mo><mi>L</mi><mi>x</mi><msubsup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">\|Ax-y\|_2^2+\lambda\|Lx\|_2^2</annotation></semantics></math>를
+최소화한다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mi>I</mi></mrow><annotation encoding="application/x-tex">L=I</annotation></semantics></math>이면
+작은 특잇값 방향을 정도에 따라 약화하고,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>이
+이웃 픽셀 차분이면 급한 영상 변화를 억제한다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mi>I</mi></mrow><annotation encoding="application/x-tex">L=I</annotation></semantics></math>일
+때 각 방향의 계수는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msubsup><mi>u</mi><mi>i</mi><mi mathvariant="sans-serif">𝖳</mi></msubsup><mi>y</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>σ</mi><mi>i</mi></msub><mi>/</mi><mo stretchy="false" form="prefix">(</mo><msubsup><mi>σ</mi><mi>i</mi><mn>2</mn></msubsup><mo>+</mo><mi>λ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(u_i^\mathsf T y)\sigma_i/(\sigma_i^2+\lambda)</annotation></semantics></math>다.
+네 칸의 약한 방향에 크기 0.01의 모의 오차만 놓고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>0.001</mn></mrow><annotation encoding="application/x-tex">\lambda=0.001</annotation></semantics></math>을
+쓰면, 그 방향의 영상 오차는 약 0.124다. 원래 최소제곱의 약 0.656과 절단
+SVD의 0 사이에 있다.</p>
+<p>큰 문제에서는 아래처럼 행을 붙인 최소제곱으로 써서 CGLS나 LSQR에 넘길
+수 있다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mi mathvariant="normal">min</mi><mi>x</mi></munder><msubsup><mrow><mo stretchy="true" form="prefix">∥</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>A</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><msqrt><mi>λ</mi></msqrt><mi>L</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>x</mi><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>y</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">∥</mo></mrow><mn>2</mn><mn>2</mn></msubsup><mi>.</mi></mrow><annotation encoding="application/x-tex">\min_x\left\|\begin{pmatrix}A\\ \sqrt{\lambda}L\end{pmatrix}x-\begin{pmatrix}y\\0\end{pmatrix}\right\|_2^2.</annotation></semantics></math></p>
+<p>한 반복에
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>,</mo><msup><mi>A</mi><mi mathvariant="sans-serif">𝖳</mi></msup></mrow><annotation encoding="application/x-tex">A,A^\mathsf T</annotation></semantics></math>와
+함께
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>,</mo><msup><mi>L</mi><mi mathvariant="sans-serif">𝖳</mi></msup></mrow><annotation encoding="application/x-tex">L,L^\mathsf T</annotation></semantics></math>도
+적용한다. 이웃 차분은 픽셀 수에 비례하는 추가 계산을 요구한다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>가
+너무 크면 실제 경계도 흐려지고, 너무 작으면 잡음에 민감해진다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>와
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>의
+핵이 겹치면 그 방향은 두 항 모두에서 비용이 0이므로 해의 유일성도 다시
+확인해야 한다.</p>
+<h2 id="광자계수-ct-실측-예-두-에너지로-판의-두께를-구한다">6. 광자계수
+CT 실측 예 — 두 에너지로 판의 두께를 구한다</h2>
+<p>호두의 위치를 복원하기 전에, 한 방향으로 찍은 두 장의 판에서 각
+재료의 두께를 얼마나 정확히 구할 수 있는지 살핀다. 호두 광자계수 CT의
+교정 팬텀은 PMMA(아크릴)와 알루미늄 판의 두께 조합 56개를 실측했다.
+폴더명에 두께(mm)가 있어 검증 기준으로 쓸 수 있다. 각 조합에는
+고에너지와 전체 채널의 투영이 있고, 연구진은 조합마다 600프레임을
+평균했다. 교정 팬텀 ZIP은 약 9.2 GB다. 첫 실습에는 호두 전체 투영을 받을
+필요가 없다.
+<input type="checkbox" id="sn-notes-ct-reconstruction-ref-1" class="margin-toggle"><label for="sn-notes-ct-reconstruction-ref-1" class="sidenote-number" aria-label="출처 1 열기">1</label><span
+class="sidenote"><sup>1</sup> <a
+href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12714755/">데이터
+설명</a> · <a href="https://zenodo.org/records/15738313">원자료와
+교정표</a></span></p>
+<h3 id="계수값에서-두-재료의-두께로">6.1 계수값에서 두 재료의
+두께로</h3>
+<ol type="1">
+<li><strong>채널을 나눈다.</strong> 파일의 <code>proj_high.raw</code>는
+30 keV 이상, <code>proj_total.raw</code>는 15 keV 이상 계수다. 같은
+검출기 위치에서 <code>Total - High</code>로 15–30 keV 구간을 만든다.
+정수 언더플로를 피하도록 먼저 부호 있는 수로 변환한다. 공기 기준도 같은
+채널 정의를 사용하고, 별도 저에너지 기준 영상이 있으면 연구진의 교정
+절차에 맞춰 사용한다. 전체와 고에너지 계수를 독립 관측처럼 다루면 채널이
+공유하는 광자를 두 번 셈하게 된다.
+<input type="checkbox" id="sn-notes-ct-reconstruction-ref-2" class="margin-toggle"><label for="sn-notes-ct-reconstruction-ref-2" class="sidenote-number" aria-label="출처 2 열기">2</label><span
+class="sidenote"><sup>2</sup> <a
+href="https://github.com/zezisme/WalnutPCCTReconCodes">연구진의 처리
+코드</a></span></li>
+<li><strong>공기 기준으로 정규화하고 로그를 취한다.</strong> 촬영 및
+보정 조건이 맞는 공기 기준을 사용하고, 판에 완전히 가려지는 동일한
+검출기 영역에서 채널별 평균 계수를 얻는다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mi>e</mi></msub><mo>=</mo><mi>−</mi><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>I</mi><mi>e</mi></msub><mi>/</mi><msub><mi>I</mi><mrow><mn>0</mn><mo>,</mo><mi>e</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">b_e=-\log(I_e/I_{0,e})</annotation></semantics></math>로
+로그 감쇠를 만든다. 이 단계가 입사 강도의 크기를 걷어 내고, 좁은 에너지
+대역에서 두께에 거의 비례하는 양을 준다. 계수나 기준값이 0 이하인 표본은
+따로 기록한다. 이 실습에서 영역을 평균하면 픽셀 잡음이 줄지만, 픽셀별
+역산의 오차를 직접 평가할 수는 없다.</li>
+<li><strong>교정 조합에서 행렬을 맞춘다.</strong> 두께 벡터
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">M</mi><mi mathvariant="normal">M</mi><mi mathvariant="normal">A</mi></mrow></msub><mo>,</mo><msub><mi>t</mi><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">l</mi></mrow></msub><msup><mo stretchy="false" form="postfix">)</mo><mi mathvariant="sans-serif">𝖳</mi></msup></mrow><annotation encoding="application/x-tex">t=(t_\mathrm{PMMA},t_\mathrm{Al})^\mathsf T</annotation></semantics></math>와
+감쇠 벡터
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>b</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">w</mi></mrow></msub><mo>,</mo><msub><mi>b</mi><mrow><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">h</mi></mrow></msub><msup><mo stretchy="false" form="postfix">)</mo><mi mathvariant="sans-serif">𝖳</mi></msup></mrow><annotation encoding="application/x-tex">b=(b_\mathrm{low},b_\mathrm{high})^\mathsf T</annotation></semantics></math>에
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>≈</mo><mi>M</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">b\approx Mt</annotation></semantics></math>를
+맞춘다. 교정 행렬
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>의
+각 행에 두께를,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>의
+각 행에 감쇠를 놓으면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><msup><mi>M</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mo>≈</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">TM^\mathsf T\approx B</annotation></semantics></math>다.
+QR이나 SVD로 최소제곱을 풀고, 새 감쇠
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>에서는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mover><mi>t</mi><mo accent="true">̂</mo></mover><mo>=</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">M\hat t=b</annotation></semantics></math>를
+푼다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>의
+두 열은 각각 한 재료를 1 mm 더했을 때의 채널 응답이다. 두 열이 거의
+나란하면 작은 특잇값 방향으로 감쇠 오차가 확대된다. 두께 단위를 모두
+mm로 고정해 특잇값과 조건수를 해석한다.</li>
+</ol>
+<h3 id="교정에-쓴-판과-검증할-판을-나눈다">6.2 교정에 쓴 판과 검증할
+판을 나눈다</h3>
+<p>두께 범위의 경계 조합은 교정에 남기고, 범위 안쪽 조합 일부를 빼 둔다.
+같은 두께 조합에서 얻은 여러 픽셀을 훈련과 검증에 나누면 사실상 같은
+판을 두 번 본 셈이므로, 분할 단위는 <strong>두께 조합 전체</strong>로
+한다. 빼 둔 판마다 두 재료의 추정 오차를 mm로 적고, 재료별 평균
+절대오차와 부호 있는 오차를 비교한다. 두꺼운 조합에서 한쪽 방향으로
+오차가 커지는지도 본다.</p>
+<p>넓은 에너지 구간에서는 판이 두꺼워질수록 낮은 에너지 광자가 먼저
+줄고, 남은 스펙트럼이 변한다. 그래서 일정한
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>
+하나로 전체 두께 범위를 설명하기 어려울 수 있다. 비교 대상으로 교정
+조합의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>b</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">w</mi></mrow></msub><mo>,</mo><msub><mi>b</mi><mrow><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">h</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>↦</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">M</mi><mi mathvariant="normal">M</mi><mi mathvariant="normal">A</mi></mrow></msub><mo>,</mo><msub><mi>t</mi><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">l</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(b_\mathrm{low},b_\mathrm{high})\mapsto(t_\mathrm{PMMA},t_\mathrm{Al})</annotation></semantics></math>
+표를 만들고, 그 점들이 둘러싼 범위 안에서 보간한다. 교정표도 검증 조합을
+빼고 만들어야 하며, 보간 범위 밖은 따로 표시한다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">2\times2</annotation></semantics></math>
+선형계는 광선마다 계산이 작고 조건수를 읽기 쉽다. 교정표는 더 많은 두께
+조합과 보간이 필요하지만 두께에 따라 감쇠율이 바뀌는 효과를 담을 수
+있다.</p>
+<h3 id="호두에서는-각도를-더한다">6.3 호두에서는 각도를 더한다</h3>
+<p>판 실습에서는 두께라는 정답이 있으므로 <strong>에너지가 물질을
+구분하는 정도</strong>를 먼저 검증할 수 있다. 한 방향에서 얻은 두께는
+광선 위에 쌓인 양이다. 호두에서는 여러 각도가 그 양이 <strong>어디에
+놓였는지</strong>를 정하는 관측을 준다. 호두 과육·껍데기에
+PMMA·알루미늄의 교정 행렬을 그대로 적용하지 않는다. 연구진의 호두 성분
+분리는 별도의 재료 기준을 사용하며, 공간 복원에는 콘빔 기하와 여러
+각도의 투영이 필요하다.</p>
+<p>이 절은 공개 실측 자료로 실행할 실습 절차다. 여기에는 해당 팬텀
+파일로 계산한 검증 오차를 싣지 않았다.</p>
+<h2 id="네트워크-토모그래피-두-경로로-갈라진-승객">7. 네트워크
+토모그래피 — 두 경로로 갈라진 승객</h2>
+<p><a
+href="../volumes/02.html#43%EC%9E%A5-%ED%8A%B9%EC%9E%87%EA%B0%92-%EB%B6%84%ED%95%B4%EC%99%80-%EC%B5%9C%EC%86%8C%EC%A0%9C%EA%B3%B1">43.3절의
+지하철 예</a>에서는 한 방향으로 달리는 열차의 구간별 인원을 승하차
+차이의 누적으로 구했다. 이번에는 노선이 갈라진다. 모의 자료에서 모든
+승객은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>에
+내리고,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>에서
+출발한 사람은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>→</mo><mi>B</mi><mo>→</mo><mi>D</mi></mrow><annotation encoding="application/x-tex">A\to B\to D</annotation></semantics></math>
+또는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>→</mo><mi>C</mi><mo>→</mo><mi>D</mi></mrow><annotation encoding="application/x-tex">A\to C\to D</annotation></semantics></math>를
+이용한다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>에서도
+일부가 새로 타서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>로
+간다. 한 시간 동안 집계한 세 종류의 인원을 이 순서로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><msub><mi>x</mi><mn>2</mn></msub><mo>,</mo><msub><mi>x</mi><mn>3</mn></msub><msup><mo stretchy="false" form="postfix">)</mo><mi mathvariant="sans-serif">𝖳</mi></msup></mrow><annotation encoding="application/x-tex">x=(x_1,x_2,x_3)^\mathsf T</annotation></semantics></math>에
+담는다.</p>
+<h3 id="역-집계와-구간-집계가-보는-것">7.1 역 집계와 구간 집계가 보는
+것</h3>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>의
+승차가 60명이고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>의
+하차가 80명이었다면, 관측은 다음 두 식이다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>x</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>60</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>80</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\begin{pmatrix}1&amp;1&amp;0\\1&amp;1&amp;1\end{pmatrix}x=
+\begin{pmatrix}60\\80\end{pmatrix}.</annotation></semantics></math></p>
+<p>두 행의 차로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>에서
+탄 사람이 20명이라는 건 알 수 있다. 하지만
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>0</mn><msup><mo stretchy="false" form="postfix">)</mo><mi mathvariant="sans-serif">𝖳</mi></msup></mrow><annotation encoding="application/x-tex">(1,-1,0)^\mathsf T</annotation></semantics></math>는
+관측행렬의 핵에 있어서,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>에서
+탄 한 명이 위쪽 경로에서 아래쪽 경로로 옮겨도 집계는 그대로다. 예를 들어
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>30</mn><mo>,</mo><mn>30</mn><mo>,</mo><mn>20</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(30,30,20)</annotation></semantics></math>과
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>35</mn><mo>,</mo><mn>25</mn><mo>,</mo><mn>20</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(35,25,20)</annotation></semantics></math>은
+같은 기록을 만든다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>역의
+승차 인원을 다시 세는 관측
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,0,1)</annotation></semantics></math>도
+이미 두 행의 차라 랭크를 높이지 않는다.</p>
+<p><strong>어디에 계수기를 둘까?</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>→</mo><mi>D</mi></mrow><annotation encoding="application/x-tex">B\to D</annotation></semantics></math>를
+지난 인원이 55명이었다는 구간 관측을 추가한다. 새 행
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,0,1)</annotation></semantics></math>은
+핵 방향
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>0</mn><msup><mo stretchy="false" form="postfix">)</mo><mi mathvariant="sans-serif">𝖳</mi></msup></mrow><annotation encoding="application/x-tex">(1,-1,0)^\mathsf T</annotation></semantics></math>에
+적용하면 1을 주므로 두 경로를 구별한다. 이제
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>3</mn></msub><mo>=</mo><mn>80</mn><mo>−</mo><mn>60</mn><mo>=</mo><mn>20</mn></mrow><annotation encoding="application/x-tex">x_3=80-60=20</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>=</mo><mn>55</mn><mo>−</mo><mn>20</mn><mo>=</mo><mn>35</mn></mrow><annotation encoding="application/x-tex">x_1=55-20=35</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>2</mn></msub><mo>=</mo><mn>60</mn><mo>−</mo><mn>35</mn><mo>=</mo><mn>25</mn></mrow><annotation encoding="application/x-tex">x_2=60-35=25</annotation></semantics></math>다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>로
+들어가는 두 구간의 인원은 각각 55명과 25명이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>→</mo><mi>D</mi></mrow><annotation encoding="application/x-tex">C\to D</annotation></semantics></math>에
+계수기를 설치해도 모형에서 경로를 구별할 수 있다. 실제 설치 위치는 관측
+비용과 오차도 함께 보고 정한다.</p>
+<p><strong>회로로 읽기.</strong> 역의 순승차를 외부 주입
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>,
+구간 인원을 가지 전류
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>로
+놓으면 접점–가지 행렬
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>에
+대해
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mi>i</mi><mo>=</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">Bi=b</annotation></semantics></math>다.
+여기에 구간별 양의 저항을 가정하면, 주입값에서 전위를 역산하는 식은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mi>G</mi><msup><mi>B</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>ϕ</mi><mo>=</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">BGB^{\mathsf T}\phi=b</annotation></semantics></math>가
+된다. 한 역의 전위를 0으로 두고 푼 뒤
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>B</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>ϕ</mi></mrow><annotation encoding="application/x-tex">B^{\mathsf T}\phi</annotation></semantics></math>로
+구간 전위차를 읽는다. 이때 경로별 흐름은 저항을 가정한 모형의
+추정값이고, 위의 55명은 계수기가 준 관측값이다. <a
+href="../volumes/10.html#158%EC%9E%A5-%EC%A0%84%EA%B8%B0%EC%A0%81-%EC%96%91%EA%B3%BC-%EA%B5%AC%EC%84%B1%EA%B4%80%EA%B3%84">158장
+전기적 양과 구성관계의 158.5절</a></p>
+<h3 id="관측비용과-측정-오차">7.2 관측비용과 측정 오차</h3>
+<p>구간 계수값만 1명 많은 56으로 바꾸면 추정은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>36</mn><mo>,</mo><mn>24</mn><mo>,</mo><mn>20</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(36,24,20)</annotation></semantics></math>이
+된다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>→</mo><mi>D</mi></mrow><annotation encoding="application/x-tex">B\to D</annotation></semantics></math>와
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>→</mo><mi>D</mi></mrow><annotation encoding="application/x-tex">C\to D</annotation></semantics></math>를
+모두 세면 중복 관측이 생긴다. 두 구간에서 55명과 26명이 기록됐는데
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>
+하차가 80명이었다면 세 기록은 정확히 일치할 수 없다. 이때는 신뢰도가
+높은 기록에 더 큰 가중치를 주는 최소제곱으로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><msup><mi>W</mi><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msup><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mi>x</mi><mo>−</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\|W^{1/2}(Ax-y)\|^2</annotation></semantics></math>를
+줄이고, 필요하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x\ge0</annotation></semantics></math>을
+제약으로 둔다. 어느 관측을 추가하느냐에 따라 경로를 구별할 수 있는지가
+바뀌고, 관측을 더 확보하는 데는 계수기 설치와 시간 동기화 비용이
+든다.</p>
+<p>이 예는 모든 기록이 같은 한 시간의 동일한 승객 집단을 집계하며 가능한
+경로가 세 개로 알려져 있다고 가정한다. 실제 노선에서는 시간대 경계를
+넘는 이동, 환승, 미집계 승객이 있으면 그에 맞춰 관측행렬과 보존식을
+바꿔야 한다. CT에서 행은 광선이고 열은 픽셀이지만, 여기서는 행이 집계
+지점이고 열이 승객 경로다. 두 문제 모두 어떤 행을 보태야 기존 행렬의
+핵에 놓인 변화를 볼 수 있는가를 묻는다.</p>
+<p><span>Python 실습</span></p>
+<h2 id="전압을-재서-전류원이-있는-곳을-찾는다">8. 전압을 재서 전류원이
+있는 곳을 찾는다</h2>
+<p><a
+href="../volumes/10.html#158%EC%9E%A5-%EC%A0%84%EA%B8%B0%EC%A0%81-%EC%96%91%EA%B3%BC-%EA%B5%AC%EC%84%B1%EA%B4%80%EA%B3%84">158.5절의
+저항 회로</a>에서는 주입 전류를 주고 전위를 계산했다. 이번에는 저항을
+알고 전압을 재서 주입 전류를 찾는다. 세 내부 접점
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">1,2,3</annotation></semantics></math>을
+일렬로 잇고, 양끝을 각각 저항 하나를 거쳐 접지한다. 네 저항은 모두
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">1\,\Omega</annotation></semantics></math>다.
+접지 전위를 0에 고정한 뒤 내부 전위
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ϕ</mi><annotation encoding="application/x-tex">\phi</annotation></semantics></math>와
+주입 전류
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>를
+연결하는 행렬은</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mi>ϕ</mi><mo>=</mo><mi>b</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>L</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">L\phi=b,\qquad
+L=\begin{pmatrix}2&amp;-1&amp;0\\-1&amp;2&amp;-1\\0&amp;-1&amp;2\end{pmatrix}</annotation></semantics></math></p>
+<p>다. 측정하는 접점만 꺼내는 행렬을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>라
+하면 관측식은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>S</mi><msup><mi>L</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi>b</mi></mrow><annotation encoding="application/x-tex">y=SL^{-1}b</annotation></semantics></math>다.
+계산에서는 각 후보 전류원에 대해
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mi>ϕ</mi><mo>=</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">L\phi=b</annotation></semantics></math>를
+풀고 센서 위치의 값만 읽는다.</p>
+<table>
+<thead>
+<tr>
+<th>후보 전류원</th>
+<th style="text-align: right;">접점 1의 전압</th>
+<th style="text-align: right;">접점 2의 전압</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>접점 1에 2 A 주입</td>
+<td style="text-align: right;">1.5 V</td>
+<td style="text-align: right;">1.0 V</td>
+</tr>
+<tr>
+<td>접점 3에 2 A 주입</td>
+<td style="text-align: right;">0.5 V</td>
+<td style="text-align: right;">1.0 V</td>
+</tr>
+</tbody>
+</table>
+<p>가운데 센서는 왼쪽과 오른쪽 전류원을 같은 값으로 본다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><msup><mi>L</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">SL^{-1}</annotation></semantics></math>의
+두 끝 열이 이 센서에서는 같기 때문이다. 접점 1에도 센서를 달면 두 후보를
+가를 수 있다. 접점 2에는 전류원이 없다고 알고 있다면, 두 센서로 양끝의
+두 미지 전류를 함께 구할 수도 있다. 이때 관측행렬은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0.75</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0.25</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0.5</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0.5</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\begin{pmatrix}0.75&amp;0.25\\0.5&amp;0.5\end{pmatrix}</annotation></semantics></math>이고
+랭크가 2다. 세 접점 모두에서 전류가 들어올 수 있다면 센서 두 개의 선형
+관측만으로는 세 전류를 유일하게 구할 수 없다.</p>
+<p><strong>목적과 비용.</strong> 대칭을 깨는 센서는 같은 위치에서
+정밀도만 높이는 것과 다른 정보를 준다. 이 계산에는 저항과 접지 조건을
+안다는 가정이 들어 있다. 추정에 쓰는 저항이 틀리면 전류원 후보에
+대응하는 전압도 바뀐다. 더 큰 회로에서는 같은 저항망의 행렬 분해를 여러
+후보 전류원에 재사용할 수 있고, 추가 센서에는 설치와 교정 비용이
+든다.</p>
+<h2 id="식은-온도에서-처음의-온도-분포를-되찾는다">9. 식은 온도에서
+처음의 온도 분포를 되찾는다</h2>
+<p>이번에는 관측으로 모든 계수를 구할 수 있어도 결과가 불안정한 예다.
+주기가
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>π</mi></mrow><annotation encoding="application/x-tex">2\pi</annotation></semantics></math>인
+고리에서 열확산계수를 1로 두고, 평균 온도에서 뺀 초기 온도 편차에
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">\cos x</annotation></semantics></math>와
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mn>8</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">\cos 8x</annotation></semantics></math>만
+들어 있다고 하자. 열방정식의 시간 전진은 두 푸리에 계수에 각각
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mi>−</mi><mi>t</mi></mrow></msup><annotation encoding="application/x-tex">e^{-t}</annotation></semantics></math>와
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mi>−</mi><mn>64</mn><mi>t</mi></mrow></msup><annotation encoding="application/x-tex">e^{-64t}</annotation></semantics></math>를
+곱한다. 따라서 두 모드를 구분해 측정하더라도, 거꾸로 계산하려면 작아진
+계수로 나눠야 한다.</p>
+<p>초기 계수를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,0)</annotation></semantics></math>으로
+놓고 측정한 두 번째 계수에만 모의 오차
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.01</mn><annotation encoding="application/x-tex">0.01</annotation></semantics></math>을
+더한다. 두 측정 시각은 같은 크기의 오차를 넣어 비교한다.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">측정 시각
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math></th>
+<th style="text-align: right;">여덟 번째 모드의 감쇠율</th>
+<th style="text-align: right;">역산한 여덟 번째 계수</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0.025</td>
+<td style="text-align: right;">0.20190</td>
+<td style="text-align: right;">0.04953</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.1</td>
+<td style="text-align: right;">0.00166</td>
+<td style="text-align: right;">6.01845</td>
+</tr>
+</tbody>
+</table>
+<p>참값은 0이지만, 늦게 측정했을 때는 오차가 600배 넘게 커진다. 일찍
+측정하면 고주파 구조가 더 많이 남아 있다. 늦은 측정밖에 없다면, 작은
+특잇값에 해당하는 모드를 절단하거나 티호노프 정규화로 약하게 쓸 수 있다.
+그 대가로 실제 초기 상태에 들어 있던 세밀한 온도 변화도 일부 잃는다.</p>
+<p><strong>목적과 비용.</strong> 두 모드 예에서는 역산에 나눗셈 두
+번이면 된다. 어려움은 계산량보다 센서 시간 해상도와 오차 크기에 있다.
+회로 예에서는 센서 배치를 바꿔 핵을 줄였고, 열확산에서는 측정 시각을
+앞당겨 작아지는 특잇값을 덜 작게 만들었다.</p>
+<p>두 예는 저항과 초기 온도를 정해 만든 모의 계산이다. <span>Python
+실습</span></p>
+<div id="feedback-note" class="volume-feedback">
+<p><a
+href="mailto:addition.and.multiplication@gmail.com?subject=%E3%80%8A%EB%8D%94%ED%95%98%EA%B8%B0%EC%99%80%20%EA%B3%B1%ED%95%98%EA%B8%B0%E3%80%8B%20CT%20%EB%B3%B5%EC%9B%90%EC%9D%98%20%EC%84%A0%ED%98%95%EB%8C%80%EC%88%98%20%EB%B6%80%EB%A1%9D%EC%97%90%20%EB%8C%80%ED%95%9C%20%EC%9D%98%EA%B2%AC">이
+부록에 의견 보내기</a></p>
+</div>
+</body>
+</html>

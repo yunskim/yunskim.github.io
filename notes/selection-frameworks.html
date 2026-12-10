@@ -1,0 +1,1780 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ko" xml:lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>모형 선택 기준의 프레임워크 비교: 무엇을 최적화하는 기준인가 — 부록</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" data-external="1" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400..700&amp;family=Noto+Serif+KR:wght@400..700&amp;display=swap">
+  <style>
+    /* Adapt the Tufte CSS layout to Pandoc's flat book markup. */
+    html {
+      --book-serif: "Noto Serif KR", "Noto Serif CJK KR", serif;
+      --book-sans: "Noto Sans KR", "Noto Sans CJK KR", sans-serif;
+      --book-mono: Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      --reading-width: 42rem;
+      color: #111;
+      background: #fffff8;
+      color-scheme: light;
+      font-family: var(--book-serif);
+    }
+
+    body {
+      box-sizing: border-box;
+      max-width: 88rem;
+      padding: 3rem clamp(1.25rem, 10vw, 9rem) 5rem;
+      font-size: 1.0625rem;
+      line-height: 1.75;
+      word-break: keep-all;
+    }
+
+    body > :is(header, nav, p, ul, ol, dl, blockquote, pre, div.sourceCode, hr, h1, h2, h3, h4, h5, h6) {
+      max-width: var(--reading-width);
+    }
+
+    body > :is(ul, ol) {
+      box-sizing: border-box;
+    }
+
+    .math-statement,
+    .math-proof {
+      box-sizing: border-box;
+      max-width: var(--reading-width);
+      margin-block: 1.25rem;
+      padding: 0.65rem clamp(0.75rem, 2.5vw, 1.25rem);
+    }
+
+    .math-statement {
+      border-inline-start: 0.25rem solid #416858;
+      background: #edf3ed;
+    }
+
+    .math-proof {
+      border-inline-start: 0.125rem solid #a8b7af;
+    }
+
+    :is(.math-statement, .math-proof) > :first-child {
+      margin-top: 0;
+    }
+
+    :is(.math-statement, .math-proof) > :last-child {
+      margin-bottom: 0;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--book-serif);
+    }
+
+    table, figcaption {
+      font-family: var(--book-sans);
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      line-height: 1.35;
+    }
+
+    h1 {
+      font-weight: 400;
+      margin-top: 4rem;
+      margin-bottom: 1.5rem;
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      font-style: italic;
+      font-weight: 400;
+      margin-top: 2.1rem;
+      margin-bottom: 1.4rem;
+    }
+
+    h3 {
+      font-size: 1.7rem;
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1;
+      margin-top: 2rem;
+      margin-bottom: 1.4rem;
+    }
+
+    h1[id="노트"] {
+      font-size: 1.9rem;
+    }
+
+    h2.note-group-heading {
+      font-size: 1.25rem;
+      font-style: normal;
+      font-weight: 600;
+      margin-top: 1.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    #title-block-header {
+      margin-bottom: 3.5rem;
+      text-align: left;
+    }
+
+    #title-block-header h1 {
+      margin: 0;
+      font-size: clamp(2.3rem, 5vw, 3.7rem);
+      font-weight: 400;
+      letter-spacing: -0.035em;
+    }
+
+    a:any-link {
+      color: inherit;
+      font-style: italic;
+      text-decoration-line: underline;
+      text-decoration-skip-ink: auto;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.18em;
+    }
+
+    a:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 0.15em;
+    }
+
+    body > hr {
+      width: min(100%, var(--reading-width));
+      margin: 1em 0;
+      border: 0;
+      border-top: 1px solid #ccc;
+    }
+
+    body > table {
+      max-width: 100%;
+      font-size: 0.9em;
+      line-height: 1.5;
+    }
+
+    body > figure {
+      max-width: var(--reading-width);
+      margin: 1.6rem 0;
+    }
+
+    figcaption {
+      margin-top: 0.6rem;
+      color: #555;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+
+    pre,
+    pre > code {
+      font-family: var(--book-mono);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      font-variant-ligatures: none;
+      tab-size: 4;
+    }
+
+    pre > code.sourceCode > span {
+      line-height: inherit;
+    }
+
+    @media screen {
+      div.sourceCode {
+        overflow: visible;
+      }
+
+      pre {
+        box-sizing: border-box;
+        max-width: 100%;
+        padding-inline: 0.75rem;
+        overflow-x: auto;
+        white-space: pre;
+        word-break: normal;
+        overflow-wrap: normal;
+      }
+
+      pre > code,
+      pre > code.sourceCode {
+        white-space: pre;
+        word-break: normal;
+        overflow-wrap: normal;
+      }
+    }
+
+    .fullwidth > figure {
+      max-width: 62rem;
+      margin: 1.6rem 0;
+    }
+
+    .fullwidth img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .margin-toggle {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+    }
+
+    .margin-toggle + label {
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 0.15em;
+    }
+
+    .margin-toggle:focus-visible + label {
+      outline: 2px solid currentColor;
+      outline-offset: 0.15em;
+    }
+
+    .sidenote-number,
+    .sidenote > sup {
+      font-size: 0.75em;
+      vertical-align: super;
+      line-height: 0;
+    }
+
+    .sidenote,
+    .marginnote {
+      display: none;
+      color: #555;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+
+    .heading-with-sidenote > .sidenote {
+      font-weight: normal;
+      font-style: normal;
+    }
+
+    .margin-toggle:checked + label + :is(.sidenote, .marginnote) {
+      display: block;
+      margin: 0.5rem 0;
+    }
+
+    /* Leave room for the reading column, note gap, and outer gutter. */
+    @media screen and (min-width: 60rem) {
+      :is(p, li, .heading-with-sidenote) > :is(.sidenote, .marginnote),
+      :is(p, li, .heading-with-sidenote) > .margin-toggle:checked + label + :is(.sidenote, .marginnote) {
+        --note-width: min(14rem, calc(90vw - var(--reading-width) - 3rem));
+        display: block;
+        float: right;
+        clear: right;
+        width: var(--note-width);
+        margin: 0 calc(-1.75rem - var(--note-width)) 0.5rem 0;
+        overflow-wrap: anywhere;
+      }
+
+      .margin-toggle,
+      .margin-toggle + label:not(.sidenote-number) {
+        display: none;
+      }
+
+      .margin-toggle + .sidenote-number {
+        cursor: auto;
+        text-decoration: none;
+      }
+    }
+
+    math[display="block"] {
+      margin-block: 0.55rem;
+    }
+
+    p:has(> math[display="block"]) {
+      overflow-x: auto;
+    }
+
+    @media screen and (min-width: 68rem) {
+      body > figure:has(> figcaption) {
+        display: grid;
+        grid-template-columns: minmax(0, var(--reading-width)) minmax(8rem, 14rem);
+        gap: 1.75rem;
+        max-width: 57.75rem;
+        align-items: start;
+      }
+
+      body > figure > figcaption {
+        margin-top: 0.2rem;
+      }
+    }
+
+    @media screen and (max-width: 48rem) {
+      body {
+        padding: 1.6rem 1.25rem 3rem;
+        font-size: 1rem;
+      }
+    }
+
+    .page-jump {
+      position: fixed;
+      right: max(0.75rem, env(safe-area-inset-right));
+      bottom: max(0.75rem, env(safe-area-inset-bottom));
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid #a8b7af;
+      border-radius: 0.65rem;
+      background: #fffff8;
+      box-shadow: 0 2px 8px #20393022;
+    }
+
+    .page-jump button {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 34px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: #294c3e;
+      cursor: pointer;
+    }
+
+    .page-jump-icon {
+      display: grid;
+      grid-auto-rows: 5px;
+      align-items: center;
+    }
+
+    .page-jump-icon span {
+      box-sizing: border-box;
+      width: 8px;
+      height: 8px;
+      border-top: 2px solid currentColor;
+      border-left: 2px solid currentColor;
+      transform: translateY(2px) rotate(45deg);
+    }
+
+    .page-jump-icon.is-down {
+      transform: rotate(180deg);
+    }
+
+    .page-jump button + button {
+      border-block-start: 1px solid #d8e0d8;
+    }
+
+    .page-jump button:disabled {
+      color: #687870;
+      opacity: 0.55;
+      cursor: default;
+    }
+
+    .page-jump button:enabled:hover {
+      background: #edf3ed;
+    }
+
+    .page-jump button:focus-visible {
+      outline: 2px solid #416858;
+      outline-offset: -3px;
+    }
+
+    @media print {
+      .page-jump {
+        display: none;
+      }
+
+      html {
+        background: #fff;
+      }
+
+      body {
+        max-width: none;
+        padding: 0;
+      }
+
+      body > :is(header, nav, p, ul, ol, dl, blockquote, pre, hr, figure, h1, h2, h3, h4, h5, h6) {
+        max-width: none;
+      }
+
+      .math-statement,
+      .math-proof {
+        max-width: none;
+      }
+
+      .margin-toggle,
+      .margin-toggle + label {
+        display: none;
+      }
+
+      .sidenote,
+      .marginnote {
+        display: block;
+      }
+
+      body > figure,
+      .fullwidth > figure {
+        break-inside: avoid;
+      }
+    }
+  </style>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const controls = document.createElement("nav");
+      controls.className = "page-jump";
+      controls.setAttribute("aria-label", "페이지 이동");
+
+      const page = document.scrollingElement;
+      const chapters = [...document.querySelectorAll('a[id^="xref-"]')]
+        .filter(anchor => /^xref-[0-9]+[a-z]*$/.test(anchor.id))
+        .map(anchor => {
+          const parent = anchor.closest("p") ?? anchor;
+          const heading = parent.previousElementSibling;
+          return { anchor, start: heading?.matches("h3") ? heading : anchor };
+        });
+      const neighbors = document.getElementById("page-chapter-neighbors")?.dataset;
+      const buttons = new Map();
+
+      function chapterTarget(direction) {
+        if (!chapters.length) return null;
+        let first = 0;
+        let last = chapters.length;
+        while (first < last) {
+          const middle = Math.floor((first + last) / 2);
+          if (chapters[middle].start.getBoundingClientRect().top <= 8) first = middle + 1;
+          else last = middle;
+        }
+        const current = first - 1;
+        const index = direction === "previous" ? current - 1 : current + 1;
+        const chapter = chapters[index];
+        return chapter ? "#" + chapter.anchor.id : neighbors?.[direction] ?? null;
+      }
+
+      for (const [action, label, down, count] of [
+        ["top", "맨 위로", false, 2],
+        ["previous", "이전 장", false, 1],
+        ["next", "다음 장", true, 1],
+        ["bottom", "맨 아래로", true, 2],
+      ]) {
+        const button = document.createElement("button");
+        button.type = "button";
+        const icon = document.createElement("span");
+        icon.className = down ? "page-jump-icon is-down" : "page-jump-icon";
+        icon.setAttribute("aria-hidden", "true");
+        for (let i = 0; i < count; i++) icon.append(document.createElement("span"));
+        button.append(icon);
+        button.title = label;
+        button.setAttribute("aria-label", label);
+        button.addEventListener("click", () => {
+          if (action === "previous" || action === "next") {
+            const target = chapterTarget(action);
+            if (target) window.location.assign(target);
+          } else {
+            window.scrollTo({ top: action === "bottom" ? page.scrollHeight : 0, behavior: "instant" });
+          }
+        });
+        buttons.set(action, button);
+        controls.append(button);
+      }
+
+      function updateChapterButtons() {
+        for (const direction of ["previous", "next"]) {
+          buttons.get(direction).disabled = !chapterTarget(direction);
+        }
+      }
+
+      document.body.append(controls);
+      updateChapterButtons();
+      window.addEventListener("scroll", updateChapterButtons, { passive: true });
+      window.addEventListener("resize", updateChapterButtons);
+    });
+  </script>
+<meta name="description" content="《더하기와 곱하기》 — 모형 선택 기준의 프레임워크 비교: 무엇을 최적화하는 기준인가 — 부록. 주요 내용: 일곱 개의 프레임워크, 프레임워크 사이의 다리, 왜 벌점이 생기는가 — 같은 우도에서 다른 질문으로, 2A-1. 선형대수로 기준을 하나의 그림에 겹쳐 놓기.">
+<link rel="canonical" href="https://yunskim.github.io/notes/selection-frameworks.html">
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">모형 선택 기준의 프레임워크 비교: 무엇을 최적화하는
+기준인가 — 부록</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#일곱-개의-프레임워크" id="toc-일곱-개의-프레임워크">1.
+일곱 개의 프레임워크</a></li>
+<li><a href="#프레임워크-사이의-다리" id="toc-프레임워크-사이의-다리">2.
+프레임워크 사이의 다리</a></li>
+<li><a href="#a.-왜-벌점이-생기는가-같은-우도에서-다른-질문으로"
+id="toc-a.-왜-벌점이-생기는가-같은-우도에서-다른-질문으로">2A. 왜 벌점이
+생기는가 — 같은 우도에서 다른 질문으로</a>
+<ul>
+<li><a href="#aic-학습-자료의-낙관을-보정한다"
+id="toc-aic-학습-자료의-낙관을-보정한다">2A.1 AIC: 학습 자료의 낙관을
+보정한다</a></li>
+<li><a href="#bic-모형-내부의-모수를-적분한다"
+id="toc-bic-모형-내부의-모수를-적분한다">2A.2 BIC: 모형 내부의 모수를
+적분한다</a></li>
+<li><a href="#mdl-검정-교차검증과-결정"
+id="toc-mdl-검정-교차검증과-결정">2A.3 MDL, 검정, 교차검증과
+결정</a></li>
+</ul></li>
+<li><a href="#a-1.-선형대수로-기준을-하나의-그림에-겹쳐-놓기"
+id="toc-a-1.-선형대수로-기준을-하나의-그림에-겹쳐-놓기">2A-1. 선형대수로
+기준을 하나의 그림에 겹쳐 놓기</a></li>
+<li><a href="#b.-같은-수치로-직접-계산한다"
+id="toc-b.-같은-수치로-직접-계산한다">2B. 같은 수치로 직접
+계산한다</a></li>
+<li><a href="#f1.-같은-문제-여섯-개의-답-히스토그램-구간-수"
+id="toc-f1.-같은-문제-여섯-개의-답-히스토그램-구간-수">4. F1. 같은 문제,
+여섯 개의 답 — 히스토그램 구간 수</a></li>
+<li><a href="#f2.-다리를-실제-자료에서-확인한다-hitters"
+id="toc-f2.-다리를-실제-자료에서-확인한다-hitters">5. F2. 다리를 실제
+자료에서 확인한다 — Hitters</a></li>
+<li><a href="#f3.-같은-p값-다른-베이즈-인자-출생-체중"
+id="toc-f3.-같은-p값-다른-베이즈-인자-출생-체중">6. F3. 같은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>값,
+다른 베이즈 인자 — 출생 체중</a></li>
+<li><a href="#f4.-일치성과-효율성-참-모형이-후보-안에-있을-때와-없을-때"
+id="toc-f4.-일치성과-효율성-참-모형이-후보-안에-있을-때와-없을-때">7.
+F4. 일치성과 효율성 — 참 모형이 후보 안에 있을 때와 없을 때</a></li>
+<li><a href="#f5.-결정의-손실로-고르기-pima-당뇨"
+id="toc-f5.-결정의-손실로-고르기-pima-당뇨">8. F5. 결정의 손실로 고르기
+— Pima 당뇨</a></li>
+<li><a href="#f6.-하나를-고르는가-섞는가-스라소니-예측m-열림"
+id="toc-f6.-하나를-고르는가-섞는가-스라소니-예측m-열림">9. F6. 하나를
+고르는가, 섞는가 — 스라소니 예측(M-열림)</a></li>
+<li><a href="#f7f8.-베이즈-분석으로-고르기-실제-자료-두-개"
+id="toc-f7f8.-베이즈-분석으로-고르기-실제-자료-두-개">10. F7–F8. 베이즈
+분석으로 고르기 — 실제 자료 두 개</a>
+<ul>
+<li><a href="#f7.-출생-체중-256개-모형의-정확한-사후확률"
+id="toc-f7.-출생-체중-256개-모형의-정확한-사후확률">10.1 F7. 출생 체중 —
+256개 모형의 정확한 사후확률</a></li>
+<li><a href="#f8.-결석-일수-사후예측-점검-waic-loo"
+id="toc-f8.-결석-일수-사후예측-점검-waic-loo">10.2 F8. 결석 일수 —
+사후예측 점검, WAIC, LOO</a></li>
+</ul></li>
+<li><a href="#무엇을-고를-것인가-질문과-기준의-대응"
+id="toc-무엇을-고를-것인가-질문과-기준의-대응">3. 무엇을 고를 것인가 —
+질문과 기준의 대응</a></li>
+<li><a href="#참고-문헌" id="toc-참고-문헌">11. 참고 문헌</a></li>
+</ul>
+</nav>
+<p><a href="../index.html">전체 목차</a> · <a
+href="../index.html#노트">노트 목록</a></p>
+<span id="모형-선택-기준의-프레임워크-비교-무엇을-최적화하는-기준인가-부록"></span>
+<p><a
+href="../volumes/06.html#129p%EC%9E%A5-%EB%AA%A8%ED%98%95-%EC%84%A0%ED%83%9D--%ED%9B%84%EB%B3%B4%EB%A5%BC-%EC%84%B8%EC%9A%B0%EA%B3%A0-%EA%B8%B0%EC%A4%80%EC%9D%84-%EA%B3%A8%EB%9D%BC-%EA%B2%B0%EC%A0%95%ED%95%98%EB%8A%94-%EB%8B%A8%EA%B3%84">본편
+129P.13절</a>의 부록이다. <a href="model-selection-general.html">모형
+선택의 일반 절차</a>는 단계를 밟는 순서를 다뤘다. 이 부록은 그 가운데
+“비교 기준”(S5–S6)만 떼어, 기준들이 <strong>어떤 세계관에서 나왔고
+무엇을 최적화하는지</strong>를 비교한다. 겉보기에 비슷한 벌점 식들이
+서로 다른 질문에 답하고 있다는 것을 실제 자료 여섯 개로 확인한다. 수치는
+<code>python examples/selection-frameworks.py</code>(F1–F6)와
+<code>python examples/bayes-selection.py</code>(F7–F8)로 계산한다(NumPy,
+SciPy, pandas). <span>Python 풀이</span></p>
+<h2 id="일곱-개의-프레임워크">1. 일곱 개의 프레임워크</h2>
+<table style="width:99%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>프레임워크</th>
+<th>대표 기준</th>
+<th>무엇을 최적화하나</th>
+<th>참 모형에 대한 가정</th>
+<th>강점</th>
+<th>약점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>정보 이론</strong>(Akaike 1973)</td>
+<td>AIC
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mi>−</mi><mn>2</mn><mi>ℓ</mi><mo>+</mo><mn>2</mn><mi>k</mi></mrow><annotation encoding="application/x-tex">=-2\ell+2k</annotation></semantics></math>,
+AICc, TIC</td>
+<td>새 자료에 대한 기대 쿨백–라이블러 거리(예측 밀도의 질)</td>
+<td>참 모형이 후보에 없어도 된다</td>
+<td>적절한 정칙 조건에서 예측 위험에 대한 점근 효율성</td>
+<td>참 모형이 후보에 있어도 큰 모형을 고를 확률이 남는다</td>
+</tr>
+<tr>
+<td><strong>베이즈</strong>(Jeffreys, Kass–Raftery)</td>
+<td>베이즈 인자, 사후 모형 확률, BIC
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mi>−</mi><mn>2</mn><mi>ℓ</mi><mo>+</mo><mi>k</mi><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">=-2\ell+k\log n</annotation></semantics></math></td>
+<td>후보 가운데 자료를 낸 모형의 사후확률</td>
+<td>참 모형이 후보 안에 있다(M-닫힘)</td>
+<td>참 모형이 후보에 있고 정칙성과 식별 조건이 성립하면 일치성</td>
+<td>모수 사전분포의 폭에 민감, 참 모형이 없으면 의미가 흐려짐</td>
+</tr>
+<tr>
+<td><strong>최소 기술 길이</strong>(Rissanen 1978)</td>
+<td>두 부분 부호, 정규화 최대우도(NML)</td>
+<td>자료를 가장 짧게 압축하는 모형</td>
+<td>참 모형을 가정하지 않는다</td>
+<td>모수 수가 아니라 모형족의 실제 복잡도를 센다</td>
+<td>계산이 어렵고, 점근적으로 BIC에 가깝다</td>
+</tr>
+<tr>
+<td><strong>예측·교차검증</strong>(Stone 1974)</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>겹
+CV, LOO, 보류 표본, WAIC, PSIS-LOO, 적정 점수 규칙</td>
+<td>지정한 손실·점수로 잰 새 자료의 예측 성능</td>
+<td>가정 최소</td>
+<td>손실을 목적에 맞게 고를 수 있음</td>
+<td>분산이 크고, 자료 구조(시간·집단)를 지켜야 함</td>
+</tr>
+<tr>
+<td><strong>가설 검정</strong>(Neyman–Pearson)</td>
+<td>우도비·F·왈드 검정,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>값
+단계적 선택</td>
+<td>1종 오류율을 통제하며 단순한 모형을 지킨다</td>
+<td>귀무 모형이 참일 수 있다</td>
+<td>오류율의 보장</td>
+<td>여러 번 쓰면 보장이 깨짐, 큰 표본에서는 사소한 차이도 유의</td>
+</tr>
+<tr>
+<td><strong>결정 이론</strong>(Bernardo–Smith)</td>
+<td>기대 손실·효용, 스태킹</td>
+<td>실제 결정의 기대 손실</td>
+<td>M-닫힘·M-완전·M-열림을 구분</td>
+<td>목적과 기준이 일치</td>
+<td>손실 함수를 정해야 함</td>
+</tr>
+<tr>
+<td><strong>구조적 위험·정규화</strong>(Vapnik, Tibshirani)</td>
+<td>VC 경계, 라소·리지 경로, 교차검증 벌점</td>
+<td>예측 위험의 상한 또는 벌점 우도</td>
+<td>가정 최소</td>
+<td>연속적 선택, 고차원에 강함</td>
+<td>벌점의 해석이 모형마다 다름</td>
+</tr>
+</tbody>
+</table>
+<p>여기에 이 책이 따로 다룬 두 축이 더해진다. <strong>인과
+식별</strong>(129D장, 적합도가 아니라 인과 그래프로 조정 변수를
+고른다)과 <strong>실무 기준</strong>(해석 가능성, 비용, 감시 가능성,
+규제, 129E장)이다.</p>
+<h2 id="프레임워크-사이의-다리">2. 프레임워크 사이의 다리</h2>
+<p>겉보기는 달라도 서로 연결되어 있다.</p>
+<ul>
+<li><strong>AIC ≈ LOO 교차검증.</strong> Stone(1977)은 정칙 모형에서
+둘이 점근적으로 같은 모형을 고른다는 것을 보였다.</li>
+<li><strong>AIC = 유의수준 0.157의 우도비 검정.</strong> 정칙 중첩
+모형에 모수 하나를 더할 때 AIC가 줄어들 조건은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi mathvariant="normal">Δ</mi><mi>ℓ</mi><mo>&gt;</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">2\Delta\ell&gt;2</annotation></semantics></math>,
+곧 자유도 1인 카이제곱의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&lt;</mo><mn>0.157</mn></mrow><annotation encoding="application/x-tex">p&lt;0.157</annotation></semantics></math>이다.
+BIC는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi mathvariant="normal">Δ</mi><mi>ℓ</mi><mo>&gt;</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">2\Delta\ell&gt;\log n</annotation></semantics></math>이므로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>이
+커질수록 문턱이 엄격해진다.</li>
+<li><strong>BIC ≈ 베이즈 인자 ≈ MDL.</strong> BIC는 정칙 모형의 주변우도
+라플라스 근사의 주도항이고, 단위 정보 사전분포 및 일부 MDL 방식과
+점근적으로 연결된다.</li>
+<li><strong>남기는 비율이 큰 교차검증 → BIC 쪽.</strong> Shao(1993)는
+시험 자료 비율이 1로 가는 교차검증이 일치성을 가진다는 것을 보였다.</li>
+<li><strong>둘 다 가질 수는 없다.</strong> Yang(2005)은 일치성(참 모형
+찾기)과 예측 위험의 최소 차수(효율성)를 한 기준이 동시에 가질 수 없음을
+보였다. <strong>AIC와 BIC의 차이는 계산 실수가 아니라 질문의
+차이다.</strong></li>
+</ul>
+<h2 id="a.-왜-벌점이-생기는가-같은-우도에서-다른-질문으로">2A. 왜 벌점이
+생기는가 — 같은 우도에서 다른 질문으로</h2>
+<h3 id="aic-학습-자료의-낙관을-보정한다">2A.1 AIC: 학습 자료의 낙관을
+보정한다</h3>
+<p>참 분포
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>와
+후보
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mi>θ</mi></msub><annotation encoding="application/x-tex">p_\theta</annotation></semantics></math>
+사이의 KL 거리는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="double-struck">𝔼</mi><mi>q</mi></msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>q</mi><mo>−</mo><msub><mi mathvariant="double-struck">𝔼</mi><mi>q</mi></msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><msub><mi>p</mi><mi>θ</mi></msub></mrow><annotation encoding="application/x-tex">\mathbb E_q\log q-\mathbb E_q\log p_\theta</annotation></semantics></math>이다.
+첫 항은 후보에 공통이므로 새 자료에서의 로그밀도를 최대화하는 것이
+목표다. 그러나 학습 우도
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mover><mi>θ</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\ell(\hat\theta)</annotation></semantics></math>는
+같은 자료로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>θ</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\hat\theta</annotation></semantics></math>를
+골랐으므로 낙관적이다.</p>
+<p>독립 정규 선형모형
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>X</mi><mi>β</mi><mo>+</mo><mi>ϵ</mi></mrow><annotation encoding="application/x-tex">y=X\beta+\epsilon</annotation></semantics></math>에서
+분산
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>σ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\sigma^2</annotation></semantics></math>를
+알고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>의
+rank가
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>라
+하자. 직교투영
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><mi>X</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>X</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>X</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>1</mn></mrow></msup><msup><mi>X</mi><mi mathvariant="sans-serif">𝖳</mi></msup></mrow><annotation encoding="application/x-tex">H=X(X^\mathsf TX)^{-1}X^\mathsf T</annotation></semantics></math>는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>H</mi><mn>2</mn></msup><mo>=</mo><mi>H</mi></mrow><annotation encoding="application/x-tex">H^2=H</annotation></semantics></math>이고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">tr</mi><mo>&#8289;</mo></mrow><mi>H</mi><mo>=</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">\operatorname{tr}H=k</annotation></semantics></math>이다.
+참 평균이 열공간에 있다면</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo stretchy="false" form="postfix">∥</mo><mi>y</mi><mo>−</mo><mi>H</mi><mi>y</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo><msup><mi>σ</mi><mn>2</mn></msup><mo>,</mo><mspace width="2.0em"></mspace><mi>E</mi><mo stretchy="false" form="postfix">∥</mo><msub><mi>y</mi><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">w</mi></mrow></msub><mo>−</mo><mi>H</mi><mi>y</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>+</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo><msup><mi>σ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">E\|y-Hy\|^2=(n-k)\sigma^2,\qquad
+E\|y_\mathrm{new}-Hy\|^2=(n+k)\sigma^2</annotation></semantics></math></p>
+<p>이다. 새 반응의 오차와 학습 오차는 독립이라고 두었다. 두 오차의
+차이는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>k</mi><msup><mi>σ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">2k\sigma^2</annotation></semantics></math>이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>2</mn><mi>ℓ</mi></mrow><annotation encoding="application/x-tex">-2\ell</annotation></semantics></math>의
+제곱오차 부분은
+RSS/<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>σ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\sigma^2</annotation></semantics></math>이므로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>k</mi></mrow><annotation encoding="application/x-tex">2k</annotation></semantics></math>를
+더하면 새 반응의 기대 로그점수에 대한 낙관을 보정한다. 이것이 AIC 벌점의
+가장 간단한 정확한 예다. 일반 정칙 최대우도 모형에서는 우도의 이차근사와
+정보행렬을 사용해 점근적인
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>k</mi></mrow><annotation encoding="application/x-tex">2k</annotation></semantics></math>
+보정을 얻는다.</p>
+<p>모형이 틀렸을 때 Hessian의 기대
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math>와
+score 외적의 기대
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>가
+같지 않을 수 있다. 이때 일반적인 보정은 TIC의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mrow><mi mathvariant="normal">tr</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msup><mi>J</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi>K</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">2\operatorname{tr}(J^{-1}K)</annotation></semantics></math>이며,
+정보 등식
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><mo>=</mo><mi>K</mi></mrow><annotation encoding="application/x-tex">J=K</annotation></semantics></math>일
+때
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>k</mi></mrow><annotation encoding="application/x-tex">2k</annotation></semantics></math>가
+된다. AIC는 참 모형이 후보에 없더라도 유용한 예측 기준이지만 임의의
+오지정에서 정확한 불편 보정이라고 할 수는 없다.</p>
+<h3 id="bic-모형-내부의-모수를-적분한다">2A.2 BIC: 모형 내부의 모수를
+적분한다</h3>
+<p>베이즈 비교는 최대값 하나가 아니라 주변우도
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo>∣</mo><mi>M</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo>∫</mo><msup><mi>e</mi><mrow><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mi>θ</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup><mi>π</mi><mo stretchy="false" form="prefix">(</mo><mi>θ</mi><mo>∣</mo><mi>M</mi><mo stretchy="false" form="postfix">)</mo><mi>d</mi><mi>θ</mi></mrow><annotation encoding="application/x-tex">m(y\mid M)=\int e^{\ell(\theta)}\pi(\theta\mid M)d\theta</annotation></semantics></math>
+를 비교한다. 정칙 내부 최댓값
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>θ</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\hat\theta</annotation></semantics></math>
+주변에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mi>θ</mi><mo stretchy="false" form="postfix">)</mo><mo>≈</mo><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mover><mi>θ</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo stretchy="false" form="prefix">(</mo><mi>θ</mi><mo>−</mo><mover><mi>θ</mi><mo accent="true">̂</mo></mover><msup><mo stretchy="false" form="postfix">)</mo><mi mathvariant="sans-serif">𝖳</mi></msup><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>θ</mi><mo>−</mo><mover><mi>θ</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\ell(\theta)\approx\ell(\hat\theta)-\tfrac12(\theta-\hat\theta)^\mathsf TH(\theta-\hat\theta)</annotation></semantics></math>이고,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>가
+양의 정부호이며
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mi>/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">H/n</annotation></semantics></math>이
+비퇴화 극한을 가진다고 하자. 사전밀도가 그 근처에서 양수이고 매끄러우면
+라플라스 근사로
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo>∣</mo><mi>M</mi><mo stretchy="false" form="postfix">)</mo><mo>≈</mo><msup><mi>e</mi><mrow><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mover><mi>θ</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="postfix">)</mo></mrow></msup><mi>π</mi><mo stretchy="false" form="prefix">(</mo><mover><mi>θ</mi><mo accent="true">̂</mo></mover><mo>∣</mo><mi>M</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>π</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>k</mi><mi>/</mi><mn>2</mn></mrow></msup><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">det</mi><mo>&#8289;</mo></mrow><mi>H</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">m(y\mid M)\approx e^{\ell(\hat\theta)}\pi(\hat\theta\mid M)(2\pi)^{k/2}(\det H)^{-1/2}.</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">det</mi><mo>&#8289;</mo></mrow><mi>H</mi><mo>=</mo><msup><mi>n</mi><mi>k</mi></msup><mrow><mi mathvariant="normal">det</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>H</mi><mi>/</mi><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\det H=n^k\det(H/n)</annotation></semantics></math>이므로
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>2</mn><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>m</mi><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo>∣</mo><mi>M</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mn>2</mn><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mover><mi>θ</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>k</mi><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>n</mi><mo>+</mo><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">-2\log m(y\mid M)=-2\ell(\hat\theta)+k\log n+O(1).</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math>
+항을 버린 것이 BIC다. 모형 사전확률은 별도로 곱한다. 단위 정보 사전은
+BIC와 연결되는 한 가지 해석이지 이 점근식에 필수인 가정은 아니다.
+혼합모형, 경계 모수, 변화점, 식별 불가능한 구조에서는 이 정칙 근사가
+깨질 수 있다.</p>
+<h3 id="mdl-검정-교차검증과-결정">2A.3 MDL, 검정, 교차검증과 결정</h3>
+<p>MDL의 두 부분 기술 길이는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo stretchy="false" form="prefix">(</mo><mi>M</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>L</mi><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo>∣</mo><mi>M</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">L(M)+L(y\mid M)</annotation></semantics></math>이다.
+모형의 표현 비용과 자료의 부호 비용을 함께 줄인다. NML은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mover><mi>θ</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mo>∫</mo><msub><mi>p</mi><mrow><mover><mi>θ</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mi>d</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">-\ell(\hat\theta(y))+\log\int p_{\hat\theta(z)}(z)dz</annotation></semantics></math>에서
+정규화 상수를 복잡도로 사용한다(이 적분이 유한한 경우). 부호 길이는 nat
+단위를 사용했으며 bit로 바꾸려면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mn>2</mn></mrow><annotation encoding="application/x-tex">\log 2</annotation></semantics></math>로
+나눈다. 모든 MDL 방식이 BIC와 동일한 것은 아니다.</p>
+<p>중첩 모형에서 모수가
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>개
+늘면 우도비 통계량은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo stretchy="false" form="prefix">(</mo><msub><mi>ℓ</mi><mn>1</mn></msub><mo>−</mo><msub><mi>ℓ</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">2(\ell_1-\ell_0)</annotation></semantics></math>이다.
+정칙 귀무가설에서 점근적으로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>χ</mi><mi>d</mi><mn>2</mn></msubsup><annotation encoding="application/x-tex">\chi_d^2</annotation></semantics></math>를
+따르며, AIC가 큰 모형을 고르는 조건은 이 값이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>d</mi></mrow><annotation encoding="application/x-tex">2d</annotation></semantics></math>보다
+큰 것이다. 이는 미리 정한 비교에서만 검정의 문턱에 대응한다. 자료로
+후보를 탐색했다면 명목 오류율은 보장되지 않는다.</p>
+<p>교차검증은 모형을 맞추는 절차
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="script">𝒜</mi><annotation encoding="application/x-tex">\mathcal A</annotation></semantics></math>의
+손실을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi>V</mi></mrow></msub><mi>L</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>,</mo><mi mathvariant="script">𝒜</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>D</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mo stretchy="false" form="prefix">|</mo><mi>V</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">\sum_{i\in V}L(y_i,\mathcal A(D_\mathrm{train})(x_i))/|V|</annotation></semantics></math>로
+평가한다. 로그손실이면 예측 밀도의 질을, 제곱손실이면 평균 예측의 질을
+묻는다. 이 기준으로 후보까지 골랐다면 최종 성능은 별도의 바깥 검증에서
+평가한다.</p>
+<p>결정 이론은 예측분포
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>가
+주어졌을 때
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>a</mi><mo>*</mo></msup><mo>=</mo><mrow><mi mathvariant="normal">arg</mi><mo>&#8289;</mo></mrow><msub><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mi>a</mi></msub><msub><mi>E</mi><mi>p</mi></msub><mi>L</mi><mo stretchy="false" form="prefix">(</mo><mi>Y</mi><mo>,</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">a^*=\arg\min_a E_p L(Y,a)</annotation></semantics></math>를
+구한다. 제곱손실에는 평균, 절대손실에는 중앙값, 비대칭 손실에는 분위수가
+대응한다. 따라서 예측분포를 고르는 일과 행동을 고르는 일은 서로 다른
+단계이다.</p>
+<h2 id="a-1.-선형대수로-기준을-하나의-그림에-겹쳐-놓기">2A-1. 선형대수로
+기준을 하나의 그림에 겹쳐 놓기</h2>
+<p>중첩된 두 열공간의 투영을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mn>0</mn></msub><mo>,</mo><msub><mi>P</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">P_0,P_1</annotation></semantics></math>이라
+하고 rank 차이를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>라
+하자.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><msub><mi>P</mi><mn>1</mn></msub><mo>−</mo><msub><mi>P</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">Q=P_1-P_0</annotation></semantics></math>는
+rank
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>의
+직교투영이며
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo>−</mo><msub><mi>P</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">Q(I-P_1)=0</annotation></semantics></math>이다.
+따라서 정규 등분산 오차, 작은 모형이 참이라는 가정 아래
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><msup><mi>y</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>Q</mi><mi>y</mi></mrow><msup><mi>σ</mi><mn>2</mn></msup></mfrac><mo>∼</mo><msubsup><mi>χ</mi><mi>d</mi><mn>2</mn></msubsup><mo>,</mo><mspace width="2.0em"></mspace><mfrac><mrow><mo stretchy="false" form="postfix">∥</mo><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo>−</mo><msub><mi>P</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo><mi>y</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup></mrow><msup><mi>σ</mi><mn>2</mn></msup></mfrac><mo>∼</mo><msubsup><mi>χ</mi><mrow><mi>n</mi><mo>−</mo><msub><mi>r</mi><mn>1</mn></msub></mrow><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">\frac{y^\mathsf TQy}{\sigma^2}\sim\chi_d^2,\qquad
+\frac{\|(I-P_1)y\|^2}{\sigma^2}\sim\chi_{n-r_1}^2</annotation></semantics></math>
+이고 두 값은 독립이다. 정규 잡음을 정규직교기저로 돌려 놓으면 서로 다른
+축의 제곱합이기 때문이다. 분산을 모르더라도 이 비율로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>y</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>Q</mi><mi>y</mi><mi>/</mi><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mo stretchy="false" form="prefix">(</mo><msub><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">S</mi></mrow><mn>1</mn></msub><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><msub><mi>r</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">F=(y^\mathsf TQy/d)/(\mathrm{RSS}_1/(n-r_1))</annotation></semantics></math>을
+만든다. 검정, AIC, BIC는 모두 같은 추가 방향의 적합 개선을 보지만 서로
+다른 문턱과 가정을 사용한다.</p>
+<p><strong>유효 자유도.</strong> 고정 선형 평활기
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>y</mi><mo accent="true">̂</mo></mover><mo>=</mo><mi>H</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">\hat y=Hy</annotation></semantics></math>에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>가
+직교투영이 아니어도 독립 등분산 오차라면
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo stretchy="false" form="postfix">∥</mo><msub><mi>y</mi><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">w</mi></mrow></msub><mo>−</mo><mi>H</mi><mi>y</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mo>−</mo><mi>E</mi><mo stretchy="false" form="postfix">∥</mo><mi>y</mi><mo>−</mo><mi>H</mi><mi>y</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mo>=</mo><mn>2</mn><msup><mi>σ</mi><mn>2</mn></msup><mrow><mi mathvariant="normal">tr</mi><mo>&#8289;</mo></mrow><mi>H</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">E\|y_\mathrm{new}-Hy\|^2-E\|y-Hy\|^2=2\sigma^2\operatorname{tr}H.</annotation></semantics></math>
+이를 전개하면 두 오차의 공통 편향항
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo>−</mo><mi>H</mi><mo stretchy="false" form="postfix">)</mo><mi>f</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\|(I-H)f\|^2</annotation></semantics></math>과
+공통 추정분산항
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>σ</mi><mn>2</mn></msup><mrow><mi mathvariant="normal">tr</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msup><mi>H</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>H</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\sigma^2\operatorname{tr}(H^\mathsf TH)</annotation></semantics></math>이
+소거되고 교차항만 남는다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>가
+SVD 기반 리지 평활기라면 trace는 축소된 특잇값 방향 가중치의 합이다(<a
+href="model-selection-general.html">일반 절차 S9A</a>). 잔차의 기대
+제곱합에 나타나는 자유도
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>2</mn><mrow><mi mathvariant="normal">tr</mi><mo>&#8289;</mo></mrow><mi>H</mi><mo>+</mo><mrow><mi mathvariant="normal">tr</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msup><mi>H</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>H</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">n-2\operatorname{tr}H+\operatorname{tr}(H^\mathsf TH)</annotation></semantics></math>와
+예측 복잡성
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">tr</mi><mo>&#8289;</mo></mrow><mi>H</mi></mrow><annotation encoding="application/x-tex">\operatorname{tr}H</annotation></semantics></math>를
+혼동하지 않는다. 이 식은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>를
+자료와 독립적으로 고정했을 때의 관계다.</p>
+<p><strong>BIC의 부피.</strong> 관측 정보행렬의 고유값을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>η</mi><mi>i</mi></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\eta_i&gt;0</annotation></semantics></math>라
+하면 라플라스 근사의 부피 인자는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∏</mo><mi>i</mi></msub><msubsup><mi>η</mi><mi>i</mi><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msubsup></mrow><annotation encoding="application/x-tex">\prod_i\eta_i^{-1/2}</annotation></semantics></math>이다.
+주변우도는 우도의 높이뿐 아니라 각 방향으로 얼마나 좁은지를 반영한다.
+BIC의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">k\log n</annotation></semantics></math>은
+모든 식별 방향의 곡률이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>에
+비례한다는 정칙 근사다. 작은 고유값이나 비식별 방향이 있으면 해당 가정을
+확인해야 한다.</p>
+<p><strong>교차검증의 지렛대.</strong> OLS에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mrow><mi>i</mi><mi>i</mi></mrow></msub><mo>=</mo><msubsup><mi>x</mi><mi>i</mi><mi mathvariant="sans-serif">𝖳</mi></msubsup><mo stretchy="false" form="prefix">(</mo><msup><mi>X</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>X</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>1</mn></mrow></msup><msub><mi>x</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">h_{ii}=x_i^\mathsf T(X^\mathsf TX)^{-1}x_i</annotation></semantics></math>이고
+rank가 유지되는 경우 Sherman–Morrison 공식으로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mi>i</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>i</mi></mrow></msub><mo>=</mo><msub><mi>e</mi><mi>i</mi></msub><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>h</mi><mrow><mi>i</mi><mi>i</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">e_{(-i),i}=e_i/(1-h_{ii})</annotation></semantics></math>를
+얻는다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mi>U</mi><mi mathvariant="normal">Σ</mi><msup><mi>V</mi><mi mathvariant="sans-serif">𝖳</mi></msup></mrow><annotation encoding="application/x-tex">X=U\Sigma V^\mathsf T</annotation></semantics></math>이면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mrow><mi>i</mi><mi>i</mi></mrow></msub><mo>=</mo><msubsup><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>r</mi></msubsup><msubsup><mi>U</mi><mrow><mi>i</mi><mi>j</mi></mrow><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">h_{ii}=\sum_{j=1}^r U_{ij}^2</annotation></semantics></math>이고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>h</mi><mrow><mi>i</mi><mi>i</mi></mrow></msub><mo>=</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">\sum_i h_{ii}=r</annotation></semantics></math>이다.
+복잡성이 어느 관측에 집중되는지를 대각성분으로 읽는다. 이를 이용한
+LOOCV와 GCV 계산은 일반 절차 C2에 있다. 자료로 후보를 선택하면 이 고정
+설계 공식만으로 전체 선택 절차를 검증할 수 없다.</p>
+<p>이 모든 기준의 바탕에는 무엇을 차이로 재는가라는 문제가 있다.
+제곱오차의 기하학은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>L</mi><mn>2</mn></msup><annotation encoding="application/x-tex">L^2</annotation></semantics></math>이고,
+로그점수는 확률분포의 KL 발산과 연결된다. <a
+href="distances-and-norms.html">거리·노름 통합 노트</a>를 참조한다.</p>
+<h2 id="b.-같은-수치로-직접-계산한다">2B. 같은 수치로 직접 계산한다</h2>
+<p>비교할 두 정칙 중첩 모형의 최대 로그우도가 각각
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>100</mn><mo>,</mo><mi>−</mi><mn>96</mn></mrow><annotation encoding="application/x-tex">-100,-96</annotation></semantics></math>이고
+모수 수가
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>,</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">3,4</annotation></semantics></math>라
+하자. 우도비는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>8</mn><annotation encoding="application/x-tex">8</annotation></semantics></math>이고
+AIC 차이(큰 모형−작은 모형)는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>8</mn><mo>+</mo><mn>2</mn><mo>=</mo><mi>−</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">-8+2=-6</annotation></semantics></math>이다.
+BIC 차이는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>8</mn><mo>+</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">-8+\log n</annotation></semantics></math>이므로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">n=100</annotation></semantics></math>에서는
+약
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>3.395</mn></mrow><annotation encoding="application/x-tex">-3.395</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>10000</mn></mrow><annotation encoding="application/x-tex">n=10000</annotation></semantics></math>에서는
+약
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1.210</mn><annotation encoding="application/x-tex">1.210</annotation></semantics></math>이다.
+여기서 로그우도를 고정한 비교는 실제 표본 증가 실험이 아니라 벌점의
+역할만 분리하는 계산이다.</p>
+<p>AIC는 두 경우 모두 큰 모형을 지지하지만 BIC는 뒤의 경우 작은 모형을
+지지한다. AIC 차이 6에서 상대 지지도는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mn>3</mn></msup><annotation encoding="application/x-tex">e^3</annotation></semantics></math>이지만
+이를 모형의 참일 확률로 해석할 수 없다. BIC 차이 1.210도 주변우도 비의
+점근적 근사일 뿐이며 사전확률과 유한 표본 오차를 고려해야 한다.</p>
+<h2 id="f1.-같은-문제-여섯-개의-답-히스토그램-구간-수">4. F1. 같은 문제,
+여섯 개의 답 — 히스토그램 구간 수</h2>
+<p>올드페이스풀 분출 간격 272개의 밀도를 같은 폭 구간
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>개의
+히스토그램으로 추정한다. 히스토그램은 모수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">K-1</annotation></semantics></math>개의
+다항 모형이므로 모든 프레임워크를 같은 문제에 적용할 수 있다.</p>
+<ul>
+<li><strong>AIC, BIC</strong>: 로그우도
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><msub><mi>n</mi><mi>j</mi></msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">{</mo><msub><mi>n</mi><mi>j</mi></msub><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mi>h</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\sum n_j\log\{n_j/(nh)\}</annotation></semantics></math>에
+벌점을 준다.</li>
+<li><strong>MDL</strong>: 정규화 최대우도 부호 길이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>ℓ</mi><mo>+</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>C</mi><mo stretchy="false" form="prefix">(</mo><mi>K</mi><mo>,</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">-\ell+\log C(K,n)</annotation></semantics></math>.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo stretchy="false" form="prefix">(</mo><mi>K</mi><mo>,</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">C(K,n)</annotation></semantics></math>은
+다항분포의 NML 정규화 상수이고,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo stretchy="false" form="prefix">(</mo><mi>K</mi><mo>+</mo><mn>2</mn><mo>,</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>C</mi><mo stretchy="false" form="prefix">(</mo><mi>K</mi><mo>+</mo><mn>1</mn><mo>,</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mstyle displaystyle="false"><mfrac><mi>n</mi><mi>K</mi></mfrac></mstyle><mi>C</mi><mo stretchy="false" form="prefix">(</mo><mi>K</mi><mo>,</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">C(K+2,n)=C(K+1,n)+\tfrac nK C(K,n)</annotation></semantics></math>
+재귀로 정확히 구한다(Kontkanen–Myllymäki 2007).</li>
+<li><strong>베이즈</strong>: 디리클레(1/2) 사전분포의 주변우도(닫힌
+꼴).</li>
+<li><strong>예측</strong>: 10겹 교차검증 로그점수(빈 구간에 0.5를 더해
+확률 0을 피한다).</li>
+<li><strong>경험 규칙</strong>: 스터지스, 프리드먼–디아코니스.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>기준</th>
+<th style="text-align: right;">고른 구간 수</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AIC</td>
+<td style="text-align: right;">36</td>
+</tr>
+<tr>
+<td>10겹 교차검증 로그점수</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr>
+<td>스터지스 규칙</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>BIC</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>NML(MDL)</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>디리클레 주변우도</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>프리드먼–디아코니스 규칙</td>
+<td style="text-align: right;">8</td>
+</tr>
+</tbody>
+</table>
+<p>BIC, MDL, 베이즈 주변우도가 모두 9를 고른다. 2절의 “BIC ≈ 베이즈 ≈
+MDL”이 실제로 보인다. 교차검증은 13으로 조금 더 잘게, AIC는 36으로 훨씬
+잘게 나눈다. 히스토그램에서 AIC가 지나치게 세분한다는 것은 알려진
+현상이다. 구간이 늘수록 모수가 표본에 비해 빨리 늘어 AIC의 점근 근사가
+맞지 않기 때문이다. 밀도의 모양(두 봉우리)을 보려는 목적이면 9–13이
+맞고, 36개 구간은 분 단위 반올림의 요철까지 따라간다.</p>
+<h2 id="f2.-다리를-실제-자료에서-확인한다-hitters">5. F2. 다리를 실제
+자료에서 확인한다 — Hitters</h2>
+<p>로그 연봉의 전진 선택 경로(후보 19개)에서 각 단계의 기준을
+계산했다.</p>
+<ul>
+<li>다음 변수를 더할지에 대한 AIC의 판단과 “우도비 검정
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&lt;</mo><mn>0.157</mn></mrow><annotation encoding="application/x-tex">p&lt;0.157</annotation></semantics></math>”의
+판단이 <strong>19단계 모두 같다.</strong> BIC의 문턱은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mn>263</mn><mo>=</mo><mn>5.57</mn></mrow><annotation encoding="application/x-tex">\log 263=5.57</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&lt;</mo><mn>0.0182</mn></mrow><annotation encoding="application/x-tex">p&lt;0.0182</annotation></semantics></math>다.</li>
+<li>고른 크기는 AIC 9, LOOCV 9, BIC 4다. 경로를 따라 AIC와 LOOCV의
+스피어만 순위상관은 0.988이다(Stone의 동치).</li>
+<li>남기는 비율을 바꾼 몬테카를로 교차검증(전체 자료 경로 고정, 분할
+100번; 선택 절차의 독립적 성능 검증이 아닌 벌점 비교 실험)의 크기
+중앙값은 10%를 남기면 7, 50%면 8, 80%면 6이다. 많이 남길수록 작은 모형
+쪽으로 가는 경향은 있지만 BIC의 4까지 가지는 않는다. Shao의 결과는
+정해진 조건에서의 점근 정리다. 여기서는 전체 자료로 만든 경로를
+고정했으므로 경로 선택 자체의 성능을 평가하는 것으로 읽으면 안
+된다.</li>
+</ul>
+<h2 id="f3.-같은-p값-다른-베이즈-인자-출생-체중">6. F3. 같은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>값,
+다른 베이즈 인자 — 출생 체중</h2>
+<p>인종·흡연·고혈압·자궁 과민을 넣은 모형에 어머니 체중을 더할지 묻는다.
+계수는 파운드당 4.24 g, 표준오차 1.68,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mn>2.53</mn></mrow><annotation encoding="application/x-tex">z=2.53</annotation></semantics></math>,
+양측
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>0.0114</mn></mrow><annotation encoding="application/x-tex">p=0.0114</annotation></semantics></math>다.
+계수에 정규 사전분포
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><msup><mi>τ</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">N(0,\tau^2)</annotation></semantics></math>를
+두고 베이즈 인자(넣음 : 뺌)를 계산한다.</p>
+<table>
+<thead>
+<tr>
+<th>사전분포의 폭
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>τ</mi><annotation encoding="application/x-tex">\tau</annotation></semantics></math></th>
+<th style="text-align: right;">베이즈 인자</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 표준오차(1.68)</td>
+<td style="text-align: right;">3.51</td>
+</tr>
+<tr>
+<td>5 g/lb</td>
+<td style="text-align: right;">5.67</td>
+</tr>
+<tr>
+<td>20 g/lb</td>
+<td style="text-align: right;">2.01</td>
+</tr>
+<tr>
+<td>단위
+정보(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>τ</mi><mn>2</mn></msup><mo>=</mo><mi>n</mi><mo>⋅</mo><msup><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">E</mi></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\tau^2=n\cdot\mathrm{SE}^2</annotation></semantics></math>,
+23.0)</td>
+<td style="text-align: right;">1.76</td>
+</tr>
+<tr>
+<td>100 g/lb</td>
+<td style="text-align: right;">0.41</td>
+</tr>
+<tr>
+<td>1,000 g/lb</td>
+<td style="text-align: right;">0.04</td>
+</tr>
+</tbody>
+</table>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>값은
+하나인데 베이즈 인자는 5.67에서 0.04까지, “넣어라”에서 “빼라”로
+뒤집힌다. 사전분포가 넓을수록 “효과가 있다면 아주 클 수도 있다”는 가설이
+되어, 관측된 작은 효과를 설명하는 데 불리해진다. 이것이 린들리–바틀렛
+역설이고(129H.7), 베이즈 인자로 모형을 고를 때 사전분포를 “막연히 넓게”
+두면 안 되는 이유다. BIC의 근사 베이즈 인자 1.92는 단위 정보 사전분포의
+1.76에 가깝다. AIC는 4.54 줄어 넣는 쪽이다. 같은 자료에서
+검정(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>0.011</mn></mrow><annotation encoding="application/x-tex">p=0.011</annotation></semantics></math>),
+AIC(넣음), BIC(약하게 넣음), 넓은 사전분포의 베이즈 인자(뺌)가 서로 다른
+답을 낸다. 각각 다른 질문에 답한 결과다.</p>
+<h2 id="f4.-일치성과-효율성-참-모형이-후보-안에-있을-때와-없을-때">7.
+F4. 일치성과 효율성 — 참 모형이 후보 안에 있을 때와 없을 때</h2>
+<p>Hitters의 실제 예측변수(263명 × 19개)를 그대로 두고 반응만 모의한다.
+잡음 표준편차는 실제 전체 적합의 0.613이다.</p>
+<ul>
+<li><strong>희소한 세계:</strong> 참 평균이 실제 자료의 전진 경로 처음
+네 변수(통산 득점, 안타, 연차, 수비 아웃)로 만든 선형식이다. 참 모형이
+후보 안에 있다.</li>
+<li><strong>조밀한 세계:</strong> 19개 변수 모두에 작은 효과가 있다(전체
+적합을 축소한 계수). 전체 모형을 제외한 진부분집합은 참이 아니다. 따라서
+이 실험은 엄밀한 M-열림이 아니라 밀집된 참 구조에서 변수 축소를 비교한
+것이다.</li>
+</ul>
+<table>
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 22%" />
+<col style="width: 22%" />
+<col style="width: 22%" />
+</colgroup>
+<thead>
+<tr>
+<th>세계</th>
+<th>기준</th>
+<th style="text-align: right;">참 4개를 정확히 고른 비율</th>
+<th style="text-align: right;">평균 크기</th>
+<th style="text-align: right;">예측 위험
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><msup><mrow><mo stretchy="true" form="prefix">‖</mo><mover><mi>f</mi><mo accent="true">̂</mo></mover><mo>−</mo><mi>f</mi><mo stretchy="true" form="postfix">‖</mo></mrow><mn>2</mn></msup><mi>/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">E\lVert\hat f-f\rVert^2/n</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>희소</td>
+<td>AIC</td>
+<td style="text-align: right;">6.5%</td>
+<td style="text-align: right;">5.8</td>
+<td style="text-align: right;">0.0208</td>
+</tr>
+<tr>
+<td>희소</td>
+<td>BIC</td>
+<td style="text-align: right;">8.5%</td>
+<td style="text-align: right;">3.1</td>
+<td style="text-align: right;"><strong>0.0196</strong></td>
+</tr>
+<tr>
+<td>조밀</td>
+<td>AIC</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">7.0</td>
+<td style="text-align: right;"><strong>0.0267</strong></td>
+</tr>
+<tr>
+<td>조밀</td>
+<td>BIC</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">3.7</td>
+<td style="text-align: right;">0.0320</td>
+</tr>
+</tbody>
+</table>
+<p>희소한 세계에서는 BIC가 참 크기에 가깝고 예측 위험도 작다. 조밀한
+세계에서는 AIC가 더 많은 작은 효과를 잡아 예측 위험이 17% 작다.
+Yang(2005)의 결과가 실제 설계에서 보인다. 눈여겨볼 점이 하나 더 있다. 참
+모형이 후보 안에 있어도 BIC가 정확히 그 네 변수를 고르는 경우는
+8.5%뿐이다. 변수들이 강하게 상관되어 있고 전진 선택이 탐욕적이기
+때문이다. 일치성은 표본이 충분히 클 때의 성질이고, 이 크기의 실제
+설계에서는 <strong>“참 모형을 찾았다”고 말하기 어렵다.</strong></p>
+<h2 id="f5.-결정의-손실로-고르기-pima-당뇨">8. F5. 결정의 손실로 고르기
+— Pima 당뇨</h2>
+<p>당뇨 환자를 놓치는 비용을 5, 오경보를 1로 두면 베이즈 결정 문턱은
+예측 확률
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mn>5</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn><mi>/</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">1/(1+5)=1/6</annotation></semantics></math>이다.
+128개 부분집합을 학습 자료의 10겹 교차검증 기대 비용으로 고르는 것과
+로그점수로 고르는 것을 비교했다.</p>
+<table>
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 22%" />
+<col style="width: 22%" />
+<col style="width: 22%" />
+</colgroup>
+<thead>
+<tr>
+<th>고른 방법</th>
+<th>변수</th>
+<th style="text-align: right;">시험 1인당 비용(문턱 1/6)</th>
+<th style="text-align: right;">문턱 1/2로 쓴 비용</th>
+<th style="text-align: right;">시험 로그손실</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>교차검증 기대 비용</td>
+<td>혈당·BMI·가족력·나이</td>
+<td style="text-align: right;">0.464</td>
+<td style="text-align: right;">0.714</td>
+<td style="text-align: right;">0.4484</td>
+</tr>
+<tr>
+<td>교차검증 로그점수</td>
+<td>같음</td>
+<td style="text-align: right;">0.464</td>
+<td style="text-align: right;">0.714</td>
+<td style="text-align: right;">0.4484</td>
+</tr>
+<tr>
+<td>모두 양성으로</td>
+<td>—</td>
+<td style="text-align: right;">0.672</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table>
+<p>이 자료에서는 두 기준이 같은 모형을 고른다. 로그점수는 적정 점수
+규칙이어서 확률을 정직하게 맞추는 모형에 상을 주고, 확률이 잘 맞으면
+어떤 비용 구조에서도 좋은 결정을 만들기 때문이다(Gneiting–Raftery 2007).
+대신 <strong>결정 규칙이 모형보다 결과를 더 크게 바꾼다.</strong> 같은
+모형으로 문턱만 1/2에서 1/6으로 바꾸면 비용이 0.714에서 0.464로 35%
+준다. 결정 이론의 교훈은 “비용으로 모형을 고르라”보다 “확률을 잘 맞추는
+모형을 고르고, 비용은 결정 문턱에 반영하라”에 가깝다.</p>
+<h2 id="f6.-하나를-고르는가-섞는가-스라소니-예측m-열림">9. F6. 하나를
+고르는가, 섞는가 — 스라소니 예측(M-열림)</h2>
+<p>Bernardo–Smith의 구분에서 M-닫힘은 참 모형이 후보 안에 있는 상황,
+M-열림은 어느 후보도 참이 아닌 상황이다. 베이즈 모형 평균(BMA)은
+M-닫힘에 맞춰진 방법이다. 사후 모형 확률로 섞고, 자료가 늘면 한 모형에
+몰린다. 스태킹은 예측 점수를 직접 최대화하는 가중치로 섞으므로 M-열림에
+맞춰져 있다(Yao 외 2018).</p>
+<p>캐나다 스라소니의 로그 포획 수를 AR(1), AR(2), AR(4), AR(11)로,
+마지막 50년을 한 해씩 앞으로 밀며 예측했다. 앞 25년의 예측으로 가중치를
+정하고, 뒤 25년의 평균 로그 예측 밀도로 채점한다.</p>
+<table>
+<colgroup>
+<col style="width: 42%" />
+<col style="width: 57%" />
+</colgroup>
+<thead>
+<tr>
+<th>예측</th>
+<th style="text-align: right;">평균 로그 예측 밀도(뒤 25년)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AR(1) 단독</td>
+<td style="text-align: right;">−0.282</td>
+</tr>
+<tr>
+<td>AR(2) 단독</td>
+<td style="text-align: right;">+0.086</td>
+</tr>
+<tr>
+<td>AR(4) 단독</td>
+<td style="text-align: right;">+0.075</td>
+</tr>
+<tr>
+<td>AR(11) 단독</td>
+<td style="text-align: right;"><strong>+0.228</strong></td>
+</tr>
+<tr>
+<td>BMA(BIC 가중치, 해마다 갱신; 평균 가중치 AR(2) 0.56, AR(11)
+0.32)</td>
+<td style="text-align: right;">+0.134</td>
+</tr>
+<tr>
+<td>스태킹(앞 25년으로 한 번 맞춤; AR(2) 0.82, AR(11) 0.13)</td>
+<td style="text-align: right;">+0.118</td>
+</tr>
+<tr>
+<td>스태킹(해마다 지난 예측 전부로 다시 맞춤)</td>
+<td style="text-align: right;">+0.156</td>
+</tr>
+<tr>
+<td>같은 가중치</td>
+<td style="text-align: right;">+0.099</td>
+</tr>
+</tbody>
+</table>
+<p>이 자료에서는 결합이 최선의 단일 모형을 이기지 못한다. 앞 25년에는
+AR(2)가 잘 맞았지만 뒤 25년에는 AR(11)이 잘 맞아, 과거 성적으로 정한
+가중치가 뒤로 옮겨 가지 않았다. 해마다 다시 맞춘 스태킹이 BMA보다 조금
+낫고, 둘 다 같은 가중치보다 낫다. 결합이 “언제나 안전한 선택”은 아니다.
+결합의 이득은 후보들이 <strong>서로 다른 시기·영역에서 잘 맞을
+때</strong> 크고, 성적이 시간에 따라 바뀌면 가중치의 추정 자체가
+불안정해진다.</p>
+<h2 id="f7f8.-베이즈-분석으로-고르기-실제-자료-두-개">10. F7–F8. 베이즈
+분석으로 고르기 — 실제 자료 두 개</h2>
+<p>1–2절의 베이즈 프레임워크를 근사식(BIC) 대신 실제 베이즈 계산으로
+돌린다. 수치는 <code>python examples/bayes-selection.py</code>로
+계산한다(약 4초). <span>Python 풀이</span></p>
+<h3 id="f7.-출생-체중-256개-모형의-정확한-사후확률">10.1 F7. 출생 체중 —
+256개 모형의 정확한 사후확률</h3>
+<p>후보 변수 8개(나이, 어머니 체중, 인종, 흡연, 조산 이력, 고혈압, 자궁
+과민, 첫 3개월 진료)의 모든 부분집합 256개에 젤너
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>-사전분포를
+둔다. 공통 절편과 오차 분산에는 공통 비정보 사전분포를 두고(기울기
+설계행렬은 절편과 직교하도록 중심화),, 기울기는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>∼</mo><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mspace width="0.222em"></mspace><mi>g</mi><msup><mi>σ</mi><mn>2</mn></msup><mo stretchy="false" form="prefix">(</mo><msup><mi>X</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>X</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\beta\sim N(0,\ g\sigma^2(X^{\mathsf T}X)^{-1})</annotation></semantics></math>이다.
+이때 빈 모형 대비 베이즈 인자는 닫힌 꼴이다(Liang 외 2008).</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">F</mi></mrow><mo stretchy="false" form="prefix">(</mo><mi>M</mi><mo>:</mo><msub><mi>M</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>g</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn></mrow></msup><mspace width="0.167em"></mspace><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>+</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msubsup><mi>R</mi><mi>M</mi><mn>2</mn></msubsup><mo stretchy="false" form="postfix">)</mo><msup><mo stretchy="false" form="postfix">}</mo><mrow><mi>−</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathrm{BF}(M:M_0)=(1+g)^{(n-1-p)/2}\,\{1+g(1-R^2_M)\}^{-(n-1)/2}.</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>R</mi><mi>M</mi><mn>2</mn></msubsup><annotation encoding="application/x-tex">R^2_M</annotation></semantics></math>만
+있으면 되므로 256개 모형의 사후확률을 정확히 구할 수 있다. 결과는
+<strong>변수별 사후 포함확률</strong>(그 변수를 포함한 모형들의 사후확률
+합)로 요약한다.</p>
+<table>
+<colgroup>
+<col style="width: 8%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+</colgroup>
+<thead>
+<tr>
+<th>사전분포</th>
+<th style="text-align: right;">나이</th>
+<th style="text-align: right;">어머니 체중</th>
+<th style="text-align: right;">인종</th>
+<th style="text-align: right;">흡연</th>
+<th style="text-align: right;">조산 이력</th>
+<th style="text-align: right;">고혈압</th>
+<th style="text-align: right;">자궁 과민</th>
+<th style="text-align: right;">첫 3개월 진료</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>=</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">g=n</annotation></semantics></math>,
+균등 모형 사전</td>
+<td style="text-align: right;">0.074</td>
+<td style="text-align: right;">0.554</td>
+<td style="text-align: right;">0.884</td>
+<td style="text-align: right;">0.907</td>
+<td style="text-align: right;">0.257</td>
+<td style="text-align: right;">0.721</td>
+<td style="text-align: right;">0.988</td>
+<td style="text-align: right;">0.076</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>=</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">g=n</annotation></semantics></math>,
+베타–이항 모형 사전</td>
+<td style="text-align: right;">0.138</td>
+<td style="text-align: right;">0.624</td>
+<td style="text-align: right;">0.883</td>
+<td style="text-align: right;">0.902</td>
+<td style="text-align: right;">0.346</td>
+<td style="text-align: right;">0.756</td>
+<td style="text-align: right;">0.988</td>
+<td style="text-align: right;">0.137</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>=</mo><mn>100</mn><mi>n</mi></mrow><annotation encoding="application/x-tex">g=100n</annotation></semantics></math>,
+균등</td>
+<td style="text-align: right;">0.012</td>
+<td style="text-align: right;">0.095</td>
+<td style="text-align: right;">0.041</td>
+<td style="text-align: right;">0.161</td>
+<td style="text-align: right;">0.124</td>
+<td style="text-align: right;">0.183</td>
+<td style="text-align: right;">0.929</td>
+<td style="text-align: right;">0.018</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>=</mo><mi>n</mi><mi>/</mi><mn>10</mn></mrow><annotation encoding="application/x-tex">g=n/10</annotation></semantics></math>,
+균등</td>
+<td style="text-align: right;">0.194</td>
+<td style="text-align: right;">0.782</td>
+<td style="text-align: right;">0.979</td>
+<td style="text-align: right;">0.966</td>
+<td style="text-align: right;">0.445</td>
+<td style="text-align: right;">0.891</td>
+<td style="text-align: right;">0.993</td>
+<td style="text-align: right;">0.189</td>
+</tr>
+<tr>
+<td>BIC 가중치</td>
+<td style="text-align: right;">0.074</td>
+<td style="text-align: right;">0.565</td>
+<td style="text-align: right;">0.894</td>
+<td style="text-align: right;">0.915</td>
+<td style="text-align: right;">0.258</td>
+<td style="text-align: right;">0.731</td>
+<td style="text-align: right;">0.989</td>
+<td style="text-align: right;">0.075</td>
+</tr>
+</tbody>
+</table>
+<p><strong>읽는 법.</strong></p>
+<ul>
+<li><strong>가장 좋은 모형도 확률이 낮다.</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>=</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">g=n</annotation></semantics></math>에서
+최선 모형(어머니 체중 + 인종 + 흡연 + 고혈압 + 자궁 과민)의 사후확률은
+0.261이다. 2위(어머니 체중을 뺌) 0.142, 3위 0.111이 뒤를 잇는다. “하나의
+모형”을 보고하면 나머지 74%의 불확실성을 버린다. 변수별 포함확률이 더
+안정적인 요약이다. 자궁 과민(0.988), 흡연(0.907), 인종(0.884)은 이
+후보와 사전 아래 높은 포함확률을 갖고, 어머니 체중(0.554)은 반반, 나이와
+첫 3개월 진료(약 0.07)는 빠진다.</li>
+<li><strong>중앙확률 모형.</strong> 포함확률이 0.5 이상인 변수로 만든
+모형은 특정 정규 선형모형과 예측 설계 조건에서 제곱 예측손실에 최적일 수
+있다(Barbieri–Berger 2004). 여기서는 최고 확률 모형과 같다.</li>
+<li><strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>의
+폭이 결론을 바꾼다.</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>=</mo><mn>100</mn><mi>n</mi></mrow><annotation encoding="application/x-tex">g=100n</annotation></semantics></math>(아주
+넓은 사전분포)이면 자궁 과민을 뺀 모든 포함확률이 0.2 아래로 떨어진다.
+F3의 린들리–바틀렛 역설이 변수 선택 전체에서 나타난다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>=</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">g=n</annotation></semantics></math>은
+표본 하나만큼의 정보를 사전분포에 주는 단위 정보 선택이고, 그 결과가 BIC
+가중치와 거의 같다(2절의 “BIC ≈ 베이즈”).</li>
+<li><strong>모형 사전분포.</strong> 균등 사전은 모든 모형에 같은 확률을
+주므로 크기가 4 근처인 모형이 많아 그쪽으로 기운다. 베타–이항 사전은
+크기마다 같은 확률을 주어, 후보가 많을 때 불필요한 변수가 들어오는 것을
+막는 다중성 보정이 된다(Scott–Berger 2010). 후보가 8개뿐인 여기서는 작은
+효과의 포함확률을 조금 올린다.</li>
+</ul>
+<h3 id="f8.-결석-일수-사후예측-점검-waic-loo">10.2 F8. 결석 일수 —
+사후예측 점검, WAIC, LOO</h3>
+<p>결석 일수에 포아송과 음이항 회귀를 베이즈로 맞춘다. 계수에는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><msup><mn>10</mn><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">N(0,10^2)</annotation></semantics></math>,
+음이항의 로그 형상 모수에는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><msup><mn>2</mn><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">N(0,2^2)</annotation></semantics></math>의
+약한 사전분포를 두고, 사후분포는 라플라스 근사(최빈값과 헤세 행렬의
+정규분포)에서 4,000번 뽑았다. MCMC 대신 쓴 근사이므로 수치는 대략적인
+크기로 읽는다.</p>
+<p><strong>사후예측 점검.</strong> 뽑은 모수마다 가짜 자료를 만들어 관측
+요약값과 비교한다. 사후예측
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>값은
+가짜 자료의 요약값이 관측값 이상인 비율이다. 이는 같은 자료를 적합과
+점검에 사용한 진단값으로, 균등분포를 따르는 통상 검정의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>값과는
+다르다.</p>
+<table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr>
+<th>요약값</th>
+<th style="text-align: right;">관측</th>
+<th style="text-align: right;">포아송: 가짜 자료 중앙값</th>
+<th
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math></th>
+<th style="text-align: right;">음이항: 가짜 자료 중앙값</th>
+<th
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>결석 0일 비율</td>
+<td style="text-align: right;">0.062</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.041</td>
+<td style="text-align: right;">0.242</td>
+</tr>
+<tr>
+<td>분산</td>
+<td style="text-align: right;">264.2</td>
+<td style="text-align: right;">60.9</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">314.7</td>
+<td style="text-align: right;">0.690</td>
+</tr>
+<tr>
+<td>최댓값</td>
+<td style="text-align: right;">81</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">103</td>
+<td style="text-align: right;">0.821</td>
+</tr>
+<tr>
+<td>40일 이상 비율</td>
+<td style="text-align: right;">0.110</td>
+<td style="text-align: right;">0.007</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.096</td>
+<td style="text-align: right;">0.355</td>
+</tr>
+</tbody>
+</table>
+<p>포아송은 네 요약값을 모두 재현하지 못한다(4,000번의 모의실험에서 해당
+비율이 0으로 관측되었으며, 참 확률이 정확히 0이라는 뜻은 아니다).
+음이항은 모두 0.24–0.82로 자료와 어긋나지 않는다. 사후예측 점검은 “어느
+모형이 더 나은가”보다 <strong>“이 모형이 자료의 어떤 특징을
+놓치는가”</strong>를 알려 준다(일반 절차 S4).</p>
+<p><strong>WAIC와 LOO.</strong> 관측마다의 로그 예측 밀도를 사후
+표본으로 평균해 예측 성능을 추정한다.</p>
+<table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr>
+<th>모형</th>
+<th style="text-align: right;">WAIC</th>
+<th style="text-align: right;">유효 모수 수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mrow><mi mathvariant="normal">W</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">I</mi><mi mathvariant="normal">C</mi></mrow></msub><annotation encoding="application/x-tex">p_\mathrm{WAIC}</annotation></semantics></math></th>
+<th style="text-align: right;">중요도 표집 LOO</th>
+<th style="text-align: right;">파레토
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>&gt;</mo><mn>0.7</mn></mrow><annotation encoding="application/x-tex">k&gt;0.7</annotation></semantics></math>인
+관측</th>
+<th
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+최대</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>포아송</td>
+<td style="text-align: right;">2,388.5</td>
+<td style="text-align: right;">93.3</td>
+<td style="text-align: right;">2,388.7</td>
+<td style="text-align: right;">6 / 146</td>
+<td style="text-align: right;">1.08</td>
+</tr>
+<tr>
+<td>음이항</td>
+<td style="text-align: right;">1,110.6</td>
+<td style="text-align: right;">8.5</td>
+<td style="text-align: right;">1,111.1</td>
+<td style="text-align: right;">1 / 146</td>
+<td style="text-align: right;">0.78</td>
+</tr>
+</tbody>
+</table>
+<p>LOO 기대 로그 예측 밀도의 차이는 음이항 쪽으로 638.8(표준오차
+96.6)이다. 두 숫자가 더 알려 준다.</p>
+<ul>
+<li><strong>유효 모수 수.</strong> 포아송의 실제 모수는 7개인데
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mrow><mi mathvariant="normal">W</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">I</mi><mi mathvariant="normal">C</mi></mrow></msub><annotation encoding="application/x-tex">p_\mathrm{WAIC}</annotation></semantics></math>는
+93.3이다. 몇몇 관측에서 로그우도가 사후 표본에 따라 크게 흔들린다는
+뜻이고, 모형이 틀렸다는 신호다. 음이항은 8.5로 실제 모수 8개와
+맞는다.</li>
+<li><strong>파레토
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>.</strong>
+중요도 표집 LOO는 관측 하나를 뺀 사후분포를 전체 사후분포로 근사한다. 그
+관측이 사후분포를 크게 움직이면 가중치의 꼬리가 무거워지고, 그 꼬리에
+맞춘 일반화 파레토의 형상
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>가
+0.7을 넘으면 근사를 믿을 수 없다(Vehtari 외 2017). 포아송은 결석이 아주
+많은 6명에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>&gt;</mo><mn>0.7</mn></mrow><annotation encoding="application/x-tex">k&gt;0.7</annotation></semantics></math>이다.
+음이항은 1명이다. 그 관측들은 정확한 LOO(다시 맞추기)로 확인해야 하지만,
+관측된 차이는 표준오차의 6배를 넘지만 근사가 불안정한 관측을 정확히
+재적합하기 전에는 순위가 절대 바뀌지 않는다고 단정할 수 없다.</li>
+</ul>
+<p>정보 기준의 AIC(포아송 2,299 대 음이항 1,109, 일반 절차 S2)와 같은
+결론이다. 베이즈 계산은 여기에 <strong>어디가 틀렸는지(사후예측
+점검)</strong>와 <strong>근사를 믿을 수 있는지(파레토
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>,
+유효 모수 수)</strong>를 덧붙인다.</p>
+<h2 id="무엇을-고를-것인가-질문과-기준의-대응">3. 무엇을 고를 것인가 —
+질문과 기준의 대응</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>내 질문</th>
+<th>맞는 프레임워크와 기준</th>
+<th>이 부록의 예</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>새 자료를 잘 맞히고 싶다(참 모형은 모름)</td>
+<td>정보 이론(AIC), 교차검증, 적정 점수 규칙</td>
+<td>F2, F4 조밀한 세계(참 전체 모형 포함)</td>
+</tr>
+<tr>
+<td>후보 가운데 어느 구조가 참인지 알고 싶다</td>
+<td>베이즈 인자·BIC(정칙성 및 사전분포 확인)</td>
+<td>F1, F4 희소한 세계</td>
+</tr>
+<tr>
+<td>단순한 모형을 오류율 보장과 함께 지키고 싶다</td>
+<td>검정(미리 정한 한 번의 비교)</td>
+<td>F2의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&lt;</mo><mn>0.157</mn></mrow><annotation encoding="application/x-tex">p&lt;0.157</annotation></semantics></math>
+대
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.018</mn><annotation encoding="application/x-tex">0.018</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>실제 결정의 비용을 줄이고 싶다</td>
+<td>결정 이론: 확률 모형은 로그점수로, 비용은 문턱으로</td>
+<td>F5</td>
+</tr>
+<tr>
+<td>어느 후보도 참이라고 믿기 어렵다</td>
+<td>스태킹·축소·전체 모형, 그리고 단일 최선과의 비교</td>
+<td>F6</td>
+</tr>
+<tr>
+<td>효과의 인과적 크기를 알고 싶다</td>
+<td>적합도 기준이 아니라 인과 그래프(129D장)</td>
+<td>일반 절차 S10</td>
+</tr>
+</tbody>
+</table>
+<p><strong>한 문장으로:</strong> 기준은 “얼마나 잘 맞나”를 재는 자가
+아니라, <strong>어떤 질문에 답하는 도구</strong>다. AIC와 교차검증은
+예측을, BIC·베이즈·MDL은 구조의 식별과 압축을, 검정은 오류율을, 결정
+이론은 손실을 최적화한다. 기준들이 엇갈리면 어느 질문을 묻고 있는지부터
+다시 적는다.</p>
+<h2 id="참고-문헌">11. 참고 문헌</h2>
+<ul>
+<li>Akaike, H. (1974). A new look at the statistical model
+identification. <em>IEEE Transactions on Automatic Control</em> 19(6),
+716–723.</li>
+<li>Schwarz, G. (1978). Estimating the dimension of a model. <em>Annals
+of Statistics</em> 6(2), 461–464.</li>
+<li>Kass, R. E. &amp; Raftery, A. E. (1995). Bayes factors.
+<em>JASA</em> 90, 773–795.</li>
+<li>Rissanen, J. (1978). Modeling by shortest data description.
+<em>Automatica</em> 14, 465–471. / Grünwald, P. D. (2007). <em>The
+Minimum Description Length Principle</em>. MIT Press.</li>
+<li>Kontkanen, P. &amp; Myllymäki, P. (2007). A linear-time algorithm
+for computing the multinomial stochastic complexity. <em>Information
+Processing Letters</em> 103, 227–233.</li>
+<li>Stone, M. (1974). Cross-validatory choice and assessment of
+statistical predictions. <em>JRSS B</em> 36, 111–147. / Stone, M.
+(1977). An asymptotic equivalence of choice of model by cross-validation
+and Akaike’s criterion. <em>JRSS B</em> 39, 44–47.</li>
+<li>Shao, J. (1993). Linear model selection by cross-validation.
+<em>JASA</em> 88, 486–494. / Shao, J. (1997). An asymptotic theory for
+linear model selection. <em>Statistica Sinica</em> 7, 221–264.</li>
+<li>Yang, Y. (2005). Can the strengths of AIC and BIC be shared?
+<em>Biometrika</em> 92(4), 937–950.</li>
+<li>Lindley, D. V. (1957). A statistical paradox. <em>Biometrika</em>
+44, 187–192.</li>
+<li>Bernardo, J. M. &amp; Smith, A. F. M. (1994). <em>Bayesian
+Theory</em>. Wiley. (M-닫힘·M-완전·M-열림)</li>
+<li>Yao, Y., Vehtari, A., Simpson, D. &amp; Gelman, A. (2018). Using
+stacking to average Bayesian predictive distributions. <em>Bayesian
+Analysis</em> 13(3), 917–1007.</li>
+<li>Liang, F., Paulo, R., Molina, G., Clyde, M. A. &amp; Berger, J. O.
+(2008). Mixtures of g priors for Bayesian variable selection.
+<em>JASA</em> 103, 410–423.</li>
+<li>Barbieri, M. M. &amp; Berger, J. O. (2004). Optimal predictive model
+selection. <em>Annals of Statistics</em> 32(3), 870–897.</li>
+<li>Scott, J. G. &amp; Berger, J. O. (2010). Bayes and empirical-Bayes
+multiplicity adjustment in the variable-selection problem. <em>Annals of
+Statistics</em> 38(5), 2587–2619.</li>
+<li>Vehtari, A., Gelman, A. &amp; Gabry, J. (2017). Practical Bayesian
+model evaluation using leave-one-out cross-validation and WAIC.
+<em>Statistics and Computing</em> 27, 1413–1432.</li>
+<li>Gneiting, T. &amp; Raftery, A. E. (2007). Strictly proper scoring
+rules, prediction, and estimation. <em>JASA</em> 102, 359–378.</li>
+<li>Vapnik, V. N. (1998). <em>Statistical Learning Theory</em>. Wiley. /
+Tibshirani, R. (1996). Regression shrinkage and selection via the lasso.
+<em>JRSS B</em> 58, 267–288.</li>
+</ul>
+<div id="feedback-note" class="volume-feedback">
+<p><a
+href="mailto:addition.and.multiplication@gmail.com?subject=%E3%80%8A%EB%8D%94%ED%95%98%EA%B8%B0%EC%99%80%20%EA%B3%B1%ED%95%98%EA%B8%B0%E3%80%8B%20%EB%AA%A8%ED%98%95%20%EC%84%A0%ED%83%9D%20%EA%B8%B0%EC%A4%80%EC%9D%98%20%ED%94%84%EB%A0%88%EC%9E%84%EC%9B%8C%ED%81%AC%20%EB%B9%84%EA%B5%90%3A%20%EB%AC%B4%EC%97%87%EC%9D%84%20%EC%B5%9C%EC%A0%81%ED%99%94%ED%95%98%EB%8A%94%20%EA%B8%B0%EC%A4%80%EC%9D%B8%EA%B0%80%20%E2%80%94%20%EB%B6%80%EB%A1%9D%EC%97%90%20%EB%8C%80%ED%95%9C%20%EC%9D%98%EA%B2%AC">이
+부록에 의견 보내기</a></p>
+</div>
+</body>
+</html>

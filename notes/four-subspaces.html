@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ko" xml:lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>네 기본 부분공간을 실제 관측에서 읽기 부록</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" data-external="1" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400..700&amp;family=Noto+Serif+KR:wght@400..700&amp;display=swap">
+  <style>
+    /* Adapt the Tufte CSS layout to Pandoc's flat book markup. */
+    html {
+      --book-serif: "Noto Serif KR", "Noto Serif CJK KR", serif;
+      --book-sans: "Noto Sans KR", "Noto Sans CJK KR", sans-serif;
+      --book-mono: Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      --reading-width: 42rem;
+      color: #111;
+      background: #fffff8;
+      color-scheme: light;
+      font-family: var(--book-serif);
+    }
+
+    body {
+      box-sizing: border-box;
+      max-width: 88rem;
+      padding: 3rem clamp(1.25rem, 10vw, 9rem) 5rem;
+      font-size: 1.0625rem;
+      line-height: 1.75;
+      word-break: keep-all;
+    }
+
+    body > :is(header, nav, p, ul, ol, dl, blockquote, pre, div.sourceCode, hr, h1, h2, h3, h4, h5, h6) {
+      max-width: var(--reading-width);
+    }
+
+    body > :is(ul, ol) {
+      box-sizing: border-box;
+    }
+
+    .math-statement,
+    .math-proof {
+      box-sizing: border-box;
+      max-width: var(--reading-width);
+      margin-block: 1.25rem;
+      padding: 0.65rem clamp(0.75rem, 2.5vw, 1.25rem);
+    }
+
+    .math-statement {
+      border-inline-start: 0.25rem solid #416858;
+      background: #edf3ed;
+    }
+
+    .math-proof {
+      border-inline-start: 0.125rem solid #a8b7af;
+    }
+
+    :is(.math-statement, .math-proof) > :first-child {
+      margin-top: 0;
+    }
+
+    :is(.math-statement, .math-proof) > :last-child {
+      margin-bottom: 0;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--book-serif);
+    }
+
+    table, figcaption {
+      font-family: var(--book-sans);
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      line-height: 1.35;
+    }
+
+    h1 {
+      font-weight: 400;
+      margin-top: 4rem;
+      margin-bottom: 1.5rem;
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      font-style: italic;
+      font-weight: 400;
+      margin-top: 2.1rem;
+      margin-bottom: 1.4rem;
+    }
+
+    h3 {
+      font-size: 1.7rem;
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1;
+      margin-top: 2rem;
+      margin-bottom: 1.4rem;
+    }
+
+    h1[id="노트"] {
+      font-size: 1.9rem;
+    }
+
+    h2.note-group-heading {
+      font-size: 1.25rem;
+      font-style: normal;
+      font-weight: 600;
+      margin-top: 1.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    #title-block-header {
+      margin-bottom: 3.5rem;
+      text-align: left;
+    }
+
+    #title-block-header h1 {
+      margin: 0;
+      font-size: clamp(2.3rem, 5vw, 3.7rem);
+      font-weight: 400;
+      letter-spacing: -0.035em;
+    }
+
+    a:any-link {
+      color: inherit;
+      font-style: italic;
+      text-decoration-line: underline;
+      text-decoration-skip-ink: auto;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.18em;
+    }
+
+    a:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 0.15em;
+    }
+
+    body > hr {
+      width: min(100%, var(--reading-width));
+      margin: 1em 0;
+      border: 0;
+      border-top: 1px solid #ccc;
+    }
+
+    body > table {
+      max-width: 100%;
+      font-size: 0.9em;
+      line-height: 1.5;
+    }
+
+    body > figure {
+      max-width: var(--reading-width);
+      margin: 1.6rem 0;
+    }
+
+    figcaption {
+      margin-top: 0.6rem;
+      color: #555;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+
+    pre,
+    pre > code {
+      font-family: var(--book-mono);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      font-variant-ligatures: none;
+      tab-size: 4;
+    }
+
+    pre > code.sourceCode > span {
+      line-height: inherit;
+    }
+
+    @media screen {
+      div.sourceCode {
+        overflow: visible;
+      }
+
+      pre {
+        box-sizing: border-box;
+        max-width: 100%;
+        padding-inline: 0.75rem;
+        overflow-x: auto;
+        white-space: pre;
+        word-break: normal;
+        overflow-wrap: normal;
+      }
+
+      pre > code,
+      pre > code.sourceCode {
+        white-space: pre;
+        word-break: normal;
+        overflow-wrap: normal;
+      }
+    }
+
+    .fullwidth > figure {
+      max-width: 62rem;
+      margin: 1.6rem 0;
+    }
+
+    .fullwidth img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .margin-toggle {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+    }
+
+    .margin-toggle + label {
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 0.15em;
+    }
+
+    .margin-toggle:focus-visible + label {
+      outline: 2px solid currentColor;
+      outline-offset: 0.15em;
+    }
+
+    .sidenote-number,
+    .sidenote > sup {
+      font-size: 0.75em;
+      vertical-align: super;
+      line-height: 0;
+    }
+
+    .sidenote,
+    .marginnote {
+      display: none;
+      color: #555;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+
+    .heading-with-sidenote > .sidenote {
+      font-weight: normal;
+      font-style: normal;
+    }
+
+    .margin-toggle:checked + label + :is(.sidenote, .marginnote) {
+      display: block;
+      margin: 0.5rem 0;
+    }
+
+    /* Leave room for the reading column, note gap, and outer gutter. */
+    @media screen and (min-width: 60rem) {
+      :is(p, li, .heading-with-sidenote) > :is(.sidenote, .marginnote),
+      :is(p, li, .heading-with-sidenote) > .margin-toggle:checked + label + :is(.sidenote, .marginnote) {
+        --note-width: min(14rem, calc(90vw - var(--reading-width) - 3rem));
+        display: block;
+        float: right;
+        clear: right;
+        width: var(--note-width);
+        margin: 0 calc(-1.75rem - var(--note-width)) 0.5rem 0;
+        overflow-wrap: anywhere;
+      }
+
+      .margin-toggle,
+      .margin-toggle + label:not(.sidenote-number) {
+        display: none;
+      }
+
+      .margin-toggle + .sidenote-number {
+        cursor: auto;
+        text-decoration: none;
+      }
+    }
+
+    math[display="block"] {
+      margin-block: 0.55rem;
+    }
+
+    p:has(> math[display="block"]) {
+      overflow-x: auto;
+    }
+
+    @media screen and (min-width: 68rem) {
+      body > figure:has(> figcaption) {
+        display: grid;
+        grid-template-columns: minmax(0, var(--reading-width)) minmax(8rem, 14rem);
+        gap: 1.75rem;
+        max-width: 57.75rem;
+        align-items: start;
+      }
+
+      body > figure > figcaption {
+        margin-top: 0.2rem;
+      }
+    }
+
+    @media screen and (max-width: 48rem) {
+      body {
+        padding: 1.6rem 1.25rem 3rem;
+        font-size: 1rem;
+      }
+    }
+
+    .page-jump {
+      position: fixed;
+      right: max(0.75rem, env(safe-area-inset-right));
+      bottom: max(0.75rem, env(safe-area-inset-bottom));
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid #a8b7af;
+      border-radius: 0.65rem;
+      background: #fffff8;
+      box-shadow: 0 2px 8px #20393022;
+    }
+
+    .page-jump button {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 34px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: #294c3e;
+      cursor: pointer;
+    }
+
+    .page-jump-icon {
+      display: grid;
+      grid-auto-rows: 5px;
+      align-items: center;
+    }
+
+    .page-jump-icon span {
+      box-sizing: border-box;
+      width: 8px;
+      height: 8px;
+      border-top: 2px solid currentColor;
+      border-left: 2px solid currentColor;
+      transform: translateY(2px) rotate(45deg);
+    }
+
+    .page-jump-icon.is-down {
+      transform: rotate(180deg);
+    }
+
+    .page-jump button + button {
+      border-block-start: 1px solid #d8e0d8;
+    }
+
+    .page-jump button:disabled {
+      color: #687870;
+      opacity: 0.55;
+      cursor: default;
+    }
+
+    .page-jump button:enabled:hover {
+      background: #edf3ed;
+    }
+
+    .page-jump button:focus-visible {
+      outline: 2px solid #416858;
+      outline-offset: -3px;
+    }
+
+    @media print {
+      .page-jump {
+        display: none;
+      }
+
+      html {
+        background: #fff;
+      }
+
+      body {
+        max-width: none;
+        padding: 0;
+      }
+
+      body > :is(header, nav, p, ul, ol, dl, blockquote, pre, hr, figure, h1, h2, h3, h4, h5, h6) {
+        max-width: none;
+      }
+
+      .math-statement,
+      .math-proof {
+        max-width: none;
+      }
+
+      .margin-toggle,
+      .margin-toggle + label {
+        display: none;
+      }
+
+      .sidenote,
+      .marginnote {
+        display: block;
+      }
+
+      body > figure,
+      .fullwidth > figure {
+        break-inside: avoid;
+      }
+    }
+  </style>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const controls = document.createElement("nav");
+      controls.className = "page-jump";
+      controls.setAttribute("aria-label", "페이지 이동");
+
+      const page = document.scrollingElement;
+      const chapters = [...document.querySelectorAll('a[id^="xref-"]')]
+        .filter(anchor => /^xref-[0-9]+[a-z]*$/.test(anchor.id))
+        .map(anchor => {
+          const parent = anchor.closest("p") ?? anchor;
+          const heading = parent.previousElementSibling;
+          return { anchor, start: heading?.matches("h3") ? heading : anchor };
+        });
+      const neighbors = document.getElementById("page-chapter-neighbors")?.dataset;
+      const buttons = new Map();
+
+      function chapterTarget(direction) {
+        if (!chapters.length) return null;
+        let first = 0;
+        let last = chapters.length;
+        while (first < last) {
+          const middle = Math.floor((first + last) / 2);
+          if (chapters[middle].start.getBoundingClientRect().top <= 8) first = middle + 1;
+          else last = middle;
+        }
+        const current = first - 1;
+        const index = direction === "previous" ? current - 1 : current + 1;
+        const chapter = chapters[index];
+        return chapter ? "#" + chapter.anchor.id : neighbors?.[direction] ?? null;
+      }
+
+      for (const [action, label, down, count] of [
+        ["top", "맨 위로", false, 2],
+        ["previous", "이전 장", false, 1],
+        ["next", "다음 장", true, 1],
+        ["bottom", "맨 아래로", true, 2],
+      ]) {
+        const button = document.createElement("button");
+        button.type = "button";
+        const icon = document.createElement("span");
+        icon.className = down ? "page-jump-icon is-down" : "page-jump-icon";
+        icon.setAttribute("aria-hidden", "true");
+        for (let i = 0; i < count; i++) icon.append(document.createElement("span"));
+        button.append(icon);
+        button.title = label;
+        button.setAttribute("aria-label", label);
+        button.addEventListener("click", () => {
+          if (action === "previous" || action === "next") {
+            const target = chapterTarget(action);
+            if (target) window.location.assign(target);
+          } else {
+            window.scrollTo({ top: action === "bottom" ? page.scrollHeight : 0, behavior: "instant" });
+          }
+        });
+        buttons.set(action, button);
+        controls.append(button);
+      }
+
+      function updateChapterButtons() {
+        for (const direction of ["previous", "next"]) {
+          buttons.get(direction).disabled = !chapterTarget(direction);
+        }
+      }
+
+      document.body.append(controls);
+      updateChapterButtons();
+      window.addEventListener("scroll", updateChapterButtons, { passive: true });
+      window.addEventListener("resize", updateChapterButtons);
+    });
+  </script>
+<meta name="description" content="《더하기와 곱하기》 — 네 기본 부분공간을 실제 관측에서 읽기 부록. 주요 내용: 관측행렬 하나에 공간이 왜 네 개나 필요한가?, 대학 입학 집계 — 총합은 알아도 교차표는 모를 수 있다, 항공 여객 자료 — 연도와 월의 효과를 분리할 수 있는가?.">
+<link rel="canonical" href="https://yunskim.github.io/notes/four-subspaces.html">
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">네 기본 부분공간을 실제 관측에서 읽기 부록</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#관측행렬-하나에-공간이-왜-네-개나-필요한가"
+id="toc-관측행렬-하나에-공간이-왜-네-개나-필요한가">1. 관측행렬 하나에
+공간이 왜 네 개나 필요한가?</a></li>
+<li><a href="#대학-입학-집계-총합은-알아도-교차표는-모를-수-있다"
+id="toc-대학-입학-집계-총합은-알아도-교차표는-모를-수-있다">2. 대학 입학
+집계 — 총합은 알아도 교차표는 모를 수 있다</a></li>
+<li><a href="#항공-여객-자료-연도와-월의-효과를-분리할-수-있는가"
+id="toc-항공-여객-자료-연도와-월의-효과를-분리할-수-있는가">3. 항공 여객
+자료 — 연도와 월의 효과를 분리할 수 있는가?</a></li>
+<li><a href="#직합과-사영-실제-자료를-네-조각으로-나눈다"
+id="toc-직합과-사영-실제-자료를-네-조각으로-나눈다">4. 직합과 사영 —
+실제 자료를 네 조각으로 나눈다</a></li>
+<li><a href="#수소-방출-스펙트럼-절대-에너지는-모르지만-차이는-결정된다"
+id="toc-수소-방출-스펙트럼-절대-에너지는-모르지만-차이는-결정된다">5.
+수소 방출 스펙트럼 — 절대 에너지는 모르지만 차이는 결정된다</a></li>
+<li><a
+href="#붓꽃의-꽃받침과-꽃잎-길이-입력은-유일해도-출력은-맞지-않을-수-있다"
+id="toc-붓꽃의-꽃받침과-꽃잎-길이-입력은-유일해도-출력은-맞지-않을-수-있다">6.
+붓꽃의 꽃받침과 꽃잎 길이 — 입력은 유일해도 출력은 맞지 않을 수
+있다</a></li>
+<li><a href="#네-공간을-함께-비교한다"
+id="toc-네-공간을-함께-비교한다">7. 네 공간을 함께 비교한다</a></li>
+</ul>
+</nav>
+<p><a href="../index.html">전체 목차</a> · <a
+href="../index.html#노트">노트 목록</a></p>
+<span id="네-기본-부분공간을-실제-관측에서-읽기-부록"></span>
+<p>25장의 직합·사영과 43.0절의 네 기본 부분공간을 연결한다. Strang의
+설명에서 중요한 것은 네 이름을 기억하는 것이 아니라 <strong>입력과 출력
+공간 각각에서 무엇을 보존하고 무엇을 잃는지</strong> 구분하는 것이다.
+아래 사례들은 공개된 실제 집계·측정자료를 사용한다. 재현 코드는
+<span>four-subspaces.py</span>이다.</p>
+<h2 id="관측행렬-하나에-공간이-왜-네-개나-필요한가">1. 관측행렬 하나에
+공간이 왜 네 개나 필요한가?</h2>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>:</mo><msup><mi mathvariant="double-struck">ℝ</mi><mi>n</mi></msup><mo>→</mo><msup><mi mathvariant="double-struck">ℝ</mi><mi>m</mi></msup></mrow><annotation encoding="application/x-tex">A:\mathbb R^n\to\mathbb R^m</annotation></semantics></math>을
+입력에서 관측값을 만드는 선형사상이라고 하자. 먼저 내적 없이 핵과 상을
+생각한다. 출력
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>가
+상에 없으면 정확한 해가 없고 핵에 0이 아닌 벡터가 있으면 해가 하나가
+아니다. 25장의 몫공간
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mi>/</mi><mrow><mi mathvariant="normal">ker</mi><mo>&#8289;</mo></mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">V/\ker A</annotation></semantics></math>는
+관측으로 구별할 수 없는 입력들을 하나로 묶는다. 이제 표준 내적을
+부여하면 그 몫의 대표를 핵에 직교하는 부분에서 고를 수 있다.</p>
+<figure>
+<img src="../assets/pseudoinverse-spaces.svg"
+alt="입력과 출력의 네 기본 부분공간" />
+<figcaption aria-hidden="true">입력과 출력의 네 기본
+부분공간</figcaption>
+</figure>
+<table>
+<colgroup>
+<col style="width: 23%" />
+<col style="width: 23%" />
+<col style="width: 30%" />
+<col style="width: 23%" />
+</colgroup>
+<thead>
+<tr>
+<th>부분공간</th>
+<th>어디에 있는가?</th>
+<th style="text-align: right;">차원</th>
+<th>실제 질문</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>행공간
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">im</mi><mo>&#8289;</mo></mrow><msup><mi>A</mi><mi mathvariant="sans-serif">𝖳</mi></msup></mrow><annotation encoding="application/x-tex">\operatorname{im}A^{\mathsf T}</annotation></semantics></math>
+(row space)</td>
+<td>입력
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi mathvariant="double-struck">ℝ</mi><mi>n</mi></msup><annotation encoding="application/x-tex">\mathbb R^n</annotation></semantics></math></td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math></td>
+<td>입력의 어떤 선형 조합을 관측할 수 있는가?</td>
+</tr>
+<tr>
+<td>핵
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">ker</mi><mo>&#8289;</mo></mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">\ker A</annotation></semantics></math>
+(null space)</td>
+<td>입력
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi mathvariant="double-struck">ℝ</mi><mi>n</mi></msup><annotation encoding="application/x-tex">\mathbb R^n</annotation></semantics></math></td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">n-r</annotation></semantics></math></td>
+<td>입력을 어떻게 바꾸어도 관측값이 같을까?</td>
+</tr>
+<tr>
+<td>열공간
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">im</mi><mo>&#8289;</mo></mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">\operatorname{im}A</annotation></semantics></math>
+(column space)</td>
+<td>출력
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi mathvariant="double-struck">ℝ</mi><mi>m</mi></msup><annotation encoding="application/x-tex">\mathbb R^m</annotation></semantics></math></td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math></td>
+<td>어떤 관측값을 이 모형으로 만들 수 있을까?</td>
+</tr>
+<tr>
+<td>왼쪽 핵
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">ker</mi><mo>&#8289;</mo></mrow><msup><mi>A</mi><mi mathvariant="sans-serif">𝖳</mi></msup></mrow><annotation encoding="application/x-tex">\ker A^{\mathsf T}</annotation></semantics></math>
+(left null space)</td>
+<td>출력
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi mathvariant="double-struck">ℝ</mi><mi>m</mi></msup><annotation encoding="application/x-tex">\mathbb R^m</annotation></semantics></math></td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>−</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">m-r</annotation></semantics></math></td>
+<td>관측에 어떤 제약이 있으며, 모형이 설명하지 못하는 방향은
+무엇인가?</td>
+</tr>
+</tbody>
+</table>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>z</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">A^{\mathsf T}z=0</annotation></semantics></math>이면
+모든 입력에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>z</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>A</mi><mi>x</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">z^{\mathsf T}Ax=0</annotation></semantics></math>이다.
+따라서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>z</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>b</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">z^{\mathsf T}b\ne0</annotation></semantics></math>은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>x</mi><mo>=</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">Ax=b</annotation></semantics></math>의
+불능을 증명하는 증거다. 반대로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>h</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">Ah=0</annotation></semantics></math>이면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>A</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">A(x+h)=Ax</annotation></semantics></math>다.
+입력의 핵과 출력의 왼쪽 핵이 서로 다른 문제(해의 비유일성과 존재 여부)를
+설명한다. 이 예들은 실수 공간이며 복소수에서는 행공간을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">im</mi><mo>&#8289;</mo></mrow><msup><mi>A</mi><mo>*</mo></msup></mrow><annotation encoding="application/x-tex">\operatorname{im}A^*</annotation></semantics></math>로
+읽는다.</p>
+<h2 id="대학-입학-집계-총합은-알아도-교차표는-모를-수-있다">2. 대학 입학
+집계 — 총합은 알아도 교차표는 모를 수 있다</h2>
+<p>1973년 UC Berkeley의 6개 학과 입학 집계 UCBAdmissions에서 <a
+href="chi-square.html">카이제곱 노트</a>와 같은 실제 표를 사용한다.
+<input type="checkbox" id="sn-notes-four-subspaces-ref-1" class="margin-toggle"><label for="sn-notes-four-subspaces-ref-1" class="sidenote-number" aria-label="출처 1 열기">1</label><span
+class="sidenote"><sup>1</sup> <a
+href="https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/UCBAdmissions.html">UCBAdmissions</a></span></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th style="text-align: right;">합격</th>
+<th style="text-align: right;">불합격</th>
+<th style="text-align: right;">합계</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>남성</td>
+<td style="text-align: right;">1198</td>
+<td style="text-align: right;">1493</td>
+<td style="text-align: right;">2691</td>
+</tr>
+<tr>
+<td>여성</td>
+<td style="text-align: right;">557</td>
+<td style="text-align: right;">1278</td>
+<td style="text-align: right;">1835</td>
+</tr>
+<tr>
+<td>합계</td>
+<td style="text-align: right;">1755</td>
+<td style="text-align: right;">2771</td>
+<td style="text-align: right;">4526</td>
+</tr>
+</tbody>
+</table>
+<p>이제 원래 네 칸은 보지 못하고 행 합계와 열 합계만 관측했다고
+가정한다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mn>11</mn></msub><mo>,</mo><msub><mi>x</mi><mn>12</mn></msub><mo>,</mo><msub><mi>x</mi><mn>21</mn></msub><mo>,</mo><msub><mi>x</mi><mn>22</mn></msub><msup><mo stretchy="false" form="postfix">)</mo><mi mathvariant="sans-serif">𝖳</mi></msup></mrow><annotation encoding="application/x-tex">x=(x_{11},x_{12},x_{21},x_{22})^{\mathsf T}</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>r</mi><mn>1</mn></msub><mo>,</mo><msub><mi>r</mi><mn>2</mn></msub><mo>,</mo><msub><mi>c</mi><mn>1</mn></msub><mo>,</mo><msub><mi>c</mi><mn>2</mn></msub><msup><mo stretchy="false" form="postfix">)</mo><mi mathvariant="sans-serif">𝖳</mi></msup></mrow><annotation encoding="application/x-tex">b=(r_1,r_2,c_1,c_2)^{\mathsf T}</annotation></semantics></math>를
+정하면 관측은</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>x</mi><mo>=</mo><mi>b</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><mi>b</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2691</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1835</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1755</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>2771</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">Ax=b,\qquad
+A=\begin{pmatrix}1&amp;1&amp;0&amp;0\\0&amp;0&amp;1&amp;1\\1&amp;0&amp;1&amp;0\\0&amp;1&amp;0&amp;1\end{pmatrix},
+\quad b=\begin{pmatrix}2691\\1835\\1755\\2771\end{pmatrix}.</annotation></semantics></math></p>
+<p>행렬의 행은 실제로 무슨 정보를 읽는지, 열은 각 칸 한 명이 어느 집계에
+기여하는지를 기록한다. 랭크는 3이다.</p>
+<ul>
+<li><strong>핵:</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mi>−</mi><mn>1</mn><mo>,</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mi mathvariant="sans-serif">𝖳</mi></msup></mrow><annotation encoding="application/x-tex">h=(1,-1,-1,1)^{\mathsf T}</annotation></semantics></math>를
+더하면 총합이 변하지 않는다. 실제 표에
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>를
+100배 더한
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1298</mn><mo>,</mo><mn>1393</mn><mo>,</mo><mn>457</mn><mo>,</mo><mn>1378</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1298,1393,457,1378)</annotation></semantics></math>도
+같은 네 합계를 만든다. 비음수 정수 조건까지 만족하므로 관측 부족은
+실제로 존재한다.</li>
+<li><strong>행공간:</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>와
+직교하는 3차원 공간이다. 예를 들어 전체 인원, 남녀 인원 차이,
+합격·불합격 인원 차이는 집계에서 읽을 수 있다. 그러나 교차 대비
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>h</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>x</mi></mrow><annotation encoding="application/x-tex">h^{\mathsf T}x</annotation></semantics></math>는
+읽을 수 없다.</li>
+<li><strong>열공간:</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mn>1</mn></msub><mo>+</mo><msub><mi>r</mi><mn>2</mn></msub><mo>=</mo><msub><mi>c</mi><mn>1</mn></msub><mo>+</mo><msub><mi>c</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">r_1+r_2=c_1+c_2</annotation></semantics></math>인
+3차원 출력 공간이다. 전체 인원은 행으로 합해도 열로 합해도 같아야
+한다.</li>
+<li><strong>왼쪽 핵:</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mi>−</mi><mn>1</mn><mo>,</mo><mi>−</mi><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mi mathvariant="sans-serif">𝖳</mi></msup></mrow><annotation encoding="application/x-tex">z=(1,1,-1,-1)^{\mathsf T}</annotation></semantics></math>의
+생성공간이다. 실제
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>z</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>b</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">z^{\mathsf T}b=0</annotation></semantics></math>이다.
+만약 합격 집계를 잘못 옮겨 1756으로 기록하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>z</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>b</mi><mo>=</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">z^{\mathsf T}b=-1</annotation></semantics></math>이
+되어 어떤 표도 네 집계를 동시에 만족시키지 못한다. 이 한 명 오류는
+설명을 위해 일부러 만든 것이다.</li>
+</ul>
+<p><strong>복원해 보면 무엇이 빠졌는지 알 수 있다.</strong> 표준
+유클리드 내적을 이제 선택하고 43.3절의 의사역을 적용하면</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mo>+</mo></msup><mi>b</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1091.5</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1599.5</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>663.5</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1171.5</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>x</mi><mo>−</mo><msup><mi>A</mi><mo>+</mo></msup><mi>b</mi><mo>=</mo><mn>106.5</mn><mi>h</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">A^+b=\begin{pmatrix}1091.5\\1599.5\\663.5\\1171.5\end{pmatrix},
+\qquad x-A^+b=106.5h.</annotation></semantics></math></p>
+<p>첫 벡터는 정확히 같은 주변합을 만드는 최소 노름의 실수 해다. 두
+벡터를 더하면 실제 표를 복원하지만, 두 번째 벡터는 주변합만으로는 알 수
+없다. 반쪽 인원은 실수 선형계의 해일 뿐 실제 사람 수가 아니다. 또한 이
+최소 노름 표는 통계학의 독립성 모형에서 나오는 기대도수와 다르다. 내적
+또는 별도의 비음수·정수·통계 모형을 선택하는 일과 관측 가능성 자체를
+구분한다.</p>
+<h2 id="항공-여객-자료-연도와-월의-효과를-분리할-수-있는가">3. 항공 여객
+자료 — 연도와 월의 효과를 분리할 수 있는가?</h2>
+<p>R의 내장 자료 AirPassengers는 1949–1960년 국제 항공 여객 수(천 명)다.
+공개된 <a
+href="https://github.com/gmonaci/ARIMA/blob/master/international-airline-passengers.csv">월별
+자료 표</a>의 처음 24개 값을 사용한다.
+<input type="checkbox" id="sn-notes-four-subspaces-ref-2" class="margin-toggle"><label for="sn-notes-four-subspaces-ref-2" class="sidenote-number" aria-label="출처 2 열기">2</label><span
+class="sidenote"><sup>2</sup> <a
+href="https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/AirPassengers.html">AirPassengers</a></span></p>
+<table style="width:99%;">
+<colgroup>
+<col style="width: 5%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+</colgroup>
+<thead>
+<tr>
+<th>연도</th>
+<th style="text-align: right;">1월</th>
+<th style="text-align: right;">2월</th>
+<th style="text-align: right;">3월</th>
+<th style="text-align: right;">4월</th>
+<th style="text-align: right;">5월</th>
+<th style="text-align: right;">6월</th>
+<th style="text-align: right;">7월</th>
+<th style="text-align: right;">8월</th>
+<th style="text-align: right;">9월</th>
+<th style="text-align: right;">10월</th>
+<th style="text-align: right;">11월</th>
+<th style="text-align: right;">12월</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1949</td>
+<td style="text-align: right;">112</td>
+<td style="text-align: right;">118</td>
+<td style="text-align: right;">132</td>
+<td style="text-align: right;">129</td>
+<td style="text-align: right;">121</td>
+<td style="text-align: right;">135</td>
+<td style="text-align: right;">148</td>
+<td style="text-align: right;">148</td>
+<td style="text-align: right;">136</td>
+<td style="text-align: right;">119</td>
+<td style="text-align: right;">104</td>
+<td style="text-align: right;">118</td>
+</tr>
+<tr>
+<td>1950</td>
+<td style="text-align: right;">115</td>
+<td style="text-align: right;">126</td>
+<td style="text-align: right;">141</td>
+<td style="text-align: right;">135</td>
+<td style="text-align: right;">125</td>
+<td style="text-align: right;">149</td>
+<td style="text-align: right;">170</td>
+<td style="text-align: right;">170</td>
+<td style="text-align: right;">158</td>
+<td style="text-align: right;">133</td>
+<td style="text-align: right;">114</td>
+<td style="text-align: right;">140</td>
+</tr>
+</tbody>
+</table>
+<p>설명 목표를 정하자. 연도별 수준
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>i</mi></msub><annotation encoding="application/x-tex">a_i</annotation></semantics></math>와
+해마다 공통인 월별 효과
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mi>j</mi></msub><annotation encoding="application/x-tex">b_j</annotation></semantics></math>를
+더하여
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>≈</mo><msub><mi>a</mi><mi>i</mi></msub><mo>+</mo><msub><mi>b</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">y_{ij}\approx a_i+b_j</annotation></semantics></math>로
+표현하고 싶다. 이 모형은 두 해를 비교하는 설명용 가법 모형이며 장기
+예측이나 인과 모형이 아니다.</p>
+<p>24개 관측을 행 우선으로 펼친다. 입력 변수는 연도 효과 2개와 월 효과
+12개, 총 14개다. 설계행렬은 각
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo>,</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(i,j)</annotation></semantics></math>
+위치에서 연도
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>와
+월
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>의
+두 열에만 1이 들어간
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>24</mn><mo>×</mo><mn>14</mn></mrow><annotation encoding="application/x-tex">24\times14</annotation></semantics></math>
+행렬이다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mo stretchy="false" form="prefix">[</mo><msub><mi>I</mi><mn>2</mn></msub><mo>⊗</mo><msub><mn mathvariant="bold">𝟏</mn><mn>12</mn></msub><mspace width="0.222em"></mspace><mo>∣</mo><mspace width="0.222em"></mspace><msub><mn mathvariant="bold">𝟏</mn><mn>2</mn></msub><mo>⊗</mo><msub><mi>I</mi><mn>12</mn></msub><mo stretchy="false" form="postfix">]</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">A=[I_2\otimes\mathbf1_{12}\ \mid\ \mathbf1_2\otimes I_{12}].</annotation></semantics></math></p>
+<ul>
+<li><strong>핵 (1차원):</strong> 모든 연도 효과에 같은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>를
+더하고 모든 월 효과에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>를
+빼도 출력을 바꾸지 않는다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mi>−</mi><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>−</mi><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">h=(1,1,-1,\ldots,-1)</annotation></semantics></math>이다.</li>
+<li><strong>행공간 (13차원):</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>h</mi><mo>⟂</mo></msup><annotation encoding="application/x-tex">h^\perp</annotation></semantics></math>다.
+연도 효과의 차이와 월별 효과의 차이 및 전체 수준을 읽을 수 있지만 연도
+효과와 월 효과의 절대 원점은 따로 식별되지 않는다.</li>
+<li><strong>열공간 (13차원):</strong> 연도와 월의 합으로 설명되는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">2\times12</annotation></semantics></math>
+표의 공간이다. 예를 들어 모든 월에서 두 해의 차이가 일정해야 한다.</li>
+<li><strong>왼쪽 핵 (11차원):</strong> 각 행 합과 각 열 합이 모두 0인
+표들이다. 기저로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>e</mi><mn>1</mn></msub><mo>−</mo><msub><mi>e</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>f</mi><mi>j</mi></msub><mo>−</mo><msub><mi>f</mi><mn>12</mn></msub><msup><mo stretchy="false" form="postfix">)</mo><mi mathvariant="sans-serif">𝖳</mi></msup></mrow><annotation encoding="application/x-tex">(e_1-e_2)(f_j-f_{12})^{\mathsf T}</annotation></semantics></math>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>=</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>11</mn></mrow><annotation encoding="application/x-tex">j=1,\ldots,11</annotation></semantics></math>)를
+쓸 수 있다. 여기서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>e</mi><mi>i</mi></msub><annotation encoding="application/x-tex">e_i</annotation></semantics></math>는
+연도 기저,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mi>j</mi></msub><annotation encoding="application/x-tex">f_j</annotation></semantics></math>는
+월 기저다. 이는 특정 월의 전년 대비 변화가 다른 월과 얼마나 다른지를
+읽는 대비다.</li>
+</ul>
+<p>실제 1950년 1월의 증가량은 3천 명이고 7월은 22천 명이다. 두 증가량의
+차이 19천 명은 모형의 열공간으로 설명할 수 없는 대비 하나다. 실제
+데이터에서 왼쪽 핵 방향이 단순한 이름이 아니라 <strong>모형이 놓친
+현상을 직접 측정하는 방향</strong>이라는 것을 볼 수 있다.</p>
+<h2 id="직합과-사영-실제-자료를-네-조각으로-나눈다">4. 직합과 사영 —
+실제 자료를 네 조각으로 나눈다</h2>
+<p>관측을 행렬
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math>로
+유지하고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>는
+연도별 평균을 각 행에 반복하는 사영,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>는
+월별 평균을 각 열에 반복하는 사영으로 정한다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>Y</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>Y</mi><msub><mi>J</mi><mn>12</mn></msub></mrow><annotation encoding="application/x-tex">P(Y)=YJ_{12}</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo stretchy="false" form="prefix">(</mo><mi>Y</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>J</mi><mn>2</mn></msub><mi>Y</mi></mrow><annotation encoding="application/x-tex">Q(Y)=J_2Y</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>J</mi><mi>k</mi></msub><mo>=</mo><msub><mn mathvariant="bold">𝟏</mn><mi>k</mi></msub><msubsup><mn mathvariant="bold">𝟏</mn><mi>k</mi><mi mathvariant="sans-serif">𝖳</mi></msubsup><mi>/</mi><mi>k</mi></mrow><annotation encoding="application/x-tex">J_k=\mathbf1_k\mathbf1_k^{\mathsf T}/k</annotation></semantics></math>이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>J</mi><mi>k</mi><mn>2</mn></msubsup><mo>=</mo><msub><mi>J</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">J_k^2=J_k</annotation></semantics></math>이므로
+각각 사영이고, 좌우 곱은 결합법칙에 의해
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mi>Q</mi><mo>=</mo><mi>Q</mi><mi>P</mi></mrow><annotation encoding="application/x-tex">PQ=QP</annotation></semantics></math>이다.
+Frobenius 내적을 선택하면 둘 다 직교사영이다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mo>=</mo><mi>P</mi><mi>Q</mi><mi>Y</mi><mo>+</mo><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo>−</mo><mi>Q</mi><mo stretchy="false" form="postfix">)</mo><mi>Y</mi><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo>−</mo><mi>P</mi><mo stretchy="false" form="postfix">)</mo><mi>Q</mi><mi>Y</mi><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo>−</mo><mi>P</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo>−</mo><mi>Q</mi><mo stretchy="false" form="postfix">)</mo><mi>Y</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">Y=PQY+P(I-Q)Y+(I-P)QY+(I-P)(I-Q)Y.</annotation></semantics></math></p>
+<table>
+<thead>
+<tr>
+<th>조각</th>
+<th style="text-align: right;">차원</th>
+<th>의미</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mi>Q</mi><mi>Y</mi></mrow><annotation encoding="application/x-tex">PQY</annotation></semantics></math></td>
+<td style="text-align: right;">1</td>
+<td>전체 평균</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo>−</mo><mi>Q</mi><mo stretchy="false" form="postfix">)</mo><mi>Y</mi></mrow><annotation encoding="application/x-tex">P(I-Q)Y</annotation></semantics></math></td>
+<td style="text-align: right;">1</td>
+<td>연도 효과</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo>−</mo><mi>P</mi><mo stretchy="false" form="postfix">)</mo><mi>Q</mi><mi>Y</mi></mrow><annotation encoding="application/x-tex">(I-P)QY</annotation></semantics></math></td>
+<td style="text-align: right;">11</td>
+<td>월 효과</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo>−</mo><mi>P</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo>−</mo><mi>Q</mi><mo stretchy="false" form="postfix">)</mo><mi>Y</mi></mrow><annotation encoding="application/x-tex">(I-P)(I-Q)Y</annotation></semantics></math></td>
+<td style="text-align: right;">11</td>
+<td>연도·월 상호작용(잔차)</td>
+</tr>
+</tbody>
+</table>
+<p>총 차원은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mn>1</mn><mo>+</mo><mn>11</mn><mo>+</mo><mn>11</mn><mo>=</mo><mn>24</mn></mrow><annotation encoding="application/x-tex">1+1+11+11=24</annotation></semantics></math>다.
+마지막 공간은 왼쪽 핵이다. 앞 세 공간의 직합은 열공간이며
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>+</mo><mi>Q</mi><mo>−</mo><mi>P</mi><mi>Q</mi></mrow><annotation encoding="application/x-tex">P+Q-PQ</annotation></semantics></math>가
+그 직교사영이다. 실제 전체 평균은 133.1667, 연도 평균은 126.6667과
+139.6667이다. 1월 월 평균은 113.5, 7월은 159이다. 따라서 적합된 1949년
+1월은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>126.6667</mn><mo>+</mo><mn>113.5</mn><mo>−</mo><mn>133.1667</mn><mo>=</mo><mn>107</mn></mrow><annotation encoding="application/x-tex">126.6667+113.5-133.1667=107</annotation></semantics></math>이고
+실제 관측 112와의 차이는 5다. 1950년 1월의 적합값은 120이고 잔차는 -5다.
+전체 잔차 제곱합은 303이다(단위는 천 명의 제곱).</p>
+<p><strong>같은 직합, 다른 분해 기준.</strong> 기준월 1월을 0으로 정하는
+대신 월 효과 평균을 0으로 정할 수도 있다. 원래 입력의 핵을 제거하는
+보공간이 달라진다. 전자는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mn>1</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">b_1=0</annotation></semantics></math>,
+후자는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>j</mi></msub><msub><mi>b</mi><mi>j</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\sum_j b_j=0</annotation></semantics></math>을
+만족하는 계수 한 벌을 선택한다. 두 조건 모두 핵 방향과 교차가 0이고 모든
+입력은 그 보공간과 핵의 합으로 유일하게 분해된다. 예컨대 적합된 1월 수치
+107, 120을 연도 효과로 두고 월별 편차를 기록하면 첫번째 규약이다. 평균 0
+규약에서는 연도 효과가 126.6667, 139.6667이다. 두 계수 표현은 같은
+적합값을 만든다. 일반 사영(25장)과 직교사영(39장)의 차이 및 기준 선택을
+실제 자료에 적용한 것이다.</p>
+<p><strong>정리:</strong> 직합은 어떤 정보를 구별하여 표현할지, 사영은
+무엇을 남길지, 행공간과 핵은 입력에서 어떤 것이 식별되는지, 열공간과
+왼쪽 핵은 출력에서 어떤 것이 설명 가능한지를 알려 준다. SVD는 이 구조를
+계산 가능한 정규직교기저로 표현한다. 이제 분광 실험과 Iris 회귀에 같은
+구조를 적용한다.</p>
+<h2 id="수소-방출-스펙트럼-절대-에너지는-모르지만-차이는-결정된다">5.
+수소 방출 스펙트럼 — 절대 에너지는 모르지만 차이는 결정된다</h2>
+<p><a href="quantum.html">양자역학 노트의 실제 분광 실습</a>에서 사용한
+Andrews University의 2012년 실험 보고서 Part 2의 수소 방출 파장이다. 위
+에너지 준위 3–8에서 아래 준위 2로 떨어지는 여섯 전이를 측정했다.
+<input type="checkbox" id="sn-notes-four-subspaces-ref-3" class="margin-toggle"><label for="sn-notes-four-subspaces-ref-3" class="sidenote-number" aria-label="출처 3 열기">3</label><span
+class="sidenote"><sup>3</sup> <a
+href="https://www.andrews.edu/~wheelerj/lab10/index.html">실험
+보고서</a></span></p>
+<table>
+<thead>
+<tr>
+<th>위 준위</th>
+<th style="text-align: right;">3</th>
+<th style="text-align: right;">4</th>
+<th style="text-align: right;">5</th>
+<th style="text-align: right;">6</th>
+<th style="text-align: right;">7</th>
+<th style="text-align: right;">8</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>실측 파장 (nm)</td>
+<td style="text-align: right;">656</td>
+<td style="text-align: right;">486</td>
+<td style="text-align: right;">434</td>
+<td style="text-align: right;">410</td>
+<td style="text-align: right;">397</td>
+<td style="text-align: right;">389</td>
+</tr>
+</tbody>
+</table>
+<p>광자 에너지
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mi>j</mi></msub><mo>=</mo><mi>h</mi><mi>c</mi><mi>/</mi><msub><mi>λ</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">b_j=hc/\lambda_j</annotation></semantics></math>로
+변환하자. 미지수는 일곱 준위의 에너지
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>E</mi><mn>2</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>E</mi><mn>8</mn></msub><msup><mo stretchy="false" form="postfix">)</mo><mi mathvariant="sans-serif">𝖳</mi></msup></mrow><annotation encoding="application/x-tex">x=(E_2,\dots,E_8)^{\mathsf T}</annotation></semantics></math>이다.
+관측행렬은</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>A</mi><mi>x</mi><mo>=</mo><mi>b</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">A=\begin{pmatrix}
+-1&amp;1&amp;0&amp;0&amp;0&amp;0&amp;0\\
+-1&amp;0&amp;1&amp;0&amp;0&amp;0&amp;0\\
+-1&amp;0&amp;0&amp;1&amp;0&amp;0&amp;0\\
+-1&amp;0&amp;0&amp;0&amp;1&amp;0&amp;0\\
+-1&amp;0&amp;0&amp;0&amp;0&amp;1&amp;0\\
+-1&amp;0&amp;0&amp;0&amp;0&amp;0&amp;1
+\end{pmatrix},\qquad Ax=b.</annotation></semantics></math></p>
+<p>이번에는 랭크 6인 넓은 행렬이다.</p>
+<table>
+<colgroup>
+<col style="width: 30%" />
+<col style="width: 40%" />
+<col style="width: 30%" />
+</colgroup>
+<thead>
+<tr>
+<th>공간</th>
+<th style="text-align: right;">차원</th>
+<th>무엇을 의미하나?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Row space</td>
+<td style="text-align: right;">6</td>
+<td>에너지들의 차이, 즉 계수의 합이 0인 대비</td>
+</tr>
+<tr>
+<td>Null space</td>
+<td style="text-align: right;">1</td>
+<td>모든 에너지를 같은 값만큼 올리거나 내리는 방향
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mn mathvariant="bold">𝟏</mn><mn>7</mn></msub><annotation encoding="application/x-tex">\mathbf1_7</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>Column space</td>
+<td style="text-align: right;">6</td>
+<td>여섯 차이의 모든 실수 벡터</td>
+</tr>
+<tr>
+<td>Left null space</td>
+<td style="text-align: right;">0</td>
+<td>이 관측만으로 여섯 차이 사이에 검사할 선형 일관성 제약은 없다</td>
+</tr>
+</tbody>
+</table>
+<p>관측된 여섯 차이는 모두 정확히 맞출 수 있지만, 절대 에너지는 결정할
+수 없다. 기준
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mn>2</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">E_2=0</annotation></semantics></math>을
+정하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><msub><mi>b</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>b</mi><mn>6</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">x=(0,b_1,\dots,b_6)</annotation></semantics></math>이고,
+최소 노름을 택하면 이 벡터의 평균을 모든 성분에서 빼면 된다. 두 입력은
+서로 다르지만 관측은 완전히 같다.</p>
+<p><strong>모형을 추가하면 네 공간이 바뀐다.</strong> 에너지 차이가
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mi>j</mi></msub><mo>=</mo><mi>R</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mi>/</mi><mn>4</mn><mo>−</mo><mn>1</mn><mi>/</mi><msubsup><mi>n</mi><mi>j</mi><mn>2</mn></msubsup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">b_j=R(1/4-1/n_j^2)</annotation></semantics></math>라는
+수소의 가법적 에너지 준위 모형으로 설명된다고 가정하자. 이제 미지수는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>
+하나, 행렬은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mo>×</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">6\times1</annotation></semantics></math>이다.
+열공간은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mi>j</mi></msub><mo>=</mo><mn>1</mn><mi>/</mi><mn>4</mn><mo>−</mo><mn>1</mn><mi>/</mi><msubsup><mi>n</mi><mi>j</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">d_j=1/4-1/n_j^2</annotation></semantics></math>가
+만드는 직선이고, 왼쪽 핵은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>에
+직교하는 5차원이다. 핵은 0이고 행공간은 1차원이다. 따라서 앞의
+모형에서는 존재하지 않던 관측 잔차가 여기서는 생긴다. 예를 들어
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mn>4</mn></msub><msub><mi>b</mi><mn>3</mn></msub><mo>−</mo><msub><mi>d</mi><mn>3</mn></msub><msub><mi>b</mi><mn>4</mn></msub></mrow><annotation encoding="application/x-tex">d_4 b_3-d_3 b_4</annotation></semantics></math>
+(아래첨자는 준위 번호)는 3번과 4번 선이 같은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>로
+설명되는지 보는 대비다. 잔차가 0이 아니더라도 측정 정밀도와 모형 근사
+오차가 있으므로 곧바로 물리법칙을 기각하지 않는다. 같은 데이터라도
+<strong>어떤 입력과 어떤 모형 행렬을 선택하느냐에 따라 네 공간이
+달라진다.</strong></p>
+<h2
+id="붓꽃의-꽃받침과-꽃잎-길이-입력은-유일해도-출력은-맞지-않을-수-있다">6.
+붓꽃의 꽃받침과 꽃잎 길이 — 입력은 유일해도 출력은 맞지 않을 수
+있다</h2>
+<p>43장의 <a href="../examples/iris-two-columns.csv"
+download="iris-two-columns.csv">실제 Iris 자료</a>, UCI 출처를 사용한다.
+관측은 여섯 개체의 꽃받침 길이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>와
+꽃잎 길이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>이다.
+<input type="checkbox" id="sn-notes-four-subspaces-ref-4" class="margin-toggle"><label for="sn-notes-four-subspaces-ref-4" class="sidenote-number" aria-label="출처 4 열기">4</label><span
+class="sidenote"><sup>4</sup> <a
+href="https://doi.org/10.24432/C56C76">UCI 출처</a></span></p>
+<table>
+<thead>
+<tr>
+<th>개체</th>
+<th style="text-align: right;">1</th>
+<th style="text-align: right;">2</th>
+<th style="text-align: right;">3</th>
+<th style="text-align: right;">4</th>
+<th style="text-align: right;">5</th>
+<th style="text-align: right;">6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+(cm)</td>
+<td style="text-align: right;">5.1</td>
+<td style="text-align: right;">4.9</td>
+<td style="text-align: right;">7.0</td>
+<td style="text-align: right;">6.4</td>
+<td style="text-align: right;">6.3</td>
+<td style="text-align: right;">5.8</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>
+(cm)</td>
+<td style="text-align: right;">1.4</td>
+<td style="text-align: right;">1.4</td>
+<td style="text-align: right;">4.7</td>
+<td style="text-align: right;">4.5</td>
+<td style="text-align: right;">6.0</td>
+<td style="text-align: right;">5.1</td>
+</tr>
+</tbody>
+</table>
+<p>먼저
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>≈</mo><msub><mi>β</mi><mn>0</mn></msub><mo>+</mo><msub><mi>β</mi><mn>1</mn></msub><mi>s</mi></mrow><annotation encoding="application/x-tex">y\approx \beta_0+\beta_1s</annotation></semantics></math>라는
+직선으로 설명한다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mo stretchy="false" form="prefix">[</mo><mn mathvariant="bold">𝟏</mn><mo>,</mo><mi>s</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">A=[\mathbf1,s]</annotation></semantics></math>는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mo>×</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">6\times2</annotation></semantics></math>이고
+랭크 2이다.</p>
+<table>
+<colgroup>
+<col style="width: 30%" />
+<col style="width: 40%" />
+<col style="width: 30%" />
+</colgroup>
+<thead>
+<tr>
+<th>공간</th>
+<th style="text-align: right;">차원</th>
+<th>의미</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Row space</td>
+<td style="text-align: right;">2</td>
+<td>절편과 기울기를 구분할 수 있다</td>
+</tr>
+<tr>
+<td>Null space</td>
+<td style="text-align: right;">0</td>
+<td>같은 적합값을 만드는 다른 계수는 없다</td>
+</tr>
+<tr>
+<td>Column space</td>
+<td style="text-align: right;">2</td>
+<td>상수와 꽃받침 길이의 선형결합으로 설명되는 6개 출력</td>
+</tr>
+<tr>
+<td>Left null space</td>
+<td style="text-align: right;">4</td>
+<td>합이 0이고 꽃받침 길이와 내적도 0인 출력 대비</td>
+</tr>
+</tbody>
+</table>
+<p>최소제곱해는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>7.744977</mn><mo>,</mo><mn>1.959714</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-7.744977,1.959714)</annotation></semantics></math>이고
+잔차는 약
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>0.850</mn><mo>,</mo><mi>−</mi><mn>0.458</mn><mo>,</mo><mi>−</mi><mn>1.273</mn><mo>,</mo><mi>−</mi><mn>0.297</mn><mo>,</mo><mn>1.399</mn><mo>,</mo><mn>1.479</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-0.850,-0.458,-1.273,-0.297,1.399,1.479)</annotation></semantics></math>이다.
+잔차합과
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>에
+대한 내적이 모두 0이다. 잔차제곱합은 6.783029이다. 정확한 직선으로 모든
+꽃잎 길이를 설명할 수는 없지만, 가장 가까운 출력 및 그 계수는
+유일하다.</p>
+<p>이제 같은 꽃받침 길이를 한 열 더 기록해
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mo stretchy="false" form="prefix">[</mo><mn mathvariant="bold">𝟏</mn><mo>,</mo><mi>s</mi><mo>,</mo><mi>s</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">B=[\mathbf1,s,s]</annotation></semantics></math>를
+만들자. 실제 관측은 전혀 바꾸지 않았고 설명변수 표현만 바꿨다.
+43.3.7절의 의사역 실습이다.</p>
+<table>
+<thead>
+<tr>
+<th>공간</th>
+<th
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+(6×2)</th>
+<th
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+(6×3)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Row space</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Null space</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Column space</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Left null space</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+</tr>
+</tbody>
+</table>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>의
+새로운 핵은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mi>−</mi><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,1,-1)</annotation></semantics></math>이다.
+의사역해는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>7.744977</mn><mo>,</mo><mn>0.979857</mn><mo>,</mo><mn>0.979857</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-7.744977,0.979857,0.979857)</annotation></semantics></math>이고
+두 기울기의 합은 이전과 같다. 열공간과 왼쪽 핵은 그대로이므로 적합값과
+잔차가 완전히 같다. 열을 늘렸다고 새로운 관측 정보가 생기는 것은 아니다.
+이 실험은 여섯 실측값으로 식별 가능성을 설명하기 위한 것이지 일반적인
+붓꽃 예측모형을 검증한 것은 아니다.</p>
+<h2 id="네-공간을-함께-비교한다">7. 네 공간을 함께 비교한다</h2>
+<table>
+<thead>
+<tr>
+<th>사례</th>
+<th>행렬 크기</th>
+<th style="text-align: right;">랭크</th>
+<th style="text-align: right;">Row</th>
+<th style="text-align: right;">Null</th>
+<th style="text-align: right;">Column</th>
+<th style="text-align: right;">Left null</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>입학 주변합</td>
+<td>4×4</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>항공 여객 가법 모형</td>
+<td>24×14</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr>
+<td>수소 에너지 차이</td>
+<td>6×7</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>수소 단일 모수 모형</td>
+<td>6×1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>Iris 직선 회귀</td>
+<td>6×2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Iris 중복 변수</td>
+<td>6×3</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">4</td>
+</tr>
+</tbody>
+</table>
+<p>두 종류의 실패를 구분하는 연습을 하자. 왼쪽 핵이 0이면 모든 출력을
+정확히 만들 수 있지만 입력이 유일하다는 뜻은 아니다. 핵이 0이면 정확한
+해가 있을 때 유일하지만 모든 출력을 만들 수 있다는 뜻은 아니다. 복원과
+설명 가능성은 두 개의 서로 다른 질문이다.</p>
+<div id="feedback-note" class="volume-feedback">
+<p><a
+href="mailto:addition.and.multiplication@gmail.com?subject=%E3%80%8A%EB%8D%94%ED%95%98%EA%B8%B0%EC%99%80%20%EA%B3%B1%ED%95%98%EA%B8%B0%E3%80%8B%20%EB%84%A4%20%EA%B8%B0%EB%B3%B8%20%EB%B6%80%EB%B6%84%EA%B3%B5%EA%B0%84%EC%9D%84%20%EC%8B%A4%EC%A0%9C%20%EA%B4%80%EC%B8%A1%EC%97%90%EC%84%9C%20%EC%9D%BD%EA%B8%B0%20%EB%B6%80%EB%A1%9D%EC%97%90%20%EB%8C%80%ED%95%9C%20%EC%9D%98%EA%B2%AC">이
+부록에 의견 보내기</a></p>
+</div>
+</body>
+</html>

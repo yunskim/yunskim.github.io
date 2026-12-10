@@ -1,0 +1,1930 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ko" xml:lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>분포론 — 함수의 값을 읽는 대신 함수 전체를 입력받는다 — 부록</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" data-external="1" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400..700&amp;family=Noto+Serif+KR:wght@400..700&amp;display=swap">
+  <style>
+    /* Adapt the Tufte CSS layout to Pandoc's flat book markup. */
+    html {
+      --book-serif: "Noto Serif KR", "Noto Serif CJK KR", serif;
+      --book-sans: "Noto Sans KR", "Noto Sans CJK KR", sans-serif;
+      --book-mono: Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      --reading-width: 42rem;
+      color: #111;
+      background: #fffff8;
+      color-scheme: light;
+      font-family: var(--book-serif);
+    }
+
+    body {
+      box-sizing: border-box;
+      max-width: 88rem;
+      padding: 3rem clamp(1.25rem, 10vw, 9rem) 5rem;
+      font-size: 1.0625rem;
+      line-height: 1.75;
+      word-break: keep-all;
+    }
+
+    body > :is(header, nav, p, ul, ol, dl, blockquote, pre, div.sourceCode, hr, h1, h2, h3, h4, h5, h6) {
+      max-width: var(--reading-width);
+    }
+
+    body > :is(ul, ol) {
+      box-sizing: border-box;
+    }
+
+    .math-statement,
+    .math-proof {
+      box-sizing: border-box;
+      max-width: var(--reading-width);
+      margin-block: 1.25rem;
+      padding: 0.65rem clamp(0.75rem, 2.5vw, 1.25rem);
+    }
+
+    .math-statement {
+      border-inline-start: 0.25rem solid #416858;
+      background: #edf3ed;
+    }
+
+    .math-proof {
+      border-inline-start: 0.125rem solid #a8b7af;
+    }
+
+    :is(.math-statement, .math-proof) > :first-child {
+      margin-top: 0;
+    }
+
+    :is(.math-statement, .math-proof) > :last-child {
+      margin-bottom: 0;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--book-serif);
+    }
+
+    table, figcaption {
+      font-family: var(--book-sans);
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      line-height: 1.35;
+    }
+
+    h1 {
+      font-weight: 400;
+      margin-top: 4rem;
+      margin-bottom: 1.5rem;
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      font-style: italic;
+      font-weight: 400;
+      margin-top: 2.1rem;
+      margin-bottom: 1.4rem;
+    }
+
+    h3 {
+      font-size: 1.7rem;
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1;
+      margin-top: 2rem;
+      margin-bottom: 1.4rem;
+    }
+
+    h1[id="노트"] {
+      font-size: 1.9rem;
+    }
+
+    h2.note-group-heading {
+      font-size: 1.25rem;
+      font-style: normal;
+      font-weight: 600;
+      margin-top: 1.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    #title-block-header {
+      margin-bottom: 3.5rem;
+      text-align: left;
+    }
+
+    #title-block-header h1 {
+      margin: 0;
+      font-size: clamp(2.3rem, 5vw, 3.7rem);
+      font-weight: 400;
+      letter-spacing: -0.035em;
+    }
+
+    a:any-link {
+      color: inherit;
+      font-style: italic;
+      text-decoration-line: underline;
+      text-decoration-skip-ink: auto;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.18em;
+    }
+
+    a:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 0.15em;
+    }
+
+    body > hr {
+      width: min(100%, var(--reading-width));
+      margin: 1em 0;
+      border: 0;
+      border-top: 1px solid #ccc;
+    }
+
+    body > table {
+      max-width: 100%;
+      font-size: 0.9em;
+      line-height: 1.5;
+    }
+
+    body > figure {
+      max-width: var(--reading-width);
+      margin: 1.6rem 0;
+    }
+
+    figcaption {
+      margin-top: 0.6rem;
+      color: #555;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+
+    pre,
+    pre > code {
+      font-family: var(--book-mono);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      font-variant-ligatures: none;
+      tab-size: 4;
+    }
+
+    pre > code.sourceCode > span {
+      line-height: inherit;
+    }
+
+    @media screen {
+      div.sourceCode {
+        overflow: visible;
+      }
+
+      pre {
+        box-sizing: border-box;
+        max-width: 100%;
+        padding-inline: 0.75rem;
+        overflow-x: auto;
+        white-space: pre;
+        word-break: normal;
+        overflow-wrap: normal;
+      }
+
+      pre > code,
+      pre > code.sourceCode {
+        white-space: pre;
+        word-break: normal;
+        overflow-wrap: normal;
+      }
+    }
+
+    .fullwidth > figure {
+      max-width: 62rem;
+      margin: 1.6rem 0;
+    }
+
+    .fullwidth img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .margin-toggle {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+    }
+
+    .margin-toggle + label {
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 0.15em;
+    }
+
+    .margin-toggle:focus-visible + label {
+      outline: 2px solid currentColor;
+      outline-offset: 0.15em;
+    }
+
+    .sidenote-number,
+    .sidenote > sup {
+      font-size: 0.75em;
+      vertical-align: super;
+      line-height: 0;
+    }
+
+    .sidenote,
+    .marginnote {
+      display: none;
+      color: #555;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+
+    .heading-with-sidenote > .sidenote {
+      font-weight: normal;
+      font-style: normal;
+    }
+
+    .margin-toggle:checked + label + :is(.sidenote, .marginnote) {
+      display: block;
+      margin: 0.5rem 0;
+    }
+
+    /* Leave room for the reading column, note gap, and outer gutter. */
+    @media screen and (min-width: 60rem) {
+      :is(p, li, .heading-with-sidenote) > :is(.sidenote, .marginnote),
+      :is(p, li, .heading-with-sidenote) > .margin-toggle:checked + label + :is(.sidenote, .marginnote) {
+        --note-width: min(14rem, calc(90vw - var(--reading-width) - 3rem));
+        display: block;
+        float: right;
+        clear: right;
+        width: var(--note-width);
+        margin: 0 calc(-1.75rem - var(--note-width)) 0.5rem 0;
+        overflow-wrap: anywhere;
+      }
+
+      .margin-toggle,
+      .margin-toggle + label:not(.sidenote-number) {
+        display: none;
+      }
+
+      .margin-toggle + .sidenote-number {
+        cursor: auto;
+        text-decoration: none;
+      }
+    }
+
+    math[display="block"] {
+      margin-block: 0.55rem;
+    }
+
+    p:has(> math[display="block"]) {
+      overflow-x: auto;
+    }
+
+    @media screen and (min-width: 68rem) {
+      body > figure:has(> figcaption) {
+        display: grid;
+        grid-template-columns: minmax(0, var(--reading-width)) minmax(8rem, 14rem);
+        gap: 1.75rem;
+        max-width: 57.75rem;
+        align-items: start;
+      }
+
+      body > figure > figcaption {
+        margin-top: 0.2rem;
+      }
+    }
+
+    @media screen and (max-width: 48rem) {
+      body {
+        padding: 1.6rem 1.25rem 3rem;
+        font-size: 1rem;
+      }
+    }
+
+    .page-jump {
+      position: fixed;
+      right: max(0.75rem, env(safe-area-inset-right));
+      bottom: max(0.75rem, env(safe-area-inset-bottom));
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid #a8b7af;
+      border-radius: 0.65rem;
+      background: #fffff8;
+      box-shadow: 0 2px 8px #20393022;
+    }
+
+    .page-jump button {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 34px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: #294c3e;
+      cursor: pointer;
+    }
+
+    .page-jump-icon {
+      display: grid;
+      grid-auto-rows: 5px;
+      align-items: center;
+    }
+
+    .page-jump-icon span {
+      box-sizing: border-box;
+      width: 8px;
+      height: 8px;
+      border-top: 2px solid currentColor;
+      border-left: 2px solid currentColor;
+      transform: translateY(2px) rotate(45deg);
+    }
+
+    .page-jump-icon.is-down {
+      transform: rotate(180deg);
+    }
+
+    .page-jump button + button {
+      border-block-start: 1px solid #d8e0d8;
+    }
+
+    .page-jump button:disabled {
+      color: #687870;
+      opacity: 0.55;
+      cursor: default;
+    }
+
+    .page-jump button:enabled:hover {
+      background: #edf3ed;
+    }
+
+    .page-jump button:focus-visible {
+      outline: 2px solid #416858;
+      outline-offset: -3px;
+    }
+
+    @media print {
+      .page-jump {
+        display: none;
+      }
+
+      html {
+        background: #fff;
+      }
+
+      body {
+        max-width: none;
+        padding: 0;
+      }
+
+      body > :is(header, nav, p, ul, ol, dl, blockquote, pre, hr, figure, h1, h2, h3, h4, h5, h6) {
+        max-width: none;
+      }
+
+      .math-statement,
+      .math-proof {
+        max-width: none;
+      }
+
+      .margin-toggle,
+      .margin-toggle + label {
+        display: none;
+      }
+
+      .sidenote,
+      .marginnote {
+        display: block;
+      }
+
+      body > figure,
+      .fullwidth > figure {
+        break-inside: avoid;
+      }
+    }
+  </style>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const controls = document.createElement("nav");
+      controls.className = "page-jump";
+      controls.setAttribute("aria-label", "페이지 이동");
+
+      const page = document.scrollingElement;
+      const chapters = [...document.querySelectorAll('a[id^="xref-"]')]
+        .filter(anchor => /^xref-[0-9]+[a-z]*$/.test(anchor.id))
+        .map(anchor => {
+          const parent = anchor.closest("p") ?? anchor;
+          const heading = parent.previousElementSibling;
+          return { anchor, start: heading?.matches("h3") ? heading : anchor };
+        });
+      const neighbors = document.getElementById("page-chapter-neighbors")?.dataset;
+      const buttons = new Map();
+
+      function chapterTarget(direction) {
+        if (!chapters.length) return null;
+        let first = 0;
+        let last = chapters.length;
+        while (first < last) {
+          const middle = Math.floor((first + last) / 2);
+          if (chapters[middle].start.getBoundingClientRect().top <= 8) first = middle + 1;
+          else last = middle;
+        }
+        const current = first - 1;
+        const index = direction === "previous" ? current - 1 : current + 1;
+        const chapter = chapters[index];
+        return chapter ? "#" + chapter.anchor.id : neighbors?.[direction] ?? null;
+      }
+
+      for (const [action, label, down, count] of [
+        ["top", "맨 위로", false, 2],
+        ["previous", "이전 장", false, 1],
+        ["next", "다음 장", true, 1],
+        ["bottom", "맨 아래로", true, 2],
+      ]) {
+        const button = document.createElement("button");
+        button.type = "button";
+        const icon = document.createElement("span");
+        icon.className = down ? "page-jump-icon is-down" : "page-jump-icon";
+        icon.setAttribute("aria-hidden", "true");
+        for (let i = 0; i < count; i++) icon.append(document.createElement("span"));
+        button.append(icon);
+        button.title = label;
+        button.setAttribute("aria-label", label);
+        button.addEventListener("click", () => {
+          if (action === "previous" || action === "next") {
+            const target = chapterTarget(action);
+            if (target) window.location.assign(target);
+          } else {
+            window.scrollTo({ top: action === "bottom" ? page.scrollHeight : 0, behavior: "instant" });
+          }
+        });
+        buttons.set(action, button);
+        controls.append(button);
+      }
+
+      function updateChapterButtons() {
+        for (const direction of ["previous", "next"]) {
+          buttons.get(direction).disabled = !chapterTarget(direction);
+        }
+      }
+
+      document.body.append(controls);
+      updateChapterButtons();
+      window.addEventListener("scroll", updateChapterButtons, { passive: true });
+      window.addEventListener("resize", updateChapterButtons);
+    });
+  </script>
+<meta name="description" content="《더하기와 곱하기》 — 분포론 — 함수의 값을 읽는 대신 함수 전체를 입력받는다 — 부록. 주요 내용: 왜 일반 함수로는 부족한가?, 시험함수란 무엇인가?, 쌍대공간과 이중쌍대의 연결, 분포의 엄밀한 정의와 분포 미분, Fourier 변환과 완만분포.">
+<link rel="canonical" href="https://yunskim.github.io/notes/distributions.html">
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">분포론 — 함수의 값을 읽는 대신 함수 전체를 입력받는다
+— 부록</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#왜-일반-함수로는-부족한가"
+id="toc-왜-일반-함수로는-부족한가">1. 왜 일반 함수로는
+부족한가?</a></li>
+<li><a href="#시험함수란-무엇인가" id="toc-시험함수란-무엇인가">2.
+시험함수란 무엇인가?</a></li>
+<li><a href="#쌍대공간과-이중쌍대의-연결"
+id="toc-쌍대공간과-이중쌍대의-연결">3. 쌍대공간과 이중쌍대의
+연결</a></li>
+<li><a href="#분포의-엄밀한-정의와-분포-미분"
+id="toc-분포의-엄밀한-정의와-분포-미분">4. 분포의 엄밀한 정의와 분포
+미분</a></li>
+<li><a href="#fourier-변환과-완만분포"
+id="toc-fourier-변환과-완만분포">5. Fourier 변환과 완만분포</a></li>
+<li><a href="#실제-사용처-필요한-정의만-꺼내-쓴다"
+id="toc-실제-사용처-필요한-정의만-꺼내-쓴다">6. 실제 사용처 — 필요한
+정의만 꺼내 쓴다</a></li>
+<li><a href="#약식-표기의-한계-계산이-달라지는-세-경우"
+id="toc-약식-표기의-한계-계산이-달라지는-세-경우">7. 약식 표기의 한계 —
+계산이 달라지는 세 경우</a></li>
+<li><a href="#미분연산자의-확장-점프와-약한-미분"
+id="toc-미분연산자의-확장-점프와-약한-미분">8. 미분연산자의 확장 —
+점프와 약한 미분</a></li>
+<li><a href="#브라운-운동을-미분하면-백색소음-이미-아는-연산의-결합"
+id="toc-브라운-운동을-미분하면-백색소음-이미-아는-연산의-결합">9. 브라운
+운동을 미분하면 백색소음 — 이미 아는 연산의 결합</a>
+<ul>
+<li><a href="#무엇이-실패하는가-점별-차분"
+id="toc-무엇이-실패하는가-점별-차분">9.1 무엇이 실패하는가 — 점별
+차분</a></li>
+<li><a href="#이미-배운-미분을-적용한다"
+id="toc-이미-배운-미분을-적용한다">9.2 이미 배운 미분을
+적용한다</a></li>
+<li><a href="#왜-백색소음인가-공분산이-내적이-된다"
+id="toc-왜-백색소음인가-공분산이-내적이-된다">9.3 왜 백색소음인가 —
+공분산이 내적이 된다</a></li>
+<li><a href="#유한차원으로-계산해-본다-차분-누적합-공분산"
+id="toc-유한차원으로-계산해-본다-차분-누적합-공분산">9.4 유한차원으로
+계산해 본다 — 차분, 누적합, 공분산</a></li>
+<li><a href="#브라운-다리도-같은-연산으로-미분한다"
+id="toc-브라운-다리도-같은-연산으로-미분한다">9.5 브라운 다리도 같은
+연산으로 미분한다</a></li>
+<li><a href="#무엇을-새로-배웠는가" id="toc-무엇을-새로-배웠는가">9.6
+무엇을 새로 배웠는가?</a></li>
+</ul></li>
+<li><a href="#미분을-보는-눈-공간에서의-변화를-읽는-연산"
+id="toc-미분을-보는-눈-공간에서의-변화를-읽는-연산">10. 미분을 보는 눈 —
+공간에서의 변화를 읽는 연산</a></li>
+<li><a href="#참고" id="toc-참고">참고</a></li>
+</ul>
+</nav>
+<p><a href="../index.html">전체 목차</a> · <a
+href="../index.html#노트">노트 목록</a></p>
+<span id="분포론-함수의-값을-읽는-대신-함수-전체를-입력받는다-부록"></span>
+<p><a href="../index.html">본문</a> · <a href="../index.html">92.5절
+디랙 측도</a> · 94.5절 측도적분 · 103.5절 분포 · 105.4절 충격응답 ·
+109.4절 Fourier 변환</p>
+<p>본문 103.5절에서 도입한 분포론을 여기서 더 자세히 전개한다. 목표는
+국소적분가능 함수와 측도를 연속 쌍대공간에 포함시키고, 미분연산을 그
+공간 전체로 확장하는 이유와 계산법을 이해하는 것이다.</p>
+<h2 id="왜-일반-함수로는-부족한가">1. 왜 일반 함수로는 부족한가?</h2>
+<p>흔히
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\delta(x)</annotation></semantics></math>는
+원점에서 무한대이고 나머지에서 0이며 적분하면 1이라고 소개한다. 보통의
+르베그 적분에서는 한 점에서만 무한대인 음이 아닌 함수의 적분이 0이므로
+그 설명은 정의가 될 수 없다. 1은 높이와 폭을 곱해 얻은 숫자가 아니라
+총질량의 정규화다. 점질량
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>δ</mi><mi>a</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mn mathvariant="bold">𝟏</mn><mi>A</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\delta_a(A)=\mathbf1_A(a)</annotation></semantics></math>를
+측도로 정의하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><mi>f</mi><mspace width="0.167em"></mspace><mi>d</mi><msub><mi>δ</mi><mi>a</mi></msub><mo>=</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\int f\,d\delta_a=f(a)</annotation></semantics></math>가
+성립한다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><msub><mi>δ</mi><mi>a</mi></msub></mrow><annotation encoding="application/x-tex">c\delta_a</annotation></semantics></math>는
+총질량
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>를
+가지며,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>δ</mi><mn>0</mn></msub><annotation encoding="application/x-tex">\delta_0</annotation></semantics></math>은
+합성곱의 항등원이다.</p>
+<p>문제는 한 점의 값을 어떻게 저장하는가보다, 한 점에 집중된 입력이 다른
+함수와 결합할 때 어떤 수를 반환하는가이다. 그래서 대상을 함수 자체 대신
+함수 위의 연산으로 표현한다.</p>
+<p><strong>왜 적분하면 그 점의 값만 남는가 — 적분의 가중치를
+바꾼다.</strong> 일반 리만 합
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>i</mi></msub><mi>f</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>ξ</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mi mathvariant="normal">Δ</mi><msub><mi>x</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\sum_i f(\xi_i)\Delta x_i</annotation></semantics></math>에서는
+각 구간의 길이가 가중치다. 디랙 측도에서는 길이 대신 집합의 질량을
+사용한다. 예를 들어
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">a=3</annotation></semantics></math>이고
+서로소인 구간
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mn>1</mn></msub><mo>=</mo><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo><msub><mi>A</mi><mn>2</mn></msub><mo>=</mo><mo stretchy="false" form="prefix">[</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo><msub><mi>A</mi><mn>3</mn></msub><mo>=</mo><mo stretchy="false" form="prefix">[</mo><mn>4</mn><mo>,</mo><mn>6</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">A_1=[0,2), A_2=[2,4), A_3=[4,6]</annotation></semantics></math>에
+각각 10, 20, 30의 값을 갖는 단순함수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>를
+생각하자. 측도의 가중치와 적분은</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>δ</mi><mn>3</mn></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>A</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>,</mo><msub><mi>δ</mi><mn>3</mn></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>A</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>,</mo><msub><mi>δ</mi><mn>3</mn></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>A</mi><mn>3</mn></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><mo>∫</mo><mi>s</mi><mspace width="0.167em"></mspace><mi>d</mi><msub><mi>δ</mi><mn>3</mn></msub><mo>=</mo><mn>0</mn><mo>⋅</mo><mn>10</mn><mo>+</mo><mn>1</mn><mo>⋅</mo><mn>20</mn><mo>+</mo><mn>0</mn><mo>⋅</mo><mn>30</mn><mo>=</mo><mn>20</mn><mo>=</mo><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">(\delta_3(A_1),\delta_3(A_2),\delta_3(A_3))=(0,1,0),\qquad
+\int s\,d\delta_3=0\cdot10+1\cdot20+0\cdot30=20=s(3).</annotation></semantics></math></p>
+<p>이는 선형대수에서 행벡터
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>e</mi><mn>2</mn><mi mathvariant="sans-serif">𝖳</mi></msubsup><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">e_2^{\mathsf T}=(0,1,0)</annotation></semantics></math>을
+곱하여 두 번째 좌표만 추출하는 것과 같다. 일반 함수에 대해서도
+단순함수로 근사하면 같은 구조를 얻는다(본문 94.5절의 증명). 적분 기호가
+같아도 기준 측도가 달라지면 읽는 정보가 달라진다.</p>
+<p><strong>왜 하필 계단함수인가 — 높이를 곱하는 것과 증가량을 곱하는
+것은 다르다.</strong> 같은 분할과 같은 대표점에서 두 적분을
+비교하자.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><munder><mrow><munder><mo>∑</mo><mi>i</mi></munder><mi>f</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>ξ</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>ξ</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><msub><mi>x</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><mo accent="true">⏟</mo></munder><mtext mathvariant="normal">일반 리만 합</mtext></munder><mspace width="2.0em"></mspace><mtext mathvariant="normal">vs.</mtext><mspace width="2.0em"></mspace><munder><munder><mrow><munder><mo>∑</mo><mi>i</mi></munder><mi>f</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>ξ</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>H</mi><mi>a</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mi>H</mi><mi>a</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><mo accent="true">⏟</mo></munder><mtext mathvariant="normal">리만–스틸체스 합</mtext></munder><mi>.</mi></mrow><annotation encoding="application/x-tex">\underbrace{\sum_i f(\xi_i)g(\xi_i)(x_i-x_{i-1})}_{\text{일반 리만 합}}
+\qquad\text{vs.}\qquad
+\underbrace{\sum_i f(\xi_i)(H_a(x_i)-H_a(x_{i-1}))}_{\text{리만–스틸체스 합}}.</annotation></semantics></math></p>
+<p>왼쪽에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>=</mo><msub><mn mathvariant="bold">𝟏</mn><mrow><mo stretchy="false" form="prefix">{</mo><mi>a</mi><mo stretchy="false" form="postfix">}</mo></mrow></msub></mrow><annotation encoding="application/x-tex">g=\mathbf1_{\{a\}}</annotation></semantics></math>를
+택하면 많아야 두 칸(공통 끝점인 경우)이 기여하며 합의 절댓값은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo stretchy="false" form="prefix">|</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="postfix">∥</mo><mi>P</mi><mo stretchy="false" form="postfix">∥</mo></mrow><annotation encoding="application/x-tex">2|f(a)|\|P\|</annotation></semantics></math>
+이하이므로 0으로 수렴한다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">g(a)</annotation></semantics></math>를
+아무리 큰 유한수로 바꾸어도 마찬가지다. 무한대로 바꾸면 일반 리만 적분의
+유계성 조건을 위반하며, 르베그 길이 측도로는 한 점의 질량이 여전히
+0이다. 더 일반적으로 유계인 리만 적분가능 밀도
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>로는
+모든 연속
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>에
+대해 점평가를 구현할 수 없다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>ε</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">max</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mo stretchy="false" form="prefix">|</mo><mi>x</mi><mo>−</mo><mi>a</mi><mo stretchy="false" form="prefix">|</mo><mi>/</mi><mi>ε</mi><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f_\varepsilon(x)=\max(1-|x-a|/\varepsilon,0)</annotation></semantics></math>를
+넣으면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>ε</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">f_\varepsilon(a)=1</annotation></semantics></math>이지만
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mo>∫</mo><msub><mi>f</mi><mi>ε</mi></msub><mi>g</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo stretchy="false" form="prefix">|</mo><mo>≤</mo><mo stretchy="false" form="postfix">∥</mo><mi>g</mi><msub><mo stretchy="false" form="postfix">∥</mo><mi>∞</mi></msub><mi>ε</mi><mo>→</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">|\int f_\varepsilon g\,dx|\le\|g\|_\infty\varepsilon\to0</annotation></semantics></math>이기
+때문이다.</p>
+<p>오른쪽에서는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>H</mi><mi>a</mi></msub><annotation encoding="application/x-tex">H_a</annotation></semantics></math>
+자체의 높이가 아닌 두 끝점의 차이를 사용한다. 예를 들어
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">a=3</annotation></semantics></math>인
+경우:</p>
+<table>
+<thead>
+<tr>
+<th>칸</th>
+<th style="text-align: right;">길이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\Delta x</annotation></semantics></math></th>
+<th style="text-align: right;">증가량
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>H</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">\Delta H_3</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>2</mn><mo>,</mo><mn>2.9</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[2,2.9]</annotation></semantics></math></td>
+<td style="text-align: right;">0.9</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>2.9</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[2.9,3]</annotation></semantics></math></td>
+<td style="text-align: right;">0.1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[3,4]</annotation></semantics></math></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>2.999</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[2.999,3]</annotation></semantics></math>
+(더 좁은 분할의 칸)</td>
+<td style="text-align: right;">0.001</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+<p>점프를 포함하는 칸은 폭이 얼마든지 증가량이 정확히 1이다. 폭을 줄이면
+리만 합에서는 유한한 높이와 곱한 면적이 0으로 사라지지만, 스틸체스
+합에서는 가중치 1이 그대로 남고 대표점의 위치만
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>에
+가까워진다. 계단함수를 쓰는 이유가 바로 이것이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>a</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>δ</mi><mi>a</mi></msub><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mi>∞</mi><mo>,</mo><mi>x</mi><mo stretchy="false" form="postfix">]</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">H_a(x)=\delta_a((-\infty,x])</annotation></semantics></math>는
+해당 위치까지 쌓인 질량을 저장하고,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>a</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mi>H</mi><mi>a</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>δ</mi><mi>a</mi></msub><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">]</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">H_a(v)-H_a(u)=\delta_a((u,v])</annotation></semantics></math>는
+그 구간의 질량을 꺼낸다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>H</mi><mi>a</mi></msub><annotation encoding="application/x-tex">H_a</annotation></semantics></math>를
+보통의 밀도처럼
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><msub><mi>H</mi><mi>a</mi></msub></mrow><annotation encoding="application/x-tex">fH_a</annotation></semantics></math>로
+곱하여 리만 적분하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mi>a</mi><mi>q</mi></msubsup><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int_a^q f(x)\,dx</annotation></semantics></math>가
+되어 전혀 다른 결과를 얻는다.</p>
+<p><strong>좁은 펄스를 곱하는 방법과의 차이.</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>ε</mi></msub><mo>=</mo><msup><mi>ε</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><msub><mn mathvariant="bold">𝟏</mn><mrow><mo stretchy="false" form="prefix">[</mo><mi>a</mi><mo>−</mo><mi>ε</mi><mi>/</mi><mn>2</mn><mo>,</mo><mi>a</mi><mo>+</mo><mi>ε</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">]</mo></mrow></msub></mrow><annotation encoding="application/x-tex">g_\varepsilon=\varepsilon^{-1}\mathbf1_{[a-\varepsilon/2,a+\varepsilon/2]}</annotation></semantics></math>라면
+각
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\varepsilon&gt;0</annotation></semantics></math>에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><mi>f</mi><msub><mi>g</mi><mi>ε</mi></msub><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int f g_\varepsilon\,dx</annotation></semantics></math>는
+일반 리만 적분이며, 원점 대신
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+주변의 평균을 구한다. 연속
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>에
+대해 그 평균은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f(a)</annotation></semantics></math>로
+수렴한다. 하지만 먼저
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>ε</mi></msub><annotation encoding="application/x-tex">g_\varepsilon</annotation></semantics></math>의
+점별 극한을 취하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>에서
+발산하고 다른 곳에서 0이므로 일반 리만 적분의 대상이 아니다. 따라서 리만
+적분으로 <strong>근사열의 적분값의 극한</strong>을 계산할 수는 있지만,
+델타를 보통 밀도함수로 곱해서 직접 적분하는 것은 불가능하다.</p>
+<p>한편
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>∈</mo><msup><mi>C</mi><mn>1</mn></msup><mo stretchy="false" form="prefix">[</mo><mi>p</mi><mo>,</mo><mi>q</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">f\in C^1[p,q]</annotation></semantics></math>이면
+스틸체스 부분적분으로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mi>p</mi><mi>q</mi></msubsup><mi>f</mi><mspace width="0.167em"></mspace><mi>d</mi><msub><mi>H</mi><mi>a</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">[</mo><mi>f</mi><msub><mi>H</mi><mi>a</mi></msub><msubsup><mo stretchy="false" form="postfix">]</mo><mi>p</mi><mi>q</mi></msubsup><mo>−</mo><msubsup><mo>∫</mo><mi>p</mi><mi>q</mi></msubsup><msub><mi>H</mi><mi>a</mi></msub><msup><mi>f</mi><mo>′</mo></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msubsup><mo>∫</mo><mi>a</mi><mi>q</mi></msubsup><msup><mi>f</mi><mo>′</mo></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\int_p^q f\,dH_a=[fH_a]_p^q-\int_p^q H_a f&#39;\,dx=f(q)-\int_a^q f&#39;\,dx=f(a)</annotation></semantics></math>로
+계산할 수도 있다. 오른쪽의 적분은 보통 리만 적분이지만 이것은 미분을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>
+쪽으로 옮긴 계산 공식이지
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>δ</mi><mi>a</mi></msub><annotation encoding="application/x-tex">\delta_a</annotation></semantics></math>를
+보통 함수로 만든 것은 아니다. 콤팩트 지지 시험함수에서는 경계항이 사라져
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>D</mi><msub><mi>H</mi><mi>a</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>f</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><msubsup><mo>∫</mo><mi>a</mi><mi>∞</mi></msubsup><msup><mi>f</mi><mo>′</mo></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(DH_a)(f)=-\int_a^\infty f&#39;\,dx=f(a)</annotation></semantics></math>가
+된다(본문 103.5절). 결국 계단의 증가량, 디랙 측도의 질량, 계단의 분포
+미분은 세 가지 언어로 동일한 점평가를 표현한다.</p>
+<p><strong>르베그 적분만 가능한가?</strong> 아니다. 리만–스틸체스
+적분(본문 69A장)에서는 길이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>x</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\Delta x_i</annotation></semantics></math>
+대신 누적함수의 증가량을 가중치로 사용한다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&lt;</mo><mi>a</mi><mo>&lt;</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">p&lt;a&lt;q</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>a</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mn mathvariant="bold">𝟏</mn><mrow><mo stretchy="false" form="prefix">[</mo><mi>a</mi><mo>,</mo><mi>∞</mi><mo stretchy="false" form="postfix">)</mo></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">H_a(x)=\mathbf1_{[a,\infty)}(x)</annotation></semantics></math>로
+두고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>p</mi><mo>,</mo><mi>q</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[p,q]</annotation></semantics></math>에서
+연속이라고 하자. 분할
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><msub><mi>x</mi><mn>0</mn></msub><mo>&lt;</mo><mi>⋯</mi><mo>&lt;</mo><msub><mi>x</mi><mi>n</mi></msub><mo>=</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">p=x_0&lt;\cdots&lt;x_n=q</annotation></semantics></math>와
+대표점
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ξ</mi><mi>i</mi></msub><mo>∈</mo><mo stretchy="false" form="prefix">[</mo><msub><mi>x</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>,</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">\xi_i\in[x_{i-1},x_i]</annotation></semantics></math>에
+대한 합은</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>P</mi></msub><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mi>f</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>ξ</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">[</mo><msub><mi>H</mi><mi>a</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mi>H</mi><mi>a</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">S_P=\sum_{i=1}^{n}f(\xi_i)[H_a(x_i)-H_a(x_{i-1})].</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>를
+포함하는 유일한 반열린 구간
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>,</mo><msub><mi>x</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">(x_{k-1},x_k]</annotation></semantics></math>에서만
+증가량이 1이고 나머지는 0이므로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>P</mi></msub><mo>=</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>ξ</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">S_P=f(\xi_k)</annotation></semantics></math>이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>가
+분할점이면 그 왼쪽 구간에 질량이 배정된다. 분할의 최대 폭
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>P</mi><mo stretchy="false" form="postfix">∥</mo></mrow><annotation encoding="application/x-tex">\|P\|</annotation></semantics></math>가
+0으로 가면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><msub><mi>ξ</mi><mi>k</mi></msub><mo>−</mo><mi>a</mi><mo stretchy="false" form="prefix">|</mo><mo>≤</mo><mo stretchy="false" form="postfix">∥</mo><mi>P</mi><mo stretchy="false" form="postfix">∥</mo><mo>→</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">|\xi_k-a|\le\|P\|\to0</annotation></semantics></math>이고
+연속성에 의해
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>P</mi></msub><mo>→</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">S_P\to f(a)</annotation></semantics></math>이다.
+따라서</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mi>p</mi><mi>q</mi></msubsup><mi>f</mi><mspace width="0.167em"></mspace><mi>d</mi><msub><mi>H</mi><mi>a</mi></msub><mo>=</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mo>∫</mo><mrow><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>,</mo><mi>q</mi><mo stretchy="false" form="postfix">]</mo></mrow></msub><mi>f</mi><mspace width="0.167em"></mspace><mi>d</mi><msub><mi>δ</mi><mi>a</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">\int_p^q f\,dH_a=f(a)=\int_{(p,q]}f\,d\delta_a.</annotation></semantics></math></p>
+<p>예를 들어
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">f(x)=x^2</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>p</mi><mo>,</mo><mi>q</mi><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>5</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[p,q]=[0,5]</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">a=3</annotation></semantics></math>이면
+증가량이 1인 칸을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[2,3]</annotation></semantics></math>으로
+잡고 중점을 쓰는 합은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2.5</mn><mn>2</mn></msup><mo>=</mo><mn>6.25</mn></mrow><annotation encoding="application/x-tex">2.5^2=6.25</annotation></semantics></math>이다.
+칸을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>2.9</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[2.9,3]</annotation></semantics></math>으로
+줄이면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2.95</mn><mn>2</mn></msup><mo>=</mo><mn>8.7025</mn></mrow><annotation encoding="application/x-tex">2.95^2=8.7025</annotation></semantics></math>,
+더 줄이면 정확한 값 9에 수렴한다. 다른 모든 칸은 증가량이 0이므로
+기여하지 않는다. 이 계산은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>H</mi><mi>a</mi></msub><annotation encoding="application/x-tex">H_a</annotation></semantics></math>의
+점별 도함수를 사용한 것이 아니다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>H</mi><mi>a</mi><mo>′</mo></msubsup><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">H_a&#39;=0</annotation></semantics></math>이
+거의 모든 곳에서 성립하지만
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><msub><mi>H</mi><mi>a</mi></msub></mrow><annotation encoding="application/x-tex">dH_a</annotation></semantics></math>의
+질량은 1이다. 분포 미분으로는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><msub><mi>H</mi><mi>a</mi></msub><mo>=</mo><msub><mi>δ</mi><mi>a</mi></msub></mrow><annotation encoding="application/x-tex">DH_a=\delta_a</annotation></semantics></math>이다.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>적분 또는 평가</th>
+<th>점평가를 정확하게 표현하는가?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>일반 리만 적분
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><mi>f</mi><mi>g</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int fg\,dx</annotation></semantics></math>
+(리만 적분가능한 보통 밀도
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>)</td>
+<td>아니오</td>
+</tr>
+<tr>
+<td>길이 측도에 대한 르베그 적분
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><mi>f</mi><mi>g</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>λ</mi></mrow><annotation encoding="application/x-tex">\int fg\,d\lambda</annotation></semantics></math>
+(보통 밀도
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>)</td>
+<td>아니오</td>
+</tr>
+<tr>
+<td>리만–스틸체스 적분
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><mi>f</mi><mspace width="0.167em"></mspace><mi>d</mi><msub><mi>H</mi><mi>a</mi></msub></mrow><annotation encoding="application/x-tex">\int f\,dH_a</annotation></semantics></math></td>
+<td>예: 연속
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&lt;</mo><mi>a</mi><mo>&lt;</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">p&lt;a&lt;q</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>디랙 측도에 대한 르베그 적분
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><mi>f</mi><mspace width="0.167em"></mspace><mi>d</mi><msub><mi>δ</mi><mi>a</mi></msub></mrow><annotation encoding="application/x-tex">\int f\,d\delta_a</annotation></semantics></math></td>
+<td>예: 가측
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f(a)</annotation></semantics></math>가
+유한하면 절대적분가능</td>
+</tr>
+<tr>
+<td>분포 평가
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><msub><mi>δ</mi><mi>a</mi></msub><mo>,</mo><mi>ϕ</mi><mo stretchy="false" form="postfix">⟩</mo></mrow><annotation encoding="application/x-tex">\langle\delta_a,\phi\rangle</annotation></semantics></math></td>
+<td>예: 시험함수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ϕ</mi><annotation encoding="application/x-tex">\phi</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p>보통의 리만 적분이나 길이 측도 적분으로도 폭이 좁아지는 펄스의
+적분값을 계산하여 점평가를 <strong>근사</strong>할 수 있지만, 그 극한이
+보통 함수인 델타의 적분이라는 뜻은 아니다(4절). 반면 스틸체스와 디랙
+측도 적분은 처음부터 가중치를 바꾼 정확한 표현이다. 경계에서는 포함
+규약을 확인해야 하고,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>가
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>에서
+불연속이면 리만–스틸체스 합은 일반적으로 수렴하지 않는다. 디랙 측도
+적분은 그 경우에도 지정된 가측 대표의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f(a)</annotation></semantics></math>를
+반환한다.</p>
+<h2 id="시험함수란-무엇인가">2. 시험함수란 무엇인가?</h2>
+<p>보통 함수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>는
+점
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>를
+받아
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f(x)</annotation></semantics></math>를
+반환한다. 분포
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>는
+함수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ϕ</mi><annotation encoding="application/x-tex">\phi</annotation></semantics></math>
+하나를 통째로 받아
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mi>ϕ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">T(\phi)</annotation></semantics></math>라는
+수를 반환한다. 이때 입력으로 넣는 함수가 시험함수(test function)다.
+시험함수를 달리 넣어 보면 분포가 어떤 정보를 읽는지 알 수 있다.</p>
+<p>예를 들어
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>δ</mi><mn>0</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>ϕ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>ϕ</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\delta_0(\phi)=\phi(0)</annotation></semantics></math>는
+원점의 값만 읽는다. 원점 값이 각각 3, 5, 0인 시험함수를 넣으면 출력도
+각각 3, 5, 0이다. 원점 밖의 모양은 이 분포의 출력에 영향을 주지
+않는다.</p>
+<p><strong>디랙 델타는 항상 시험함수와 함께 쓰이는가?</strong> 평가하여
+수를 얻을 때는 입력이 필요하다. 하지만 선형범함수 자체가 입력 없이도
+정의되는 것처럼, 디랙 분포도 시험함수 없이 독립적인 수학적 대상으로
+정의하고 더하거나 미분할 수 있다.</p>
+<table>
+<thead>
+<tr>
+<th>대상</th>
+<th>입력</th>
+<th>출력</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>일반 함수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math></td>
+<td>점
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f(x)</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>선형범함수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ℓ</mi><annotation encoding="application/x-tex">\ell</annotation></semantics></math></td>
+<td>벡터
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\ell(v)</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>디랙 분포
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>δ</mi><mi>a</mi></msub><annotation encoding="application/x-tex">\delta_a</annotation></semantics></math></td>
+<td>시험함수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ϕ</mi><annotation encoding="application/x-tex">\phi</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\phi(a)</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>디랙 분포의 미분
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><msub><mi>δ</mi><mi>a</mi></msub></mrow><annotation encoding="application/x-tex">D\delta_a</annotation></semantics></math></td>
+<td>시험함수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ϕ</mi><annotation encoding="application/x-tex">\phi</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><msup><mi>ϕ</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">-\phi&#39;(a)</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><mi>δ</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mi>ϕ</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mi>ϕ</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\int\delta(x-a)\phi(x)\,dx=\phi(a)</annotation></semantics></math>라는
+관용 표기는 점별 함수의 곱을 적분하는 정의가 아니라 분포의 평가(또는
+디랙 측도와의 적분)를 나타낸다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\delta(x-a)</annotation></semantics></math>에
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">x=a</annotation></semantics></math>를
+대입해서 1이나 무한대를 얻는 것이 아니다. 예를 들어
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mi>H</mi><mo>=</mo><msub><mi>δ</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">DH=\delta_0</annotation></semantics></math>라는
+등식에는 시험함수가 표기상 생략되어 있다. 정확한 뜻은 모든
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mo>∈</mo><mi mathvariant="script">𝒟</mi></mrow><annotation encoding="application/x-tex">\phi\in\mathcal D</annotation></semantics></math>에
+대해
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>D</mi><msub><mi>T</mi><mi>H</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>ϕ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>δ</mi><mn>0</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>ϕ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(DT_H)(\phi)=\delta_0(\phi)</annotation></semantics></math>라는
+것이다. 두 선형사상이 모든 입력에서 같은 출력을 주면 같은 사상이라는
+선형대수의 원리를 그대로 적용한다. 디랙 측도는 적절한 가측함수에도
+작용하지만, 분포론에서 기본 입력 공간으로 삼는 것은 시험함수
+공간이다.</p>
+<p>보통
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒟</mi><mo stretchy="false" form="prefix">(</mo><msup><mi mathvariant="double-struck">ℝ</mi><mi>d</mi></msup><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msubsup><mi>C</mi><mi>c</mi><mi>∞</mi></msubsup><mo stretchy="false" form="prefix">(</mo><msup><mi mathvariant="double-struck">ℝ</mi><mi>d</mi></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal D(\mathbb R^d)=C_c^\infty(\mathbb R^d)</annotation></semantics></math>를
+사용한다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>C</mi><mi>∞</mi></msup><annotation encoding="application/x-tex">C^\infty</annotation></semantics></math>는
+모든 차수에서 미분가능하다는 뜻이며, 아래첨자
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>는
+지지가 콤팩트하다는 뜻이다. 지지란 함수가 0이 아닌 점들의 집합의
+닫힘이다. 실수축에서는 일정한 유한 구간 바깥에서 함수가 0이라는 뜻이다.
+예를 들어</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mo stretchy="true" form="prefix">{</mo><mtable><mtr><mtd columnalign="left" style="text-align: left"><mrow><mi mathvariant="normal">exp</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mn>1</mn><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mtd><mtd columnalign="left" style="text-align: left"><mo stretchy="false" form="prefix">|</mo><mi>x</mi><mo stretchy="false" form="prefix">|</mo><mo>&lt;</mo><mn>1</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><mn>0</mn><mo>,</mo></mtd><mtd columnalign="left" style="text-align: left"><mo stretchy="false" form="prefix">|</mo><mi>x</mi><mo stretchy="false" form="prefix">|</mo><mo>≥</mo><mn>1</mn></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">b(x)=
+\begin{cases}
+\exp(1-1/(1-x^2)),&amp; |x|&lt;1,\\
+0,&amp; |x|\ge1
+\end{cases}</annotation></semantics></math></p>
+<p>는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">b(0)=1</annotation></semantics></math>인
+매끄러운 봉우리 함수다. 경계에서 함수와 모든 도함수가 0으로 이어지므로
+시험함수에 속한다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>b</mi><mo>,</mo><mn>5</mn><mi>b</mi><mo>,</mo><mi>x</mi><mi>b</mi></mrow><annotation encoding="application/x-tex">3b,5b,xb</annotation></semantics></math>를
+넣으면 디랙 델타는 차례로 3, 5, 0을 반환한다. 무한히 미분할 수 있게 정한
+것은 분포의 미분을 반복해도 입력 공간을 벗어나지 않게 하기 위해서이고,
+콤팩트 지지는 부분적분의 경계항을 없애고 국소적인 현상을 조사하기
+위해서다.</p>
+<h2 id="쌍대공간과-이중쌍대의-연결">3. 쌍대공간과 이중쌍대의 연결</h2>
+<p>시험함수를 더하거나 스칼라배해도 시험함수이므로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="script">𝒟</mi><annotation encoding="application/x-tex">\mathcal D</annotation></semantics></math>는
+벡터공간이다. 분포는 그 위의 연속 선형범함수라는 점에서 Halmos의
+쌍대공간 관점(본문 24장)을 이어받는다. 다만 무한차원 함수공간에서는
+선형성만으로 연속성이 보장되지 않는다. 입력 공간에 위상을 부여하고
+연속인 선형범함수만 선택하는 이유는 본문 103장(연속 쌍대와 리스 표현)과
+연결된다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><munder><msup><mi mathvariant="script">𝒟</mi><mo>*</mo></msup><mo accent="true">⏟</mo></munder><mtext mathvariant="normal">모든 선형범함수</mtext></munder><mo>⊋</mo><munder><munder><msup><mi mathvariant="script">𝒟</mi><mo>′</mo></msup><mo accent="true">⏟</mo></munder><mtext mathvariant="normal">연속 선형범함수</mtext></munder><mo>∋</mo><msub><mi>δ</mi><mi>a</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">\underbrace{\mathcal D^*}_{\text{모든 선형범함수}}
+\supsetneq
+\underbrace{\mathcal D&#39;}_{\text{연속 선형범함수}}
+\ni \delta_a.</annotation></semantics></math></p>
+<p>여기서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi mathvariant="script">𝒟</mi><mo>*</mo></msup><annotation encoding="application/x-tex">\mathcal D^*</annotation></semantics></math>는
+대수적 쌍대이고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi mathvariant="script">𝒟</mi><mo>′</mo></msup><annotation encoding="application/x-tex">\mathcal D&#39;</annotation></semantics></math>는
+다음 절에서 정하는 시험함수 공간의 위상에 대한 연속 쌍대이다. 선형대수는
+평가의 구조를, 해석학은 그 평가가 극한과 양립하는 조건을 제공한다.</p>
+<p>24.4절의 이중쌍대 사상
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>φ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>φ</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">j(v)(\varphi)=\varphi(v)</annotation></semantics></math>와
+디랙 평가
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>δ</mi><mi>a</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>ϕ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>ϕ</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\delta_a(\phi)=\phi(a)</annotation></semantics></math>를
+비교하자. 두 경우 모두 평가의 대상은 고정하고 읽기 규칙인 함수를
+입력으로 바꾸는 공통 발상을 갖는다. 다만 일반 시험함수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ϕ</mi><annotation encoding="application/x-tex">\phi</annotation></semantics></math>는
+위치에 대한 선형범함수가 아니므로 보통의 디랙 분포를 곧바로 원래
+좌표공간의 이중쌍대 원소라고 부를 수 없다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>V</mi><mo>*</mo></msup><annotation encoding="application/x-tex">V^*</annotation></semantics></math>
+위에서 벡터
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>를
+평가하는 연산을 정의할 때에만 그것이 정확히
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>∈</mo><msup><mi>V</mi><mrow><mi>*</mi><mo>*</mo></mrow></msup></mrow><annotation encoding="application/x-tex">j(v)\in V^{**}</annotation></semantics></math>이다.
+이 구분이 중요하다.</p>
+<h2 id="분포의-엄밀한-정의와-분포-미분">4. 분포의 엄밀한 정의와 분포
+미분</h2>
+<p><strong>시험함수와 연속성.</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒟</mi><mo stretchy="false" form="prefix">(</mo><msup><mi mathvariant="double-struck">ℝ</mi><mi>d</mi></msup><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msubsup><mi>C</mi><mi>c</mi><mi>∞</mi></msubsup><mo stretchy="false" form="prefix">(</mo><msup><mi mathvariant="double-struck">ℝ</mi><mi>d</mi></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal D(\mathbb R^d)=C_c^\infty(\mathbb R^d)</annotation></semantics></math>는
+무한 번 미분가능하고 지지가 콤팩트한 실수 또는 복소값 함수의 공간이다.
+콤팩트 집합
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>에
+대해
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="script">𝒟</mi><mi>K</mi></msub><annotation encoding="application/x-tex">\mathcal D_K</annotation></semantics></math>는
+지지가
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>에
+포함되는 시험함수들로 이루어지고
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mrow><mi>K</mi><mo>,</mo><mi>m</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>ϕ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mi mathvariant="normal">max</mi><mrow><mo stretchy="false" form="prefix">|</mo><mi>α</mi><mo stretchy="false" form="prefix">|</mo><mo>≤</mo><mi>m</mi></mrow></munder><munder><mi mathvariant="normal">sup</mi><mrow><mi>x</mi><mo>∈</mo><mi>K</mi></mrow></munder><mo stretchy="false" form="prefix">|</mo><msup><mi>∂</mi><mi>α</mi></msup><mi>ϕ</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">p_{K,m}(\phi)=\max_{|\alpha|\le m}\sup_{x\in K}|\partial^\alpha\phi(x)|</annotation></semantics></math>
+를 반노름으로 쓴다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="script">𝒟</mi><mi>K</mi></msub><annotation encoding="application/x-tex">\mathcal D_K</annotation></semantics></math>에는
+이 반노름들로 정해지는 위상을,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="script">𝒟</mi><annotation encoding="application/x-tex">\mathcal D</annotation></semantics></math>에는
+이 공간들의 국소볼록 귀납극한 위상을 준다(예를 들어 원점을 중심으로 한
+닫힌 공들의 증가열을 사용). 이 위상은 단순한
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>L</mi><mn>2</mn></msup><annotation encoding="application/x-tex">L^2</annotation></semantics></math>
+노름 위상이 아니다.</p>
+<p><strong>분포의 정의.</strong> 분포
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>∈</mo><msup><mi mathvariant="script">𝒟</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">(</mo><msup><mi mathvariant="double-struck">ℝ</mi><mi>d</mi></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">T\in\mathcal D&#39;(\mathbb R^d)</annotation></semantics></math>는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="script">𝒟</mi><annotation encoding="application/x-tex">\mathcal D</annotation></semantics></math>
+위의 연속 선형범함수다. 동치인 구체적 판정으로 모든 콤팩트
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>에
+대해 상수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>K</mi></msub><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">C_K\ge0</annotation></semantics></math>와
+정수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mi>K</mi></msub><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">m_K\ge0</annotation></semantics></math>가
+존재하여 모든
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mo>∈</mo><msub><mi mathvariant="script">𝒟</mi><mi>K</mi></msub></mrow><annotation encoding="application/x-tex">\phi\in\mathcal D_K</annotation></semantics></math>에서
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mi>ϕ</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">|</mo><mo>≤</mo><msub><mi>C</mi><mi>K</mi></msub><msub><mi>p</mi><mrow><mi>K</mi><mo>,</mo><msub><mi>m</mi><mi>K</mi></msub></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>ϕ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">|T(\phi)|\le C_K p_{K,m_K}(\phi)</annotation></semantics></math>
+이면 된다. 복소 시험함수에서도 여기서는 평가쌍을 선형으로 사용하며
+내적처럼 켤레를 취하지 않는다. 국소적분가능한 함수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>g</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>ϕ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo>∫</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mi>ϕ</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">T_g(\phi)=\int g(x)\phi(x)\,dx</annotation></semantics></math>라는
+분포를 유도한다. 실제로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><msub><mi>T</mi><mi>g</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>ϕ</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">|</mo><mo>≤</mo><mo stretchy="false" form="prefix">(</mo><msub><mo>∫</mo><mi>K</mi></msub><mo stretchy="false" form="prefix">|</mo><mi>g</mi><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="postfix">)</mo><msub><mi>p</mi><mrow><mi>K</mi><mo>,</mo><mn>0</mn></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>ϕ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">|T_g(\phi)|\le(\int_K|g|)p_{K,0}(\phi)</annotation></semantics></math>이다.</p>
+<p>이제 디랙 델타는
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>δ</mi><mi>a</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>ϕ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>ϕ</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\delta_a(\phi)=\phi(a)</annotation></semantics></math>
+로 정의한다. 선형이고 위 판정에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>K</mi></msub><mo>=</mo><mn>1</mn><mo>,</mo><msub><mi>m</mi><mi>K</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">C_K=1,m_K=0</annotation></semantics></math>이면
+충분하다(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>∉</mo><mi>K</mi></mrow><annotation encoding="application/x-tex">a\notin K</annotation></semantics></math>이면
+좌변은 0). 따라서 실제 분포다. 94.5절의 측도적분을 시험함수에 제한한
+것과 동일하지만 분포는 일반적으로 측도일 필요가 없다. 예를 들어
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>∂</mi><mi>j</mi></msub><msub><mi>δ</mi><mi>a</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>ϕ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><msub><mi>∂</mi><mi>j</mi></msub><mi>ϕ</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\partial_j\delta_a(\phi)=-\partial_j\phi(a)</annotation></semantics></math>는
+분포 미분의 정의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>∂</mi><mi>j</mi></msub><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mi>ϕ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mi>T</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>∂</mi><mi>j</mi></msub><mi>ϕ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\partial_jT(\phi)=-T(\partial_j\phi)</annotation></semantics></math>에서
+바로 얻는다. 이는 일반적인 함수 미분을 부분적분으로 시험함수 쪽에 옮긴
+규칙이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ϕ</mi><annotation encoding="application/x-tex">\phi</annotation></semantics></math>가
+콤팩트 지지를 가지므로 경계항이 없다.</p>
+<p><strong>근사는 어떤 의미에서 수렴하는가?</strong> 일변수에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>n</mi><msub><mn mathvariant="bold">𝟏</mn><mrow><mo stretchy="false" form="prefix">[</mo><mi>−</mi><mn>1</mn><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mn>1</mn><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">g_n(x)=n\mathbf1_{[-1/(2n),1/(2n)]}(x)</annotation></semantics></math>로
+놓으면 적분값은 언제나 1이다. 임의의 시험함수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ϕ</mi><annotation encoding="application/x-tex">\phi</annotation></semantics></math>에
+대해
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mo>∫</mo><msub><mi>g</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mi>ϕ</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>−</mo><mi>ϕ</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><munder><mi mathvariant="normal">sup</mi><mrow><mo stretchy="false" form="prefix">|</mo><mi>x</mi><mo stretchy="false" form="prefix">|</mo><mo>≤</mo><mn>1</mn><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow></munder><mo stretchy="false" form="prefix">|</mo><mi>ϕ</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>ϕ</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">|</mo><mo>→</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\left|\int g_n(x)\phi(x)\,dx-\phi(0)\right|
+\le\sup_{|x|\le1/(2n)}|\phi(x)-\phi(0)|\to0.</annotation></semantics></math>
+이것은 분포로서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><msub><mi>g</mi><mi>n</mi></msub></msub><mo>→</mo><msub><mi>δ</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">T_{g_n}\to\delta_0</annotation></semantics></math>라는
+뜻(각 시험함수에서의 수렴)이지 일반 함수 또는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>L</mi><mn>1</mn></msup><annotation encoding="application/x-tex">L^1</annotation></semantics></math>
+노름의 수렴이 아니다. 실제로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>n</mi></msub><annotation encoding="application/x-tex">g_n</annotation></semantics></math>은
+원점 밖에서 점별로 0에 수렴하지만
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><msub><mi>g</mi><mi>n</mi></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\int g_n=1</annotation></semantics></math>이다.</p>
+<p><strong>연속성은 공간에 의존한다.</strong> 연속함수 공간
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mn>0</mn></msub><mo stretchy="false" form="prefix">(</mo><msup><mi mathvariant="double-struck">ℝ</mi><mi>d</mi></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">C_0(\mathbb R^d)</annotation></semantics></math>에서
+평가의 균등노름에 대한 연산자 노름은 1이다(값이 1인 콤팩트 지지
+연속함수를 사용하면 상한에 도달한다). 반면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>L</mi><mn>2</mn></msup><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">L^2(dx)</annotation></semantics></math>의
+원소는 거의 모든 곳에서 같은 함수들을 하나로 보기 때문에 점평가 자체가
+잘 정의되지 않는다. 연속함수로 제한해도 일변수의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ϕ</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">max</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>n</mi><mo stretchy="false" form="prefix">|</mo><mi>x</mi><mo stretchy="false" form="prefix">|</mo><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\phi_n(x)=\max(1-n|x|,0)</annotation></semantics></math>는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ϕ</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\phi_n(0)=1</annotation></semantics></math>인데
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><msub><mi>ϕ</mi><mi>n</mi></msub><msubsup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn><mn>2</mn></msubsup><mo>=</mo><mn>2</mn><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mo>→</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\|\phi_n\|_2^2=2/(3n)\to0</annotation></semantics></math>이므로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>L</mi><mn>2</mn></msup><annotation encoding="application/x-tex">L^2</annotation></semantics></math>
+노름에 대해서는 연속이 아니다. 따라서 디랙 델타를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>L</mi><mn>2</mn></msup><annotation encoding="application/x-tex">L^2</annotation></semantics></math>의
+벡터나 내적으로 표현되는 범함수라고 주장할 수 없다. 103.3절의 Riesz
+표현이 적용되는 조건을 이 반례로 확인한다.</p>
+<h2 id="fourier-변환과-완만분포">5. Fourier 변환과 완만분포</h2>
+<p>Schwartz 공간
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒮</mi><mo stretchy="false" form="prefix">(</mo><msup><mi mathvariant="double-struck">ℝ</mi><mi>d</mi></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal S(\mathbb R^d)</annotation></semantics></math>는
+매끄럽고 모든 반노름
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">sup</mi><mo>&#8289;</mo></mrow><mi>x</mi></msub><mo stretchy="false" form="prefix">|</mo><msup><mi>x</mi><mi>α</mi></msup><msup><mi>∂</mi><mi>β</mi></msup><mi>ϕ</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">\sup_x|x^\alpha\partial^\beta\phi(x)|</annotation></semantics></math>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>,</mo><mi>β</mi></mrow><annotation encoding="application/x-tex">\alpha,\beta</annotation></semantics></math>는
+다중지표)가 유한한 함수들의 공간이다. 이 반노름들이 정하는 위상에서
+연속인 선형범함수들의 공간
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi mathvariant="script">𝒮</mi><mo>′</mo></msup><annotation encoding="application/x-tex">\mathcal S&#39;</annotation></semantics></math>를
+완만분포 공간이라 한다. 디랙 델타는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><msub><mi>δ</mi><mi>a</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>ϕ</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">|</mo><mo>≤</mo><msub><mrow><mi mathvariant="normal">sup</mi><mo>&#8289;</mo></mrow><mi>x</mi></msub><mo stretchy="false" form="prefix">|</mo><mi>ϕ</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">|\delta_a(\phi)|\le\sup_x|\phi(x)|</annotation></semantics></math>이므로
+여기에 속한다. 평면파도 시험함수와 적분하여 완만분포를 정의한다(빠른
+감소 때문에 적분가능하다).</p>
+<p>각주파수 관례에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>ϕ</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="prefix">(</mo><mi>ω</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo>∫</mo><mi>ϕ</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>i</mi><mi>ω</mi><mo>⋅</mo><mi>x</mi></mrow></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\widehat\phi(\omega)=\int\phi(x)e^{-i\omega\cdot x}\,dx</annotation></semantics></math>이고,
+Fourier 변환은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="script">𝒮</mi><annotation encoding="application/x-tex">\mathcal S</annotation></semantics></math>를
+자기 자신으로 보내는 연속 선형사상이다. 이 성질은 여기서 증명하지 않고
+표준 결과로 사용한다. 완만분포의 변환은 쌍대사상으로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>T</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="prefix">(</mo><mi>ϕ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mover><mi>ϕ</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\widehat T(\phi)=T(\widehat\phi)</annotation></semantics></math>라
+정의한다. 예를 들어
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><msub><mi>δ</mi><mi>a</mi></msub><mo accent="true">̂</mo></mover><mo stretchy="false" form="prefix">(</mo><mi>ϕ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mover><mi>ϕ</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo>∫</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>i</mi><mi>ω</mi><mo>⋅</mo><mi>a</mi></mrow></msup><mi>ϕ</mi><mo stretchy="false" form="prefix">(</mo><mi>ω</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>ω</mi></mrow><annotation encoding="application/x-tex">\widehat{\delta_a}(\phi)=\widehat\phi(a)=\int e^{-i\omega\cdot a}\phi(\omega)\,d\omega</annotation></semantics></math>이므로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><msub><mi>δ</mi><mi>a</mi></msub><mo accent="true">̂</mo></mover><mo>=</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>i</mi><mi>ω</mi><mo>⋅</mo><mi>a</mi></mrow></msup></mrow><annotation encoding="application/x-tex">\widehat{\delta_a}=e^{-i\omega\cdot a}</annotation></semantics></math>,
+특히
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><msub><mi>δ</mi><mn>0</mn></msub><mo accent="true">̂</mo></mover><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\widehat{\delta_0}=1</annotation></semantics></math>이다.
+반대로 Fourier 역변환에 의해
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><msup><mi>e</mi><mrow><mi>i</mi><mi>k</mi><mo>⋅</mo><mi>x</mi></mrow></msup><mo accent="true">̂</mo></mover><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>π</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>d</mi></msup><msub><mi>δ</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">\widehat{e^{i k\cdot x}}=(2\pi)^d\delta_k</annotation></semantics></math>이다.
+주기수
+관례(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>π</mi></mrow><annotation encoding="application/x-tex">2\pi</annotation></semantics></math>를
+지수에 넣는 경우)에서는 평면파
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mn>2</mn><mi>π</mi><mi>i</mi><mi>k</mi><mo>⋅</mo><mi>x</mi></mrow></msup><annotation encoding="application/x-tex">e^{2\pi i k\cdot x}</annotation></semantics></math>의
+변환이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>δ</mi><mi>k</mi></msub><annotation encoding="application/x-tex">\delta_k</annotation></semantics></math>로
+정규화된다. 이상적인 선 스펙트럼은 이러한 분포적 등식이다. 실제 유한
+길이 자료의 Fourier 변환에 무한대의 함숫값이 나타난다는 뜻은 아니다.</p>
+<h2 id="실제-사용처-필요한-정의만-꺼내-쓴다">6. 실제 사용처 — 필요한
+정의만 꺼내 쓴다</h2>
+<ul>
+<li><strong>확률론:</strong> 점질량과 연속 성분을 함께
+적분한다(92.5·94.5·97장).</li>
+<li><strong>회로와 미분방정식:</strong> 단위 충격에 대한 응답을
+계산한다(105.4·112장). 예를 들어
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mn mathvariant="bold">𝟏</mn><mrow><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mi>∞</mi><mo stretchy="false" form="postfix">)</mo></mrow></msub><msup><mi>e</mi><mrow><mi>−</mi><mi>a</mi><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">h(t)=\mathbf1_{[0,\infty)}e^{-at}</annotation></semantics></math>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a&gt;0</annotation></semantics></math>)는
+분포적으로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>D</mi><mo>+</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mi>h</mi><mo>=</mo><msub><mi>δ</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">(D+a)h=\delta_0</annotation></semantics></math>이다.</li>
+<li><strong>전자기학:</strong> 점전하를 전하 측도
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><msub><mi>δ</mi><mi>a</mi></msub></mrow><annotation encoding="application/x-tex">q\delta_a</annotation></semantics></math>로
+나타내고 공간의 점원천이나 지연 Green 함수를 다룬다.</li>
+<li><strong>Fourier 해석:</strong> 무한한 시간 동안 지속되는 이상적인
+평면파를 분포적 선 스펙트럼으로 읽는다. 유한 시간의 실측 파형이 무한대의
+함수값을 갖는다는 뜻은 아니다.</li>
+</ul>
+<p>디랙 델타를 사용하는 모든 상황에서 이 노트 전체가 필요한 것은 아니다.
+한 점에서의 평가와 합성곱만 다룬다면 측도 정의로 충분하다. 8절에서는
+분포 미분을 더 확장해 점프 공식과 약한 미분의 차이를 확인한다. 일반
+분포론의 존재 정리나 Sobolev 공간의 전체 이론은 다루지 않는다.</p>
+<h2 id="약식-표기의-한계-계산이-달라지는-세-경우">7. 약식 표기의 한계 —
+계산이 달라지는 세 경우</h2>
+<p>일반 함수처럼 생긴 표기
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mi>δ</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int f(x)\delta(x-a)\,dx</annotation></semantics></math>가
+정확한 계산 결과를 주는 이유는 이것을 측도적분이나 분포의 평가로
+해석하기 때문이다. 이 규칙을 넘어서면 입력 공간과 연산의 정의를 확인해야
+한다.</p>
+<p><strong>1. 적분 구간의 끝점.</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>δ</mi><mn>0</mn></msub><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mi>∞</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\delta_0([0,\infty))=1</annotation></semantics></math>이고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>δ</mi><mn>0</mn></msub><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>∞</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\delta_0((0,\infty))=0</annotation></semantics></math>이다.
+반면 대칭 직사각형 근사
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>ε</mi></msub><mo>=</mo><msup><mi>ε</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><msub><mn mathvariant="bold">𝟏</mn><mrow><mo stretchy="false" form="prefix">[</mo><mi>−</mi><mi>ε</mi><mi>/</mi><mn>2</mn><mo>,</mo><mi>ε</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">]</mo></mrow></msub></mrow><annotation encoding="application/x-tex">g_\varepsilon=\varepsilon^{-1}\mathbf1_{[-\varepsilon/2,\varepsilon/2]}</annotation></semantics></math>를
+반직선에서 적분하면 항상
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math>이다.
+열린 구간과 닫힌 구간은 일반 르베그 적분에서 끝점 하나의 차이를 무시할
+수 있지만 점질량에서는 그렇지 않다. 대칭 근사의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math>는
+측도 자체의 값이 아니라 불연속 지시함수에 대한 근사의 결과다. 단측
+라플라스의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>0</mn><mo>−</mo></msup><annotation encoding="application/x-tex">0^-</annotation></semantics></math>
+규약을 본문 112장에서 확인한다.</p>
+<p><strong>2. 곱셈을 어디까지 정의할 수 있는가?</strong> 매끄러운 함수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>와
+분포
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>의
+곱은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>g</mi><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>ϕ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mi>g</mi><mi>ϕ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(gT)(\phi)=T(g\phi)</annotation></semantics></math>로
+정의한다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mi>ϕ</mi></mrow><annotation encoding="application/x-tex">g\phi</annotation></semantics></math>가
+다시 시험함수이기 때문에 가능하다. 따라서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><msub><mi>δ</mi><mi>a</mi></msub><mo>=</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>δ</mi><mi>a</mi></msub></mrow><annotation encoding="application/x-tex">g\delta_a=g(a)\delta_a</annotation></semantics></math>이다.
+예를 들어
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><msub><mi>δ</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x\delta_0=0</annotation></semantics></math>이다.
+일반적인 두 분포의 곱은 이 방식으로 정의되지 않는다. 특히 위
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>ε</mi></msub><annotation encoding="application/x-tex">g_\varepsilon</annotation></semantics></math>의
+제곱은 적분값
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>ε</mi></mrow><annotation encoding="application/x-tex">1/\varepsilon</annotation></semantics></math>을
+가지므로 원점에서 1인 시험함수로 읽으면 발산한다. 각각
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>δ</mi><mn>0</mn></msub><annotation encoding="application/x-tex">\delta_0</annotation></semantics></math>로
+수렴하는 근사의 곱을 취한다고 해서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>δ</mi><mn>0</mn><mn>2</mn></msubsup><annotation encoding="application/x-tex">\delta_0^2</annotation></semantics></math>가
+정해지지는 않는다.</p>
+<p>계단함수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>에
+대해서도
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><msub><mi>δ</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">H\delta_0</annotation></semantics></math>는
+일반 분포의 곱으로는 정준적으로 정의되지 않는다. 측도로서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>δ</mi><mn>0</mn></msub><annotation encoding="application/x-tex">\delta_0</annotation></semantics></math>에
+명시적인 Borel 함수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>를
+곱하는 것은 가능하며 그 결과는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><msub><mi>δ</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">H(0)\delta_0</annotation></semantics></math>이다.
+하지만
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">H(0)</annotation></semantics></math>을
+0, 1/2, 1 중 무엇으로 정하더라도
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>
+자체의 르베그 적분과 그에 대응하는 분포는 변하지 않는다. 따라서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>를
+분포로만 알고 있을 때 이 곱의 값은 정해지지 않는다. 추가 규약이
+필요하다.</p>
+<p><strong>3. 합성은 별도의 변수변환이다.</strong> 실수축의 매끄러운
+함수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>에서
+영점
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mi>i</mi></msub><annotation encoding="application/x-tex">x_i</annotation></semantics></math>가
+모두 단순하고(즉
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>g</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">g&#39;(x_i)\ne0</annotation></semantics></math>)
+시험함수의 지지 안에는 유한 개의 영점만 있다고 하자. 각 영점 근방에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">u=g(x)</annotation></semantics></math>로
+좌표를 바꾸고 94.5절의 점평가를 적용하면</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo stretchy="false" form="prefix">(</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><mfrac><msub><mi>δ</mi><msub><mi>x</mi><mi>i</mi></msub></msub><mrow><mo stretchy="false" form="prefix">|</mo><msup><mi>g</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">|</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">\delta(g(x))=\sum_i\frac{\delta_{x_i}}{|g&#39;(x_i)|}</annotation></semantics></math></p>
+<p>라는 분포적 등식을 얻는다. 이는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mo stretchy="false" form="prefix">|</mo><msup><mi>g</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">\phi(x_i)/|g&#39;(x_i)|</annotation></semantics></math>들을
+더하는 범함수라는 뜻이다. 예를 들어
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">g(x)=x^2-4</annotation></semantics></math>이면
+영점은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>±</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\pm2</annotation></semantics></math>이고
+도함수의 절댓값은 각각 4이므로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>δ</mi><mrow><mi>−</mi><mn>2</mn></mrow></msub><mo>+</mo><msub><mi>δ</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">\delta(x^2-4)=(\delta_{-2}+\delta_2)/4</annotation></semantics></math>이다.
+반면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">g(x)=x^2</annotation></semantics></math>의
+영점에서는 도함수가 0이라 이 규칙을 적용할 수 없다. 일반 함수의 합성처럼
+기호를 대입하는 것만으로는 답이 나오지 않는다.</p>
+<p>세 경우가 요구하는 것은 복잡한 공식의 암기가 아니다. 무엇이 입력이며
+어느 공간에서 어떤 연산을 정의했는지 확인하면, 약식 규칙이 왜
+작동하는지와 어디서 멈춰야 하는지가 구분된다.</p>
+<h2 id="미분연산자의-확장-점프와-약한-미분">8. 미분연산자의 확장 —
+점프와 약한 미분</h2>
+<p><strong>계단함수의 분포 미분을 처음부터 계산하자.</strong> 69A장의
+스틸체스 적분에 사용한 바로 그 계단
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>a</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mn mathvariant="bold">𝟏</mn><mrow><mo stretchy="false" form="prefix">[</mo><mi>a</mi><mo>,</mo><mi>∞</mi><mo stretchy="false" form="postfix">)</mo></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">H_a(x)=\mathbf1_{[a,\infty)}(x)</annotation></semantics></math>를
+생각한다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>의
+좌우에서는 일반 미분이 0이고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>에서는
+미분이 정의되지 않는다. 이 미분만으로는 계단이 0에서 1로 올라갔다는
+정보를 보존할 수 없다. 그렇다고 원점에 무한한 기울기를 대입할 필요는
+없다.</p>
+<p>먼저 매끄러운 함수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>와
+시험함수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ϕ</mi><annotation encoding="application/x-tex">\phi</annotation></semantics></math>의
+곱의 미분법
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>g</mi><mi>ϕ</mi><msup><mo stretchy="false" form="postfix">)</mo><mo>′</mo></msup><mo>=</mo><msup><mi>g</mi><mo>′</mo></msup><mi>ϕ</mi><mo>+</mo><mi>g</mi><msup><mi>ϕ</mi><mo>′</mo></msup></mrow><annotation encoding="application/x-tex">(g\phi)&#39;=g&#39;\phi+g\phi&#39;</annotation></semantics></math>에서
+시작한다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ϕ</mi><annotation encoding="application/x-tex">\phi</annotation></semantics></math>는
+콤팩트 지지를 가지므로 충분히 큰 구간의 양 끝에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mi>ϕ</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">g\phi=0</annotation></semantics></math>이다.
+따라서 부분적분하면</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∫</mo><mi mathvariant="double-struck">ℝ</mi></msub><msup><mi>g</mi><mo>′</mo></msup><mi>ϕ</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mo stretchy="false" form="prefix">[</mo><mi>g</mi><mi>ϕ</mi><msubsup><mo stretchy="false" form="postfix">]</mo><mrow><mi>−</mi><mi>∞</mi></mrow><mi>∞</mi></msubsup><mo>−</mo><msub><mo>∫</mo><mi mathvariant="double-struck">ℝ</mi></msub><mi>g</mi><msup><mi>ϕ</mi><mo>′</mo></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mi>−</mi><msub><mo>∫</mo><mi mathvariant="double-struck">ℝ</mi></msub><mi>g</mi><msup><mi>ϕ</mi><mo>′</mo></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\int_{\mathbb R}g&#39;\phi\,dx=[g\phi]_{-\infty}^{\infty}-\int_{\mathbb R}g\phi&#39;\,dx=-\int_{\mathbb R}g\phi&#39;\,dx.</annotation></semantics></math></p>
+<p>오른쪽은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>의
+도함수를 요구하지 않는다. 기존 미분의 결과를 보존하면서 정의역을
+넓히려는 것이 이 변형의 목적이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>
+대신 계단을 넣고 분포 미분의 정의를 적용하면</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mo stretchy="false" form="prefix">(</mo><mi>D</mi><msub><mi>T</mi><msub><mi>H</mi><mi>a</mi></msub></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>ϕ</mi><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>−</mi><msubsup><mo>∫</mo><mrow><mi>−</mi><mi>∞</mi></mrow><mi>∞</mi></msubsup><msub><mi>H</mi><mi>a</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><msup><mi>ϕ</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>−</mi><msubsup><mo>∫</mo><mi>a</mi><mi>∞</mi></msubsup><msup><mi>ϕ</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>−</mi><mo stretchy="false" form="prefix">[</mo><mi>ϕ</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><msubsup><mo stretchy="false" form="postfix">]</mo><mi>a</mi><mi>∞</mi></msubsup></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>−</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>−</mo><mi>ϕ</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>ϕ</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>δ</mi><mi>a</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>ϕ</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+(DT_{H_a})(\phi)
+&amp;=-\int_{-\infty}^{\infty}H_a(x)\phi&#39;(x)\,dx\\
+&amp;=-\int_a^\infty\phi&#39;(x)\,dx\\
+&amp;=-[\phi(x)]_a^\infty\\
+&amp;=-(0-\phi(a))\\
+&amp;=\phi(a)=\delta_a(\phi).
+\end{aligned}</annotation></semantics></math></p>
+<p>모든 시험함수에서 두 범함수가 같은 수를 반환하므로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><msub><mi>T</mi><msub><mi>H</mi><mi>a</mi></msub></msub><mo>=</mo><msub><mi>δ</mi><mi>a</mi></msub></mrow><annotation encoding="application/x-tex">DT_{H_a}=\delta_a</annotation></semantics></math>이다.
+이 등식은 계단의 고전적 도함수가 어느 점에서 무한대라는 주장이 아니다.
+계단을 분포로 표현한 뒤 그 분포를 미분한 결과다.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>방법</th>
+<th>무엇을 읽는가?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>일반 미분</td>
+<td>점별 기울기:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+밖에서는 0,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>에서는
+정의되지 않음</td>
+</tr>
+<tr>
+<td>스틸체스 적분</td>
+<td>구간의 증가량: 점프를 포함한 칸에서 1</td>
+</tr>
+<tr>
+<td>분포 미분</td>
+<td>시험함수로 미분을 옮긴 뒤 적분:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mo>∫</mo><msub><mi>H</mi><mi>a</mi></msub><msup><mi>ϕ</mi><mo>′</mo></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mi>ϕ</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">-\int H_a\phi&#39;\,dx=\phi(a)</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p>실제로 스틸체스 부분적분(69A.5절)에서도 시험함수의 경계항이
+0이므로</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><munder><mrow><msub><mo>∫</mo><mi mathvariant="double-struck">ℝ</mi></msub><mi>ϕ</mi><mspace width="0.167em"></mspace><mi>d</mi><msub><mi>H</mi><mi>a</mi></msub></mrow><mo accent="true">⏟</mo></munder><mtext mathvariant="normal">스틸체스 적분</mtext></munder><mo>=</mo><munder><munder><mrow><mi>−</mi><msub><mo>∫</mo><mi mathvariant="double-struck">ℝ</mi></msub><msub><mi>H</mi><mi>a</mi></msub><msup><mi>ϕ</mi><mo>′</mo></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><mo accent="true">⏟</mo></munder><mtext mathvariant="normal">분포 미분의 평가</mtext></munder><mo>=</mo><munder><munder><mrow><msub><mo>∫</mo><mi mathvariant="double-struck">ℝ</mi></msub><mi>ϕ</mi><mspace width="0.167em"></mspace><mi>d</mi><msub><mi>δ</mi><mi>a</mi></msub></mrow><mo accent="true">⏟</mo></munder><mtext mathvariant="normal">측도적분</mtext></munder><mo>=</mo><mi>ϕ</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\underbrace{\int_{\mathbb R}\phi\,dH_a}_{\text{스틸체스 적분}}
+=\underbrace{-\int_{\mathbb R}H_a\phi&#39;\,dx}_{\text{분포 미분의 평가}}
+=\underbrace{\int_{\mathbb R}\phi\,d\delta_a}_{\text{측도적분}}
+=\phi(a).</annotation></semantics></math></p>
+<p>여기서 가운데 적분은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ϕ</mi><mo>′</mo></msup><annotation encoding="application/x-tex">\phi&#39;</annotation></semantics></math>가
+연속이고 콤팩트 지지를 가지며
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>H</mi><mi>a</mi></msub><annotation encoding="application/x-tex">H_a</annotation></semantics></math>가
+유계인 계단함수이므로 보통 리만 적분으로도 계산 가능하다. 분포 자체를
+일반 함수처럼 리만 적분하는 것은 불가능하지만, 분포 미분의 작용을
+정의하는 적분은 리만으로 계산할 수 있다는 구분이 중요하다. 스틸체스
+적분은 계단의 증가량을 직접 보존하고, 분포 미분은 같은 정보를 시험함수
+쪽으로 연산을 옮겨 보존한다.</p>
+<p><strong>1은 총변화량이지 평균 변화율이 아니다.</strong> 원점에서
+0에서 1로 뛰는 계단
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>를
+생각하자.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>&lt;</mo><mn>0</mn><mo>&lt;</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">u&lt;0&lt;v</annotation></semantics></math>이면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">H(v)-H(u)=1</annotation></semantics></math>이다.
+디랙 측도에 대해
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>δ</mi><mn>0</mn></msub><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">]</mo><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\delta_0((u,v])=1</annotation></semantics></math>인
+것은 이 총변화량을 보존한다는 뜻이다. 평균 변화율은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo>−</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">1/(v-u)</annotation></semantics></math>로
+구간 길이에 의존한다.</p>
+<table>
+<thead>
+<tr>
+<th>구간</th>
+<th style="text-align: right;">총변화량</th>
+<th style="text-align: right;">평균 변화율</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>−</mi><mn>0.5</mn><mo>,</mo><mn>0.5</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-0.5,0.5]</annotation></semantics></math></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>−</mi><mn>0.05</mn><mo>,</mo><mn>0.05</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-0.05,0.05]</annotation></semantics></math></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>−</mi><mn>0.005</mn><mo>,</mo><mn>0.005</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-0.005,0.005]</annotation></semantics></math></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">100</td>
+</tr>
+</tbody>
+</table>
+<p>구간이 좁아져도 총변화량은 1로 남고 평균 변화율은 발산한다. 원점에서
+도함수의 값이 1이라는 뜻도 아니다. 분포 미분은 점별 기울기 대신 변화를
+시험함수로 읽어 이 정보를 보존한다. 반열린 구간
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">(u,v]</annotation></semantics></math>이라는
+규약은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>가
+우연속일 때 경계의 점프를 정확히 배정한다.</p>
+<p><strong>점프의 크기는 어떻게 보존되는가?</strong> 함수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>가
+한 점
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>의
+양쪽에서 매끄럽고 좌우 극한이 존재하며 각 구간의 도함수가
+국소적분가능하다고 하자. 부분적분을 두 구간으로 나누면</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>D</mi><msub><mi>T</mi><mi>f</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>ϕ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msubsup><mo>∫</mo><mrow><mi>−</mi><mi>∞</mi></mrow><mi>a</mi></msubsup><msup><mi>f</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mi>ϕ</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>+</mo><msubsup><mo>∫</mo><mi>a</mi><mi>∞</mi></msubsup><msup><mi>f</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mi>ϕ</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>a</mi><mo>+</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>a</mi><mo>−</mo></msup><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mi>ϕ</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">(DT_f)(\phi)=\int_{-\infty}^a f&#39;(x)\phi(x)\,dx+
+\int_a^\infty f&#39;(x)\phi(x)\,dx+
+(f(a^+)-f(a^-))\phi(a).</annotation></semantics></math></p>
+<p>따라서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><msub><mi>T</mi><mi>f</mi></msub><mo>=</mo><msub><mi>T</mi><msubsup><mi>f</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">g</mi></mrow><mo>′</mo></msubsup></msub><mo>+</mo><mo stretchy="false" form="prefix">[</mo><mi>f</mi><msub><mo stretchy="false" form="postfix">]</mo><mi>a</mi></msub><msub><mi>δ</mi><mi>a</mi></msub></mrow><annotation encoding="application/x-tex">DT_f=T_{f&#39;_{\mathrm{reg}}}+[f]_a\delta_a</annotation></semantics></math>이다.
+연속인 구간에서는 보통 미분이 그대로 남고 불연속점에서는 점프의 크기가
+델타의 계수가 된다. 예를 들어
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>=</mo><mn>2</mn><mo>+</mo><mn>3</mn><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f=2+3H(x-1)</annotation></semantics></math>이면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mi>f</mi><mo>=</mo><mn>3</mn><msub><mi>δ</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">Df=3\delta_1</annotation></semantics></math>이다.</p>
+<p><strong>분포 미분과 약한 미분은 같은가?</strong> 모든 분포는 분포
+미분을 갖지만, 국소적분가능 함수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>의
+약한 도함수가 존재한다고 할 때에는 그 분포 미분이 다시 국소적분가능 함수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>로
+표현될 것을 요구한다. 즉
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><msub><mi>T</mi><mi>f</mi></msub><mo>=</mo><msub><mi>T</mi><mi>g</mi></msub></mrow><annotation encoding="application/x-tex">DT_f=T_g</annotation></semantics></math>이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>x</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">|x|</annotation></semantics></math>의
+약한 도함수는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">sgn</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\operatorname{sgn}(x)</annotation></semantics></math>이지만
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>는
+원점을 포함하는 열린 구간에서 국소적분가능 함수로 표현되는 약한 도함수를
+갖지 않는다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mi>H</mi><mo>=</mo><msub><mi>δ</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">DH=\delta_0</annotation></semantics></math>는
+여전히 정확하다. 이 차이는 Sobolev 공간으로 나아갈 때 중요하다.</p>
+<p><strong>왜 델타의 미분은 측도도 아닌가?</strong> 만약
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><msub><mi>δ</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">D\delta_0</annotation></semantics></math>가
+국소 유한 부호측도
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math>로
+표현된다면 고정 콤팩트 집합
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mo stretchy="false" form="prefix">[</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">K=[-1,1]</annotation></semantics></math>에
+지지된 시험함수에 대해
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="prefix">⟨</mo><mi>D</mi><msub><mi>δ</mi><mn>0</mn></msub><mo>,</mo><mi>ϕ</mi><mo stretchy="false" form="postfix">⟩</mo><mo stretchy="false" form="prefix">|</mo><mo>≤</mo><mo stretchy="false" form="prefix">|</mo><mi>μ</mi><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="prefix">(</mo><mi>K</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">∥</mo><mi>ϕ</mi><msub><mo stretchy="false" form="postfix">∥</mo><mi>∞</mi></msub></mrow><annotation encoding="application/x-tex">|\langle D\delta_0,\phi\rangle|\le|\mu|(K)\|\phi\|_\infty</annotation></semantics></math>여야
+한다. 그런데 2절의 봉우리 함수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>를
+써서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ϕ</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>b</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\phi_n(x)=b(x)\sin(nx)</annotation></semantics></math>로
+두면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><msub><mi>ϕ</mi><mi>n</mi></msub><msub><mo stretchy="false" form="postfix">∥</mo><mi>∞</mi></msub><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\|\phi_n\|_\infty\le1</annotation></semantics></math>이지만
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="prefix">(</mo><mi>D</mi><msub><mi>δ</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>ϕ</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">|</mo><mo>=</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">|(D\delta_0)(\phi_n)|=n</annotation></semantics></math>이다.
+따라서 그러한 측도는 존재하지 않는다. 함수에서 측도로 확장하는
+것만으로도 부족한 이유가 여기에 있다.</p>
+<p><strong>미분과 합성된 선형연산.</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>ϕ</mi><mo>=</mo><msup><mi>ϕ</mi><mo>′</mo></msup></mrow><annotation encoding="application/x-tex">A\phi=\phi&#39;</annotation></semantics></math>라
+하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mi>−</mi><msup><mi>A</mi><mo>*</mo></msup></mrow><annotation encoding="application/x-tex">D=-A^*</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>D</mi><mi>n</mi></msup><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>n</mi></msup><mo stretchy="false" form="prefix">(</mo><msup><mi>A</mi><mo>*</mo></msup><msup><mo stretchy="false" form="postfix">)</mo><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">D^n=(-1)^n(A^*)^n</annotation></semantics></math>이다(별표는
+여기서 쌍대사상). 일반적인 상수계수 미분연산자
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>D</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msubsup><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mi>m</mi></msubsup><msub><mi>a</mi><mi>k</mi></msub><msup><mi>D</mi><mi>k</mi></msup></mrow><annotation encoding="application/x-tex">P(D)=\sum_{k=0}^m a_kD^k</annotation></semantics></math>의
+작용은</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>D</mi><mo stretchy="false" form="postfix">)</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>ϕ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mi>D</mi><mo stretchy="false" form="postfix">)</mo><mi>ϕ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(P(D)T)(\phi)=T(P(-D)\phi)</annotation></semantics></math></p>
+<p>로 옮겨진다. 실수 또는 복소수 선형 평가쌍을 사용하므로 계수는
+켤레화하지 않는다. 이것은 기존의 선형연산자 합성 구조를 보존하면서
+정의역을 넓히는 방법이다.</p>
+<p><strong>실습 — 충격이 남기는 정보.</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>a</mi><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">h(t)=H(t)e^{-at}</annotation></semantics></math>라
+하고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a&gt;0</annotation></semantics></math>으로
+놓자. 정의에서 직접 부분적분하면</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>D</mi><msub><mi>T</mi><mi>h</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>ϕ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><msup><mi>e</mi><mrow><mi>−</mi><mi>a</mi><mi>t</mi></mrow></msup><msup><mi>ϕ</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mo>=</mo><mi>ϕ</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>a</mi><msub><mi>T</mi><mi>h</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>ϕ</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">(DT_h)(\phi)=-\int_0^\infty e^{-at}\phi&#39;(t)\,dt
+=\phi(0)-aT_h(\phi).</annotation></semantics></math></p>
+<p>따라서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>D</mi><mo>+</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>T</mi><mi>h</mi></msub><mo>=</mo><msub><mi>δ</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">(D+a)T_h=\delta_0</annotation></semantics></math>이다.
+충격응답을 계산할 때 델타의 높이를 가정할 필요가 없다. 더 일반적으로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>D</mi><mo stretchy="false" form="postfix">)</mo><mi>G</mi><mo>=</mo><msub><mi>δ</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">P(D)G=\delta_0</annotation></semantics></math>를
+만족하는 분포
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>를
+기본해라고 부른다. 적절한 합성곱이 정의되는 입력
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>에
+대해서는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>D</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>G</mi><mo>*</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>u</mi></mrow><annotation encoding="application/x-tex">P(D)(G*u)=u</annotation></semantics></math>를
+얻는다. 해의 유일성이나 경계조건은 별도로 확인해야 한다.</p>
+<h2 id="브라운-운동을-미분하면-백색소음-이미-아는-연산의-결합">9. 브라운
+운동을 미분하면 백색소음 — 이미 아는 연산의 결합</h2>
+<p><strong>새로운 미분법을 또 배워야 하는가?</strong> 126B장의 표준
+브라운 운동
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>는
+연속이지만 거의 확실하게 어느 점에서도 고전적인 의미로 미분할 수 없다.
+그런데 8절에서는 이미 미분을 연속 쌍대공간 전체로 확장했다. 새로운
+미분을 정의할 필요 없이 그 연산을 브라운 운동에 적용해 보자.</p>
+<h3 id="무엇이-실패하는가-점별-차분">9.1 무엇이 실패하는가 — 점별
+차분</h3>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">h&gt;0</annotation></semantics></math>이면
+독립 정규 증분의 법칙으로부터</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mrow><mi>t</mi><mo>+</mo><mi>h</mi></mrow></msub><mo>−</mo><msub><mi>W</mi><mi>t</mi></msub><mo>∼</mo><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><mfrac><mrow><msub><mi>W</mi><mrow><mi>t</mi><mo>+</mo><mi>h</mi></mrow></msub><mo>−</mo><msub><mi>W</mi><mi>t</mi></msub></mrow><mi>h</mi></mfrac><mo>∼</mo><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mi>/</mi><mi>h</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">W_{t+h}-W_t\sim N(0,h),\qquad
+\frac{W_{t+h}-W_t}{h}\sim N(0,1/h).</annotation></semantics></math> |
+시간 간격
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
+| 증분의 표준편차 | 차분 몫의 표준편차 | |—:|—:|—:| | 1 | 1 | 1 | | 0.01
+| 0.1 | 10 | | 0.0001 | 0.01 | 100 |</p>
+<p>증분은 작아지지만 시간 간격은 더 빨리 작아진다. 차분 몫은 유한한
+확률변수로 확률수렴하지 않는다. 이것은 고정된 시각에서의 실패를 보여
+주며, 모든 점에서의 거의 확실한 미분 불가능성은 별도의 경로 정리다.</p>
+<p><strong>백색소음은 무엇인가 — 누적합을 되돌리는 변화율.</strong> 독립
+표준정규 난수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>z</mi><mi>i</mi></msub><annotation encoding="application/x-tex">z_i</annotation></semantics></math>를
+더하면 무작위 걸음
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>n</mi></msub><mo>=</mo><msubsup><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></msubsup><msub><mi>z</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">w_n=\sum_{i=1}^n z_i</annotation></semantics></math>을
+얻고, 차분하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>n</mi></msub><mo>−</mo><msub><mi>w</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>z</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">w_n-w_{n-1}=z_n</annotation></semantics></math>으로
+되돌아간다. 시간 간격을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>로
+정하면 브라운 운동의 격자 증분은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mi>h</mi></msqrt><msub><mi>z</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\sqrt h z_i</annotation></semantics></math>,
+차분 몫은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mi>i</mi></msub><mi>/</mi><msqrt><mi>h</mi></msqrt></mrow><annotation encoding="application/x-tex">z_i/\sqrt h</annotation></semantics></math>가
+된다. 누적합과 차분이 적분과 미분으로 이어지는 관계다. 다만 연속시간
+백색소음은 각 시각에서 값을 갖는 일반 함수가 아니다.</p>
+<table>
+<thead>
+<tr>
+<th>이산시간</th>
+<th>연속시간</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>독립 정규 난수 (단위 간격)</td>
+<td>가우스 백색소음 (일반화된 변화율)</td>
+</tr>
+<tr>
+<td>누적합</td>
+<td>적분 평가</td>
+</tr>
+<tr>
+<td>차분</td>
+<td>분포 미분</td>
+</tr>
+<tr>
+<td>무작위 걸음</td>
+<td>브라운 운동 (적절한 스케일의 극한)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="이미-배운-미분을-적용한다">9.2 이미 배운 미분을 적용한다</h3>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>t</mi><mo>&lt;</mo><mi>T</mi></mrow><annotation encoding="application/x-tex">0&lt;t&lt;T</annotation></semantics></math>에서
+연속인 표본 경로 하나를 고정하면 국소적분가능 함수이므로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>W</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>ϕ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>T</mi></msubsup><msub><mi>W</mi><mi>t</mi></msub><mi>ϕ</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">T_W(\phi)=\int_0^T W_t\phi(t)\,dt</annotation></semantics></math>라는
+분포를 얻는다. 시험함수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mo>∈</mo><msubsup><mi>C</mi><mi>c</mi><mi>∞</mi></msubsup><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\phi\in C_c^\infty(0,T)</annotation></semantics></math>를
+사용한다. 8절의 정의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mi>−</mi><msup><mi>A</mi><mo>*</mo></msup></mrow><annotation encoding="application/x-tex">D=-A^*</annotation></semantics></math>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>ϕ</mi><mo>=</mo><msup><mi>ϕ</mi><mo>′</mo></msup></mrow><annotation encoding="application/x-tex">A\phi=\phi&#39;</annotation></semantics></math>)를
+그대로 적용하면</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ξ</mi><mo stretchy="false" form="prefix">(</mo><mi>ϕ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>D</mi><msub><mi>T</mi><mi>W</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>ϕ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><msubsup><mo>∫</mo><mn>0</mn><mi>T</mi></msubsup><msub><mi>W</mi><mi>t</mi></msub><msup><mi>ϕ</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\xi(\phi)=(DT_W)(\phi)=-\int_0^T W_t\phi&#39;(t)\,dt.</annotation></semantics></math>
+오른쪽은 경로마다 계산 가능한 보통 적분이다. 시험함수의 지지가
+콤팩트이므로 경계항도 없다. 경로가 미분 불가능하다는 사실은 아무런
+장애가 되지 않는다. 이 무작위 분포
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ξ</mi><annotation encoding="application/x-tex">\xi</annotation></semantics></math>가
+가우스 백색소음이다. 확률론에서 말하는 확률분포와 여기서 말하는 Schwartz
+분포는 서로 다른 개념이다.</p>
+<p><strong>구간의 총변화량과 평균 변화율, 그리고 선형성.</strong> 표본
+경로를 고정하면 매끄러운 시험함수에 대해</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ξ</mi><mo stretchy="false" form="prefix">(</mo><mi>α</mi><mi>ϕ</mi><mo>+</mo><mi>β</mi><mi>ψ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>α</mi><mi>ξ</mi><mo stretchy="false" form="prefix">(</mo><mi>ϕ</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>β</mi><mi>ξ</mi><mo stretchy="false" form="prefix">(</mo><mi>ψ</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\xi(\alpha\phi+\beta\psi)=\alpha\xi(\phi)+\beta\xi(\psi).</annotation></semantics></math>
+브라운 운동의 경로가 선형이라는 뜻이 아니다. 경로의 변화를 시험함수로
+읽는 연산이 선형이라는 뜻이다. 9.3절의 공분산 계산으로 이 평가를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>L</mi><mn>2</mn></msup><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">L^2(0,T)</annotation></semantics></math>에서
+확률변수의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>L</mi><mn>2</mn></msup><annotation encoding="application/x-tex">L^2</annotation></semantics></math>
+공간으로 연속 확장할 수 있다. 따라서 고정된 구간
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>a</mi><mo>&lt;</mo><mi>b</mi><mo>≤</mo><mi>T</mi></mrow><annotation encoding="application/x-tex">0\le a&lt;b\le T</annotation></semantics></math>에
+대해</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ξ</mi><mo stretchy="false" form="prefix">(</mo><msub><mn mathvariant="bold">𝟏</mn><mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">]</mo></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>W</mi><mi>b</mi></msub><mo>−</mo><msub><mi>W</mi><mi>a</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><mi>ξ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><msub><mn mathvariant="bold">𝟏</mn><mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">]</mo></mrow></msub><mrow><mi>b</mi><mo>−</mo><mi>a</mi></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><msub><mi>W</mi><mi>b</mi></msub><mo>−</mo><msub><mi>W</mi><mi>a</mi></msub></mrow><mrow><mi>b</mi><mo>−</mo><mi>a</mi></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\xi(\mathbf1_{(a,b]})=W_b-W_a,\qquad
+\xi\left(\frac{\mathbf1_{(a,b]}}{b-a}\right)=\frac{W_b-W_a}{b-a}.</annotation></semantics></math>
+첫 번째는 총변화량, 두 번째는 평균 변화율이다. 두 번째 값의 분산은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>−</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">1/(b-a)</annotation></semantics></math>이다.
+여러 구간의 지시함수를 선형결합하면 그 구간들의 증가량도 똑같은 계수로
+결합된다. 이 성질은 결정론적 가중치에 대한 확률변수 값의 선형성이지,
+거의 모든 경로에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>L</mi><mn>2</mn></msup><annotation encoding="application/x-tex">L^2</annotation></semantics></math>
+전체에 대한 유계 선형범함수가 존재한다는 뜻은 아니다.</p>
+<table>
+<thead>
+<tr>
+<th>무엇을 읽는가?</th>
+<th>계단함수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math></th>
+<th>브라운 운동
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분포 미분</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>δ</mi><mn>0</mn></msub><annotation encoding="application/x-tex">\delta_0</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ξ</mi><annotation encoding="application/x-tex">\xi</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>구간 총변화량</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">H(b)-H(a)</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mi>b</mi></msub><mo>−</mo><msub><mi>W</mi><mi>a</mi></msub></mrow><annotation encoding="application/x-tex">W_b-W_a</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>평균 변화율</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>−</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(H(b)-H(a))/(b-a)</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>W</mi><mi>b</mi></msub><mo>−</mo><msub><mi>W</mi><mi>a</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>−</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(W_b-W_a)/(b-a)</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p>델타는 한 점에 집중된 단위 변화를 보존하고, 백색소음은 시간 전체에
+걸친 무작위 증가량을 보존한다. 델타는 측도이지만 백색소음은 거의
+확실하게 국소 유한 부호측도가 아니다(브라운 경로의 변동이 무한하기
+때문이다). 구간 평가가 가능하다는 사실이 모든 가측집합에 대한 경로별
+측도를 준다는 뜻은 아니다.</p>
+<p><strong>점별 변화율을 얻지 못해도 변화량을 잃지 않는 미분을 정의할 수
+있다.</strong> 이것이 분포론으로 미분의 적용 범위를 넓힌 이유다.</p>
+<h3 id="왜-백색소음인가-공분산이-내적이-된다">9.3 왜 백색소음인가 —
+공분산이 내적이 된다</h3>
+<p>이름을 새로 외우기 전에 이미 아는 브라운 운동의 공분산
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo>,</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo>,</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">K(s,t)=\min(s,t)</annotation></semantics></math>를
+미분에 결합하자.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ξ</mi><mo stretchy="false" form="prefix">(</mo><mi>ϕ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\xi(\phi)</annotation></semantics></math>는
+중심 가우스 과정의 선형 평가이므로 평균 0인 가우스 확률변수다(적분을
+리만 합의 평균제곱 극한으로 근사할 수 있다). 여러 시험함수에 대한 평가도
+공동 가우스다. 공분산은</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi mathvariant="double-struck">𝔼</mi><mo stretchy="false" form="prefix">[</mo><mi>ξ</mi><mo stretchy="false" form="prefix">(</mo><mi>ϕ</mi><mo stretchy="false" form="postfix">)</mo><mi>ξ</mi><mo stretchy="false" form="prefix">(</mo><mi>ψ</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>T</mi></msubsup><msubsup><mo>∫</mo><mn>0</mn><mi>T</mi></msubsup><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo>,</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><msup><mi>ϕ</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><msup><mi>ψ</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>s</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>T</mi></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><msubsup><mo>∫</mo><mi>u</mi><mi>T</mi></msubsup><msup><mi>ϕ</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msubsup><mo>∫</mo><mi>u</mi><mi>T</mi></msubsup><msup><mi>ψ</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>d</mi><mi>u</mi></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>T</mi></msubsup><mi>ϕ</mi><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mi>ψ</mi><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>u</mi><mo>=</mo><mo stretchy="false" form="prefix">⟨</mo><mi>ϕ</mi><mo>,</mo><mi>ψ</mi><msub><mo stretchy="false" form="postfix">⟩</mo><msup><mi>L</mi><mn>2</mn></msup></msub><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+\mathbb E[\xi(\phi)\xi(\psi)]
+&amp;=\int_0^T\int_0^T\min(s,t)\phi&#39;(s)\psi&#39;(t)\,ds\,dt\\
+&amp;=\int_0^T\left(\int_u^T\phi&#39;(s)\,ds\right)
+                \left(\int_u^T\psi&#39;(t)\,dt\right)du\\
+&amp;=\int_0^T\phi(u)\psi(u)\,du
+=\langle\phi,\psi\rangle_{L^2}.
+\end{aligned}</annotation></semantics></math> 두 번째 줄은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo>,</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>T</mi></msubsup><msub><mn mathvariant="bold">𝟏</mn><mrow><mi>u</mi><mo>≤</mo><mi>s</mi></mrow></msub><msub><mn mathvariant="bold">𝟏</mn><mrow><mi>u</mi><mo>≤</mo><mi>t</mi></mrow></msub><mspace width="0.167em"></mspace><mi>d</mi><mi>u</mi></mrow><annotation encoding="application/x-tex">\min(s,t)=\int_0^T\mathbf1_{u\le s}\mathbf1_{u\le t}\,du</annotation></semantics></math>와
+푸비니 정리를, 세 번째 줄은 시험함수의 경계값 0을 썼다. 따라서 분산은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>ϕ</mi><msubsup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">\|\phi\|_2^2</annotation></semantics></math>이고
+직교하는 시험함수의 평가는 독립이다(공동 가우스이기 때문).
+형식적으로는</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>s</mi></msub><msub><mi>D</mi><mi>t</mi></msub><mi>K</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo>,</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>δ</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>−</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><mi mathvariant="double-struck">𝔼</mi><mo stretchy="false" form="prefix">[</mo><mi>ξ</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mi>ξ</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mi>δ</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>−</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">D_sD_tK(s,t)=\delta(t-s),\qquad
+\mathbb E[\xi(s)\xi(t)]=\delta(t-s).</annotation></semantics></math>
+디랙 델타는 여기서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>L</mi><mn>2</mn></msup><annotation encoding="application/x-tex">L^2</annotation></semantics></math>
+항등연산자의 분포 커널이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ξ</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\xi(t)</annotation></semantics></math>가
+시각별로 정의된 보통 확률변수라는 뜻은 아니다.</p>
+<p><strong>왜 ’백색’인가 — 이미 배운 푸리에 변환을 결합한다.</strong>
+독립 단위분산 난수 벡터
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>의
+공분산은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math>다.
+정규화한 이산 푸리에 변환 행렬
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>는
+유니터리이므로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">Cov</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>F</mi><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>F</mi><mi>I</mi><msup><mi>F</mi><mo>*</mo></msup><mo>=</mo><mi>I</mi></mrow><annotation encoding="application/x-tex">\operatorname{Cov}(Fz)=FIF^*=I</annotation></semantics></math>이다(복소
+공분산에서는 켤레전치를 사용한다). 각 주파수 성분의 평균 제곱 크기가
+같다는 뜻이다. 실수 입력의 양·음 주파수 성분이 독립이라는 뜻은 아니다.
+연속시간에서도 백색소음의 공분산 커널
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>δ</mi><annotation encoding="application/x-tex">\delta</annotation></semantics></math>를
+푸리에 변환하면 상수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>을
+얻으므로 모든 주파수의 전력 스펙트럼 밀도가 같다. 백색광에 빗대어
+백색소음이라 부른다. 이상적인 연속시간 백색소음은 무한 대역폭을 가지므로
+총전력은 유한하지 않으며 실제 측정되는 잡음은 대역이 제한되어 있다.</p>
+<h3 id="유한차원으로-계산해-본다-차분-누적합-공분산">9.4 유한차원으로
+계산해 본다 — 차분, 누적합, 공분산</h3>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">T=1</annotation></semantics></math>을
+네 칸으로 나누고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">h=1/4</annotation></semantics></math>로
+둔다. 독립 표준정규 벡터
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>∼</mo><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><msub><mi>I</mi><mn>4</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">z\sim N(0,I_4)</annotation></semantics></math>에
+누적합 행렬
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>을
+적용하면 격자 경로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><msqrt><mi>h</mi></msqrt><mi>L</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">w=\sqrt h Lz</annotation></semantics></math>를
+얻는다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><mi>C</mi><mo>=</mo><msup><mi>L</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">L=\begin{pmatrix}1&amp;0&amp;0&amp;0\\1&amp;1&amp;0&amp;0\\1&amp;1&amp;1&amp;0\\1&amp;1&amp;1&amp;1\end{pmatrix},
+\quad
+C=L^{-1}=\begin{pmatrix}1&amp;0&amp;0&amp;0\\-1&amp;1&amp;0&amp;0\\0&amp;-1&amp;1&amp;0\\0&amp;0&amp;-1&amp;1\end{pmatrix}.</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mi>w</mi></mrow><annotation encoding="application/x-tex">Cw</annotation></semantics></math>는
+증분,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>=</mo><mi>C</mi><mi>w</mi><mi>/</mi><mi>h</mi><mo>=</mo><mi>z</mi><mi>/</mi><msqrt><mi>h</mi></msqrt></mrow><annotation encoding="application/x-tex">\eta=Cw/h=z/\sqrt h</annotation></semantics></math>는
+각 칸의 차분 몫이다. 따라서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">Cov</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>w</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>h</mi><mi>L</mi><msup><mi>L</mi><mi mathvariant="sans-serif">𝖳</mi></msup></mrow><annotation encoding="application/x-tex">\operatorname{Cov}(w)=hLL^{\mathsf T}</annotation></semantics></math>이지만
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">Cov</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>η</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>I</mi><mn>4</mn></msub><mi>/</mi><mi>h</mi></mrow><annotation encoding="application/x-tex">\operatorname{Cov}(\eta)=I_4/h</annotation></semantics></math>.
+경로의 상관은 누적합에서 생기고 차분으로 제거된다.</p>
+<p>시험함수의 격자 가중치
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a,b</annotation></semantics></math>에
+대해서는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>a</mi></msub><mo>=</mo><mi>h</mi><msup><mi>a</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>η</mi></mrow><annotation encoding="application/x-tex">X_a=h a^{\mathsf T}\eta</annotation></semantics></math>로
+평가한다. 그러면</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">Cov</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><mi>a</mi></msub><mo>,</mo><msub><mi>X</mi><mi>b</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>h</mi><msup><mi>a</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>b</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\operatorname{Cov}(X_a,X_b)=h a^{\mathsf T}b.</annotation></semantics></math>
+예를 들어
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>0</mn><msup><mo stretchy="false" form="postfix">)</mo><mi mathvariant="sans-serif">𝖳</mi></msup></mrow><annotation encoding="application/x-tex">a=(1,1,0,0)^{\mathsf T}</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>0</mn><msup><mo stretchy="false" form="postfix">)</mo><mi mathvariant="sans-serif">𝖳</mi></msup></mrow><annotation encoding="application/x-tex">b=(0,1,1,0)^{\mathsf T}</annotation></semantics></math>이면
+두 평가의 분산은 각각
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math>,
+공분산은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">1/4</annotation></semantics></math>이다.
+겹치는 칸 하나만 공분산에 기여한다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mi mathvariant="sans-serif">𝖳</mi></msup></mrow><annotation encoding="application/x-tex">b=(0,0,1,1)^{\mathsf T}</annotation></semantics></math>이면
+공분산은 0이다. 이 계단형 가중치는 매끄러운 시험함수 자체는 아니지만,
+백색소음의 평가가 평균제곱 연속성으로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>L</mi><mn>2</mn></msup><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">L^2(0,T)</annotation></semantics></math>에
+확장되므로 해당 구간의 증분으로도 해석된다. 격자를 좁히면 가중 내적이
+위의 적분 내적으로 이어진다.</p>
+<p>매끄러운 결정론적
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ϕ</mi><annotation encoding="application/x-tex">\phi</annotation></semantics></math>에
+대해서는 이산 부분합과 부분적분으로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ξ</mi><mo stretchy="false" form="prefix">(</mo><mi>ϕ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>T</mi></msubsup><mi>ϕ</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>W</mi></mrow><annotation encoding="application/x-tex">\xi(\phi)=\int_0^T\phi\,dW</annotation></semantics></math>라는
+이토 적분과도 일치한다. 그러나 임의의 무작위 피적분함수와 백색소음의
+곱이 분포론에서 자동으로 정의되는 것은 아니다. 이토 적분과
+이차변동(126B장)은 여전히 필요하다.</p>
+<h3 id="브라운-다리도-같은-연산으로-미분한다">9.5 브라운 다리도 같은
+연산으로 미분한다</h3>
+<p><a href="shreve-continuous.html">브라운 다리 노트</a>의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>B</mi><mi>t</mi></msub><mo>=</mo><msub><mi>W</mi><mi>t</mi></msub><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mi>/</mi><mi>T</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>W</mi><mi>T</mi></msub></mrow><annotation encoding="application/x-tex">B_t=W_t-(t/T)W_T</annotation></semantics></math>에
+미분의 선형성을 적용하면</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mi>B</mi><mo>=</mo><mi>ξ</mi><mo>−</mo><mfrac><msub><mi>W</mi><mi>T</mi></msub><mi>T</mi></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi mathvariant="double-struck">𝔼</mi><mo stretchy="false" form="prefix">[</mo><mo stretchy="false" form="prefix">(</mo><mi>D</mi><mi>B</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>ϕ</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>D</mi><mi>B</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>ψ</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mo stretchy="false" form="prefix">⟨</mo><mi>ϕ</mi><mo>,</mo><mi>ψ</mi><msub><mo stretchy="false" form="postfix">⟩</mo><msup><mi>L</mi><mn>2</mn></msup></msub><mo>−</mo><mfrac><mn>1</mn><mi>T</mi></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><msubsup><mo>∫</mo><mn>0</mn><mi>T</mi></msubsup><mi>ϕ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msubsup><mo>∫</mo><mn>0</mn><mi>T</mi></msubsup><mi>ψ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">DB=\xi-\frac{W_T}{T},\qquad
+\mathbb E[(DB)(\phi)(DB)(\psi)]
+=\langle\phi,\psi\rangle_{L^2}
+-\frac{1}{T}\left(\int_0^T\phi\right)\left(\int_0^T\psi\right).</annotation></semantics></math>
+여기서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mi>T</mi></msub><mo>=</mo><mi>ξ</mi><mo stretchy="false" form="prefix">(</mo><msub><mn mathvariant="bold">𝟏</mn><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">W_T=\xi(\mathbf1_{(0,T)})</annotation></semantics></math>라는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>L</mi><mn>2</mn></msup><annotation encoding="application/x-tex">L^2</annotation></semantics></math>
+확장 평가를 사용했다. 공분산 연산자는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>−</mo><msub><mi>P</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">I-P_1</annotation></semantics></math>이며
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mn>1</mn></msub><annotation encoding="application/x-tex">P_1</annotation></semantics></math>은
+상수함수 방향으로의 직교사영이다. 끝점 고정은 증분 전체의 합을 0으로
+제약하는 것과 같다. 위 네 칸 예에서는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>η</mi><annotation encoding="application/x-tex">\eta</annotation></semantics></math>에서
+네 성분의 평균을 빼면 다리의 차분 몫이 된다. 그 공분산은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>I</mi><mn>4</mn></msub><mo>−</mo><mn mathvariant="bold">𝟏</mn><msup><mn mathvariant="bold">𝟏</mn><mi mathvariant="sans-serif">𝖳</mi></msup><mi>/</mi><mn>4</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>h</mi></mrow><annotation encoding="application/x-tex">(I_4-\mathbf1\mathbf1^{\mathsf T}/4)/h</annotation></semantics></math>이다.</p>
+<h3 id="무엇을-새로-배웠는가">9.6 무엇을 새로 배웠는가?</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>이미 배운 도구</th>
+<th>이번에 한 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>쌍대공간 (24장)</td>
+<td>경로를 시험함수의 선형 평가로 옮겼다</td>
+</tr>
+<tr>
+<td>분포 미분 (103.5절)</td>
+<td>미분을 시험함수 쪽으로 넘겼다</td>
+</tr>
+<tr>
+<td>공분산 (119장)</td>
+<td>선형 평가의 공분산을 계산했다</td>
+</tr>
+<tr>
+<td>푸비니 정리</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo>,</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\min(s,t)</annotation></semantics></math>의
+이중적분을 내적으로 바꿨다</td>
+</tr>
+<tr>
+<td>Hilbert 공간 (101장), 디랙 델타 (92.5절)</td>
+<td>백색소음의 공분산이 항등연산자임을 읽었다</td>
+</tr>
+<tr>
+<td>직교사영 (39장)</td>
+<td>브라운 다리의 끝점 제약을 상수 방향 제거로 읽었다</td>
+</tr>
+</tbody>
+</table>
+<p>백색소음이라는 결과는 새로운 이름이지만, 거기에 도달한 연산은 이미
+배운 것들이다. 기존 연산을 새로운 대상에 적용하고, 서로 합성하면 새로운
+사실이 나온다. 이것이 선형대수를 공통 언어로 공부하는 이유다.</p>
+<h2 id="미분을-보는-눈-공간에서의-변화를-읽는-연산">10. 미분을 보는 눈 —
+공간에서의 변화를 읽는 연산</h2>
+<p>미분을 한 점에서의 기울기로만 기억할 필요는 없다. 더 넓게 보면 미분은
+<strong>어떤 공간에서 무엇의 변화를 어떤 방식으로 읽을 것인가</strong>를
+정하는 연산이다. 여기서 공간은 물리적 공간만이 아니라 입력 벡터공간,
+미분형식의 공간, 함수공간과 그 쌍대공간까지 포함한다.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>미분</th>
+<th>무엇의 변화를 읽는가?</th>
+<th>선형대수적 해석</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>고전적 미분</td>
+<td>한 점에서의 순간 변화율</td>
+<td>실수 증분을 실수 증분에 일차 근사로 대응시킨다</td>
+</tr>
+<tr>
+<td>전미분</td>
+<td>입력의 미소 변화에 따른 출력의 변화</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><msub><mi>f</mi><mi>x</mi></msub><mo>:</mo><mi>V</mi><mo>→</mo><mi>W</mi></mrow><annotation encoding="application/x-tex">Df_x:V\to W</annotation></semantics></math>라는
+선형사상으로 근사한다</td>
+</tr>
+<tr>
+<td>외미분</td>
+<td>미분형식의 국소적 변화와 경계에서의 누적</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>:</mo><msup><mi mathvariant="normal">Ω</mi><mi>k</mi></msup><mo>→</mo><msup><mi mathvariant="normal">Ω</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">d:\Omega^k\to\Omega^{k+1}</annotation></semantics></math>라는
+선형연산자이며 Stokes 정리로 경계 적분과 연결된다</td>
+</tr>
+<tr>
+<td>분포 미분</td>
+<td>점별 도함수가 없어도 시험함수로 읽을 수 있는 변화</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>:</mo><msup><mi mathvariant="script">𝒟</mi><mo>′</mo></msup><mo>→</mo><msup><mi mathvariant="script">𝒟</mi><mo>′</mo></msup></mrow><annotation encoding="application/x-tex">D:\mathcal D&#39;\to\mathcal D&#39;</annotation></semantics></math>에서
+시험함수 미분의 음의 쌍대사상을 취한다</td>
+</tr>
+</tbody>
+</table>
+<p>전미분에서 선형인 것은 고정된 점에서 증분에 작용하는 사상이지 원래
+함수가 반드시 선형이라는 뜻은 아니다. 외미분과 분포 미분은 각각
+미분형식의 공간과 분포의 공간에 작용하는 선형연산자다. 이들은 서로 다른
+정의역과 공역을 갖지만, 변화를 읽는 데 필요한 구조를 선택한다는 공통점이
+있다.</p>
+<p>계단함수와 브라운 운동에 적용한 미분은 이 관점의 구체적인 사례다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mi>H</mi><mo>=</mo><msub><mi>δ</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">DH=\delta_0</annotation></semantics></math>에서는
+점프의 총변화량을,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mi>W</mi><mo>=</mo><mi>ξ</mi></mrow><annotation encoding="application/x-tex">DW=\xi</annotation></semantics></math>에서는
+시험함수로 가중한 무작위 변화량을 보존한다. 점별 미분이 실패했다는
+사실은 변화 자체가 사라졌다는 뜻이 아니다.</p>
+<p>미분을 확장할 때는 먼저 어떤 정보를 잃고 싶지 않은지, 어떤 공간으로
+옮겨야 하는지, 어떤 연산 법칙을 보존해야 하는지 묻는다. 분포 미분에서는
+매끄러운 함수에 대한 기존 미분과의 일치, 선형성, 부분적분의 관계를
+보존한다.</p>
+<p>이것이 선형대수를 중심에 두고 미적분을 공부하는 이유다. 개별 미분
+공식을 더 많이 외우기보다 미분이라는 연산의 정의역, 공역, 작용과
+보존하는 구조를 이해하면, 기존에 배운 연산을 새 대상에도 적용할 수
+있다.</p>
+<h2 id="참고">참고</h2>
+<ul>
+<li><p><a
+href="https://www.maths.ox.ac.uk/system/files/attachments/ASO_IT_lectures20.pdf">Oxford
+Integral Transforms 강의자료, Chapter 1</a></p></li>
+<li><p><a
+href="https://www.dpmms.cam.ac.uk/~cmw50/resources/Part-II-AoF/AoFCh3.pdf">Cambridge,
+Analysis of Functions, Chapter 3: Test functions and
+distributions</a></p></li>
+<li><p><a
+href="https://www.imo.universite-paris-saclay.fr/~stephane.nonnenmacher/enseign/Distributions2022_Chap1-2.pdf">Stéphane
+Nonnenmacher, Distributions and PDEs, Chapters 1–2</a></p></li>
+</ul>
+<div id="feedback-note" class="volume-feedback">
+<p><a
+href="mailto:addition.and.multiplication@gmail.com?subject=%E3%80%8A%EB%8D%94%ED%95%98%EA%B8%B0%EC%99%80%20%EA%B3%B1%ED%95%98%EA%B8%B0%E3%80%8B%20%EB%B6%84%ED%8F%AC%EB%A1%A0%20%E2%80%94%20%ED%95%A8%EC%88%98%EC%9D%98%20%EA%B0%92%EC%9D%84%20%EC%9D%BD%EB%8A%94%20%EB%8C%80%EC%8B%A0%20%ED%95%A8%EC%88%98%20%EC%A0%84%EC%B2%B4%EB%A5%BC%20%EC%9E%85%EB%A0%A5%EB%B0%9B%EB%8A%94%EB%8B%A4%20%E2%80%94%20%EB%B6%80%EB%A1%9D%EC%97%90%20%EB%8C%80%ED%95%9C%20%EC%9D%98%EA%B2%AC">이
+부록에 의견 보내기</a></p>
+</div>
+</body>
+</html>

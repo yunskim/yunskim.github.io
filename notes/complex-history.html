@@ -1,0 +1,1654 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ko" xml:lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>복소수는 왜 등장했는가 — 실수 답을 구하다가 만난 새로운 곱셈 — 부록</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" data-external="1" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400..700&amp;family=Noto+Serif+KR:wght@400..700&amp;display=swap">
+  <style>
+    /* Adapt the Tufte CSS layout to Pandoc's flat book markup. */
+    html {
+      --book-serif: "Noto Serif KR", "Noto Serif CJK KR", serif;
+      --book-sans: "Noto Sans KR", "Noto Sans CJK KR", sans-serif;
+      --book-mono: Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      --reading-width: 42rem;
+      color: #111;
+      background: #fffff8;
+      color-scheme: light;
+      font-family: var(--book-serif);
+    }
+
+    body {
+      box-sizing: border-box;
+      max-width: 88rem;
+      padding: 3rem clamp(1.25rem, 10vw, 9rem) 5rem;
+      font-size: 1.0625rem;
+      line-height: 1.75;
+      word-break: keep-all;
+    }
+
+    body > :is(header, nav, p, ul, ol, dl, blockquote, pre, div.sourceCode, hr, h1, h2, h3, h4, h5, h6) {
+      max-width: var(--reading-width);
+    }
+
+    body > :is(ul, ol) {
+      box-sizing: border-box;
+    }
+
+    .math-statement,
+    .math-proof {
+      box-sizing: border-box;
+      max-width: var(--reading-width);
+      margin-block: 1.25rem;
+      padding: 0.65rem clamp(0.75rem, 2.5vw, 1.25rem);
+    }
+
+    .math-statement {
+      border-inline-start: 0.25rem solid #416858;
+      background: #edf3ed;
+    }
+
+    .math-proof {
+      border-inline-start: 0.125rem solid #a8b7af;
+    }
+
+    :is(.math-statement, .math-proof) > :first-child {
+      margin-top: 0;
+    }
+
+    :is(.math-statement, .math-proof) > :last-child {
+      margin-bottom: 0;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--book-serif);
+    }
+
+    table, figcaption {
+      font-family: var(--book-sans);
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      line-height: 1.35;
+    }
+
+    h1 {
+      font-weight: 400;
+      margin-top: 4rem;
+      margin-bottom: 1.5rem;
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      font-style: italic;
+      font-weight: 400;
+      margin-top: 2.1rem;
+      margin-bottom: 1.4rem;
+    }
+
+    h3 {
+      font-size: 1.7rem;
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1;
+      margin-top: 2rem;
+      margin-bottom: 1.4rem;
+    }
+
+    h1[id="노트"] {
+      font-size: 1.9rem;
+    }
+
+    h2.note-group-heading {
+      font-size: 1.25rem;
+      font-style: normal;
+      font-weight: 600;
+      margin-top: 1.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    #title-block-header {
+      margin-bottom: 3.5rem;
+      text-align: left;
+    }
+
+    #title-block-header h1 {
+      margin: 0;
+      font-size: clamp(2.3rem, 5vw, 3.7rem);
+      font-weight: 400;
+      letter-spacing: -0.035em;
+    }
+
+    a:any-link {
+      color: inherit;
+      font-style: italic;
+      text-decoration-line: underline;
+      text-decoration-skip-ink: auto;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.18em;
+    }
+
+    a:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 0.15em;
+    }
+
+    body > hr {
+      width: min(100%, var(--reading-width));
+      margin: 1em 0;
+      border: 0;
+      border-top: 1px solid #ccc;
+    }
+
+    body > table {
+      max-width: 100%;
+      font-size: 0.9em;
+      line-height: 1.5;
+    }
+
+    body > figure {
+      max-width: var(--reading-width);
+      margin: 1.6rem 0;
+    }
+
+    figcaption {
+      margin-top: 0.6rem;
+      color: #555;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+
+    pre,
+    pre > code {
+      font-family: var(--book-mono);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      font-variant-ligatures: none;
+      tab-size: 4;
+    }
+
+    pre > code.sourceCode > span {
+      line-height: inherit;
+    }
+
+    @media screen {
+      div.sourceCode {
+        overflow: visible;
+      }
+
+      pre {
+        box-sizing: border-box;
+        max-width: 100%;
+        padding-inline: 0.75rem;
+        overflow-x: auto;
+        white-space: pre;
+        word-break: normal;
+        overflow-wrap: normal;
+      }
+
+      pre > code,
+      pre > code.sourceCode {
+        white-space: pre;
+        word-break: normal;
+        overflow-wrap: normal;
+      }
+    }
+
+    .fullwidth > figure {
+      max-width: 62rem;
+      margin: 1.6rem 0;
+    }
+
+    .fullwidth img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .margin-toggle {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+    }
+
+    .margin-toggle + label {
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 0.15em;
+    }
+
+    .margin-toggle:focus-visible + label {
+      outline: 2px solid currentColor;
+      outline-offset: 0.15em;
+    }
+
+    .sidenote-number,
+    .sidenote > sup {
+      font-size: 0.75em;
+      vertical-align: super;
+      line-height: 0;
+    }
+
+    .sidenote,
+    .marginnote {
+      display: none;
+      color: #555;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+
+    .heading-with-sidenote > .sidenote {
+      font-weight: normal;
+      font-style: normal;
+    }
+
+    .margin-toggle:checked + label + :is(.sidenote, .marginnote) {
+      display: block;
+      margin: 0.5rem 0;
+    }
+
+    /* Leave room for the reading column, note gap, and outer gutter. */
+    @media screen and (min-width: 60rem) {
+      :is(p, li, .heading-with-sidenote) > :is(.sidenote, .marginnote),
+      :is(p, li, .heading-with-sidenote) > .margin-toggle:checked + label + :is(.sidenote, .marginnote) {
+        --note-width: min(14rem, calc(90vw - var(--reading-width) - 3rem));
+        display: block;
+        float: right;
+        clear: right;
+        width: var(--note-width);
+        margin: 0 calc(-1.75rem - var(--note-width)) 0.5rem 0;
+        overflow-wrap: anywhere;
+      }
+
+      .margin-toggle,
+      .margin-toggle + label:not(.sidenote-number) {
+        display: none;
+      }
+
+      .margin-toggle + .sidenote-number {
+        cursor: auto;
+        text-decoration: none;
+      }
+    }
+
+    math[display="block"] {
+      margin-block: 0.55rem;
+    }
+
+    p:has(> math[display="block"]) {
+      overflow-x: auto;
+    }
+
+    @media screen and (min-width: 68rem) {
+      body > figure:has(> figcaption) {
+        display: grid;
+        grid-template-columns: minmax(0, var(--reading-width)) minmax(8rem, 14rem);
+        gap: 1.75rem;
+        max-width: 57.75rem;
+        align-items: start;
+      }
+
+      body > figure > figcaption {
+        margin-top: 0.2rem;
+      }
+    }
+
+    @media screen and (max-width: 48rem) {
+      body {
+        padding: 1.6rem 1.25rem 3rem;
+        font-size: 1rem;
+      }
+    }
+
+    .page-jump {
+      position: fixed;
+      right: max(0.75rem, env(safe-area-inset-right));
+      bottom: max(0.75rem, env(safe-area-inset-bottom));
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid #a8b7af;
+      border-radius: 0.65rem;
+      background: #fffff8;
+      box-shadow: 0 2px 8px #20393022;
+    }
+
+    .page-jump button {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 34px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: #294c3e;
+      cursor: pointer;
+    }
+
+    .page-jump-icon {
+      display: grid;
+      grid-auto-rows: 5px;
+      align-items: center;
+    }
+
+    .page-jump-icon span {
+      box-sizing: border-box;
+      width: 8px;
+      height: 8px;
+      border-top: 2px solid currentColor;
+      border-left: 2px solid currentColor;
+      transform: translateY(2px) rotate(45deg);
+    }
+
+    .page-jump-icon.is-down {
+      transform: rotate(180deg);
+    }
+
+    .page-jump button + button {
+      border-block-start: 1px solid #d8e0d8;
+    }
+
+    .page-jump button:disabled {
+      color: #687870;
+      opacity: 0.55;
+      cursor: default;
+    }
+
+    .page-jump button:enabled:hover {
+      background: #edf3ed;
+    }
+
+    .page-jump button:focus-visible {
+      outline: 2px solid #416858;
+      outline-offset: -3px;
+    }
+
+    @media print {
+      .page-jump {
+        display: none;
+      }
+
+      html {
+        background: #fff;
+      }
+
+      body {
+        max-width: none;
+        padding: 0;
+      }
+
+      body > :is(header, nav, p, ul, ol, dl, blockquote, pre, hr, figure, h1, h2, h3, h4, h5, h6) {
+        max-width: none;
+      }
+
+      .math-statement,
+      .math-proof {
+        max-width: none;
+      }
+
+      .margin-toggle,
+      .margin-toggle + label {
+        display: none;
+      }
+
+      .sidenote,
+      .marginnote {
+        display: block;
+      }
+
+      body > figure,
+      .fullwidth > figure {
+        break-inside: avoid;
+      }
+    }
+  </style>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const controls = document.createElement("nav");
+      controls.className = "page-jump";
+      controls.setAttribute("aria-label", "페이지 이동");
+
+      const page = document.scrollingElement;
+      const chapters = [...document.querySelectorAll('a[id^="xref-"]')]
+        .filter(anchor => /^xref-[0-9]+[a-z]*$/.test(anchor.id))
+        .map(anchor => {
+          const parent = anchor.closest("p") ?? anchor;
+          const heading = parent.previousElementSibling;
+          return { anchor, start: heading?.matches("h3") ? heading : anchor };
+        });
+      const neighbors = document.getElementById("page-chapter-neighbors")?.dataset;
+      const buttons = new Map();
+
+      function chapterTarget(direction) {
+        if (!chapters.length) return null;
+        let first = 0;
+        let last = chapters.length;
+        while (first < last) {
+          const middle = Math.floor((first + last) / 2);
+          if (chapters[middle].start.getBoundingClientRect().top <= 8) first = middle + 1;
+          else last = middle;
+        }
+        const current = first - 1;
+        const index = direction === "previous" ? current - 1 : current + 1;
+        const chapter = chapters[index];
+        return chapter ? "#" + chapter.anchor.id : neighbors?.[direction] ?? null;
+      }
+
+      for (const [action, label, down, count] of [
+        ["top", "맨 위로", false, 2],
+        ["previous", "이전 장", false, 1],
+        ["next", "다음 장", true, 1],
+        ["bottom", "맨 아래로", true, 2],
+      ]) {
+        const button = document.createElement("button");
+        button.type = "button";
+        const icon = document.createElement("span");
+        icon.className = down ? "page-jump-icon is-down" : "page-jump-icon";
+        icon.setAttribute("aria-hidden", "true");
+        for (let i = 0; i < count; i++) icon.append(document.createElement("span"));
+        button.append(icon);
+        button.title = label;
+        button.setAttribute("aria-label", label);
+        button.addEventListener("click", () => {
+          if (action === "previous" || action === "next") {
+            const target = chapterTarget(action);
+            if (target) window.location.assign(target);
+          } else {
+            window.scrollTo({ top: action === "bottom" ? page.scrollHeight : 0, behavior: "instant" });
+          }
+        });
+        buttons.set(action, button);
+        controls.append(button);
+      }
+
+      function updateChapterButtons() {
+        for (const direction of ["previous", "next"]) {
+          buttons.get(direction).disabled = !chapterTarget(direction);
+        }
+      }
+
+      document.body.append(controls);
+      updateChapterButtons();
+      window.addEventListener("scroll", updateChapterButtons, { passive: true });
+      window.addEventListener("resize", updateChapterButtons);
+    });
+  </script>
+<meta name="description" content="《더하기와 곱하기》 — 복소수는 왜 등장했는가 — 실수 답을 구하다가 만난 새로운 곱셈 — 부록. 주요 내용: 답이 없는 이차방정식보다, 답이 있는 삼차방정식이 더 곤란했다, 공식이 왜 음수의 제곱근을 만드는지 직접 계산한다, 기존 방식의 한계 — 규칙이 정해지기 전의 의심과 혼란.">
+<link rel="canonical" href="https://yunskim.github.io/notes/complex-history.html">
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">복소수는 왜 등장했는가 — 실수 답을 구하다가 만난
+새로운 곱셈 — 부록</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a
+href="#답이-없는-이차방정식보다-답이-있는-삼차방정식이-더-곤란했다"
+id="toc-답이-없는-이차방정식보다-답이-있는-삼차방정식이-더-곤란했다">1.
+답이 없는 이차방정식보다, 답이 있는 삼차방정식이 더 곤란했다</a></li>
+<li><a href="#공식이-왜-음수의-제곱근을-만드는지-직접-계산한다"
+id="toc-공식이-왜-음수의-제곱근을-만드는지-직접-계산한다">2. 공식이 왜
+음수의 제곱근을 만드는지 직접 계산한다</a></li>
+<li><a href="#기존-방식의-한계-규칙이-정해지기-전의-의심과-혼란"
+id="toc-기존-방식의-한계-규칙이-정해지기-전의-의심과-혼란">3. 기존
+방식의 한계 — 규칙이 정해지기 전의 의심과 혼란</a></li>
+<li><a href="#유용한-계산에서-평면의-수로"
+id="toc-유용한-계산에서-평면의-수로">4. 유용한 계산에서, 평면의 수로</a>
+<ul>
+<li><a href="#대수-계산이-먼저였고-회전의-그림은-뒤에-왔다"
+id="toc-대수-계산이-먼저였고-회전의-그림은-뒤에-왔다">4.1 대수 계산이
+먼저였고, 회전의 그림은 뒤에 왔다</a></li>
+</ul></li>
+<li><a href="#a.-등장했다와-받아들여졌다를-구분해서-읽기"
+id="toc-a.-등장했다와-받아들여졌다를-구분해서-읽기">4A. “등장했다”와
+“받아들여졌다”를 구분해서 읽기</a></li>
+<li><a href="#기하학적-의미는-곱셈-규칙에서-직접-확인한다"
+id="toc-기하학적-의미는-곱셈-규칙에서-직접-확인한다">5. 기하학적 의미는
+곱셈 규칙에서 직접 확인한다</a></li>
+<li><a href="#선형대수로-다시-읽기-하나의-수가-하나의-변환이-된다"
+id="toc-선형대수로-다시-읽기-하나의-수가-하나의-변환이-된다">6.
+선형대수로 다시 읽기 — 하나의 수가 하나의 변환이 된다</a></li>
+<li><a href="#확장이-멈추는-곳-사원수와-교환법칙"
+id="toc-확장이-멈추는-곳-사원수와-교환법칙">7. 확장이 멈추는 곳 —
+사원수와 교환법칙</a></li>
+<li><a href="#직접-해-보고-기억하기" id="toc-직접-해-보고-기억하기">8.
+직접 해 보고 기억하기</a></li>
+<li><a href="#자료와-읽는-순서" id="toc-자료와-읽는-순서">9. 자료와 읽는
+순서</a></li>
+</ul>
+</nav>
+<p><a href="../index.html">전체 목차</a> · <a
+href="../index.html#노트">노트 목록</a></p>
+<span id="복소수는-왜-등장했는가-실수-답을-구하다가-만난-새로운-곱셈-부록"></span>
+<p><strong>연결:</strong> <a
+href="../volumes/01.html#14%EC%9E%A5-%EB%B3%B5%EC%86%8C%EC%88%98%EC%9D%98-%EA%B5%AC%EC%84%B1">14장
+복소수의 구성과 15장 다항식의 근</a>. 앞부분(1–5절)은 삼차식 전개만 알면
+읽을 수 있다. 6절의 행렬 해석은 22.4절 뒤에, 7절의 사원수는 15.5절과
+165B장에서 다시 읽고, 지수함수와 회전은 57장에서 이어 간다. 모든 숫자는
+<span>examples/complex-history.py</span>로 확인한다.</p>
+<p><strong>읽는 경로.</strong> 역사(1·4절), 기존 방식의 한계(3절),
+선형대수와의 관계(6–7절)를 따라 읽는다. 2·5절은 손으로 하는
+계산이다.</p>
+<p><strong>나힌과 대조해 읽기:</strong> 폴 나힌·허민 옮김 《허수
+이야기》와의 <span>반영 상태 검토 및 보충</span>을 추가했다. 초기 기하학
+해석의 시행착오, 응용에서의 효용, 복소함수론으로 넘어갈 동기를 확인한다.
+오일러의 함수곱은 <span>사인 무한곱의 수렴·동일성·계수 비교</span>에서
+별도로 증명한다.</p>
+<p><strong>핵심 질문:</strong> 실수로 주어진 문제의 실수 답을 구하는데,
+왜 실수가 아닌 수로 계산해야 했을까?</p>
+<h2 id="답이-없는-이차방정식보다-답이-있는-삼차방정식이-더-곤란했다">1.
+답이 없는 이차방정식보다, 답이 있는 삼차방정식이 더 곤란했다</h2>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x^2+1=0</annotation></semantics></math>에는
+실수 해가 없다. 실수 안에서만 계산한다면 “해가 없다”로 끝낼 수 있다. 이
+문제만으로는 새 수를 받아들일 필요가 절실하지 않을 수 있다.</p>
+<p>그런데 다음 문제는 다르다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>3</mn></msup><mo>=</mo><mn>15</mn><mi>x</mi><mo>+</mo><mn>4</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">x^3=15x+4.</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">x=4</annotation></semantics></math>를
+넣으면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>64</mn><mo>=</mo><mn>60</mn><mo>+</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">64=60+4</annotation></semantics></math>이므로
+분명히 실수 해가 있다. 인수분해하면</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>3</mn></msup><mo>−</mo><mn>15</mn><mi>x</mi><mo>−</mo><mn>4</mn><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><mi>x</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">x^3-15x-4=(x-4)(x^2+4x+1)</annotation></semantics></math></p>
+<p>이어서 나머지 두 근도
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>2</mn><mo>+</mo><msqrt><mn>3</mn></msqrt></mrow><annotation encoding="application/x-tex">-2+\sqrt3</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>2</mn><mo>−</mo><msqrt><mn>3</mn></msqrt></mrow><annotation encoding="application/x-tex">-2-\sqrt3</annotation></semantics></math>으로
+모두 실수다. 그런데 당시 발전하던 삼차방정식의 공식으로 계산하면 중간에
+음수의 제곱근이 나타난다.</p>
+<p>1545년 카르다노의 《Ars Magna》는 델 페로와 타르탈리아의 성과를
+포함한 삼차방정식 풀이를 출판했다. 1572년 봄벨리의 《L’Algebra》는 위
+식을 다루며 음수의 제곱근에 계산 규칙을 적용해 실수 해로 돌아오는 과정을
+보여 주었다.[1]</p>
+<p>역사적 동기는 “없는 답을 새로 만들자”에만 있지 않다. <strong>이미
+있는 실수 답을 구하는 계산을 끝까지 수행하고 싶다</strong>는 필요도
+있었다. 아래는 당시 계산을 현대 기호로 다시 쓴 것이다. 봄벨리가 오늘날의
+기호
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>를
+썼다는 뜻은 아니다.</p>
+<h2 id="공식이-왜-음수의-제곱근을-만드는지-직접-계산한다">2. 공식이 왜
+음수의 제곱근을 만드는지 직접 계산한다</h2>
+<p>공식을 먼저 외우지 않고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>u</mi><mo>+</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">x=u+v</annotation></semantics></math>라고
+놓자.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo>+</mo><mi>v</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>3</mn></msup><mo>=</mo><msup><mi>u</mi><mn>3</mn></msup><mo>+</mo><msup><mi>v</mi><mn>3</mn></msup><mo>+</mo><mn>3</mn><mi>u</mi><mi>v</mi><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo>+</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">(u+v)^3=u^3+v^3+3uv(u+v).</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>u</mi><mi>v</mi><mo>=</mo><mn>15</mn></mrow><annotation encoding="application/x-tex">3uv=15</annotation></semantics></math>,
+즉
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mi>v</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">uv=5</annotation></semantics></math>가
+되게 고르면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>3</mn></msup><mo>=</mo><mn>15</mn><mi>x</mi><mo>+</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">x^3=15x+4</annotation></semantics></math>를
+만족시키기 위한 나머지 조건은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>u</mi><mn>3</mn></msup><mo>+</mo><msup><mi>v</mi><mn>3</mn></msup><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">u^3+v^3=4</annotation></semantics></math>다.
+따라서</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>u</mi><mn>3</mn></msup><mo>+</mo><msup><mi>v</mi><mn>3</mn></msup><mo>=</mo><mn>4</mn><mo>,</mo><mspace width="2.0em"></mspace><msup><mi>u</mi><mn>3</mn></msup><msup><mi>v</mi><mn>3</mn></msup><mo>=</mo><mn>125</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">u^3+v^3=4,\qquad u^3v^3=125.</annotation></semantics></math></p>
+<p>합이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4</mn><annotation encoding="application/x-tex">4</annotation></semantics></math>,
+곱이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>125</mn><annotation encoding="application/x-tex">125</annotation></semantics></math>인
+두 수를 찾으면 된다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><msup><mi>u</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">t=u^3</annotation></semantics></math>
+또는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><msup><mi>v</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">t=v^3</annotation></semantics></math>라
+두면</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>t</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>t</mi><mo>+</mo><mn>125</mn><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="2.0em"></mspace><mi>t</mi><mo>=</mo><mn>2</mn><mo>±</mo><msqrt><mrow><mi>−</mi><mn>121</mn></mrow></msqrt><mi>.</mi></mrow><annotation encoding="application/x-tex">t^2-4t+125=0,\qquad t=2\pm\sqrt{-121}.</annotation></semantics></math></p>
+<p>실수에서 멈추면 이 계산은 여기서 막힌다. 하지만 제곱해서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math>이
+되는 수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>와
+기존의 분배법칙을 함께 사용하면</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>+</mo><mi>i</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>3</mn></msup><mo>=</mo><mn>8</mn><mo>+</mo><mn>12</mn><mi>i</mi><mo>+</mo><mn>6</mn><msup><mi>i</mi><mn>2</mn></msup><mo>+</mo><msup><mi>i</mi><mn>3</mn></msup><mo>=</mo><mn>2</mn><mo>+</mo><mn>11</mn><mi>i</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">(2+i)^3=8+12i+6i^2+i^3=2+11i,</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>−</mo><mi>i</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>3</mn></msup><mo>=</mo><mn>2</mn><mo>−</mo><mn>11</mn><mi>i</mi></mrow><annotation encoding="application/x-tex">(2-i)^3=2-11i</annotation></semantics></math></p>
+<p>이므로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mn>2</mn><mo>+</mo><mi>i</mi></mrow><annotation encoding="application/x-tex">u=2+i</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mn>2</mn><mo>−</mo><mi>i</mi></mrow><annotation encoding="application/x-tex">v=2-i</annotation></semantics></math>를
+택할 수 있다. 실제로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mi>v</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">uv=5</annotation></semantics></math>이고</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>u</mi><mo>+</mo><mi>v</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>+</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>−</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>4</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">x=u+v=(2+i)+(2-i)=4.</annotation></semantics></math></p>
+<p>중간 계산에 들어온 허수부가 마지막 덧셈에서 상쇄된다. 새로운 계산
+규칙이 이미 알고 있던 답을 정확히 재현한다.</p>
+<p><strong>세제곱근을 고를 때의 주의.</strong> 복소수의 세제곱근은
+하나가 아니라 셋이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><mo>=</mo><msup><mi>e</mi><mrow><mn>2</mn><mi>π</mi><mi>i</mi><mi>/</mi><mn>3</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\omega=e^{2\pi i/3}</annotation></semantics></math>라
+하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>u</mi><mn>3</mn></msup><mo>=</mo><mn>2</mn><mo>+</mo><mn>11</mn><mi>i</mi></mrow><annotation encoding="application/x-tex">u^3=2+11i</annotation></semantics></math>의
+근은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>+</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo><msup><mi>ω</mi><mi>k</mi></msup></mrow><annotation encoding="application/x-tex">(2+i)\omega^k</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>v</mi><mn>3</mn></msup><mo>=</mo><mn>2</mn><mo>−</mo><mn>11</mn><mi>i</mi></mrow><annotation encoding="application/x-tex">v^3=2-11i</annotation></semantics></math>의
+근은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>−</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo><msup><mi>ω</mi><mi>l</mi></msup></mrow><annotation encoding="application/x-tex">(2-i)\omega^l</annotation></semantics></math>이다.
+짝짓는 방법이 아홉 가지인데, 처음에 정한 조건
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mi>v</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">uv=5</annotation></semantics></math>를
+만족하는 것은 세 쌍뿐이다.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">uv</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>+</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">u+v</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>3</mn></msup><mo>−</mo><mn>15</mn><mi>x</mi><mo>−</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">x^3-15x-4</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>+</mo><mi>i</mi></mrow><annotation encoding="application/x-tex">2+i</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>−</mo><mi>i</mi></mrow><annotation encoding="application/x-tex">2-i</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>5</mn><annotation encoding="application/x-tex">5</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4</mn><annotation encoding="application/x-tex">4</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math></td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>+</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo><mi>ω</mi></mrow><annotation encoding="application/x-tex">(2+i)\omega</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>−</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo><msup><mi>ω</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">(2-i)\omega^2</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>5</mn><annotation encoding="application/x-tex">5</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>3.732051</mn><mo>=</mo><mi>−</mi><mn>2</mn><mo>−</mo><msqrt><mn>3</mn></msqrt></mrow><annotation encoding="application/x-tex">-3.732051=-2-\sqrt3</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>14</mn></mrow></msup></mrow><annotation encoding="application/x-tex">4\times10^{-14}</annotation></semantics></math></td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>+</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo><msup><mi>ω</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">(2+i)\omega^2</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>−</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo><mi>ω</mi></mrow><annotation encoding="application/x-tex">(2-i)\omega</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>5</mn><annotation encoding="application/x-tex">5</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>0.267949</mn><mo>=</mo><mi>−</mi><mn>2</mn><mo>+</mo><msqrt><mn>3</mn></msqrt></mrow><annotation encoding="application/x-tex">-0.267949=-2+\sqrt3</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>15</mn></mrow></msup></mrow><annotation encoding="application/x-tex">6\times10^{-15}</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>나머지 여섯 쌍</td>
+<td></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>2.5</mn><mo>±</mo><mn>4.33</mn><mi>i</mi></mrow><annotation encoding="application/x-tex">-2.5\pm4.33i</annotation></semantics></math></td>
+<td>허수부가 남는다</td>
+<td>7–104</td>
+</tr>
+</tbody>
+</table>
+<p>세 쌍 모두
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>와
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>가
+서로 켤레라서 합이 실수이고, <strong>공식 하나가 세 실근을 모두
+준다.</strong> 봄벨리는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4</mn><annotation encoding="application/x-tex">4</annotation></semantics></math>만
+구했다. 나머지 두 근까지 같은 공식에서 나온다는 것은 복소수의 세제곱근이
+셋이라는 것을 받아들인 뒤에야 보인다. 두 세제곱근을 서로 무관하게 고르면
+원래 방정식의 해가 되지 않는다.</p>
+<p><strong>“반드시 복소수를 거쳐야 한다”의 범위.</strong> 이 예는 실수
+인수분해로도 풀린다. 이 문제의 모든 풀이에 복소수가 필수라는 뜻이
+아니라, 이 삼차방정식 공식으로 계산을 이어가려면 복소수가 등장한다는
+뜻이다. 유리수 위에서 기약이고 세 근이 모두 실수인 삼차식의 근을
+유리수에서 출발한 실수 근호 연산만으로 표현할 수 없다는 별도의 결과가
+<em>casus irreducibilis</em>다. 수치 근사나 삼각함수에 의한 표현까지
+불가능하다는 주장은 아니다. 위 봄벨리 예는 유리근
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4</mn><annotation encoding="application/x-tex">4</annotation></semantics></math>가
+있어 유리수 위에서 기약이 아니다.</p>
+<h2 id="기존-방식의-한계-규칙이-정해지기-전의-의심과-혼란">3. 기존
+방식의 한계 — 규칙이 정해지기 전의 의심과 혼란</h2>
+<p>봄벨리의 계산이 맞았다고 해서 모든 저자가 곧바로 같은 뜻의 수로
+받아들인 것은 아니다. 이후에도 수의 의미와 기호의 해석을 둘러싼 서로
+다른 논쟁이 이어졌다. ‘누구도 이해하지 못하다가 한순간에 해결했다’는
+단일한 이야기가 아니다.</p>
+<p><strong>정체를 설명할 수 없었다.</strong> 데카르트는
+《기하학》(1637)에서 방정식의 근 가운데 셀 수는 있지만 대응하는 양이
+없는 것을 ‘상상의(imaginaire)’ 근이라 불렀다. 오늘날
+’허수(imaginary)’라는 이름이 여기서 왔다. 라이프니츠는 1702년에 허근을
+“존재와 비존재 사이의 양서류”라고 불렀다.[5] 오일러의 《대수학》(1770)도
+이런 수는 0보다 크지도 작지도 않으니 ’불가능한 수’라고 적었다.</p>
+<p><strong>제곱근 기호가 가리키는 대상을 구분해야 했다.</strong>
+오일러의 《대수학》에는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mrow><mi>−</mi><mn>2</mn></mrow></msqrt><mo>⋅</mo><msqrt><mrow><mi>−</mi><mn>3</mn></mrow></msqrt><mo>=</mo><msqrt><mn>6</mn></msqrt></mrow><annotation encoding="application/x-tex">\sqrt{-2}\cdot\sqrt{-3}=\sqrt6</annotation></semantics></math>이라는
+표기가 나타난다.[6] 이를 오늘날의 단일값 주값 제곱근으로 읽으면 맞지
+않는다. 그러나 Martínez의 연구는 당시의 근호가 두 근과 그 선택을 어떻게
+나타냈는지 검토하며, 이를 곧바로 오일러의 초보적인 곱셈 오류로 판정하는
+해석을 비판한다. <strong>현재의 정의로 계산을 검증하는 일과 당시 저자가
+어떤 뜻으로 기호를 썼는지 판단하는 일은 다르다.</strong> 먼저 오늘날의
+주값 관례로 직접 비교한다.</p>
+<table>
+<thead>
+<tr>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mi>a</mi></msqrt><msqrt><mi>b</mi></msqrt></mrow><annotation encoding="application/x-tex">\sqrt a\sqrt b</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mrow><mi>a</mi><mi>b</mi></mrow></msqrt><annotation encoding="application/x-tex">\sqrt{ab}</annotation></semantics></math></th>
+<th>같은가</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3</mn><annotation encoding="application/x-tex">3</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2.4495</mn><annotation encoding="application/x-tex">2.4495</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2.4495</mn><annotation encoding="application/x-tex">2.4495</annotation></semantics></math></td>
+<td>예</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">-2</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3</mn><annotation encoding="application/x-tex">3</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.4495</mn><mi>i</mi></mrow><annotation encoding="application/x-tex">2.4495i</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.4495</mn><mi>i</mi></mrow><annotation encoding="application/x-tex">2.4495i</annotation></semantics></math></td>
+<td>예</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">-2</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">-3</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>2.4495</mn></mrow><annotation encoding="application/x-tex">-2.4495</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2.4495</mn><annotation encoding="application/x-tex">2.4495</annotation></semantics></math></td>
+<td>아니오</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math></td>
+<td>아니오</td>
+</tr>
+</tbody>
+</table>
+<p>둘 다 음수일 때만 부호가 뒤집힌다. 주값
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mspace width="0.222em"></mspace></msqrt><annotation encoding="application/x-tex">\sqrt{\ }</annotation></semantics></math>는
+각을 절반으로 줄여
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><msup><mn>90</mn><mo>∘</mo></msup><mo>,</mo><msup><mn>90</mn><mo>∘</mo></msup><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">(-90^\circ,90^\circ]</annotation></semantics></math>에
+넣는다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mrow><mi>−</mi><mn>2</mn></mrow></msqrt><annotation encoding="application/x-tex">\sqrt{-2}</annotation></semantics></math>와
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mrow><mi>−</mi><mn>3</mn></mrow></msqrt><annotation encoding="application/x-tex">\sqrt{-3}</annotation></semantics></math>의
+각은 각각
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>90</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">90^\circ</annotation></semantics></math>이고
+합하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>180</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">180^\circ</annotation></semantics></math>인데,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mn>6</mn></msqrt><annotation encoding="application/x-tex">\sqrt6</annotation></semantics></math>의
+각은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>0</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">0^\circ</annotation></semantics></math>다.
+각을 더한 결과가 주값의 범위를 벗어난 것이다. 이 문제는 89장 복소로그의
+가지에서 다시 만난다.</p>
+<p><strong>기호를 정리한 것과 수를 정당화한 것은 다르다.</strong>
+오일러는 1777년 원고에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mrow><mi>−</mi><mn>1</mn></mrow></msqrt><annotation encoding="application/x-tex">\sqrt{-1}</annotation></semantics></math>을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>로
+적고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mi>i</mi><mo>=</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">ii=-1</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>i</mi><mo>=</mo><mi>−</mi><mi>i</mi></mrow><annotation encoding="application/x-tex">1/i=-i</annotation></semantics></math>로
+정했다(1794년 출판).[7]
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mrow><mi>−</mi><mn>2</mn></mrow></msqrt><msqrt><mrow><mi>−</mi><mn>3</mn></mrow></msqrt></mrow><annotation encoding="application/x-tex">\sqrt{-2}\sqrt{-3}</annotation></semantics></math>을
+먼저
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>i</mi><msqrt><mn>2</mn></msqrt><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>i</mi><msqrt><mn>3</mn></msqrt><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>i</mi><mn>2</mn></msup><msqrt><mn>6</mn></msqrt><mo>=</mo><mi>−</mi><msqrt><mn>6</mn></msqrt></mrow><annotation encoding="application/x-tex">(i\sqrt2)(i\sqrt3)=i^2\sqrt6=-\sqrt6</annotation></semantics></math>으로
+고쳐 쓰면, 어느 제곱근을 고를지 고민할 일이 사라진다. 제곱근 기호를 매번
+쓰는 대신
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>i</mi><mn>2</mn></msup><mo>=</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">i^2=-1</annotation></semantics></math>인
+한 수를 고정해 계산하면 부호를 추적하기 쉽다. 그러나 이름을 붙인
+것만으로 가지 선택이나 연산 법칙의 문제가 모두 해결된 것은 아니다.
+여전히 “그 수가 무엇인가”라는 질문은 남았고, 이 질문에 답한 것이 다음
+절의 평면 해석과 순서쌍 구성이다.</p>
+<h2 id="유용한-계산에서-평면의-수로">4. 유용한 계산에서, 평면의
+수로</h2>
+<p>계산이 맞는다는 사실과 그 수가 무엇인지 설명하는 일은 별개다. 음수의
+제곱근에 관한 계산이 쓰이기 시작했다고 해서 곧바로 오늘날의 복소평면과
+체의 정의가 갖춰진 것은 아니다.</p>
+<h3 id="대수-계산이-먼저였고-회전의-그림은-뒤에-왔다">4.1 대수 계산이
+먼저였고, 회전의 그림은 뒤에 왔다</h3>
+<p><strong>16세기 — 실수 답으로 돌아오기 위해 계산을 이어 간다.</strong>
+카르다노와 봄벨리의 문제는 평면의 회전을 표현하는 수를 만드는 것이
+아니었다. 삼차방정식의 공식에 나타난 음수의 제곱근을 어떻게 다룰지가
+문제였다. 봄벨리는 그 표현에 연산 규칙을 적용하면 실수 답을 얻는다는
+것을 보였다. 오늘날에는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>+</mo><mi>i</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>3</mn></msup><mo>=</mo><mn>2</mn><mo>+</mo><mn>11</mn><mi>i</mi></mrow><annotation encoding="application/x-tex">(2+i)^3=2+11i</annotation></semantics></math>를
+회전각과 크기의 변화로 설명할 수 있지만, 그것은 뒤에 얻은 해석이다.
+계산이 성공하는 것과 그 계산 대상을 익숙한 수처럼 받아들이는 것은
+당시에도 별개의 일이었다.[1]</p>
+<p><strong>18세기 — 거듭제곱·지수·삼각함수가 같은 계산으로
+연결된다.</strong> 드무아브르와 오일러의 작업을 통해 복소수의 거듭제곱과
+삼각함수의 배각 관계가 연결되고, 오일러의 1748년 《무한해석 입문》에서는
+오늘날
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mi>i</mi><mi>θ</mi></mrow></msup><mo>=</mo><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mi>θ</mi><mo>+</mo><mi>i</mi><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mi>θ</mi></mrow><annotation encoding="application/x-tex">e^{i\theta}=\cos\theta+i\sin\theta</annotation></semantics></math>로
+쓰는 관계를 볼 수 있다.[3] 이로써 복소수를 곱하는 계산과 각도를 더하는
+계산이 맞물린다. 다만 이 식을 사용했다는 사실과 복소수를 평면의
+점·방향으로 체계적으로 설명하고 그 해석이 널리 받아들여졌다는 사실은
+구별한다. 기호
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>도
+1777년 원고에 쓰였고 출판은 1794년이었다.[7] 1748년의 작업을 오늘날의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>로
+적는 것은 현대 표기로 옮긴 것이다.</p>
+<p><strong>18세기 말–19세기 초 — 방향과 크기를 가진 평면의 수로
+읽는다.</strong> 카스파르 베셀(Caspar Wessel)은 측량에서 방향을 계산하는
+문제와 연결해 평면의 방향량을 더하고 곱하는 방법을 설명했다. 논문은
+1797년 학술원에서 발표되고 1799년 출판되었다.[10] 아르강의 1806년
+소책자와 1813–1814년의 논의, 가우스의 1831년 설명 등을 통해 이 관점이
+발전하고 알려졌다.[2,11] 덧셈은 변위의 벡터 합으로, 고정된 수를 곱하는
+것은 길이의 배율과 회전각을 함께 정하는 변환으로 읽을 수 있게 되었다.
+베셀의 발표가 곧바로 널리 수용된 것은 아니므로 ‘처음 발표한 때’와
+‘정착한 때’도 나눈다.</p>
+<p><strong>19세기 — 이미 아는 실수로 새 수를 구성한다.</strong> 해밀턴의
+1837년 논문에서는 실수 순서쌍에 덧셈·곱셈을 정의하여 복소수를
+구성한다.[4] 기하학적 그림이 의미를 보여 준다면, 순서쌍 구성은 그 계산
+체계를 실수의 연산으로 직접 만들고 법칙을 확인하게 한다. 이 노트의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>I</mi><mo>+</mo><mi>b</mi><mi>J</mi></mrow><annotation encoding="application/x-tex">aI+bJ</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>J</mi><mn>2</mn></msup><mo>=</mo><mi>−</mi><mi>I</mi></mrow><annotation encoding="application/x-tex">J^2=-I</annotation></semantics></math>는
+같은 연산을 현대 선형대수로 다시 표현한 것이다. 16세기 사람들이 처음부터
+행렬·고유값·DFT를 염두에 두었다는 뜻은 아니다.</p>
+<p>따라서 <strong>‘계산에 등장한 시기’, ‘지수·회전과 연결된 시기’, ‘평면
+해석이 발표되고 수용된 시기’, ‘대상을 엄밀하게 구성한 시기’는 서로
+다르다.</strong> 봄벨리의 1572년에서 베셀의 1799년 출판까지는 227년이고,
+가우스의 1831년 설명까지는 259년이다. ‘두 세기 이상 뒤에 회전의 그림이
+분명해졌다’는 정도로 읽되, 그동안 아무도 기하학을 생각하지 않았거나 어느
+한 해에 완성되었다고 보지는 않는다.</p>
+<p>이 책은 이해를 위해 순서쌍과 행렬을 일찍 보여 준다. 그것은 설명의
+순서다. 역사에서는 계산이 먼저 쓰이고, 그 대상을 설명하는 그림과 구성이
+뒤따라 발전했다.</p>
+<p>다음은 전체 역사를 망라한 연표가 아니라, 이 책에서 다시 확인할 관점의
+변화다.[1–9]</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>시기</th>
+<th>인물·자료</th>
+<th>이 책에서 확인할 아이디어</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1545년</td>
+<td>카르다노, 《Ars Magna》</td>
+<td>삼차방정식 공식이 실수 밖의 중간 계산을 요구한다</td>
+</tr>
+<tr>
+<td>1572년</td>
+<td>봄벨리, 《L’Algebra》</td>
+<td>음수의 제곱근에 일관된 연산 규칙을 적용해 실수 답을 얻는다</td>
+</tr>
+<tr>
+<td>1637년</td>
+<td>데카르트, 《기하학》</td>
+<td>대응하는 양이 없는 근을 ‘상상의’ 근이라 부른다</td>
+</tr>
+<tr>
+<td>1702년</td>
+<td>라이프니츠</td>
+<td>허근을 “존재와 비존재 사이의 양서류”라 부른다</td>
+</tr>
+<tr>
+<td>18세기</td>
+<td>드무아브르·오일러의 작업</td>
+<td>복소수의 거듭제곱, 삼각함수, 지수함수가 연결된다(오일러 《무한해석
+입문》 1748)</td>
+</tr>
+<tr>
+<td>1770년</td>
+<td>오일러, 《대수학》</td>
+<td>근호와 근의 선택을 당시 관례에 맞춰 읽어야 한다. 현대 주값 관례와의
+차이를 곱셈 무지의 증거로 삼지 않는다</td>
+</tr>
+<tr>
+<td>1777년 원고·1794년 출판</td>
+<td>오일러</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mrow><mi>−</mi><mn>1</mn></mrow></msqrt><annotation encoding="application/x-tex">\sqrt{-1}</annotation></semantics></math>을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>로
+적는다</td>
+</tr>
+<tr>
+<td>1797년 발표·1799년 출판</td>
+<td>Caspar Wessel의 방향 표현 논문</td>
+<td>길이의 곱과 각도의 합으로 평면에서 곱셈을 해석한다</td>
+</tr>
+<tr>
+<td>1806년</td>
+<td>아르강의 복소수 기하학에 관한 소책자</td>
+<td>복소수를 평면의 방향과 크기로 해석하는 관점이 발전한다</td>
+</tr>
+<tr>
+<td>1831년</td>
+<td>가우스의 복소수에 관한 발표</td>
+<td>평면의 수라는 관점과 ‘복소수’라는 명칭이 자리 잡는 데 기여한다</td>
+</tr>
+<tr>
+<td>1837년</td>
+<td>해밀턴의 <em>Algebraic Couples</em> 논문</td>
+<td>실수 순서쌍에 연산을 정의하여 복소수를 구성한다</td>
+</tr>
+<tr>
+<td>1843년</td>
+<td>해밀턴의 사원수</td>
+<td>3차원 ’수’를 찾다 실패하고, 교환법칙을 버린 4차원 수를 얻는다</td>
+</tr>
+<tr>
+<td>1878년 출판</td>
+<td>프로베니우스</td>
+<td>나눗셈이 되는 유한차원 실수 결합대수는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="double-struck">ℝ</mi><annotation encoding="application/x-tex">\mathbb R</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="double-struck">ℂ</mi><annotation encoding="application/x-tex">\mathbb C</annotation></semantics></math>,
+사원수뿐이다</td>
+</tr>
+</tbody>
+</table>
+<p>기하학적 해석에는 여러 사람의 기여가 있었다. 복소평면을 오일러나
+가우스 한 사람이 어느 날 처음 완성했다고 설명하지 않는다. 또한 오일러의
+지수함수 연구가 복소평면의 널리 알려진 설명보다 앞선다는 점도 구분한다.
+계산·기하학·엄밀한 구성은 서로 영향을 주면서 발전했다.</p>
+<h2 id="a.-등장했다와-받아들여졌다를-구분해서-읽기">4A. “등장했다”와
+“받아들여졌다”를 구분해서 읽기</h2>
+<p>연표와 계산만으로는 수용사를 충분히 설명하지 못한다. “어느 해에
+공식을 얻었다” 다음에는 <strong>당시 무엇이 의심스러웠고, 어떤 설명이 그
+의심에 답했으며, 그 설명이 누구에게 어떻게 전달되었는가</strong>가
+필요하다. 이 노트의 계산 절과 역사 절을 다음 질문으로 연결한다.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>수용의 쟁점</th>
+<th>말로 설명하면</th>
+<th>이 노트에서 확인하는 방식</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>계산의 효용</td>
+<td>이 기호로 계산하면 실제로 필요한 답을 얻는가?</td>
+<td>봄벨리의 삼차식에서 실수 답으로 돌아오기</td>
+</tr>
+<tr>
+<td>수의 의미</td>
+<td>크기 순서에 놓이지 않는 것을 수라고 불러도 되는가?</td>
+<td>‘수=증감 가능한 양’이라는 관점의 한계와 평면 해석</td>
+</tr>
+<tr>
+<td>연산의 일관성</td>
+<td>결과에 맞춰 임의로 규칙을 바꾸는 것은 아닌가?</td>
+<td>근의 선택·곱셈 법칙·주값 관례의 분리</td>
+</tr>
+<tr>
+<td>기하학적 해석</td>
+<td>계산이 어떤 알려진 변환과 같은가?</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>의
+곱을 직각 회전,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>+</mo><mi>b</mi><mi>i</mi></mrow><annotation encoding="application/x-tex">a+bi</annotation></semantics></math>의
+곱을 확대와 회전으로 읽기</td>
+</tr>
+<tr>
+<td>구성의 정당화</td>
+<td>실수의 연산만으로 그 대상을 만들 수 있는가?</td>
+<td>실수 순서쌍의 연산,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>I</mi><mo>+</mo><mi>b</mi><mi>J</mi></mrow><annotation encoding="application/x-tex">aI+bJ</annotation></semantics></math>의
+행렬 표현</td>
+</tr>
+<tr>
+<td>지식의 전달</td>
+<td>발표된 설명이 실제로 읽히고 토론되었는가?</td>
+<td>발표·배포·재발견·공개 논의를 구분하기</td>
+</tr>
+</tbody>
+</table>
+<p><strong>‘불가능하다’고 부르면서 쓰는 것은 단순한 모순이
+아니다.</strong> 수를 기존의 크기 비교 가능한 양으로 이해하면 허근은 그
+틀에 맞지 않는다. 그렇다고 계산 도구의 효용이 모두 부정되는 것은 아니다.
+Martínez가 검토한 18세기 논쟁에서는 수량의 정의, 음수·허수의 지위,
+근호·로그의 관례가 함께 얽혀 있다.[6] 따라서 한 저자의 계산 사용을
+곧바로 현대적 존재론의 수용으로 읽거나, ‘허수’라는 이름만으로 모든
+활용을 거부했다고 읽지 않는다.</p>
+<p><strong>그림과 구성은 서로 다른 의문에 답한다.</strong> 평면의 방향
+해석은 계산을 눈에 보이는 변환과 연결한다. 해밀턴의 순서쌍 구성은 이미
+아는 실수에 연산을 정의하고 법칙을 검증하는 방법을 준다.[4] 현대적으로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>J</mi><mn>2</mn></msup><mo>=</mo><mi>−</mi><mi>I</mi></mrow><annotation encoding="application/x-tex">J^2=-I</annotation></semantics></math>인
+실수 행렬을 찾으면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mrow><mi>−</mi><mn>1</mn></mrow></msqrt><annotation encoding="application/x-tex">\sqrt{-1}</annotation></semantics></math>이라는
+표기가 요구하던 곱셈을 실제 변환으로 구현할 수 있다. 이것은 이 책의
+선형대수적 재구성이며, 역사적 당사자 모두가 같은 증명으로 설득되었다는
+주장은 아니다.</p>
+<p><strong>발견과 전파도 다르다.</strong> 베셀의 1799년 출판이 곧바로
+널리 알려진 것은 아니었다. 아르강의 소책자는 익명 배포와 편지를 거쳐
+1813–1814년 공개 논의로 이어졌다.[11] 따라서 ‘먼저 발표한 사람→다음
+사람이 읽음→곧바로 보편적 수용’이라는 일직선의 계보를 만들어서는 안
+된다. 기존 자료에는 베셀의 늦은 재발견과 아르강 논의가 소개되어 있지만,
+나라·교육기관·교재별 채택 시점을 모두 조사한 것은 아니다.</p>
+<p><strong>현재 설명의 한계.</strong> 나힌 《허수 이야기》의 목차와
+확인한 본문을 대조한 결과, 핵심 계산과 평면 해석은 상세하지만 초기
+시도·응용·함수론의 연결은 부족했다. <span>대조표와 보충</span>에 반영
+상태와 확인 범위를 기록했다. 책 전체나 한국어 번역문 전부를 대조한
+것으로 말하지 않는다. 수용이 한 해에 완성되었다거나 한 사람의 권위만으로
+해결되었다고 결론내리지 않는다.</p>
+<h2 id="기하학적-의미는-곱셈-규칙에서-직접-확인한다">5. 기하학적 의미는
+곱셈 규칙에서 직접 확인한다</h2>
+<p>복소수를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>+</mo><mi>b</mi><mi>i</mi><mo>↔</mo><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">a+bi\leftrightarrow(a,b)</annotation></semantics></math>로
+표현하자. 여기에
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>를
+곱하면</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mi>i</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mi>b</mi><mo>+</mo><mi>a</mi><mi>i</mi><mo>,</mo><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>↦</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mi>b</mi><mo>,</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">i(a+bi)=-b+ai,\qquad (a,b)\longmapsto(-b,a).</annotation></semantics></math></p>
+<p>이것은 평면에서 반시계 방향으로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>90</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">90^\circ</annotation></semantics></math>
+회전하는 규칙이다. 두 번 하면</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>↦</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mi>b</mi><mo>,</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>↦</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mi>a</mi><mo>,</mo><mi>−</mi><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">(a,b)\longmapsto(-b,a)\longmapsto(-a,-b).</annotation></semantics></math></p>
+<p>따라서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>i</mi><mn>2</mn></msup><mo>=</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">i^2=-1</annotation></semantics></math>은
+두 번의 직각 회전이 반회전이 된다는 것과 맞아떨어진다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mi>i</mi><mo>,</mo><mi>−</mi><mn>1</mn><mo>,</mo><mi>−</mi><mi>i</mi><mo>,</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">1,i,-1,-i,1</annotation></semantics></math>의
+순서로 직접 점을 찍으면 곱셈의 반복이 눈에 보인다.</p>
+<p><strong>대수적으로 닫혀 있다는 사실이 회전의 의미를 주는 것은
+아니다.</strong> 그 의미는 이 곱셈이 평면의 좌표에 어떤 변환을 하는지
+확인하는 데서 나온다. 대수적 닫힘은 15장에서 다항식의 근에 관해 따로
+다룬다.</p>
+<p>아직 삼각함수나 행렬을 배우지 않았다면 여기까지 읽고 14장의 순서쌍
+구성으로 돌아가도 된다.</p>
+<h2 id="선형대수로-다시-읽기-하나의-수가-하나의-변환이-된다">6.
+선형대수로 다시 읽기 — 하나의 수가 하나의 변환이 된다</h2>
+<p>고정된 복소수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>+</mo><mi>b</mi><mi>i</mi></mrow><annotation encoding="application/x-tex">a+bi</annotation></semantics></math>를
+다른 복소수에 곱하는 연산은 실수 평면 위의 선형사상이다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mi>i</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>+</mo><mi>y</mi><mi>i</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mi>x</mi><mo>−</mo><mi>b</mi><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mi>x</mi><mo>+</mo><mi>a</mi><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mi>i</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">(a+bi)(x+yi)=(ax-by)+(bx+ay)i.</annotation></semantics></math></p>
+<p>그 행렬은</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mi>i</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>a</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mi>b</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>b</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>a</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">M(a+bi)=
+\begin{pmatrix}
+a&amp;-b\\
+b&amp;a
+\end{pmatrix}</annotation></semantics></math></p>
+<p>이다. 따라서 복소수는 평면의 한 점으로도, 평면 전체에 작용하는 특별한
+선형변환으로도 읽을 수 있다. 두 역할은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>와
+“<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>를
+곱하는 사상”을 대응시킨 것이다.</p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>+</mo><mi>b</mi><mi>i</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a+bi\ne0</annotation></semantics></math>이고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mi>r</mi><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mi>θ</mi></mrow><annotation encoding="application/x-tex">a=r\cos\theta</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mi>r</mi><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mi>θ</mi></mrow><annotation encoding="application/x-tex">b=r\sin\theta</annotation></semantics></math>로
+쓰면</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mi>i</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mi>θ</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mi>θ</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mi>θ</mi></mtd><mtd columnalign="center" style="text-align: center"><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mi>θ</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">M(a+bi)=r
+\begin{pmatrix}
+\cos\theta&amp;-\sin\theta\\
+\sin\theta&amp;\cos\theta
+\end{pmatrix}.</annotation></semantics></math></p>
+<p>곱셈은 길이를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>배
+하고 각도를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math>만큼
+돌린다. 모든 실수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">2\times2</annotation></semantics></math>
+행렬이 이런 형태인 것은 아니다. 복소수 곱셈은 그중 <strong>회전과 균일한
+확대·축소</strong>에 해당한다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">z=0</annotation></semantics></math>을
+곱하는 사상은 모든 점을 원점으로 보낸다.</p>
+<p>특히</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><mo>=</mo><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msup><mi>J</mi><mn>2</mn></msup><mo>=</mo><mi>−</mi><mi>I</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">J=M(i)=
+\begin{pmatrix}0&amp;-1\\1&amp;0\end{pmatrix},
+\qquad J^2=-I.</annotation></semantics></math></p>
+<p>즉 제곱하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math>이
+되는 실수는 없어도, 제곱하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>I</mi></mrow><annotation encoding="application/x-tex">-I</annotation></semantics></math>가
+되는 실수 선형사상은 이미 있다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>+</mo><mi>b</mi><mi>i</mi></mrow><annotation encoding="application/x-tex">a+bi</annotation></semantics></math>를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>I</mi><mo>+</mo><mi>b</mi><mi>J</mi></mrow><annotation encoding="application/x-tex">aI+bJ</annotation></semantics></math>로
+읽으면 “허수”가 익숙한 실수 행렬 계산 안에서 작동한다. 이것은 현대
+선형대수로 다시 설명한 것이며, 봄벨리가 행렬로 생각했다는 역사적 주장은
+아니다.</p>
+<p>해밀턴의 순서쌍 구성에서는</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>+</mo><mi>c</mi><mo>,</mo><mi>b</mi><mo>+</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">(a,b)+(c,d)=(a+c,b+d),</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mi>c</mi><mo>−</mo><mi>b</mi><mi>d</mi><mo>,</mo><mi>a</mi><mi>d</mi><mo>+</mo><mi>b</mi><mi>c</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(a,b)(c,d)=(ac-bd,ad+bc)</annotation></semantics></math></p>
+<p>로 정한다. 그러면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,1)^2=(-1,0)</annotation></semantics></math>이다.
+정체가 불분명한 기호를 믿어 달라고 하는 대신, 이미 아는 실수로 대상을
+만들고 필요한 연산 법칙을 확인할 수 있다.[4] 이 곱셈 규칙은 위 행렬
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mi>i</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">M(a+bi)</annotation></semantics></math>의
+첫 열에
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(c,d)</annotation></semantics></math>를
+곱한 결과와 같다. 순서쌍 구성과 행렬 표현은 같은 계산을 두 가지로 적은
+것이다. 무작위로 고른 1000쌍에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>w</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mi>w</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">M(z)M(w)=M(zw)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>w</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo>+</mo><mi>w</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">M(z)+M(w)=M(z+w)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>z</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo>=</mo><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mi>/</mi><mi>z</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">M(z)^{-1}=M(1/z)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>w</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>w</mi><mo stretchy="false" form="postfix">)</mo><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">M(z)M(w)=M(w)M(z)</annotation></semantics></math>가
+모두
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>15</mn></mrow></msup></mrow><annotation encoding="application/x-tex">2\times10^{-15}</annotation></semantics></math>
+안에서 성립한다.</p>
+<p><strong>봄벨리의 계산을 행렬로.</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>+</mo><mi>i</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>3</mn></msup><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>11</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>11</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>+</mo><mn>11</mn><mi>i</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">M(2+i)^3=\begin{pmatrix}2&amp;-11\\11&amp;2\end{pmatrix}=M(2+11i)</annotation></semantics></math>이고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>+</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>−</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>5</mn><mi>I</mi></mrow><annotation encoding="application/x-tex">M(2+i)M(2-i)=5I</annotation></semantics></math>다.
+켤레를 짝지은 것은 회전을 서로 상쇄해 확대만 남기는 일이었다. 또
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>z</mi><msup><mo stretchy="false" form="postfix">)</mo><mi mathvariant="sans-serif">𝖳</mi></msup><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">|</mo><mi>z</mi><msup><mo stretchy="false" form="prefix">|</mo><mn>2</mn></msup><mi>I</mi></mrow><annotation encoding="application/x-tex">M(z)^{\mathsf T}M(z)=|z|^2I</annotation></semantics></math>이므로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mo stretchy="false" form="prefix">|</mo><mi>z</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">M(z)/|z|</annotation></semantics></math>는
+직교행렬이다. 복소수 곱셈은 37장의 내적을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>z</mi><msup><mo stretchy="false" form="prefix">|</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">|z|^2</annotation></semantics></math>배
+하고 각은 보존한다.</p>
+<p><strong>세제곱근은 각을 3등분하는 일이다.</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>+</mo><mn>11</mn><mi>i</mi></mrow><annotation encoding="application/x-tex">2+11i</annotation></semantics></math>의
+크기는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><msqrt><mn>5</mn></msqrt><mo>=</mo><mn>11.180340</mn></mrow><annotation encoding="application/x-tex">5\sqrt5=11.180340</annotation></semantics></math>,
+각은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>79.6952</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">79.6952^\circ</annotation></semantics></math>다.
+그러므로</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>+</mo><mn>11</mn><mi>i</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>5</mn><msqrt><mn>5</mn></msqrt><mspace width="0.167em"></mspace><mi>R</mi><mo stretchy="false" form="prefix">(</mo><msup><mn>79.6952</mn><mo>∘</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">M(2+11i)=5\sqrt5\,R(79.6952^\circ),</annotation></semantics></math></p>
+<p>이고, 세제곱근은 크기를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mn>5</mn></msqrt><mo>=</mo><mn>2.236068</mn></mrow><annotation encoding="application/x-tex">\sqrt5=2.236068</annotation></semantics></math>으로,
+각을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>79.6952</mn><mo>∘</mo></msup><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">79.6952^\circ/3</annotation></semantics></math>으로
+줄인 회전이다. 각에
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>360</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">360^\circ</annotation></semantics></math>를
+더해 나누는 방법이 세 가지이므로 세제곱근이 셋이다.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math></th>
+<th>각
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msup><mn>79.6952</mn><mo>∘</mo></msup><mo>+</mo><msup><mn>360</mn><mo>∘</mo></msup><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">(79.6952^\circ+360^\circ k)/3</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>2</mn><mrow><mi mathvariant="normal">Re</mi><mo>&#8289;</mo></mrow><mi>u</mi></mrow><annotation encoding="application/x-tex">x=2\operatorname{Re}u</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>26.5651</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">26.5651^\circ</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>+</mo><mi>i</mi></mrow><annotation encoding="application/x-tex">2+i</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4</mn><annotation encoding="application/x-tex">4</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>1</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>146.5651</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">146.5651^\circ</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1.866025</mn><mo>+</mo><mn>1.232051</mn><mi>i</mi></mrow><annotation encoding="application/x-tex">-1.866025+1.232051i</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>3.732051</mn></mrow><annotation encoding="application/x-tex">-3.732051</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>2</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><msup><mn>93.4349</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">-93.4349^\circ</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>0.133975</mn><mo>−</mo><mn>2.232051</mn><mi>i</mi></mrow><annotation encoding="application/x-tex">-0.133975-2.232051i</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>0.267949</mn></mrow><annotation encoding="application/x-tex">-0.267949</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mover><mi>u</mi><mo accent="true">‾</mo></mover></mrow><annotation encoding="application/x-tex">v=\bar u</annotation></semantics></math>이므로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>u</mi><mo>+</mo><mi>v</mi><mo>=</mo><mn>2</mn><mrow><mi mathvariant="normal">Re</mi><mo>&#8289;</mo></mrow><mi>u</mi><mo>=</mo><mn>2</mn><msqrt><mn>5</mn></msqrt><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mi>φ</mi></mrow><annotation encoding="application/x-tex">x=u+v=2\operatorname{Re}u=2\sqrt5\cos\varphi</annotation></semantics></math>다.
+실수만으로 풀려면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>2</mn><msqrt><mn>5</mn></msqrt><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mi>φ</mi></mrow><annotation encoding="application/x-tex">x=2\sqrt5\cos\varphi</annotation></semantics></math>를
+넣고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><msup><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mn>3</mn></msup><mi>φ</mi><mo>−</mo><mn>3</mn><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mi>φ</mi><mo>=</mo><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mn>3</mn><mi>φ</mi></mrow><annotation encoding="application/x-tex">4\cos^3\varphi-3\cos\varphi=\cos3\varphi</annotation></semantics></math>를
+쓴다. 그러면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mn>3</mn><mi>φ</mi><mo>=</mo><mn>2</mn><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>5</mn><msqrt><mn>5</mn></msqrt><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0.178885</mn></mrow><annotation encoding="application/x-tex">\cos3\varphi=2/(5\sqrt5)=0.178885</annotation></semantics></math>가
+되는데, 이 값이 바로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><msup><mn>79.6952</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\cos79.6952^\circ</annotation></semantics></math>다.
+15.4절에서 말한 ’삼각함수 표현’과 복소 세제곱근은 같은 회전을 서로 다른
+말로 쓴 것이다. 이 예에서는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><msup><mn>26.5651</mn><mo>∘</mo></msup><mo>=</mo><mn>2</mn><mi>/</mi><msqrt><mn>5</mn></msqrt></mrow><annotation encoding="application/x-tex">\cos26.5651^\circ=2/\sqrt5</annotation></semantics></math>라서
+3등분한 각의 코사인이 근호로 적힌다. 유리수 위에서 기약이고 세 근이 모두
+실수인 삼차식에서는 이런 일이 일어나지 않는다. 3등분한 각의 코사인을
+실수의 근호로 쓸 수 없다는 것이 casus irreducibilis의 기하학적
+얼굴이다.</p>
+<h2 id="확장이-멈추는-곳-사원수와-교환법칙">7. 확장이 멈추는 곳 —
+사원수와 교환법칙</h2>
+<p>복소수가 평면의 회전과 확대를 곱셈 하나로 다룬다면, 공간의 회전을
+다룰 3차원 ’수’도 있을까? 해밀턴은 순서쌍 논문을 쓰던 무렵부터 오랫동안
+세 쌍(triple)의 곱셈을 찾았다. 아침마다 아들들이 “아빠, 세 쌍을 곱할 수
+있어요?”라고 물으면 “더하고 빼기만 할 수 있다”고 답했다고 한다.[8]</p>
+<p><strong>3차원이 안 되는 이유는 선형대수로 볼 수 있다.</strong> 3차원
+수 체계가 있다면, 수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>를
+곱하는 사상
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mi>x</mi></msub><annotation encoding="application/x-tex">L_x</annotation></semantics></math>는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>×</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">3\times3</annotation></semantics></math>
+실수 행렬이다. 홀수 차원 실수 행렬의 특성다항식은 차수가 홀수라서 실근
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>를
+적어도 하나 갖는다(15장). 그러면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>x</mi></msub><mo>−</mo><mi>λ</mi><mi>I</mi></mrow><annotation encoding="application/x-tex">L_x-\lambda I</annotation></semantics></math>가
+특이행렬이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>가
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>의
+실수배가 아니면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>−</mo><mi>λ</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x-\lambda\ne0</annotation></semantics></math>인데,
+0이 아닌 어떤
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>에
+곱해
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><mi>λ</mi><mo stretchy="false" form="postfix">)</mo><mi>y</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">(x-\lambda)y=0</annotation></semantics></math>이
+된다. 0이 아닌 두 수의 곱이 0이면 나눗셈이 불가능하다. 복소수가
+회전행렬로 이 문제를 피한 것은 2차원에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math>의
+고유값이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>±</mi><mi>i</mi></mrow><annotation encoding="application/x-tex">\pm i</annotation></semantics></math>로
+실수가 아니었기 때문이다(35.4절).</p>
+<p><strong>4차원에서 교환법칙을 버리면 된다.</strong> 1843년 10월 16일
+해밀턴은 더블린의 브루엄 다리를 지나다
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>i</mi><mn>2</mn></msup><mo>=</mo><msup><mi>j</mi><mn>2</mn></msup><mo>=</mo><msup><mi>k</mi><mn>2</mn></msup><mo>=</mo><mi>i</mi><mi>j</mi><mi>k</mi><mo>=</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">i^2=j^2=k^2=ijk=-1</annotation></semantics></math>을
+떠올리고 다리 돌에 새겼다.[8]
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">2\times2</annotation></semantics></math>
+복소행렬</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold-italic">𝒊</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>i</mi></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mi>i</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><mi mathvariant="bold-italic">𝒋</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><mi mathvariant="bold-italic">𝒌</mi><mo>=</mo><mi mathvariant="bold-italic">𝒊</mi><mi mathvariant="bold-italic">𝒋</mi></mrow><annotation encoding="application/x-tex">\mathbf i=\begin{pmatrix}i&amp;0\\0&amp;-i\end{pmatrix},\quad \mathbf j=\begin{pmatrix}0&amp;1\\-1&amp;0\end{pmatrix},\quad \mathbf k=\mathbf i\mathbf j</annotation></semantics></math></p>
+<p>로 놓으면(행렬 안의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>는
+복소수) 네 등식이 모두 성립하고,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold-italic">𝒊</mi><mi mathvariant="bold-italic">𝒋</mi><mo>=</mo><mi>−</mi><mi mathvariant="bold-italic">𝒋</mi><mi mathvariant="bold-italic">𝒊</mi></mrow><annotation encoding="application/x-tex">\mathbf i\mathbf j=-\mathbf j\mathbf i</annotation></semantics></math>다.
+사원수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mi>a</mi><mo>+</mo><mi>b</mi><mi mathvariant="bold-italic">𝒊</mi><mo>+</mo><mi>c</mi><mi mathvariant="bold-italic">𝒋</mi><mo>+</mo><mi>d</mi><mi mathvariant="bold-italic">𝒌</mi></mrow><annotation encoding="application/x-tex">q=a+b\mathbf i+c\mathbf j+d\mathbf k</annotation></semantics></math>의
+행렬식은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup><mo>+</mo><msup><mi>c</mi><mn>2</mn></msup><mo>+</mo><msup><mi>d</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">a^2+b^2+c^2+d^2</annotation></semantics></math>라서
+0이 아니면 역행렬이 있고,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">det</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">det</mi><mo>&#8289;</mo></mrow><mi>p</mi><mrow><mi mathvariant="normal">det</mi><mo>&#8289;</mo></mrow><mi>q</mi></mrow><annotation encoding="application/x-tex">\det(pq)=\det p\det q</annotation></semantics></math>이므로
+크기의 곱셈성도 유지된다. 대신 곱하는 순서가 중요해진다. 공간의 회전이
+순서에 따라 결과가 달라지는 것과 같다. 크기가 1인
+사원수(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">det</mi><mo>&#8289;</mo></mrow><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\det=1</annotation></semantics></math>)의
+행렬이 165B장의 스핀에서 쓰는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>U</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">SU(2)</annotation></semantics></math>의
+원소다. 일반 사원수는 양수 배율과
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>U</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">SU(2)</annotation></semantics></math>
+원소의 곱이다. 단위 사원수는 3차원 회전을 다루는 표준 도구가 되었다.</p>
+<p><strong>그 너머는 없다.</strong> 프로베니우스는 나눗셈이 되는
+유한차원 실수 결합대수가
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="double-struck">ℝ</mi><annotation encoding="application/x-tex">\mathbb R</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="double-struck">ℂ</mi><annotation encoding="application/x-tex">\mathbb C</annotation></semantics></math>,
+사원수 셋뿐임을 보였다(1878년 출판).[9] 교환법칙까지 지키려면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="double-struck">ℂ</mi><annotation encoding="application/x-tex">\mathbb C</annotation></semantics></math>에서
+멈춘다. 이것이 15.5절의 “확장이 여기서 멈추는 이유”다. 15.5절은
+체(교환법칙 포함)의 확장을 말하고, 사원수는 교환법칙을 포기한 대가로
+하나 더 나아간 경우다.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>체계</th>
+<th>실수 차원</th>
+<th>잃은 것</th>
+<th>곱셈을 행렬로</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="double-struck">ℝ</mi><annotation encoding="application/x-tex">\mathbb R</annotation></semantics></math></td>
+<td>1</td>
+<td>—</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>×</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">1\times1</annotation></semantics></math></td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="double-struck">ℂ</mi><annotation encoding="application/x-tex">\mathbb C</annotation></semantics></math></td>
+<td>2</td>
+<td>순서(크기 비교)</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>a</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mi>b</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>b</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>a</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\begin{pmatrix}a&amp;-b\\b&amp;a\end{pmatrix}</annotation></semantics></math>,
+회전·확대</td>
+</tr>
+<tr>
+<td>3차원</td>
+<td>3</td>
+<td>나눗셈이 불가능하다</td>
+<td>실수 고유값 때문에 영인자가 생긴다</td>
+</tr>
+<tr>
+<td>사원수</td>
+<td>4</td>
+<td>교환법칙</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">2\times2</annotation></semantics></math>
+복소행렬,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>U</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">SU(2)</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<h2 id="직접-해-보고-기억하기">8. 직접 해 보고 기억하기</h2>
+<ol type="1">
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>+</mo><mi>i</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">(2+i)^3</annotation></semantics></math>과
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>−</mo><mi>i</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">(2-i)^3</annotation></semantics></math>을
+전개하고, 두 수의 합과 곱을 확인한다. 무엇을 상쇄시키기 위해 켤레를
+짝지었는지 설명한다.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>에서
+시작하여
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>를
+네 번 곱한 결과를 평면에 표시한다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>i</mi><mn>2</mn></msup><mo>=</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">i^2=-1</annotation></semantics></math>을
+회전의 언어로 설명한다.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mi>i</mi></mrow><annotation encoding="application/x-tex">1+i</annotation></semantics></math>를
+곱하는 행렬을 구해
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,0)</annotation></semantics></math>과
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,1)</annotation></semantics></math>에
+적용한다. 길이는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mn>2</mn></msqrt><annotation encoding="application/x-tex">\sqrt2</annotation></semantics></math>배,
+방향은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>45</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">45^\circ</annotation></semantics></math>
+회전함을 확인한다.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>+</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>−</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>5</mn><mi>I</mi></mrow><annotation encoding="application/x-tex">M(2+i)M(2-i)=5I</annotation></semantics></math>를
+계산한다. 켤레의 곱에서 회전은 상쇄되고 크기 변화는 남는다는 것을
+확인한다.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>u</mi><mn>3</mn></msup><mo>=</mo><mn>2</mn><mo>+</mo><mn>11</mn><mi>i</mi></mrow><annotation encoding="application/x-tex">u^3=2+11i</annotation></semantics></math>의
+세 근과
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>v</mi><mn>3</mn></msup><mo>=</mo><mn>2</mn><mo>−</mo><mn>11</mn><mi>i</mi></mrow><annotation encoding="application/x-tex">v^3=2-11i</annotation></semantics></math>의
+세 근으로 아홉 쌍을 만들고,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mi>v</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">uv=5</annotation></semantics></math>인
+세 쌍이 세 실근
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4</mn><annotation encoding="application/x-tex">4</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>2</mn><mo>±</mo><msqrt><mn>3</mn></msqrt></mrow><annotation encoding="application/x-tex">-2\pm\sqrt3</annotation></semantics></math>을
+주는지 확인한다.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mrow><mi>−</mi><mn>4</mn></mrow></msqrt><msqrt><mrow><mi>−</mi><mn>9</mn></mrow></msqrt></mrow><annotation encoding="application/x-tex">\sqrt{-4}\sqrt{-9}</annotation></semantics></math>를
+계산기의 주값으로 구하고,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>i</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mi>i</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2i)(3i)</annotation></semantics></math>로
+고쳐 쓴 값과 비교한다. 어느 단계에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mi>a</mi></msqrt><msqrt><mi>b</mi></msqrt><mo>=</mo><msqrt><mrow><mi>a</mi><mi>b</mi></mrow></msqrt></mrow><annotation encoding="application/x-tex">\sqrt a\sqrt b=\sqrt{ab}</annotation></semantics></math>가
+깨지는지 각도로 설명한다.</li>
+<li>위의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">2\times2</annotation></semantics></math>
+복소행렬
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold-italic">𝒊</mi><mo>,</mo><mi mathvariant="bold-italic">𝒋</mi></mrow><annotation encoding="application/x-tex">\mathbf i,\mathbf j</annotation></semantics></math>로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold-italic">𝒊</mi><mi mathvariant="bold-italic">𝒋</mi></mrow><annotation encoding="application/x-tex">\mathbf i\mathbf j</annotation></semantics></math>와
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold-italic">𝒋</mi><mi mathvariant="bold-italic">𝒊</mi></mrow><annotation encoding="application/x-tex">\mathbf j\mathbf i</annotation></semantics></math>를
+계산한다. 복소수에서는 왜 순서를 바꿔도 같았는지
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">M(z)</annotation></semantics></math>의
+꼴로 설명한다.</li>
+<li>“방정식의 답으로서의 복소수”, “계산 중간에 쓰는 복소수”, “평면의
+변환으로서의 복소수”를 각각 위 예 하나로 설명한다.</li>
+</ol>
+<p><strong>내 말로 설명하기:</strong> 실수 답을 구하는 공식이 실수 밖의
+계산을 만들었다. 그 계산 규칙을 유지하니 답이 맞았지만, 그 계산이 어떤
+대상을 나타내는지, 근호와 근의 선택을 어떻게 읽을지에 관해서는 논쟁과
+서로 다른 관례가 있었다. 나중에는 그 규칙을 평면의 회전과 확대·축소로 볼
+수 있었고, 이제는 실수의 순서쌍이나
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">2\times2</annotation></semantics></math>
+실수 행렬로 직접 구성할 수 있다. 같은 방식으로 3차원은 만들 수 없고,
+4차원은 교환법칙을 내주고서야 만들 수 있다.</p>
+<h2 id="자료와-읽는-순서">9. 자료와 읽는 순서</h2>
+<ul>
+<li><p><strong>[1] 원문 그림과 역사 연구:</strong> Giorgio T. Bagni,
+“Equations and Imaginary Numbers: A Contribution from Renaissance
+Algebra”, <em>Using History to Teach Mathematics</em>, MAA Notes 78,
+45–56쪽. 논문집 PDF. 봄벨리 원문 294쪽의 계산과 169쪽의 곱셈 규칙을
+재현한 그림 5.1·5.3을 본다. 당시 기호와 현대의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+표기를 구분하는 데 도움이 된다.
+<input type="checkbox" id="sn-notes-complex-history-ref-1" class="margin-toggle"><label for="sn-notes-complex-history-ref-1" class="sidenote-number" aria-label="출처 1 열기">1</label><span
+class="sidenote"><sup>1</sup> <a
+href="https://maa.org/wp-content/uploads/2024/10/NTE78.pdf">논문집
+PDF</a></span></p></li>
+<li><p><strong>[2] 역사 흐름:</strong> Orlando Merino, A Short History
+of Complex Numbers. 특히 Wessel·Argand·Gauss에 관한 항목을 읽는다.
+해밀턴 논문의 출판연도는 아래 원전 안내를 따른다.
+<input type="checkbox" id="sn-notes-complex-history-ref-2" class="margin-toggle"><label for="sn-notes-complex-history-ref-2" class="sidenote-number" aria-label="출처 2 열기">2</label><span
+class="sidenote"><sup>2</sup> <a
+href="https://math.mit.edu/~dunkel/Teach/18.04_2019S/historic/Merino_2006.pdf">A
+Short History of Complex Numbers</a></span></p></li>
+<li><p><strong>[3] 오일러 원전:</strong> <em>Introductio in analysin
+infinitorum</em>, 제1권, 1748년. 지수함수와 삼각함수의 연결은 57장에서
+계산으로 다시 다룬다.
+<input type="checkbox" id="sn-notes-complex-history-ref-3" class="margin-toggle"><label for="sn-notes-complex-history-ref-3" class="sidenote-number" aria-label="출처 3 열기">3</label><span
+class="sidenote"><sup>3</sup> <a
+href="https://scholarlycommons.pacific.edu/euler-works/101/"><em>Introductio
+in analysin infinitorum</em>, 제1권, 1748년</a></span></p></li>
+<li><p><strong>[4] 해밀턴 원전:</strong> <em>Theory of Conjugate
+Functions, or Algebraic Couples</em>, 1837년. Trinity College Dublin의
+원문 전사와 안내. 순서쌍으로 복소수를 구성하는 관점의 원전이다.
+<input type="checkbox" id="sn-notes-complex-history-ref-4" class="margin-toggle"><label for="sn-notes-complex-history-ref-4" class="sidenote-number" aria-label="출처 4 열기">4</label><span
+class="sidenote"><sup>4</sup> <a
+href="https://www.maths.tcd.ie/pub/HistMath/People/Hamilton/PureTime/"><em>Theory
+of Conjugate Functions, or Algebraic Couples</em>,
+1837년</a></span></p></li>
+<li><p><strong>[5] 데카르트·라이프니츠:</strong> 데카르트, 《La
+Géométrie》(1637) 제3권. 라이프니츠의 1702년 표현과 이후의 논쟁은 On the
+history of negative and complex numbers interpretation의 1702년 항목을
+본다.
+<input type="checkbox" id="sn-notes-complex-history-ref-5" class="margin-toggle"><label for="sn-notes-complex-history-ref-5" class="sidenote-number" aria-label="출처 5 열기">5</label><span
+class="sidenote"><sup>5</sup> <a
+href="https://arxiv.org/abs/2001.10400">On the history of negative and
+complex numbers interpretation</a></span></p></li>
+<li><p><strong>[6] 오일러의 √ 계산:</strong> Alberto A. Martínez,
+“Euler’s ‘mistake’? The radical product rule in historical perspective”,
+<em>American Mathematical Monthly</em> 114(2007). 오일러의 표기가 두
+제곱근을 모두 가리켰다는 해석도 함께 소개한다.
+<input type="checkbox" id="sn-notes-complex-history-ref-6" class="margin-toggle"><label for="sn-notes-complex-history-ref-6" class="sidenote-number" aria-label="출처 6 열기">6</label><span
+class="sidenote"><sup>6</sup> <a
+href="https://www.martinezwritings.com/m/Euler_files/EulerMonthly.pdf">“Euler’s
+‘mistake’? The radical product rule in historical
+perspective”</a></span></p></li>
+<li><p><strong>[7] 기호
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>:</strong>
+MacTutor, 5월 5일. 1777년 5월 5일 상트페테르부르크 학술원에 제출한
+원고의 라틴어 원문과 번역.
+<input type="checkbox" id="sn-notes-complex-history-ref-7" class="margin-toggle"><label for="sn-notes-complex-history-ref-7" class="sidenote-number" aria-label="출처 7 열기">7</label><span
+class="sidenote"><sup>7</sup> <a
+href="https://mathshistory.st-andrews.ac.uk/Miscellaneous/messages/05-05">MacTutor,
+5월 5일</a></span></p></li>
+<li><p><strong>[8] 사원수:</strong> David W. Lewis, “Quaternion Algebras
+and the Algebraic Legacy of Hamilton’s Quaternions”, <em>Irish Math.
+Soc. Bulletin</em> 57(2006). 해밀턴이 아들에게 쓴 편지와 브루엄 다리
+이야기는 History of quaternions에도 정리되어 있다.
+<input type="checkbox" id="sn-notes-complex-history-ref-8" class="margin-toggle"><label for="sn-notes-complex-history-ref-8" class="sidenote-number" aria-label="출처 8 열기">8</label><span
+class="sidenote"><sup>8</sup> <a
+href="https://www.maths.tcd.ie/pub/ims/bull57/S5701.pdf">“Quaternion
+Algebras and the Algebraic Legacy of Hamilton’s Quaternions”</a> · <a
+href="https://en.wikipedia.org/wiki/History_of_quaternions">History of
+quaternions</a></span></p></li>
+<li><p><strong>[9] 프로베니우스 정리:</strong> Matej Brešar, “Frobenius’
+Theorem on Division Algebras”. 학부 선형대수만으로 읽을 수 있는 짧은
+증명.
+<input type="checkbox" id="sn-notes-complex-history-ref-9" class="margin-toggle"><label for="sn-notes-complex-history-ref-9" class="sidenote-number" aria-label="출처 9 열기">9</label><span
+class="sidenote"><sup>9</sup> <a
+href="https://arxiv.org/abs/2405.01876">“Frobenius’ Theorem on Division
+Algebras”</a></span></p></li>
+<li><p><strong>[10] 베셀 원전 번역:</strong> <em>On the Analytical
+Representation of Direction</em>, 발췌 번역. 방향과 길이를 대수 연산으로
+함께 표현하려는 문제에서 출발한다. 덴마크 공과대학의 원전 번역본 안내도
+참조한다.
+<input type="checkbox" id="sn-notes-complex-history-ref-10" class="margin-toggle"><label for="sn-notes-complex-history-ref-10" class="sidenote-number" aria-label="출처 10 열기">10</label><span
+class="sidenote"><sup>10</sup> <a
+href="https://en.wikisource.org/wiki/Page:A_Source_Book_in_Mathematics_(Smith).pdf/77"><em>On
+the Analytical Representation of Direction</em>, 발췌 번역</a> · <a
+href="https://orbit.dtu.dk/en/publications/caspar-wessel-on-the-analytical-representation-of-direction-an-at/">덴마크
+공과대학의 원전 번역본 안내</a></span></p></li>
+<li><p><strong>[11] 발표와 수용의 구분:</strong> MacTutor의 아르강
+연구사와 베셀 연구사. 아르강의 1806년 소책자 배포와 이후 논의, 베셀
+논문의 늦은 재발견을 구별한다.
+<input type="checkbox" id="sn-notes-complex-history-ref-11" class="margin-toggle"><label for="sn-notes-complex-history-ref-11" class="sidenote-number" aria-label="출처 11 열기">11</label><span
+class="sidenote"><sup>11</sup> <a
+href="https://mathshistory.st-andrews.ac.uk/Biographies/Argand/">MacTutor의
+아르강 연구사</a> · <a
+href="https://mathshistory.st-andrews.ac.uk/Biographies/Wessel/">베셀
+연구사</a></span></p></li>
+<li><p><strong>[12] 폴 나힌, 《허수 이야기》:</strong> 허민 옮김,
+경문사, 2004. 원서 <em>An Imaginary Tale: The Story of √−1</em>.
+한국어판 서지·목차, 원서 출판사, 목차·장 도입. <span>선택 대조와 추가
+설명</span>을 함께 읽는다. 영문판의 증보 서문·부록을 2004년 한국어판에
+그대로 있다고 가정하지 않는다.
+<input type="checkbox" id="sn-notes-complex-history-ref-12" class="margin-toggle"><label for="sn-notes-complex-history-ref-12" class="sidenote-number" aria-label="출처 12 열기">12</label><span
+class="sidenote"><sup>12</sup> <a
+href="https://www.yes24.com/product/goods/1452584">한국어판
+서지·목차</a> · <a
+href="https://press.princeton.edu/books/paperback/9780691169248/an-imaginary-tale">원서
+출판사</a> · <a href="https://www.jstor.org/stable/j.ctt7sxsj">목차·장
+도입</a></span></p></li>
+</ul>
+<div id="feedback-note" class="volume-feedback">
+<p><a
+href="mailto:addition.and.multiplication@gmail.com?subject=%E3%80%8A%EB%8D%94%ED%95%98%EA%B8%B0%EC%99%80%20%EA%B3%B1%ED%95%98%EA%B8%B0%E3%80%8B%20%EB%B3%B5%EC%86%8C%EC%88%98%EB%8A%94%20%EC%99%9C%20%EB%93%B1%EC%9E%A5%ED%96%88%EB%8A%94%EA%B0%80%20%E2%80%94%20%EC%8B%A4%EC%88%98%20%EB%8B%B5%EC%9D%84%20%EA%B5%AC%ED%95%98%EB%8B%A4%EA%B0%80%20%EB%A7%8C%EB%82%9C%20%EC%83%88%EB%A1%9C%EC%9A%B4%20%EA%B3%B1%EC%85%88%20%E2%80%94%20%EB%B6%80%EB%A1%9D%EC%97%90%20%EB%8C%80%ED%95%9C%20%EC%9D%98%EA%B2%AC">이
+부록에 의견 보내기</a></p>
+</div>
+</body>
+</html>
