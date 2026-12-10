@@ -654,11 +654,31 @@ Ratemaking</a>은 노출량, 손해, 비용을 맞추어 미래 보험료를 계
 확인한다. <a href="regression.html">회귀 실습 부록</a></p>
 <h3 id="설계행렬의-열을-고르면-비교할-질문이-정해진다">2.1 설계행렬의
 열을 고르면 비교할 질문이 정해진다</h3>
+<p><strong>실제 요율에서는 무엇을 분류하는가?</strong> 한국 개인용
+자동차보험은 차종·배기량·용도 같은 차량 특성, 가입경력·법규위반·사고
+실적 같은 이력, 운전자 범위·연령과 가입금액·자기부담금 같은 계약 조건을
+구별한다. 보험개발원의 차량모델등급은 저속 충돌 때의 손상,
+부품·공임·도장 비용과 손해실적을 반영하며, 등급의 요율 적용은
+보험회사별로 다르다. 영국 Thatcham은 성능·손상성·수리성·안전성·도난
+방지를 따로 평가한다. 미국 캘리포니아는 운전기록·연간 주행거리·운전경력
+연수를 의무 요율 요소로 둔다.
+<input type="checkbox" id="sn-pc-classification" class="margin-toggle"><label for="sn-pc-classification" class="sidenote-number" aria-label="출처 2 열기">2</label><span
+class="sidenote"><sup>2</sup>
+<a href="https://www.kidi.or.kr/user/nd95635.do">국내 자동차보험료
+계산</a>, <a href="https://www.kidi.or.kr/user/nd14968.do">차량모델별
+요율</a>,
+<a href="https://www.thatcham.org/pf/vehicle-risk-rating/">영국
+Thatcham의 평가</a>,
+<a href="https://www.law.cornell.edu/regulations/california/10-CCR-2632.5">캘리포니아
+요율 규정</a>을 참조합니다.</span></p>
+<p>자기부담금이 올라가면 같은 손해에서 지급액이 작아지고, 소액 손해를
+청구할지 여부도 달라질 수 있다. 빈도와 지급액 모형에 같은 열을 넣더라도
+계수를 따로 추정할 이유다.</p>
 <p>교육용 자동차보험 자료를 보자. 각 집단의 노출량은 100 차량년으로
 맞추었다. 프랑스 자동차 배상책임 자료에서도 이와 같은 방식으로 노출량과
 청구 건수를 따로 기록하고 차량·운전자 특성을 설명변수로 쓴다.
-<input type="checkbox" id="sn-pc-french-motor" class="margin-toggle"><label for="sn-pc-french-motor" class="sidenote-number" aria-label="출처 2 열기">2</label><span
-class="sidenote"><sup>2</sup>
+<input type="checkbox" id="sn-pc-french-motor" class="margin-toggle"><label for="sn-pc-french-motor" class="sidenote-number" aria-label="출처 3 열기">3</label><span
+class="sidenote"><sup>3</sup>
 <a href="https://github.com/scikit-learn/scikit-learn/blob/main/examples/linear_model/plot_tweedie_regression_insurance_claims.py">scikit-learn의
 자동차보험 실습</a>에서는 공개 자료 freMTPL2로 포아송 빈도와 감마 심도를
 적합합니다.</span></p>
@@ -737,14 +757,39 @@ class="sidenote"><sup>2</sup>
 부록</a></p>
 <h3 id="갱신-등급은-전이행렬로-움직인다">2.2 갱신 등급은 전이행렬로
 움직인다</h3>
+<p><strong>무사고 할인은 어떤 생각에서 나오는가?</strong> 차량과 운전자
+정보가 같아도 개인별 청구 위험은 다를 수 있다. 처음 가입할 때는 차종이나
+운전경력처럼 미리 알 수 있는 조건으로 요율을 정하고, 갱신할 때는 실제로
+쌓인 보험 경험을 추가로 반영한다. 이를 <strong>경험요율(experience
+rating)</strong>이라 한다. 무사고 한 해는 낮은 위험과 일치하는
+관측이지만 우연히 무사고였을 수도 있다. 할인·할증제는 이 경험을 등급으로
+요약하고, 각 등급에 보험료 적용률을 붙인다. 한국의 갱신 안내는 이전
+등급, 평가기간의 사고 유무, 사고기록점수 등을 함께 본다. 등급 번호의
+방향은 제도마다 다를 수 있으므로 아래에서는 할인 쪽과 할증 쪽으로
+부른다.
+<input type="checkbox" id="sn-pc-experience-rating" class="margin-toggle"><label for="sn-pc-experience-rating" class="sidenote-number" aria-label="출처 4 열기">4</label><span
+class="sidenote"><sup>4</sup>
+<a href="https://openacttexts.github.io/LDAVer2/ChapBonusMalus.html">Loss
+Data Analytics의 경험요율 장</a>은 등급, 이동 규칙, 등급별 요율을
+구분하고 베이즈 설계와의 연결을 설명합니다.</span></p>
+<p><strong>등급 이동과 베이즈 추정은 어디서 만나는가?</strong> 이동표가
+주어지면 현재 등급과 사고 실적을 넣어 다음 등급을 정한다. 아래
+전이행렬은 그 규칙과 사고 확률을 받아 계약자들이 등급 사이에서 어떻게
+이동하는지 계산한다. 여기에는 사전분포가 필요 없다. 베이즈로 제도를
+설계할 때는 개인의 청구율에 사전분포를 두고 관측한 건수에 따라 사후
+추정치를 구한 뒤, 그 값을 등급별 적용률을 정하는 데 활용할 수 있다. 예를
+들어 연간 청구율에 평균이 0.1인 감마 사전분포(형상 1, 율 10)를 두고 청구
+건수를 포아송으로 모형화하면, 1 차량년 뒤 청구가 없을 때 추정 평균은
+1/11, 한 건이면 2/11이다. 이 연속적인 위험 추정과 정해진 등급표의 이동은
+서로 다른 계산이다.</p>
 <p>자동차보험에서는 과거 사고 실적에 따라 갱신 등급의 할인·할증이 바뀔
 수 있다. 이를 분석하는 <strong>할인·할증제(bonus–malus
 system)</strong>의 단순한 모형을 만들어 보자. 할인·기본·할증의 세 등급이
 있다. 무사고이면 한 등급 할인 쪽으로, 사고가 있으면 한 등급 할증 쪽으로
 옮긴다. 이미 끝 등급에 있으면 그 방향으로는 더 움직이지 않는다. 이
 예에서는 등급과 관계없이 해마다 사고가 한 건 이상 날 확률을 0.1로 둔다.
-<input type="checkbox" id="sn-pc-bonus-malus" class="margin-toggle"><label for="sn-pc-bonus-malus" class="sidenote-number" aria-label="출처 3 열기">3</label><span
-class="sidenote"><sup>3</sup>
+<input type="checkbox" id="sn-pc-bonus-malus" class="margin-toggle"><label for="sn-pc-bonus-malus" class="sidenote-number" aria-label="출처 5 열기">5</label><span
+class="sidenote"><sup>5</sup>
 <a href="https://pure.au.dk/ws/files/69804724/math_thiele_2013_05.pdf#page=3">Modeling
 and Performance of Bonus-Malus Systems</a>는 자동차보험 등급의 전이를
 마르코프 연쇄로 모형화하고 계약 연령과 정상분포의 관계를
@@ -808,8 +853,8 @@ and Performance of Bonus-Malus Systems</a>는 자동차보험 등급의 전이�
 그룹(코드 2003)의 개인용 승용차 배상책임·의료 담보를 고른다. 1988–1997년
 사고를 1997년 말에 평가한다고 하고, 사고연도마다 10년 차까지 따라간다.
 금액은 원자료 단위로 쓴다. 아래는 관측 삼각형의 최근 세 줄이다.
-<input type="checkbox" id="sn-pc-schedule-p" class="margin-toggle"><label for="sn-pc-schedule-p" class="sidenote-number" aria-label="출처 4 열기">4</label><span
-class="sidenote"><sup>4</sup>
+<input type="checkbox" id="sn-pc-schedule-p" class="margin-toggle"><label for="sn-pc-schedule-p" class="sidenote-number" aria-label="출처 6 열기">6</label><span
+class="sidenote"><sup>6</sup>
 <a href="https://www.casact.org/publications-research/research/research-resources/loss-reserving-data-pulled-naic-schedule-p">CAS의
 Schedule P 자료 설명</a>에서 사고연도와 누적 지급 항목의 정의를 확인할
 수 있습니다. Python 실습은 당시 이후의 값까지 보존한 자료 사본을
@@ -910,8 +955,8 @@ Schedule P 자료 설명</a>에서 사고연도와 누적 지급 항목의 정�
 들어간다. 1997년 사고의 10년 차 누계는 1,568,804로 추정되고, 여기서 이미
 지급한 542,021을 빼면 앞으로 더 지급할 추정액 1,026,783이 남는다. 표는
 반올림하고 계산에는 원래 비율을 사용한다.
-<input type="checkbox" id="sn-pc-chain-ladder" class="margin-toggle"><label for="sn-pc-chain-ladder" class="sidenote-number" aria-label="출처 5 열기">5</label><span
-class="sidenote"><sup>5</sup>
+<input type="checkbox" id="sn-pc-chain-ladder" class="margin-toggle"><label for="sn-pc-chain-ladder" class="sidenote-number" aria-label="출처 7 열기">7</label><span
+class="sidenote"><sup>7</sup>
 <a href="https://archive.vector.org.uk/art10501580">Using J for
 Actuarial Applications</a>에서도 진전 삼각형에서 최종 손해액과 준비금을
 계산하는 같은 절차를 소개합니다. 이 부록의 재현 실습은 Python으로
@@ -944,8 +989,8 @@ id="배열-언어로-읽는-체인래더-표를-어떻게-담느냐가-계산을
 목록</strong>으로 시작하면 어떻겠느냐고 제안했다. 오래된 사고연도는 긴
 행, 최근 사고연도는 짧은 행이다. 이 차이를 자료의 구조에 담아 두면,
 미래에 해당하는 빈칸을 찾아 지우는 일이 줄어든다.
-<input type="checkbox" id="sn-pc-thomson" class="margin-toggle"><label for="sn-pc-thomson" class="sidenote-number" aria-label="출처 6 열기">6</label><span
-class="sidenote"><sup>6</sup> Smith의
+<input type="checkbox" id="sn-pc-thomson" class="margin-toggle"><label for="sn-pc-thomson" class="sidenote-number" aria-label="출처 8 열기">8</label><span
+class="sidenote"><sup>8</sup> Smith의
 <a href="https://archive.vector.org.uk/art10501580">체인래더 원문</a>은
 Mack의 10년 삼각형을 사용합니다. Thomson의
 <a href="https://archive.vector.org.uk/art10501720">J-ottings 59: Love
@@ -1056,8 +1101,8 @@ style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/
 구하는 호출 자체가 짧은 이유는 삼각형의 구성과 배율 추정이 이미
 라이브러리 안에 들어 있기 때문이다. 표현을 비교할 때는 어느 층의 코드를
 세고 있는지 확인해야 한다.
-<input type="checkbox" id="sn-pc-genins" class="margin-toggle"><label for="sn-pc-genins" class="sidenote-number" aria-label="출처 7 열기">7</label><span
-class="sidenote"><sup>7</sup> Smith가 사용한 Mack의 삼각형과 같은 입력을
+<input type="checkbox" id="sn-pc-genins" class="margin-toggle"><label for="sn-pc-genins" class="sidenote-number" aria-label="출처 9 열기">9</label><span
+class="sidenote"><sup>9</sup> Smith가 사용한 Mack의 삼각형과 같은 입력을
 R의
 <a href="https://cloud.r-project.org/web/packages/ChainLadder/refman/ChainLadder.html#GenIns">GenIns</a>,
 Python의
@@ -1090,8 +1135,8 @@ L. Vaughan의 CAS 논문은 J의 배열 연산으로 계리 문제를 표현하�
 고르는 작업, 진전배율을 구하는 작업, 최종 누계와 미지급액을 조립하는
 작업으로 나누어 읽을 수 있다. 그래야 과거 평가일로 돌아가 볼 때 첫
 작업만 바꾸고, 나머지 절차를 같은 조건에서 반복할 수 있다.
-<input type="checkbox" id="sn-pc-vaughan" class="margin-toggle"><label for="sn-pc-vaughan" class="sidenote-number" aria-label="출처 8 열기">8</label><span
-class="sidenote"><sup>8</sup> Vaughan의
+<input type="checkbox" id="sn-pc-vaughan" class="margin-toggle"><label for="sn-pc-vaughan" class="sidenote-number" aria-label="출처 10 열기">10</label><span
+class="sidenote"><sup>10</sup> Vaughan의
 <a href="https://www.casact.org/sites/default/files/2021-04/CompleteSummer2018.pdf#page=45">Actuarial
 Models in the Language J</a> §1.4와 §3은 동반 라이브러리의 구성과
 사용법을 설명합니다.</span></p>
