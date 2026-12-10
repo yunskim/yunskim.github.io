@@ -524,7 +524,15 @@ id="toc-보험-계약이-손해액을-지급액으로-바꾼다">1. 보험 계�
 지급액으로 바꾼다</a></li>
 <li><a href="#보험료-사고의-빈도와-크기를-따로-계산한다"
 id="toc-보험료-사고의-빈도와-크기를-따로-계산한다">2. 보험료 — 사고의
-빈도와 크기를 따로 계산한다</a></li>
+빈도와 크기를 따로 계산한다</a>
+<ul>
+<li><a href="#설계행렬의-열을-고르면-비교할-질문이-정해진다"
+id="toc-설계행렬의-열을-고르면-비교할-질문이-정해진다">2.1 설계행렬의
+열을 고르면 비교할 질문이 정해진다</a></li>
+<li><a href="#갱신-등급은-전이행렬로-움직인다"
+id="toc-갱신-등급은-전이행렬로-움직인다">2.2 갱신 등급은 전이행렬로
+움직인다</a></li>
+</ul></li>
 <li><a href="#준비금-사고는-이미-났지만-지급은-진행-중이다"
 id="toc-준비금-사고는-이미-났지만-지급은-진행-중이다">3. 준비금 — 사고는
 이미 났지만 지급은 진행 중이다</a></li>
@@ -644,6 +652,141 @@ Ratemaking</a>은 노출량, 손해, 비용을 맞추어 미래 보험료를 계
 수 있다. 두 예측값을 곱하면 조건별 차량년당 예상 지급액을 얻는다.
 자료에서 과산포나 큰 손해가 나타나면 모형의 적합도와 예측 오차를 별도로
 확인한다. <a href="regression.html">회귀 실습 부록</a></p>
+<h3 id="설계행렬의-열을-고르면-비교할-질문이-정해진다">2.1 설계행렬의
+열을 고르면 비교할 질문이 정해진다</h3>
+<p>교육용 자동차보험 자료를 보자. 각 집단의 노출량은 100 차량년으로
+맞추었다. 프랑스 자동차 배상책임 자료에서도 이와 같은 방식으로 노출량과
+청구 건수를 따로 기록하고 차량·운전자 특성을 설명변수로 쓴다.
+<input type="checkbox" id="sn-pc-french-motor" class="margin-toggle"><label for="sn-pc-french-motor" class="sidenote-number" aria-label="출처 2 열기">2</label><span
+class="sidenote"><sup>2</sup>
+<a href="https://github.com/scikit-learn/scikit-learn/blob/main/examples/linear_model/plot_tweedie_regression_insurance_claims.py">scikit-learn의
+자동차보험 실습</a>에서는 공개 자료 freMTPL2로 포아송 빈도와 감마 심도를
+적합합니다.</span></p>
+<table>
+<thead>
+<tr>
+<th>지역</th>
+<th>운전 경력</th>
+<th style="text-align: right;">차량년</th>
+<th style="text-align: right;">청구 건수</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>비도심</td>
+<td>경력</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>도심</td>
+<td>경력</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>비도심</td>
+<td>초보</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr>
+<td>도심</td>
+<td>초보</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">30</td>
+</tr>
+</tbody>
+</table>
+<p>설계행렬
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>의
+첫 열은 기준을 나타내는 1, 둘째 열은 도심 여부, 셋째 열은 초보 여부다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>β</mi><annotation encoding="application/x-tex">\beta</annotation></semantics></math>는
+각각에 붙이는 로그 배율의 열벡터다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mi>β</mi></mrow><annotation encoding="application/x-tex">X\beta</annotation></semantics></math>를
+구한 뒤 성분별로 지수를 취하면 차량년당 빈도가 나오고, 여기에 각 집단의
+차량년을 곱하면 기대 청구 건수가 나온다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>β</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>0.05</mn><mo stretchy="false" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mn>3</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">X=\begin{bmatrix}
+1&amp;0&amp;0\\
+1&amp;1&amp;0\\
+1&amp;0&amp;1\\
+1&amp;1&amp;1
+\end{bmatrix},\qquad
+\beta=\begin{bmatrix}\log(0.05)\\\log 2\\\log 3\end{bmatrix}.</annotation></semantics></math></p>
+<p>도심 초보 행은 세 계수를 모두 더한다. 지수를 취하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.05</mn><mo>×</mo><mn>2</mn><mo>×</mo><mn>3</mn><mo>=</mo><mn>0.30</mn></mrow><annotation encoding="application/x-tex">0.05\times2\times3=0.30</annotation></semantics></math>이다.
+보험기간이 반년이라면 기대 건수는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.5</mn><mo>×</mo><mn>0.30</mn><mo>=</mo><mn>0.15</mn></mrow><annotation encoding="application/x-tex">0.5\times0.30=0.15</annotation></semantics></math>건이다.
+지역·경력 조건은 그대로 두고 노출량만 바꿨다. 이 예의 자료는 네 셀의
+예상 건수를 정확히 맞추도록 골랐다. 실제 자료에서는 포아송 우도를
+최대화하여 계수를 추정하고, 모형을 맞출 때 쓰지 않은 자료에서 예측을
+확인한다.</p>
+<p><strong>랭크가 부족하면 답할 수 없는 질문이 생긴다.</strong> 자료에
+비도심 경력자와 도심 초보만 있으면 도심 열과 초보 열이 같아진다. 이때
+도심 계수에 임의로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>를
+더하고 초보 계수에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>를
+빼도
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mi>β</mi></mrow><annotation encoding="application/x-tex">X\beta</annotation></semantics></math>는
+같다. 두 집단의 빈도 차이는 추정할 수 있어도, 그 차이에서 도심과 초보에
+각각 얼마를 배정할지는 관측자료가 정해 주지 않는다. 앞의 네 집단을 모두
+관측하면 같은 경력 안에서 지역을, 같은 지역 안에서 경력을 비교할 수
+있다. 추가로 두 특성이 함께 있을 때의 별도 배율까지 묻고 싶다면 도심과
+초보 지시변수의 곱을 새 열에 넣는다. <a href="regression.html">회귀 실습
+부록</a></p>
+<h3 id="갱신-등급은-전이행렬로-움직인다">2.2 갱신 등급은 전이행렬로
+움직인다</h3>
+<p>자동차보험에서는 과거 사고 실적에 따라 갱신 등급의 할인·할증이 바뀔
+수 있다. 이를 분석하는 <strong>할인·할증제(bonus–malus
+system)</strong>의 단순한 모형을 만들어 보자. 할인·기본·할증의 세 등급이
+있다. 무사고이면 한 등급 할인 쪽으로, 사고가 있으면 한 등급 할증 쪽으로
+옮긴다. 이미 끝 등급에 있으면 그 방향으로는 더 움직이지 않는다. 이
+예에서는 등급과 관계없이 해마다 사고가 한 건 이상 날 확률을 0.1로 둔다.
+<input type="checkbox" id="sn-pc-bonus-malus" class="margin-toggle"><label for="sn-pc-bonus-malus" class="sidenote-number" aria-label="출처 3 열기">3</label><span
+class="sidenote"><sup>3</sup>
+<a href="https://pure.au.dk/ws/files/69804724/math_thiele_2013_05.pdf#page=3">Modeling
+and Performance of Bonus-Malus Systems</a>는 자동차보험 등급의 전이를
+마르코프 연쇄로 모형화하고 계약 연령과 정상분포의 관계를
+살펴봅니다.</span></p>
+<p><a href="../volumes/02.html#xref-23a">23A장</a>과 같이 분포를
+열벡터로 쓴다. 전이행렬
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>의
+<strong>한 열이 현재 등급 하나</strong>에 해당한다. 가운데 열
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0.9</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>0.1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0.9,0,0.1)</annotation></semantics></math>은
+기본 등급이 이듬해 할인 또는 할증으로 움직이는 확률이다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0.9</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0.9</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0.1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0.9</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0.1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0.1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mover><mo>→</mo><mrow><mspace width="0.222em"></mspace><mi>P</mi><mspace width="0.222em"></mspace></mrow></mover><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0.9</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0.1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mover><mo>→</mo><mrow><mspace width="0.222em"></mspace><mi>P</mi><mspace width="0.222em"></mspace></mrow></mover><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0.81</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0.18</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0.01</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">P=\begin{bmatrix}
+0.9&amp;0.9&amp;0\\
+0.1&amp;0&amp;0.9\\
+0&amp;0.1&amp;0.1
+\end{bmatrix},\qquad
+\begin{bmatrix}0\\1\\0\end{bmatrix}
+\xrightarrow{\ P\ }
+\begin{bmatrix}0.9\\0\\0.1\end{bmatrix}
+\xrightarrow{\ P\ }
+\begin{bmatrix}0.81\\0.18\\0.01\end{bmatrix}.</annotation></semantics></math></p>
+<p>등급별 보험료가 80, 100, 140이라면 두 번 갱신한 뒤의 기대 보험료는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>80</mn><mo stretchy="false" form="prefix">(</mo><mn>0.81</mn><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>100</mn><mo stretchy="false" form="prefix">(</mo><mn>0.18</mn><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>140</mn><mo stretchy="false" form="prefix">(</mo><mn>0.01</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>84.2</mn></mrow><annotation encoding="application/x-tex">80(0.81)+100(0.18)+140(0.01)=84.2</annotation></semantics></math>다.
+<strong>열벡터에는 등급별 비중을, 행벡터에는 등급별 가격을
+넣는다.</strong> 분포에는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>를
+반복해서 적용하고, 어느 시점이든 가격 행으로 읽으면 예상 보험료가 한
+수로 나온다.</p>
+<p>장기에 비중이 안정되는 값
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>π</mi><annotation encoding="application/x-tex">\pi</annotation></semantics></math>는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mi>π</mi><mo>=</mo><mi>π</mi></mrow><annotation encoding="application/x-tex">P\pi=\pi</annotation></semantics></math>를
+만족한다. 할인에서 기본으로 옮기는 비중
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.1</mn><msub><mi>π</mi><mtext mathvariant="normal">할인</mtext></msub></mrow><annotation encoding="application/x-tex">0.1\pi_{\text{할인}}</annotation></semantics></math>과
+반대로 가는 비중
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.9</mn><msub><mi>π</mi><mtext mathvariant="normal">기본</mtext></msub></mrow><annotation encoding="application/x-tex">0.9\pi_{\text{기본}}</annotation></semantics></math>이
+같아야 한다. 기본과 할증 사이도 같은 방식으로 계산하면 세 비중의 비는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>81</mn><mo>:</mo><mn>9</mn><mo>:</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">81:9:1</annotation></semantics></math>이다.
+합이 1이 되도록 91로 나누면 <strong>고유값 1에 대응하는
+정상분포</strong>가 된다. 이 분포에서 기대 보험료는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>80</mn><mo>⋅</mo><mn>81</mn><mo>+</mo><mn>100</mn><mo>⋅</mo><mn>9</mn><mo>+</mo><mn>140</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>91</mn><mo>≈</mo><mn>82.64</mn></mrow><annotation encoding="application/x-tex">(80\cdot81+100\cdot9+140)/91\approx82.64</annotation></semantics></math>다.
+실제 포트폴리오의 갱신 예측에서는 사고 확률의 차이, 신규 가입과 이탈을
+함께 고려한다. 위 84.2처럼 정해진 시점의 예측을 구하려면 실제 시작
+분포에서 몇 번을 갱신하는지부터 정해야 한다.</p>
 <h2 id="준비금-사고는-이미-났지만-지급은-진행-중이다">3. 준비금 — 사고는
 이미 났지만 지급은 진행 중이다</h2>
 <p><a id="pc-reserving"></a></p>
@@ -665,8 +808,8 @@ Ratemaking</a>은 노출량, 손해, 비용을 맞추어 미래 보험료를 계
 그룹(코드 2003)의 개인용 승용차 배상책임·의료 담보를 고른다. 1988–1997년
 사고를 1997년 말에 평가한다고 하고, 사고연도마다 10년 차까지 따라간다.
 금액은 원자료 단위로 쓴다. 아래는 관측 삼각형의 최근 세 줄이다.
-<input type="checkbox" id="sn-pc-schedule-p" class="margin-toggle"><label for="sn-pc-schedule-p" class="sidenote-number" aria-label="출처 2 열기">2</label><span
-class="sidenote"><sup>2</sup>
+<input type="checkbox" id="sn-pc-schedule-p" class="margin-toggle"><label for="sn-pc-schedule-p" class="sidenote-number" aria-label="출처 4 열기">4</label><span
+class="sidenote"><sup>4</sup>
 <a href="https://www.casact.org/publications-research/research/research-resources/loss-reserving-data-pulled-naic-schedule-p">CAS의
 Schedule P 자료 설명</a>에서 사고연도와 누적 지급 항목의 정의를 확인할
 수 있습니다. Python 실습은 당시 이후의 값까지 보존한 자료 사본을
@@ -767,8 +910,8 @@ Schedule P 자료 설명</a>에서 사고연도와 누적 지급 항목의 정�
 들어간다. 1997년 사고의 10년 차 누계는 1,568,804로 추정되고, 여기서 이미
 지급한 542,021을 빼면 앞으로 더 지급할 추정액 1,026,783이 남는다. 표는
 반올림하고 계산에는 원래 비율을 사용한다.
-<input type="checkbox" id="sn-pc-chain-ladder" class="margin-toggle"><label for="sn-pc-chain-ladder" class="sidenote-number" aria-label="출처 3 열기">3</label><span
-class="sidenote"><sup>3</sup>
+<input type="checkbox" id="sn-pc-chain-ladder" class="margin-toggle"><label for="sn-pc-chain-ladder" class="sidenote-number" aria-label="출처 5 열기">5</label><span
+class="sidenote"><sup>5</sup>
 <a href="https://archive.vector.org.uk/art10501580">Using J for
 Actuarial Applications</a>에서도 진전 삼각형에서 최종 손해액과 준비금을
 계산하는 같은 절차를 소개합니다. 이 부록의 재현 실습은 Python으로
@@ -801,8 +944,8 @@ id="배열-언어로-읽는-체인래더-표를-어떻게-담느냐가-계산을
 목록</strong>으로 시작하면 어떻겠느냐고 제안했다. 오래된 사고연도는 긴
 행, 최근 사고연도는 짧은 행이다. 이 차이를 자료의 구조에 담아 두면,
 미래에 해당하는 빈칸을 찾아 지우는 일이 줄어든다.
-<input type="checkbox" id="sn-pc-thomson" class="margin-toggle"><label for="sn-pc-thomson" class="sidenote-number" aria-label="출처 4 열기">4</label><span
-class="sidenote"><sup>4</sup> Smith의
+<input type="checkbox" id="sn-pc-thomson" class="margin-toggle"><label for="sn-pc-thomson" class="sidenote-number" aria-label="출처 6 열기">6</label><span
+class="sidenote"><sup>6</sup> Smith의
 <a href="https://archive.vector.org.uk/art10501580">체인래더 원문</a>은
 Mack의 10년 삼각형을 사용합니다. Thomson의
 <a href="https://archive.vector.org.uk/art10501720">J-ottings 59: Love
@@ -913,8 +1056,8 @@ style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/
 구하는 호출 자체가 짧은 이유는 삼각형의 구성과 배율 추정이 이미
 라이브러리 안에 들어 있기 때문이다. 표현을 비교할 때는 어느 층의 코드를
 세고 있는지 확인해야 한다.
-<input type="checkbox" id="sn-pc-genins" class="margin-toggle"><label for="sn-pc-genins" class="sidenote-number" aria-label="출처 5 열기">5</label><span
-class="sidenote"><sup>5</sup> Smith가 사용한 Mack의 삼각형과 같은 입력을
+<input type="checkbox" id="sn-pc-genins" class="margin-toggle"><label for="sn-pc-genins" class="sidenote-number" aria-label="출처 7 열기">7</label><span
+class="sidenote"><sup>7</sup> Smith가 사용한 Mack의 삼각형과 같은 입력을
 R의
 <a href="https://cloud.r-project.org/web/packages/ChainLadder/refman/ChainLadder.html#GenIns">GenIns</a>,
 Python의
@@ -947,8 +1090,8 @@ L. Vaughan의 CAS 논문은 J의 배열 연산으로 계리 문제를 표현하�
 고르는 작업, 진전배율을 구하는 작업, 최종 누계와 미지급액을 조립하는
 작업으로 나누어 읽을 수 있다. 그래야 과거 평가일로 돌아가 볼 때 첫
 작업만 바꾸고, 나머지 절차를 같은 조건에서 반복할 수 있다.
-<input type="checkbox" id="sn-pc-vaughan" class="margin-toggle"><label for="sn-pc-vaughan" class="sidenote-number" aria-label="출처 6 열기">6</label><span
-class="sidenote"><sup>6</sup> Vaughan의
+<input type="checkbox" id="sn-pc-vaughan" class="margin-toggle"><label for="sn-pc-vaughan" class="sidenote-number" aria-label="출처 8 열기">8</label><span
+class="sidenote"><sup>8</sup> Vaughan의
 <a href="https://www.casact.org/sites/default/files/2021-04/CompleteSummer2018.pdf#page=45">Actuarial
 Models in the Language J</a> §1.4와 §3은 동반 라이브러리의 구성과
 사용법을 설명합니다.</span></p>
