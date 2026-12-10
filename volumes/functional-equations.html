@@ -1,0 +1,1537 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ko" xml:lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>제5편 함수방정식으로 함수를 분류하다</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="preconnect" data-external="1" href="https://fonts.googleapis.com">
+  <link rel="preconnect" data-external="1" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" data-external="1" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400..700&amp;family=Noto+Serif+KR:wght@400..700&amp;display=swap">
+  <style>
+    /* Adapt the Tufte CSS layout to Pandoc's flat book markup. */
+    html {
+      --book-serif: "Noto Serif KR", "Noto Serif CJK KR", "AppleMyungjo", "Nanum Myeongjo", serif;
+      --book-sans: "Noto Sans KR", "Noto Sans CJK KR", "Apple SD Gothic Neo", sans-serif;
+      --book-mono: Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      --reading-width: 42rem;
+      color: #111;
+      background: #fffff8;
+      color-scheme: light;
+      font-family: var(--book-serif);
+    }
+
+    body {
+      box-sizing: border-box;
+      max-width: 88rem;
+      padding: 3rem clamp(1.25rem, 10vw, 9rem) 5rem;
+      font-size: 1.0625rem;
+      line-height: 1.75;
+      word-break: keep-all;
+    }
+
+    body > :is(header, nav, p, ul, ol, dl, blockquote, pre, div.sourceCode, hr, h1, h2, h3, h4, h5, h6) {
+      max-width: var(--reading-width);
+    }
+
+    body > :is(ul, ol) {
+      box-sizing: border-box;
+    }
+
+    .math-statement,
+    .math-proof {
+      box-sizing: border-box;
+      max-width: var(--reading-width);
+      margin-block: 1.25rem;
+      padding: 0.65rem clamp(0.75rem, 2.5vw, 1.25rem);
+    }
+
+    .math-statement {
+      border-inline-start: 0.25rem solid #416858;
+      background: #edf3ed;
+    }
+
+    .math-proof {
+      border-inline-start: 0.125rem solid #a8b7af;
+    }
+
+    :is(.math-statement, .math-proof) > :first-child {
+      margin-top: 0;
+    }
+
+    :is(.math-statement, .math-proof) > :last-child {
+      margin-bottom: 0;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--book-serif);
+    }
+
+    table, figcaption {
+      font-family: var(--book-sans);
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      line-height: 1.35;
+    }
+
+    h1 {
+      font-weight: 400;
+      margin-top: 4rem;
+      margin-bottom: 1.5rem;
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      font-style: italic;
+      font-weight: 400;
+      margin-top: 2.1rem;
+      margin-bottom: 1.4rem;
+    }
+
+    h3 {
+      font-size: 1.7rem;
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1;
+      margin-top: 2rem;
+      margin-bottom: 1.4rem;
+    }
+
+    h1[id="노트"] {
+      font-size: 1.9rem;
+    }
+
+    h2.note-group-heading {
+      font-size: 1.25rem;
+      font-style: normal;
+      font-weight: 600;
+      margin-top: 1.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    #title-block-header {
+      margin-bottom: 3.5rem;
+      text-align: left;
+    }
+
+    #title-block-header h1 {
+      margin: 0;
+      font-size: clamp(2.3rem, 5vw, 3.7rem);
+      font-weight: 400;
+      letter-spacing: -0.035em;
+    }
+
+    a:any-link {
+      color: inherit;
+      font-style: italic;
+      text-decoration-line: underline;
+      text-decoration-skip-ink: auto;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.18em;
+    }
+
+    a:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 0.15em;
+    }
+
+    body > hr {
+      width: min(100%, var(--reading-width));
+      margin: 1em 0;
+      border: 0;
+      border-top: 1px solid #ccc;
+    }
+
+    body > table {
+      max-width: 100%;
+      font-size: 0.9em;
+      line-height: 1.5;
+    }
+
+    body > figure {
+      max-width: var(--reading-width);
+      margin: 1.6rem 0;
+    }
+
+    figcaption {
+      margin-top: 0.6rem;
+      color: #555;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+
+    pre,
+    pre > code {
+      font-family: var(--book-mono);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      font-variant-ligatures: none;
+      tab-size: 4;
+    }
+
+    pre > code.sourceCode > span {
+      line-height: inherit;
+    }
+
+    @media screen {
+      div.sourceCode {
+        overflow: visible;
+      }
+
+      pre {
+        box-sizing: border-box;
+        max-width: 100%;
+        padding-inline: 0.75rem;
+        overflow-x: auto;
+        white-space: pre;
+        word-break: normal;
+        overflow-wrap: normal;
+      }
+
+      pre > code,
+      pre > code.sourceCode {
+        white-space: pre;
+        word-break: normal;
+        overflow-wrap: normal;
+      }
+    }
+
+    .fullwidth > figure {
+      max-width: 62rem;
+      margin: 1.6rem 0;
+    }
+
+    .fullwidth img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .margin-toggle {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+    }
+
+    .margin-toggle + label {
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 0.15em;
+    }
+
+    .margin-toggle:focus-visible + label {
+      outline: 2px solid currentColor;
+      outline-offset: 0.15em;
+    }
+
+    .sidenote-number,
+    .sidenote > sup {
+      font-size: 0.75em;
+      vertical-align: super;
+      line-height: 0;
+    }
+
+    .sidenote,
+    .marginnote {
+      display: none;
+      color: #555;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+
+    .heading-with-sidenote > .sidenote {
+      font-weight: normal;
+      font-style: normal;
+    }
+
+    .margin-toggle:checked + label + :is(.sidenote, .marginnote) {
+      display: block;
+      margin: 0.5rem 0;
+    }
+
+    /* Leave room for the reading column, note gap, and outer gutter. */
+    @media screen and (min-width: 60rem) {
+      :is(p, li, .heading-with-sidenote) > :is(.sidenote, .marginnote),
+      :is(p, li, .heading-with-sidenote) > .margin-toggle:checked + label + :is(.sidenote, .marginnote) {
+        --note-width: min(14rem, calc(90vw - var(--reading-width) - 3rem));
+        display: block;
+        float: right;
+        clear: right;
+        width: var(--note-width);
+        margin: 0 calc(-1.75rem - var(--note-width)) 0.5rem 0;
+        overflow-wrap: anywhere;
+      }
+
+      .margin-toggle,
+      .margin-toggle + label:not(.sidenote-number) {
+        display: none;
+      }
+
+      .margin-toggle + .sidenote-number {
+        cursor: auto;
+        text-decoration: none;
+      }
+    }
+
+    math[display="block"] {
+      margin-block: 0.55rem;
+    }
+
+    p:has(> math[display="block"]) {
+      overflow-x: auto;
+    }
+
+    @media screen and (min-width: 68rem) {
+      body > figure:has(> figcaption) {
+        display: grid;
+        grid-template-columns: minmax(0, var(--reading-width)) minmax(8rem, 14rem);
+        gap: 1.75rem;
+        max-width: 57.75rem;
+        align-items: start;
+      }
+
+      body > figure > figcaption {
+        margin-top: 0.2rem;
+      }
+    }
+
+    @media screen and (max-width: 48rem) {
+      body {
+        padding: 1.6rem 1.25rem 3rem;
+        font-size: 1rem;
+      }
+    }
+
+    .page-jump {
+      position: fixed;
+      right: max(0.75rem, env(safe-area-inset-right));
+      bottom: max(0.75rem, env(safe-area-inset-bottom));
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid #a8b7af;
+      border-radius: 0.65rem;
+      background: #fffff8;
+      box-shadow: 0 2px 8px #20393022;
+    }
+
+    .page-jump button {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 34px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: #294c3e;
+      cursor: pointer;
+    }
+
+    .page-jump-icon {
+      display: grid;
+      grid-auto-rows: 5px;
+      align-items: center;
+    }
+
+    .page-jump-icon span {
+      box-sizing: border-box;
+      width: 8px;
+      height: 8px;
+      border-top: 2px solid currentColor;
+      border-left: 2px solid currentColor;
+      transform: translateY(2px) rotate(45deg);
+    }
+
+    .page-jump-icon.is-down {
+      transform: rotate(180deg);
+    }
+
+    .page-jump button + button {
+      border-block-start: 1px solid #d8e0d8;
+    }
+
+    .page-jump button:disabled {
+      color: #687870;
+      opacity: 0.55;
+      cursor: default;
+    }
+
+    .page-jump button:enabled:hover {
+      background: #edf3ed;
+    }
+
+    .page-jump button:focus-visible {
+      outline: 2px solid #416858;
+      outline-offset: -3px;
+    }
+
+    @media print {
+      .page-jump {
+        display: none;
+      }
+
+      html {
+        background: #fff;
+      }
+
+      body {
+        max-width: none;
+        padding: 0;
+      }
+
+      body > :is(header, nav, p, ul, ol, dl, blockquote, pre, hr, figure, h1, h2, h3, h4, h5, h6) {
+        max-width: none;
+      }
+
+      .math-statement,
+      .math-proof {
+        max-width: none;
+      }
+
+      .margin-toggle,
+      .margin-toggle + label {
+        display: none;
+      }
+
+      .sidenote,
+      .marginnote {
+        display: block;
+      }
+
+      body > figure,
+      .fullwidth > figure {
+        break-inside: avoid;
+      }
+    }
+  </style>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const controls = document.createElement("nav");
+      controls.className = "page-jump";
+      controls.setAttribute("aria-label", "페이지 이동");
+
+      const page = document.scrollingElement;
+      const chapters = [...document.querySelectorAll('a[id^="xref-"]')]
+        .filter(anchor => /^xref-[0-9]+[a-z]*$/.test(anchor.id))
+        .map(anchor => {
+          const parent = anchor.closest("p") ?? anchor;
+          const heading = parent.previousElementSibling;
+          return { anchor, start: heading?.matches("h3") ? heading : anchor };
+        });
+      const neighbors = document.getElementById("page-chapter-neighbors")?.dataset;
+      const buttons = new Map();
+
+      function chapterTarget(direction) {
+        if (!chapters.length) return null;
+        let first = 0;
+        let last = chapters.length;
+        while (first < last) {
+          const middle = Math.floor((first + last) / 2);
+          if (chapters[middle].start.getBoundingClientRect().top <= 8) first = middle + 1;
+          else last = middle;
+        }
+        const current = first - 1;
+        const index = direction === "previous" ? current - 1 : current + 1;
+        const chapter = chapters[index];
+        return chapter ? "#" + chapter.anchor.id : neighbors?.[direction] ?? null;
+      }
+
+      for (const [action, label, down, count] of [
+        ["top", "맨 위로", false, 2],
+        ["previous", "이전 장", false, 1],
+        ["next", "다음 장", true, 1],
+        ["bottom", "맨 아래로", true, 2],
+      ]) {
+        const button = document.createElement("button");
+        button.type = "button";
+        const icon = document.createElement("span");
+        icon.className = down ? "page-jump-icon is-down" : "page-jump-icon";
+        icon.setAttribute("aria-hidden", "true");
+        for (let i = 0; i < count; i++) icon.append(document.createElement("span"));
+        button.append(icon);
+        button.title = label;
+        button.setAttribute("aria-label", label);
+        button.addEventListener("click", () => {
+          if (action === "previous" || action === "next") {
+            const target = chapterTarget(action);
+            if (target) window.location.assign(target);
+          } else {
+            window.scrollTo({ top: action === "bottom" ? page.scrollHeight : 0, behavior: "instant" });
+          }
+        });
+        buttons.set(action, button);
+        controls.append(button);
+      }
+
+      function updateChapterButtons() {
+        for (const direction of ["previous", "next"]) {
+          buttons.get(direction).disabled = !chapterTarget(direction);
+        }
+      }
+
+      document.body.append(controls);
+      updateChapterButtons();
+      window.addEventListener("scroll", updateChapterButtons, { passive: true });
+      window.addEventListener("resize", updateChapterButtons);
+    });
+  </script>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">제5편 함수방정식으로 함수를 분류하다</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#제5편-함수방정식으로-함수를-분류하다"
+id="toc-제5편-함수방정식으로-함수를-분류하다">제5편 함수방정식으로
+함수를 분류하다</a>
+<ul>
+<li><a href="#제7부-함수와-연산의-보존-함수방정식으로-분류하기"
+id="toc-제7부-함수와-연산의-보존-함수방정식으로-분류하기">제7부 함수와
+연산의 보존 — 함수방정식으로 분류하기</a>
+<ul>
+<li><a
+href="#장-함수방정식과-준동형-functional-equations-and-homomorphisms"
+id="toc-장-함수방정식과-준동형-functional-equations-and-homomorphisms">52장
+함수방정식과 준동형 (Functional Equations and Homomorphisms)</a></li>
+<li><a href="#장-덧셈함수와-선형함수-additive-and-linear-functions"
+id="toc-장-덧셈함수와-선형함수-additive-and-linear-functions">53장
+덧셈함수와 선형함수 (Additive and Linear Functions)</a></li>
+<li><a href="#장-지수함수-exponential-function-덧셈을-곱셈으로"
+id="toc-장-지수함수-exponential-function-덧셈을-곱셈으로">54장 지수함수
+(Exponential Function) — 덧셈을 곱셈으로</a></li>
+<li><a href="#장-로그함수-logarithmic-function-곱셈을-덧셈으로"
+id="toc-장-로그함수-logarithmic-function-곱셈을-덧셈으로">55장 로그함수
+(Logarithmic Function) — 곱셈을 덧셈으로</a></li>
+<li><a href="#장-거듭제곱함수-power-functions-두-구조를-오가기"
+id="toc-장-거듭제곱함수-power-functions-두-구조를-오가기">56장
+거듭제곱함수 (Power Functions) — 두 구조를 오가기</a></li>
+<li><a href="#장-복소지수함수와-회전-complex-exponential-and-rotation"
+id="toc-장-복소지수함수와-회전-complex-exponential-and-rotation">57장
+복소지수함수와 회전 (Complex Exponential and Rotation)</a></li>
+<li><a href="#장-원함수와-주기성-circle-functions-and-periodicity"
+id="toc-장-원함수와-주기성-circle-functions-and-periodicity">58장
+원함수와 주기성 (Circle Functions and Periodicity)</a></li>
+</ul></li>
+</ul></li>
+</ul>
+</nav>
+<p><a href="../volumes/03.html">이전 편</a> · <a
+href="../index.html">전체 목차</a> · <a href="../term-index.html">용어
+색인</a> · <a href="../volumes/calculus.html">다음 편</a></p>
+<h1 id="제5편-함수방정식으로-함수를-분류하다">제5편 함수방정식으로
+함수를 분류하다</h1>
+<p><strong>핵심 질문:</strong> 함수의 공식을 모를 때, 입력을 합치는
+방식과 출력이 반응하는 방식만으로 함수의 모양을 어디까지 알아낼 수
+있을까?</p>
+<p><a href="#xref-52">52</a>–<a href="#xref-53">53장</a>에서는 덧셈을
+보존한다는 조건에서 출발한다. 정수와 유리수 배율부터 알아내고, 연속성을
+더해 실수 전체에서 함수의 모양을 결정한다. <a href="#xref-54">54</a>–<a
+href="#xref-56">56장</a>에서는 덧셈과 곱셈을 잇는 관계에서
+지수·로그·거듭제곱함수를 읽는다. <a href="#xref-57">57</a>–<a
+href="#xref-58">58장</a>에서는 회전을 이어 붙이는 규칙에서 사인과
+코사인의 덧셈정리를 얻는다.</p>
+<h2 id="제7부-함수와-연산의-보존-함수방정식으로-분류하기">제7부 함수와
+연산의 보존 — 함수방정식으로 분류하기</h2>
+<p><strong>핵심 질문:</strong> 함수의 공식을 주기 전에, 보존할 관계를
+먼저 요구할 수 있는가?</p>
+<p>하루 동안 10%씩 자라는 과정을 이어 붙이면 날짜 수는 더하고 성장
+배율은 곱한다. 날짜와 배율 사이에서 이 관계를 보존하는 함수가 필요해서
+지수함수가 나온다. 반대로 누적 배율에서 걸린 시간을 읽으려 하면 로그가
+필요해진다.</p>
+<p><a href="#xref-57">57장</a>에서 이미 복소지수함수가 <strong>실제
+회전</strong>을 표현한다는 사실을 확인합니다. 다만 매개변수가 호의
+길이와 어떻게 연결되는지는 <a
+href="calculus.html#xref-74-4">74.4절</a>에서 단위속도 곡선을 통해
+설명합니다.</p>
+<p>함수를 연산 보존의 관점에서 분류한다. 지수·로그·거듭제곱을 연결하고,
+미분 이전에 지수함수와 복소 회전을 구성한다.</p>
+<h3
+id="장-함수방정식과-준동형-functional-equations-and-homomorphisms">52장
+함수방정식과 준동형 (Functional Equations and Homomorphisms)</h3>
+<p><a id="xref-52"></a></p>
+<p><a id="52장-함수방정식과-준동형"></a></p>
+<p><strong>핵심 질문:</strong> 함수의 식을 먼저 주는 대신 보존할 연산
+관계를 먼저 요구할 수 있는가?</p>
+<p>지수함수를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mi>x</mi></msup><annotation encoding="application/x-tex">e^x</annotation></semantics></math>라는
+식으로 먼저 주는 대신, ’덧셈을 곱셈으로 바꾸는 함수’라는 요구에서 출발할
+수 있을까? 측정 단위를 바꿔도 형태가 유지되는 법칙, 시간을 나누어
+계산해도 같은 성장률처럼, 현상에서 먼저 알게 되는 것은 식보다 보존되는
+관계다. 이 장은 함수값 사이의 관계를 조건으로 삼아 함수를 찾는 방식을
+세우고, 연속성 같은 조건이 없으면 기괴한 해가 생긴다는 것을 본다.</p>
+<h4 id="함수값-사이의-관계를-조건으로-삼기-function-value">52.1 함수값
+사이의 관계를 조건으로 삼기 (function value)</h4>
+<p><a id="521-함수값-사이의-관계를-조건으로-삼기"></a></p>
+<h4
+id="준동형이-정의역의-연산을-공역의-연산으로-옮기는-방식-domain-homomorphism">52.2
+준동형이 정의역의 연산을 공역의 연산으로 옮기는 방식 (domain;
+homomorphism)</h4>
+<p><a id="522-준동형이-정의역의-연산을-공역의-연산으로-옮기는-방식"></a></p>
+<h4
+id="연속성-등-정규성-조건이-함수의-형태를-제한하는-이유-continuity-normality">52.3
+연속성 등 정규성 조건이 함수의 형태를 제한하는 이유 (continuity;
+normality)</h4>
+<p><a id="523-연속성-등-정규성-조건이-함수의-형태를-제한하는-이유"></a></p>
+<p><strong>식을 모른 채 시작한다.</strong> 매시간 같은 비율로 증가하고
+2시간 후 양이 두 배가 되는 배양 모형을 생각하자. 시작량 1에 대한 배율을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">F(t)</annotation></semantics></math>라
+하면 두 시간 구간을 이어 붙일 때
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo>+</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">F(s+t)=F(s)F(t)</annotation></semantics></math>이고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">F(0)=1</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">F(2)=2</annotation></semantics></math>다.
+양의 배율이라면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msqrt><mn>2</mn></msqrt></mrow><annotation encoding="application/x-tex">F(1)=\sqrt2</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mn>2</mn><mrow><mn>1</mn><mi>/</mi><mn>4</mn></mrow></msup></mrow><annotation encoding="application/x-tex">F(1/2)=2^{1/4}</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>2</mn><msqrt><mn>2</mn></msqrt></mrow><annotation encoding="application/x-tex">F(3)=2\sqrt2</annotation></semantics></math>를
+얻는다. 일단 유리수 시간에서 값이 결정되었다. 그런데 무리수 시간에는
+어떤 값을 주어야 할까? 연속성을 요구하면 유리수 근사에서 값이 결정된다.
+이처럼 정의역의 연산을 공역의 연산으로 옮기는 준동형이라는 관점은 함수의
+식을 기억하기보다 보존할 관계부터 정하게 한다. 정규성 조건을 빼면 <a
+href="#xref-53">53장</a>의 Hamel 반례처럼 다른 함수도 가능하다.</p>
+<p><strong>선행:</strong> <a href="01.html#xref-1">1</a>·<a
+href="01.html#xref-6">6장</a> 함수와 대수적 구조, <a
+href="03.html#xref-50">50장</a> 연속성</p>
+<p><strong>다시 만나는 곳:</strong> <a href="#xref-53">53</a>–<a
+href="#xref-58">58장</a>에서 함수를 구성한다. <a
+href="04.html#xref-75">75</a>–<a href="04.html#xref-78">78장</a>은 연산
+보존 대신 현상의 변화율을 출발점으로 삼는다.</p>
+<h3 id="장-덧셈함수와-선형함수-additive-and-linear-functions">53장
+덧셈함수와 선형함수 (Additive and Linear Functions)</h3>
+<p><a id="xref-53"></a></p>
+<p><a id="53장-덧셈함수와-선형함수"></a></p>
+<p><strong>핵심 질문:</strong> 덧셈을 보존한다는 조건은 언제 실수
+스칼라곱의 보존까지 보장하는가?</p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>+</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f(x+y)=f(x)+f(y)</annotation></semantics></math>만
+알면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>c</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">f(x)=cx</annotation></semantics></math>라고
+말해도 될까? 정수와 유리수 배율에서는 그렇지만, 실수 전체에서는 연속성
+같은 추가 조건이 없으면 그래프가 평면을 빽빽하게 채우는 해도 존재한다.
+이 장은 덧셈 보존에서 선형성까지 가는 과정에서 어떤 조건이 어디에
+쓰이는지 확인한다. 이 분류가 <a href="#xref-54">54</a>–<a
+href="#xref-56">56장</a>에서 지수, 로그, 거듭제곱 함수를 구성하는 틀이
+된다.</p>
+<h4
+id="덧셈-보존에서-정수유리수-배율의-보존-얻기-rational-numbers-integers">53.1
+덧셈 보존에서 정수·유리수 배율의 보존 얻기 (rational numbers;
+integers)</h4>
+<p><a id="531-덧셈-보존에서-정수유리수-배율의-보존-얻기"></a></p>
+<h4
+id="연속성을-더해-실수-선형성으로-확장하기-linearity-continuity-real-numbers">53.2
+연속성을 더해 실수 선형성으로 확장하기 (linearity; continuity; real
+numbers)</h4>
+<p><a id="532-연속성을-더해-실수-선형성으로-확장하기"></a></p>
+<h4
+id="선형함수와-affine-함수의-구분-조건을-빼면-생기는-문제-linear-function">53.3
+선형함수와 affine 함수의 구분; 조건을 빼면 생기는 문제 (linear
+function)</h4>
+<p><a id="xref-53-3"></a></p>
+<p><a id="533-선형함수와-affine-함수의-구분-조건을-빼면-생기는-문제"></a></p>
+<p><strong>직접 확인 — 덧셈만으로 충분한가?</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">f(1)=3</annotation></semantics></math>으로
+두자. 덧셈 보존으로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f(0)=0</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">f(-1)=-3</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">f(2)=6</annotation></semantics></math>을
+얻는다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">2f(1/2)=f(1)=3</annotation></semantics></math>이므로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>3</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">f(1/2)=3/2</annotation></semantics></math>이다.
+일반적으로 정수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>과
+양의 정수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>에
+대해
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mi>/</mi><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>3</mn><mi>m</mi></mrow><annotation encoding="application/x-tex">nf(m/n)=f(m)=3m</annotation></semantics></math>,
+즉
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mi>/</mi><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>3</mn><mi>m</mi><mi>/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">f(m/n)=3m/n</annotation></semantics></math>이다.
+여기까지는 연속성을 쓰지 않았다.</p>
+<p>그런데
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mn>2</mn></msqrt><annotation encoding="application/x-tex">\sqrt2</annotation></semantics></math>에서의
+값은 어떨까? 유리수 근삿값
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.4</mn><mo>,</mo><mn>1.41</mn><mo>,</mo><mn>1.414</mn><mo>,</mo><mi>…</mi></mrow><annotation encoding="application/x-tex">1.4,1.41,1.414,\ldots</annotation></semantics></math>에서의
+함수값은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4.2</mn><mo>,</mo><mn>4.23</mn><mo>,</mo><mn>4.242</mn><mo>,</mo><mi>…</mi></mrow><annotation encoding="application/x-tex">4.2,4.23,4.242,\ldots</annotation></semantics></math>지만,
+극한에서 함수값과 일치하는지는 아직 모른다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>가
+연속이라면 임의의 유리수열
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mi>n</mi></msub><mo>→</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">q_n\to x</annotation></semantics></math>에
+대해</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mi mathvariant="normal">lim</mi><mrow><mi>n</mi><mo>→</mo><mi>∞</mi></mrow></munder><mi>f</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>q</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>3</mn><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">f(x)=\lim_{n\to\infty}f(q_n)=3x.</annotation></semantics></math></p>
+<p>따라서 연속성이라는 조건은 유리수에서 실수로 결론을 확장하는 데
+쓰였다. 일반적인
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">f(1)=c</annotation></semantics></math>에서도
+같은 논리로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>c</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">f(x)=cx</annotation></semantics></math>를
+얻는다. 0에서의 연속성만으로도 충분하다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f(x+h)-f(x)=f(h)</annotation></semantics></math>이기
+때문이다.</p>
+<p><strong>조건을 빼면?</strong> <a href="05.html#xref-91">91장</a>에서
+만나는 Hamel 기저에
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><msqrt><mn>2</mn></msqrt></mrow><annotation encoding="application/x-tex">1,\sqrt2</annotation></semantics></math>를
+포함시키고 각 기저 벡터의 함수값을 지정한다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">f(1)=3</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><msqrt><mn>2</mn></msqrt><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f(\sqrt2)=0</annotation></semantics></math>,
+나머지 기저 벡터의 값도 0으로 놓고 유리수 선형결합으로 확장하면 덧셈
+보존 함수지만
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><msqrt><mn>2</mn></msqrt><mo stretchy="false" form="postfix">)</mo><mo>≠</mo><mn>3</mn><msqrt><mn>2</mn></msqrt></mrow><annotation encoding="application/x-tex">f(\sqrt2)\ne3\sqrt2</annotation></semantics></math>이다.
+유리수 근삿값에서의 극한과 실제 함수값이 다르므로 연속이 아니다. 반대로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">g(x)=3x+2</annotation></semantics></math>는
+직선 그래프를 갖지만
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">g(0)=2</annotation></semantics></math>이고
+덧셈을 보존하지 않으므로 선형사상이 아닌 affine 함수이다.</p>
+<p><strong>답:</strong> 덧셈 보존은 유리수 배율의 보존까지는 자동으로
+주지만 실수 배율의 보존까지 주지는 않는다. 익숙한 실수 선형함수를 얻기
+위해 연속성과 같은 추가 조건이 필요하다.</p>
+<p><strong>선행:</strong> <a href="02.html#xref-20">20장</a> 선형성, <a
+href="03.html#xref-50">50</a>·<a href="#xref-52">52장</a> 연속성과
+함수방정식</p>
+<p><strong>다시 만나는 곳:</strong> <a
+href="calculus.html#xref-59">59장</a>의 affine 근사와 <a
+href="#xref-56">56장</a>의 거듭제곱함수 분류에 사용한다.</p>
+<h3 id="장-지수함수-exponential-function-덧셈을-곱셈으로">54장 지수함수
+(Exponential Function) — 덧셈을 곱셈으로</h3>
+<p><a id="xref-54"></a></p>
+<p><a id="54장-지수함수--덧셈을-곱셈으로"></a></p>
+<p><strong>핵심 질문:</strong> 덧셈의 구조를 양의 실수의 곱셈으로 옮기는
+함수를 어떻게 구성하는가?</p>
+<p>이자가 시간에 비례해 붙고, 세포가 일정한 비율로 분열하면 ’시간의
+덧셈’이 ’양의 곱셈’으로 바뀐다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo>+</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f(s+t)=f(s)f(t)</annotation></semantics></math>를
+만족하는 함수가 필요하지만,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><msqrt><mn>2</mn></msqrt></msup><annotation encoding="application/x-tex">2^{\sqrt2}</annotation></semantics></math>
+같은 무리수 지수를 곱셈만으로는 정의할 수 없다. 이 장은 절대수렴하는
+급수로 지수함수를 직접 구성하고, Cauchy 곱으로 덧셈이 곱셈으로 바뀌는
+성질을 증명한다.</p>
+<p><strong>아는 것에서 출발하기.</strong> 연 이율 100%를 1년에
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>번
+나누어 복리로 붙이면 1원이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mn>1</mn><mi>/</mi><mi>n</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">(1+1/n)^n</annotation></semantics></math>원이
+된다. 계산하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n=1</annotation></semantics></math>에서
+2,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">n=2</annotation></semantics></math>에서
+2.25,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">n=12</annotation></semantics></math>에서
+2.613,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>365</mn></mrow><annotation encoding="application/x-tex">n=365</annotation></semantics></math>에서
+2.7146,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><msup><mn>10</mn><mn>6</mn></msup></mrow><annotation encoding="application/x-tex">n=10^6</annotation></semantics></math>에서
+2.71828로, 커지기는 하지만 어떤 값 아래에 머무는 듯하다. 이항정리로
+펼치면</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo minsize="180%" maxsize="180%" stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><msup><mo minsize="180%" maxsize="180%" stretchy="true" form="postfix">)</mo><mi>n</mi></msup><mo>=</mo><mn>1</mn><mo>+</mo><mn>1</mn><mo>+</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>!</mi></mrow></mfrac><mo minsize="180%" maxsize="180%" stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><mo minsize="180%" maxsize="180%" stretchy="true" form="postfix">)</mo><mo>+</mo><mfrac><mn>1</mn><mrow><mn>3</mn><mi>!</mi></mrow></mfrac><mo minsize="180%" maxsize="180%" stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><mo minsize="180%" maxsize="180%" stretchy="true" form="postfix">)</mo><mo minsize="180%" maxsize="180%" stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mfrac><mn>2</mn><mi>n</mi></mfrac><mo minsize="180%" maxsize="180%" stretchy="true" form="postfix">)</mo><mo>+</mo><mi>⋯</mi></mrow><annotation encoding="application/x-tex">\Bigl(1+\frac1n\Bigr)^n=1+1+\frac1{2!}\Bigl(1-\frac1n\Bigr)+\frac1{3!}\Bigl(1-\frac1n\Bigr)\Bigl(1-\frac2n\Bigr)+\cdots</annotation></semantics></math></p>
+<p>이고,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>이
+커지면 각 항이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>k</mi><mi>!</mi></mrow><annotation encoding="application/x-tex">1/k!</annotation></semantics></math>로
+다가간다. 이율을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>로
+바꾸면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><msup><mi>x</mi><mi>k</mi></msup><mi>/</mi><mi>k</mi><mi>!</mi></mrow><annotation encoding="application/x-tex">\sum x^k/k!</annotation></semantics></math>이
+나올 것 같다. 또
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>와
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>의
+이율로 차례로 불리는 것은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>+</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x+y</annotation></semantics></math>의
+이율로 한 번 불리는 것과 같아야 한다. 이 급수가 정말 수렴하고, 정말
+덧셈을 곱셈으로 바꾸는가?</p>
+<h4
+id="절대수렴하는-급수로-exp를-구성하기-absolute-convergence-series">54.1
+절대수렴하는 급수로 exp를 구성하기 (absolute convergence; series)</h4>
+<p><a id="541-절대수렴하는-급수로-exp를-구성하기"></a></p>
+<div class="math-statement">
+<p><strong>정의 (지수함수, Exponential function).</strong> 실수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>에
+대해 지수함수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">exp</mi><annotation encoding="application/x-tex">\exp</annotation></semantics></math>를
+다음 급수로 정의한다. 계산에서는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">exp</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">E(x)=\exp(x)</annotation></semantics></math>로도
+쓴다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">exp</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn><mo>+</mo><mi>x</mi><mo>+</mo><mfrac><msup><mi>x</mi><mn>2</mn></msup><mrow><mn>2</mn><mi>!</mi></mrow></mfrac><mo>+</mo><mfrac><msup><mi>x</mi><mn>3</mn></msup><mrow><mn>3</mn><mi>!</mi></mrow></mfrac><mo>+</mo><mi>⋯</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\exp(x)=1+x+\frac{x^2}{2!}+\frac{x^3}{3!}+\cdots.</annotation></semantics></math></p>
+</div>
+<p>고정된
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>에서
+이웃한 항의 절댓값의 비는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>x</mi><mo stretchy="false" form="prefix">|</mo><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">|x|/(k+1)</annotation></semantics></math>이므로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x\ne0</annotation></semantics></math>이면
+비율검사로 절대수렴한다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x=0</annotation></semantics></math>이면
+첫 항
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>만
+남는다.</p>
+<p><strong>입력에
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>을
+넣으면 어떤 수가 나오는가?</strong> 다음 분수들을 더한 값을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>e</mi><annotation encoding="application/x-tex">e</annotation></semantics></math>라
+부른다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>=</mo><mrow><mi mathvariant="normal">exp</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn><mo>+</mo><mn>1</mn><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>6</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>24</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>120</mn></mfrac><mo>+</mo><mi>⋯</mi><mo>=</mo><mn>2.71828</mn><mi>…</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">e=\exp(1)=1+1+\frac12+\frac16+\frac1{24}+\frac1{120}+\cdots
+  =2.71828\ldots.</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math>부터는
+다음 항이 직전 항의 절반보다 작다. 따라서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math>부터
+더한 값은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>보다
+작고,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>e</mi><annotation encoding="application/x-tex">e</annotation></semantics></math>는
+수직선에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>와
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3</mn><annotation encoding="application/x-tex">3</annotation></semantics></math>
+사이의 한 점이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mi>x</mi></msup><annotation encoding="application/x-tex">2^x</annotation></semantics></math>에서
+밑
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>가
+고정되어 있듯,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mi>x</mi></msup><annotation encoding="application/x-tex">e^x</annotation></semantics></math>로
+쓸 때에도 밑
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>e</mi><annotation encoding="application/x-tex">e</annotation></semantics></math>는
+고정된 실수이고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>가
+바뀌는 입력이다. 익숙한 거듭제곱 표기를 쓸 수 있는 이유는 다음 절의
+곱셈법칙에서 드러난다.</p>
+<h4 id="cauchy-곱에서-expxy-expxexpy-얻기">54.2 Cauchy 곱에서 exp(x+y) =
+exp(x)exp(y) 얻기</h4>
+<p>두 값을 곱하고 전체 차수가
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>인
+항을 모으면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mi>n</mi></msubsup><msup><mi>x</mi><mi>k</mi></msup><msup><mi>y</mi><mrow><mi>n</mi><mo>−</mo><mi>k</mi></mrow></msup><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mi>!</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mi>!</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>+</mo><mi>y</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>n</mi></msup><mi>/</mi><mi>n</mi><mi>!</mi></mrow><annotation encoding="application/x-tex">\sum_{k=0}^n x^ky^{n-k}/(k!(n-k)!)=(x+y)^n/n!</annotation></semantics></math>이다.
+따라서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mi>E</mi><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>E</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>+</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">E(x)E(y)=E(x+y)</annotation></semantics></math>이다.
+같은 수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>을
+여러 번 더하면 양의 정수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>에
+대해
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>E</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>m</mi></msup><mo>=</mo><msup><mi>e</mi><mi>m</mi></msup></mrow><annotation encoding="application/x-tex">E(m)=E(1)^m=e^m</annotation></semantics></math>이
+된다. 일반 실수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>에서도
+이 함수를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mi>x</mi></msup><annotation encoding="application/x-tex">e^x</annotation></semantics></math>로
+쓴다.</p>
+<h4 id="양수성단조성치역과-e-exp1의-선택-positivity">54.3
+양수성·단조성·치역과 e = exp(1)의 선택 (positivity)</h4>
+<p><a id="543-양수성단조성치역과-e--exp1의-선택"></a></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">E(0)=1</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mi>E</mi><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">E(x)E(-x)=1</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>E</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mi>/</mi><mn>2</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">E(x)=E(x/2)^2&gt;0</annotation></semantics></math>이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x&gt;0</annotation></semantics></math>이면
+급수에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">E(x)&gt;1</annotation></semantics></math>이므로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>E</mi><annotation encoding="application/x-tex">E</annotation></semantics></math>는
+엄격히 증가한다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mn>1</mn><mo>+</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">E(x)\ge1+x</annotation></semantics></math>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x\ge0</annotation></semantics></math>)로
+무한히 커지고, 음의 방향에서는 역수로 0에 접근한다. 연속성이 있으므로
+치역은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>∞</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,\infty)</annotation></semantics></math>다.</p>
+<h4
+id="연속인-양의-지수함수-족-expax와-정규화의-역할-exponential-function-normalization">54.4
+연속인 양의 지수함수 족 exp(ax)와 정규화의 역할 (exponential function;
+normalization)</h4>
+<p><a id="544-연속인-양의-지수함수-족-expax와-정규화의-역할"></a></p>
+<p>다른 연속 양의 곱셈형 함수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>E</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">F(t)=E(at)</annotation></semantics></math>이며
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">a=\log F(1)</annotation></semantics></math>이다(<a
+href="#xref-52">52</a>–<a href="#xref-53">53장</a>, <a
+href="#xref-55">55장</a>). 초기값과 한 단위의 성장 배율을 먼저 정하면
+함수가 결정된다.</p>
+<p><strong>선행:</strong> <a href="03.html#xref-49">49</a>–<a
+href="#xref-53">53장</a> 급수 곱, 연속성, 멱급수와 함수방정식</p>
+<p><strong>다시 만나는 곳:</strong> <a href="#xref-55">55</a>–<a
+href="#xref-56">56장</a>에서 로그·거듭제곱과 묶는다. <a
+href="#xref-57">57장</a>에서는 같은 급수에 허수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">it</annotation></semantics></math>를
+넣어
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">exp</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\exp(it)</annotation></semantics></math>가
+단위원 위의 회전을 나타냄을 확인한다. <a href="#xref-58">58장</a>에서는
+그 점의 가로와 세로 좌표를 코사인과 사인으로 읽는다. 미분을 배운 뒤에는
+지수함수에 한 가지 성질을 더 확인한다. 밑이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>e</mi><annotation encoding="application/x-tex">e</annotation></semantics></math>이면
+각 점에서의 순간 변화율이 그 점에서의 함수값과 같다. 그 이유는 <a
+href="calculus.html#604-exp%EC%9D%98-%EA%B8%89%EC%88%98%EB%A1%9C-%EC%9E%91%EC%9D%80-%EC%A6%9D%EB%B6%84%EC%9D%84-%EC%A0%9C%EC%96%B4%ED%95%98%EA%B3%A0-%EC%9E%90%EA%B8%B0%EB%B3%B5%EC%A0%9C%ED%95%98%EB%8A%94-%EB%AF%B8%EB%B6%84-%ED%99%95%EC%9D%B8%ED%95%98%EA%B8%B0">60.4절</a>에서
+이 장의 급수를 다시 펼쳐 확인한다. 일정한 상대변화율의 모델은 <a
+href="04.html#xref-76">76장</a>에서 다룬다.</p>
+<h3 id="장-로그함수-logarithmic-function-곱셈을-덧셈으로">55장 로그함수
+(Logarithmic Function) — 곱셈을 덧셈으로</h3>
+<p><a id="xref-55"></a></p>
+<p><a id="55장-로그함수--곱셈을-덧셈으로"></a></p>
+<p><strong>핵심 질문:</strong> 양의 실수의 곱셈을 실수의 덧셈으로 되돌릴
+수 있는가?</p>
+<p>소리의 세기, 지진의 규모, 산성도처럼 배율로 변하는 양은 그대로
+비교하면 숫자가 너무 크게 벌어진다. 곱을 합으로 바꾸면 비율의 차이를
+덧셈의 차이로 읽고, 곱셈으로 쌓인 확률을 더하기로 다룰 수 있다. 이 장은
+지수함수를 되돌리는 함수로 로그를 만들고, 덧셈의 세계와 양수 곱셈의
+세계가 같은 구조라는 것을 보인다.</p>
+<p><strong>왜 덧셈으로 옮기려 했는가 — 로그는 계산량을 줄이는
+도구였다.</strong> 천문·측량에서 많은 자리의 수와 삼각함수 값을 반복해
+곱하고 나누는 일은 큰 노동이었다. 네이피어의 1614년 로그표와 브리그스의
+상용로그표는 곱셈을 표 조회·덧셈·역조회로 바꾸었다. 오늘날의 표기로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>⋅</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">2\cdot3</annotation></semantics></math>을
+계산한다면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mn>10</mn></msub><mn>2</mn><mo>+</mo><msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mn>10</mn></msub><mn>3</mn><mo>≈</mo><mn>0.30103</mn><mo>+</mo><mn>0.47712</mn><mo>=</mo><mn>0.77815</mn></mrow><annotation encoding="application/x-tex">\log_{10}2+\log_{10}3\approx0.30103+0.47712=0.77815</annotation></semantics></math>를
+구하고, 이 로그값을 가진 수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>6</mn><annotation encoding="application/x-tex">6</annotation></semantics></math>을
+표에서 찾는다. 작은 계산에서는 돌아가는 길이지만 큰 수의 곱셈을 많이 할
+때는 이득이 크다. 네이피어의 원래 정규화는 오늘날의 상용로그와 같지
+않았고, 이 예는 현대의 표기로 효과를 보인 것이다. 지수와 등비수열의 생각
+자체는 오래전부터 있었지만, 로그표는 현대적 지수함수를 먼저 완성한 뒤 그
+역함수로 발명한 것이 아니다. 이 책의 exp → log 순서는 구성을 위한
+선택이며, 역사에서는 <strong>곱셈을 더 쉬운 연산으로 옮기려는 필요가
+함수의 체계적 정리보다 앞섰다.</strong> 네이피어 원전 번역과 브리그스
+표의 배경
+<input type="checkbox" id="sn-chapters-055-ref-1" class="margin-toggle"><label for="sn-chapters-055-ref-1" class="sidenote-number" aria-label="출처 1 열기">1</label><span
+class="sidenote"><sup>1</sup> <a
+href="https://locomat.loria.fr/napier/napier1619construction.pdf">네이피어
+원전 번역과 브리그스 표의 배경</a></span></p>
+<h4 id="계산자-곱셈을-자의-이동으로-바꾼다-slide-rule">계산자: 곱셈을
+자의 이동으로 바꾼다 (slide rule)</h4>
+<p><a id="계산자-곱셈을-자의-이동으로-바꾼다"></a></p>
+<p>로그표를 써도 두 로그를 찾아 더하고, 합에 해당하는 원래 수를 다시
+찾는 일이 남는다. <strong>그 더하기를 손으로 두 자를 밀어 붙이는
+동작으로 할 수 없을까?</strong> 계산자(slide rule)는 이 생각을 도구로
+만든 것이다. 보통 자 두 개를 나란히 놓고 위 자의 0을 아래 자의 2에
+맞추면, 위 자의 3은 아래 자의 5와 만난다. 자를 옮기면 길이가 더해지기
+때문이다. 곱셈을 하고 싶다면 눈금의 숫자 대신 그 숫자의 <strong>로그에
+비례하는 위치</strong>를 사용한다.</p>
+<p>길이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>인
+한 구간에 1부터 10까지 표시하고, 숫자
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>의
+위치를
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>L</mi><msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mn>10</mn></msub><mi>x</mi></mrow><annotation encoding="application/x-tex">\ell(x)=L\log_{10}x</annotation></semantics></math>
+로 정하자. 눈금에 적는 것은 로그값이 아니라 원래 수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>다.
+예를 들어
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mn>100</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">m</mi></mrow></mrow><annotation encoding="application/x-tex">L=100\,\mathrm{mm}</annotation></semantics></math>이면
+다음과 같다.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">눈금에 적힌 수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math></th>
+<th style="text-align: right;">왼쪽의 1에서부터 잰 위치
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\ell(x)</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">m</mi></mrow></mrow><annotation encoding="application/x-tex">0\,\mathrm{mm}</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">약
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>30.103</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">m</mi></mrow></mrow><annotation encoding="application/x-tex">30.103\,\mathrm{mm}</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">약
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>47.712</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">m</mi></mrow></mrow><annotation encoding="application/x-tex">47.712\,\mathrm{mm}</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">약
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>77.815</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">m</mi></mrow></mrow><annotation encoding="application/x-tex">77.815\,\mathrm{mm}</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">m</mi></mrow></mrow><annotation encoding="application/x-tex">100\,\mathrm{mm}</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p><strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">2\times3</annotation></semantics></math>을
+실제로 읽는 순서.</strong> 아래의 고정된 로그 눈금을 D, 위의 움직이는
+같은 눈금을 C라고 한다.</p>
+<ol type="1">
+<li>위 C 눈금의 <strong>1을 아래 D 눈금의 2</strong>에 맞춘다. 위 자
+전체를 약
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>30.103</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">m</mi></mrow></mrow><annotation encoding="application/x-tex">30.103\,\mathrm{mm}</annotation></semantics></math>
+옮긴 셈이다.</li>
+<li>위 C 눈금의 <strong>3</strong>을 찾는다. 위 자의 1에서 약
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>47.712</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">m</mi></mrow></mrow><annotation encoding="application/x-tex">47.712\,\mathrm{mm}</annotation></semantics></math>
+떨어진 자리다.</li>
+<li>바로 아래 D 눈금을 읽으면 <strong>6</strong>이다. 그 위치는 아래
+자의 1에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>30.103</mn><mo>+</mo><mn>47.712</mn><mo>≈</mo><mn>77.815</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">m</mi></mrow></mrow><annotation encoding="application/x-tex">30.103+47.712\approx77.815\,\mathrm{mm}</annotation></semantics></math>
+떨어져 있다.</li>
+</ol>
+<p>일어난 일은
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>L</mi><mo stretchy="false" form="prefix">(</mo><msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mn>10</mn></msub><mn>2</mn><mo>+</mo><msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mn>10</mn></msub><mn>3</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>L</mi><msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mn>10</mn></msub><mn>6</mn><mo>=</mo><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mn>6</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\ell(2)+\ell(3)
+=L(\log_{10}2+\log_{10}3)
+=L\log_{10}6
+=\ell(6)</annotation></semantics></math> 이다. <strong>사용자는 길이를
+더했지만, 눈금은 곱셈의 결과를 돌려준다.</strong> 로그가 곱셈을 덧셈으로
+옮기는 성질을 기계의 구조에 넣은 것이다. 로그값을 매번 계산하지 않아도
+되는 이유는 그 계산이 눈금 간격에 이미 들어 있기 때문이다. 나눗셈은
+반대로 한다. C의 3을 D의 6에 맞추면, C의 1 아래 D에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mi>/</mi><mn>3</mn><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">6/3=2</annotation></semantics></math>를
+읽는다.
+<input type="checkbox" id="sn-chapters-055-ref-2" class="margin-toggle"><label for="sn-chapters-055-ref-2" class="sidenote-number" aria-label="출처 2 열기">2</label><span
+class="sidenote"><sup>2</sup> <a
+href="https://www.sliderulemuseum.com/Manuals/M52_Pickett_HowToUseSR_3EasySteps_FormM-20.pdf">C·D
+눈금의 조작을 보여 주는 제작사 교재, 2–5쪽</a></span></p>
+<p><strong>왜 간격이 점점 좁아지는가?</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>→</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">1\to2</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>→</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">2\to4</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>→</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">4\to8</annotation></semantics></math>처럼
+같은 비율로 커질 때마다 이동 길이는 모두
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mn>10</mn></msub><mn>2</mn></mrow><annotation encoding="application/x-tex">L\log_{10}2</annotation></semantics></math>다.
+반면 1을 더할 때의 비율은 수가 커질수록 작아지므로 숫자 사이 간격도
+좁아진다. 로그 눈금은 같은 차이보다 <strong>같은 배율을 같은
+거리</strong>로 표시한다.</p>
+<p>실제 계산자는 유한한 길이의 눈금에서 근삿값을 읽고, 소수점 위치는
+사용자가 크기를 어림해 정한다. 같은 ‘2와 3을 맞추는’ 동작이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.2</mn><mo>×</mo><mn>3</mn><mo>=</mo><mn>0.6</mn></mrow><annotation encoding="application/x-tex">0.2\times3=0.6</annotation></semantics></math>에도
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20</mn><mo>×</mo><mn>30</mn><mo>=</mo><mn>600</mn></mrow><annotation encoding="application/x-tex">20\times30=600</annotation></semantics></math>에도
+쓰인다. 곱이 한 구간을 넘어가면 다른 끝의 지표를 사용하는 조작이
+필요하다. 위 예는 결과가 1–10 안에 있어 그 조작 없이 원리를 볼 수 있는
+경우다.</p>
+<p><strong>직접 해 보기.</strong> 위 표의 위치를 종이띠 두 장에 표시해
+1을 2에 맞추고, 3 아래에서 6이 만나는지 확인한다. 같은 설정에서 위 자의
+2 아래에는 어떤 수가 올까? 4의 위치
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mn>10</mn></msub><mn>4</mn><mo>≈</mo><mn>60.206</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">m</mi></mrow></mrow><annotation encoding="application/x-tex">L\log_{10}4\approx60.206\,\mathrm{mm}</annotation></semantics></math>도
+표시해 확인한다. 계산자가 일반적인 덧셈
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>+</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">2+3</annotation></semantics></math>을
+바로 주지 않는 이유도 설명해 본다.</p>
+<p>종이띠 대신 <a
+href="https://yunskim.github.io/notebook/notes/2026-05-02-log-function/">온라인
+계산자</a>에서 두 수를 바꿔 보자. 예를 들어
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>8</mn><annotation encoding="application/x-tex">8</annotation></semantics></math>과
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>12</mn><annotation encoding="application/x-tex">12</annotation></semantics></math>를
+놓고, 두 로그 길이의 합이 아래 눈금의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>96</mn><annotation encoding="application/x-tex">96</annotation></semantics></math>에
+해당하는지 확인한다.</p>
+<h4 id="exp의-역함수로-log-구성하기">55.1 exp의 역함수로 log
+구성하기</h4>
+<h4
+id="실수의-덧셈군과-양의-실수의-곱셈군-사이의-동형-isomorphism-real-numbers">55.2
+실수의 덧셈군과 양의 실수의 곱셈군 사이의 동형 (isomorphism; real
+numbers)</h4>
+<p><a id="552-실수의-덧셈군과-양의-실수의-곱셈군-사이의-동형"></a></p>
+<h4
+id="밑의-변화와-측정-단위-실수-로그의-정의역-domain-real-numbers">55.3
+밑의 변화와 측정 단위; 실수 로그의 정의역 (domain; real numbers)</h4>
+<p><a id="553-밑의-변화와-측정-단위-실수-로그의-정의역"></a></p>
+<h4
+id="반로그와-로그로그-그래프-곱셈-관계를-직선으로-읽기-loglog-semilog">55.4
+반로그와 로그–로그 그래프 — 곱셈 관계를 직선으로 읽기 (log–log;
+semilog)</h4>
+<p><a id="554-반로그와-로그로그-그래프--곱셈-관계를-직선으로-읽기"></a></p>
+<p><strong>핵심 질문:</strong> 곡선으로 나타나는 관계에서 일정한
+배율이나 거듭제곱의 차수를 쉽게 읽을 수 있을까?</p>
+<p><strong>반로그 그래프(semi-log plot).</strong> 어떤 양이 한 단계마다
+두 배가 된다고 하자. 처음 값이 8이면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>8</mn><mo>⋅</mo><msup><mn>2</mn><mi>t</mi></msup></mrow><annotation encoding="application/x-tex">y=8\cdot2^t</annotation></semantics></math>이다.</p>
+<table>
+<thead>
+<tr>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math></th>
+<th style="text-align: right;">0</th>
+<th style="text-align: right;">1</th>
+<th style="text-align: right;">2</th>
+<th style="text-align: right;">3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math></td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">64</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mn>2</mn></msub><mi>y</mi></mrow><annotation encoding="application/x-tex">\log_2 y</annotation></semantics></math></td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">6</td>
+</tr>
+</tbody>
+</table>
+<p>원래 값은 일정한 차이가 아니라 일정한 배율로 증가한다. 세로축만
+로그로 바꾸면</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mn>2</mn></msub><mi>y</mi><mo>=</mo><mn>3</mn><mo>+</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">\log_2 y=3+t</annotation></semantics></math></p>
+<p>가 되어 직선이 된다. 가로축에서 1만큼 이동할 때 세로축의 로그값도
+1만큼 증가한다. 원래 값에서는 두 배가 되었다는 뜻이다. 일반적으로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>A</mi><msup><mi>b</mi><mi>t</mi></msup></mrow><annotation encoding="application/x-tex">y=Ab^t</annotation></semantics></math>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>,</mo><mi>b</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">A,b&gt;0</annotation></semantics></math>)이면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mn>2</mn></msub><mi>y</mi><mo>=</mo><msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mn>2</mn></msub><mi>A</mi><mo>+</mo><mi>t</mi><msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mn>2</mn></msub><mi>b</mi></mrow><annotation encoding="application/x-tex">\log_2 y=\log_2 A+t\log_2 b</annotation></semantics></math>이다.
+기울기에서 매 단계의 배율
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>를
+읽을 수 있다.</p>
+<p><strong>로그–로그 그래프(log–log plot).</strong> 이번에는 입력 크기
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>에
+따른 계산량이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>3</mn><msup><mi>n</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">T(n)=3n^2</annotation></semantics></math>이라고
+하자.</p>
+<table>
+<thead>
+<tr>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math></th>
+<th style="text-align: right;">1</th>
+<th style="text-align: right;">2</th>
+<th style="text-align: right;">4</th>
+<th style="text-align: right;">8</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">T(n)</annotation></semantics></math></td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">48</td>
+<td style="text-align: right;">192</td>
+</tr>
+</tbody>
+</table>
+<p>입력이 두 배가 될 때마다 계산량은 네 배가 된다. 양쪽 축을 모두 로그로
+바꾸면</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mn>2</mn></msub><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mn>2</mn></msub><mn>3</mn><mo>+</mo><mn>2</mn><msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mn>2</mn></msub><mi>n</mi></mrow><annotation encoding="application/x-tex">\log_2 T(n)=\log_2 3+2\log_2 n</annotation></semantics></math></p>
+<p>가 되어 기울기가 2인 직선이 된다. 일반적으로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>A</mi><msup><mi>x</mi><mi>p</mi></msup></mrow><annotation encoding="application/x-tex">y=Ax^p</annotation></semantics></math>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>,</mo><mi>x</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">A,x&gt;0</annotation></semantics></math>)이면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mn>2</mn></msub><mi>y</mi><mo>=</mo><msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mn>2</mn></msub><mi>A</mi><mo>+</mo><mi>p</mi><msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mn>2</mn></msub><mi>x</mi></mrow><annotation encoding="application/x-tex">\log_2 y=\log_2 A+p\log_2 x</annotation></semantics></math>이다.
+양쪽에 같은 밑의 로그를 사용하면 기울기에서 거듭제곱의 차수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>를
+바로 읽을 수 있다.</p>
+<figure>
+<img src="../assets/log-linearization.svg"
+alt="보통 좌표에서 곡선인 지수함수와 거듭제곱함수를 로그 좌표에서 직선으로 읽는다" />
+<figcaption aria-hidden="true">보통 좌표에서 곡선인 지수함수와
+거듭제곱함수를 로그 좌표에서 직선으로 읽는다</figcaption>
+</figure>
+<p>그림의 왼쪽은 원래 값을 표시하고, 오른쪽은 해당 축의 로그값을
+표시한다. 실제 로그 눈금에서는 같은 위치에 원래 값인 1, 2, 4, 8 등을
+적기도 한다. 계산자에서 본 것과 같은 눈금이다.</p>
+<p><strong>이것만은 기억하자.</strong> 지수적 변화에서는 세로축만,
+거듭제곱 관계에서는 양쪽 축을 로그로 바꾸어 직선의 기울기를 읽는다.
+로그를 취하는 값은 양수여야 하며, 실제 자료에서 점들이 직선에 가깝다고
+해서 그 관계가 정확히 성립한다고 증명된 것은 아니다.</p>
+<p><strong>선행:</strong> <a href="#xref-54">54장</a> exp의
+단조성·전사성과 연산 보존</p>
+<p><strong>다시 만나는 곳:</strong> <a href="#xref-56">56장</a>의
+거듭제곱, <a href="04.html#xref-75">75장</a>의 상대변화율, <a
+href="05.html#xref-89">89장</a>의 복소 로그와 가지 선택으로
+연결한다.</p>
+<h3 id="장-거듭제곱함수-power-functions-두-구조를-오가기">56장
+거듭제곱함수 (Power Functions) — 두 구조를 오가기</h3>
+<p><a id="xref-56"></a></p>
+<p><a id="56장-거듭제곱함수--두-구조를-오가기"></a></p>
+<p><strong>핵심 질문:</strong> 곱셈을 보존하는 함수는 exp와 log를 이용해
+어떻게 하나의 족으로 묶이는가?</p>
+<p>넓이는 길이의 제곱, 부피는 세제곱으로 커지고, 동물의 대사량은 체중의
+약
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">3/4</annotation></semantics></math>제곱으로
+커진다는 관측이 있다. 이런 척도 법칙은 곱셈을 곱셈으로 보내는 함수이고,
+지수가 정수가 아닐 때도 의미가 있어야 한다. 이 장은 로그로 곱셈을
+덧셈으로 바꾸어 <a href="#xref-53">53장</a>의 분류를 그대로 쓰고, 그
+결과
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mi>α</mi></msup><mo>=</mo><mrow><mi mathvariant="normal">exp</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>α</mi><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">x^\alpha=\exp(\alpha\log x)</annotation></semantics></math>로
+거듭제곱 함수의 족이 정해진다는 것을 본다.</p>
+<h4 id="양의-실수에서-xα-expα-log-x로-정의하기-real-numbers">56.1 양의
+실수에서 x^α = exp(α log x)로 정의하기 (real numbers)</h4>
+<p><a id="561-양의-실수에서-xα--expα-log-x로-정의하기"></a></p>
+<h4
+id="연속인-양의-곱셈함수를-로그를-이용해-덧셈함수로-바꾸어-분류하기-multiplicative-function-additive-function">56.2
+연속인 양의 곱셈함수를 로그를 이용해 덧셈함수로 바꾸어 분류하기
+(multiplicative function; additive function)</h4>
+<p><a id="562-연속인-양의-곱셈함수를-로그를-이용해-덧셈함수로-바꾸어-분류하기"></a></p>
+<h4
+id="α-0과-α-0의-구분-음수복소수로-확장할-때-필요한-선택-complex-numbers">56.3
+α = 0과 α ≠ 0의 구분; 음수·복소수로 확장할 때 필요한 선택 (complex
+numbers)</h4>
+<p><a id="563-α--0과-α--0의-구분-음수복소수로-확장할-때-필요한-선택"></a></p>
+<p><strong>크기 배율의 법칙에서 식을 얻는다.</strong> 양수 입력을 두
+배로 하면 출력이 세 배가 되고, 독립적인 두 배율을 결합하면 출력 배율도
+곱해진다고 하자.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">F(xy)=F(x)F(y)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">F(2)=3</annotation></semantics></math>이고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>가
+양수값 연속함수라면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">F(4)=9</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">F(1/2)=1/3</annotation></semantics></math>이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>F</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>e</mi><mi>t</mi></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">g(t)=\log F(e^t)</annotation></semantics></math>로
+놓으면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo>+</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">g(s+t)=g(s)+g(t)</annotation></semantics></math>이다.
+<a href="#xref-53">53장</a>의 결과로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>c</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">g(t)=ct</annotation></semantics></math>,
+따라서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>e</mi><mrow><mi>c</mi><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>x</mi></mrow></msup><mo>=</mo><msup><mi>x</mi><mi>c</mi></msup></mrow><annotation encoding="application/x-tex">F(x)=e^{c\log x}=x^c</annotation></semantics></math>이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mn>3</mn><mi>/</mi><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mn>2</mn></mrow><annotation encoding="application/x-tex">c=\log3/\log2</annotation></semantics></math>다.
+로그는 곱셈 문제를 덧셈 문제로 바꾸기 때문에 사용했다. 양수 입력·출력과
+연속성 조건을 확인해야 이 분류를 적용할 수 있다.</p>
+<h4
+id="사진의-노출-곱으로-바뀌는-빛을-스톱으로-더한다-exposure-logarithm">56.4
+사진의 노출 — 곱으로 바뀌는 빛을 스톱으로 더한다 (exposure;
+logarithm)</h4>
+<p><a id="xref-56-4"></a></p>
+<p>같은 장면을 찍을 때, 조리개를 줄여도 센서에 닿는 빛의 양을 유지할 수
+있을까? 셔터를 연 시간을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>,
+조리개의 f값을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>이라
+하자. 같은 렌즈와 초점거리에서 f값이 두 배가 되면 조리개 지름은 절반,
+열린 면적은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">1/4</annotation></semantics></math>이
+된다. 이상화한 모형에서 센서에 도달하는 빛의 양
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>는
+시간에 비례하고 f값의 제곱에 반비례한다.
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><msub><mi>H</mi><mn>2</mn></msub><msub><mi>H</mi><mn>1</mn></msub></mfrac><mo>=</mo><mfrac><msub><mi>t</mi><mn>2</mn></msub><msub><mi>t</mi><mn>1</mn></msub></mfrac><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><msub><mi>N</mi><mn>2</mn></msub><msub><mi>N</mi><mn>1</mn></msub></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>−</mi><mn>2</mn></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{H_2}{H_1}
+=\frac{t_2}{t_1}\left(\frac{N_2}{N_1}\right)^{-2}.</annotation></semantics></math>
+예를 들어 f/4에서 f/8로 바꾸면 빛이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">1/4</annotation></semantics></math>로
+줄므로, 셔터를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>250</mn></mrow><annotation encoding="application/x-tex">1/250</annotation></semantics></math>초에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>62.5</mn></mrow><annotation encoding="application/x-tex">1/62.5</annotation></semantics></math>초로
+네 배 오래 열면 이 모형에서 같은 양의 빛을 얻는다.</p>
+<p><strong>배율 대신 스톱을 더한다.</strong> 사진에서 빛의 양을 두 배로
+바꾸는 것을 한 스톱(stop) 늘린다고 한다. 밑 2의 로그를 취하면 셔터
+시간과 조리개의 기여를 따로 계산해 더할 수 있다.
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mn>2</mn></msub><mfrac><msub><mi>H</mi><mn>2</mn></msub><msub><mi>H</mi><mn>1</mn></msub></mfrac><mo>=</mo><msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mn>2</mn></msub><mfrac><msub><mi>t</mi><mn>2</mn></msub><msub><mi>t</mi><mn>1</mn></msub></mfrac><mo>−</mo><mn>2</mn><msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mn>2</mn></msub><mfrac><msub><mi>N</mi><mn>2</mn></msub><msub><mi>N</mi><mn>1</mn></msub></mfrac><mo>=</mo><mn>2</mn><mo>−</mo><mn>2</mn><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\log_2\frac{H_2}{H_1}
+=\log_2\frac{t_2}{t_1}-2\log_2\frac{N_2}{N_1}
+=2-2=0.</annotation></semantics></math> 같은 빛의 양을 얻어도 셔터를
+오래 열면 움직임이 더 흐려질 수 있고, 조리개를 좁히면 초점이 맞아 보이는
+범위가 달라진다. ISO를 올리면 같은 빛에서 기록 영상의 밝기를 바꿀 수
+있다. 셔터와 조리개가 같으면 센서에 들어온 빛의 양은 그대로다.
+<input type="checkbox" id="sn-56-photographic-exposure" class="margin-toggle"><label for="sn-56-photographic-exposure" class="sidenote-number" aria-label="출처 1 열기">1</label><span
+class="sidenote"><sup>1</sup> <a
+href="https://yunskim.github.io/notebook/notes/2026-05-02-photographic-exposure/">이전
+노트 「사진 노출」</a> · <a
+href="https://www.nikonusa.com/learn-and-explore/c/tips-and-techniques/a-basic-look-at-the-basics-of-exposure">Nikon의
+노출 설명</a></span></p>
+<p><strong>선행:</strong> <a href="#xref-53">53</a>–<a
+href="#xref-55">55장</a> 덧셈함수, exp와 log의 동형</p>
+<p><strong>다시 만나는 곳:</strong> <a href="04.html#xref-76">76</a>–<a
+href="04.html#xref-80">80장</a>의 변화 모델과 적분, <a
+href="05.html#xref-89">89장</a>의 복소 거듭제곱으로 이어진다.</p>
+<h3 id="장-복소지수함수와-회전-complex-exponential-and-rotation">57장
+복소지수함수와 회전 (Complex Exponential and Rotation)</h3>
+<p><a id="xref-57"></a></p>
+<p><a id="57장-복소지수함수와-회전"></a></p>
+<p><strong>핵심 질문:</strong> 복소수의 지수함수가 어떻게 실제 평면의
+회전을 표현하는가?</p>
+<p>평면에서 물체를 연속해서 돌리면 회전각이 더해지고, 회전 자체는
+곱해진다. 그렇다면 <a href="#xref-54">54장</a>의 ’덧셈을 곱셈으로 바꾸는
+함수’를 복소수에서 쓰면 회전이 나올까? 이 장은 같은 급수를 허수 입력에
+적용해
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">exp</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\exp(it)</annotation></semantics></math>의
+절댓값이 1임을 보이고, 이것이 실제로 길이와 방향을 보존하는 2×2
+회전행렬과 같음을 확인한다. 삼각함수를 그림의 비율이 아니라 회전의
+성분으로 얻는 출발점이다.</p>
+<h4
+id="복소수-급수와-expit의-절댓값-1-absolute-value-complex-numbers-series">57.1
+복소수 급수와 exp(it)의 절댓값 1 (absolute value; complex numbers;
+series)</h4>
+<p><a id="571-복소수-급수와-expit의-절댓값-1"></a></p>
+<h4
+id="복소수-곱셈을-실수-회전행렬-r로-나타내고-rᵀr-i-det-r-1-확인하기-complex-numbers-real-numbers">57.2
+복소수 곱셈을 실수 회전행렬 R로 나타내고 RᵀR = I, det R = 1 확인하기
+(complex numbers; real numbers)</h4>
+<p><a id="xref-57-2"></a></p>
+<p><a id="572-복소수-곱셈을-실수-회전행렬-r로-나타내고-rᵀr--i-det-r--1-확인하기"></a></p>
+<h4
+id="매개변수의-덧셈과-회전의-합성-호길이와의-관계는-남겨-두기-arc-length-composition">57.3
+매개변수의 덧셈과 회전의 합성; 호길이와의 관계는 남겨 두기 (arc length;
+composition)</h4>
+<p><a id="573-매개변수의-덧셈과-회전의-합성-호길이와의-관계는-남겨-두기"></a></p>
+<p><strong>회전을 행렬 대신 곱셈으로 한다.</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,0)</annotation></semantics></math>을
+90도 돌리면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,1)</annotation></semantics></math>이
+되고 다시 돌리면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-1,0)</annotation></semantics></math>이
+된다. 복소수에서는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>↦</mo><mi>i</mi><mo>↦</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">1\mapsto i\mapsto-1</annotation></semantics></math>이라는
+곱셈 두 번으로 같은 계산을 한다. 일반 각도
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math>에서는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mi>θ</mi><mo>+</mo><mi>i</mi><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mi>θ</mi></mrow><annotation encoding="application/x-tex">\cos\theta+i\sin\theta</annotation></semantics></math>를
+곱한다. 지수 급수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><msup><mi>z</mi><mi>n</mi></msup><mi>/</mi><mi>n</mi><mi>!</mi></mrow><annotation encoding="application/x-tex">\sum z^n/n!</annotation></semantics></math>에
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mi>i</mi><mi>θ</mi></mrow><annotation encoding="application/x-tex">z=i\theta</annotation></semantics></math>를
+넣어 짝수항과 홀수항을 나누면 각각
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mi>θ</mi></mrow><annotation encoding="application/x-tex">\cos\theta</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mi>θ</mi></mrow><annotation encoding="application/x-tex">i\sin\theta</annotation></semantics></math>의
+급수가 된다. 따라서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mi>i</mi><mi>θ</mi></mrow></msup><mo>=</mo><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mi>θ</mi><mo>+</mo><mi>i</mi><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mi>θ</mi></mrow><annotation encoding="application/x-tex">e^{i\theta}=\cos\theta+i\sin\theta</annotation></semantics></math>이다.
+절대수렴으로 곱을 정당화하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mi>i</mi><mo stretchy="false" form="prefix">(</mo><mi>α</mi><mo>+</mo><mi>β</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup><mo>=</mo><msup><mi>e</mi><mrow><mi>i</mi><mi>α</mi></mrow></msup><msup><mi>e</mi><mrow><mi>i</mi><mi>β</mi></mrow></msup></mrow><annotation encoding="application/x-tex">e^{i(\alpha+\beta)}=e^{i\alpha}e^{i\beta}</annotation></semantics></math>이다.
+각을 더하는 것이 회전의 합성이라는 사실과 일치한다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>σ</mi><mo>+</mo><mi>i</mi><mi>ω</mi><mo stretchy="false" form="postfix">)</mo><mi>t</mi></mrow></msup><annotation encoding="application/x-tex">e^{(\sigma+i\omega)t}</annotation></semantics></math>에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mi>σ</mi><mi>t</mi></mrow></msup><annotation encoding="application/x-tex">e^{\sigma t}</annotation></semantics></math>는
+크기,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mi>i</mi><mi>ω</mi><mi>t</mi></mrow></msup><annotation encoding="application/x-tex">e^{i\omega t}</annotation></semantics></math>는
+회전을 정한다.</p>
+<p><strong>선행:</strong> <a href="01.html#xref-14">14장</a> 복소수, <a
+href="02.html#xref-22">22</a>·<a href="02.html#xref-32">32</a>·<a
+href="02.html#xref-37">37장</a> 행렬·행렬식·내적, <a
+href="03.html#xref-49">49</a>·<a href="#xref-54">54장</a> 급수와 exp</p>
+<p><strong>다시 만나는 곳:</strong> <a href="#xref-58">58장</a>에서
+삼각함수를 정의하고, <a href="calculus.html#xref-74-4">74.4절</a>에서
+단위속도·라디안의 의미를 확인한다. <a
+href="09.html#xref-150">150장</a>에서 군 작용으로 다시 본다. 오일러의
+《무한해석 입문》(1748)에서 복소평면의 기하학적 해석(1799–1831)까지
+이어진 흐름은 <a href="../notes/complex-history.html">복소수 역사 부록
+4절</a>에 있다.</p>
+<h3 id="장-원함수와-주기성-circle-functions-and-periodicity">58장
+원함수와 주기성 (Circle Functions and Periodicity)</h3>
+<p><a id="xref-58"></a></p>
+<p><a id="58장-삼각함수와-주기성"></a></p>
+<p><a id="58장-원함수와-주기성"></a></p>
+<p><strong>핵심 질문:</strong> 회전을 두 개의 실수 성분으로 읽으면 어떤
+함수 관계가 나타나는가?</p>
+<p>진동, 파동, 교류 전류를 기술할 때 주기적으로 바뀌는 값을 읽을 일이
+많다. 이 장에서는 <a href="#xref-57">57장</a>의 회전
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">exp</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\exp(it)</annotation></semantics></math>에
+따라 단위원 위를 움직이는 점에서 출발한다. 그 점의 가로 좌표를 코사인,
+세로 좌표를 사인으로 읽는다.</p>
+<p>사인과 코사인의 통상 명칭은 <strong>삼각함수(trigonometric
+functions)</strong>다. 이 이름은 직각삼각형에서 변의 비율을 읽는 장면을
+떠올리게 한다. 이 장에서는 원 위의 점이 한 바퀴를 도는 동안 두 좌표가
+어떻게 바뀌는지, 두 회전을 이어 붙이면 두 좌표가 어떤 관계를
+만족하는지부터 살피므로 <strong>원함수(circle functions)</strong>라는
+이름을 쓴다.</p>
+<h4
+id="복소지수함수의-실수허수-성분으로-cos와-sin-정의하기-exponential-function-real-numbers">58.1
+복소지수함수의 실수·허수 성분으로 cos와 sin 정의하기 (exponential
+function; real numbers)</h4>
+<p><a id="581-복소지수함수의-실수허수-성분으로-cos와-sin-정의하기"></a></p>
+<h4 id="덧셈정리와-대칭성을-회전의-합성에서-얻기-composition">58.2
+덧셈정리와 대칭성을 회전의 합성에서 얻기 (composition)</h4>
+<p><a id="582-덧셈정리와-대칭성을-회전의-합성에서-얻기"></a></p>
+<h4
+id="급수의-부호-추정과-중간값정리로-cos의-첫-양의-영점을-확보하고-π-정의하기-series-zero">58.3
+급수의 부호 추정과 중간값정리로 cos의 첫 양의 영점을 확보하고 π 정의하기
+(series; zero)</h4>
+<p><a id="583-급수의-부호-추정과-중간값정리로-cos의-첫-양의-영점을-확보하고-π-정의하기"></a></p>
+<h4
+id="회전의-합성으로-주기성-얻기-기하학적-각도와의-대응은-74.4절에서-확인하기-periodicity-composition">58.4
+회전의 합성으로 주기성 얻기; 기하학적 각도와의 대응은 74.4절에서
+확인하기 (periodicity; composition)</h4>
+<p><a id="584-회전의-합성으로-주기성-얻기-기하학적-각도와의-대응은-744절에서-확인하기"></a></p>
+<p><strong>두 회전을 연결해 덧셈정리를 얻는다.</strong> 30도 회전 뒤
+60도 회전하면 90도 회전이다. 복소수로는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msqrt><mn>3</mn></msqrt><mi>/</mi><mn>2</mn><mo>+</mo><mi>i</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo>+</mo><mi>i</mi><msqrt><mn>3</mn></msqrt><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>i</mi></mrow><annotation encoding="application/x-tex">(\sqrt3/2+i/2)(1/2+i\sqrt3/2)=i</annotation></semantics></math>다.
+일반적인 두 각의 곱에서 실수부와 허수부를 읽으면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mi>a</mi><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mi>b</mi><mo>−</mo><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mi>a</mi><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">\cos(a+b)=\cos a\cos b-\sin a\sin b</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mi>a</mi><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mi>b</mi><mo>+</mo><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mi>a</mi><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">\sin(a+b)=\sin a\cos b+\cos a\sin b</annotation></semantics></math>가
+된다. 회전의 길이는 항상 1이므로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mn>2</mn></msup><mi>a</mi><mo>+</mo><msup><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mn>2</mn></msup><mi>a</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\cos^2a+\sin^2a=1</annotation></semantics></math>이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>π</mi></mrow><annotation encoding="application/x-tex">2\pi</annotation></semantics></math>
+회전은 항등원이라 주기가 생긴다. 단,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mi>θ</mi><mo>,</mo><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mi>θ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(\cos\theta,\sin\theta)</annotation></semantics></math>만
+보면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math>와
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi><mo>+</mo><mn>2</mn><mi>π</mi></mrow><annotation encoding="application/x-tex">\theta+2\pi</annotation></semantics></math>를
+구별할 수 없다. 회전의 좌표와 각도 자체를 구별하는 이유다. <a
+href="05.html#xref-108">108장</a>에서는 회전 성분을 더해 주기함수를
+표현한다.</p>
+<p><strong>제5편의 질문으로 돌아가자.</strong> 두 회전을 이어 붙이는
+것은 회전 매개변수를 더하는 것과 같다. 회전을 복소수의 곱으로 쓰면, 합한
+매개변수에서의 가로·세로 좌표를 앞선 두 회전의 좌표만으로 계산할 수
+있다. 그 계산식이 사인과 코사인의 덧셈정리다. 함수가 어떤 연산을
+보존하는지 알면, 여러 입력에서 얻은 함수값이 서로 어떻게 연결되는지
+알아낼 수 있다.</p>
+<p><strong>선행:</strong> <a href="03.html#xref-50">50장</a> 연속성, <a
+href="#xref-57">57장</a> 복소지수함수와 회전</p>
+<p><strong>다시 만나는 곳:</strong> <a
+href="calculus.html#xref-74-4">74.4절</a>에서 매개변수와 호길이를
+연결하며, <a href="05.html#xref-107">107</a>–<a
+href="05.html#xref-109">109장</a>에서 주파수에 따른 함수 표현에
+사용한다.</p>
+<p><a href="../volumes/03.html">이전 편</a> · <a
+href="../index.html">전체 목차</a> · <a href="../term-index.html">용어
+색인</a> · <a href="../volumes/calculus.html">다음 편</a></p>
+<div id="feedback-05" class="volume-feedback">
+<p><a
+href="mailto:addition.and.multiplication@gmail.com?subject=%E3%80%8A%EB%8D%94%ED%95%98%EA%B8%B0%EC%99%80%20%EA%B3%B1%ED%95%98%EA%B8%B0%E3%80%8B%20%EC%A0%9C5%ED%8E%B8%EC%97%90%20%EB%8C%80%ED%95%9C%20%EC%9D%98%EA%B2%AC">이
+편에 의견 보내기</a></p>
+</div>
+<div id="page-chapter-neighbors" hidden data-previous="03.html#xref-51" data-next="calculus.html#xref-59"></div>
+</body>
+</html>
