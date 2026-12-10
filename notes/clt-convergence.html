@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ko" xml:lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>합성곱과 특성함수의 곱만으로 수렴을 보였다고 할 수 있나? — 부록</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" data-external="1" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400..700&amp;family=Noto+Serif+KR:wght@400..700&amp;display=swap">
+  <style>
+    /* Adapt the Tufte CSS layout to Pandoc's flat book markup. */
+    html {
+      --book-serif: "Noto Serif KR", "Noto Serif CJK KR", serif;
+      --book-sans: "Noto Sans KR", "Noto Sans CJK KR", sans-serif;
+      --book-mono: Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      --reading-width: 42rem;
+      color: #111;
+      background: #fffff8;
+      color-scheme: light;
+      font-family: var(--book-serif);
+    }
+
+    body {
+      box-sizing: border-box;
+      max-width: 88rem;
+      padding: 3rem clamp(1.25rem, 10vw, 9rem) 5rem;
+      font-size: 1.0625rem;
+      line-height: 1.75;
+      word-break: keep-all;
+    }
+
+    body > :is(header, nav, p, ul, ol, dl, blockquote, pre, div.sourceCode, hr, h1, h2, h3, h4, h5, h6) {
+      max-width: var(--reading-width);
+    }
+
+    body > :is(ul, ol) {
+      box-sizing: border-box;
+    }
+
+    .math-statement,
+    .math-proof {
+      box-sizing: border-box;
+      max-width: var(--reading-width);
+      margin-block: 1.25rem;
+      padding: 0.65rem clamp(0.75rem, 2.5vw, 1.25rem);
+    }
+
+    .math-statement {
+      border-inline-start: 0.25rem solid #416858;
+      background: #edf3ed;
+    }
+
+    .math-proof {
+      border-inline-start: 0.125rem solid #a8b7af;
+    }
+
+    :is(.math-statement, .math-proof) > :first-child {
+      margin-top: 0;
+    }
+
+    :is(.math-statement, .math-proof) > :last-child {
+      margin-bottom: 0;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--book-serif);
+    }
+
+    table, figcaption {
+      font-family: var(--book-sans);
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      line-height: 1.35;
+    }
+
+    h1 {
+      font-weight: 400;
+      margin-top: 4rem;
+      margin-bottom: 1.5rem;
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      font-style: italic;
+      font-weight: 400;
+      margin-top: 2.1rem;
+      margin-bottom: 1.4rem;
+    }
+
+    h3 {
+      font-size: 1.7rem;
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1;
+      margin-top: 2rem;
+      margin-bottom: 1.4rem;
+    }
+
+    h1[id="노트"] {
+      font-size: 1.9rem;
+    }
+
+    h2.note-group-heading {
+      font-size: 1.25rem;
+      font-style: normal;
+      font-weight: 600;
+      margin-top: 1.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    #title-block-header {
+      margin-bottom: 3.5rem;
+      text-align: left;
+    }
+
+    #title-block-header h1 {
+      margin: 0;
+      font-size: clamp(2.3rem, 5vw, 3.7rem);
+      font-weight: 400;
+      letter-spacing: -0.035em;
+    }
+
+    a:any-link {
+      color: inherit;
+      font-style: italic;
+      text-decoration-line: underline;
+      text-decoration-skip-ink: auto;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.18em;
+    }
+
+    a:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 0.15em;
+    }
+
+    body > hr {
+      width: min(100%, var(--reading-width));
+      margin: 1em 0;
+      border: 0;
+      border-top: 1px solid #ccc;
+    }
+
+    body > table {
+      max-width: 100%;
+      font-size: 0.9em;
+      line-height: 1.5;
+    }
+
+    body > figure {
+      max-width: var(--reading-width);
+      margin: 1.6rem 0;
+    }
+
+    figcaption {
+      margin-top: 0.6rem;
+      color: #555;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+
+    pre,
+    pre > code {
+      font-family: var(--book-mono);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      font-variant-ligatures: none;
+      tab-size: 4;
+    }
+
+    pre > code.sourceCode > span {
+      line-height: inherit;
+    }
+
+    @media screen {
+      div.sourceCode {
+        overflow: visible;
+      }
+
+      pre {
+        box-sizing: border-box;
+        max-width: 100%;
+        padding-inline: 0.75rem;
+        overflow-x: auto;
+        white-space: pre;
+        word-break: normal;
+        overflow-wrap: normal;
+      }
+
+      pre > code,
+      pre > code.sourceCode {
+        white-space: pre;
+        word-break: normal;
+        overflow-wrap: normal;
+      }
+    }
+
+    .fullwidth > figure {
+      max-width: 62rem;
+      margin: 1.6rem 0;
+    }
+
+    .fullwidth img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .margin-toggle {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+    }
+
+    .margin-toggle + label {
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 0.15em;
+    }
+
+    .margin-toggle:focus-visible + label {
+      outline: 2px solid currentColor;
+      outline-offset: 0.15em;
+    }
+
+    .sidenote-number,
+    .sidenote > sup {
+      font-size: 0.75em;
+      vertical-align: super;
+      line-height: 0;
+    }
+
+    .sidenote,
+    .marginnote {
+      display: none;
+      color: #555;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+
+    .heading-with-sidenote > .sidenote {
+      font-weight: normal;
+      font-style: normal;
+    }
+
+    .margin-toggle:checked + label + :is(.sidenote, .marginnote) {
+      display: block;
+      margin: 0.5rem 0;
+    }
+
+    /* Leave room for the reading column, note gap, and outer gutter. */
+    @media screen and (min-width: 60rem) {
+      :is(p, li, .heading-with-sidenote) > :is(.sidenote, .marginnote),
+      :is(p, li, .heading-with-sidenote) > .margin-toggle:checked + label + :is(.sidenote, .marginnote) {
+        --note-width: min(14rem, calc(90vw - var(--reading-width) - 3rem));
+        display: block;
+        float: right;
+        clear: right;
+        width: var(--note-width);
+        margin: 0 calc(-1.75rem - var(--note-width)) 0.5rem 0;
+        overflow-wrap: anywhere;
+      }
+
+      .margin-toggle,
+      .margin-toggle + label:not(.sidenote-number) {
+        display: none;
+      }
+
+      .margin-toggle + .sidenote-number {
+        cursor: auto;
+        text-decoration: none;
+      }
+    }
+
+    math[display="block"] {
+      margin-block: 0.55rem;
+    }
+
+    p:has(> math[display="block"]) {
+      overflow-x: auto;
+    }
+
+    @media screen and (min-width: 68rem) {
+      body > figure:has(> figcaption) {
+        display: grid;
+        grid-template-columns: minmax(0, var(--reading-width)) minmax(8rem, 14rem);
+        gap: 1.75rem;
+        max-width: 57.75rem;
+        align-items: start;
+      }
+
+      body > figure > figcaption {
+        margin-top: 0.2rem;
+      }
+    }
+
+    @media screen and (max-width: 48rem) {
+      body {
+        padding: 1.6rem 1.25rem 3rem;
+        font-size: 1rem;
+      }
+    }
+
+    .page-jump {
+      position: fixed;
+      right: max(0.75rem, env(safe-area-inset-right));
+      bottom: max(0.75rem, env(safe-area-inset-bottom));
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid #a8b7af;
+      border-radius: 0.65rem;
+      background: #fffff8;
+      box-shadow: 0 2px 8px #20393022;
+    }
+
+    .page-jump button {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 34px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: #294c3e;
+      cursor: pointer;
+    }
+
+    .page-jump-icon {
+      display: grid;
+      grid-auto-rows: 5px;
+      align-items: center;
+    }
+
+    .page-jump-icon span {
+      box-sizing: border-box;
+      width: 8px;
+      height: 8px;
+      border-top: 2px solid currentColor;
+      border-left: 2px solid currentColor;
+      transform: translateY(2px) rotate(45deg);
+    }
+
+    .page-jump-icon.is-down {
+      transform: rotate(180deg);
+    }
+
+    .page-jump button + button {
+      border-block-start: 1px solid #d8e0d8;
+    }
+
+    .page-jump button:disabled {
+      color: #687870;
+      opacity: 0.55;
+      cursor: default;
+    }
+
+    .page-jump button:enabled:hover {
+      background: #edf3ed;
+    }
+
+    .page-jump button:focus-visible {
+      outline: 2px solid #416858;
+      outline-offset: -3px;
+    }
+
+    @media print {
+      .page-jump {
+        display: none;
+      }
+
+      html {
+        background: #fff;
+      }
+
+      body {
+        max-width: none;
+        padding: 0;
+      }
+
+      body > :is(header, nav, p, ul, ol, dl, blockquote, pre, hr, figure, h1, h2, h3, h4, h5, h6) {
+        max-width: none;
+      }
+
+      .math-statement,
+      .math-proof {
+        max-width: none;
+      }
+
+      .margin-toggle,
+      .margin-toggle + label {
+        display: none;
+      }
+
+      .sidenote,
+      .marginnote {
+        display: block;
+      }
+
+      body > figure,
+      .fullwidth > figure {
+        break-inside: avoid;
+      }
+    }
+  </style>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const controls = document.createElement("nav");
+      controls.className = "page-jump";
+      controls.setAttribute("aria-label", "페이지 이동");
+
+      const page = document.scrollingElement;
+      const chapters = [...document.querySelectorAll('a[id^="xref-"]')]
+        .filter(anchor => /^xref-[0-9]+[a-z]*$/.test(anchor.id))
+        .map(anchor => {
+          const parent = anchor.closest("p") ?? anchor;
+          const heading = parent.previousElementSibling;
+          return { anchor, start: heading?.matches("h3") ? heading : anchor };
+        });
+      const neighbors = document.getElementById("page-chapter-neighbors")?.dataset;
+      const buttons = new Map();
+
+      function chapterTarget(direction) {
+        if (!chapters.length) return null;
+        let first = 0;
+        let last = chapters.length;
+        while (first < last) {
+          const middle = Math.floor((first + last) / 2);
+          if (chapters[middle].start.getBoundingClientRect().top <= 8) first = middle + 1;
+          else last = middle;
+        }
+        const current = first - 1;
+        const index = direction === "previous" ? current - 1 : current + 1;
+        const chapter = chapters[index];
+        return chapter ? "#" + chapter.anchor.id : neighbors?.[direction] ?? null;
+      }
+
+      for (const [action, label, down, count] of [
+        ["top", "맨 위로", false, 2],
+        ["previous", "이전 장", false, 1],
+        ["next", "다음 장", true, 1],
+        ["bottom", "맨 아래로", true, 2],
+      ]) {
+        const button = document.createElement("button");
+        button.type = "button";
+        const icon = document.createElement("span");
+        icon.className = down ? "page-jump-icon is-down" : "page-jump-icon";
+        icon.setAttribute("aria-hidden", "true");
+        for (let i = 0; i < count; i++) icon.append(document.createElement("span"));
+        button.append(icon);
+        button.title = label;
+        button.setAttribute("aria-label", label);
+        button.addEventListener("click", () => {
+          if (action === "previous" || action === "next") {
+            const target = chapterTarget(action);
+            if (target) window.location.assign(target);
+          } else {
+            window.scrollTo({ top: action === "bottom" ? page.scrollHeight : 0, behavior: "instant" });
+          }
+        });
+        buttons.set(action, button);
+        controls.append(button);
+      }
+
+      function updateChapterButtons() {
+        for (const direction of ["previous", "next"]) {
+          buttons.get(direction).disabled = !chapterTarget(direction);
+        }
+      }
+
+      document.body.append(controls);
+      updateChapterButtons();
+      window.addEventListener("scroll", updateChapterButtons, { passive: true });
+      window.addEventListener("resize", updateChapterButtons);
+    });
+  </script>
+<meta name="description" content="《더하기와 곱하기》 — 합성곱과 특성함수의 곱만으로 수렴을 보였다고 할 수 있나? — 부록. 주요 내용: 말로 먼저: 변환은 합을 쉽게 만들고, 정리는 원래 질문으로 돌려보낸다, 먼저 구분할 수렴의 대상, 합성곱과 곱셈: 이 단계는 정확한 항등식이다.">
+<link rel="canonical" href="https://yunskim.github.io/notes/clt-convergence.html">
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">합성곱과 특성함수의 곱만으로 수렴을 보였다고 할 수
+있나? — 부록</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a
+href="#말로-먼저-변환은-합을-쉽게-만들고-정리는-원래-질문으로-돌려보낸다"
+id="toc-말로-먼저-변환은-합을-쉽게-만들고-정리는-원래-질문으로-돌려보낸다">1.
+말로 먼저: 변환은 합을 쉽게 만들고, 정리는 원래 질문으로
+돌려보낸다</a></li>
+<li><a href="#먼저-구분할-수렴의-대상"
+id="toc-먼저-구분할-수렴의-대상">2. 먼저 구분할 수렴의 대상</a></li>
+<li><a href="#합성곱과-곱셈-이-단계는-정확한-항등식이다"
+id="toc-합성곱과-곱셈-이-단계는-정확한-항등식이다">3. 합성곱과 곱셈: 이
+단계는 정확한 항등식이다</a></li>
+<li><a href="#특성함수의-곱으로-중심극한정리를-유도하기"
+id="toc-특성함수의-곱으로-중심극한정리를-유도하기">4. 특성함수의 곱으로
+중심극한정리를 유도하기</a>
+<ul>
+<li><a href="#근처의-이차항만-남는-이유"
+id="toc-근처의-이차항만-남는-이유">4.1 0 근처의 이차항만 남는
+이유</a></li>
+<li><a href="#곱의-극한-작은-항을-n번-곱하기"
+id="toc-곱의-극한-작은-항을-n번-곱하기">4.2 곱의 극한: 작은 항을 n번
+곱하기</a></li>
+<li><a href="#함수의-극한에서-분포의-극한으로"
+id="toc-함수의-극한에서-분포의-극한으로">4.3 함수의 극한에서 분포의
+극한으로</a></li>
+</ul></li>
+<li><a href="#연속성-정리는-왜-믿을-수-있나-이번-증명에-필요한-연결"
+id="toc-연속성-정리는-왜-믿을-수-있나-이번-증명에-필요한-연결">5. 연속성
+정리는 왜 믿을 수 있나? — 이번 증명에 필요한 연결</a></li>
+<li><a
+href="#다른-방법-①-동전에서는-함수가-보이고-직접-확률도-셀-수-있다"
+id="toc-다른-방법-①-동전에서는-함수가-보이고-직접-확률도-셀-수-있다">6.
+다른 방법 ①: 동전에서는 함수가 보이고, 직접 확률도 셀 수 있다</a></li>
+<li><a
+href="#다른-방법-②-매끄러운-함수에-대해-한-항씩-정규변수로-교체하기"
+id="toc-다른-방법-②-매끄러운-함수에-대해-한-항씩-정규변수로-교체하기">7.
+다른 방법 ②: 매끄러운 함수에 대해 한 항씩 정규변수로 교체하기</a></li>
+<li><a href="#곱-공식은-있는데-정규수렴은-없는-반례"
+id="toc-곱-공식은-있는데-정규수렴은-없는-반례">8. 곱 공식은 있는데
+정규수렴은 없는 반례</a></li>
+<li><a href="#선형대수로-카이제곱까지-연결하기-투영한-정규벡터의-길이"
+id="toc-선형대수로-카이제곱까지-연결하기-투영한-정규벡터의-길이">9.
+선형대수로 카이제곱까지 연결하기: 투영한 정규벡터의 길이</a></li>
+<li><a href="#수렴을-보여도-5면-충분은-아직-나오지-않는다"
+id="toc-수렴을-보여도-5면-충분은-아직-나오지-않는다">10. 수렴을 보여도
+“5면 충분”은 아직 나오지 않는다</a></li>
+</ul>
+</nav>
+<p><a href="../index.html">전체 목차</a> · <a
+href="../index.html#노트">노트 목록</a></p>
+<span id="합성곱과-특성함수의-곱만으로-수렴을-보였다고-할-수-있나-부록"></span>
+<p><strong>아직 아니다.</strong> 독립합을 함수의 곱으로 바꾸는 것은
+계산을 바꾸는 항등식이다. 수렴을 말하려면 무엇이 어떤 의미로 수렴하는지
+정하고, 곱의 극한을 구하고, 그 함수의 극한이 확률분포의 수렴을 뜻하는
+근거까지 연결해야 한다. 123–124장과 <a
+href="expected-counts.html">기대도수 5 분석</a> 사이에 필요한 논증을
+보충한다.</p>
+<h2
+id="말로-먼저-변환은-합을-쉽게-만들고-정리는-원래-질문으로-돌려보낸다">1.
+말로 먼저: 변환은 합을 쉽게 만들고, 정리는 원래 질문으로 돌려보낸다</h2>
+<p>독립한 변동을 더하면 가능한 결과가 섞인다. 분포에서는 합성곱으로
+표현된다. 특성함수로 옮기면 이 합성곱이 보통의 곱이 되어 계산하기 쉽다.
+그런데 곱셈 공식이 있다고 해서 더한 결과가 정규분포에 가까워진다는
+결론은 아직 나오지 않는다.</p>
+<p>선형대수에 비유하면, 계산하기 좋은 좌표로 바꿔 행렬곱을 단순화한
+단계와, 그 계산이 원래 벡터의 극한을 보장하는지 확인하는 단계가 다르다.
+특성함수는 일반 확률분포를 주파수별로 읽는 표현이며, Lévy 연속성 정리가
+그 표현의 수렴을 분포수렴과 연결한다. 확률분포 전체를 유한차원 벡터의
+기저변환과 완전히 같은 대상으로 취급하지는 않는다.</p>
+<h2 id="먼저-구분할-수렴의-대상">2. 먼저 구분할 수렴의 대상</h2>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>W</mi><mi>j</mi></msub><annotation encoding="application/x-tex">W_j</annotation></semantics></math>가
+평균 0, 분산 1인 독립·동일분포라고 하고
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>W</mi><mo accent="true">‾</mo></mover><mi>n</mi></msub><mo>=</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>W</mi><mi>j</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>S</mi><mi>n</mi></msub><mo>=</mo><mfrac><mn>1</mn><msqrt><mi>n</mi></msqrt></mfrac><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>W</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">\bar W_n=\frac1n\sum_{j=1}^nW_j,\qquad
+S_n=\frac1{\sqrt n}\sum_{j=1}^nW_j</annotation></semantics></math> 라
+쓰자.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>대상</th>
+<th>주장</th>
+<th>여기서 자동으로 나오지 않는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>평균
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mover><mi>W</mi><mo accent="true">‾</mo></mover><mi>n</mi></msub><annotation encoding="application/x-tex">\bar W_n</annotation></semantics></math></td>
+<td>확률수렴
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>W</mi><mo accent="true">‾</mo></mover><mi>n</mi></msub><mo>→</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\bar W_n\to0</annotation></semantics></math></td>
+<td>표준화한 흔들림도 0으로 수렴한다는 말</td>
+</tr>
+<tr>
+<td>표준화한 합
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mi>n</mi></msub><annotation encoding="application/x-tex">S_n</annotation></semantics></math></td>
+<td>분포수렴
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>n</mi></msub><mo>⇒</mo><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">S_n\Rightarrow N(0,1)</annotation></semantics></math></td>
+<td>표본 경로마다 어떤 정규 난수 값에 접근한다는 말</td>
+</tr>
+<tr>
+<td>특성함수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ϕ</mi><msub><mi>S</mi><mi>n</mi></msub></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\phi_{S_n}(t)</annotation></semantics></math></td>
+<td>각 고정
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mi>−</mi><msup><mi>t</mi><mn>2</mn></msup><mi>/</mi><mn>2</mn></mrow></msup><annotation encoding="application/x-tex">e^{-t^2/2}</annotation></semantics></math>로
+수렴</td>
+<td>변환의 곱셈 항등식만으로 이 극한이 성립한다는 말</td>
+</tr>
+<tr>
+<td>분포함수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">F_n(x)</annotation></semantics></math></td>
+<td>극한 분포함수의 연속점에서 수렴</td>
+<td>밀도함수도 점별·균등수렴한다는 말</td>
+</tr>
+<tr>
+<td>유한 표본 근사</td>
+<td>정해진
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>에서
+오차를 평가</td>
+<td>극한정리만으로 기대도수 5의 오차가 정해진다는 말</td>
+</tr>
+</tbody>
+</table>
+<p>예를 들어 Rademacher 변수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mi>j</mi></msub><mo>=</mo><mi>±</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">W_j=\pm1</annotation></semantics></math>을
+더한
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mi>n</mi></msub><annotation encoding="application/x-tex">S_n</annotation></semantics></math>은
+모든 유한
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>에서
+이산분포다. 정규분포는 연속이다. 그래도 분포함수는 정규분포함수에 접근할
+수 있다. 반면 그 이산 지지집합에 주는 확률은 항상 1 대 0이므로 두 분포의
+전변동거리는 1이다. <strong>한 수렴을 보였다고 더 강한 수렴까지 얻지는
+않는다.</strong></p>
+<h2 id="합성곱과-곱셈-이-단계는-정확한-항등식이다">3. 합성곱과 곱셈: 이
+단계는 정확한 항등식이다</h2>
+<p>독립한
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>,</mo><mi>Y</mi></mrow><annotation encoding="application/x-tex">X,Y</annotation></semantics></math>가
+밀도를 가지면 합의 밀도는
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mrow><mi>X</mi><mo>+</mo><mi>Y</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mo>∫</mo><mi mathvariant="double-struck">ℝ</mi></msub><msub><mi>f</mi><mi>X</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>f</mi><mi>Y</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo>−</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>f</mi><mi>X</mi></msub><mo>*</mo><msub><mi>f</mi><mi>Y</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">f_{X+Y}(s)=\int_{\mathbb R}f_X(x)f_Y(s-x)\,dx=(f_X*f_Y)(s).</annotation></semantics></math>
+그냥
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>X</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>f</mi><mi>Y</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f_X(s)f_Y(s)</annotation></semantics></math>를
+곱한 것은 합의 밀도가 아니다. 밀도가 없는 이산분포에도 분포측도의
+합성곱은 정의할 수 있다.</p>
+<p>특성함수는
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ϕ</mi><mi>X</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>E</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>e</mi><mrow><mi>i</mi><mi>t</mi><mi>X</mi></mrow></msup><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\phi_X(t)=E(e^{itX}).</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><msup><mi>e</mi><mrow><mi>i</mi><mi>t</mi><mi>X</mi></mrow></msup><mo stretchy="false" form="prefix">|</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">|e^{itX}|=1</annotation></semantics></math>이므로
+모든 실수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>에서
+존재한다. 독립성을 사용하면
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ϕ</mi><mrow><mi>X</mi><mo>+</mo><mi>Y</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>E</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>e</mi><mrow><mi>i</mi><mi>t</mi><mi>X</mi></mrow></msup><msup><mi>e</mi><mrow><mi>i</mi><mi>t</mi><mi>Y</mi></mrow></msup><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>E</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>e</mi><mrow><mi>i</mi><mi>t</mi><mi>X</mi></mrow></msup><mo stretchy="false" form="postfix">)</mo><mi>E</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>e</mi><mrow><mi>i</mi><mi>t</mi><mi>Y</mi></mrow></msup><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>ϕ</mi><mi>X</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>ϕ</mi><mi>Y</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\phi_{X+Y}(t)
+=E(e^{itX}e^{itY})
+=E(e^{itX})E(e^{itY})
+=\phi_X(t)\phi_Y(t).</annotation></semantics></math> 따라서
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ϕ</mi><msub><mi>S</mi><mi>n</mi></msub></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>ϕ</mi><mi>W</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mi>/</mi><msqrt><mi>n</mi></msqrt><mo stretchy="false" form="postfix">)</mo><mo stretchy="true" form="postfix">]</mo></mrow><mi>n</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">\phi_{S_n}(t)=\left[\phi_W(t/\sqrt n)\right]^n.</annotation></semantics></math>
+<strong>어떤 곱이든 정규 극한을 만드는 것이 아니라, 원래 함수가 0
+근처에서 어떤 모양인지가 다음 단계를 결정한다.</strong></p>
+<h2 id="특성함수의-곱으로-중심극한정리를-유도하기">4. 특성함수의 곱으로
+중심극한정리를 유도하기</h2>
+<h3 id="근처의-이차항만-남는-이유">4.1 0 근처의 이차항만 남는 이유</h3>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mi>W</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">EW=0</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><msup><mi>W</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn><mo>&lt;</mo><mi>∞</mi></mrow><annotation encoding="application/x-tex">EW^2=1&lt;\infty</annotation></semantics></math>이면
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ϕ</mi><mi>W</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><msup><mi>h</mi><mn>2</mn></msup><mn>2</mn></mfrac><mo>+</mo><mi>o</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>h</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><mspace width="1.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo>→</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\phi_W(h)=1-\frac{h^2}{2}+o(h^2)\quad(h\to0).</annotation></semantics></math>
+이를 단순히 무한 Taylor 급수를 평균 낸 것으로 처리하지 않는다. 고차
+적률이나 적률생성함수의 존재를 가정하지 않았기 때문이다.</p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>e</mi><mrow><mi>i</mi><mi>v</mi></mrow></msup><mo>−</mo><mn>1</mn><mo>−</mo><mi>i</mi><mi>v</mi><mo>+</mo><msup><mi>v</mi><mn>2</mn></msup><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">r(v)=e^{iv}-1-iv+v^2/2</annotation></semantics></math>라
+두자.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><msup><mi>v</mi><mn>2</mn></msup><mo>→</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">r(v)/v^2\to0</annotation></semantics></math>이고
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>r</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">|</mo><mo>≤</mo><msup><mi>v</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">|r(v)|\le v^2</annotation></semantics></math>
+라는 지배가 가능하다. 따라서
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>E</mi><mspace width="0.167em"></mspace><mi>r</mi><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mi>W</mi><mo stretchy="false" form="postfix">)</mo></mrow><msup><mi>h</mi><mn>2</mn></msup></mfrac><mo>→</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\frac{E\,r(hW)}{h^2}\to0</annotation></semantics></math>
+는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>W</mi><mn>2</mn></msup><annotation encoding="application/x-tex">W^2</annotation></semantics></math>를
+지배함수로 한 지배수렴정리에서 나온다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mi>h</mi><mi>W</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">E(ihW)=0</annotation></semantics></math>과
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>h</mi><mn>2</mn></msup><msup><mi>W</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn><mo>=</mo><msup><mi>h</mi><mn>2</mn></msup><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">E(h^2W^2)/2=h^2/2</annotation></semantics></math>를
+넣으면 위 전개를 얻는다. <strong>유한 2차 적률만으로 충분한 나머지항
+제어</strong>다.</p>
+<h3 id="곱의-극한-작은-항을-n번-곱하기">4.2 곱의 극한: 작은 항을 n번
+곱하기</h3>
+<p>고정
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>에
+대해
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ϕ</mi><mi>W</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mi>/</mi><msqrt><mi>n</mi></msqrt><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><msup><mi>t</mi><mn>2</mn></msup><mrow><mn>2</mn><mi>n</mi></mrow></mfrac><mo>+</mo><mi>o</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mi>/</mi><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\phi_W(t/\sqrt n)=1-\frac{t^2}{2n}+o(1/n).</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>이
+크면 이 값은 1 근처에 있으므로 그 근방에서 연속인 복소로그 가지를 골라
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><msub><mi>ϕ</mi><mi>W</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mi>/</mi><msqrt><mi>n</mi></msqrt><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>n</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>−</mi><mfrac><msup><mi>t</mi><mn>2</mn></msup><mrow><mn>2</mn><mi>n</mi></mrow></mfrac><mo>+</mo><mi>o</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mi>/</mi><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="true" form="postfix">]</mo></mrow><mo>→</mo><mi>−</mi><mfrac><msup><mi>t</mi><mn>2</mn></msup><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">n\log\phi_W(t/\sqrt n)
+=n\left[-\frac{t^2}{2n}+o(1/n)\right]
+\longrightarrow-\frac{t^2}{2}</annotation></semantics></math> 라고 할 수
+있다. 지수함수의 연속성에 따라
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ϕ</mi><msub><mi>S</mi><mi>n</mi></msub></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>→</mo><msup><mi>e</mi><mrow><mi>−</mi><msup><mi>t</mi><mn>2</mn></msup><mi>/</mi><mn>2</mn></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">\phi_{S_n}(t)\longrightarrow e^{-t^2/2}.</annotation></semantics></math>
+단순히 곱셈 공식을 적은 것에 더해, <strong>나머지항을 포함해 곱의
+극한까지 계산했다.</strong></p>
+<h3 id="함수의-극한에서-분포의-극한으로">4.3 함수의 극한에서 분포의
+극한으로</h3>
+<p>Lévy 연속성 정리를 적용한다. 특성함수열이 모든
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\phi(t)</annotation></semantics></math>로
+수렴하고 극한이 0에서 연속이면,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ϕ</mi><annotation encoding="application/x-tex">\phi</annotation></semantics></math>는
+어떤 확률분포의 특성함수이며 원래 분포들도 그 분포로 약수렴한다.
+여기서는 극한
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mi>−</mi><msup><mi>t</mi><mn>2</mn></msup><mi>/</mi><mn>2</mn></mrow></msup><annotation encoding="application/x-tex">e^{-t^2/2}</annotation></semantics></math>가
+표준정규분포의 특성함수임을 알고 있고 0에서 연속이다. 따라서
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>n</mi></msub><mo>⇒</mo><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">S_n\Rightarrow N(0,1).</annotation></semantics></math></p>
+<p>이 연결 정리를 생략한 채 “변환이 수렴하니 끝”이라고 하지 않는다.
+반대로 변환의 점별 극한이 0에서 불연속이면 확률질량이 멀리 빠져나가는
+경우일 수 있다.</p>
+<h2 id="연속성-정리는-왜-믿을-수-있나-이번-증명에-필요한-연결">5. 연속성
+정리는 왜 믿을 수 있나? — 이번 증명에 필요한 연결</h2>
+<p>일반 Lévy 정리의 전체 증명을 여기서 모두 반복하지 않고,
+<strong>현재의 유한분산 중심극한정리에서 빠진 연결</strong>을
+설명한다.</p>
+<ol type="1">
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><msub><mi>S</mi><mi>n</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">ES_n=0</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">Var</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>S</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\operatorname{Var}(S_n)=1</annotation></semantics></math>이므로
+Chebyshev 부등식에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">|</mo><msub><mi>S</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">|</mo><mo>&gt;</mo><mi>R</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><msup><mi>R</mi><mrow><mi>−</mi><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">P(|S_n|&gt;R)\le R^{-2}</annotation></semantics></math>다.
+어느
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>에서도
+확률질량 대부분이 같은 유계구간 안에 있다. 이를 tightness라 한다.</li>
+<li>tight한 실수축의 확률분포열에서는 임의의 부분열에서 약수렴하는
+부분부분열을 고를 수 있다. 단조·유계인 분포함수에 대한 Helly 선택과
+tightness를 함께 쓰는 정리다. 단순한 점별 Bolzano–Weierstrass만으로
+확률질량 보존까지 결론내리지는 않는다.</li>
+<li>그 부분극한을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ν</mi><annotation encoding="application/x-tex">\nu</annotation></semantics></math>라
+하자. 약수렴에서는 유계 연속함수의 적분이 수렴하고,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mi>i</mi><mi>t</mi><mi>x</mi></mrow></msup><annotation encoding="application/x-tex">e^{itx}</annotation></semantics></math>는
+그런 함수다. 따라서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ν</mi><annotation encoding="application/x-tex">\nu</annotation></semantics></math>의
+특성함수는 이미 계산한
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mi>−</mi><msup><mi>t</mi><mn>2</mn></msup><mi>/</mi><mn>2</mn></mrow></msup><annotation encoding="application/x-tex">e^{-t^2/2}</annotation></semantics></math>다.</li>
+<li>특성함수는 분포를 유일하게 정하므로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ν</mi><mo>=</mo><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\nu=N(0,1)</annotation></semantics></math>이다.
+모든 가능한 부분극한이 같은 분포다. 전체 수렴이 실패하면 극한에서 떨어진
+부분열을 고를 수 있는데 그 부분열도 다시 같은 정규 극한을 가져
+모순이다.</li>
+</ol>
+<p><strong>유일성이 왜 성립하는가?</strong> 같은 특성함수를 가진 두
+분포에 작은 독립 정규잡음
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><msup><mi>ϵ</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">N(0,\epsilon^2)</annotation></semantics></math>을
+더하면, 두 변환에 적분 가능한
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mi>−</mi><msup><mi>ϵ</mi><mn>2</mn></msup><msup><mi>t</mi><mn>2</mn></msup><mi>/</mi><mn>2</mn></mrow></msup><annotation encoding="application/x-tex">e^{-\epsilon^2t^2/2}</annotation></semantics></math>가
+곱해진다. Fourier 역변환으로 두 평활밀도가 같다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϵ</mi><mo>↓</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\epsilon\downarrow0</annotation></semantics></math>에서
+잡음이 확률적으로 0이 되므로 두 원분포도 같다. 이 논증에는 평활 후의
+Fourier 반전과 Slutsky의 정리를 쓴다. 임의의 특성함수에 적분 가능한
+역변환을 무조건 적용한 것이 아니다.</p>
+<p>전체 증명은 이 선택·유일성 정리들을 바탕으로 닫힌다. 각각의
+보조정리를 무가정으로 증명한 것으로 주장하지 않는다. 본문 95장의 극한
+교환, 109장의 Fourier 변환, 124장의 확률수렴을 연결해서 읽는다.</p>
+<h2 id="다른-방법-①-동전에서는-함수가-보이고-직접-확률도-셀-수-있다">6.
+다른 방법 ①: 동전에서는 함수가 보이고, 직접 확률도 셀 수 있다</h2>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>W</mi><mo>=</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>W</mi><mo>=</mo><mi>−</mi><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">P(W=1)=P(W=-1)=1/2</annotation></semantics></math>이면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ϕ</mi><mi>W</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">\phi_W(t)=\cos t</annotation></semantics></math>다.
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ϕ</mi><msub><mi>S</mi><mi>n</mi></msub></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mi>/</mi><msqrt><mi>n</mi></msqrt><msup><mo stretchy="false" form="postfix">)</mo><mi>n</mi></msup><mo>→</mo><msup><mi>e</mi><mrow><mi>−</mi><msup><mi>t</mi><mn>2</mn></msup><mi>/</mi><mn>2</mn></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">\phi_{S_n}(t)=\cos(t/\sqrt n)^n\longrightarrow e^{-t^2/2}.</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mi>h</mi><mo>=</mo><mi>−</mi><msup><mi>h</mi><mn>2</mn></msup><mi>/</mi><mn>2</mn><mo>+</mo><mi>O</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>h</mi><mn>4</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\log\cos h=-h^2/2+O(h^4)</annotation></semantics></math>를
+쓰면 각 고정
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>에서
+로그의 오차는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>t</mi><mn>4</mn></msup><mi>/</mi><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(t^4/n)</annotation></semantics></math>다.
+이 함수 오차가 곧바로 모든 꼬리확률의 같은 상대 오차는 아니다.</p>
+<p>한편
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>∼</mo><mrow><mi mathvariant="normal">Bin</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>,</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">K\sim\operatorname{Bin}(n,1/2)</annotation></semantics></math>라
+두면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>n</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>K</mi><mo>−</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><msqrt><mi>n</mi></msqrt></mrow><annotation encoding="application/x-tex">S_n=(2K-n)/\sqrt n</annotation></semantics></math>다.
+점확률을 조합수로 직접 계산하거나 Stirling 근사로 국소 정규 모양을 살필
+수도 있다. 다만 점확률에 대한 국소 근사는 중앙극한정리보다 더 구체적인
+명제이며, 가운데 점근식만으로 전체 꼬리까지 증명했다고 하지 않는다. <a
+href="expected-counts.html">기대도수 노트</a>의 정확 열거는 이 동전
+예에서 유한 표본의 실제 오류율을 직접 계산한다.</p>
+<h2 id="다른-방법-②-매끄러운-함수에-대해-한-항씩-정규변수로-교체하기">7.
+다른 방법 ②: 매끄러운 함수에 대해 한 항씩 정규변수로 교체하기</h2>
+<p>이번에는 더 강한
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo stretchy="false" form="prefix">|</mo><mi>W</mi><msup><mo stretchy="false" form="prefix">|</mo><mn>3</mn></msup><mo>&lt;</mo><mi>∞</mi></mrow><annotation encoding="application/x-tex">E|W|^3&lt;\infty</annotation></semantics></math>를
+가정한다. 독립 표준정규
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mi>j</mi></msub><annotation encoding="application/x-tex">G_j</annotation></semantics></math>를
+준비하고, 세 번 미분 가능하며 도함수가 유계인 시험함수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>로
+두 합을 비교한다.</p>
+<p>합의 항을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mi>j</mi></msub><mi>/</mi><msqrt><mi>n</mi></msqrt></mrow><annotation encoding="application/x-tex">W_j/\sqrt n</annotation></semantics></math>에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mi>j</mi></msub><mi>/</mi><msqrt><mi>n</mi></msqrt></mrow><annotation encoding="application/x-tex">G_j/\sqrt n</annotation></semantics></math>으로
+하나씩 바꾸어 망원합을 만든다. 나머지 합을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mi>j</mi></msub><annotation encoding="application/x-tex">R_j</annotation></semantics></math>라
+하면
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>R</mi><mi>j</mi></msub><mo>+</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>R</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>x</mi><msup><mi>f</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">(</mo><msub><mi>R</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mfrac><msup><mi>x</mi><mn>2</mn></msup><mn>2</mn></mfrac><msup><mi>f</mi><mo>″</mo></msup><mo stretchy="false" form="prefix">(</mo><msub><mi>R</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mtext mathvariant="normal">나머지</mtext></mrow><annotation encoding="application/x-tex">f(R_j+x)=f(R_j)+xf&#39;(R_j)+\frac{x^2}{2}f&#39;&#39;(R_j)+\text{나머지}</annotation></semantics></math>
+다. 두 변수의 평균과 분산이 같아 일차·이차항의 평균 차이는 0이다.
+나머지는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>x</mi><msup><mo stretchy="false" form="prefix">|</mo><mn>3</mn></msup><mo stretchy="false" form="postfix">∥</mo><msup><mi>f</mi><mo>‴</mo></msup><msub><mo stretchy="false" form="postfix">∥</mo><mi>∞</mi></msub><mi>/</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">|x|^3\|f&#39;&#39;&#39;\|_\infty/6</annotation></semantics></math>으로
+제한되어
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>E</mi><mi>f</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>S</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>E</mi><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>G</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">|</mo><mo>≤</mo><mfrac><mrow><mo stretchy="false" form="postfix">∥</mo><msup><mi>f</mi><mo>‴</mo></msup><msub><mo stretchy="false" form="postfix">∥</mo><mi>∞</mi></msub></mrow><mrow><mn>6</mn><msqrt><mi>n</mi></msqrt></mrow></mfrac><mo stretchy="false" form="prefix">{</mo><mi>E</mi><mo stretchy="false" form="prefix">|</mo><mi>W</mi><msup><mo stretchy="false" form="prefix">|</mo><mn>3</mn></msup><mo>+</mo><mi>E</mi><mo stretchy="false" form="prefix">|</mo><mi>G</mi><msup><mo stretchy="false" form="prefix">|</mo><mn>3</mn></msup><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">|Ef(S_n)-Ef(G)|
+\le \frac{\|f&#39;&#39;&#39;\|_\infty}{6\sqrt n}
+\{E|W|^3+E|G|^3\}.</annotation></semantics></math> 독립 정규들의 합을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mi>n</mi></msqrt><annotation encoding="application/x-tex">\sqrt n</annotation></semantics></math>으로
+나누면 정확히 표준정규이므로 오른쪽은 0으로 간다.</p>
+<p>여기서 지시함수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mn>1</mn><mrow><mo stretchy="false" form="prefix">{</mo><mi>x</mi><mo>≤</mo><mi>a</mi><mo stretchy="false" form="postfix">}</mo></mrow></msub><annotation encoding="application/x-tex">1_{\{x\le a\}}</annotation></semantics></math>는
+매끄럽지 않다. 위 식에 그대로 넣지 않고 매끄러운 상·하 근사로 감싼 뒤
+정규분포가 경계점에 질량을 주지 않는다는 사실로 분포함수 수렴을 얻는다.
+이 방법은 <strong>평균·분산까지 맞추고 남은 오차를 제어한다</strong>는
+점을 보여 준다. 유한분산만인 일반 정리까지 확장하려면 절단과 오차 제어가
+더 필요하다.</p>
+<p>모멘트법·누적량법도 다른 경로지만 모든 고차 적률의 존재와 모멘트가
+분포를 정하는 조건을 확인해야 한다. 유한분산 CLT의 가정만으로 무한
+모멘트 급수를 쓰지는 않는다.</p>
+<h2 id="곱-공식은-있는데-정규수렴은-없는-반례">8. 곱 공식은 있는데
+정규수렴은 없는 반례</h2>
+<p>독립 표준 Cauchy 변수의 특성함수는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>e</mi><mrow><mi>−</mi><mo stretchy="false" form="prefix">|</mo><mi>t</mi><mo stretchy="false" form="prefix">|</mo></mrow></msup></mrow><annotation encoding="application/x-tex">\phi(t)=e^{-|t|}</annotation></semantics></math>다.
+표본평균의 특성함수는
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>ϕ</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mi>/</mi><mi>n</mi><mo stretchy="false" form="postfix">)</mo><msup><mo stretchy="false" form="postfix">]</mo><mi>n</mi></msup><mo>=</mo><msup><mi>e</mi><mrow><mi>−</mi><mo stretchy="false" form="prefix">|</mo><mi>t</mi><mo stretchy="false" form="prefix">|</mo></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">[\phi(t/n)]^n=e^{-|t|}.</annotation></semantics></math>
+따라서 표본평균은 모든
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>에서
+같은 Cauchy 분포다. 평균·분산이 존재하지 않으므로 유한분산 CLT의 조건이
+빠졌다. 합성곱과 곱 항등식은 여전히 정확하다.</p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mi>n</mi></msqrt><annotation encoding="application/x-tex">\sqrt n</annotation></semantics></math>으로
+나눈 합에서는
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>ϕ</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mi>/</mi><msqrt><mi>n</mi></msqrt><mo stretchy="false" form="postfix">)</mo><msup><mo stretchy="false" form="postfix">]</mo><mi>n</mi></msup><mo>=</mo><msup><mi>e</mi><mrow><mi>−</mi><msqrt><mi>n</mi></msqrt><mo stretchy="false" form="prefix">|</mo><mi>t</mi><mo stretchy="false" form="prefix">|</mo></mrow></msup></mrow><annotation encoding="application/x-tex">[\phi(t/\sqrt n)]^n=e^{-\sqrt n|t|}</annotation></semantics></math>
+가
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t\ne0</annotation></semantics></math>에서
+0,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t=0</annotation></semantics></math>에서
+1로 간다. 극한이 0에서 불연속이므로 확률분포의 약극한을 주지 않는다.
+“곱의 점별 극한이 있다”조차 그 자체만으로 충분하지 않음을 보여 준다.</p>
+<h2 id="선형대수로-카이제곱까지-연결하기-투영한-정규벡터의-길이">9.
+선형대수로 카이제곱까지 연결하기: 투영한 정규벡터의 길이</h2>
+<p>확률
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>i</mi></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">p_i&gt;0</annotation></semantics></math>가
+고정된
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>개
+범주의 한 시행을 단위벡터
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mi>j</mi></msub><annotation encoding="application/x-tex">V_j</annotation></semantics></math>로
+나타낸다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mrow><mi mathvariant="normal">diag</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P=\operatorname{diag}(p)</annotation></semantics></math>라
+두면
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><msub><mi>V</mi><mi>j</mi></msub><mo>=</mo><mi>p</mi><mo>,</mo><mspace width="2.0em"></mspace><mrow><mi mathvariant="normal">Cov</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>V</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>P</mi><mo>−</mo><mi>p</mi><msup><mi>p</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">E V_j=p,\qquad\operatorname{Cov}(V_j)=P-pp^{\mathsf T}.</annotation></semantics></math>
+도수는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo>=</mo><msub><mo>∑</mo><mi>j</mi></msub><msub><mi>V</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">O=\sum_jV_j</annotation></semantics></math>이므로
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mi>n</mi></msub><mo>=</mo><msup><mi>P</mi><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msup><mfrac><mrow><mi>O</mi><mo>−</mo><mi>n</mi><mi>p</mi></mrow><msqrt><mi>n</mi></msqrt></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">z_n=P^{-1/2}\frac{O-np}{\sqrt n}.</annotation></semantics></math>
+각 고정 방향
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>로
+투영한
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>a</mi><mi mathvariant="sans-serif">𝖳</mi></msup><msub><mi>z</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">a^{\mathsf T}z_n</annotation></semantics></math>에
+스칼라 CLT를 적용하고 Cramér–Wold 정리를 쓰면
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mi>n</mi></msub><mo>⇒</mo><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>I</mi><mo>−</mo><mi>u</mi><msup><mi>u</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><mi>u</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msqrt><msub><mi>p</mi><mi>i</mi></msub></msqrt><msubsup><mo stretchy="false" form="postfix">)</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>m</mi></msubsup><mi>.</mi></mrow><annotation encoding="application/x-tex">z_n\Rightarrow N(0,I-uu^{\mathsf T}),\qquad u=(\sqrt{p_i})_{i=1}^m.</annotation></semantics></math>
+분산 0인 방향은 상수 0이며 정규분포가 실제로 놓이는 공간은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>u</mi><mo>⟂</mo></msup><annotation encoding="application/x-tex">u^\perp</annotation></semantics></math>다.
+그 정규직교기저
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>에
+대해
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>U</mi><mi mathvariant="sans-serif">𝖳</mi></msup><msub><mi>z</mi><mi>n</mi></msub><mo>⇒</mo><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><msub><mi>I</mi><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">U^{\mathsf T}z_n\Rightarrow N(0,I_{m-1}).</annotation></semantics></math>
+마지막으로 <strong>연속사상정리</strong>를 길이 제곱 함수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>↦</mo><msup><mi>x</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>x</mi></mrow><annotation encoding="application/x-tex">x\mapsto x^{\mathsf T}x</annotation></semantics></math>에
+적용한다.
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>X</mi><mi>n</mi><mn>2</mn></msubsup><mo>=</mo><mo stretchy="false" form="postfix">∥</mo><msub><mi>z</mi><mi>n</mi></msub><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mo>=</mo><mo stretchy="false" form="postfix">∥</mo><msup><mi>U</mi><mi mathvariant="sans-serif">𝖳</mi></msup><msub><mi>z</mi><mi>n</mi></msub><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mo>⇒</mo><msubsup><mi>χ</mi><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow><mn>2</mn></msubsup><mi>.</mi></mrow><annotation encoding="application/x-tex">X_n^2=\|z_n\|^2=\|U^{\mathsf T}z_n\|^2
+\Rightarrow\chi^2_{m-1}.</annotation></semantics></math> 독립 도수의
+항등식만 쓴 것이 아니다. 스칼라 수렴 → 벡터 수렴 → 직교좌표 → 연속함수의
+수렴을 차례로 썼다.</p>
+<p>여기서는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>를
+아는 적합도 검정을 유도했다. 행·열 확률을 추정하는 독립성 검정에는
+추정치의 일치성과 선형화가 추가로 필요하다. 정칙한 내부점·고정 차원에서
+독립모형의 접공간 방향까지 제거하면 남은 차원이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>r</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(r-1)(c-1)</annotation></semantics></math>이다.
+<a href="degrees-of-freedom.html">자유도 노트</a>에서 그 차원을
+계산한다. 이것을 빈 칸·증가하는 범주 수·경계모수에 자동 적용하지
+않는다.</p>
+<h2 id="수렴을-보여도-5면-충분은-아직-나오지-않는다">10. 수렴을 보여도
+“5면 충분”은 아직 나오지 않는다</h2>
+<p>유한 3차 절대적률
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>=</mo><mi>E</mi><mo stretchy="false" form="prefix">|</mo><mi>W</mi><msup><mo stretchy="false" form="prefix">|</mo><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">\rho=E|W|^3</annotation></semantics></math>가
+있으면 Berry–Esseen 부등식은 어떤 보편 상수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>에
+대해
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mi mathvariant="normal">sup</mi><mi>x</mi></munder><mo stretchy="false" form="prefix">|</mo><msub><mi>F</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">|</mo><mo>≤</mo><mi>C</mi><mi>ρ</mi><mi>/</mi><msqrt><mi>n</mi></msqrt></mrow><annotation encoding="application/x-tex">\sup_x|F_n(x)-\Phi(x)|\le C\rho/\sqrt n</annotation></semantics></math>
+라는 유한 표본의 <strong>절대 CDF 오차</strong>를 준다. 같은 표본 수라도
+분포의 꼬리에 따라
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">\rho</annotation></semantics></math>가
+달라지고, 3차 적률이 무한하면 이 부등식을 그대로 쓸 수 없다.</p>
+<p>이항 성공 지시변수를 표준화하면
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>=</mo><mfrac><mrow><msup><mi>p</mi><mn>2</mn></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><msqrt><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo></mrow></msqrt></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\rho=\frac{p^2+(1-p)^2}{\sqrt{p(1-p)}}.</annotation></semantics></math>
+작은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>에서
+상계는 대략
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mi>p</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">(np)^{-1/2}</annotation></semantics></math>
+규모가 되어 기대도수의 중요성과 연결된다. 그러나 여기에서도 5라는 보편
+임계값이 튀어나오지 않는다. 이 상계가 작은 것도 희귀 꼬리의 상대오차나
+선택 후 추론을 자동 보장하지 않는다.</p>
+<p><strong>이번에 증명한 것:</strong> 독립·동일분포·유한 양의 분산 아래
+정규 분포수렴, 그리고 고정 범주·알려진 내부 확률 아래 Pearson의 카이제곱
+분포수렴이다. <strong>별도로 계산한 것:</strong> 기대도수 5에서의 정확한
+오류율이다. 극한정리와 유한 표본의 적합성 판정을 섞지 않는다.</p>
+<p>참고: MIT 18.655, Limit Theorems, 6·9·14·15쪽. 연속성 정리·유한분산
+CLT·Cauchy 반례·Berry–Esseen의 진술을 확인한다. 이 노트의 주 증명은
+특성함수와 지배수렴을 사용하여, 적률생성함수의 추가 존재 조건을 가정하지
+않는다.
+<input type="checkbox" id="sn-notes-clt-convergence-ref-1" class="margin-toggle"><label for="sn-notes-clt-convergence-ref-1" class="sidenote-number" aria-label="출처 1 열기">1</label><span
+class="sidenote"><sup>1</sup> <a
+href="https://live.ocw.mit.edu/courses/18-655-mathematical-statistics-spring-2016/6c41b4096a836ff41f8de46cf54b5b7c_MIT18_655S16_LecNote15.pdf">MIT
+18.655, Limit Theorems, 6·9·14·15쪽</a></span></p>
+<div id="feedback-note" class="volume-feedback">
+<p><a
+href="mailto:addition.and.multiplication@gmail.com?subject=%E3%80%8A%EB%8D%94%ED%95%98%EA%B8%B0%EC%99%80%20%EA%B3%B1%ED%95%98%EA%B8%B0%E3%80%8B%20%ED%95%A9%EC%84%B1%EA%B3%B1%EA%B3%BC%20%ED%8A%B9%EC%84%B1%ED%95%A8%EC%88%98%EC%9D%98%20%EA%B3%B1%EB%A7%8C%EC%9C%BC%EB%A1%9C%20%EC%88%98%EB%A0%B4%EC%9D%84%20%EB%B3%B4%EC%98%80%EB%8B%A4%EA%B3%A0%20%ED%95%A0%20%EC%88%98%20%EC%9E%88%EB%82%98%3F%20%E2%80%94%20%EB%B6%80%EB%A1%9D%EC%97%90%20%EB%8C%80%ED%95%9C%20%EC%9D%98%EA%B2%AC">이
+부록에 의견 보내기</a></p>
+</div>
+</body>
+</html>

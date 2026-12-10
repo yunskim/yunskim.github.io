@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ko" xml:lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>순열·사이클·부호 — 교대형식과 행렬식을 계산하는 언어 — 부록</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" data-external="1" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400..700&amp;family=Noto+Serif+KR:wght@400..700&amp;display=swap">
+  <style>
+    /* Adapt the Tufte CSS layout to Pandoc's flat book markup. */
+    html {
+      --book-serif: "Noto Serif KR", "Noto Serif CJK KR", serif;
+      --book-sans: "Noto Sans KR", "Noto Sans CJK KR", sans-serif;
+      --book-mono: Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      --reading-width: 42rem;
+      color: #111;
+      background: #fffff8;
+      color-scheme: light;
+      font-family: var(--book-serif);
+    }
+
+    body {
+      box-sizing: border-box;
+      max-width: 88rem;
+      padding: 3rem clamp(1.25rem, 10vw, 9rem) 5rem;
+      font-size: 1.0625rem;
+      line-height: 1.75;
+      word-break: keep-all;
+    }
+
+    body > :is(header, nav, p, ul, ol, dl, blockquote, pre, div.sourceCode, hr, h1, h2, h3, h4, h5, h6) {
+      max-width: var(--reading-width);
+    }
+
+    body > :is(ul, ol) {
+      box-sizing: border-box;
+    }
+
+    .math-statement,
+    .math-proof {
+      box-sizing: border-box;
+      max-width: var(--reading-width);
+      margin-block: 1.25rem;
+      padding: 0.65rem clamp(0.75rem, 2.5vw, 1.25rem);
+    }
+
+    .math-statement {
+      border-inline-start: 0.25rem solid #416858;
+      background: #edf3ed;
+    }
+
+    .math-proof {
+      border-inline-start: 0.125rem solid #a8b7af;
+    }
+
+    :is(.math-statement, .math-proof) > :first-child {
+      margin-top: 0;
+    }
+
+    :is(.math-statement, .math-proof) > :last-child {
+      margin-bottom: 0;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--book-serif);
+    }
+
+    table, figcaption {
+      font-family: var(--book-sans);
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      line-height: 1.35;
+    }
+
+    h1 {
+      font-weight: 400;
+      margin-top: 4rem;
+      margin-bottom: 1.5rem;
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      font-style: italic;
+      font-weight: 400;
+      margin-top: 2.1rem;
+      margin-bottom: 1.4rem;
+    }
+
+    h3 {
+      font-size: 1.7rem;
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1;
+      margin-top: 2rem;
+      margin-bottom: 1.4rem;
+    }
+
+    h1[id="노트"] {
+      font-size: 1.9rem;
+    }
+
+    h2.note-group-heading {
+      font-size: 1.25rem;
+      font-style: normal;
+      font-weight: 600;
+      margin-top: 1.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    #title-block-header {
+      margin-bottom: 3.5rem;
+      text-align: left;
+    }
+
+    #title-block-header h1 {
+      margin: 0;
+      font-size: clamp(2.3rem, 5vw, 3.7rem);
+      font-weight: 400;
+      letter-spacing: -0.035em;
+    }
+
+    a:any-link {
+      color: inherit;
+      font-style: italic;
+      text-decoration-line: underline;
+      text-decoration-skip-ink: auto;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.18em;
+    }
+
+    a:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 0.15em;
+    }
+
+    body > hr {
+      width: min(100%, var(--reading-width));
+      margin: 1em 0;
+      border: 0;
+      border-top: 1px solid #ccc;
+    }
+
+    body > table {
+      max-width: 100%;
+      font-size: 0.9em;
+      line-height: 1.5;
+    }
+
+    body > figure {
+      max-width: var(--reading-width);
+      margin: 1.6rem 0;
+    }
+
+    figcaption {
+      margin-top: 0.6rem;
+      color: #555;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+
+    pre,
+    pre > code {
+      font-family: var(--book-mono);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      font-variant-ligatures: none;
+      tab-size: 4;
+    }
+
+    pre > code.sourceCode > span {
+      line-height: inherit;
+    }
+
+    @media screen {
+      div.sourceCode {
+        overflow: visible;
+      }
+
+      pre {
+        box-sizing: border-box;
+        max-width: 100%;
+        padding-inline: 0.75rem;
+        overflow-x: auto;
+        white-space: pre;
+        word-break: normal;
+        overflow-wrap: normal;
+      }
+
+      pre > code,
+      pre > code.sourceCode {
+        white-space: pre;
+        word-break: normal;
+        overflow-wrap: normal;
+      }
+    }
+
+    .fullwidth > figure {
+      max-width: 62rem;
+      margin: 1.6rem 0;
+    }
+
+    .fullwidth img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .margin-toggle {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+    }
+
+    .margin-toggle + label {
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 0.15em;
+    }
+
+    .margin-toggle:focus-visible + label {
+      outline: 2px solid currentColor;
+      outline-offset: 0.15em;
+    }
+
+    .sidenote-number,
+    .sidenote > sup {
+      font-size: 0.75em;
+      vertical-align: super;
+      line-height: 0;
+    }
+
+    .sidenote,
+    .marginnote {
+      display: none;
+      color: #555;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+
+    .heading-with-sidenote > .sidenote {
+      font-weight: normal;
+      font-style: normal;
+    }
+
+    .margin-toggle:checked + label + :is(.sidenote, .marginnote) {
+      display: block;
+      margin: 0.5rem 0;
+    }
+
+    /* Leave room for the reading column, note gap, and outer gutter. */
+    @media screen and (min-width: 60rem) {
+      :is(p, li, .heading-with-sidenote) > :is(.sidenote, .marginnote),
+      :is(p, li, .heading-with-sidenote) > .margin-toggle:checked + label + :is(.sidenote, .marginnote) {
+        --note-width: min(14rem, calc(90vw - var(--reading-width) - 3rem));
+        display: block;
+        float: right;
+        clear: right;
+        width: var(--note-width);
+        margin: 0 calc(-1.75rem - var(--note-width)) 0.5rem 0;
+        overflow-wrap: anywhere;
+      }
+
+      .margin-toggle,
+      .margin-toggle + label:not(.sidenote-number) {
+        display: none;
+      }
+
+      .margin-toggle + .sidenote-number {
+        cursor: auto;
+        text-decoration: none;
+      }
+    }
+
+    math[display="block"] {
+      margin-block: 0.55rem;
+    }
+
+    p:has(> math[display="block"]) {
+      overflow-x: auto;
+    }
+
+    @media screen and (min-width: 68rem) {
+      body > figure:has(> figcaption) {
+        display: grid;
+        grid-template-columns: minmax(0, var(--reading-width)) minmax(8rem, 14rem);
+        gap: 1.75rem;
+        max-width: 57.75rem;
+        align-items: start;
+      }
+
+      body > figure > figcaption {
+        margin-top: 0.2rem;
+      }
+    }
+
+    @media screen and (max-width: 48rem) {
+      body {
+        padding: 1.6rem 1.25rem 3rem;
+        font-size: 1rem;
+      }
+    }
+
+    .page-jump {
+      position: fixed;
+      right: max(0.75rem, env(safe-area-inset-right));
+      bottom: max(0.75rem, env(safe-area-inset-bottom));
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid #a8b7af;
+      border-radius: 0.65rem;
+      background: #fffff8;
+      box-shadow: 0 2px 8px #20393022;
+    }
+
+    .page-jump button {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 34px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: #294c3e;
+      cursor: pointer;
+    }
+
+    .page-jump-icon {
+      display: grid;
+      grid-auto-rows: 5px;
+      align-items: center;
+    }
+
+    .page-jump-icon span {
+      box-sizing: border-box;
+      width: 8px;
+      height: 8px;
+      border-top: 2px solid currentColor;
+      border-left: 2px solid currentColor;
+      transform: translateY(2px) rotate(45deg);
+    }
+
+    .page-jump-icon.is-down {
+      transform: rotate(180deg);
+    }
+
+    .page-jump button + button {
+      border-block-start: 1px solid #d8e0d8;
+    }
+
+    .page-jump button:disabled {
+      color: #687870;
+      opacity: 0.55;
+      cursor: default;
+    }
+
+    .page-jump button:enabled:hover {
+      background: #edf3ed;
+    }
+
+    .page-jump button:focus-visible {
+      outline: 2px solid #416858;
+      outline-offset: -3px;
+    }
+
+    @media print {
+      .page-jump {
+        display: none;
+      }
+
+      html {
+        background: #fff;
+      }
+
+      body {
+        max-width: none;
+        padding: 0;
+      }
+
+      body > :is(header, nav, p, ul, ol, dl, blockquote, pre, hr, figure, h1, h2, h3, h4, h5, h6) {
+        max-width: none;
+      }
+
+      .math-statement,
+      .math-proof {
+        max-width: none;
+      }
+
+      .margin-toggle,
+      .margin-toggle + label {
+        display: none;
+      }
+
+      .sidenote,
+      .marginnote {
+        display: block;
+      }
+
+      body > figure,
+      .fullwidth > figure {
+        break-inside: avoid;
+      }
+    }
+  </style>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const controls = document.createElement("nav");
+      controls.className = "page-jump";
+      controls.setAttribute("aria-label", "페이지 이동");
+
+      const page = document.scrollingElement;
+      const chapters = [...document.querySelectorAll('a[id^="xref-"]')]
+        .filter(anchor => /^xref-[0-9]+[a-z]*$/.test(anchor.id))
+        .map(anchor => {
+          const parent = anchor.closest("p") ?? anchor;
+          const heading = parent.previousElementSibling;
+          return { anchor, start: heading?.matches("h3") ? heading : anchor };
+        });
+      const neighbors = document.getElementById("page-chapter-neighbors")?.dataset;
+      const buttons = new Map();
+
+      function chapterTarget(direction) {
+        if (!chapters.length) return null;
+        let first = 0;
+        let last = chapters.length;
+        while (first < last) {
+          const middle = Math.floor((first + last) / 2);
+          if (chapters[middle].start.getBoundingClientRect().top <= 8) first = middle + 1;
+          else last = middle;
+        }
+        const current = first - 1;
+        const index = direction === "previous" ? current - 1 : current + 1;
+        const chapter = chapters[index];
+        return chapter ? "#" + chapter.anchor.id : neighbors?.[direction] ?? null;
+      }
+
+      for (const [action, label, down, count] of [
+        ["top", "맨 위로", false, 2],
+        ["previous", "이전 장", false, 1],
+        ["next", "다음 장", true, 1],
+        ["bottom", "맨 아래로", true, 2],
+      ]) {
+        const button = document.createElement("button");
+        button.type = "button";
+        const icon = document.createElement("span");
+        icon.className = down ? "page-jump-icon is-down" : "page-jump-icon";
+        icon.setAttribute("aria-hidden", "true");
+        for (let i = 0; i < count; i++) icon.append(document.createElement("span"));
+        button.append(icon);
+        button.title = label;
+        button.setAttribute("aria-label", label);
+        button.addEventListener("click", () => {
+          if (action === "previous" || action === "next") {
+            const target = chapterTarget(action);
+            if (target) window.location.assign(target);
+          } else {
+            window.scrollTo({ top: action === "bottom" ? page.scrollHeight : 0, behavior: "instant" });
+          }
+        });
+        buttons.set(action, button);
+        controls.append(button);
+      }
+
+      function updateChapterButtons() {
+        for (const direction of ["previous", "next"]) {
+          buttons.get(direction).disabled = !chapterTarget(direction);
+        }
+      }
+
+      document.body.append(controls);
+      updateChapterButtons();
+      window.addEventListener("scroll", updateChapterButtons, { passive: true });
+      window.addEventListener("resize", updateChapterButtons);
+    });
+  </script>
+<meta name="description" content="《더하기와 곱하기》 — 순열·사이클·부호 — 교대형식과 행렬식을 계산하는 언어 — 부록. 주요 내용: 왜 순열이 필요한가, 순열을 적는 두 방법, 사이클 — 따라가면 반드시 처음으로 돌아온다, 교환(전치) — 사이클은 두 개를 맞바꾸는 연산의 합성이다.">
+<link rel="canonical" href="https://yunskim.github.io/notes/permutations.html">
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">순열·사이클·부호 — 교대형식과 행렬식을 계산하는 언어 —
+부록</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#왜-순열이-필요한가" id="toc-왜-순열이-필요한가">1. 왜
+순열이 필요한가</a></li>
+<li><a href="#순열을-적는-두-방법" id="toc-순열을-적는-두-방법">2.
+순열을 적는 두 방법</a></li>
+<li><a href="#사이클-따라가면-반드시-처음으로-돌아온다"
+id="toc-사이클-따라가면-반드시-처음으로-돌아온다">3. 사이클 — 따라가면
+반드시 처음으로 돌아온다</a></li>
+<li><a href="#교환전치-사이클은-두-개를-맞바꾸는-연산의-합성이다"
+id="toc-교환전치-사이클은-두-개를-맞바꾸는-연산의-합성이다">4.
+교환(전치) — 사이클은 두 개를 맞바꾸는 연산의 합성이다</a></li>
+<li><a href="#부호-교환-개수의-홀짝은-정해져-있다"
+id="toc-부호-교환-개수의-홀짝은-정해져-있다">5. 부호 — 교환 개수의
+홀짝은 정해져 있다</a></li>
+<li><a href="#교대형식에서-부호가-나오는-이유"
+id="toc-교대형식에서-부호가-나오는-이유">6. 교대형식에서 부호가 나오는
+이유</a></li>
+<li><a href="#행렬식의-라이프니츠-공식"
+id="toc-행렬식의-라이프니츠-공식">7. 행렬식의 라이프니츠 공식</a>
+<ul>
+<li><a href="#전치해도-행렬식이-같은-이유-순열을-거꾸로-읽기"
+id="toc-전치해도-행렬식이-같은-이유-순열을-거꾸로-읽기">7.1 전치해도
+행렬식이 같은 이유 — 순열을 거꾸로 읽기</a></li>
+</ul></li>
+</ul>
+</nav>
+<p><a href="../index.html">전체 목차</a> · <a
+href="../index.html#노트">노트 목록</a></p>
+<span id="순열사이클부호-교대형식과-행렬식을-계산하는-언어-부록"></span>
+<p><a href="../index.html">본편 목차</a>. 31–32장에서 이어진다. 같은
+계산을 <span>Python 실습</span>으로 따라간다. 코드는 아래 수치를
+<code>assert</code>로 맞춘다.</p>
+<h2 id="왜-순열이-필요한가">1. 왜 순열이 필요한가</h2>
+<p>두 벡터가 만드는 평행사변형의 넓이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\omega(u,v)</annotation></semantics></math>는
+두 입력을 바꾸면 부호가 바뀌고, 같은 입력을 두 번 넣으면 0이다. 입력이
+세 개, 네 개가 되면 질문이 늘어난다. 입력을 <strong>아무렇게나
+재배열</strong>하면 값은 어떻게 되는가? 세 입력의 재배열은 여섯
+가지이고,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>개면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>!</mi></mrow><annotation encoding="application/x-tex">n!</annotation></semantics></math>가지다.
+이 재배열을 이름 붙여 다루는 것이 순열이고, 교대형식의 값이 재배열에
+따라
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">+1</annotation></semantics></math>배인지
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math>배인지를
+정하는 것이 순열의 <strong>부호</strong>다. 32장의 행렬식 공식에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>!</mi></mrow><annotation encoding="application/x-tex">n!</annotation></semantics></math>개
+항의 부호도 같은 규칙으로 정해진다.</p>
+<h2 id="순열을-적는-두-방법">2. 순열을 적는 두 방법</h2>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>n</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{1,\dots,n\}</annotation></semantics></math>에서
+자기 자신으로 가는 일대일 대응을 순열이라 한다. <strong>두 줄
+표기</strong>는 위에 입력, 아래에 행선지를 적는다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>5</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>6</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>5</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>6</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\sigma=\begin{pmatrix}1&amp;2&amp;3&amp;4&amp;5&amp;6\\3&amp;1&amp;2&amp;5&amp;4&amp;6\end{pmatrix}.</annotation></semantics></math></p>
+<p>위 줄은 언제나
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">1,2,\dots,n</annotation></semantics></math>이므로
+아래 줄만 적은 것이 <strong>한 줄 표기</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>=</mo><mn>3</mn><mspace width="0.167em"></mspace><mn>1</mn><mspace width="0.167em"></mspace><mn>2</mn><mspace width="0.167em"></mspace><mn>5</mn><mspace width="0.167em"></mspace><mn>4</mn><mspace width="0.167em"></mspace><mn>6</mn></mrow><annotation encoding="application/x-tex">\sigma=3\,1\,2\,5\,4\,6</annotation></semantics></math>이다.
+“1은 3으로, 2는 1로, …”라고 읽는다. Python에서는 0부터 세어
+<code>p = [2, 0, 1, 4, 3, 5]</code>로 적고, <code>p[i]</code>가
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>의
+행선지다.</p>
+<p><strong>합성의 순서.</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>σ</mi><mo>∘</mo><mi>τ</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>σ</mi><mo stretchy="false" form="prefix">(</mo><mi>τ</mi><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(\sigma\circ\tau)(i)=\sigma(\tau(i))</annotation></semantics></math>로,
+오른쪽의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>τ</mi><annotation encoding="application/x-tex">\tau</annotation></semantics></math>를
+먼저 적용한다. 함수 합성과 같은 규약이다. 순서를 바꾸면 일반적으로 다른
+순열이 된다.</p>
+<p><strong>역순열.</strong> 아래 줄과 위 줄을 바꿔 위 줄 기준으로 다시
+정렬하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>σ</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><annotation encoding="application/x-tex">\sigma^{-1}</annotation></semantics></math>이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>σ</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo>=</mo><mn>2</mn><mspace width="0.167em"></mspace><mn>3</mn><mspace width="0.167em"></mspace><mn>1</mn><mspace width="0.167em"></mspace><mn>5</mn><mspace width="0.167em"></mspace><mn>4</mn><mspace width="0.167em"></mspace><mn>6</mn></mrow><annotation encoding="application/x-tex">\sigma^{-1}=2\,3\,1\,5\,4\,6</annotation></semantics></math>이다.
+Python에서는 <code>sorted(range(len(p)), key=p.__getitem__)</code>로
+역순열을 얻을 수 있다.
+“<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>를
+오름차순으로 만들려면 어느 자리를 차례로 뽑아야 하는가”가
+“<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>가
+어디서 왔는가”와 같은 질문이기 때문이다.</p>
+<h2 id="사이클-따라가면-반드시-처음으로-돌아온다">3. 사이클 — 따라가면
+반드시 처음으로 돌아온다</h2>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>에서
+출발해
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>σ</mi><annotation encoding="application/x-tex">\sigma</annotation></semantics></math>를
+거듭 적용하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>→</mo><mn>3</mn><mo>→</mo><mn>2</mn><mo>→</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">1\to3\to2\to1</annotation></semantics></math>로
+돌아온다. 유한 집합의 일대일 대응이므로 언젠가 반드시 출발점으로
+돌아온다. 처음 돌아오기 전까지 들른 원소들이 하나의
+<strong>사이클</strong>이고, 들른 순서대로 괄호에 적어
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mspace width="0.167em"></mspace><mn>3</mn><mspace width="0.167em"></mspace><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1\,3\,2)</annotation></semantics></math>로
+쓴다. 아직 안 들른 원소
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4</mn><annotation encoding="application/x-tex">4</annotation></semantics></math>에서
+다시 출발하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>→</mo><mn>5</mn><mo>→</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">4\to5\to4</annotation></semantics></math>로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mspace width="0.167em"></mspace><mn>5</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(4\,5)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>6</mn><annotation encoding="application/x-tex">6</annotation></semantics></math>은
+제자리이므로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>6</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(6)</annotation></semantics></math>이다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mspace width="0.167em"></mspace><mn>3</mn><mspace width="0.167em"></mspace><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mspace width="0.167em"></mspace><mn>5</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mn>6</mn><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\sigma=(1\,3\,2)(4\,5)(6).</annotation></semantics></math></p>
+<ul>
+<li><strong>서로소 사이클 분해는 하나뿐이다.</strong> 원소마다 속한
+궤도가 정해져 있기 때문이다. 다만 한 사이클을 적는 방법은 여러 가지다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mspace width="0.167em"></mspace><mn>3</mn><mspace width="0.167em"></mspace><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mspace width="0.167em"></mspace><mn>2</mn><mspace width="0.167em"></mspace><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mspace width="0.167em"></mspace><mn>1</mn><mspace width="0.167em"></mspace><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1\,3\,2)=(3\,2\,1)=(2\,1\,3)</annotation></semantics></math>은
+같은 원 위를 다른 점에서 출발해 읽은 것이고,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mspace width="0.167em"></mspace><mn>2</mn><mspace width="0.167em"></mspace><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1\,2\,3)</annotation></semantics></math>은
+방향이 반대인 다른 사이클이다.</li>
+<li><strong>서로소 사이클끼리는 순서를 바꿔 곱해도 된다.</strong>
+움직이는 원소가 겹치지 않기 때문이다.</li>
+<li><strong>고정점은 길이 1의 사이클이다.</strong> 보통 생략해
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mspace width="0.167em"></mspace><mn>3</mn><mspace width="0.167em"></mspace><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mspace width="0.167em"></mspace><mn>5</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\sigma=(1\,3\,2)(4\,5)</annotation></semantics></math>로
+쓰지만, 부호를 셀 때는 사이클 수에 넣는다(5절).</li>
+<li>사이클 길이들을 큰 순서로 모은 것을 <strong>사이클 모양</strong>이라
+한다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>σ</mi><annotation encoding="application/x-tex">\sigma</annotation></semantics></math>의
+모양은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(3,2,1)</annotation></semantics></math>이다.
+원소 넷의 순열 24개는 모양별로 다음과 같이 나뉜다.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>모양</th>
+<th>예</th>
+<th style="text-align: right;">개수</th>
+<th style="text-align: right;">부호</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">1,1,1,1</annotation></semantics></math></td>
+<td>항등</td>
+<td style="text-align: right;">1</td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">+1</annotation></semantics></math></td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2,1,1</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mspace width="0.167em"></mspace><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1\,2)</annotation></semantics></math></td>
+<td style="text-align: right;">6</td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math></td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>,</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">2,2</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mspace width="0.167em"></mspace><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mspace width="0.167em"></mspace><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1\,2)(3\,4)</annotation></semantics></math></td>
+<td style="text-align: right;">3</td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">+1</annotation></semantics></math></td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>,</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">3,1</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mspace width="0.167em"></mspace><mn>2</mn><mspace width="0.167em"></mspace><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1\,2\,3)</annotation></semantics></math></td>
+<td style="text-align: right;">8</td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">+1</annotation></semantics></math></td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4</mn><annotation encoding="application/x-tex">4</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mspace width="0.167em"></mspace><mn>2</mn><mspace width="0.167em"></mspace><mn>3</mn><mspace width="0.167em"></mspace><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1\,2\,3\,4)</annotation></semantics></math></td>
+<td style="text-align: right;">6</td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p>짝순열이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mn>3</mn><mo>+</mo><mn>8</mn><mo>=</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">1+3+8=12</annotation></semantics></math>개,
+홀순열이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mo>+</mo><mn>6</mn><mo>=</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">6+6=12</annotation></semantics></math>개로
+정확히 절반씩이다.</p>
+<h2 id="교환전치-사이클은-두-개를-맞바꾸는-연산의-합성이다">4.
+교환(전치) — 사이클은 두 개를 맞바꾸는 연산의 합성이다</h2>
+<p>두 원소
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a,b</annotation></semantics></math>만
+맞바꾸고 나머지는 그대로 두는 순열
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mspace width="0.167em"></mspace><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(a\,b)</annotation></semantics></math>를
+<strong>교환</strong>(전치)이라 한다. 길이 2인 사이클이다. 이 절의
+주장은 <strong>길이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>인
+사이클은 교환
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k-1</annotation></semantics></math>개의
+합성</strong>이라는 것이다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mn>1</mn></msub><mspace width="0.167em"></mspace><msub><mi>a</mi><mn>2</mn></msub><mspace width="0.167em"></mspace><mi>⋯</mi><mspace width="0.167em"></mspace><msub><mi>a</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mn>1</mn></msub><mspace width="0.167em"></mspace><msub><mi>a</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>∘</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mn>1</mn></msub><mspace width="0.167em"></mspace><msub><mi>a</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>∘</mo><mi>⋯</mi><mo>∘</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mn>1</mn></msub><mspace width="0.167em"></mspace><msub><mi>a</mi><mn>3</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>∘</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mn>1</mn></msub><mspace width="0.167em"></mspace><msub><mi>a</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">(a_1\,a_2\,\cdots\,a_k)=(a_1\,a_k)\circ(a_1\,a_{k-1})\circ\cdots\circ(a_1\,a_3)\circ(a_1\,a_2).</annotation></semantics></math></p>
+<p>합성은 오른쪽부터 적용한다. 곧
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mn>1</mn></msub><mspace width="0.167em"></mspace><msub><mi>a</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(a_1\,a_2)</annotation></semantics></math>를
+먼저,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mn>1</mn></msub><mspace width="0.167em"></mspace><msub><mi>a</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(a_1\,a_k)</annotation></semantics></math>를
+마지막에 적용한다.</p>
+<p><strong>먼저 원소 하나하나를 따라가 보자.</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mspace width="0.167em"></mspace><mn>2</mn><mspace width="0.167em"></mspace><mn>3</mn><mspace width="0.167em"></mspace><mn>4</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mspace width="0.167em"></mspace><mn>4</mn><mo stretchy="false" form="postfix">)</mo><mo>∘</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mspace width="0.167em"></mspace><mn>3</mn><mo stretchy="false" form="postfix">)</mo><mo>∘</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mspace width="0.167em"></mspace><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1\,2\,3\,4)=(1\,4)\circ(1\,3)\circ(1\,2)</annotation></semantics></math>를
+확인한다. 각 원소에 세 교환을 차례로 적용한다.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: center;">출발</th>
+<th
+style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mspace width="0.167em"></mspace><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1\,2)</annotation></semantics></math>
+뒤</th>
+<th
+style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mspace width="0.167em"></mspace><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1\,3)</annotation></semantics></math>
+뒤</th>
+<th
+style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mspace width="0.167em"></mspace><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1\,4)</annotation></semantics></math>
+뒤</th>
+<th style="text-align: center;">사이클
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mspace width="0.167em"></mspace><mn>2</mn><mspace width="0.167em"></mspace><mn>3</mn><mspace width="0.167em"></mspace><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1\,2\,3\,4)</annotation></semantics></math>가
+보내는 곳</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">2</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">3</td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">4</td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">5</td>
+</tr>
+</tbody>
+</table>
+<p>넷째 열과 다섯째 열이 같다. 원소 1은 첫 교환에서 2로 옮겨진 뒤 나머지
+교환들이 2를 건드리지 않아 2에 머문다. 2, 3, 4는 각자 한 번 1로
+옮겨졌다가 바로 다음 교환에서 다음 자리로 옮겨진다. 1이 일종의 “중계소”
+노릇을 하는 셈이다.</p>
+<div class="math-proof">
+<p><strong>증명(길이에 대한 귀납).</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">k=2</annotation></semantics></math>이면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mn>1</mn></msub><mspace width="0.167em"></mspace><msub><mi>a</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(a_1\,a_2)</annotation></semantics></math>
+자신이다. 길이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k-1</annotation></semantics></math>에서
+성립한다고 하자.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mn>1</mn></msub><mspace width="0.167em"></mspace><mi>⋯</mi><mspace width="0.167em"></mspace><msub><mi>a</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mn>1</mn></msub><mspace width="0.167em"></mspace><msub><mi>a</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>∘</mo><mi>⋯</mi><mo>∘</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mn>1</mn></msub><mspace width="0.167em"></mspace><msub><mi>a</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">(a_1\,\cdots\,a_{k-1})=(a_1\,a_{k-1})\circ\cdots\circ(a_1\,a_2).</annotation></semantics></math></p>
+<p>양쪽 왼쪽에
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mn>1</mn></msub><mspace width="0.167em"></mspace><msub><mi>a</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(a_1\,a_k)</annotation></semantics></math>를
+하나 더 합성한
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mn>1</mn></msub><mspace width="0.167em"></mspace><msub><mi>a</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>∘</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mn>1</mn></msub><mspace width="0.167em"></mspace><mi>⋯</mi><mspace width="0.167em"></mspace><msub><mi>a</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(a_1\,a_k)\circ(a_1\,\cdots\,a_{k-1})</annotation></semantics></math>이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mn>1</mn></msub><mspace width="0.167em"></mspace><mi>⋯</mi><mspace width="0.167em"></mspace><msub><mi>a</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(a_1\,\cdots\,a_k)</annotation></semantics></math>와
+같음을 보이면 된다. 원소마다 먼저
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mn>1</mn></msub><mi>⋯</mi><msub><mi>a</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(a_1\cdots a_{k-1})</annotation></semantics></math>을,
+다음에
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mn>1</mn></msub><mspace width="0.167em"></mspace><msub><mi>a</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(a_1\,a_k)</annotation></semantics></math>를
+적용한다.</p>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>i</mi></msub><annotation encoding="application/x-tex">a_i</annotation></semantics></math>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>≤</mo><mi>i</mi><mo>≤</mo><mi>k</mi><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">1\le i\le k-2</annotation></semantics></math>):
+사이클이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub><annotation encoding="application/x-tex">a_{i+1}</annotation></semantics></math>로
+보낸다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub><annotation encoding="application/x-tex">a_{i+1}</annotation></semantics></math>은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mn>1</mn></msub><annotation encoding="application/x-tex">a_1</annotation></semantics></math>도
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>k</mi></msub><annotation encoding="application/x-tex">a_k</annotation></semantics></math>도
+아니므로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mn>1</mn></msub><mspace width="0.167em"></mspace><msub><mi>a</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(a_1\,a_k)</annotation></semantics></math>가
+건드리지 않는다. 결과는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub><annotation encoding="application/x-tex">a_{i+1}</annotation></semantics></math>이다.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><annotation encoding="application/x-tex">a_{k-1}</annotation></semantics></math>:
+사이클이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mn>1</mn></msub><annotation encoding="application/x-tex">a_1</annotation></semantics></math>로
+돌려보내고,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mn>1</mn></msub><mspace width="0.167em"></mspace><msub><mi>a</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(a_1\,a_k)</annotation></semantics></math>가
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mn>1</mn></msub><annotation encoding="application/x-tex">a_1</annotation></semantics></math>을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>k</mi></msub><annotation encoding="application/x-tex">a_k</annotation></semantics></math>로
+보낸다. 결과는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>k</mi></msub><annotation encoding="application/x-tex">a_k</annotation></semantics></math>다.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>k</mi></msub><annotation encoding="application/x-tex">a_k</annotation></semantics></math>:
+사이클에 없으므로 그대로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>k</mi></msub><annotation encoding="application/x-tex">a_k</annotation></semantics></math>이고,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mn>1</mn></msub><mspace width="0.167em"></mspace><msub><mi>a</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(a_1\,a_k)</annotation></semantics></math>가
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mn>1</mn></msub><annotation encoding="application/x-tex">a_1</annotation></semantics></math>로
+보낸다. 결과는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mn>1</mn></msub><annotation encoding="application/x-tex">a_1</annotation></semantics></math>이다.</li>
+<li>나머지 원소: 둘 다 건드리지 않는다.</li>
+</ul>
+<p>결과는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mn>1</mn></msub><mo>→</mo><msub><mi>a</mi><mn>2</mn></msub><mo>→</mo><mi>⋯</mi><mo>→</mo><msub><mi>a</mi><mi>k</mi></msub><mo>→</mo><msub><mi>a</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">a_1\to a_2\to\cdots\to a_k\to a_1</annotation></semantics></math>,
+곧
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mn>1</mn></msub><mspace width="0.167em"></mspace><mi>⋯</mi><mspace width="0.167em"></mspace><msub><mi>a</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(a_1\,\cdots\,a_k)</annotation></semantics></math>다.
+새 교환 하나가 고리의 끝
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>→</mo><msub><mi>a</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">a_{k-1}\to a_1</annotation></semantics></math>을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>→</mo><msub><mi>a</mi><mi>k</mi></msub><mo>→</mo><msub><mi>a</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">a_{k-1}\to a_k\to a_1</annotation></semantics></math>로
+한 칸 늘린 것이다.</p>
+</div>
+<p><strong>같은 사이클을 다른 교환들로도 쓸 수 있다.</strong> 이웃한
+원소끼리 바꾸는 꼴도 있다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mn>1</mn></msub><mspace width="0.167em"></mspace><msub><mi>a</mi><mn>2</mn></msub><mspace width="0.167em"></mspace><mi>⋯</mi><mspace width="0.167em"></mspace><msub><mi>a</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mn>1</mn></msub><mspace width="0.167em"></mspace><msub><mi>a</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>∘</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mn>2</mn></msub><mspace width="0.167em"></mspace><msub><mi>a</mi><mn>3</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>∘</mo><mi>⋯</mi><mo>∘</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mspace width="0.167em"></mspace><msub><mi>a</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">(a_1\,a_2\,\cdots\,a_k)=(a_1\,a_2)\circ(a_2\,a_3)\circ\cdots\circ(a_{k-1}\,a_k).</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mspace width="0.167em"></mspace><mn>2</mn><mspace width="0.167em"></mspace><mn>3</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mspace width="0.167em"></mspace><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>∘</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mspace width="0.167em"></mspace><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1\,2\,3)=(1\,2)\circ(2\,3)</annotation></semantics></math>을
+확인하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>→</mo><mn>1</mn><mo>→</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">1\to1\to2</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>→</mo><mn>3</mn><mo>→</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">2\to3\to3</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>→</mo><mn>2</mn><mo>→</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">3\to2\to1</annotation></semantics></math>이다.
+두 꼴 모두 교환이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k-1</annotation></semantics></math>개다.
+개수를 늘려 쓸 수도 있다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mspace width="0.167em"></mspace><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mspace width="0.167em"></mspace><mn>3</mn><mo stretchy="false" form="postfix">)</mo><mo>∘</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mspace width="0.167em"></mspace><mn>3</mn><mo stretchy="false" form="postfix">)</mo><mo>∘</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mspace width="0.167em"></mspace><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1\,2)=(1\,3)\circ(2\,3)\circ(1\,3)</annotation></semantics></math>처럼
+교환 1개짜리를 3개로 쓰거나, 아무 교환
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>∘</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">t\circ t</annotation></semantics></math>로
+두 번 끼워 넣어도 된다. <strong>쓰는 방법과 개수는 하나가
+아니다.</strong> 5절은 그래도 개수의 홀짝만은 바뀌지 않음을 보인다.</p>
+<p><strong>모든 순열은 교환의 합성이다.</strong> 3절에서 모든 순열이
+서로소 사이클의 합성으로 쓰였고, 사이클마다 위 식을 쓰면 된다.
+고정점(길이 1)은 교환이 필요 없고, 항등순열은 교환 0개(빈 합성)다. 예의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mspace width="0.167em"></mspace><mn>3</mn><mspace width="0.167em"></mspace><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mspace width="0.167em"></mspace><mn>5</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mn>6</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\sigma=(1\,3\,2)(4\,5)(6)</annotation></semantics></math>은</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mspace width="0.167em"></mspace><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>∘</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mspace width="0.167em"></mspace><mn>3</mn><mo stretchy="false" form="postfix">)</mo><mo>∘</mo><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mspace width="0.167em"></mspace><mn>5</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\sigma=(1\,2)\circ(1\,3)\circ(4\,5)</annotation></semantics></math></p>
+<p>로, 교환 3개다(적용 순서는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mspace width="0.167em"></mspace><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1\,3)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mspace width="0.167em"></mspace><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1\,2)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mspace width="0.167em"></mspace><mn>5</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(4\,5)</annotation></semantics></math>).
+일반적으로 교환 개수는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><mo stretchy="false" form="prefix">(</mo><mtext mathvariant="normal">사이클 길이</mtext><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>n</mi><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mtext mathvariant="normal">사이클 수</mtext><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\sum(\text{사이클 길이}-1)=n-(\text{사이클 수})</annotation></semantics></math>이고,
+이것이 5절 부호 공식의 지수다.</p>
+<h2 id="부호-교환-개수의-홀짝은-정해져-있다">5. 부호 — 교환 개수의
+홀짝은 정해져 있다</h2>
+<p>교환의 개수는 쓰는 방법마다 다르지만 <strong>홀짝은 항상
+같다.</strong> 이것이 부호를 정의할 수 있는 이유이고, 증명 방법이 둘
+있다.</p>
+<p><strong>(가) 사이클 수로 센다.</strong> 순열
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>π</mi><annotation encoding="application/x-tex">\pi</annotation></semantics></math>에
+교환
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mspace width="0.167em"></mspace><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(a\,b)</annotation></semantics></math>를
+합성하면 사이클 수가 정확히 1 바뀐다.</p>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a,b</annotation></semantics></math>가
+<strong>같은 사이클</strong>에 있으면 그 사이클이 둘로 쪼개진다. 예:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mspace width="0.167em"></mspace><mn>2</mn><mspace width="0.167em"></mspace><mn>3</mn><mspace width="0.167em"></mspace><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1\,2\,3\,4)</annotation></semantics></math>에
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mspace width="0.167em"></mspace><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1\,3)</annotation></semantics></math>을
+먼저 적용하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mspace width="0.167em"></mspace><mn>2</mn><mspace width="0.167em"></mspace><mn>3</mn><mspace width="0.167em"></mspace><mn>4</mn><mo stretchy="false" form="postfix">)</mo><mo>∘</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mspace width="0.167em"></mspace><mn>3</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mspace width="0.167em"></mspace><mn>4</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mspace width="0.167em"></mspace><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1\,2\,3\,4)\circ(1\,3)=(1\,4)(2\,3)</annotation></semantics></math>이다.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a,b</annotation></semantics></math>가
+<strong>다른 사이클</strong>에 있으면 두 사이클이 하나로 합쳐진다. 위
+계산을 거꾸로 읽은 것이다.</li>
+</ul>
+<p>항등순열의 사이클 수는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>이다.
+교환을 하나 곱할 때마다 사이클 수가
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>±</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">\pm1</annotation></semantics></math>
+바뀌므로, 교환
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>개로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>π</mi><annotation encoding="application/x-tex">\pi</annotation></semantics></math>를
+만들었다면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>과
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mi>π</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">n-c(\pi)</annotation></semantics></math>(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>는
+고정점을 포함한 사이클 수)의 홀짝이 같다. 따라서</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">sgn</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>π</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mrow><mspace width="0.167em"></mspace><mi>n</mi><mo>−</mo><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mi>π</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup><mo>=</mo><munder><mo>∏</mo><mtext mathvariant="normal">사이클</mtext></munder><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mrow><mo stretchy="false" form="prefix">(</mo><mtext mathvariant="normal">길이</mtext><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mn>1</mn></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">\operatorname{sgn}(\pi)=(-1)^{\,n-c(\pi)}=\prod_{\text{사이클}}(-1)^{(\text{길이})-1}.</annotation></semantics></math></p>
+<p>예의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>σ</mi><annotation encoding="application/x-tex">\sigma</annotation></semantics></math>는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">n=6</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">c=3</annotation></semantics></math>이므로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">sgn</mi><mo>&#8289;</mo></mrow><mi>σ</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>3</mn></msup><mo>=</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">\operatorname{sgn}\sigma=(-1)^3=-1</annotation></semantics></math>이다.
+사이클별로 보면 길이 3인
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mspace width="0.167em"></mspace><mn>3</mn><mspace width="0.167em"></mspace><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1\,3\,2)</annotation></semantics></math>는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">+1</annotation></semantics></math>,
+길이 2인
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mspace width="0.167em"></mspace><mn>5</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(4\,5)</annotation></semantics></math>는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math>,
+고정점은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">+1</annotation></semantics></math>이다.
+<strong>짝수 길이 사이클이 홀순열</strong>이라는 점이 흔히 헷갈린다.
+3-사이클은 교환 2개이므로 짝이다.</p>
+<p><strong>(나) 역전 쌍으로 센다.</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>&lt;</mo><mi>j</mi></mrow><annotation encoding="application/x-tex">i&lt;j</annotation></semantics></math>인데
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo><mo>&gt;</mo><mi>π</mi><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\pi(i)&gt;\pi(j)</annotation></semantics></math>인
+쌍을 역전이라 한다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>=</mo><mn>3</mn><mspace width="0.167em"></mspace><mn>1</mn><mspace width="0.167em"></mspace><mn>2</mn><mspace width="0.167em"></mspace><mn>5</mn><mspace width="0.167em"></mspace><mn>4</mn><mspace width="0.167em"></mspace><mn>6</mn></mrow><annotation encoding="application/x-tex">\sigma=3\,1\,2\,5\,4\,6</annotation></semantics></math>의
+역전은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(3,1)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(3,2)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>5</mn><mo>,</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(5,4)</annotation></semantics></math>의
+세 쌍이다. 이웃한 두 자리를 맞바꾸면 그 두 값의 순서만 뒤집히므로 역전
+수가 정확히 1 바뀐다. 항등순열의 역전 수는 0이고 아무 교환도 이웃 교환의
+홀수 개로 쓸 수
+있으므로(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mspace width="0.167em"></mspace><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(a\,b)</annotation></semantics></math>는
+이웃 교환
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>−</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2(b-a)-1</annotation></semantics></math>개),
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">sgn</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>π</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mtext mathvariant="normal">역전 수</mtext></msup></mrow><annotation encoding="application/x-tex">\operatorname{sgn}(\pi)=(-1)^{\text{역전 수}}</annotation></semantics></math>이다.
+두 정의는 원소 다섯까지의 모든 순열에서 일치한다(실습 3절).</p>
+<p><strong>부호는 곱을 곱으로 보낸다.</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">sgn</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>σ</mi><mo>∘</mo><mi>τ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">sgn</mi><mo>&#8289;</mo></mrow><mi>σ</mi><mo>⋅</mo><mrow><mi mathvariant="normal">sgn</mi><mo>&#8289;</mo></mrow><mi>τ</mi><mo>,</mo><mspace width="2.0em"></mspace><mrow><mi mathvariant="normal">sgn</mi><mo>&#8289;</mo></mrow><msup><mi>σ</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo>=</mo><mrow><mi mathvariant="normal">sgn</mi><mo>&#8289;</mo></mrow><mi>σ</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\operatorname{sgn}(\sigma\circ\tau)=\operatorname{sgn}\sigma\cdot\operatorname{sgn}\tau,\qquad
+\operatorname{sgn}\sigma^{-1}=\operatorname{sgn}\sigma.</annotation></semantics></math></p>
+<p>교환 개수가 더해지므로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-1)</annotation></semantics></math>의
+거듭제곱이 곱해진다. 그래서 짝순열끼리의 합성은 짝순열이고, 짝순열
+전체는 하나의 군(교대군)을 이룬다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">n\ge2</annotation></semantics></math>이면
+짝순열과 홀순열이 각각
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>!</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">n!/2</annotation></semantics></math>개다.
+교환 하나를 곱하는 사상이 둘 사이의 일대일 대응이기 때문이다.</p>
+<p><strong>순열행렬로 보면.</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>σ</mi></msub><msub><mi>e</mi><mi>j</mi></msub><mo>=</mo><msub><mi>e</mi><mrow><mi>σ</mi><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo></mrow></msub></mrow><annotation encoding="application/x-tex">P_\sigma e_j=e_{\sigma(j)}</annotation></semantics></math>인
+행렬
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mi>σ</mi></msub><annotation encoding="application/x-tex">P_\sigma</annotation></semantics></math>는
+항등행렬의 열을 재배열한 것이다. 교환 하나는 열 두 개를 바꾸므로
+행렬식이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math>배가
+되고,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">det</mi><mo>&#8289;</mo></mrow><msub><mi>P</mi><mi>σ</mi></msub><mo>=</mo><mrow><mi mathvariant="normal">sgn</mi><mo>&#8289;</mo></mrow><mi>σ</mi></mrow><annotation encoding="application/x-tex">\det P_\sigma=\operatorname{sgn}\sigma</annotation></semantics></math>다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi>σ</mi><mo>∘</mo><mi>τ</mi></mrow></msub><mo>=</mo><msub><mi>P</mi><mi>σ</mi></msub><msub><mi>P</mi><mi>τ</mi></msub></mrow><annotation encoding="application/x-tex">P_{\sigma\circ\tau}=P_\sigma P_\tau</annotation></semantics></math>와
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">det</mi><annotation encoding="application/x-tex">\det</annotation></semantics></math>의
+곱셈성(32.3절)이 위의 곱셈 규칙과 같은 말이다.</p>
+<h2 id="교대형식에서-부호가-나오는-이유">6. 교대형식에서 부호가 나오는
+이유</h2>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>개
+입력의 다중선형형식
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>가
+<strong>교대</strong>라는 것은 같은 입력이 두 번 들어가면 0이라는
+뜻이다. 두 자리만 보고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo>+</mo><mi>v</mi><mo>,</mo><mi>u</mi><mo>+</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f(u+v,u+v)=0</annotation></semantics></math>을
+선형성으로 펼치면</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>=</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo>,</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo>,</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo>,</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">0=f(u,u)+f(u,v)+f(v,u)+f(v,v)=f(u,v)+f(v,u)</annotation></semantics></math></p>
+<p>이므로, <strong>두 입력을 맞바꾸면 부호가 바뀐다.</strong> 아무
+재배열
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>σ</mi><annotation encoding="application/x-tex">\sigma</annotation></semantics></math>는
+교환의 곱이므로 교환 하나마다
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math>이
+곱해지고</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>v</mi><mrow><mi>σ</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>v</mi><mrow><mi>σ</mi><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">sgn</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>σ</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>f</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>v</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>v</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">f(v_{\sigma(1)},\dots,v_{\sigma(k)})=\operatorname{sgn}(\sigma)\,f(v_1,\dots,v_k).</annotation></semantics></math></p>
+<p>5절의 결과가 없으면 이 식은 의미가 없다. 같은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>σ</mi><annotation encoding="application/x-tex">\sigma</annotation></semantics></math>를
+교환 3개로 쓰면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math>,
+4개로 쓰면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">+1</annotation></semantics></math>이
+되어 모순이기 때문이다. 홀짝이 정해져 있다는 사실이 교대형식을 일관되게
+만든다. 반대로 <strong>대칭형식</strong>은 모든
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>σ</mi><annotation encoding="application/x-tex">\sigma</annotation></semantics></math>에서
+값이 그대로다.</p>
+<p>아무 다중선형형식
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>에서
+교대형식을 만드는 방법이 <strong>교대화</strong>다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">Alt</mi><mo>&#8289;</mo></mrow><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>v</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>v</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mi>k</mi><mi>!</mi></mrow></mfrac><munder><mo>∑</mo><mi>σ</mi></munder><mrow><mi mathvariant="normal">sgn</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>σ</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>T</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>v</mi><mrow><mi>σ</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>v</mi><mrow><mi>σ</mi><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow></msub><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">(\operatorname{Alt}T)(v_1,\dots,v_k)=\frac1{k!}\sum_{\sigma}\operatorname{sgn}(\sigma)\,T(v_{\sigma(1)},\dots,v_{\sigma(k)}).</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">sgn</mi><annotation encoding="application/x-tex">\operatorname{sgn}</annotation></semantics></math>을
+빼면 대칭화
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Sym</mi><annotation encoding="application/x-tex">\operatorname{Sym}</annotation></semantics></math>이다.
+3차원에서 세 입력의 교대형식은 성분
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,2,3)</annotation></semantics></math>
+하나로 정해진다. 나머지 성분은 첨자가 겹치면 0이고, 서로 다른 첨자의
+재배열이면 그 성분에 부호를 곱한 값이다. 그래서 교대형식의 공간이
+1차원이고(31.3절), 그 하나를 기준 부피로 정한 것이 행렬식이다.</p>
+<h2 id="행렬식의-라이프니츠-공식">7. 행렬식의 라이프니츠 공식</h2>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>의
+열
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>j</mi></msub><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>a</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>e</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">a_j=\sum_ia_{ij}e_i</annotation></semantics></math>를
+기준 부피
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ω</mi><annotation encoding="application/x-tex">\omega</annotation></semantics></math>(단,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>e</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>e</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\omega(e_1,\dots,e_n)=1</annotation></semantics></math>)에
+넣고 다중선형성으로 모두 펼치면</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">det</mi><mo>&#8289;</mo></mrow><mi>A</mi><mo>=</mo><mi>ω</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>a</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mo>∑</mo><mrow><msub><mi>i</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>i</mi><mi>n</mi></msub></mrow></munder><msub><mi>a</mi><mrow><msub><mi>i</mi><mn>1</mn></msub><mn>1</mn></mrow></msub><mi>⋯</mi><msub><mi>a</mi><mrow><msub><mi>i</mi><mi>n</mi></msub><mi>n</mi></mrow></msub><mspace width="0.167em"></mspace><mi>ω</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>e</mi><msub><mi>i</mi><mn>1</mn></msub></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>e</mi><msub><mi>i</mi><mi>n</mi></msub></msub><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\det A=\omega(a_1,\dots,a_n)=\sum_{i_1,\dots,i_n}a_{i_11}\cdots a_{i_nn}\,\omega(e_{i_1},\dots,e_{i_n}).</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>n</mi><mi>n</mi></msup><annotation encoding="application/x-tex">n^n</annotation></semantics></math>개
+항 가운데 첨자가 겹치는 항은 교대성으로 0이다. 남는 것은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>i</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>i</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(i_1,\dots,i_n)</annotation></semantics></math>이
+순열
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>σ</mi><annotation encoding="application/x-tex">\sigma</annotation></semantics></math>인
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>!</mi></mrow><annotation encoding="application/x-tex">n!</annotation></semantics></math>개
+항이고,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>e</mi><mrow><mi>σ</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>e</mi><mrow><mi>σ</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">sgn</mi><mo>&#8289;</mo></mrow><mi>σ</mi></mrow><annotation encoding="application/x-tex">\omega(e_{\sigma(1)},\dots,e_{\sigma(n)})=\operatorname{sgn}\sigma</annotation></semantics></math>이므로</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">det</mi><mo>&#8289;</mo></mrow><mi>A</mi><mo>=</mo><munder><mo>∑</mo><mi>σ</mi></munder><mrow><mi mathvariant="normal">sgn</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>σ</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><msub><mi>a</mi><mrow><mi>σ</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mn>1</mn></mrow></msub><msub><mi>a</mi><mrow><mi>σ</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mn>2</mn></mrow></msub><mi>⋯</mi><msub><mi>a</mi><mrow><mi>σ</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mi>n</mi></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">\det A=\sum_{\sigma}\operatorname{sgn}(\sigma)\,a_{\sigma(1)1}a_{\sigma(2)2}\cdots a_{\sigma(n)n}.</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">A=\begin{pmatrix}2&amp;1&amp;0\\1&amp;3&amp;1\\0&amp;1&amp;4\end{pmatrix}</annotation></semantics></math>이면
+여섯 항은</p>
+<table>
+<thead>
+<tr>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>σ</mi><annotation encoding="application/x-tex">\sigma</annotation></semantics></math>
+(한 줄)</th>
+<th>사이클</th>
+<th style="text-align: right;">부호</th>
+<th style="text-align: right;">항</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mspace width="0.167em"></mspace><mn>2</mn><mspace width="0.167em"></mspace><mn>3</mn></mrow><annotation encoding="application/x-tex">1\,2\,3</annotation></semantics></math></td>
+<td>항등</td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>+</mi><annotation encoding="application/x-tex">+</annotation></semantics></math></td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>⋅</mo><mn>3</mn><mo>⋅</mo><mn>4</mn><mo>=</mo><mn>24</mn></mrow><annotation encoding="application/x-tex">2\cdot3\cdot4=24</annotation></semantics></math></td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mspace width="0.167em"></mspace><mn>3</mn><mspace width="0.167em"></mspace><mn>2</mn></mrow><annotation encoding="application/x-tex">1\,3\,2</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mspace width="0.167em"></mspace><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2\,3)</annotation></semantics></math></td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>−</mi><annotation encoding="application/x-tex">-</annotation></semantics></math></td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>⋅</mo><mn>1</mn><mo>⋅</mo><mn>1</mn><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">2\cdot1\cdot1=2</annotation></semantics></math></td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mspace width="0.167em"></mspace><mn>1</mn><mspace width="0.167em"></mspace><mn>3</mn></mrow><annotation encoding="application/x-tex">2\,1\,3</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mspace width="0.167em"></mspace><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1\,2)</annotation></semantics></math></td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>−</mi><annotation encoding="application/x-tex">-</annotation></semantics></math></td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>⋅</mo><mn>1</mn><mo>⋅</mo><mn>4</mn><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">1\cdot1\cdot4=4</annotation></semantics></math></td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mspace width="0.167em"></mspace><mn>3</mn><mspace width="0.167em"></mspace><mn>1</mn></mrow><annotation encoding="application/x-tex">2\,3\,1</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mspace width="0.167em"></mspace><mn>2</mn><mspace width="0.167em"></mspace><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1\,2\,3)</annotation></semantics></math></td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>+</mi><annotation encoding="application/x-tex">+</annotation></semantics></math></td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>⋅</mo><mn>1</mn><mo>⋅</mo><mn>0</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">1\cdot1\cdot0=0</annotation></semantics></math></td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mspace width="0.167em"></mspace><mn>1</mn><mspace width="0.167em"></mspace><mn>2</mn></mrow><annotation encoding="application/x-tex">3\,1\,2</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mspace width="0.167em"></mspace><mn>3</mn><mspace width="0.167em"></mspace><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1\,3\,2)</annotation></semantics></math></td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>+</mi><annotation encoding="application/x-tex">+</annotation></semantics></math></td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>⋅</mo><mn>1</mn><mo>⋅</mo><mn>1</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">0\cdot1\cdot1=0</annotation></semantics></math></td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mspace width="0.167em"></mspace><mn>2</mn><mspace width="0.167em"></mspace><mn>1</mn></mrow><annotation encoding="application/x-tex">3\,2\,1</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mspace width="0.167em"></mspace><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1\,3)</annotation></semantics></math></td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>−</mi><annotation encoding="application/x-tex">-</annotation></semantics></math></td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>⋅</mo><mn>3</mn><mo>⋅</mo><mn>0</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">0\cdot3\cdot0=0</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p>이고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">det</mi><mo>&#8289;</mo></mrow><mi>A</mi><mo>=</mo><mn>24</mn><mo>−</mo><mn>2</mn><mo>−</mo><mn>4</mn><mo>=</mo><mn>18</mn></mrow><annotation encoding="application/x-tex">\det A=24-2-4=18</annotation></semantics></math>이다.
+3×3의 사루스 규칙은 이 여섯 항을 대각선으로 그려 외우는 방법이다.
+4×4부터는 사루스 규칙이 맞지 않는다. 항이 24개인데 대각선은 8개뿐이기
+때문이다.</p>
+<p>열의 순서를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>σ</mi><annotation encoding="application/x-tex">\sigma</annotation></semantics></math>로
+바꾸면 행렬식에
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">sgn</mi><mo>&#8289;</mo></mrow><mi>σ</mi></mrow><annotation encoding="application/x-tex">\operatorname{sgn}\sigma</annotation></semantics></math>가
+곱해진다. 여섯 가지 열 순서에서 행렬식은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>±</mi><mn>18</mn></mrow><annotation encoding="application/x-tex">\pm18</annotation></semantics></math>이다.
+라이프니츠 공식은 정의와 성질을 보이는 데 쓰고 계산에는 쓰지 않는다.
+항이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>!</mi></mrow><annotation encoding="application/x-tex">n!</annotation></semantics></math>개라서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>20</mn></mrow><annotation encoding="application/x-tex">n=20</annotation></semantics></math>이면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.4</mn><mo>×</mo><msup><mn>10</mn><mn>18</mn></msup></mrow><annotation encoding="application/x-tex">2.4\times10^{18}</annotation></semantics></math>개다.
+실제 계산은 소거(21.4절, LU 분해는 43.6절)로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>n</mi><mn>3</mn></msup><annotation encoding="application/x-tex">n^3</annotation></semantics></math>
+정도의 연산에 끝낸다.</p>
+<h3 id="전치해도-행렬식이-같은-이유-순열을-거꾸로-읽기">7.1 전치해도
+행렬식이 같은 이유 — 순열을 거꾸로 읽기</h3>
+<p>라이프니츠 공식의 한 항
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mrow><mi>σ</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mn>1</mn></mrow></msub><msub><mi>a</mi><mrow><mi>σ</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mn>2</mn></mrow></msub><mi>⋯</mi><msub><mi>a</mi><mrow><mi>σ</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mi>n</mi></mrow></msub></mrow><annotation encoding="application/x-tex">a_{\sigma(1)1}a_{\sigma(2)2}\cdots a_{\sigma(n)n}</annotation></semantics></math>은
+행렬에서 <strong>각 열에서 하나씩, 각 행에서도 하나씩</strong> 고른
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>개
+칸의 곱이다. 고른 칸의 위치는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>σ</mi><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="0.167em"></mspace><mi>j</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(\sigma(j),\,j)</annotation></semantics></math>,
+곧
+“<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>열에서는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\sigma(j)</annotation></semantics></math>행”이다.
+체스판에 서로 잡지 않는 룩
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>개를
+놓은 배치이고, 순열행렬
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mi>σ</mi></msub><annotation encoding="application/x-tex">P_\sigma</annotation></semantics></math>의
+1이 놓인 자리와 같다.</p>
+<p>전치
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mi mathvariant="sans-serif">𝖳</mi></msup><annotation encoding="application/x-tex">A^{\mathsf T}</annotation></semantics></math>의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo>,</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(i,j)</annotation></semantics></math>
+성분은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mrow><mi>j</mi><mi>i</mi></mrow></msub><annotation encoding="application/x-tex">a_{ji}</annotation></semantics></math>이므로</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">det</mi><mo>&#8289;</mo></mrow><msup><mi>A</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mo>=</mo><munder><mo>∑</mo><mi>σ</mi></munder><mrow><mi mathvariant="normal">sgn</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>σ</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><msub><mi>a</mi><mrow><mn>1</mn><mi>σ</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></msub><msub><mi>a</mi><mrow><mn>2</mn><mi>σ</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow></msub><mi>⋯</mi><msub><mi>a</mi><mrow><mi>n</mi><mi>σ</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow></msub></mrow><annotation encoding="application/x-tex">\det A^{\mathsf T}=\sum_\sigma\operatorname{sgn}(\sigma)\,a_{1\sigma(1)}a_{2\sigma(2)}\cdots a_{n\sigma(n)}</annotation></semantics></math></p>
+<p>이다. 이번에는
+“<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>행에서는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\sigma(i)</annotation></semantics></math>열”로
+고른 칸들의 곱이다. 같은 칸의 모음을 열 기준으로 다시 읽어 보자.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>행의
+칸이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\sigma(i)</annotation></semantics></math>열에
+있다는 것은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>=</mo><mi>σ</mi><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">j=\sigma(i)</annotation></semantics></math>열의
+칸이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>=</mo><msup><mi>σ</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">i=\sigma^{-1}(j)</annotation></semantics></math>행에
+있다는 뜻이다. 곱셈은 순서와 무관하므로</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mrow><mn>1</mn><mi>σ</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></msub><mi>⋯</mi><msub><mi>a</mi><mrow><mi>n</mi><mi>σ</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow></msub><mo>=</mo><msub><mi>a</mi><mrow><mi>τ</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mn>1</mn></mrow></msub><mi>⋯</mi><msub><mi>a</mi><mrow><mi>τ</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mi>n</mi></mrow></msub><mo>,</mo><mspace width="2.0em"></mspace><mi>τ</mi><mo>=</mo><msup><mi>σ</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">a_{1\sigma(1)}\cdots a_{n\sigma(n)}=a_{\tau(1)1}\cdots a_{\tau(n)n},\qquad \tau=\sigma^{-1}.</annotation></semantics></math></p>
+<p>따라서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">det</mi><mo>&#8289;</mo></mrow><msup><mi>A</mi><mi mathvariant="sans-serif">𝖳</mi></msup></mrow><annotation encoding="application/x-tex">\det A^{\mathsf T}</annotation></semantics></math>의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>σ</mi><annotation encoding="application/x-tex">\sigma</annotation></semantics></math>
+항은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">det</mi><mo>&#8289;</mo></mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">\det A</annotation></semantics></math>의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>σ</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><annotation encoding="application/x-tex">\sigma^{-1}</annotation></semantics></math>
+항과 <strong>같은 칸들의 곱</strong>이다. 두 가지만 확인하면 된다.</p>
+<ol type="1">
+<li><strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>↦</mo><msup><mi>σ</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\sigma\mapsto\sigma^{-1}</annotation></semantics></math>은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>!</mi></mrow><annotation encoding="application/x-tex">n!</annotation></semantics></math>개
+순열을 빠짐없이 한 번씩 짝짓는다.</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msup><mi>σ</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo>=</mo><mi>σ</mi></mrow><annotation encoding="application/x-tex">(\sigma^{-1})^{-1}=\sigma</annotation></semantics></math>이기
+때문이다. 그래서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">det</mi><mo>&#8289;</mo></mrow><msup><mi>A</mi><mi mathvariant="sans-serif">𝖳</mi></msup></mrow><annotation encoding="application/x-tex">\det A^{\mathsf T}</annotation></semantics></math>의
+항들은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">det</mi><mo>&#8289;</mo></mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">\det A</annotation></semantics></math>의
+항들을 순서만 바꿔 모은 것이다.</li>
+<li><strong>짝지어진 두 항의 부호가 같다.</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">sgn</mi><mo>&#8289;</mo></mrow><msup><mi>σ</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo>=</mo><mrow><mi mathvariant="normal">sgn</mi><mo>&#8289;</mo></mrow><mi>σ</mi></mrow><annotation encoding="application/x-tex">\operatorname{sgn}\sigma^{-1}=\operatorname{sgn}\sigma</annotation></semantics></math>다.
+사이클로 보면 분명하다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>σ</mi><annotation encoding="application/x-tex">\sigma</annotation></semantics></math>가
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>→</mo><mn>3</mn><mo>→</mo><mn>2</mn><mo>→</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">1\to3\to2\to1</annotation></semantics></math>로
+돌면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>σ</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><annotation encoding="application/x-tex">\sigma^{-1}</annotation></semantics></math>은
+같은 고리를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>→</mo><mn>2</mn><mo>→</mo><mn>3</mn><mo>→</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">1\to2\to3\to1</annotation></semantics></math>로
+거꾸로 돈다. 각 사이클의 원소와 길이는 그대로이고 방향만 바뀌므로 사이클
+수가 같다. 따라서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>n</mi><mo>−</mo><mi>c</mi></mrow></msup></mrow><annotation encoding="application/x-tex">(-1)^{n-c}</annotation></semantics></math>도
+같다. 순열행렬로 보면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>P</mi><mi>σ</mi><mi mathvariant="sans-serif">𝖳</mi></msubsup><mo>=</mo><msub><mi>P</mi><msup><mi>σ</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup></msub></mrow><annotation encoding="application/x-tex">P_\sigma^{\mathsf T}=P_{\sigma^{-1}}</annotation></semantics></math>이다(룩
+배치를 대각선에 대해 뒤집은 것). 역전 쌍으로 보아도
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>σ</mi><annotation encoding="application/x-tex">\sigma</annotation></semantics></math>의
+역전
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo>&lt;</mo><mi>j</mi><mo>,</mo><mspace width="0.222em"></mspace><mi>σ</mi><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo><mo>&gt;</mo><mi>σ</mi><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(i&lt;j,\ \sigma(i)&gt;\sigma(j))</annotation></semantics></math>이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>σ</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><annotation encoding="application/x-tex">\sigma^{-1}</annotation></semantics></math>의
+역전
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>σ</mi><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo><mo>&lt;</mo><mi>σ</mi><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="0.222em"></mspace><mi>j</mi><mo>&gt;</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(\sigma(j)&lt;\sigma(i),\ j&gt;i)</annotation></semantics></math>과
+하나씩 대응한다.</li>
+</ol>
+<p>그러므로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">det</mi><mo>&#8289;</mo></mrow><msup><mi>A</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mo>=</mo><mrow><mi mathvariant="normal">det</mi><mo>&#8289;</mo></mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">\det A^{\mathsf T}=\det A</annotation></semantics></math>다.
+대칭인 위의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>로는
+차이가 보이지 않으므로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>5</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>6</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>7</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">B=\begin{pmatrix}1&amp;2&amp;3\\4&amp;1&amp;5\\6&amp;7&amp;1\end{pmatrix}</annotation></semantics></math>로
+확인하자.</p>
+<table style="width:99%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 22%" />
+<col style="width: 22%" />
+<col style="width: 22%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>σ</mi><annotation encoding="application/x-tex">\sigma</annotation></semantics></math></th>
+<th style="text-align: right;">부호</th>
+<th
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">det</mi><mo>&#8289;</mo></mrow><mi>B</mi></mrow><annotation encoding="application/x-tex">\det B</annotation></semantics></math>의
+항(열마다
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\sigma(j)</annotation></semantics></math>행)</th>
+<th
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">det</mi><mo>&#8289;</mo></mrow><msup><mi>B</mi><mi mathvariant="sans-serif">𝖳</mi></msup></mrow><annotation encoding="application/x-tex">\det B^{\mathsf T}</annotation></semantics></math>의
+항(행마다
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\sigma(i)</annotation></semantics></math>열)</th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>σ</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><annotation encoding="application/x-tex">\sigma^{-1}</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mspace width="0.167em"></mspace><mn>2</mn><mspace width="0.167em"></mspace><mn>3</mn></mrow><annotation encoding="application/x-tex">1\,2\,3</annotation></semantics></math></td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>+</mi><annotation encoding="application/x-tex">+</annotation></semantics></math></td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>⋅</mo><mn>1</mn><mo>⋅</mo><mn>1</mn><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">1\cdot1\cdot1=1</annotation></semantics></math></td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mspace width="0.167em"></mspace><mn>2</mn><mspace width="0.167em"></mspace><mn>3</mn></mrow><annotation encoding="application/x-tex">1\,2\,3</annotation></semantics></math></td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mspace width="0.167em"></mspace><mn>3</mn><mspace width="0.167em"></mspace><mn>2</mn></mrow><annotation encoding="application/x-tex">1\,3\,2</annotation></semantics></math></td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>−</mi><annotation encoding="application/x-tex">-</annotation></semantics></math></td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>⋅</mo><mn>7</mn><mo>⋅</mo><mn>5</mn><mo>=</mo><mn>35</mn></mrow><annotation encoding="application/x-tex">1\cdot7\cdot5=35</annotation></semantics></math></td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>35</mn><annotation encoding="application/x-tex">35</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mspace width="0.167em"></mspace><mn>3</mn><mspace width="0.167em"></mspace><mn>2</mn></mrow><annotation encoding="application/x-tex">1\,3\,2</annotation></semantics></math></td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mspace width="0.167em"></mspace><mn>1</mn><mspace width="0.167em"></mspace><mn>3</mn></mrow><annotation encoding="application/x-tex">2\,1\,3</annotation></semantics></math></td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>−</mi><annotation encoding="application/x-tex">-</annotation></semantics></math></td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>⋅</mo><mn>2</mn><mo>⋅</mo><mn>1</mn><mo>=</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">4\cdot2\cdot1=8</annotation></semantics></math></td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>8</mn><annotation encoding="application/x-tex">8</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mspace width="0.167em"></mspace><mn>1</mn><mspace width="0.167em"></mspace><mn>3</mn></mrow><annotation encoding="application/x-tex">2\,1\,3</annotation></semantics></math></td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mspace width="0.167em"></mspace><mn>3</mn><mspace width="0.167em"></mspace><mn>1</mn></mrow><annotation encoding="application/x-tex">2\,3\,1</annotation></semantics></math></td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>+</mi><annotation encoding="application/x-tex">+</annotation></semantics></math></td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mn>21</mn></msub><msub><mi>a</mi><mn>32</mn></msub><msub><mi>a</mi><mn>13</mn></msub><mo>=</mo><mn>4</mn><mo>⋅</mo><mn>7</mn><mo>⋅</mo><mn>3</mn><mo>=</mo><mn>84</mn></mrow><annotation encoding="application/x-tex">a_{21}a_{32}a_{13}=4\cdot7\cdot3=84</annotation></semantics></math></td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mn>12</mn></msub><msub><mi>a</mi><mn>23</mn></msub><msub><mi>a</mi><mn>31</mn></msub><mo>=</mo><mn>2</mn><mo>⋅</mo><mn>5</mn><mo>⋅</mo><mn>6</mn><mo>=</mo><mn>60</mn></mrow><annotation encoding="application/x-tex">a_{12}a_{23}a_{31}=2\cdot5\cdot6=60</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mspace width="0.167em"></mspace><mn>1</mn><mspace width="0.167em"></mspace><mn>2</mn></mrow><annotation encoding="application/x-tex">3\,1\,2</annotation></semantics></math></td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mspace width="0.167em"></mspace><mn>1</mn><mspace width="0.167em"></mspace><mn>2</mn></mrow><annotation encoding="application/x-tex">3\,1\,2</annotation></semantics></math></td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>+</mi><annotation encoding="application/x-tex">+</annotation></semantics></math></td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mn>31</mn></msub><msub><mi>a</mi><mn>12</mn></msub><msub><mi>a</mi><mn>23</mn></msub><mo>=</mo><mn>6</mn><mo>⋅</mo><mn>2</mn><mo>⋅</mo><mn>5</mn><mo>=</mo><mn>60</mn></mrow><annotation encoding="application/x-tex">a_{31}a_{12}a_{23}=6\cdot2\cdot5=60</annotation></semantics></math></td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mn>13</mn></msub><msub><mi>a</mi><mn>21</mn></msub><msub><mi>a</mi><mn>32</mn></msub><mo>=</mo><mn>3</mn><mo>⋅</mo><mn>4</mn><mo>⋅</mo><mn>7</mn><mo>=</mo><mn>84</mn></mrow><annotation encoding="application/x-tex">a_{13}a_{21}a_{32}=3\cdot4\cdot7=84</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mspace width="0.167em"></mspace><mn>3</mn><mspace width="0.167em"></mspace><mn>1</mn></mrow><annotation encoding="application/x-tex">2\,3\,1</annotation></semantics></math></td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mspace width="0.167em"></mspace><mn>2</mn><mspace width="0.167em"></mspace><mn>1</mn></mrow><annotation encoding="application/x-tex">3\,2\,1</annotation></semantics></math></td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>−</mi><annotation encoding="application/x-tex">-</annotation></semantics></math></td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mo>⋅</mo><mn>1</mn><mo>⋅</mo><mn>3</mn><mo>=</mo><mn>18</mn></mrow><annotation encoding="application/x-tex">6\cdot1\cdot3=18</annotation></semantics></math></td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>18</mn><annotation encoding="application/x-tex">18</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mspace width="0.167em"></mspace><mn>2</mn><mspace width="0.167em"></mspace><mn>1</mn></mrow><annotation encoding="application/x-tex">3\,2\,1</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p>교환과 항등은 자기 자신의 역이라 같은 줄에서 값이 같다. 두 3-사이클은
+서로의 역이라 84와 60이 자리를 바꿀 뿐이다. 두 합은 모두
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mn>35</mn><mo>−</mo><mn>8</mn><mo>+</mo><mn>84</mn><mo>+</mo><mn>60</mn><mo>−</mo><mn>18</mn><mo>=</mo><mn>84</mn></mrow><annotation encoding="application/x-tex">1-35-8+84+60-18=84</annotation></semantics></math>다.</p>
+<p><strong>이 결과가 주는 것.</strong> 열에 대해 성립한 성질(교대성, 열
+연산, 열 전개)이 모두 행에도 성립한다. 행 두 개를 바꾸면 부호가 바뀌고,
+한 행의 배수를 다른 행에 더해도 행렬식이 그대로이며, 행을 따라 여인수
+전개를 해도 된다. 32.2절처럼 행렬식을 “열벡터들이 만드는 부피의 배율”로
+정의했는데 행벡터들이 만드는 부피도 같은 값이라는 것은 기하만으로는 바로
+보이지 않는다. 순열을 거꾸로 읽는 이 계산이 그 이유다. 직교행렬
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>Q</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>Q</mi><mo>=</mo><mi>I</mi></mrow><annotation encoding="application/x-tex">Q^{\mathsf T}Q=I</annotation></semantics></math>에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">det</mi><mo>&#8289;</mo></mrow><mi>Q</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">(\det Q)^2=1</annotation></semantics></math>을
+얻는 데도 이 사실을 쓴다.</p>
+<div id="feedback-note" class="volume-feedback">
+<p><a
+href="mailto:addition.and.multiplication@gmail.com?subject=%E3%80%8A%EB%8D%94%ED%95%98%EA%B8%B0%EC%99%80%20%EA%B3%B1%ED%95%98%EA%B8%B0%E3%80%8B%20%EC%88%9C%EC%97%B4%C2%B7%EC%82%AC%EC%9D%B4%ED%81%B4%C2%B7%EB%B6%80%ED%98%B8%20%E2%80%94%20%EA%B5%90%EB%8C%80%ED%98%95%EC%8B%9D%EA%B3%BC%20%ED%96%89%EB%A0%AC%EC%8B%9D%EC%9D%84%20%EA%B3%84%EC%82%B0%ED%95%98%EB%8A%94%20%EC%96%B8%EC%96%B4%20%E2%80%94%20%EB%B6%80%EB%A1%9D%EC%97%90%20%EB%8C%80%ED%95%9C%20%EC%9D%98%EA%B2%AC">이
+부록에 의견 보내기</a></p>
+</div>
+</body>
+</html>

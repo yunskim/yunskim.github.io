@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ko" xml:lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>“5개 이상이면 카이제곱 검정을 쓸 수 있다”는 말은 사실인가? — 부록</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" data-external="1" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400..700&amp;family=Noto+Serif+KR:wght@400..700&amp;display=swap">
+  <style>
+    /* Adapt the Tufte CSS layout to Pandoc's flat book markup. */
+    html {
+      --book-serif: "Noto Serif KR", "Noto Serif CJK KR", serif;
+      --book-sans: "Noto Sans KR", "Noto Sans CJK KR", sans-serif;
+      --book-mono: Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      --reading-width: 42rem;
+      color: #111;
+      background: #fffff8;
+      color-scheme: light;
+      font-family: var(--book-serif);
+    }
+
+    body {
+      box-sizing: border-box;
+      max-width: 88rem;
+      padding: 3rem clamp(1.25rem, 10vw, 9rem) 5rem;
+      font-size: 1.0625rem;
+      line-height: 1.75;
+      word-break: keep-all;
+    }
+
+    body > :is(header, nav, p, ul, ol, dl, blockquote, pre, div.sourceCode, hr, h1, h2, h3, h4, h5, h6) {
+      max-width: var(--reading-width);
+    }
+
+    body > :is(ul, ol) {
+      box-sizing: border-box;
+    }
+
+    .math-statement,
+    .math-proof {
+      box-sizing: border-box;
+      max-width: var(--reading-width);
+      margin-block: 1.25rem;
+      padding: 0.65rem clamp(0.75rem, 2.5vw, 1.25rem);
+    }
+
+    .math-statement {
+      border-inline-start: 0.25rem solid #416858;
+      background: #edf3ed;
+    }
+
+    .math-proof {
+      border-inline-start: 0.125rem solid #a8b7af;
+    }
+
+    :is(.math-statement, .math-proof) > :first-child {
+      margin-top: 0;
+    }
+
+    :is(.math-statement, .math-proof) > :last-child {
+      margin-bottom: 0;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--book-serif);
+    }
+
+    table, figcaption {
+      font-family: var(--book-sans);
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      line-height: 1.35;
+    }
+
+    h1 {
+      font-weight: 400;
+      margin-top: 4rem;
+      margin-bottom: 1.5rem;
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      font-style: italic;
+      font-weight: 400;
+      margin-top: 2.1rem;
+      margin-bottom: 1.4rem;
+    }
+
+    h3 {
+      font-size: 1.7rem;
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1;
+      margin-top: 2rem;
+      margin-bottom: 1.4rem;
+    }
+
+    h1[id="노트"] {
+      font-size: 1.9rem;
+    }
+
+    h2.note-group-heading {
+      font-size: 1.25rem;
+      font-style: normal;
+      font-weight: 600;
+      margin-top: 1.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    #title-block-header {
+      margin-bottom: 3.5rem;
+      text-align: left;
+    }
+
+    #title-block-header h1 {
+      margin: 0;
+      font-size: clamp(2.3rem, 5vw, 3.7rem);
+      font-weight: 400;
+      letter-spacing: -0.035em;
+    }
+
+    a:any-link {
+      color: inherit;
+      font-style: italic;
+      text-decoration-line: underline;
+      text-decoration-skip-ink: auto;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.18em;
+    }
+
+    a:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 0.15em;
+    }
+
+    body > hr {
+      width: min(100%, var(--reading-width));
+      margin: 1em 0;
+      border: 0;
+      border-top: 1px solid #ccc;
+    }
+
+    body > table {
+      max-width: 100%;
+      font-size: 0.9em;
+      line-height: 1.5;
+    }
+
+    body > figure {
+      max-width: var(--reading-width);
+      margin: 1.6rem 0;
+    }
+
+    figcaption {
+      margin-top: 0.6rem;
+      color: #555;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+
+    pre,
+    pre > code {
+      font-family: var(--book-mono);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      font-variant-ligatures: none;
+      tab-size: 4;
+    }
+
+    pre > code.sourceCode > span {
+      line-height: inherit;
+    }
+
+    @media screen {
+      div.sourceCode {
+        overflow: visible;
+      }
+
+      pre {
+        box-sizing: border-box;
+        max-width: 100%;
+        padding-inline: 0.75rem;
+        overflow-x: auto;
+        white-space: pre;
+        word-break: normal;
+        overflow-wrap: normal;
+      }
+
+      pre > code,
+      pre > code.sourceCode {
+        white-space: pre;
+        word-break: normal;
+        overflow-wrap: normal;
+      }
+    }
+
+    .fullwidth > figure {
+      max-width: 62rem;
+      margin: 1.6rem 0;
+    }
+
+    .fullwidth img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .margin-toggle {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+    }
+
+    .margin-toggle + label {
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 0.15em;
+    }
+
+    .margin-toggle:focus-visible + label {
+      outline: 2px solid currentColor;
+      outline-offset: 0.15em;
+    }
+
+    .sidenote-number,
+    .sidenote > sup {
+      font-size: 0.75em;
+      vertical-align: super;
+      line-height: 0;
+    }
+
+    .sidenote,
+    .marginnote {
+      display: none;
+      color: #555;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+
+    .heading-with-sidenote > .sidenote {
+      font-weight: normal;
+      font-style: normal;
+    }
+
+    .margin-toggle:checked + label + :is(.sidenote, .marginnote) {
+      display: block;
+      margin: 0.5rem 0;
+    }
+
+    /* Leave room for the reading column, note gap, and outer gutter. */
+    @media screen and (min-width: 60rem) {
+      :is(p, li, .heading-with-sidenote) > :is(.sidenote, .marginnote),
+      :is(p, li, .heading-with-sidenote) > .margin-toggle:checked + label + :is(.sidenote, .marginnote) {
+        --note-width: min(14rem, calc(90vw - var(--reading-width) - 3rem));
+        display: block;
+        float: right;
+        clear: right;
+        width: var(--note-width);
+        margin: 0 calc(-1.75rem - var(--note-width)) 0.5rem 0;
+        overflow-wrap: anywhere;
+      }
+
+      .margin-toggle,
+      .margin-toggle + label:not(.sidenote-number) {
+        display: none;
+      }
+
+      .margin-toggle + .sidenote-number {
+        cursor: auto;
+        text-decoration: none;
+      }
+    }
+
+    math[display="block"] {
+      margin-block: 0.55rem;
+    }
+
+    p:has(> math[display="block"]) {
+      overflow-x: auto;
+    }
+
+    @media screen and (min-width: 68rem) {
+      body > figure:has(> figcaption) {
+        display: grid;
+        grid-template-columns: minmax(0, var(--reading-width)) minmax(8rem, 14rem);
+        gap: 1.75rem;
+        max-width: 57.75rem;
+        align-items: start;
+      }
+
+      body > figure > figcaption {
+        margin-top: 0.2rem;
+      }
+    }
+
+    @media screen and (max-width: 48rem) {
+      body {
+        padding: 1.6rem 1.25rem 3rem;
+        font-size: 1rem;
+      }
+    }
+
+    .page-jump {
+      position: fixed;
+      right: max(0.75rem, env(safe-area-inset-right));
+      bottom: max(0.75rem, env(safe-area-inset-bottom));
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid #a8b7af;
+      border-radius: 0.65rem;
+      background: #fffff8;
+      box-shadow: 0 2px 8px #20393022;
+    }
+
+    .page-jump button {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 34px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: #294c3e;
+      cursor: pointer;
+    }
+
+    .page-jump-icon {
+      display: grid;
+      grid-auto-rows: 5px;
+      align-items: center;
+    }
+
+    .page-jump-icon span {
+      box-sizing: border-box;
+      width: 8px;
+      height: 8px;
+      border-top: 2px solid currentColor;
+      border-left: 2px solid currentColor;
+      transform: translateY(2px) rotate(45deg);
+    }
+
+    .page-jump-icon.is-down {
+      transform: rotate(180deg);
+    }
+
+    .page-jump button + button {
+      border-block-start: 1px solid #d8e0d8;
+    }
+
+    .page-jump button:disabled {
+      color: #687870;
+      opacity: 0.55;
+      cursor: default;
+    }
+
+    .page-jump button:enabled:hover {
+      background: #edf3ed;
+    }
+
+    .page-jump button:focus-visible {
+      outline: 2px solid #416858;
+      outline-offset: -3px;
+    }
+
+    @media print {
+      .page-jump {
+        display: none;
+      }
+
+      html {
+        background: #fff;
+      }
+
+      body {
+        max-width: none;
+        padding: 0;
+      }
+
+      body > :is(header, nav, p, ul, ol, dl, blockquote, pre, hr, figure, h1, h2, h3, h4, h5, h6) {
+        max-width: none;
+      }
+
+      .math-statement,
+      .math-proof {
+        max-width: none;
+      }
+
+      .margin-toggle,
+      .margin-toggle + label {
+        display: none;
+      }
+
+      .sidenote,
+      .marginnote {
+        display: block;
+      }
+
+      body > figure,
+      .fullwidth > figure {
+        break-inside: avoid;
+      }
+    }
+  </style>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const controls = document.createElement("nav");
+      controls.className = "page-jump";
+      controls.setAttribute("aria-label", "페이지 이동");
+
+      const page = document.scrollingElement;
+      const chapters = [...document.querySelectorAll('a[id^="xref-"]')]
+        .filter(anchor => /^xref-[0-9]+[a-z]*$/.test(anchor.id))
+        .map(anchor => {
+          const parent = anchor.closest("p") ?? anchor;
+          const heading = parent.previousElementSibling;
+          return { anchor, start: heading?.matches("h3") ? heading : anchor };
+        });
+      const neighbors = document.getElementById("page-chapter-neighbors")?.dataset;
+      const buttons = new Map();
+
+      function chapterTarget(direction) {
+        if (!chapters.length) return null;
+        let first = 0;
+        let last = chapters.length;
+        while (first < last) {
+          const middle = Math.floor((first + last) / 2);
+          if (chapters[middle].start.getBoundingClientRect().top <= 8) first = middle + 1;
+          else last = middle;
+        }
+        const current = first - 1;
+        const index = direction === "previous" ? current - 1 : current + 1;
+        const chapter = chapters[index];
+        return chapter ? "#" + chapter.anchor.id : neighbors?.[direction] ?? null;
+      }
+
+      for (const [action, label, down, count] of [
+        ["top", "맨 위로", false, 2],
+        ["previous", "이전 장", false, 1],
+        ["next", "다음 장", true, 1],
+        ["bottom", "맨 아래로", true, 2],
+      ]) {
+        const button = document.createElement("button");
+        button.type = "button";
+        const icon = document.createElement("span");
+        icon.className = down ? "page-jump-icon is-down" : "page-jump-icon";
+        icon.setAttribute("aria-hidden", "true");
+        for (let i = 0; i < count; i++) icon.append(document.createElement("span"));
+        button.append(icon);
+        button.title = label;
+        button.setAttribute("aria-label", label);
+        button.addEventListener("click", () => {
+          if (action === "previous" || action === "next") {
+            const target = chapterTarget(action);
+            if (target) window.location.assign(target);
+          } else {
+            window.scrollTo({ top: action === "bottom" ? page.scrollHeight : 0, behavior: "instant" });
+          }
+        });
+        buttons.set(action, button);
+        controls.append(button);
+      }
+
+      function updateChapterButtons() {
+        for (const direction of ["previous", "next"]) {
+          buttons.get(direction).disabled = !chapterTarget(direction);
+        }
+      }
+
+      document.body.append(controls);
+      updateChapterButtons();
+      window.addEventListener("scroll", updateChapterButtons, { passive: true });
+      window.addEventListener("resize", updateChapterButtons);
+    });
+  </script>
+<meta name="description" content="《더하기와 곱하기》 — “5개 이상이면 카이제곱 검정을 쓸 수 있다”는 말은 사실인가? — 부록. 주요 내용: 먼저 말로 설명하기: 계산 가능성과 근사의 정확성은 다르다, 수식으로 설명하기 ①: 도수의 정규근사, 수식으로 설명하기 ②: 선형대수로 보면 “차원”과 “근사”가 분리된다.">
+<link rel="canonical" href="https://yunskim.github.io/notes/expected-counts.html">
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">“5개 이상이면 카이제곱 검정을 쓸 수 있다”는 말은
+사실인가? — 부록</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#먼저-말로-설명하기-계산-가능성과-근사의-정확성은-다르다"
+id="toc-먼저-말로-설명하기-계산-가능성과-근사의-정확성은-다르다">1. 먼저
+말로 설명하기: 계산 가능성과 근사의 정확성은 다르다</a></li>
+<li><a href="#수식으로-설명하기-①-도수의-정규근사"
+id="toc-수식으로-설명하기-①-도수의-정규근사">2. 수식으로 설명하기 ①:
+도수의 정규근사</a></li>
+<li><a
+href="#수식으로-설명하기-②-선형대수로-보면-차원과-근사가-분리된다"
+id="toc-수식으로-설명하기-②-선형대수로-보면-차원과-근사가-분리된다">3.
+수식으로 설명하기 ②: 선형대수로 보면 “차원”과 “근사”가 분리된다</a></li>
+<li><a href="#수식으로-설명하기-③-우도비를-이차식으로-바꾸는-근사"
+id="toc-수식으로-설명하기-③-우도비를-이차식으로-바꾸는-근사">4. 수식으로
+설명하기 ③: 우도비를 이차식으로 바꾸는 근사</a></li>
+<li><a href="#기대가-5면-충분을-모든-경우를-세어-검사하기"
+id="toc-기대가-5면-충분을-모든-경우를-세어-검사하기">5. “기대가 5면
+충분”을 모든 경우를 세어 검사하기</a>
+<ul>
+<li><a href="#분할표에서도-확인하기" id="toc-분할표에서도-확인하기">5.1
+2×2 분할표에서도 확인하기</a></li>
+</ul></li>
+<li><a href="#이-기준은-언제부터-믿게-되었나"
+id="toc-이-기준은-언제부터-믿게-되었나">6. 이 기준은 언제부터 믿게
+되었나?</a></li>
+<li><a href="#그러면-실제로-무엇을-해야-하나"
+id="toc-그러면-실제로-무엇을-해야-하나">7. 그러면 실제로 무엇을 해야
+하나?</a></li>
+<li><a href="#출처와-직접-계산의-구분"
+id="toc-출처와-직접-계산의-구분">8. 출처와 직접 계산의 구분</a></li>
+</ul>
+</nav>
+<p><a href="../index.html">전체 목차</a> · <a
+href="../index.html#노트">노트 목록</a></p>
+<span id="개-이상이면-카이제곱-검정을-쓸-수-있다는-말은-사실인가-부록"></span>
+<p><a href="chi-square.html">카이제곱 계산</a>에서 이어진다.
+<strong>통계 전반에 적용되는 최소 표본 수 5라는 법칙은 없다.</strong>
+Pearson 도수 검정에서 흔히 말하는 5는 귀무가설 아래의 <strong>칸별
+기대도수</strong>에 관한 경험칙이다. 표본 전체의 크기, 관측도수, 집단별
+표본 수와 구분해야 한다. 이 노트는 말 → 근사의 유도 → 모든 경우의 정확
+계산 → 역사 → 분석 선택 순서로 확인한다. <span>재현 코드</span>,
+<span>계산 결과</span>를 제공한다.</p>
+<h2 id="먼저-말로-설명하기-계산-가능성과-근사의-정확성은-다르다">1. 먼저
+말로 설명하기: 계산 가능성과 근사의 정확성은 다르다</h2>
+<p>도수는 0, 1, 2처럼 정수만 취한다. 카이제곱분포는 연속적인 곡선이다.
+이산적인 도수에서 계산한 통계량의 꼬리확률을 연속 곡선의 면적으로 대신
+구해도 되는지가 문제다. 기대도수가 커지면 이 대체가 보통 좋아진다.
+그러나 기대도수가 4.99에서 5.00이 되는 순간 정확해지는 경계는 없다.</p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mi>i</mi></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">E_i&gt;0</annotation></semantics></math>이면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>O</mi><mi>i</mi></msub><mo>−</mo><msub><mi>E</mi><mi>i</mi></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mi>/</mi><msub><mi>E</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">(O_i-E_i)^2/E_i</annotation></semantics></math>는
+작은 도수에서도 계산할 수 있다. <strong>통계량을 계산할 수
+있는가</strong>, <strong>그 통계량을 카이제곱분포와 비교해도
+정확한가</strong>, <strong>관심 효과를 찾아낼 검출력이
+충분한가</strong>는 서로 다른 질문이다.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>자주 섞이는 말</th>
+<th>실제로 확인할 대상</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>전체 표본이 5개 이상이다</td>
+<td>총수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>만으로
+칸별 도수 근사를 판단할 수 없다</td>
+</tr>
+<tr>
+<td>각 칸에 실제 관측이 5개 있다</td>
+<td>관측
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>O</mi><mi>i</mi></msub><annotation encoding="application/x-tex">O_i</annotation></semantics></math>와
+귀무가설의 기대
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>E</mi><mi>i</mi></msub><annotation encoding="application/x-tex">E_i</annotation></semantics></math>를
+구분한다</td>
+</tr>
+<tr>
+<td>각 칸의 기대가 5 이상이다</td>
+<td>일부 Pearson 검정의 근사를 살피는 경험칙이다</td>
+</tr>
+<tr>
+<td>집단마다 5명이다</td>
+<td>t·ANOVA의 정확성·정규성·검출력을 보장하지 않는다</td>
+</tr>
+<tr>
+<td>자유도가 5다</td>
+<td>독립적으로 남은 방향의 수이며 도수의 크기와 다르다</td>
+</tr>
+</tbody>
+</table>
+<p>예를 들어 총 1,000개라도 귀무가설에서 확률 0.001인 범주는 기대가
+1개다. 반대로 기대가 모두 커도 같은 사람을 반복해서 세거나 표집 가중치를
+무시하면 보통의 독립 도수 검정이 정당화되지 않는다.</p>
+<h2 id="수식으로-설명하기-①-도수의-정규근사">2. 수식으로 설명하기 ①:
+도수의 정규근사</h2>
+<p>성공 수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>∼</mo><mrow><mi mathvariant="normal">Bin</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>N</mi><mo>,</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">K\sim\operatorname{Bin}(N,p)</annotation></semantics></math>에서는
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo stretchy="false" form="prefix">(</mo><mi>K</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>N</mi><mi>p</mi><mo>,</mo><mspace width="2.0em"></mspace><mrow><mi mathvariant="normal">Var</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>K</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>N</mi><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">E(K)=Np,\qquad\operatorname{Var}(K)=Np(1-p).</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>가
+0과 1 사이에서 고정된 채
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>이
+커지면
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mi>N</mi></msub><mo>=</mo><mfrac><mrow><mi>K</mi><mo>−</mo><mi>N</mi><mi>p</mi></mrow><msqrt><mrow><mi>N</mi><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo></mrow></msqrt></mfrac><mspace width="0.222em"></mspace><mo>⇒</mo><mspace width="0.222em"></mspace><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">Z_N=\frac{K-Np}{\sqrt{Np(1-p)}}\ \Rightarrow\ N(0,1).</annotation></semantics></math>
+성공·실패 두 칸의 Pearson 통계량은
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>X</mi><mn>2</mn></msup><mo>=</mo><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><mi>K</mi><mo>−</mo><mi>N</mi><mi>p</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><mrow><mi>N</mi><mi>p</mi></mrow></mfrac><mo>+</mo><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">(</mo><mi>N</mi><mo>−</mo><mi>K</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><mrow><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mo>=</mo><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><mi>K</mi><mo>−</mo><mi>N</mi><mi>p</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><mrow><mi>N</mi><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mo>=</mo><msubsup><mi>Z</mi><mi>N</mi><mn>2</mn></msubsup><mi>.</mi></mrow><annotation encoding="application/x-tex">X^2=\frac{(K-Np)^2}{Np}
++\frac{((N-K)-N(1-p))^2}{N(1-p)}
+=\frac{(K-Np)^2}{Np(1-p)}
+=Z_N^2.</annotation></semantics></math> 그래서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>χ</mi><mn>1</mn><mn>2</mn></msubsup><annotation encoding="application/x-tex">\chi^2_1</annotation></semantics></math>
+근사가 나온다. <strong>중심극한정리는 극한을 정당화하지만, 기대도수
+5에서의 일률적인 오차 한계를 주지는 않는다.</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>가
+표본 수에 따라 경계로 접근하면 고정된
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>의
+논리를 그대로 옮길 수도 없다.</p>
+<p>왜 큰 총수보다 작은 기대도수를 걱정하는가? 이항분포의 왜도는
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>γ</mi><mn>1</mn></msub><mo>=</mo><mfrac><mrow><mn>1</mn><mo>−</mo><mn>2</mn><mi>p</mi></mrow><msqrt><mrow><mi>N</mi><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo></mrow></msqrt></mfrac></mrow><annotation encoding="application/x-tex">\gamma_1=\frac{1-2p}{\sqrt{Np(1-p)}}</annotation></semantics></math>
+이므로 성공·실패 중 한쪽의 기대가 작으면 비대칭이 남기 쉽다. 한편
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">p=1/2</annotation></semantics></math>이면
+왜도는 모든
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>에서
+0이지만 작은 표본의 이산성은 그대로 남는다. 왜도 0도 정규성의 증명이
+아니다.</p>
+<p>Poisson 도수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo>∼</mo><mrow><mi mathvariant="normal">Pois</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O\sim\operatorname{Pois}(\lambda)</annotation></semantics></math>에서는
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">Var</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>O</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>λ</mi><mo>,</mo><mspace width="2.0em"></mspace><mrow><mi mathvariant="normal">skew</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>O</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>λ</mi><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msup><mo>,</mo><mspace width="2.0em"></mspace><mtext mathvariant="normal">초과첨도</mtext><mo>=</mo><msup><mi>λ</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">\operatorname{Var}(O)=\lambda,\qquad
+\operatorname{skew}(O)=\lambda^{-1/2},\qquad
+\text{초과첨도}=\lambda^{-1}.</annotation></semantics></math> 기대 5에서
+왜도는 약 0.447, 초과첨도는 0.2다. 작아지는 방향은 설명하지만 5를 특별한
+정리로 만들지는 않는다. 고정 총수 다항도수에는 상관이 있으므로 칸별 독립
+Poisson 설명을 그대로 적용하지 않는다.</p>
+<h2 id="수식으로-설명하기-②-선형대수로-보면-차원과-근사가-분리된다">3.
+수식으로 설명하기 ②: 선형대수로 보면 “차원”과 “근사”가 분리된다</h2>
+<p>확률
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>p</mi><mi>m</mi></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">p_1,\ldots,p_m&gt;0</annotation></semantics></math>가
+알려진 다항모형에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>O</mi><annotation encoding="application/x-tex">O</annotation></semantics></math>를
+도수 벡터라 하자.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mi>i</mi></msub><mo>=</mo><mi>N</mi><msub><mi>p</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">E_i=Np_i</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mrow><mi mathvariant="normal">diag</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>N</mi><msub><mi>p</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">D=\operatorname{diag}(Np_i)</annotation></semantics></math>로
+두고
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><msup><mi>D</mi><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msup><mo stretchy="false" form="prefix">(</mo><mi>O</mi><mo>−</mo><mi>N</mi><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><msup><mi>X</mi><mn>2</mn></msup><mo>=</mo><msup><mi>z</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>z</mi></mrow><annotation encoding="application/x-tex">z=D^{-1/2}(O-Np),\qquad X^2=z^{\mathsf T}z</annotation></semantics></math>
+로 쓴다. 카이제곱 통계량은 <strong>도수의 차이를 그 변동 척도로 바꾼 뒤
+잰 길이의 제곱</strong>이다.</p>
+<p>총수 제약
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><msub><mi>O</mi><mi>i</mi></msub><mo>=</mo><mi>N</mi></mrow><annotation encoding="application/x-tex">\sum O_i=N</annotation></semantics></math>
+때문에
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>u</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>z</mi><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="2.0em"></mspace><mi>u</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msqrt><msub><mi>p</mi><mn>1</mn></msub></msqrt><mo>,</mo><mi>…</mi><mo>,</mo><msqrt><msub><mi>p</mi><mi>m</mi></msub></msqrt><msup><mo stretchy="false" form="postfix">)</mo><mi mathvariant="sans-serif">𝖳</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">u^{\mathsf T}z=0,\qquad u=(\sqrt{p_1},\ldots,\sqrt{p_m})^{\mathsf T}.</annotation></semantics></math>
+또한 다항 공분산으로부터 정확히
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">Cov</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>I</mi><mo>−</mo><mi>u</mi><msup><mi>u</mi><mi mathvariant="sans-serif">𝖳</mi></msup></mrow><annotation encoding="application/x-tex">\operatorname{Cov}(z)=I-uu^{\mathsf T}</annotation></semantics></math>
+를 얻는다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>u</mi><mo stretchy="false" form="postfix">∥</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\|u\|=1</annotation></semantics></math>이므로
+이 행렬은 rank
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">m-1</annotation></semantics></math>의
+직교투영이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>u</mi><mo>⟂</mo></msup><annotation encoding="application/x-tex">u^\perp</annotation></semantics></math>의
+정규직교기저를 열로 갖는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>를
+잡으면
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>U</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>U</mi><mo>=</mo><msub><mi>I</mi><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>,</mo><mspace width="2.0em"></mspace><mi>z</mi><mo>=</mo><mi>U</mi><mi>w</mi><mo>,</mo><mspace width="2.0em"></mspace><msup><mi>X</mi><mn>2</mn></msup><mo>=</mo><msup><mi>w</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>w</mi><mo>,</mo><mspace width="1.0em"></mspace><mi>w</mi><mo>=</mo><msup><mi>U</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>z</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">U^{\mathsf T}U=I_{m-1},\qquad z=Uw,\qquad
+X^2=w^{\mathsf T}w,\quad w=U^{\mathsf T}z.</annotation></semantics></math>
+여기까지의 제약·차원·공분산 계산은 유한 표본에서도 성립한다. 그러나
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>의
+공분산이 단위행렬이라는 사실만으로 좌표들이 독립 정규가 되지는 않는다.
+큰 표본에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>가
+독립 표준정규벡터에 가까워져야
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>X</mi><mn>2</mn></msup><mo>⇒</mo><msubsup><mi>χ</mi><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">X^2\Rightarrow\chi^2_{m-1}</annotation></semantics></math>라고
+한다.</p>
+<p>따라서 <strong>자유도가 맞는 것</strong>과 <strong>그 자유도의
+카이제곱분포가 정확한 것</strong>은 별개다. 추정 매개변수가 있는 모형은
+정칙 조건 아래 그 모형의 접공간 방향도 제거한다. 자세한 차원 계산은 <a
+href="degrees-of-freedom.html">자유도 노트</a>로 이어진다.</p>
+<h2 id="수식으로-설명하기-③-우도비를-이차식으로-바꾸는-근사">4. 수식으로
+설명하기 ③: 우도비를 이차식으로 바꾸는 근사</h2>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>O</mi><mi>i</mi></msub><mo>=</mo><msub><mi>E</mi><mi>i</mi></msub><mo>+</mo><msub><mi>δ</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">O_i=E_i+\delta_i</annotation></semantics></math>이고
+같은 총수라서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>δ</mi><mi>i</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\sum_i\delta_i=0</annotation></semantics></math>이라
+하자. 우도비의 각 항을 전개하면
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo stretchy="false" form="prefix">(</mo><msub><mi>E</mi><mi>i</mi></msub><mo>+</mo><msub><mi>δ</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><msub><mi>δ</mi><mi>i</mi></msub><mi>/</mi><msub><mi>E</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>2</mn><msub><mi>δ</mi><mi>i</mi></msub><mo>+</mo><mfrac><msubsup><mi>δ</mi><mi>i</mi><mn>2</mn></msubsup><msub><mi>E</mi><mi>i</mi></msub></mfrac><mo>−</mo><mfrac><msubsup><mi>δ</mi><mi>i</mi><mn>3</mn></msubsup><mrow><mn>3</mn><msubsup><mi>E</mi><mi>i</mi><mn>2</mn></msubsup></mrow></mfrac><mo>+</mo><mi>⋯</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">2(E_i+\delta_i)\log(1+\delta_i/E_i)
+=2\delta_i+\frac{\delta_i^2}{E_i}
+-\frac{\delta_i^3}{3E_i^2}+\cdots.</annotation></semantics></math>
+합에서 일차항이 없어져
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>G</mi><mn>2</mn></msup><mo>=</mo><msup><mi>X</mi><mn>2</mn></msup><mo>−</mo><mfrac><mn>1</mn><mn>3</mn></mfrac><munder><mo>∑</mo><mi>i</mi></munder><mfrac><msubsup><mi>δ</mi><mi>i</mi><mn>3</mn></msubsup><msubsup><mi>E</mi><mi>i</mi><mn>2</mn></msubsup></mfrac><mo>+</mo><mi>⋯</mi></mrow><annotation encoding="application/x-tex">G^2=X^2-\frac13\sum_i\frac{\delta_i^3}{E_i^2}+\cdots</annotation></semantics></math>
+가 된다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><msub><mi>δ</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">|</mo><mi>/</mi><msub><mi>E</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">|\delta_i|/E_i</annotation></semantics></math>가
+작아야 고차항을 버리기 쉽다. 도수의 전형적 흔들림이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><msub><mi>E</mi><mi>i</mi></msub></msqrt><annotation encoding="application/x-tex">\sqrt{E_i}</annotation></semantics></math>
+규모라면 상대 흔들림은 대략
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>E</mi><mi>i</mi><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msubsup><annotation encoding="application/x-tex">E_i^{-1/2}</annotation></semantics></math>다.
+작은 기대도수가 문제인 또 하나의 이유다.</p>
+<p>이 전개는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><msub><mi>δ</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">|</mo><mi>/</mi><msub><mi>E</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">|\delta_i|/E_i</annotation></semantics></math>가
+작은 근방의 설명이다. 작은 칸에서 관측이 0이 되는 상황까지 정확한 오차
+상계로 덮는 증명이 아니다. Pearson과 우도비가 비슷해지는 논리와, 그 공통
+극한분포의 유한 표본 정확성도 구분한다.</p>
+<h2 id="기대가-5면-충분을-모든-경우를-세어-검사하기">5. “기대가 5면
+충분”을 모든 경우를 세어 검사하기</h2>
+<p>이제 모의 표본을 몇 번 뽑는 대신 <strong>귀무가설에서 가능한 결과의
+확률을 전부 합한다.</strong> 아래는 실제 관측 자료가 아니라 경험칙을
+검증하려고 구성한 수학적 실험이다. 실제 자료의 분석은 앞의
+Berkeley·PlantGrowth 예를 따른다.</p>
+<p>공정한 동전을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>번
+던져 성공·실패 두 범주를 비교한다. 귀무가설은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">p=1/2</annotation></semantics></math>,
+기대도수는 각각
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">N/2</annotation></semantics></math>다.
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>X</mi><mn>2</mn></msup><mo>=</mo><mfrac><mrow><mn>4</mn><mo stretchy="false" form="prefix">(</mo><mi>K</mi><mo>−</mo><mi>N</mi><mi>/</mi><mn>2</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><mi>N</mi></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">X^2=\frac{4(K-N/2)^2}{N}.</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>χ</mi><mn>1</mn><mn>2</mn></msubsup><annotation encoding="application/x-tex">\chi^2_1</annotation></semantics></math>의
+95% 분위수 3.841459를 넘으면 기각하는 절차를 정한다. 실제 제1종 오류율은
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>α</mi><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi></mrow></msub><mo>=</mo><munder><mo>∑</mo><mrow><mo stretchy="false" form="prefix">{</mo><mi>k</mi><mo>:</mo><mspace width="0.167em"></mspace><mn>4</mn><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo>−</mo><mi>N</mi><mi>/</mi><mn>2</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mi>/</mi><mi>N</mi><mo>&gt;</mo><mn>3.841459</mn><mo stretchy="false" form="postfix">}</mo></mrow></munder><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>N</mi><mi>k</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><msup><mn>2</mn><mrow><mi>−</mi><mi>N</mi></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">\alpha_\mathrm{actual}
+=\sum_{\{k:\,4(k-N/2)^2/N&gt;3.841459\}}
+\binom Nk\,2^{-N}.</annotation></semantics></math></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">총수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math></th>
+<th style="text-align: right;">각 칸 기대도수</th>
+<th style="text-align: right;">명목 오류율</th>
+<th style="text-align: right;">정확히 합한 실제 오류율</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">5%</td>
+<td style="text-align: right;">3.1250%</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">5%</td>
+<td style="text-align: right;">7.0313%</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">5%</td>
+<td style="text-align: right;">2.1484%</td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">5%</td>
+<td style="text-align: right;">3.8574%</td>
+</tr>
+<tr>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">5%</td>
+<td style="text-align: right;">4.1389%</td>
+</tr>
+<tr>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">5%</td>
+<td style="text-align: right;">5.6888%</td>
+</tr>
+</tbody>
+</table>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">N=10</annotation></semantics></math>에서는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>9</mn><mo>,</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">K=0,1,9,10</annotation></semantics></math>일
+때만 기각하므로
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>α</mi><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi></mrow></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mn>10</mn><mo>+</mo><mn>10</mn><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><msup><mn>2</mn><mn>10</mn></msup><mo>=</mo><mn>22</mn><mi>/</mi><mn>1024</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\alpha_\mathrm{actual}=(1+10+10+1)/2^{10}=22/1024.</annotation></semantics></math>
+기대가 정확히 5여도 명목 5%와 일치하지 않는다. 이 경우는
+<strong>보수적</strong>이어서 실제 오류가 더 작다. 정확한 크기 5%를
+보장하지 못한다는 것과, 이 사례가 5% 상한을 넘는다는 주장은 다르다.
+반대로 기대 4인
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">N=8</annotation></semantics></math>에서는
+7.03%로 상한을 넘는다. 기대 3인 경우가 기대 4보다 더 보수적인 것은
+이산적인 기각 경계 때문이다.</p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>을
+늘릴 때 매 단계의 오차가 단조롭게 줄지는 않는다. 넓게 보면 근사가
+좋아져도 경계가 정수 격자를 넘어갈 때 실제 오류율이 출렁인다. 특정 몇
+행만으로 모든 큰 표본의 성능을 판정하지 않는다.</p>
+<h3 id="분할표에서도-확인하기">5.1 2×2 분할표에서도 확인하기</h3>
+<p>행 합계와 열 합계가 각각
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>10</mn><mo>,</mo><mn>10</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(10,10)</annotation></semantics></math>으로
+고정된 표는
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>a</mi></mtd><mtd columnalign="center" style="text-align: center"><mn>10</mn><mo>−</mo><mi>a</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>10</mn><mo>−</mo><mi>a</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>a</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><mi>a</mi><mo>=</mo><mn>0</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>10</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">O=\begin{pmatrix}a&amp;10-a\\10-a&amp;a\end{pmatrix},\quad a=0,\ldots,10,</annotation></semantics></math>
+이고 모든 기대도수는 5다. 귀무가설의 정확한 조건부 분포는
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo>=</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mn>10</mn><mi>a</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mn>10</mn><mrow><mn>10</mn><mo>−</mo><mi>a</mi></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mn>20</mn><mn>10</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">P(A=a)=\frac{\binom{10}{a}\binom{10}{10-a}}{\binom{20}{10}}.</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>X</mi><mn>2</mn></msup><mo>=</mo><mn>4</mn><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>−</mo><mn>5</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mi>/</mi><mn>5</mn></mrow><annotation encoding="application/x-tex">X^2=4(a-5)^2/5</annotation></semantics></math>를
+같은 3.841459와 비교하면 실제 기각률은 <strong>2.3014%</strong>다. 예를
+들어 관측이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>8</mn><mo>,</mo><mn>2</mn><mo>;</mo><mn>2</mn><mo>,</mo><mn>8</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(8,2;2,8)</annotation></semantics></math>이면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>X</mi><mn>2</mn></msup><mo>=</mo><mn>7.2</mn></mrow><annotation encoding="application/x-tex">X^2=7.2</annotation></semantics></math>,
+점근 p값은 0.007290이지만 같은 대칭 표의 조건부 정확 양측 p값은
+0.023014다. 둘 다 5%보다 작아도 꼬리확률의 수치는 다르다.</p>
+<p>이 결과는 <strong>고정 주변합에 조건을 건 정확 계산</strong>이다. 행
+합계만 고정한 두 독립 이항표집, 총수만 고정한 다항표집의 무조건부
+오류율과 혼동하지 않는다. 코드에서는 초등 조합식과 SciPy의 Fisher
+정확검정을 대조한다.</p>
+<h2 id="이-기준은-언제부터-믿게-되었나">6. 이 기준은 언제부터 믿게
+되었나?</h2>
+<p>발명 시점, 널리 쓰이기 시작한 시점, 권고를 정리한 시점은 다르다.
+확인한 문헌으로 말할 수 있는 범위를 나눈다.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>시점·문헌</th>
+<th>확인할 수 있는 내용</th>
+<th>말할 수 없는 내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pearson 1900</td>
+<td>Pearson 검정의 역사적 출발점이다</td>
+<td>이때 최소 5가 증명됐다고 할 수 없다</td>
+</tr>
+<tr>
+<td>Yates 1934, pp.217–235</td>
+<td>논문 첫머리가 최소 기대도수 5를 이미 관행으로 기술한다</td>
+<td>1934년이 그 규칙의 최초 발명 연도라는 뜻은 아니다</td>
+</tr>
+<tr>
+<td>Cochran 1952·1954</td>
+<td>작은 기대도수와 실무 권고를 정리한 대표 문헌이다</td>
+<td>5를 보편적인 경계로 증명한 정리라는 뜻은 아니다</td>
+</tr>
+<tr>
+<td>Campbell 2007</td>
+<td>2×2의 일곱 검정을 계산 비교하고 기존 기준을 재검토한다</td>
+<td>그 연구의 다른 기준을 모든 검정에 적용할 수는 없다</td>
+</tr>
+</tbody>
+</table>
+<p>Yates의 원문 첫 페이지를 확인하면 1934년에는 이미 쓰이던 관행임을 알
+수 있다. 논문의 연도는 1934년이며 출판사 페이지의 디지털 게시일 2018년과
+구분한다. 따라서 역사적 최소 결론은 <strong>1930년대 이전부터의 관행이
+1950년대의 권고 정리를 거쳐 반복 인용되었다</strong>는 것이다. 최초
+제안자·정확한 최초 연도까지 이번 자료로 확정하지 않는다.</p>
+<p>Campbell의 역사 검토는 Cochran(1942)이 5의 출처로 Fisher를 지목했고,
+1952년에는 숫자의 선택과 제한된 근거를 비판적으로 다뤘다고 전한다. 이
+부분은 Campbell을 통해 확인한 내용이며 Cochran 원문을 모두 직접 대조한
+것으로 쓰지 않는다. Campbell의 2007년 연구는 특정 2×2 설계와 평가
+기준에서 최소 기대 1 이상에 대한
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">N-1</annotation></semantics></math>
+변형을 제안했다. 이것을 보통 Pearson 검정이나 큰 분할표의 보편 기준으로
+바꾸지 않는다.</p>
+<p>Cochran의 다자유도 분할표 권고는 흔히 <strong>기대 1 미만이 없고,
+기대 5 미만인 칸이 약 20% 이하</strong>라는 형태로 인용된다. 2017년
+<em>The Tale of Cochran’s Rule</em>은 1954년 p.420의 문구와 그 적용
+조건을 재검토한다. 2×2에 이 완화 규칙을 무심히 옮기거나, 모든 칸에
+무조건 5라는 말과 동일시하면 원래 범위를 잃는다.</p>
+<p>당시의 수작업 계산 비용, 짧은 교육 규칙의 편의, 교재의 반복 인용이
+관행을 굳혔을 가능성은 있다. <strong>이것은 역사 자료에 근거한 해석이지,
+보급 원인의 인과관계를 실증한 결론은 아니다.</strong> 현재 SciPy
+문서에도 관측·기대도수 5라는 자주 인용되는 지침이 남아 있으나 같은
+문서는 작은 표에서 재표집 계산도 제시한다. 문서에 적힌 지침도 수학적
+충분조건은 아니다.</p>
+<h2 id="그러면-실제로-무엇을-해야-하나">7. 그러면 실제로 무엇을 해야
+하나?</h2>
+<p>말을 “5개면 가능”에서 다음 판단으로 바꾼다.</p>
+<ol type="1">
+<li>표집 단위·대응·군집·가중치를 정한다. 큰 도수도 틀린 독립성 모형을
+고쳐 주지 않는다.</li>
+<li>귀무가설에서 기대도수 전체를 계산한다. 최솟값뿐 아니라 작은 칸의
+비율·범주 수·희소성을 기록한다.</li>
+<li>원하는 꼬리확률과 오차 허용범위를 정한다. 5% 근처와 극단적으로 작은
+p값에서 요구하는 상대 정확성은 다르다.</li>
+<li>설계에 맞는 정확검정·조건부 열거·Monte Carlo·모형 기반 부트스트랩과
+비교한다. Monte Carlo는 반복 수와 오차를 보고한다.</li>
+<li>작은 기대도수 때문에 범주를 합치려면 내용상 같은 범주인지 먼저
+판단한다. p값을 바꾸기 위한 사후 합치기는 질문 자체를 바꾼다.</li>
+<li>검정 크기의 정확성과 효과 추정의 불확실성·검출력을 별도로
+보고한다.</li>
+</ol>
+<p>Fisher 정확검정의 “정확”은 정한 조건부 모형에서 유한 표본 확률을
+계산한다는 뜻이다. 이산성 때문에 항상 실제 오류율이 정확히 5%가 되는
+것은 아니며 보수적일 수 있다. 베이지안은 작은 표본에서도 사후분포를
+정의할 수 있지만 자료 부족·사전 민감도·모형 오류가 사라지는 것은
+아니다.</p>
+<p>t·ANOVA에는 칸별 기대도수 5 규칙을 적용하지 않는다. 독립 정규오차
+등의 가정 아래서는 작은 표본에도 정확한 분포를 유도할 수 있다. 반대로
+5개·30개라는 수만으로 비정규·이분산·의존성이 해결되지는 않는다. <a
+href="degrees-of-freedom.html">자유도</a>에서 작은 표본의 정확한 분포와
+큰 표본 근사를 다시 구분한다.</p>
+<h2 id="출처와-직접-계산의-구분">8. 출처와 직접 계산의 구분</h2>
+<ul>
+<li>Yates (1934), <em>Contingency Tables Involving Small Numbers and the
+χ² Test</em>, <strong>Supplement to JRSS</strong> 1(2), 217–235.
+출판사·DOI, 원문 재현본. 첫 페이지의 관행 설명을 확인했다.
+<input type="checkbox" id="sn-notes-expected-counts-ref-1" class="margin-toggle"><label for="sn-notes-expected-counts-ref-1" class="sidenote-number" aria-label="출처 1 열기">1</label><span
+class="sidenote"><sup>1</sup> <a
+href="https://doi.org/10.2307/2983604">출판사·DOI</a> · <a
+href="https://www.scribd.com/document/704499433/Yates-1934a">원문
+재현본</a></span></li>
+<li>Cochran (1952), <em>The χ² Test of Goodness of Fit</em>,
+<strong>Annals of Mathematical Statistics</strong> 23, 315–345. DOI.
+Cochran (1954), <em>Some Methods for Strengthening the Common χ²
+Tests</em>, <strong>Biometrics</strong> 10, 417–451. DOI. 이번 작업에서
+두 원문 전체를 직접 열람하지 못했다. 세부 역사와 권고 인용의 확인 경로는
+아래 연구를 명시한다.
+<input type="checkbox" id="sn-notes-expected-counts-ref-2" class="margin-toggle"><label for="sn-notes-expected-counts-ref-2" class="sidenote-number" aria-label="출처 2 열기">2</label><span
+class="sidenote"><sup>2</sup> <a
+href="https://doi.org/10.1214/aoms/1177729380">DOI</a> · <a
+href="https://doi.org/10.2307/3001616">DOI</a></span></li>
+<li>Campbell (2007), <strong>Statistics in Medicine</strong> 26,
+3661–3675.
+<input type="checkbox" id="sn-notes-expected-counts-ref-3" class="margin-toggle"><label for="sn-notes-expected-counts-ref-3" class="sidenote-number" aria-label="출처 3 열기">3</label><span
+class="sidenote"><sup>3</sup> <a
+href="https://pubmed.ncbi.nlm.nih.gov/17315184/">초록</a> · <a
+href="https://www.iancampbell.co.uk/twobytwo/background.htm">저자의
+역사·설계 해설</a></span></li>
+<li><em>The Tale of Cochran’s Rule: My Contingency Table has so Many
+Expected Values Smaller than 5, What Am I to Do?</em> (2017). 논문. 검색
+가능한 논문 본문에 제시된 Cochran 인용과 적용 범위를 확인했다.
+<input type="checkbox" id="sn-notes-expected-counts-ref-4" class="margin-toggle"><label for="sn-notes-expected-counts-ref-4" class="sidenote-number" aria-label="출처 4 열기">4</label><span
+class="sidenote"><sup>4</sup> <a
+href="https://doi.org/10.1080/00031305.2017.1286260">논문</a></span></li>
+<li>SciPy 공식 문서: 구현의 근사·보정·재표집 선택을 확인한다.
+<input type="checkbox" id="sn-notes-expected-counts-ref-5" class="margin-toggle"><label for="sn-notes-expected-counts-ref-5" class="sidenote-number" aria-label="출처 5 열기">5</label><span
+class="sidenote"><sup>5</sup> <a
+href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.chi2_contingency.html">SciPy
+공식 문서</a></span></li>
+<li>정규근사·공분산·Taylor 전개와 위 열거 수치는 이 노트에서 유도하고
+코드로 재현했다. 역사 문헌의 측정 결과로 돌리지 않는다.</li>
+</ul>
+<div id="feedback-note" class="volume-feedback">
+<p><a
+href="mailto:addition.and.multiplication@gmail.com?subject=%E3%80%8A%EB%8D%94%ED%95%98%EA%B8%B0%EC%99%80%20%EA%B3%B1%ED%95%98%EA%B8%B0%E3%80%8B%20%E2%80%9C5%EA%B0%9C%20%EC%9D%B4%EC%83%81%EC%9D%B4%EB%A9%B4%20%EC%B9%B4%EC%9D%B4%EC%A0%9C%EA%B3%B1%20%EA%B2%80%EC%A0%95%EC%9D%84%20%EC%93%B8%20%EC%88%98%20%EC%9E%88%EB%8B%A4%E2%80%9D%EB%8A%94%20%EB%A7%90%EC%9D%80%20%EC%82%AC%EC%8B%A4%EC%9D%B8%EA%B0%80%3F%20%E2%80%94%20%EB%B6%80%EB%A1%9D%EC%97%90%20%EB%8C%80%ED%95%9C%20%EC%9D%98%EA%B2%AC">이
+부록에 의견 보내기</a></p>
+</div>
+</body>
+</html>

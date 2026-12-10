@@ -1,0 +1,2852 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ko" xml:lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>모형 선택의 일반 절차: 무엇을 고르고, 무엇으로 판단하는가 — 부록</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" data-external="1" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400..700&amp;family=Noto+Serif+KR:wght@400..700&amp;display=swap">
+  <style>
+    /* Adapt the Tufte CSS layout to Pandoc's flat book markup. */
+    html {
+      --book-serif: "Noto Serif KR", "Noto Serif CJK KR", serif;
+      --book-sans: "Noto Sans KR", "Noto Sans CJK KR", sans-serif;
+      --book-mono: Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      --reading-width: 42rem;
+      color: #111;
+      background: #fffff8;
+      color-scheme: light;
+      font-family: var(--book-serif);
+    }
+
+    body {
+      box-sizing: border-box;
+      max-width: 88rem;
+      padding: 3rem clamp(1.25rem, 10vw, 9rem) 5rem;
+      font-size: 1.0625rem;
+      line-height: 1.75;
+      word-break: keep-all;
+    }
+
+    body > :is(header, nav, p, ul, ol, dl, blockquote, pre, div.sourceCode, hr, h1, h2, h3, h4, h5, h6) {
+      max-width: var(--reading-width);
+    }
+
+    body > :is(ul, ol) {
+      box-sizing: border-box;
+    }
+
+    .math-statement,
+    .math-proof {
+      box-sizing: border-box;
+      max-width: var(--reading-width);
+      margin-block: 1.25rem;
+      padding: 0.65rem clamp(0.75rem, 2.5vw, 1.25rem);
+    }
+
+    .math-statement {
+      border-inline-start: 0.25rem solid #416858;
+      background: #edf3ed;
+    }
+
+    .math-proof {
+      border-inline-start: 0.125rem solid #a8b7af;
+    }
+
+    :is(.math-statement, .math-proof) > :first-child {
+      margin-top: 0;
+    }
+
+    :is(.math-statement, .math-proof) > :last-child {
+      margin-bottom: 0;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--book-serif);
+    }
+
+    table, figcaption {
+      font-family: var(--book-sans);
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      line-height: 1.35;
+    }
+
+    h1 {
+      font-weight: 400;
+      margin-top: 4rem;
+      margin-bottom: 1.5rem;
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      font-style: italic;
+      font-weight: 400;
+      margin-top: 2.1rem;
+      margin-bottom: 1.4rem;
+    }
+
+    h3 {
+      font-size: 1.7rem;
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1;
+      margin-top: 2rem;
+      margin-bottom: 1.4rem;
+    }
+
+    h1[id="노트"] {
+      font-size: 1.9rem;
+    }
+
+    h2.note-group-heading {
+      font-size: 1.25rem;
+      font-style: normal;
+      font-weight: 600;
+      margin-top: 1.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    #title-block-header {
+      margin-bottom: 3.5rem;
+      text-align: left;
+    }
+
+    #title-block-header h1 {
+      margin: 0;
+      font-size: clamp(2.3rem, 5vw, 3.7rem);
+      font-weight: 400;
+      letter-spacing: -0.035em;
+    }
+
+    a:any-link {
+      color: inherit;
+      font-style: italic;
+      text-decoration-line: underline;
+      text-decoration-skip-ink: auto;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.18em;
+    }
+
+    a:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 0.15em;
+    }
+
+    body > hr {
+      width: min(100%, var(--reading-width));
+      margin: 1em 0;
+      border: 0;
+      border-top: 1px solid #ccc;
+    }
+
+    body > table {
+      max-width: 100%;
+      font-size: 0.9em;
+      line-height: 1.5;
+    }
+
+    body > figure {
+      max-width: var(--reading-width);
+      margin: 1.6rem 0;
+    }
+
+    figcaption {
+      margin-top: 0.6rem;
+      color: #555;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+
+    pre,
+    pre > code {
+      font-family: var(--book-mono);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      font-variant-ligatures: none;
+      tab-size: 4;
+    }
+
+    pre > code.sourceCode > span {
+      line-height: inherit;
+    }
+
+    @media screen {
+      div.sourceCode {
+        overflow: visible;
+      }
+
+      pre {
+        box-sizing: border-box;
+        max-width: 100%;
+        padding-inline: 0.75rem;
+        overflow-x: auto;
+        white-space: pre;
+        word-break: normal;
+        overflow-wrap: normal;
+      }
+
+      pre > code,
+      pre > code.sourceCode {
+        white-space: pre;
+        word-break: normal;
+        overflow-wrap: normal;
+      }
+    }
+
+    .fullwidth > figure {
+      max-width: 62rem;
+      margin: 1.6rem 0;
+    }
+
+    .fullwidth img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .margin-toggle {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+    }
+
+    .margin-toggle + label {
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 0.15em;
+    }
+
+    .margin-toggle:focus-visible + label {
+      outline: 2px solid currentColor;
+      outline-offset: 0.15em;
+    }
+
+    .sidenote-number,
+    .sidenote > sup {
+      font-size: 0.75em;
+      vertical-align: super;
+      line-height: 0;
+    }
+
+    .sidenote,
+    .marginnote {
+      display: none;
+      color: #555;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+
+    .heading-with-sidenote > .sidenote {
+      font-weight: normal;
+      font-style: normal;
+    }
+
+    .margin-toggle:checked + label + :is(.sidenote, .marginnote) {
+      display: block;
+      margin: 0.5rem 0;
+    }
+
+    /* Leave room for the reading column, note gap, and outer gutter. */
+    @media screen and (min-width: 60rem) {
+      :is(p, li, .heading-with-sidenote) > :is(.sidenote, .marginnote),
+      :is(p, li, .heading-with-sidenote) > .margin-toggle:checked + label + :is(.sidenote, .marginnote) {
+        --note-width: min(14rem, calc(90vw - var(--reading-width) - 3rem));
+        display: block;
+        float: right;
+        clear: right;
+        width: var(--note-width);
+        margin: 0 calc(-1.75rem - var(--note-width)) 0.5rem 0;
+        overflow-wrap: anywhere;
+      }
+
+      .margin-toggle,
+      .margin-toggle + label:not(.sidenote-number) {
+        display: none;
+      }
+
+      .margin-toggle + .sidenote-number {
+        cursor: auto;
+        text-decoration: none;
+      }
+    }
+
+    math[display="block"] {
+      margin-block: 0.55rem;
+    }
+
+    p:has(> math[display="block"]) {
+      overflow-x: auto;
+    }
+
+    @media screen and (min-width: 68rem) {
+      body > figure:has(> figcaption) {
+        display: grid;
+        grid-template-columns: minmax(0, var(--reading-width)) minmax(8rem, 14rem);
+        gap: 1.75rem;
+        max-width: 57.75rem;
+        align-items: start;
+      }
+
+      body > figure > figcaption {
+        margin-top: 0.2rem;
+      }
+    }
+
+    @media screen and (max-width: 48rem) {
+      body {
+        padding: 1.6rem 1.25rem 3rem;
+        font-size: 1rem;
+      }
+    }
+
+    .page-jump {
+      position: fixed;
+      right: max(0.75rem, env(safe-area-inset-right));
+      bottom: max(0.75rem, env(safe-area-inset-bottom));
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid #a8b7af;
+      border-radius: 0.65rem;
+      background: #fffff8;
+      box-shadow: 0 2px 8px #20393022;
+    }
+
+    .page-jump button {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 34px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: #294c3e;
+      cursor: pointer;
+    }
+
+    .page-jump-icon {
+      display: grid;
+      grid-auto-rows: 5px;
+      align-items: center;
+    }
+
+    .page-jump-icon span {
+      box-sizing: border-box;
+      width: 8px;
+      height: 8px;
+      border-top: 2px solid currentColor;
+      border-left: 2px solid currentColor;
+      transform: translateY(2px) rotate(45deg);
+    }
+
+    .page-jump-icon.is-down {
+      transform: rotate(180deg);
+    }
+
+    .page-jump button + button {
+      border-block-start: 1px solid #d8e0d8;
+    }
+
+    .page-jump button:disabled {
+      color: #687870;
+      opacity: 0.55;
+      cursor: default;
+    }
+
+    .page-jump button:enabled:hover {
+      background: #edf3ed;
+    }
+
+    .page-jump button:focus-visible {
+      outline: 2px solid #416858;
+      outline-offset: -3px;
+    }
+
+    @media print {
+      .page-jump {
+        display: none;
+      }
+
+      html {
+        background: #fff;
+      }
+
+      body {
+        max-width: none;
+        padding: 0;
+      }
+
+      body > :is(header, nav, p, ul, ol, dl, blockquote, pre, hr, figure, h1, h2, h3, h4, h5, h6) {
+        max-width: none;
+      }
+
+      .math-statement,
+      .math-proof {
+        max-width: none;
+      }
+
+      .margin-toggle,
+      .margin-toggle + label {
+        display: none;
+      }
+
+      .sidenote,
+      .marginnote {
+        display: block;
+      }
+
+      body > figure,
+      .fullwidth > figure {
+        break-inside: avoid;
+      }
+    }
+  </style>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const controls = document.createElement("nav");
+      controls.className = "page-jump";
+      controls.setAttribute("aria-label", "페이지 이동");
+
+      const page = document.scrollingElement;
+      const chapters = [...document.querySelectorAll('a[id^="xref-"]')]
+        .filter(anchor => /^xref-[0-9]+[a-z]*$/.test(anchor.id))
+        .map(anchor => {
+          const parent = anchor.closest("p") ?? anchor;
+          const heading = parent.previousElementSibling;
+          return { anchor, start: heading?.matches("h3") ? heading : anchor };
+        });
+      const neighbors = document.getElementById("page-chapter-neighbors")?.dataset;
+      const buttons = new Map();
+
+      function chapterTarget(direction) {
+        if (!chapters.length) return null;
+        let first = 0;
+        let last = chapters.length;
+        while (first < last) {
+          const middle = Math.floor((first + last) / 2);
+          if (chapters[middle].start.getBoundingClientRect().top <= 8) first = middle + 1;
+          else last = middle;
+        }
+        const current = first - 1;
+        const index = direction === "previous" ? current - 1 : current + 1;
+        const chapter = chapters[index];
+        return chapter ? "#" + chapter.anchor.id : neighbors?.[direction] ?? null;
+      }
+
+      for (const [action, label, down, count] of [
+        ["top", "맨 위로", false, 2],
+        ["previous", "이전 장", false, 1],
+        ["next", "다음 장", true, 1],
+        ["bottom", "맨 아래로", true, 2],
+      ]) {
+        const button = document.createElement("button");
+        button.type = "button";
+        const icon = document.createElement("span");
+        icon.className = down ? "page-jump-icon is-down" : "page-jump-icon";
+        icon.setAttribute("aria-hidden", "true");
+        for (let i = 0; i < count; i++) icon.append(document.createElement("span"));
+        button.append(icon);
+        button.title = label;
+        button.setAttribute("aria-label", label);
+        button.addEventListener("click", () => {
+          if (action === "previous" || action === "next") {
+            const target = chapterTarget(action);
+            if (target) window.location.assign(target);
+          } else {
+            window.scrollTo({ top: action === "bottom" ? page.scrollHeight : 0, behavior: "instant" });
+          }
+        });
+        buttons.set(action, button);
+        controls.append(button);
+      }
+
+      function updateChapterButtons() {
+        for (const direction of ["previous", "next"]) {
+          buttons.get(direction).disabled = !chapterTarget(direction);
+        }
+      }
+
+      document.body.append(controls);
+      updateChapterButtons();
+      window.addEventListener("scroll", updateChapterButtons, { passive: true });
+      window.addEventListener("resize", updateChapterButtons);
+    });
+  </script>
+<meta name="description" content="《더하기와 곱하기》 — 모형 선택의 일반 절차: 무엇을 고르고, 무엇으로 판단하는가 — 부록. 주요 내용: S0. 교재들의 프레임워크 — 같은 일을 다른 순서로 말한다, S1. 목적을 정한다 — 설명·예측·인과는 다른 모형을 고른다.">
+<link rel="canonical" href="https://yunskim.github.io/notes/model-selection-general.html">
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">모형 선택의 일반 절차: 무엇을 고르고, 무엇으로
+판단하는가 — 부록</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#s0.-교재들의-프레임워크-같은-일을-다른-순서로-말한다"
+id="toc-s0.-교재들의-프레임워크-같은-일을-다른-순서로-말한다">1. S0.
+교재들의 프레임워크 — 같은 일을 다른 순서로 말한다</a></li>
+<li><a href="#s1.-목적을-정한다-설명예측인과는-다른-모형을-고른다"
+id="toc-s1.-목적을-정한다-설명예측인과는-다른-모형을-고른다">2. S1.
+목적을 정한다 — 설명·예측·인과는 다른 모형을 고른다</a></li>
+<li><a href="#s1a.-무엇을-선택하는가-모형의-구성요소를-분리한다"
+id="toc-s1a.-무엇을-선택하는가-모형의-구성요소를-분리한다">3. S1A.
+무엇을 선택하는가 — 모형의 구성요소를 분리한다</a></li>
+<li><a href="#s2.-자료의-형태가-분포족을-좁힌다"
+id="toc-s2.-자료의-형태가-분포족을-좁힌다">4. S2. 자료의 형태가 분포족을
+좁힌다</a></li>
+<li><a href="#s3.-후보를-미리-적는다-자료를-보기-전의-가설-목록"
+id="toc-s3.-후보를-미리-적는다-자료를-보기-전의-가설-목록">5. S3. 후보를
+미리 적는다 — 자료를 보기 전의 가설 목록</a></li>
+<li><a href="#s4.-맞추고-진단한다-box의-고리"
+id="toc-s4.-맞추고-진단한다-box의-고리">6. S4. 맞추고 진단한다 — Box의
+고리</a>
+<ul>
+<li><a href="#s4a-0.-모형-선택은-어떤-부분공간에-투영할-것인가의-문제다"
+id="toc-s4a-0.-모형-선택은-어떤-부분공간에-투영할-것인가의-문제다">6.1
+S4A-0. 모형 선택은 어떤 부분공간에 투영할 것인가의 문제다</a></li>
+<li><a href="#s4a.-식별은-적합과-별개다-선형대수로-진단한다"
+id="toc-s4a.-식별은-적합과-별개다-선형대수로-진단한다">6.2 S4A. 식별은
+적합과 별개다 — 선형대수로 진단한다</a></li>
+</ul></li>
+<li><a href="#s5.-비교-기준을-목적에-맞춰-고른다"
+id="toc-s5.-비교-기준을-목적에-맞춰-고른다">7. S5. 비교 기준을 목적에
+맞춰 고른다</a></li>
+<li><a href="#s6.-결정-규칙-차이가-의미-있는가"
+id="toc-s6.-결정-규칙-차이가-의미-있는가">8. S6. 결정 규칙 — 차이가 의미
+있는가</a></li>
+<li><a href="#s7.-선택이-안정한가-부트스트랩으로-다시-고른다"
+id="toc-s7.-선택이-안정한가-부트스트랩으로-다시-고른다">9. S7. 선택이
+안정한가 — 부트스트랩으로 다시 고른다</a></li>
+<li><a href="#s8.-선택-뒤의-성능은-낙관적이다-정직하게-평가한다"
+id="toc-s8.-선택-뒤의-성능은-낙관적이다-정직하게-평가한다">10. S8. 선택
+뒤의 성능은 낙관적이다 — 정직하게 평가한다</a>
+<ul>
+<li><a href="#s8a.-선택-결과가-아니라-선택-알고리즘을-평가한다"
+id="toc-s8a.-선택-결과가-아니라-선택-알고리즘을-평가한다">10.1 S8A. 선택
+결과가 아니라 선택 알고리즘을 평가한다</a></li>
+</ul></li>
+<li><a href="#s9.-하나를-고르지-않는-길-평균-스태킹-축소"
+id="toc-s9.-하나를-고르지-않는-길-평균-스태킹-축소">11. S9. 하나를
+고르지 않는 길 — 평균, 스태킹, 축소</a>
+<ul>
+<li><a href="#s9a.-정규화는-특잇값-방향을-선택한다"
+id="toc-s9a.-정규화는-특잇값-방향을-선택한다">11.1 S9A. 정규화는 특잇값
+방향을 선택한다</a></li>
+</ul></li>
+<li><a href="#s10.-인과-질문에서는-적합도로-변수를-고르지-않는다"
+id="toc-s10.-인과-질문에서는-적합도로-변수를-고르지-않는다">12. S10.
+인과 질문에서는 적합도로 변수를 고르지 않는다</a></li>
+<li><a href="#s11.-정리-단계와-판단-기준"
+id="toc-s11.-정리-단계와-판단-기준">13. S11. 정리 — 단계와 판단
+기준</a></li>
+<li><a
+href="#s12.-실제-자료-사례-다섯-개-더-상황마다-무엇이-결정을-바꾸는가"
+id="toc-s12.-실제-자료-사례-다섯-개-더-상황마다-무엇이-결정을-바꾸는가">14.
+S12. 실제 자료 사례 다섯 개 더 — 상황마다 무엇이 결정을 바꾸는가</a>
+<ul>
+<li><a href="#c1.-공식-시험-자료가-있을-때-기준들의-성적표"
+id="toc-c1.-공식-시험-자료가-있을-때-기준들의-성적표">14.1 C1. 공식 시험
+자료가 있을 때 — 기준들의 성적표</a></li>
+<li><a href="#c2.-차수를-고를-때-모자-행렬-하나로-하는-교차검증"
+id="toc-c2.-차수를-고를-때-모자-행렬-하나로-하는-교차검증">14.2 C2.
+차수를 고를 때 — 모자 행렬 하나로 하는 교차검증</a></li>
+<li><a href="#c3.-시계열의-차수-시간-순서를-지키는-검증"
+id="toc-c3.-시계열의-차수-시간-순서를-지키는-검증">14.3 C3. 시계열의
+차수 — 시간 순서를 지키는 검증</a></li>
+<li><a href="#c4.-집단-구조가-있을-때-무엇을-예측하느냐가-승자를-바꾼다"
+id="toc-c4.-집단-구조가-있을-때-무엇을-예측하느냐가-승자를-바꾼다">14.4
+C4. 집단 구조가 있을 때 — 무엇을 예측하느냐가 승자를 바꾼다</a></li>
+<li><a
+href="#c5.-검열이-있는-생존시간-분포족을-고르고-비모수-추정과-대조한다"
+id="toc-c5.-검열이-있는-생존시간-분포족을-고르고-비모수-추정과-대조한다">14.5
+C5. 검열이 있는 생존시간 — 분포족을 고르고 비모수 추정과
+대조한다</a></li>
+<li><a href="#다섯-사례에서-얻는-것" id="toc-다섯-사례에서-얻는-것">14.6
+다섯 사례에서 얻는 것</a></li>
+</ul></li>
+<li><a href="#s13.-사례-열-개-더-선택을-흔드는-함정들"
+id="toc-s13.-사례-열-개-더-선택을-흔드는-함정들">15. S13. 사례 열 개 더
+— 선택을 흔드는 함정들</a>
+<ul>
+<li><a href="#d1.-반응을-변환할-때-같은-척도의-우도로-비교한다"
+id="toc-d1.-반응을-변환할-때-같은-척도의-우도로-비교한다">15.1 D1.
+반응을 변환할 때 — 같은 척도의 우도로 비교한다</a></li>
+<li><a href="#d2.-0이-많을-때-영과잉인가-과산포인가"
+id="toc-d2.-0이-많을-때-영과잉인가-과산포인가">15.2 D2. 0이 많을 때 —
+영과잉인가, 과산포인가</a></li>
+<li><a href="#d3.-함수형-직선-로그-칸-평균"
+id="toc-d3.-함수형-직선-로그-칸-평균">15.3 D3. 함수형 — 직선, 로그, 칸
+평균</a></li>
+<li><a href="#d4.-추세인가-변화점인가"
+id="toc-d4.-추세인가-변화점인가">15.4 D4. 추세인가, 변화점인가</a></li>
+<li><a href="#d5.-계절-진폭이-커질-때-로그척도"
+id="toc-d5.-계절-진폭이-커질-때-로그척도">15.5 D5. 계절 진폭이 커질 때 —
+로그척도</a></li>
+<li><a href="#d6.-이항-과산포-어디서-오는가"
+id="toc-d6.-이항-과산포-어디서-오는가">15.6 D6. 이항 과산포 — 어디서
+오는가</a></li>
+<li><a href="#d7.-다중공선성-예측은-되지만-계수는-흔들린다"
+id="toc-d7.-다중공선성-예측은-되지만-계수는-흔들린다">15.7 D7.
+다중공선성 — 예측은 되지만 계수는 흔들린다</a></li>
+<li><a href="#d8.-혼합-성분-수-우도가-무한대로-갈-때"
+id="toc-d8.-혼합-성분-수-우도가-무한대로-갈-때">15.8 D8. 혼합 성분 수 —
+우도가 무한대로 갈 때</a></li>
+<li><a href="#d9.-비례위험-가정-효과가-시간에-따라-바뀔-때"
+id="toc-d9.-비례위험-가정-효과가-시간에-따라-바뀔-때">15.9 D9. 비례위험
+가정 — 효과가 시간에 따라 바뀔 때</a></li>
+<li><a href="#d10.-연결함수-꼬리가-다르다"
+id="toc-d10.-연결함수-꼬리가-다르다">15.10 D10. 연결함수 — 꼬리가
+다르다</a></li>
+<li><a href="#열-사례에서-얻는-것" id="toc-열-사례에서-얻는-것">15.11 열
+사례에서 얻는 것</a></li>
+</ul></li>
+<li><a href="#참고-문헌" id="toc-참고-문헌">16. 참고 문헌</a></li>
+</ul>
+</nav>
+<p><a href="../index.html">전체 목차</a> · <a
+href="../index.html#노트">노트 목록</a></p>
+<span id="모형-선택의-일반-절차-무엇을-고르고-무엇으로-판단하는가-부록"></span>
+<p><a
+href="../volumes/06.html#129p%EC%9E%A5-%EB%AA%A8%ED%98%95-%EC%84%A0%ED%83%9D--%ED%9B%84%EB%B3%B4%EB%A5%BC-%EC%84%B8%EC%9A%B0%EA%B3%A0-%EA%B8%B0%EC%A4%80%EC%9D%84-%EA%B3%A8%EB%9D%BC-%EA%B2%B0%EC%A0%95%ED%95%98%EB%8A%94-%EB%8B%A8%EA%B3%84">본편
+129P장</a>의 부록이다. 129E장은 고른 모형을 <strong>언제 믿고 써도
+되는가</strong>를 다뤘다. 이 부록은 그 앞 단계, 곧 여러 후보 가운데
+<strong>무엇을 고르고 어떤 기준으로 판단하는가</strong>를 단계별로
+다룬다. <a href="model-selection.html">점과정 모델 선택 노트</a>는 같은
+절차를 점과정 연구 한 건에 적용한 사례이고, 끝의 S11에서 두 노트를
+대응시킨다.</p>
+<p>수치는 저장소 루트에서
+<code>python examples/model-selection-general.py</code>를 실행하면
+나온다(NumPy, SciPy, pandas, 약 20초). 자료는 Rdatasets에서 처음 한 번
+내려받는다. <span>Python 풀이</span></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>자료</th>
+<th>내용</th>
+<th>쓰는 곳</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MASS::birthwt</code> (Hosmer–Lemeshow)</td>
+<td>미국 한 병원의 출생아 189명의 체중과 어머니의
+나이·체중·인종·흡연·병력</td>
+<td>S1(목적), S10(인과)</td>
+</tr>
+<tr>
+<td><code>MASS::quine</code> (Aitkin, Venables–Ripley)</td>
+<td>호주 한 마을 학생 146명의 결석 일수와 민족·성별·학년·학습 유형</td>
+<td>S2(분포족), S6(가중치)</td>
+</tr>
+<tr>
+<td><code>ISLR::Hitters</code></td>
+<td>메이저리그 타자 263명의 1987년 연봉과 1986년 시즌·통산 성적
+19개</td>
+<td>S5(기준), S7(안정성), S8(선택 뒤 낙관)</td>
+</tr>
+<tr>
+<td>Pima, mcycle, lynx, sleepstudy, 폐암 생존</td>
+<td>로지스틱·다항식·자기회귀·혼합·생존 모형의 선택</td>
+<td>S12의 사례 C1–C5</td>
+</tr>
+<tr>
+<td>airquality, bioChemists, ToothGrowth, Nile, AirPassengers, cbpp,
+longley, faithful, veteran, Bliss</td>
+<td>변환·영과잉·함수형·변화점·계절성·과산포·공선성·혼합·비례위험·연결함수</td>
+<td>S13의 사례 D1–D10</td>
+</tr>
+</tbody>
+</table>
+<h2 id="s0.-교재들의-프레임워크-같은-일을-다른-순서로-말한다">1. S0.
+교재들의 프레임워크 — 같은 일을 다른 순서로 말한다</h2>
+<p>모형 선택을 다루는 교재와 논문은 강조점이 다르다. 이 부록은 이들을
+하나의 순서로 엮는다.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>프레임워크</th>
+<th>핵심 주장</th>
+<th>이 부록에서 맡는 단계</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Box(1976), Box–Jenkins(1970)의 <strong>반복 고리</strong></td>
+<td>식별(후보 세우기) → 추정 → 진단 점검 → 다시 식별. “모든 모형은
+틀리다”이므로 고리를 도는 것이 방법이다</td>
+<td>전체 뼈대, S4</td>
+</tr>
+<tr>
+<td>Shmueli(2010) <strong>설명할 것인가, 예측할 것인가</strong>,
+Breiman(2001) <strong>두 문화</strong></td>
+<td>목적이 다르면 좋은 모형의 기준이 다르다</td>
+<td>S1</td>
+</tr>
+<tr>
+<td>McCullagh–Nelder <strong>일반화선형모형</strong></td>
+<td>반응의 지지집합과 조건부 평균–분산 관계가 분포족 후보를 좁힌다</td>
+<td>S2</td>
+</tr>
+<tr>
+<td>Burnham–Anderson(2002) <strong>다중 모형 추론</strong></td>
+<td>후보 집합을 자료를 보기 전에 과학적 가설로 적는다. AIC 차이,
+아카이케 가중치, 모형 평균</td>
+<td>S3, S6, S9</td>
+</tr>
+<tr>
+<td>Harrell <strong>회귀모형 전략</strong></td>
+<td>유효 표본 크기로 자유도 예산을 정한다. 단계적 선택을 피하고 선택
+과정 전체를 부트스트랩으로 검증한다</td>
+<td>S3, S7, S8</td>
+</tr>
+<tr>
+<td>Hastie–Tibshirani–Friedman(ESL 7장), James 외(ISLR 5–6장)</td>
+<td>편향–분산 절충, 교차검증, 1-표준오차 규칙, 벌점화(축소)</td>
+<td>S5, S9</td>
+</tr>
+<tr>
+<td>Gelman 외(2020) <strong>베이즈 작업흐름</strong>, Vehtari
+외(2017)</td>
+<td>모형 확장, 사후예측 점검, LOO 교차검증, 스태킹</td>
+<td>S4, S5, S9</td>
+</tr>
+<tr>
+<td>Heinze–Wallisch–Dunkler(2018) <strong>변수 선택 검토</strong></td>
+<td>선택의 안정성(부트스트랩 포함 빈도)과 선택 뒤 추론의 문제</td>
+<td>S7, S8</td>
+</tr>
+<tr>
+<td>Hernán–Robins, Pearl(DAG)</td>
+<td>인과 효과의 조정 변수는 적합도가 아니라 인과 구조로 정한다</td>
+<td>S10</td>
+</tr>
+</tbody>
+</table>
+<p>순서는 다음과 같다. 목적을 정하고(S1), 자료의 형태로 분포족을
+고르고(S2), 후보를 미리 적고(S3), 맞추고 진단한 뒤(S4), 목적에 맞는 비교
+기준으로 비교하고(S5), 결정 규칙을 적용한다(S6). 그다음 선택이
+안정한지(S7), 선택 뒤의 성능을 정직하게 평가했는지(S8) 보고, 하나를
+고르지 않는 길(S9)과 인과 질문의 별도 규칙(S10)을 검토한다.</p>
+<p>기준들이 어떤 세계관에서 나왔고 무엇을 최적화하는지는 <a
+href="selection-frameworks.html">기준의 프레임워크 비교 부록</a>에서
+따로 비교한다.</p>
+<h2 id="s1.-목적을-정한다-설명예측인과는-다른-모형을-고른다">2. S1.
+목적을 정한다 — 설명·예측·인과는 다른 모형을 고른다</h2>
+<p>Shmueli(2010)는 같은 자료라도 <strong>설명</strong>(이론의 인과
+구조를 검증), <strong>예측</strong>(새 관측을 맞춤),
+<strong>기술</strong>(자료를 요약)이라는 목적에 따라 좋은 모형이
+다르다고 정리한다. 예측에서는 해석하기 어려운 변수나 편향된 계수도 예측
+오차를 줄이면 받아들인다. 설명과 인과에서는 계수의 의미와 편향이
+먼저다.</p>
+<p><strong>계산 — 흡연이 출생아 체중에 미치는 영향(birthwt).</strong>
+후보 변수 8개(나이, 어머니 체중, 인종, 흡연, 조산 이력, 고혈압, 자궁
+과민, 첫 3개월 진료)의 모든 부분집합 256개에 선형회귀를 맞췄다.</p>
+<table>
+<thead>
+<tr>
+<th>모형</th>
+<th style="text-align: right;">흡연 계수(출생 체중, g)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>흡연만</td>
+<td style="text-align: right;">−284 (표준오차 107)</td>
+</tr>
+<tr>
+<td>미리 정한 조정: 나이 + 어머니 체중 + 인종</td>
+<td style="text-align: right;">−402 (표준오차 109)</td>
+</tr>
+<tr>
+<td>AIC 최선(체중·인종·흡연·조산 이력·고혈압·자궁 과민)</td>
+<td style="text-align: right;">−325</td>
+</tr>
+<tr>
+<td>흡연을 포함한 128개 모형 전체</td>
+<td style="text-align: right;">−429 ~ −197</td>
+</tr>
+</tbody>
+</table>
+<p>AIC가 고른 모형은 비교한 후보 가운데 추정된 로그 예측 위험이 가장
+작지만, 고혈압처럼 흡연의 결과일 수 있는 변수를 넣어 흡연 효과의 일부를
+그 변수에 넘길 수 있다. 어떤 변수를 넣느냐에 따라 흡연 계수가 −429 g에서
+−197 g까지 움직인다. <strong>흡연의 효과를 묻는다면 이 범위 가운데 어느
+것이 답인지 정하는 것은 정보 기준이 아니라 인과 구조다(S10).</strong>
+다음 달 체중을 예측하는 것이 목적이라면 AIC 최선 모형이 합리적인
+출발점이다.</p>
+<p><strong>판단:</strong> 목적을 한 문장으로 적는다. “새 관측의 ○○을 ○○
+손실로 맞춘다” 또는 “○○이 ○○에 미치는 효과를 추정한다”. 129E.1의
+대상·기간·손실·허용 오차를 함께 적는다.</p>
+<h2 id="s1a.-무엇을-선택하는가-모형의-구성요소를-분리한다">3. S1A.
+무엇을 선택하는가 — 모형의 구성요소를 분리한다</h2>
+<p>모형 선택은 변수 선택과 동의어가 아니다. 통계 모형은 관측 가능한
+자료의 분포와 그 분포를 제한하는 가정의 집합이다. 예를 들어 GLM을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mi>i</mi></msub><mo>∣</mo><msub><mi>x</mi><mi>i</mi></msub><mo>∼</mo><msub><mi>P</mi><mrow><msub><mi>θ</mi><mi>i</mi></msub><mo>,</mo><mi>ϕ</mi></mrow></msub></mrow><annotation encoding="application/x-tex">Y_i\mid x_i\sim P_{\theta_i,\phi}</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>μ</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msubsup><mi>x</mi><mi>i</mi><mi mathvariant="sans-serif">𝖳</mi></msubsup><mi>β</mi></mrow><annotation encoding="application/x-tex">g(\mu_i)=x_i^\mathsf T\beta</annotation></semantics></math>로
+쓰면 분포족
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>,
+평균 구조, 연결함수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>,
+산포
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ϕ</mi><annotation encoding="application/x-tex">\phi</annotation></semantics></math>를
+각각 바꿀 수 있다.</p>
+<table>
+<thead>
+<tr>
+<th>층</th>
+<th>선택 대상</th>
+<th>예</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>관측 과정</td>
+<td>검열, 결측, 표본 추출, 측정 오차</td>
+<td>생존 우도, 결측 모형</td>
+</tr>
+<tr>
+<td>반응 분포</td>
+<td>지지집합과 조건부 분포</td>
+<td>정규, 감마, 음이항</td>
+</tr>
+<tr>
+<td>체계적 성분</td>
+<td>변수, 함수형, 상호작용</td>
+<td>선형, 스플라인, 다항식</td>
+</tr>
+<tr>
+<td>연결함수</td>
+<td>평균과 선형 예측식의 관계</td>
+<td>항등, 로그, 로짓</td>
+</tr>
+<tr>
+<td>변동 구조</td>
+<td>조건부 분산, 꼬리, 이상치</td>
+<td>등분산, 이분산, Student t</td>
+</tr>
+<tr>
+<td>의존 구조</td>
+<td>관측 간 결합분포</td>
+<td>독립, 시계열, 계층 모형</td>
+</tr>
+<tr>
+<td>추정 절차</td>
+<td>목적함수와 제약, 사전분포</td>
+<td>최대우도, 리지, 베이즈</td>
+</tr>
+<tr>
+<td>결정 절차</td>
+<td>예측이나 행동으로 옮기는 규칙</td>
+<td>평균, 분위수, 임곗값</td>
+</tr>
+</tbody>
+</table>
+<p>마지막 두 층은 확률모형 자체와 구별한다. 같은 우도에 다른 추정량이나
+사전분포를 쓸 수 있고, 같은 예측분포를 서로 다른 손실로 행동에 옮길 수
+있다. 한 번에 여러 층을 바꾸면 무엇이 개선을 만들었는지 알기 어렵다.
+먼저 기준 후보를 정하고 한 층씩 바꾸되, 평균 구조와 분산 구조처럼 서로
+영향을 미치는 층은 공동으로 재검토한다.</p>
+<h2 id="s2.-자료의-형태가-분포족을-좁힌다">4. S2. 자료의 형태가 분포족을
+좁힌다</h2>
+<p>일반화선형모형의 관점에서 분포족은 두 질문으로 좁혀진다.</p>
+<ol type="1">
+<li><strong>반응이 어떤 값을 가질 수 있는가(지지집합).</strong> 실수
+전체면 정규, 양수면 감마·로그정규, 0 이상의 정수면 포아송·음이항,
+0/1이면 이항, 구간이면 베타.</li>
+<li><strong>평균이 커질 때 분산이 어떻게 커지는가.</strong> 분산이
+일정하면 정규, 평균에 비례하면 포아송, 평균의 제곱에 비례하는 몫이
+있으면 음이항(NB2), 평균의 제곱에 비례하면 감마.</li>
+</ol>
+<p><strong>계산 — 결석 일수(quine).</strong> 학생 146명의 결석 일수는
+평균 16.5일, 분산 264.2일²으로 분산이 평균의 16배다. 민족·성별·학년·학습
+유형이 같은 칸(3명 이상인 22칸)마다 평균과 분산을 구해 로그끼리 직선을
+맞추면 기울기가 1.60이다. 포아송의 기울기 1에서 벗어나 있다. NB2는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">Var</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>Y</mi><mo>∣</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>μ</mi><mo>+</mo><msup><mi>μ</mi><mn>2</mn></msup><mi>/</mi><mi>θ</mi></mrow><annotation encoding="application/x-tex">\operatorname{Var}(Y\mid x)=\mu+\mu^2/\theta</annotation></semantics></math>이므로
+로그 기울기는 1과 2 사이에서 변한다. 칸별 추정치는 잡음이 크고 누락된
+평균 구조도 과산포를 만들 수 있으므로 이 그림만으로 분포를 확정하지
+않는다.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th style="text-align: right;">포아송</th>
+<th style="text-align: right;">음이항(NB2)</th>
+<th style="text-align: right;">관측</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>피어슨 과산포</td>
+<td style="text-align: right;">13.17</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">(1이어야 포아송)</td>
+</tr>
+<tr>
+<td>AIC</td>
+<td style="text-align: right;">2,299.2</td>
+<td style="text-align: right;">1,109.2</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>결석 0일인 학생의 비율</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.043</td>
+<td style="text-align: right;">0.062</td>
+</tr>
+<tr>
+<td>40일 이상 결석한 비율</td>
+<td style="text-align: right;">0.0048</td>
+<td style="text-align: right;">0.091</td>
+<td style="text-align: right;">0.110</td>
+</tr>
+</tbody>
+</table>
+<p>같은 평균 구조인데 분포족만 바꾸자 AIC가 1,190 줄었고, 0일과 40일
+이상이라는 양 끝을 음이항은 대체로 재현하고 포아송은 거의 0으로
+예측한다. <strong>분포족과 평균 구조의 점검은 변수 선택에 앞서 시작하되
+서로 영향을 주므로 반복한다.</strong> 분포족이 틀리면 표준오차가 몇 배
+작게 나와 이후의 변수 선택이 모두 과감해진다.</p>
+<p><strong>판단:</strong> 지지집합 → 평균–분산 관계(칸별 그림) → 0과
+꼬리 같은 목적에 중요한 특징의 재현 순으로 본다. 이 책 121.6절의
+과산포와 129J장의 GLMM이 같은 질문이다.</p>
+<h2 id="s3.-후보를-미리-적는다-자료를-보기-전의-가설-목록">5. S3. 후보를
+미리 적는다 — 자료를 보기 전의 가설 목록</h2>
+<p>Burnham–Anderson은 후보 집합을 <strong>자료를 보기 전에</strong>
+과학적 가설로 적으라고 한다. 수천 개의 조합을 기계적으로 탐색한 뒤 이긴
+것을 보고하면(자료 준설), 그 승리의 상당 부분은 우연이다(S8). 후보가
+관리 가능한 수라면, 각각이 <strong>다른 설명</strong>을 대표해야
+한다.</p>
+<p>Harrell은 추가로 <strong>자유도 예산</strong>을 둔다. 연속 반응이면
+관측 수, 이진 반응이면 적은 쪽 사건 수, 생존 자료면 사건 수가 유효 표본
+크기다. 그 크기에 비해 추정할 모수가 많으면 어떤 기준으로 고르든
+과적합된다. 흔히 인용되는 모수당 사건 10–20개는 경험적 출발점이지 정리가
+아니다. 10 EPV 규칙은 특히 로지스틱·Cox 회귀의 초기 모의실험에서 널리
+알려졌지만 사건률, 효과 크기, 공선성, 분리, 정규화, 목표 성능에 따라
+요구 표본 수가 달라진다. 연속·이진·생존 모두에서 관측이나 사건 수만 세는
+것으로 충분하지 않다. Riley 외의 예측모형 표본 크기 접근처럼 예상
+설명력과 허용 과적합, 절편 정밀도를 함께 고려하거나 자신의 자료 구조로
+모의실험을 한다.</p>
+<p>예를 들어 표준화한 두 설명변수의 상관이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>이고
+독립 등분산 오차를 가정하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>X</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>X</mi><mo>=</mo><mi>n</mi><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>r</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>r</mi></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">X^\mathsf TX=n\begin{pmatrix}1&amp;r\\r&amp;1\end{pmatrix}</annotation></semantics></math>이고
+각 기울기의 분산은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>σ</mi><mn>2</mn></msup><mi>/</mi><mo stretchy="false" form="prefix">[</mo><mi>n</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mi>r</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">\sigma^2/[n(1-r^2)]</annotation></semantics></math>이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>200</mn></mrow><annotation encoding="application/x-tex">n=200</annotation></semantics></math>으로
+고정해도
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>0.9</mn><mo>,</mo><mn>0.99</mn></mrow><annotation encoding="application/x-tex">r=0,0.9,0.99</annotation></semantics></math>이면
+표준오차는 각각
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mi>/</mi><msqrt><mn>200</mn></msqrt></mrow><annotation encoding="application/x-tex">\sigma/\sqrt{200}</annotation></semantics></math>의
+1, 2.29, 7.09배다. 표본 수 대비 모수 수가 똑같아도 식별 정보는 크게
+다르다. 예산을 넘으면 변수를 고르기 전에 <strong>결과를 보지
+않고</strong> 변수를 줄인다. 주성분, 변수 묶기, 영역 지식으로 합치기가
+그 방법이다.</p>
+<p><strong>판단:</strong> 후보 목록, 각 후보가 대표하는 가설, 자유도
+예산을 분석 전에 적는다. 129E.3의 기준 모형(평균, 기존 방식)도 후보에
+넣는다.</p>
+<h2 id="s4.-맞추고-진단한다-box의-고리">6. S4. 맞추고 진단한다 — Box의
+고리</h2>
+<p>비교하기 전에 각 후보가 <strong>최소한의 진단을 통과하는지</strong>
+본다. 진단을 통과하지 못한 후보끼리 비교하면 “덜 틀린 것”을 고를
+뿐이다.</p>
+<ul>
+<li>잔차를 예측값·입력·시간·집단에 대해 그린다(129E.5).</li>
+<li>모형에서 자료를 다시 만들어 0의 비율·꼬리·분산을 재현하는지
+본다(S2의 표, 베이즈에서는 사후예측 점검). 표본 내 진단과 새 자료 예측은
+별개다.</li>
+<li>계산이 수렴했는지, 식별되는지 확인한다(129E.4). 점과정 노트 M8처럼
+참값을 아는 합성 자료로 추정법을 시험하는 것도 여기에 들어간다.</li>
+</ul>
+<p>진단에서 실패가 나오면, 실패의 모양은 <strong>어떤 가정을
+재검토할지</strong>에 대한 단서가 된다. 같은 잔차 모양에 원인이 여럿일
+수 있으며 진단을 통과해도 모형이 참임을 증명하지는 않는다. 곡률이면 평균
+구조를, 퍼짐의 변화면 분산 구조를, 연속된 같은 부호면 의존 구조를
+바꾼다. 그 결과는 새 후보로 목록에 추가하고 다시 고리를 돈다. Box가 말한
+반복이다.</p>
+<h3 id="s4a-0.-모형-선택은-어떤-부분공간에-투영할-것인가의-문제다">6.1
+S4A-0. 모형 선택은 어떤 부분공간에 투영할 것인가의 문제다</h3>
+<p>관측
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>∈</mo><msup><mi mathvariant="double-struck">ℝ</mi><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">y\in\mathbb R^n</annotation></semantics></math>에
+대해 선형모형의 후보
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mi>j</mi></msub><annotation encoding="application/x-tex">X_j</annotation></semantics></math>는
+각각 열공간
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>j</mi></msub><mo>=</mo><mrow><mi mathvariant="normal">col</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">V_j=\operatorname{col}(X_j)</annotation></semantics></math>를
+정의한다. 최소제곱은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>y</mi><mo accent="true">̂</mo></mover><mi>j</mi></msub><mo>=</mo><msub><mi>P</mi><mi>j</mi></msub><mi>y</mi></mrow><annotation encoding="application/x-tex">\hat y_j=P_jy</annotation></semantics></math>를
+구하는 일이며,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mi>j</mi></msub><annotation encoding="application/x-tex">X_j</annotation></semantics></math>의
+구체적인 기저가 아니라 열공간이 적합을 결정한다. 가역인
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>로
+기저를 바꾸어
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>j</mi></msub><mi>B</mi></mrow><annotation encoding="application/x-tex">X_jB</annotation></semantics></math>를
+사용해도
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mi>j</mi></msub><annotation encoding="application/x-tex">P_j</annotation></semantics></math>는
+같다. 계수 수가 아닌 rank가 적합 가능한 방향 수다.</p>
+<p>중첩 모형
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mn>0</mn></msub><mo>⊂</mo><msub><mi>V</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">V_0\subset V_1</annotation></semantics></math>이면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mn>1</mn></msub><mo>−</mo><msub><mi>P</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">P_1-P_0</annotation></semantics></math>도
+직교투영이다. 피타고라스 정리에 의해
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>y</mi><mo>−</mo><msub><mi>P</mi><mn>0</mn></msub><mi>y</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mi>−</mi><mo stretchy="false" form="postfix">∥</mo><mi>y</mi><mo>−</mo><msub><mi>P</mi><mn>1</mn></msub><mi>y</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mo>=</mo><mo stretchy="false" form="postfix">∥</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>P</mi><mn>1</mn></msub><mo>−</mo><msub><mi>P</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo><mi>y</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">\|y-P_0y\|^2-\|y-P_1y\|^2=\|(P_1-P_0)y\|^2.</annotation></semantics></math>
+즉 변수를 더해 얻는 적합 개선은 새로 열린 방향으로의 투영 에너지다.
+잡음도 그 방향으로 투영되므로 적합 개선만으로 선택할 수 없다. 예컨대
+절편을 이미 제거한
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">y=(3,2,1)</annotation></semantics></math>에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mn>0</mn></msub><mo>=</mo><mrow><mi mathvariant="normal">span</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>e</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">V_0=\operatorname{span}(e_1)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mn>1</mn></msub><mo>=</mo><mrow><mi mathvariant="normal">span</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>e</mi><mn>1</mn></msub><mo>,</mo><msub><mi>e</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">V_1=\operatorname{span}(e_1,e_2)</annotation></semantics></math>이면
+RSS는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>→</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">5\to1</annotation></semantics></math>,
+개선은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>2</mn></msup><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">2^2=4</annotation></semantics></math>이다.
+여기에 세 번째 방향을 추가하면 RSS는 0이지만 새 자료 예측이 완벽하다는
+뜻은 아니다.</p>
+<p>일반화하려면 먼저 <a href="distances-and-norms.html">거리와 노름
+노트</a>를 보라. 최소제곱에서는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ℓ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\ell^2</annotation></semantics></math>
+거리, 가중 최소제곱에서는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>가
+정하는 내적, 절댓값 손실에서는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ℓ</mi><mn>1</mn></msup><annotation encoding="application/x-tex">\ell^1</annotation></semantics></math>을
+사용한다. GLM에서 IRLS의 한 단계는 작업 반응
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>에
+대해
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msup><mi>X</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>W</mi><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mi mathvariant="normal">Δ</mi><mo>=</mo><msup><mi>X</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>W</mi><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo>−</mo><mi>X</mi><mi>β</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(X^\mathsf TWX)\Delta=X^\mathsf TW(z-X\beta)</annotation></semantics></math>를
+푸는 가중 최소제곱이다(통상적인 정칙 GLM의 양의 작업 가중치). 매 단계의
+기하가 바뀌므로 전체 GLM 적합을 하나의 고정 직교투영이라고 부르지는
+않는다.</p>
+<h3 id="s4a.-식별은-적합과-별개다-선형대수로-진단한다">6.2 S4A. 식별은
+적합과 별개다 — 선형대수로 진단한다</h3>
+<p>선형모형
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>y</mi><mo accent="true">̂</mo></mover><mo>=</mo><mi>X</mi><mi>β</mi></mrow><annotation encoding="application/x-tex">\hat y=X\beta</annotation></semantics></math>에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><msub><mi>β</mi><mn>1</mn></msub><mo>=</mo><mi>X</mi><msub><mi>β</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">X\beta_1=X\beta_2</annotation></semantics></math>이면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>β</mi><mn>1</mn></msub><mo>−</mo><msub><mi>β</mi><mn>2</mn></msub><mo>∈</mo><mrow><mi mathvariant="normal">ker</mi><mo>&#8289;</mo></mrow><mi>X</mi></mrow><annotation encoding="application/x-tex">\beta_1-\beta_2\in\ker X</annotation></semantics></math>이다.
+영공간이 0이 아닐 때 자료는 서로 다른 계수를 구별하지 못한다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mi>U</mi><mi mathvariant="normal">Σ</mi><msup><mi>V</mi><mi mathvariant="sans-serif">𝖳</mi></msup></mrow><annotation encoding="application/x-tex">X=U\Sigma V^\mathsf T</annotation></semantics></math>의
+작은 특잇값 방향은 거의 식별되지 않는다. 독립 정규 오차에서 Fisher
+정보는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo stretchy="false" form="prefix">(</mo><mi>β</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>X</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>X</mi><mi>/</mi><msup><mi>σ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">I(\beta)=X^\mathsf TX/\sigma^2</annotation></semantics></math>이고
+해당 방향의 추정 분산은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>σ</mi><mn>2</mn></msup><mi>/</mi><msubsup><mi>s</mi><mi>j</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">\sigma^2/s_j^2</annotation></semantics></math>이다.
+일반 우도에서는 관측 헤시안
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><msup><mi>∇</mi><mn>2</mn></msup><mi>ℓ</mi></mrow><annotation encoding="application/x-tex">-\nabla^2\ell</annotation></semantics></math>과
+기대 Fisher 정보를 구별한다. 작은 고유값은 국소적으로 평평한 방향을
+뜻하지만 전역 식별을 보장하거나 반증하는 유일한 검사는 아니다.</p>
+<p>리지에서는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>X</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>X</mi><mo>+</mo><mi>λ</mi><mi>I</mi></mrow><annotation encoding="application/x-tex">X^\mathsf TX+\lambda I</annotation></semantics></math>를
+풀므로 작은 방향을 안정화한다. 정규 사전분포를 이용한 MAP도 같은 형태가
+될 수 있다. 그러나 벌점이나 사전분포가 영공간 방향을 정해 주었다고 해서
+자료가 새로운 정보를 제공한 것은 아니다.</p>
+<p>진단 순서: 설계행렬의 rank와 스케일을 확인하고, 특잇값·조건수 및 우도
+프로파일을 본다. 수치 최적화는 종료 상태, 기울기 크기, 경계해, 여러
+시작점 및 적절한 곡률을 확인한다. 베이즈에서는 사후분포의 형태, 체인
+수렴, 유효 표본 크기와 사전 민감도를 함께 본다. 식별 실패가 관심 모수에
+영향을 주는지와 예측에는 어떤 영향을 주는지를 나누어 보고한다.</p>
+<h2 id="s5.-비교-기준을-목적에-맞춰-고른다">7. S5. 비교 기준을 목적에
+맞춰 고른다</h2>
+<p>기준들은 서로 다른 것을 추정한다. 같은 자료에서 다른 답이 나오는 것은
+오류가 아니라, 질문이 다르기 때문이다.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>기준</th>
+<th>추정하는 것</th>
+<th>잘 맞는 상황</th>
+<th>주의</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AIC
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mi>−</mi><mn>2</mn><mi>ℓ</mi><mo>+</mo><mn>2</mn><mi>k</mi></mrow><annotation encoding="application/x-tex">=-2\ell+2k</annotation></semantics></math></td>
+<td>새 자료에 대한 기대 로그 예측 밀도(쿨백–라이블러 거리)</td>
+<td>예측, 참 모형이 후보에 없다고 볼 때</td>
+<td>작은 표본에서는 AICc, 후보가 많으면 과적합</td>
+</tr>
+<tr>
+<td>BIC
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mi>−</mi><mn>2</mn><mi>ℓ</mi><mo>+</mo><mi>k</mi><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">=-2\ell+k\log n</annotation></semantics></math></td>
+<td>정칙 모형의 로그 주변우도에 대한 점근 근사(모형 사전확률은
+별도)</td>
+<td>참 모형이 후보 안에 있다고 볼 때의 식별, 절약</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>이
+크면 매우 보수적, 사전분포에 민감</td>
+</tr>
+<tr>
+<td>수정
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>R</mi><mn>2</mn></msup><annotation encoding="application/x-tex">R^2</annotation></semantics></math>,
+Mallows
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mi>p</mi></msub><annotation encoding="application/x-tex">C_p</annotation></semantics></math></td>
+<td>잔차 분산의 불편 추정, 예측 오차</td>
+<td>정규 선형모형</td>
+<td>정규 등분산 모형에서 동일한 알려진 분산을 쓰면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mi>p</mi></msub><annotation encoding="application/x-tex">C_p</annotation></semantics></math>와
+AIC는 같은 순위, 수정
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>R</mi><mn>2</mn></msup><annotation encoding="application/x-tex">R^2</annotation></semantics></math>는
+벌점이 약하다</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>겹
+교차검증</td>
+<td>새 자료 예측 오차를 직접</td>
+<td>예측, 손실을 마음대로 정할 수 있음</td>
+<td>선택도 접힘 안에서 다시 해야 한다. 시간·집단 구조 보존(129E.6)</td>
+</tr>
+<tr>
+<td>1-표준오차 규칙</td>
+<td>교차검증 최소의 1 표준오차 안에서 가장 단순한 모형</td>
+<td>해석과 안정성을 위해 조금의 예측을 양보</td>
+<td>표준오차 자체가 불확실</td>
+</tr>
+<tr>
+<td>보류 시험 자료</td>
+<td>최종 성능</td>
+<td>선택이 끝난 뒤 한 번</td>
+<td>보고 고치면 선택 자료가 된다</td>
+</tr>
+<tr>
+<td>베이즈 인자</td>
+<td>두 모형의 주변우도 비</td>
+<td>사전분포가 실질적인 가설일 때</td>
+<td>모수의 사전분포 폭에 민감(129B장의 오캄 인자)</td>
+</tr>
+<tr>
+<td>WAIC, PSIS-LOO</td>
+<td>베이즈 사후예측의 교차검증 근사</td>
+<td>베이즈 모형의 예측 비교</td>
+<td>영향이 큰 관측(파레토
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>)
+점검</td>
+</tr>
+</tbody>
+</table>
+<p><strong>계산 — 같은 자료, 다섯 개의 답(Hitters).</strong> 로그 연봉에
+후보 19개로 전진 단계적 경로를 만들고, 경로 위의 크기를 기준마다
+골랐다.</p>
+<table>
+<thead>
+<tr>
+<th>기준</th>
+<th style="text-align: right;">고른 변수 수</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>수정
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>R</mi><mn>2</mn></msup><annotation encoding="application/x-tex">R^2</annotation></semantics></math></td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr>
+<td>AIC</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>10겹 교차검증 최소(MSE 0.409)</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>BIC</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>1-표준오차 규칙(MSE 0.427)</td>
+<td style="text-align: right;">2</td>
+</tr>
+</tbody>
+</table>
+<p>교차검증은 접힘마다 경로를 새로 만들어 계산했다(S8). 무작위로 3분의
+2에서 고르고 3분의 1에서 시험하기를 100번 되풀이하면 시험 MSE 평균은
+다음과 같다.</p>
+<table>
+<thead>
+<tr>
+<th>모형</th>
+<th style="text-align: right;">크기 중앙값</th>
+<th style="text-align: right;">시험 MSE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>절편만</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.795</td>
+</tr>
+<tr>
+<td>BIC</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0.450</td>
+</tr>
+<tr>
+<td>AIC</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">0.444</td>
+</tr>
+<tr>
+<td>변수 19개 전체</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">0.441</td>
+</tr>
+</tbody>
+</table>
+<p>BIC 모형은 AIC 모형을 34%의 분할에서만 이긴다. 그러나 차이(0.450 대
+0.444)는 분할 사이의 변동에 비해 작다. 이
+자료(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>263</mn></mrow><annotation encoding="application/x-tex">n=263</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>19</mn></mrow><annotation encoding="application/x-tex">p=19</annotation></semantics></math>)에서는
+변수를 줄여도 예측이 좋아지지 않는다. 변수 선택의 이득은 예측이 아니라
+<strong>해석과 비용</strong>에 있다. 예측이 목적이면 S9의 축소나 전체
+모형이 더 합리적일 수 있다.</p>
+<h2 id="s6.-결정-규칙-차이가-의미-있는가">8. S6. 결정 규칙 — 차이가 의미
+있는가</h2>
+<p>점수가 가장 좋은 모형을 그대로 고르면, 점수 차이가 우연 범위 안일
+때도 하나를 고르게 된다. 결정에는 차이의 크기를 읽는 규칙이
+필요하다.</p>
+<ul>
+<li><strong>AIC 차이와 아카이케 가중치.</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">Δ</mi><mi>i</mi></msub><mo>=</mo><msub><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">I</mi><mi mathvariant="normal">C</mi></mrow><mi>i</mi></msub><mo>−</mo><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">I</mi><mi mathvariant="normal">C</mi></mrow></mrow><annotation encoding="application/x-tex">\Delta_i=\mathrm{AIC}_i-\min\mathrm{AIC}</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>i</mi></msub><mo>=</mo><msup><mi>e</mi><mrow><mi>−</mi><msub><mi mathvariant="normal">Δ</mi><mi>i</mi></msub><mi>/</mi><mn>2</mn></mrow></msup><mi>/</mi><msub><mo>∑</mo><mi>j</mi></msub><msup><mi>e</mi><mrow><mi>−</mi><msub><mi mathvariant="normal">Δ</mi><mi>j</mi></msub><mi>/</mi><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">w_i=e^{-\Delta_i/2}/\sum_je^{-\Delta_j/2}</annotation></semantics></math>.
+Burnham–Anderson의 경험적 지침은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mo>≤</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\Delta\le2</annotation></semantics></math>면
+상당한 지지, 4–7이면 지지가 훨씬 적음, 10을 넘으면 사실상 지지 없음이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>w</mi><mi>i</mi></msub><annotation encoding="application/x-tex">w_i</annotation></semantics></math>는
+AIC 상대 지지도를 후보 집합 안에서 정규화한 값이다. 참일 확률이나 실제로
+최선일 확률로 자동 해석할 수 없으며, 후보 목록에 따라 변한다.</li>
+<li><strong>교차검증의 1-표준오차 규칙</strong>(S5).</li>
+<li><strong>실질적 개선의 문턱.</strong> 129E.11처럼 손실 차이의 구간이
+미리 정한 최소 개선
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>δ</mi><annotation encoding="application/x-tex">\delta</annotation></semantics></math>를
+넘는지 본다.</li>
+</ul>
+<p><strong>계산 — 결석 일수의 후보 9개(quine).</strong> 분포족과 변수
+조합을 미리 정해 맞췄다.</p>
+<table>
+<thead>
+<tr>
+<th>후보</th>
+<th style="text-align: right;">모수</th>
+<th
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Δ</mi><annotation encoding="application/x-tex">\Delta</annotation></semantics></math>AIC</th>
+<th style="text-align: right;">아카이케 가중치</th>
+<th style="text-align: right;">BIC 가중치</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NB 민족+학년+학습</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.376</td>
+<td style="text-align: right;">0.028</td>
+</tr>
+<tr>
+<td>NB 민족+학년</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0.40</td>
+<td style="text-align: right;">0.308</td>
+<td style="text-align: right;">0.104</td>
+</tr>
+<tr>
+<td>NB 민족+성별+학년+학습</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">1.75</td>
+<td style="text-align: right;">0.157</td>
+<td style="text-align: right;">0.003</td>
+</tr>
+<tr>
+<td>NB 민족+성별+학년</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">2.25</td>
+<td style="text-align: right;">0.122</td>
+<td style="text-align: right;">0.009</td>
+</tr>
+<tr>
+<td>NB 민족</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">5.23</td>
+<td style="text-align: right;">0.027</td>
+<td style="text-align: right;">0.812</td>
+</tr>
+<tr>
+<td>NB 민족+성별+학습</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">7.27</td>
+<td style="text-align: right;">0.010</td>
+<td style="text-align: right;">0.015</td>
+</tr>
+<tr>
+<td>NB 성별+학년+학습</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">12.27</td>
+<td style="text-align: right;">0.001</td>
+<td style="text-align: right;">0.000</td>
+</tr>
+<tr>
+<td>NB 절편</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">14.87</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.029</td>
+</tr>
+<tr>
+<td>포아송 민족+성별+학년+학습</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">1,191.78</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.000</td>
+</tr>
+</tbody>
+</table>
+<p>AIC 최선과 2위의 증거비는 1.22에 불과하고,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mo>≤</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\Delta\le2</annotation></semantics></math>인
+모형이 셋이다. AIC로는 하나를 고를 근거가 약하다. BIC는 민족 하나만 있는
+모형에 0.81을 준다. 두 기준의 엇갈림은 복잡성 벌점과 비교 목표가
+다르다는 뜻이다. 비교한 후보 안에서 두 기준은 민족을 포함한 음이항
+모형을 강하게 지지하지만, 그 변수의 인과 효과나 모든 포아송 모형의
+부적합을 입증하지는 않는다. 결론을 “어느 모형”이 아니라 “기준들이
+일치하는 부분과 엇갈리는 부분”으로 적는 것이 정직하다.</p>
+<h2 id="s7.-선택이-안정한가-부트스트랩으로-다시-고른다">9. S7. 선택이
+안정한가 — 부트스트랩으로 다시 고른다</h2>
+<p>자료가 조금만 달랐어도 같은 모형을 골랐을까? Heinze 외(2018)는 선택
+과정 전체를 부트스트랩 표본마다 다시 돌려 <strong>변수 포함
+빈도</strong>와 <strong>같은 모형이 선택된 비율</strong>을 보고하라고
+권한다.</p>
+<p><strong>계산 — Hitters, 부트스트랩 200번, 전진 선택 + BIC.</strong>
+전체 자료의 BIC 모형은 안타·연차·통산 득점·수비 아웃 처리(PutOuts) 네
+변수다.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th></th>
+<th>값</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>전체 자료와 같은 모형이 선택된 비율</td>
+<td>1.0%</td>
+</tr>
+<tr>
+<td>서로 다른 모형의 수</td>
+<td>158개</td>
+</tr>
+<tr>
+<td>가장 자주 나온 모형</td>
+<td>200번 중 6번</td>
+</tr>
+<tr>
+<td>선택된 크기</td>
+<td>2–12개</td>
+</tr>
+<tr>
+<td>포함 빈도 상위</td>
+<td>안타 78%, 연차 60%, 볼넷 51%, 수비 아웃 처리 47%, 통산 안타 46%,
+통산 득점 45%, 지구 42%</td>
+</tr>
+</tbody>
+</table>
+<p>“선택된 모형”은 하나의 우연한 결과에 가깝다. 통산 득점, 통산 안타,
+통산 타점처럼 서로 강하게 상관된 변수들은 번갈아 뽑히므로, 어느 하나의
+포함 여부를 해석하면 안 된다. 안정적으로 말할 수 있는 것은 <strong>“현재
+시즌의 안타와 경력 연차 계열이 연봉과 관련된다”</strong> 정도다. 이 책
+43장의 SVD로 보면, 작은 특잇값 방향(상관된 변수들의 차이)은 자료가 거의
+정하지 못하는 방향이다.</p>
+<h2 id="s8.-선택-뒤의-성능은-낙관적이다-정직하게-평가한다">10. S8. 선택
+뒤의 성능은 낙관적이다 — 정직하게 평가한다</h2>
+<p>같은 자료로 모형을 고르고 그 모형의 성능과
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>값을
+보고하면, 고르는 과정에서 유리한 우연을 골라냈으므로 성능이
+부풀려진다.</p>
+<ul>
+<li><strong>Hitters.</strong> BIC 모형의 표본 내
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>R</mi><mn>2</mn></msup><annotation encoding="application/x-tex">R^2</annotation></semantics></math>는
+0.508이다. 기존 계산에서 전체 자료가 고른 크기 4를 고정하고 접힘마다
+변수 경로만 다시 만든 10겹 교차검증의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>R</mi><mn>2</mn></msup><annotation encoding="application/x-tex">R^2</annotation></semantics></math>는
+0.428이다. 이는 크기 선택까지 포함한 BIC 절차의 독립적 평가가 아니며,
+차이 0.08을 순수한 선택 낙관으로 단정할 수도 없다. 바깥 학습 폴드마다
+BIC로 크기까지 다시 고르면 전체 예측의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>R</mi><mn>2</mn></msup><annotation encoding="application/x-tex">R^2</annotation></semantics></math>는
+0.414이다. 이 비교는 선택 알고리즘의 성능을 나타내며, 학습 크기가 서로
+다르다는 점도 고려해야 한다.</li>
+<li><strong>순수 잡음.</strong> 관측 100개, 반응과 무관한 잡음 예측변수
+20개에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>값이
+가장 작은 변수 하나를 고르면, 그 변수의 통상
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>값이
+0.05보다 작은 경우가 2,000번 중 63.3%다(이론값
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><msup><mn>0.95</mn><mn>20</mn></msup><mo>=</mo><mn>64.2</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">1-0.95^{20}=64.2\%</annotation></semantics></math>).
+같은 잡음에 전진 선택 + AIC를 쓰면 평균 3.64개의 잡음 변수를 남기고,
+300번 중 98%에서 하나 이상을 남긴다.</li>
+</ul>
+<p><strong>정직한 평가의 방법.</strong></p>
+<ol type="1">
+<li><strong>자료 분할.</strong> 고르는 자료와 평가하는 자료를 나눈다.
+단순하지만 표본을 소모한다.</li>
+<li><strong>중첩 교차검증 또는 부트스트랩 낙관도 보정.</strong> 선택
+과정 전체를 안쪽 고리에서 되풀이한다(Harrell, ESL 7.10–7.11). BIC처럼
+학습 자료만으로 기준을 계산할 수 있으면 바깥 학습 폴드마다 경로와 크기를
+다시 고르면 된다. CV로 벌점이나 크기를 고른다면 바깥 학습 자료 내부에서
+다시 CV를 수행한다. 바깥 시험 자료에는 최종 예측만 한다. 결측 대치,
+표준화, 변수 생성 등 학습되는 전처리도 폴드 안에 둔다. 비교 방법의
+차이는 같은 시험 관측에서 짝지은 손실 차이로 보고하되, 반복 분할의
+점수를 독립 표본처럼 취급하지 않는다.</li>
+<li><strong>선택 뒤 추론.</strong> 고른 모형의 계수에 통상의 신뢰구간을
+붙이지 않는다. 선택을 고려한 방법(Berk 외 2013의 PoSI, 표본 분할)을
+쓰거나, 결과를 탐색적이라고 표시한다.</li>
+</ol>
+<h3 id="s8a.-선택-결과가-아니라-선택-알고리즘을-평가한다">10.1 S8A. 선택
+결과가 아니라 선택 알고리즘을 평가한다</h3>
+<p>학습 자료
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>로
+모형을 결정하는 전체 절차를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒜</mi><mo stretchy="false" form="prefix">(</mo><mi>D</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal A(D)</annotation></semantics></math>라고
+쓰자. 평가하려는 것은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mrow><mi>D</mi><mo>,</mo><msub><mi>Z</mi><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">w</mi></mrow></msub></mrow></msub><mo stretchy="false" form="prefix">[</mo><mi>L</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>Z</mi><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">w</mi></mrow></msub><mo>,</mo><mi mathvariant="script">𝒜</mi><mo stretchy="false" form="prefix">(</mo><mi>D</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">E_{D,Z_\mathrm{new}}[L(Z_\mathrm{new},\mathcal A(D))]</annotation></semantics></math>이다.
+전체 자료로 선택한 뒤 고정된 변수만 다시 적합하면 다른 알고리즘을
+평가하는 것이다. 완전한 검증에서는 바깥 학습 폴드마다 후보 생성, 모수
+추정, 기준 계산, 후보 선택을 반복한다. 시험 폴드를 진단해 모형을
+바꾸었다면 그 폴드는 이미 개발 자료가 되었으므로 최종 평가는 새로운
+자료로 해야 한다.</p>
+<h2 id="s9.-하나를-고르지-않는-길-평균-스태킹-축소">11. S9. 하나를
+고르지 않는 길 — 평균, 스태킹, 축소</h2>
+<p>후보들이 비슷하게 좋으면(S6의 quine), 하나를 고르는 것 자체가
+불확실성을 버리는 일이다.</p>
+<ul>
+<li><strong>모형 평균.</strong> 아카이케 가중치나 BIC 사후확률로 예측을
+가중 평균한다. 계수의 평균은 모형마다 의미가 다르면 위험하므로, 예측값을
+평균하는 편이 안전하다.</li>
+<li><strong>스태킹.</strong> 교차검증 예측을 가장 잘 맞추도록 가중치를
+고른다(Yao 외 2018). 참 모형이 후보에 없을 때 베이즈 모형 평균보다
+예측에 강하다.</li>
+<li><strong>축소(벌점화).</strong> 리지는 모든 계수를 작게, 라소는
+일부를 정확히 0으로 줄인다. 변수 선택을 “넣거나 빼거나”의 이산 결정에서
+연속적인 크기 조절로 바꾼다. 벌점 강도는 교차검증으로 정한다(S5). S7처럼
+상관된 변수가 많을 때 리지가 안정적이다.</li>
+<li><strong>전체 모형.</strong> 자유도 예산 안이라면 미리 정한 전체
+모형을 그대로 쓰는 것도 선택이다. Hitters에서 19개 전체 모형의 시험
+MSE(0.441)는 선택된 모형들보다 나빠지지 않았다.</li>
+</ul>
+<h3 id="s9a.-정규화는-특잇값-방향을-선택한다">11.1 S9A. 정규화는 특잇값
+방향을 선택한다</h3>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mi>U</mi><mi mathvariant="normal">Σ</mi><msup><mi>V</mi><mi mathvariant="sans-serif">𝖳</mi></msup></mrow><annotation encoding="application/x-tex">X=U\Sigma V^\mathsf T</annotation></semantics></math>이고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\lambda&gt;0</annotation></semantics></math>이면
+리지의 예측 연산자는
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>λ</mi></msub><mo>=</mo><mi>X</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>X</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>X</mi><mo>+</mo><mi>λ</mi><mi>I</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>1</mn></mrow></msup><msup><mi>X</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mo>=</mo><mi>U</mi><mrow><mi mathvariant="normal">diag</mi><mo>&#8289;</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><msubsup><mi>s</mi><mi>i</mi><mn>2</mn></msubsup><mrow><msubsup><mi>s</mi><mi>i</mi><mn>2</mn></msubsup><mo>+</mo><mi>λ</mi></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>U</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">H_\lambda=X(X^\mathsf TX+\lambda I)^{-1}X^\mathsf T
+=U\operatorname{diag}\left(\frac{s_i^2}{s_i^2+\lambda}\right)U^\mathsf T.</annotation></semantics></math>
+OLS는 양의 특잇값 방향마다 1을 부여하지만 리지는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>과
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>
+사이 가중치를 부여한다. 예를 들어
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>10</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>0.1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">s=(10,1,0.1)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\lambda=1</annotation></semantics></math>이면
+가중치는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0.9901</mn><mo>,</mo><mn>0.5</mn><mo>,</mo><mn>0.0099</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0.9901,0.5,0.0099)</annotation></semantics></math>다.
+유효 자유도
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">tr</mi><mo>&#8289;</mo></mrow><msub><mi>H</mi><mi>λ</mi></msub><mo>=</mo><mn>1.5</mn></mrow><annotation encoding="application/x-tex">\operatorname{tr}H_\lambda=1.5</annotation></semantics></math>는
+3개 방향을 모두 사용하면서도 복잡성은 줄였음을 나타낸다. 이는 고정된
+벌점과 설계에 대한 선형 평활기의 자유도이며, 자료로 벌점까지 고르는
+과정은 추가로 검증해야 한다. 절편을 벌점에서 제외하거나 변수별 스케일을
+바꾸면 연산자는 그에 맞게 달라진다.</p>
+<p>라소는 계수의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ℓ</mi><mn>1</mn></msup><annotation encoding="application/x-tex">\ell^1</annotation></semantics></math>
+단위구가 축 위에 꼭짓점을 갖기 때문에 최적해가 축에 놓여 일부 성분이
+정확히 0이 될 수 있다. 이 희소성은 선택한 좌표계에 의존한다. 리지의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ℓ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\ell^2</annotation></semantics></math>
+벌점은 직교좌표 변환에 불변이지만 임의의 스케일 변화에는 불변이 아니다.
+따라서 벌점과 표준화 역시 가정이다.</p>
+<h2 id="s10.-인과-질문에서는-적합도로-변수를-고르지-않는다">12. S10.
+인과 질문에서는 적합도로 변수를 고르지 않는다</h2>
+<p>인과 효과를 추정할 때 조정할 변수는 인과 그래프(DAG)로
+정한다(129D장). 적합도로 고르면 다음 실수가 생긴다.</p>
+<ul>
+<li><strong>교란변수를 뺀다.</strong> 결과를 예측하는 힘이 약해 보이지만
+처치와 결과를 함께 움직이는 변수는 빠지면 편향을 만든다.</li>
+<li><strong>매개변수를 넣는다.</strong> 처치의 결과인 변수를 조정하면
+처치 효과의 일부를 지운다. S1에서 AIC 최선 모형이 고혈압을 넣은 것이 이
+위험의 예다. 다만 고혈압이 흡연의 결과인지, 흡연과 함께 움직이는 다른
+원인의 결과인지는 이 자료가 아니라 의학 지식이 정한다.</li>
+<li><strong>충돌변수를 넣는다.</strong> 처치와 결과의 공통 결과를
+조정하면 없던 연관이 생긴다.</li>
+</ul>
+<p>S1의 계수 범위(−429 ~ −197 g)는 인과 질문에서 모형 선택이 무엇을
+결정하는지 보여 준다. 그 범위 안에서 답을 정하는 것은 그래프에 적은
+가정이고, 남는 불확실성은 미측정 교란의 감도분석(129D장 Cornfield
+경계)으로 보고한다.</p>
+<h2 id="s11.-정리-단계와-판단-기준">13. S11. 정리 — 단계와 판단
+기준</h2>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>단계</th>
+<th>물을 것</th>
+<th>판단 기준</th>
+<th>이 부록의 계산</th>
+<th>점과정 노트의 대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1 목적</td>
+<td>설명·예측·인과 중 무엇인가</td>
+<td>목적이 정하는 손실</td>
+<td>흡연 계수 −429 ~ −197 g</td>
+<td>앵커 효과의 정책 해석 대 사건 예측</td>
+</tr>
+<tr>
+<td>S2 분포족</td>
+<td>지지집합, 평균–분산</td>
+<td>칸별 분산 기울기, 0·꼬리 재현</td>
+<td>기울기 1.60, AIC 2,299 → 1,109</td>
+<td>포아송의 과산포 → 호크스 후보(M1)</td>
+</tr>
+<tr>
+<td>S3 후보</td>
+<td>어떤 가설들인가, 예산은</td>
+<td>사전 목록, 유효 표본 크기</td>
+<td>후보 9개를 미리 적음</td>
+<td>단계 1–5와 2차 라운드(M2)</td>
+</tr>
+<tr>
+<td>S4 진단</td>
+<td>각 후보가 최소한 맞는가</td>
+<td>잔차, 재현 자료, 계산</td>
+<td>—</td>
+<td>오가타 잔차, 합성 복원(M4, M8)</td>
+</tr>
+<tr>
+<td>S5 기준</td>
+<td>무엇을 추정하는 기준인가</td>
+<td>목적에 맞는 기준</td>
+<td>같은 자료에서 크기 2–13</td>
+<td>AIC·잔차·홀드아웃·복원의 네 심판관</td>
+</tr>
+<tr>
+<td>S6 결정</td>
+<td>차이가 의미 있는가</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Δ</mi><annotation encoding="application/x-tex">\Delta</annotation></semantics></math>AIC,
+가중치, 1-SE, 실질 문턱</td>
+<td>증거비 1.22, BIC는 다른 모형</td>
+<td>엇갈림을 다음 라운드로(M4)</td>
+</tr>
+<tr>
+<td>S7 안정성</td>
+<td>다시 해도 같은가</td>
+<td>부트스트랩 포함 빈도</td>
+<td>같은 모형 1.0%, 158개 모형</td>
+<td>다중 시작점, 여러 창 크기(M6)</td>
+</tr>
+<tr>
+<td>S8 정직한 평가</td>
+<td>선택의 낙관을 뺐는가</td>
+<td>중첩 CV, 분할, 선택 뒤 추론</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>R</mi><mn>2</mn></msup><annotation encoding="application/x-tex">R^2</annotation></semantics></math>
+0.508 → 0.414(전체 절차), 잡음 63%</td>
+<td>시간순 홀드아웃(P2.5)</td>
+</tr>
+<tr>
+<td>S9 고르지 않기</td>
+<td>하나로 정해야 하는가</td>
+<td>평균, 스태킹, 축소</td>
+<td>전체 모형이 가장 나은 예측</td>
+<td>버린 후보를 진단으로 남김(M7)</td>
+</tr>
+<tr>
+<td>S10 인과</td>
+<td>효과를 묻는가</td>
+<td>DAG의 조정 집합</td>
+<td>AIC가 매개 후보를 넣음</td>
+<td>공변량 배경의 식별(M6, §3.7.4)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>한 문장으로 줄이면:</strong> 목적이 기준을 정하고, 자료의
+형태가 분포족을 정하고, 가설이 후보를 정하고, 진단과 비교가 그 가운데
+하나 또는 여럿을 고르며, 안정성과 정직한 평가가 그 선택을 얼마나 믿을지
+정한다. 그다음 129E장이 그 모형을 어디까지 써도 되는지 정한다.</p>
+<h2
+id="s12.-실제-자료-사례-다섯-개-더-상황마다-무엇이-결정을-바꾸는가">14.
+S12. 실제 자료 사례 다섯 개 더 — 상황마다 무엇이 결정을 바꾸는가</h2>
+<p>앞의 세 자료에 다섯 사례를 더한다. 사례마다 다른 단계가 결정을
+좌우한다. 수치는 <code>python examples/model-selection-cases.py</code>로
+계산한다(약 6초). <span>Python 풀이</span></p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>사례</th>
+<th>자료</th>
+<th>선택할 것</th>
+<th>결정을 좌우한 단계</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C1</td>
+<td>Pima 인디언 당뇨(학습 200명, 공식 시험 332명)</td>
+<td>로지스틱 회귀의 변수</td>
+<td>S5·S8: 진짜 시험 자료에서 본 기준들의 성적</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>오토바이 충돌 시험의 머리 가속도 133개</td>
+<td>다항식 차수</td>
+<td>S4·S5: 등분산 가정의 실패, 모자 행렬로 구하는 LOOCV</td>
+</tr>
+<tr>
+<td>C3</td>
+<td>캐나다 스라소니 포획 수 114년</td>
+<td>자기회귀 차수</td>
+<td>S5: 시간 순서를 지키는 검증</td>
+</tr>
+<tr>
+<td>C4</td>
+<td>수면 박탈 반응시간(18명 × 10일)</td>
+<td>통합·개별·혼합모형</td>
+<td>S1·S5: 무엇을 예측하느냐에 따라 승자가 바뀜</td>
+</tr>
+<tr>
+<td>C5</td>
+<td>폐암 환자 생존 227명(검열 포함)</td>
+<td>생존시간의 분포족</td>
+<td>S2·S4: 정보 기준과 카플란–마이어 대조</td>
+</tr>
+</tbody>
+</table>
+<h3 id="c1.-공식-시험-자료가-있을-때-기준들의-성적표">14.1 C1. 공식 시험
+자료가 있을 때 — 기준들의 성적표</h3>
+<p>Pima 인디언 여성의 당뇨 자료는 학습 200명과 시험 332명이 처음부터
+나뉘어 있다. 학습 자료에서 후보 변수 7개(임신 횟수, 혈당, 혈압, 피부
+두께, BMI, 가족력 지수, 나이)의 모든 부분집합 128개를 맞추고, 기준마다
+하나를 고른 뒤 시험 자료에서 평가했다.</p>
+<table>
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 15%" />
+<col style="width: 15%" />
+<col style="width: 15%" />
+<col style="width: 15%" />
+<col style="width: 15%" />
+</colgroup>
+<thead>
+<tr>
+<th>고른 방법</th>
+<th>변수</th>
+<th style="text-align: right;">학습 로그손실</th>
+<th style="text-align: right;">시험 로그손실</th>
+<th style="text-align: right;">브라이어</th>
+<th style="text-align: right;">AUC</th>
+<th style="text-align: right;">128개 중 시험 순위</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AIC</td>
+<td>임신·혈당·BMI·가족력·나이</td>
+<td style="text-align: right;">0.4462</td>
+<td style="text-align: right;">0.4410</td>
+<td style="text-align: right;">0.1396</td>
+<td style="text-align: right;">0.865</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr>
+<td>BIC</td>
+<td>혈당·BMI·가족력·나이</td>
+<td style="text-align: right;">0.4527</td>
+<td style="text-align: right;">0.4484</td>
+<td style="text-align: right;">0.1417</td>
+<td style="text-align: right;">0.858</td>
+<td style="text-align: right;">19</td>
+</tr>
+<tr>
+<td>10겹 교차검증</td>
+<td>BIC와 같음</td>
+<td style="text-align: right;">0.4527</td>
+<td style="text-align: right;">0.4484</td>
+<td style="text-align: right;">0.1417</td>
+<td style="text-align: right;">0.858</td>
+<td style="text-align: right;">19</td>
+</tr>
+<tr>
+<td>변수 7개 전체</td>
+<td>전부</td>
+<td style="text-align: right;">0.4460</td>
+<td style="text-align: right;">0.4407</td>
+<td style="text-align: right;">0.1393</td>
+<td style="text-align: right;">0.866</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>혈당 하나(기준 모형)</td>
+<td>혈당</td>
+<td style="text-align: right;">0.5184</td>
+<td style="text-align: right;">0.4938</td>
+<td style="text-align: right;">0.1603</td>
+<td style="text-align: right;">0.797</td>
+<td style="text-align: right;">64</td>
+</tr>
+<tr>
+<td>시험 자료를 보고 고름(반칙)</td>
+<td>임신·혈당·피부·BMI·가족력</td>
+<td style="text-align: right;">0.4550</td>
+<td style="text-align: right;">0.4364</td>
+<td style="text-align: right;">0.1374</td>
+<td style="text-align: right;">0.870</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+<p>모든 기준이 혈당 하나보다 훨씬 낫지만, 기준끼리의 차이(시험 로그손실
+0.4407–0.4484)는 작다. 전체 모형이 가장 좋은 축에 들고, 선택은 예측을
+개선하지 않았다. 시험 자료를 보고 고른 모형이 1위인 것은 당연하다. 그
+0.4364는 다른 새 자료에서 기대할 수 있는 성능이 아니다(S8). 시험
+로그손실이 학습보다 낮은 것도 눈여겨볼 점이다. 두 자료의 구성이 조금
+다르다는 뜻이고(시험 유병률 0.328, 예측 평균 0.337), 한 번의 시험 결과가
+성능의 불확실성을 다 말해 주지 않는다(129E.6).</p>
+<h3 id="c2.-차수를-고를-때-모자-행렬-하나로-하는-교차검증">14.2 C2.
+차수를 고를 때 — 모자 행렬 하나로 하는 교차검증</h3>
+<p>오토바이 충돌 시험에서 머리 가속도는 충돌 직후 평탄하다가 급히
+떨어지고 진동한 뒤 가라앉는다. 시간에 대한 다항식의 차수를 1–20차로 바꿔
+가며 맞췄다(르장드르 기저와 QR 분해로 계산을 안정시킨다).</p>
+<p>선형 평활기
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>y</mi><mo accent="true">̂</mo></mover><mo>=</mo><mi>H</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">\hat y=Hy</annotation></semantics></math>에서는
+한 점씩 빼고 다시 맞추지 않아도 LOOCV를 모자 행렬의 대각
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>h</mi><mrow><mi>i</mi><mi>i</mi></mrow></msub><annotation encoding="application/x-tex">h_{ii}</annotation></semantics></math>로
+한 번에 구한다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">L</mi><mi mathvariant="normal">O</mi><mi mathvariant="normal">O</mi><mi mathvariant="normal">C</mi><mi mathvariant="normal">V</mi></mrow><mo>=</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><munder><mo>∑</mo><mi>i</mi></munder><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><msub><mover><mi>y</mi><mo accent="true">̂</mo></mover><mi>i</mi></msub></mrow><mrow><mn>1</mn><mo>−</mo><msub><mi>h</mi><mrow><mi>i</mi><mi>i</mi></mrow></msub></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>,</mo><mspace width="2.0em"></mspace><mrow><mi mathvariant="normal">G</mi><mi mathvariant="normal">C</mi><mi mathvariant="normal">V</mi></mrow><mo>=</mo><mfrac><mrow><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">S</mi></mrow><mi>/</mi><mi>n</mi></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mrow><mi mathvariant="normal">tr</mi><mo>&#8289;</mo></mrow><mi>H</mi><mi>/</mi><mi>n</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathrm{LOOCV}=\frac1n\sum_i\left(\frac{y_i-\hat y_i}{1-h_{ii}}\right)^2,\qquad
+\mathrm{GCV}=\frac{\mathrm{RSS}/n}{(1-\operatorname{tr}H/n)^2}.</annotation></semantics></math></p>
+<p>15차에서 133번 다시 맞춘 LOOCV와 공식은 둘 다 577.8554로 같다. 고른
+차수는 AIC·BIC·GCV가 12, LOOCV가 15다.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">차수</th>
+<th style="text-align: right;">RSS/n</th>
+<th style="text-align: right;">LOOCV</th>
+<th style="text-align: right;">GCV</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1,552.1</td>
+<td style="text-align: right;">1,633.2</td>
+<td style="text-align: right;">1,649.8</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">1,044.5</td>
+<td style="text-align: right;">1,162.1</td>
+<td style="text-align: right;">1,163.8</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">509.0</td>
+<td style="text-align: right;">1,722.8</td>
+<td style="text-align: right;">604.9</td>
+</tr>
+<tr>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">461.0</td>
+<td style="text-align: right;">577.9</td>
+<td style="text-align: right;">595.8</td>
+</tr>
+<tr>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">453.2</td>
+<td style="text-align: right;">261,016.5</td>
+<td style="text-align: right;">639.0</td>
+</tr>
+</tbody>
+</table>
+<p>10차와 20차에서 LOOCV가 튀는 것은 양 끝 점의 지렛대
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>h</mi><mrow><mi>i</mi><mi>i</mi></mrow></msub><annotation encoding="application/x-tex">h_{ii}</annotation></semantics></math>가
+1에 가까워
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>h</mi><mrow><mi>i</mi><mi>i</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">1/(1-h_{ii})</annotation></semantics></math>가
+폭발하기 때문이다. 고차 다항식이 끝에서 요동치는 현상(룽게 현상)이
+교차검증 점수에 그대로 드러난 것이다. GCV는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>h</mi><mrow><mi>i</mi><mi>i</mi></mrow></msub><annotation encoding="application/x-tex">h_{ii}</annotation></semantics></math>를
+평균으로 바꿔 이 폭발을 피한다. 더 중요한 것은 진단(S4)이다. 15차 잔차의
+표준편차가 15 ms 이전 5.8, 이후 24.0으로 네 배 차이 난다. AIC·BIC가
+가정한 등분산이 깨졌으므로, 이 자료에서는 차수를 고르기 전에 분산
+구조(가중 최소제곱)나 국소적인 방법(스플라인, 128A장의 평활)으로 후보를
+바꾸는 것이 먼저다.</p>
+<h3 id="c3.-시계열의-차수-시간-순서를-지키는-검증">14.3 C3. 시계열의
+차수 — 시간 순서를 지키는 검증</h3>
+<p>캐나다 스라소니 포획 수(1821–1934년)의 상용로그에 AR(1)–AR(12)를 같은
+표본(13번째 해부터)으로 맞췄다. 검증은 마지막 30년을 한 해씩 앞으로
+밀며, 그해 이전 자료로만 다시 맞춰 한 해 앞을 예측하는 방식이다.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">차수</th>
+<th style="text-align: right;">AIC</th>
+<th style="text-align: right;">BIC</th>
+<th style="text-align: right;">한 걸음 예측 MSE(마지막 30년)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">74.50</td>
+<td style="text-align: right;">82.37</td>
+<td style="text-align: right;">0.0999</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">−2.20</td>
+<td style="text-align: right;">8.30</td>
+<td style="text-align: right;">0.0539</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">−4.42</td>
+<td style="text-align: right;">11.33</td>
+<td style="text-align: right;">0.0564</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">−10.08</td>
+<td style="text-align: right;">16.17</td>
+<td style="text-align: right;">0.0557</td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">−28.05</td>
+<td style="text-align: right;">6.08</td>
+<td style="text-align: right;">0.0425</td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">−28.00</td>
+<td style="text-align: right;">8.75</td>
+<td style="text-align: right;">0.0421</td>
+</tr>
+</tbody>
+</table>
+<p>AIC와 BIC가 모두 11차를 고르고, 시간순 예측은 12차를 고르며 11차와
+거의 같다. 11차가 고전적 답이라는 것은 Tong(1977) 이래 알려져 있다.
+2차는 훨씬 단순하지만 예측 MSE가 27% 크다. 대신 2차는 해석을 준다. 계수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1.384</mn><mo>,</mo><mi>−</mi><mn>0.748</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1.384, -0.748)</annotation></semantics></math>의
+특성근이 복소수이고, 그 각도가 약 9.8년 주기를 뜻한다. 관측된 약 10년
+주기와 맞는다. <strong>예측에는 11차, 주기의 설명에는 2차</strong>로,
+목적에 따라 답이 달라진다(S1). 시계열에서 행을 무작위로 섞는 교차검증은
+미래로 과거를 맞추는 셈이므로, 시간 순서를 지키는 검증이 기본이다.</p>
+<h3 id="c4.-집단-구조가-있을-때-무엇을-예측하느냐가-승자를-바꾼다">14.4
+C4. 집단 구조가 있을 때 — 무엇을 예측하느냐가 승자를 바꾼다</h3>
+<p>수면을 제한한 18명이 10일 동안 매일 반응시간을 쟀다. 네 모형을
+최대우도로 맞췄다.</p>
+<table>
+<thead>
+<tr>
+<th>모형</th>
+<th style="text-align: right;">모수</th>
+<th style="text-align: right;">AIC</th>
+<th style="text-align: right;">BIC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>모두 같은 직선(통합)</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1,906.3</td>
+<td style="text-align: right;">1,915.9</td>
+</tr>
+<tr>
+<td>사람마다 따로 직선(개별)</td>
+<td style="text-align: right;">37</td>
+<td style="text-align: right;">1,711.9</td>
+<td style="text-align: right;">1,830.0</td>
+</tr>
+<tr>
+<td>무작위 절편</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1,802.1</td>
+<td style="text-align: right;">1,814.9</td>
+</tr>
+<tr>
+<td>무작위 절편 + 기울기</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">1,763.9</td>
+<td style="text-align: right;">1,783.1</td>
+</tr>
+</tbody>
+</table>
+<p>AIC는 개별 직선을, BIC는 무작위 절편 + 기울기를 고른다. 혼합모형의
+평균 기울기는 하루 10.47 ms, 사람 사이 기울기의 표준편차는 5.72 ms다.
+어느 쪽이 옳은지는 <strong>무엇을 예측하려는가</strong>로 정해진다.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 26%" />
+<col style="width: 26%" />
+<col style="width: 26%" />
+</colgroup>
+<thead>
+<tr>
+<th>예측 대상</th>
+<th style="text-align: right;">통합</th>
+<th style="text-align: right;">개별</th>
+<th style="text-align: right;">혼합</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(가) 이미 본 사람의 9일째(0–8일로 적합) RMSE</td>
+<td style="text-align: right;">65.6 ms</td>
+<td style="text-align: right;">46.1 ms</td>
+<td style="text-align: right;"><strong>43.2 ms</strong></td>
+</tr>
+<tr>
+<td>(나) 처음 보는 사람 전체(한 사람씩 빼고 적합) RMSE</td>
+<td style="text-align: right;">49.6 ms</td>
+<td style="text-align: right;">불가능</td>
+<td style="text-align: right;">49.6 ms(고정효과)</td>
+</tr>
+</tbody>
+</table>
+<p>이미 본 사람의 다음 날은 혼합모형이 가장 잘 맞힌다. 개별 직선의
+정보를 쓰되, 9일만 본 직선의 기울기를 집단 평균 쪽으로 당겨(축소)
+과적합을 줄이기 때문이다. 처음 보는 사람에게는 개별 직선을 만들 수 없고,
+혼합모형의 고정효과 부분과 통합 직선이 같은 49.6 ms다. 교차검증도 이
+목적을 따라야 한다. 행을 무작위로 빼면 (가)를, 사람을 통째로 빼면 (나)를
+시험한다(129E.6, 129I장).</p>
+<h3
+id="c5.-검열이-있는-생존시간-분포족을-고르고-비모수-추정과-대조한다">14.5
+C5. 검열이 있는 생존시간 — 분포족을 고르고 비모수 추정과 대조한다</h3>
+<p>폐암 환자 227명(활동 상태가 기록되지 않은 1명 제외)의
+생존시간(성별·활동 상태 ECOG를 공변량으로)에 네 분포족의 가속 수명
+모형을 맞췄다. 사망하지 않은 환자는 검열로 우도에 생존함수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">S(t)</annotation></semantics></math>로
+들어간다.</p>
+<table>
+<thead>
+<tr>
+<th>분포족</th>
+<th style="text-align: right;">모수</th>
+<th style="text-align: right;">AIC</th>
+<th
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Δ</mi><annotation encoding="application/x-tex">\Delta</annotation></semantics></math>AIC</th>
+<th style="text-align: right;">여성/남성 생존시간 비</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>와이블</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2,274.12</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1.49</td>
+</tr>
+<tr>
+<td>로그로지스틱</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2,284.17</td>
+<td style="text-align: right;">10.05</td>
+<td style="text-align: right;">1.65</td>
+</tr>
+<tr>
+<td>지수</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2,294.38</td>
+<td style="text-align: right;">20.26</td>
+<td style="text-align: right;">1.67</td>
+</tr>
+<tr>
+<td>로그정규</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2,307.06</td>
+<td style="text-align: right;">32.93</td>
+<td style="text-align: right;">1.76</td>
+</tr>
+</tbody>
+</table>
+<p>AIC는 와이블을 분명히 고른다. 지수분포는 위험률이 일정하다는
+약속(M1의 “기억 없음”)인데, 와이블의 형태 모수가 그 약속을 풀어 준 것이
+20 이상의 차이를 만든다. 관심 효과인 여성/남성 생존시간 비가 분포족에
+따라 1.49–1.76으로 움직이므로, 분포족 선택이 결론의 크기를 바꾼다.
+남성·ECOG 1 환자 71명의 카플란–마이어 추정과 비교한다.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th style="text-align: right;">180일</th>
+<th style="text-align: right;">365일</th>
+<th style="text-align: right;">540일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>카플란–마이어</td>
+<td style="text-align: right;">0.675</td>
+<td style="text-align: right;">0.326</td>
+<td style="text-align: right;">0.181</td>
+</tr>
+<tr>
+<td>와이블</td>
+<td style="text-align: right;">0.671</td>
+<td style="text-align: right;">0.350</td>
+<td style="text-align: right;">0.167</td>
+</tr>
+<tr>
+<td>로그로지스틱</td>
+<td style="text-align: right;">0.644</td>
+<td style="text-align: right;">0.325</td>
+<td style="text-align: right;">0.188</td>
+</tr>
+<tr>
+<td>지수</td>
+<td style="text-align: right;">0.591</td>
+<td style="text-align: right;">0.344</td>
+<td style="text-align: right;">0.206</td>
+</tr>
+<tr>
+<td>로그정규</td>
+<td style="text-align: right;">0.595</td>
+<td style="text-align: right;">0.330</td>
+<td style="text-align: right;">0.208</td>
+</tr>
+</tbody>
+</table>
+<p>와이블은 180일을 거의 정확히 맞추고, 로그로지스틱은 1년 이후를 조금
+더 잘 맞춘다. AIC가 정한 순위가 시점마다 같은 것은 아니다. 목적이 1년
+생존율이라면 두 모형의 차이는 작고, 6개월 생존율이라면 와이블이 분명히
+낫다. 이 책 131–132장의 생존 모형과 같은 점검이다.</p>
+<h3 id="다섯-사례에서-얻는-것">14.6 다섯 사례에서 얻는 것</h3>
+<ul>
+<li><strong>선택은 예측을 크게 바꾸지 않을 때가 많다</strong>(C1,
+Hitters). 자유도 예산 안이라면 전체 모형도 강한 후보다.</li>
+<li><strong>진단이 비교보다 먼저다</strong>(C2). 가정이 깨지면 정보
+기준의 순위를 그대로 신뢰할 수 있는지 검토해야 한다.</li>
+<li><strong>검증 방식은 자료의 구조를 따른다</strong>(C3 시간, C4
+집단).</li>
+<li><strong>목적이 승자를 바꾼다</strong>(C3의 11차와 2차, C4의 (가)와
+(나)).</li>
+<li><strong>분포족은 결론의 크기를 바꾼다</strong>(C5의 생존시간 비
+1.49–1.76, quine의 포아송).</li>
+</ul>
+<h2 id="s13.-사례-열-개-더-선택을-흔드는-함정들">15. S13. 사례 열 개 더
+— 선택을 흔드는 함정들</h2>
+<p>모형 선택은 규칙을 외우기보다 여러 자료에서 직접 부딪혀 봐야 익는다.
+이 절은 각각 다른 함정을 보여 주는 자료 열 개를 모았다. 수치는
+<code>python examples/model-selection-cases2.py</code>로 계산한다(약 1분
+30초). <span>Python 풀이</span></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>사례</th>
+<th>자료</th>
+<th>함정</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D1</td>
+<td>뉴욕 오존 111일(airquality)</td>
+<td>척도가 다른 반응의 우도는 그대로 비교할 수 없다</td>
+</tr>
+<tr>
+<td>D2</td>
+<td>생화학 박사과정 915명의 논문 수(bioChemists)</td>
+<td>0이 많다고 곧 영과잉은 아니다</td>
+</tr>
+<tr>
+<td>D3</td>
+<td>기니피그 이빨 길이 60마리(ToothGrowth)</td>
+<td>함수형(로그 용량)과 칸 평균의 비교</td>
+</tr>
+<tr>
+<td>D4</td>
+<td>나일강 연 유량 100년(Nile)</td>
+<td>추세처럼 보이는 것이 변화점일 수 있다</td>
+</tr>
+<tr>
+<td>D5</td>
+<td>국제선 승객 144개월(AirPassengers)</td>
+<td>계절 진폭이 수준에 비례하면 로그척도</td>
+</tr>
+<tr>
+<td>D6</td>
+<td>소 전염성 늑막폐렴 15개 농장(cbpp)</td>
+<td>과산포의 원천이 관측 수준인가 집단 수준인가</td>
+</tr>
+<tr>
+<td>D7</td>
+<td>미국 고용 16년(longley)</td>
+<td>다중공선성에서 계수 해석이 흔들린다</td>
+</tr>
+<tr>
+<td>D8</td>
+<td>올드페이스풀 분출 간격 272회(faithful)</td>
+<td>혼합모형의 우도는 무한히 커질 수 있다</td>
+</tr>
+<tr>
+<td>D9</td>
+<td>재향군인 폐암 137명(veteran)</td>
+<td>비례위험 가정이 깨지면 효과가 시간에 따라 다르다</td>
+</tr>
+<tr>
+<td>D10</td>
+<td>딱정벌레 이황화탄소 용량–치사(Bliss 1935)</td>
+<td>연결함수가 꼬리의 추정을 바꾼다</td>
+</tr>
+</tbody>
+</table>
+<h3 id="d1.-반응을-변환할-때-같은-척도의-우도로-비교한다">15.1 D1.
+반응을 변환할 때 — 같은 척도의 우도로 비교한다</h3>
+<p>오존을 기온·풍속·일사량에 회귀한다. 원척도의 잔차는 오른쪽으로 치우쳐
+있다(왜도 1.36). 로그를 취한 모형의 AIC를 그대로 계산하면 170.8로,
+원척도의 998.7보다 828 작다. <strong>이 비교는 틀렸다.</strong> 로그
+오존의 밀도와 오존의 밀도는 다른 척도이고, 오존 척도로 옮기려면 야코비안
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∏</mo><mi>i</mi></msub><mn>1</mn><mi>/</mi><msub><mi>y</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\prod_i 1/y_i</annotation></semantics></math>를
+곱해야 한다. 로그우도에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><msub><mi>y</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\sum\log y_i</annotation></semantics></math>를
+빼면 로그 모형의 AIC는 929.2다. 여전히 원척도보다 낫지만 차이는 828이
+아니라 70이다.</p>
+<p>박스–칵스 변환
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>y</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>y</mi><mi>λ</mi></msup><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>λ</mi></mrow><annotation encoding="application/x-tex">y^{(\lambda)}=(y^\lambda-1)/\lambda</annotation></semantics></math>의
+프로파일 우도(야코비안
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>∑</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><msub><mi>y</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">(\lambda-1)\sum\log y_i</annotation></semantics></math>
+포함)로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>를
+고르면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>λ</mi><mo accent="true">̂</mo></mover><mo>=</mo><mn>0.22</mn></mrow><annotation encoding="application/x-tex">\hat\lambda=0.22</annotation></semantics></math>,
+95% 구간 [0.08, 0.36]이다.
+원척도(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\lambda=1</annotation></semantics></math>)도
+로그(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\lambda=0</annotation></semantics></math>)도
+구간 밖이다. 실제로 로그 모형의 잔차는 반대쪽으로 치우치고(왜도 −0.40),
+적합값이 클수록 잔차가 작아진다(상관 −0.41). 로그가 과하게 교정한
+것이다. 세제곱근에 가까운 변환이 이 자료에 맞는다.</p>
+<p>변환한 척도에서 예측한 뒤 되돌릴 때도 주의한다. 로그 예측의 지수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mover><mi>μ</mi><mo accent="true">̂</mo></mover></msup><annotation encoding="application/x-tex">e^{\hat\mu}</annotation></semantics></math>는
+평균이 아니라 중앙값에 가깝다. 평균 오존 42.1에 비해
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mover><mi>μ</mi><mo accent="true">̂</mo></mover></msup><annotation encoding="application/x-tex">e^{\hat\mu}</annotation></semantics></math>의
+평균은 38.2로 낮다. 잔차의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mi>r</mi></msup><annotation encoding="application/x-tex">e^{r}</annotation></semantics></math>
+평균을 곱하는 Duan 보정을 하면 43.0이 된다.</p>
+<h3 id="d2.-0이-많을-때-영과잉인가-과산포인가">15.2 D2. 0이 많을 때 —
+영과잉인가, 과산포인가</h3>
+<p>박사과정 학생 915명의 최근 3년 논문 수는 평균 1.69, 분산 3.71이고
+0편이 275명이다. 성별·결혼·5세 미만 자녀 수·학과 순위·지도교수 논문 수로
+다섯 모형을 맞췄다.</p>
+<table>
+<thead>
+<tr>
+<th>모형</th>
+<th style="text-align: right;">모수</th>
+<th style="text-align: right;">AIC</th>
+<th style="text-align: right;">BIC</th>
+<th style="text-align: right;">기대되는 0편 학생</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>포아송</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">3,314.11</td>
+<td style="text-align: right;">3,343.03</td>
+<td style="text-align: right;">191.4</td>
+</tr>
+<tr>
+<td>영과잉 포아송</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">3,233.55</td>
+<td style="text-align: right;">3,291.37</td>
+<td style="text-align: right;">273.2</td>
+</tr>
+<tr>
+<td>음이항</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">3,135.92</td>
+<td style="text-align: right;"><strong>3,169.65</strong></td>
+<td style="text-align: right;">277.8</td>
+</tr>
+<tr>
+<td>허들 음이항</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">3,131.19</td>
+<td style="text-align: right;">3,193.84</td>
+<td style="text-align: right;">275.0</td>
+</tr>
+<tr>
+<td>영과잉 음이항</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;"><strong>3,125.98</strong></td>
+<td style="text-align: right;">3,188.63</td>
+<td style="text-align: right;">285.4</td>
+</tr>
+</tbody>
+</table>
+<p>포아송은 0을 84명 적게 예측한다. 그런데 0을 맞추는 방법은 두 가지다.
+영과잉 포아송은 “논문을 내지 않는 별도의 집단”을 두어 0은 맞추지만 AIC가
+음이항보다 98 나쁘다. 음이항은 별도 집단 없이 사람마다 다른
+생산성(과산포)만으로 0을 277.8명으로 맞춘다. <strong>0이 많다는 것은
+과산포의 결과일 수 있다.</strong> 영과잉 음이항은 AIC로 10 낫지만
+BIC로는 19 나쁘다. 별도 집단이라는 해석을 원하면 영과잉·허들을 보고,
+그렇지 않으면 음이항으로 충분하다. 목적과 기준이 함께 결정한다.</p>
+<h3 id="d3.-함수형-직선-로그-칸-평균">15.3 D3. 함수형 — 직선, 로그, 칸
+평균</h3>
+<p>비타민 C를 오렌지주스(OJ)나 아스코르브산(VC)으로 0.5·1·2 mg 준
+기니피그의 이빨 길이다.</p>
+<table>
+<thead>
+<tr>
+<th>모형</th>
+<th style="text-align: right;">모수</th>
+<th style="text-align: right;">AIC</th>
+<th style="text-align: right;">BIC</th>
+<th style="text-align: right;">LOOCV</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>공급원 + 용량</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">348.4</td>
+<td style="text-align: right;">356.8</td>
+<td style="text-align: right;">18.89</td>
+</tr>
+<tr>
+<td>공급원 × 용량</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">345.0</td>
+<td style="text-align: right;">355.4</td>
+<td style="text-align: right;">17.84</td>
+</tr>
+<tr>
+<td>공급원 + log₂ 용량</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">337.0</td>
+<td style="text-align: right;">345.4</td>
+<td style="text-align: right;">15.67</td>
+</tr>
+<tr>
+<td>공급원 × log₂ 용량</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">333.8</td>
+<td style="text-align: right;"><strong>344.2</strong></td>
+<td style="text-align: right;">14.90</td>
+</tr>
+<tr>
+<td>공급원 + 용량(범주)</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">337.2</td>
+<td style="text-align: right;">347.7</td>
+<td style="text-align: right;">15.70</td>
+</tr>
+<tr>
+<td>공급원 × 용량(범주), 칸 평균 6개</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;"><strong>332.7</strong></td>
+<td style="text-align: right;">347.4</td>
+<td style="text-align: right;"><strong>14.65</strong></td>
+</tr>
+</tbody>
+</table>
+<p>용량을 로그로 넣기만 해도 AIC가 11 준다. 용량이 두 배가 될 때마다
+일정하게 자란다는 가정이 맞기 때문이다. 칸 평균 6개 모형은 아무 함수형도
+가정하지 않는 기준이다. 로그 상호작용 모형을 칸 평균에 대해 결여적합
+검정하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>=</mo><mn>2.38</mn></mrow><annotation encoding="application/x-tex">F=2.38</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>0.102</mn></mrow><annotation encoding="application/x-tex">p=0.102</annotation></semantics></math>로
+크게 어긋나지 않는다. AIC와 LOOCV는 칸 평균을, BIC는 모수가 적은 로그
+상호작용을 고른다. 세 용량 사이를 보간하거나 다른 용량을 예측하려면
+함수형이 있는 모형이 필요하다. 그래서 칸 평균 모형은 “함수형을 점검하는
+기준”으로 쓰고, 보고할 모형은 로그 상호작용으로 정하는 것이
+합리적이다.</p>
+<h3 id="d4.-추세인가-변화점인가">15.4 D4. 추세인가, 변화점인가</h3>
+<p>아스완의 나일강 연 유량(1871–1970년)이다.</p>
+<table>
+<thead>
+<tr>
+<th>모형</th>
+<th style="text-align: right;">모수</th>
+<th style="text-align: right;">AIC</th>
+<th style="text-align: right;">BIC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>상수 평균</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1,313.0</td>
+<td style="text-align: right;">1,318.2</td>
+</tr>
+<tr>
+<td>직선 추세</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1,290.6</td>
+<td style="text-align: right;">1,298.4</td>
+</tr>
+<tr>
+<td>변화점 하나(위치도 모수)</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;"><strong>1,259.7</strong></td>
+<td style="text-align: right;"><strong>1,270.1</strong></td>
+</tr>
+</tbody>
+</table>
+<p>변화점은 1899년에서 찾아지고, 평균이 1,098에서 850(억 m³)으로
+떨어진다. 옛 아스완 댐 공사(1898–1902)와 그 무렵의 기후 변화로 설명되는
+잘 알려진 변화점이다. 직선 추세도 상수보다는 낫지만, 그 잔차의 1차
+자기상관은 0.38이다. 변화점 모형의 잔차는 0.16이다. 추세 모형의 잔차가
+서로 비슷하게 이어지는 것은 “평균이 계단처럼 바뀌었는데 직선으로
+근사했다”는 진단 신호다(S4). 변화점의 위치를 자료로 찾았으므로, 그
+위치도 모수 하나로 세어 벌점을 줘야 한다.</p>
+<h3 id="d5.-계절-진폭이-커질-때-로그척도">15.5 D5. 계절 진폭이 커질 때 —
+로그척도</h3>
+<p>1949–1958년으로 2차 추세 + 월 더미를 맞추고 1959–1960년 24개월을
+예측했다.</p>
+<table>
+<thead>
+<tr>
+<th>척도</th>
+<th style="text-align: right;">예측 RMSE(천 명)</th>
+<th style="text-align: right;">MAPE</th>
+<th style="text-align: right;">연도와 그해 잔차 표준편차의 상관</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>원척도</td>
+<td style="text-align: right;">38.6</td>
+<td style="text-align: right;">6.9%</td>
+<td style="text-align: right;">+0.25</td>
+</tr>
+<tr>
+<td>로그척도(되돌릴 때
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mover><mi>μ</mi><mo accent="true">̂</mo></mover><mo>+</mo><msup><mi>s</mi><mn>2</mn></msup><mi>/</mi><mn>2</mn></mrow></msup><annotation encoding="application/x-tex">e^{\hat\mu+s^2/2}</annotation></semantics></math>)</td>
+<td style="text-align: right;">21.7</td>
+<td style="text-align: right;">3.5%</td>
+<td style="text-align: right;">−0.43</td>
+</tr>
+</tbody>
+</table>
+<p>승객이 늘수록 계절 진폭도 커지는 곱셈 계절성이다. 원척도의 덧셈
+모형은 그 진폭을 따라가지 못해 예측 오차가 거의 두 배다. 진단 신호는
+해마다 잔차의 퍼짐이 커지는 것이다. D1처럼 두 척도의 AIC를 직접
+비교하려면 야코비안이 필요하므로, 여기서는 같은 척도(승객 수)의 예측
+오차로 비교했다.</p>
+<h3 id="d6.-이항-과산포-어디서-오는가">15.6 D6. 이항 과산포 — 어디서
+오는가</h3>
+<p>15개 농장을 네 시기에 걸쳐 관찰한 소 전염성 늑막폐렴 발생 비율이다.
+시기만 넣은 이항 GLM의 피어슨 과산포는 2.19다.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 26%" />
+<col style="width: 26%" />
+<col style="width: 26%" />
+</colgroup>
+<thead>
+<tr>
+<th>모형</th>
+<th style="text-align: right;">모수</th>
+<th style="text-align: right;">AIC</th>
+<th style="text-align: right;">BIC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>이항 GLM</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">206.06</td>
+<td style="text-align: right;">214.16</td>
+</tr>
+<tr>
+<td>이항 + 농장 무작위 효과(가우스–에르미트 40점 적분)</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">193.97</td>
+<td style="text-align: right;">204.09</td>
+</tr>
+<tr>
+<td>베타이항(관측마다 과산포)</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;"><strong>186.08</strong></td>
+<td style="text-align: right;"><strong>196.21</strong></td>
+</tr>
+</tbody>
+</table>
+<p>과산포를 다루는 두 모형은 모수 수가 같고, 원천에 대한 가정이 다르다.
+농장 효과는 “같은 농장의 네 시기가 함께 높거나 낮다”, 베타이항은 “각
+농장–시기의 발생률이 따로 흔들린다”고 본다. 이 자료에서는 베타이항이
+AIC로 8 낫다. 농장 효과의 표준편차는 로짓 척도로 0.65로 작지 않지만,
+시기마다 흔들림이 더 크다는 뜻이다. 둘을 함께 넣는 모형(농장 효과 + 관측
+수준 효과)도 다음 후보가 된다. <strong>과산포가 있다는 것보다 그것이
+어느 수준에서 오는지가 해석을 정한다.</strong></p>
+<h3 id="d7.-다중공선성-예측은-되지만-계수는-흔들린다">15.7 D7.
+다중공선성 — 예측은 되지만 계수는 흔들린다</h3>
+<p>1947–1962년 미국 고용을 GNP·GNP 디플레이터·실업자·군인·인구·연도로
+회귀한다. 표준화한 예측변수의 조건수는 111이고, 분산팽창계수(VIF)는 GNP
+1,789, 연도 759, 인구 399다.</p>
+<ul>
+<li><strong>부분집합.</strong> 63개 부분집합 가운데 AIC·BIC·LOOCV가 모두
+GNP·실업자·군인·연도의 네 변수를 고른다. LOOCV는 0.1249로, 전체 모형의
+0.1804보다 낫다.</li>
+<li><strong>리지.</strong> 모자 행렬
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><mi>Z</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>Z</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>Z</mi><mo>+</mo><mi>λ</mi><mi>n</mi><mi>I</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>1</mn></mrow></msup><msup><mi>Z</mi><mi mathvariant="sans-serif">𝖳</mi></msup></mrow><annotation encoding="application/x-tex">H=Z(Z^{\mathsf T}Z+\lambda nI)^{-1}Z^{\mathsf T}</annotation></semantics></math>로
+LOOCV를 구해 벌점을 고르면 거의 0(0.0002)이 선택되고 LOOCV는 0.1617이다.
+이 자료에서는 변수를 빼는 편이 축소보다 낫다.</li>
+<li><strong>계수의 안정성.</strong> 한 해씩 빼고 다시 맞추면 전체
+최소제곱의 계수 6개 중 2개가 부호를 바꾼다. 리지는 1개다.</li>
+</ul>
+<p>16개 관측에 서로 거의 같은 변수 여섯 개를 넣으면, 자료가 정하지
+못하는 방향(작은 특잇값, 43장)이 생긴다. 예측에는 큰 문제가 없어도
+“GNP가 오르면 고용이 줄어든다” 같은 계수 해석은 할 수 없다. S7의 안정성
+점검이 필요한 전형이다.</p>
+<h3 id="d8.-혼합-성분-수-우도가-무한대로-갈-때">15.8 D8. 혼합 성분 수 —
+우도가 무한대로 갈 때</h3>
+<p>올드페이스풀 간헐천의 분출 간격 272개에 정규 혼합을 EM으로
+맞췄다(시작점 20개).</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;">성분 수</th>
+<th style="text-align: right;">제한 없음: 로그우도</th>
+<th style="text-align: right;">BIC</th>
+<th style="text-align: right;">가장 작은 성분 SD</th>
+<th style="text-align: right;">SD ≥ 1분: BIC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">−1,095.29</td>
+<td style="text-align: right;">2,201.8</td>
+<td style="text-align: right;">13.57</td>
+<td style="text-align: right;">2,201.8</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">−1,034.00</td>
+<td style="text-align: right;">2,096.0</td>
+<td style="text-align: right;">5.87</td>
+<td style="text-align: right;"><strong>2,096.0</strong></td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">−1,031.63</td>
+<td style="text-align: right;">2,108.1</td>
+<td style="text-align: right;">3.76</td>
+<td style="text-align: right;">2,108.1</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">−951.25</td>
+<td style="text-align: right;"><strong>1,964.2</strong></td>
+<td style="text-align: right;"><strong>0.001</strong></td>
+<td style="text-align: right;">2,123.5</td>
+</tr>
+</tbody>
+</table>
+<p>제한 없이 맞추면 네 성분 모형의 한 성분이 표준편차 0.001분으로
+쪼그라들어 로그우도가 80 뛴다. 분출 간격이 분 단위로 기록되어 같은 값이
+여러 번(78분이 15번) 나오기 때문이다. 한 점에 붙은 정규분포의 밀도는
+SD가 0으로 갈수록 무한대가 된다. AIC·BIC는 이 퇴화한 해를 고른다. 측정
+단위에 맞춰 SD ≥ 1분으로 제한하면 BIC는 두 성분(평균 54.6분과 80.1분)을
+고른다. <strong>기준을 적용하기 전에 우도 자체가 의미 있는 값인지 봐야
+한다.</strong></p>
+<p>성분 수 비교에 우도비 검정의 카이제곱 기준을 쓸 수도 없다. 한 성분
+모형은 두 성분 모형의 경계(혼합 비율 0)에 있어 정칙 조건이 깨진다.
+정규분포 하나에서 모의 자료 100개를 만들어 우도비를 계산하면 95%
+분위수가 11.25다. 자유도 3인 카이제곱의 7.81과 다르다. 관측 우도비
+122.6은 어느 기준으로도 크다.</p>
+<h3 id="d9.-비례위험-가정-효과가-시간에-따라-바뀔-때">15.9 D9. 비례위험
+가정 — 효과가 시간에 따라 바뀔 때</h3>
+<p>재향군인 폐암 임상시험 137명의 생존을 처치·세포 유형·활동
+점수(Karnofsky)로 설명한다. 시간을 0–30, 30–90, 90–180, 180일 이후로
+나눈 조각별 지수 모형(포아송 회귀, 노출 시간을 오프셋으로)으로 두 모형을
+비교했다.</p>
+<table>
+<colgroup>
+<col style="width: 21%" />
+<col style="width: 28%" />
+<col style="width: 28%" />
+<col style="width: 21%" />
+</colgroup>
+<thead>
+<tr>
+<th>모형</th>
+<th style="text-align: right;">모수</th>
+<th style="text-align: right;">AIC</th>
+<th>Karnofsky 10점당 위험비</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>효과가 일정</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">623.25</td>
+<td>0.741</td>
+</tr>
+<tr>
+<td>90일 전후로 효과를 따로</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;"><strong>606.79</strong></td>
+<td>90일 이전 0.647, 이후 1.055</td>
+</tr>
+</tbody>
+</table>
+<p>활동 점수는 처음 90일 동안 강하게 보호하지만, 90일을 넘긴
+환자에게서는 효과가 사라진다. AIC가 16.5 차이로 시간에 따라 다른 효과를
+고른다. 일정한 효과 0.741은 두 시기를 섞은 평균이어서 어느 시기에도 맞지
+않는다. 비례위험은 모형 선택의 후보로 명시해 시험해야 하는
+가정이다(131–132장, 로드맵의 쇤펠트 잔차).</p>
+<h3 id="d10.-연결함수-꼬리가-다르다">15.10 D10. 연결함수 — 꼬리가
+다르다</h3>
+<p>Bliss(1935)의 딱정벌레 자료다. 이황화탄소 용량 8개에서 죽은 수를
+세었다. 같은 선형 예측식에 연결함수만 바꿨다.</p>
+<table>
+<thead>
+<tr>
+<th>연결함수</th>
+<th style="text-align: right;">이탈도(자유도 6)</th>
+<th
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math></th>
+<th style="text-align: right;">AIC</th>
+<th style="text-align: right;">LD10</th>
+<th style="text-align: right;">LD50</th>
+<th style="text-align: right;">LD90</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>로짓</td>
+<td style="text-align: right;">11.23</td>
+<td style="text-align: right;">0.081</td>
+<td style="text-align: right;">376.47</td>
+<td style="text-align: right;">1.7076</td>
+<td style="text-align: right;">1.7717</td>
+<td style="text-align: right;">1.8358</td>
+</tr>
+<tr>
+<td>프로빗</td>
+<td style="text-align: right;">10.12</td>
+<td style="text-align: right;">0.120</td>
+<td style="text-align: right;">375.36</td>
+<td style="text-align: right;">1.7059</td>
+<td style="text-align: right;">1.7709</td>
+<td style="text-align: right;">1.8358</td>
+</tr>
+<tr>
+<td>cloglog</td>
+<td style="text-align: right;">3.45</td>
+<td style="text-align: right;">0.751</td>
+<td style="text-align: right;"><strong>368.69</strong></td>
+<td style="text-align: right;">1.6933</td>
+<td style="text-align: right;">1.7788</td>
+<td style="text-align: right;">1.8332</td>
+</tr>
+</tbody>
+</table>
+<p>로짓과 프로빗은 대칭이라 낮은 용량과 높은 용량의 꼬리가 같은
+모양이다. 이 자료는 높은 용량에서 거의 전부 죽는 쪽으로 빠르게 포화한다.
+비대칭인 cloglog가 그 모양을 따라가 이탈도를 3.45로 줄인다. 반치사량
+LD50은 세 연결함수에서 거의 같지만(1.771–1.779), LD10은 1.6933에서
+1.7076까지 움직인다. <strong>관심이 꼬리(낮은 용량의 안전 기준)라면
+연결함수 선택이 결론을 바꾼다.</strong></p>
+<h3 id="열-사례에서-얻는-것">15.11 열 사례에서 얻는 것</h3>
+<ul>
+<li><strong>비교의 전제부터 확인한다.</strong> 같은 척도의 우도인가(D1,
+D5), 우도가 유한한 의미 있는 값인가(D8), 검정의 정칙 조건이
+성립하는가(D8).</li>
+<li><strong>증상 하나에 원인은 여럿이다.</strong> 0이 많은 것(D2),
+과산포(D6), 잔차의 자기상관(D4)은 서로 다른 구조에서 같은 모양으로
+나타난다. 후보를 원인별로 세우고 비교한다.</li>
+<li><strong>함수형과 척도는 변수 선택만큼 중요하다</strong>(D1, D3, D5,
+D10).</li>
+<li><strong>가정 자체를 후보로 시험한다.</strong> 비례위험(D9),
+등분산(C2), 연결함수의 대칭(D10)이 그렇다.</li>
+<li><strong>예측과 해석의 답은 다를 수 있다</strong>(D7의 계수, D3의 칸
+평균, C3의 AR(2)).</li>
+</ul>
+<h2 id="참고-문헌">16. 참고 문헌</h2>
+<ul>
+<li><p>Peduzzi 외 (1996). A simulation study of the number of events per
+variable in logistic regression analysis. <em>Journal of Clinical
+Epidemiology</em> 49, 1373–1379.</p></li>
+<li><p>Riley 외 (2020). Calculating the sample size required for
+developing a clinical prediction model. <em>BMJ</em> 368, m441.
+(경험칙을 대체하는 목적별 표본 크기 설계.)</p></li>
+<li><p>Box, G. E. P. (1976). Science and statistics. <em>JASA</em> 71,
+791–799. / Box, G. E. P. &amp; Jenkins, G. M. (1970). <em>Time Series
+Analysis: Forecasting and Control</em>. Holden-Day.</p></li>
+<li><p>Shmueli, G. (2010). To explain or to predict? <em>Statistical
+Science</em> 25(3), 289–310.</p></li>
+<li><p>Breiman, L. (2001). Statistical modeling: the two cultures.
+<em>Statistical Science</em> 16(3), 199–231.</p></li>
+<li><p>McCullagh, P. &amp; Nelder, J. A. (1989). <em>Generalized Linear
+Models</em>, 2판. Chapman &amp; Hall.</p></li>
+<li><p>Burnham, K. P. &amp; Anderson, D. R. (2002). <em>Model Selection
+and Multimodel Inference</em>, 2판. Springer.</p></li>
+<li><p>Harrell, F. E. (2015). <em>Regression Modeling Strategies</em>,
+2판. Springer. <a href="https://hbiostat.org/rms/">강의
+노트</a></p></li>
+<li><p>Hastie, T., Tibshirani, R. &amp; Friedman, J. (2009). <em>The
+Elements of Statistical Learning</em>, 2판, 7장. / James, G. 외 <em>An
+Introduction to Statistical Learning</em>, 5–6장.</p></li>
+<li><p>Gelman, A. 외 (2020). Bayesian workflow. arXiv:2011.01808. /
+Vehtari, A., Gelman, A. &amp; Gabry, J. (2017). Practical Bayesian model
+evaluation using leave-one-out cross-validation and WAIC. <em>Statistics
+and Computing</em> 27, 1413–1432.</p></li>
+<li><p>Yao, Y., Vehtari, A., Simpson, D. &amp; Gelman, A. (2018). Using
+stacking to average Bayesian predictive distributions. <em>Bayesian
+Analysis</em> 13(3), 917–1007.</p></li>
+<li><p>Heinze, G., Wallisch, C. &amp; Dunkler, D. (2018). Variable
+selection — a review and recommendations for the practicing
+statistician. <em>Biometrical Journal</em> 60(3), 431–449.</p></li>
+<li><p>Berk, R., Brown, L., Buja, A., Zhang, K. &amp; Zhao, L. (2013).
+Valid post-selection inference. <em>Annals of Statistics</em> 41(2),
+802–837.</p></li>
+<li><p>Hernán, M. A. &amp; Robins, J. M. <em>Causal Inference: What
+If</em>. / Cinelli, C., Forney, A. &amp; Pearl, J. (2022). A crash
+course in good and bad controls. <em>Sociological Methods &amp;
+Research</em>.</p></li>
+<li><p>자료: Hosmer &amp; Lemeshow, <em>Applied Logistic
+Regression</em>(birthwt); Smith 외(1988)와 Ripley(1996)(Pima);
+Silverman(1985)(mcycle); Elton &amp; Nicholson(1942)과 Tong(1977,
+<em>JRSS A</em> 140, 432–436)(lynx); Belenky 외(2003)(sleepstudy);
+Loprinzi 외(1994)(폐암 생존); Long(1990)(bioChemists);
+Crampton(1947)(ToothGrowth); Cobb(1978)(Nile); Box–Jenkins 계열
+G(AirPassengers); Lesnoff 외(2004)(cbpp); Longley(1967);
+Azzalini–Bowman(1990)(faithful); Kalbfleisch–Prentice(veteran);
+Bliss(1935), <em>Annals of Applied Biology</em> 22, 134–167(딱정벌레);
+Box–Cox(1964), <em>JRSS B</em> 26, 211–252; Duan(1983), <em>JASA</em>
+78, 605–610; Venables &amp; Ripley, <em>Modern Applied Statistics with
+S</em>, 4판(quine); James 외, ISLR(Hitters). 모두 <a
+href="https://vincentarelbundock.github.io/Rdatasets/">Rdatasets</a>에서
+받는다.</p></li>
+</ul>
+<div id="feedback-note" class="volume-feedback">
+<p><a
+href="mailto:addition.and.multiplication@gmail.com?subject=%E3%80%8A%EB%8D%94%ED%95%98%EA%B8%B0%EC%99%80%20%EA%B3%B1%ED%95%98%EA%B8%B0%E3%80%8B%20%EB%AA%A8%ED%98%95%20%EC%84%A0%ED%83%9D%EC%9D%98%20%EC%9D%BC%EB%B0%98%20%EC%A0%88%EC%B0%A8%3A%20%EB%AC%B4%EC%97%87%EC%9D%84%20%EA%B3%A0%EB%A5%B4%EA%B3%A0%2C%20%EB%AC%B4%EC%97%87%EC%9C%BC%EB%A1%9C%20%ED%8C%90%EB%8B%A8%ED%95%98%EB%8A%94%EA%B0%80%20%E2%80%94%20%EB%B6%80%EB%A1%9D%EC%97%90%20%EB%8C%80%ED%95%9C%20%EC%9D%98%EA%B2%AC">이
+부록에 의견 보내기</a></p>
+</div>
+</body>
+</html>

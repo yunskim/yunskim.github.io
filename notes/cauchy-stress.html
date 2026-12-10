@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ko" xml:lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>코시 응력 텐서 — 어느 면을 자르면 어떻게 밀릴까 — 부록</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" data-external="1" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400..700&amp;family=Noto+Serif+KR:wght@400..700&amp;display=swap">
+  <style>
+    /* Adapt the Tufte CSS layout to Pandoc's flat book markup. */
+    html {
+      --book-serif: "Noto Serif KR", "Noto Serif CJK KR", serif;
+      --book-sans: "Noto Sans KR", "Noto Sans CJK KR", sans-serif;
+      --book-mono: Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      --reading-width: 42rem;
+      color: #111;
+      background: #fffff8;
+      color-scheme: light;
+      font-family: var(--book-serif);
+    }
+
+    body {
+      box-sizing: border-box;
+      max-width: 88rem;
+      padding: 3rem clamp(1.25rem, 10vw, 9rem) 5rem;
+      font-size: 1.0625rem;
+      line-height: 1.75;
+      word-break: keep-all;
+    }
+
+    body > :is(header, nav, p, ul, ol, dl, blockquote, pre, div.sourceCode, hr, h1, h2, h3, h4, h5, h6) {
+      max-width: var(--reading-width);
+    }
+
+    body > :is(ul, ol) {
+      box-sizing: border-box;
+    }
+
+    .math-statement,
+    .math-proof {
+      box-sizing: border-box;
+      max-width: var(--reading-width);
+      margin-block: 1.25rem;
+      padding: 0.65rem clamp(0.75rem, 2.5vw, 1.25rem);
+    }
+
+    .math-statement {
+      border-inline-start: 0.25rem solid #416858;
+      background: #edf3ed;
+    }
+
+    .math-proof {
+      border-inline-start: 0.125rem solid #a8b7af;
+    }
+
+    :is(.math-statement, .math-proof) > :first-child {
+      margin-top: 0;
+    }
+
+    :is(.math-statement, .math-proof) > :last-child {
+      margin-bottom: 0;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--book-serif);
+    }
+
+    table, figcaption {
+      font-family: var(--book-sans);
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      line-height: 1.35;
+    }
+
+    h1 {
+      font-weight: 400;
+      margin-top: 4rem;
+      margin-bottom: 1.5rem;
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      font-style: italic;
+      font-weight: 400;
+      margin-top: 2.1rem;
+      margin-bottom: 1.4rem;
+    }
+
+    h3 {
+      font-size: 1.7rem;
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1;
+      margin-top: 2rem;
+      margin-bottom: 1.4rem;
+    }
+
+    h1[id="노트"] {
+      font-size: 1.9rem;
+    }
+
+    h2.note-group-heading {
+      font-size: 1.25rem;
+      font-style: normal;
+      font-weight: 600;
+      margin-top: 1.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    #title-block-header {
+      margin-bottom: 3.5rem;
+      text-align: left;
+    }
+
+    #title-block-header h1 {
+      margin: 0;
+      font-size: clamp(2.3rem, 5vw, 3.7rem);
+      font-weight: 400;
+      letter-spacing: -0.035em;
+    }
+
+    a:any-link {
+      color: inherit;
+      font-style: italic;
+      text-decoration-line: underline;
+      text-decoration-skip-ink: auto;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.18em;
+    }
+
+    a:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 0.15em;
+    }
+
+    body > hr {
+      width: min(100%, var(--reading-width));
+      margin: 1em 0;
+      border: 0;
+      border-top: 1px solid #ccc;
+    }
+
+    body > table {
+      max-width: 100%;
+      font-size: 0.9em;
+      line-height: 1.5;
+    }
+
+    body > figure {
+      max-width: var(--reading-width);
+      margin: 1.6rem 0;
+    }
+
+    figcaption {
+      margin-top: 0.6rem;
+      color: #555;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+
+    pre,
+    pre > code {
+      font-family: var(--book-mono);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      font-variant-ligatures: none;
+      tab-size: 4;
+    }
+
+    pre > code.sourceCode > span {
+      line-height: inherit;
+    }
+
+    @media screen {
+      div.sourceCode {
+        overflow: visible;
+      }
+
+      pre {
+        box-sizing: border-box;
+        max-width: 100%;
+        padding-inline: 0.75rem;
+        overflow-x: auto;
+        white-space: pre;
+        word-break: normal;
+        overflow-wrap: normal;
+      }
+
+      pre > code,
+      pre > code.sourceCode {
+        white-space: pre;
+        word-break: normal;
+        overflow-wrap: normal;
+      }
+    }
+
+    .fullwidth > figure {
+      max-width: 62rem;
+      margin: 1.6rem 0;
+    }
+
+    .fullwidth img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .margin-toggle {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+    }
+
+    .margin-toggle + label {
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 0.15em;
+    }
+
+    .margin-toggle:focus-visible + label {
+      outline: 2px solid currentColor;
+      outline-offset: 0.15em;
+    }
+
+    .sidenote-number,
+    .sidenote > sup {
+      font-size: 0.75em;
+      vertical-align: super;
+      line-height: 0;
+    }
+
+    .sidenote,
+    .marginnote {
+      display: none;
+      color: #555;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+
+    .heading-with-sidenote > .sidenote {
+      font-weight: normal;
+      font-style: normal;
+    }
+
+    .margin-toggle:checked + label + :is(.sidenote, .marginnote) {
+      display: block;
+      margin: 0.5rem 0;
+    }
+
+    /* Leave room for the reading column, note gap, and outer gutter. */
+    @media screen and (min-width: 60rem) {
+      :is(p, li, .heading-with-sidenote) > :is(.sidenote, .marginnote),
+      :is(p, li, .heading-with-sidenote) > .margin-toggle:checked + label + :is(.sidenote, .marginnote) {
+        --note-width: min(14rem, calc(90vw - var(--reading-width) - 3rem));
+        display: block;
+        float: right;
+        clear: right;
+        width: var(--note-width);
+        margin: 0 calc(-1.75rem - var(--note-width)) 0.5rem 0;
+        overflow-wrap: anywhere;
+      }
+
+      .margin-toggle,
+      .margin-toggle + label:not(.sidenote-number) {
+        display: none;
+      }
+
+      .margin-toggle + .sidenote-number {
+        cursor: auto;
+        text-decoration: none;
+      }
+    }
+
+    math[display="block"] {
+      margin-block: 0.55rem;
+    }
+
+    p:has(> math[display="block"]) {
+      overflow-x: auto;
+    }
+
+    @media screen and (min-width: 68rem) {
+      body > figure:has(> figcaption) {
+        display: grid;
+        grid-template-columns: minmax(0, var(--reading-width)) minmax(8rem, 14rem);
+        gap: 1.75rem;
+        max-width: 57.75rem;
+        align-items: start;
+      }
+
+      body > figure > figcaption {
+        margin-top: 0.2rem;
+      }
+    }
+
+    @media screen and (max-width: 48rem) {
+      body {
+        padding: 1.6rem 1.25rem 3rem;
+        font-size: 1rem;
+      }
+    }
+
+    .page-jump {
+      position: fixed;
+      right: max(0.75rem, env(safe-area-inset-right));
+      bottom: max(0.75rem, env(safe-area-inset-bottom));
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid #a8b7af;
+      border-radius: 0.65rem;
+      background: #fffff8;
+      box-shadow: 0 2px 8px #20393022;
+    }
+
+    .page-jump button {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 34px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: #294c3e;
+      cursor: pointer;
+    }
+
+    .page-jump-icon {
+      display: grid;
+      grid-auto-rows: 5px;
+      align-items: center;
+    }
+
+    .page-jump-icon span {
+      box-sizing: border-box;
+      width: 8px;
+      height: 8px;
+      border-top: 2px solid currentColor;
+      border-left: 2px solid currentColor;
+      transform: translateY(2px) rotate(45deg);
+    }
+
+    .page-jump-icon.is-down {
+      transform: rotate(180deg);
+    }
+
+    .page-jump button + button {
+      border-block-start: 1px solid #d8e0d8;
+    }
+
+    .page-jump button:disabled {
+      color: #687870;
+      opacity: 0.55;
+      cursor: default;
+    }
+
+    .page-jump button:enabled:hover {
+      background: #edf3ed;
+    }
+
+    .page-jump button:focus-visible {
+      outline: 2px solid #416858;
+      outline-offset: -3px;
+    }
+
+    @media print {
+      .page-jump {
+        display: none;
+      }
+
+      html {
+        background: #fff;
+      }
+
+      body {
+        max-width: none;
+        padding: 0;
+      }
+
+      body > :is(header, nav, p, ul, ol, dl, blockquote, pre, hr, figure, h1, h2, h3, h4, h5, h6) {
+        max-width: none;
+      }
+
+      .math-statement,
+      .math-proof {
+        max-width: none;
+      }
+
+      .margin-toggle,
+      .margin-toggle + label {
+        display: none;
+      }
+
+      .sidenote,
+      .marginnote {
+        display: block;
+      }
+
+      body > figure,
+      .fullwidth > figure {
+        break-inside: avoid;
+      }
+    }
+  </style>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const controls = document.createElement("nav");
+      controls.className = "page-jump";
+      controls.setAttribute("aria-label", "페이지 이동");
+
+      const page = document.scrollingElement;
+      const chapters = [...document.querySelectorAll('a[id^="xref-"]')]
+        .filter(anchor => /^xref-[0-9]+[a-z]*$/.test(anchor.id))
+        .map(anchor => {
+          const parent = anchor.closest("p") ?? anchor;
+          const heading = parent.previousElementSibling;
+          return { anchor, start: heading?.matches("h3") ? heading : anchor };
+        });
+      const neighbors = document.getElementById("page-chapter-neighbors")?.dataset;
+      const buttons = new Map();
+
+      function chapterTarget(direction) {
+        if (!chapters.length) return null;
+        let first = 0;
+        let last = chapters.length;
+        while (first < last) {
+          const middle = Math.floor((first + last) / 2);
+          if (chapters[middle].start.getBoundingClientRect().top <= 8) first = middle + 1;
+          else last = middle;
+        }
+        const current = first - 1;
+        const index = direction === "previous" ? current - 1 : current + 1;
+        const chapter = chapters[index];
+        return chapter ? "#" + chapter.anchor.id : neighbors?.[direction] ?? null;
+      }
+
+      for (const [action, label, down, count] of [
+        ["top", "맨 위로", false, 2],
+        ["previous", "이전 장", false, 1],
+        ["next", "다음 장", true, 1],
+        ["bottom", "맨 아래로", true, 2],
+      ]) {
+        const button = document.createElement("button");
+        button.type = "button";
+        const icon = document.createElement("span");
+        icon.className = down ? "page-jump-icon is-down" : "page-jump-icon";
+        icon.setAttribute("aria-hidden", "true");
+        for (let i = 0; i < count; i++) icon.append(document.createElement("span"));
+        button.append(icon);
+        button.title = label;
+        button.setAttribute("aria-label", label);
+        button.addEventListener("click", () => {
+          if (action === "previous" || action === "next") {
+            const target = chapterTarget(action);
+            if (target) window.location.assign(target);
+          } else {
+            window.scrollTo({ top: action === "bottom" ? page.scrollHeight : 0, behavior: "instant" });
+          }
+        });
+        buttons.set(action, button);
+        controls.append(button);
+      }
+
+      function updateChapterButtons() {
+        for (const direction of ["previous", "next"]) {
+          buttons.get(direction).disabled = !chapterTarget(direction);
+        }
+      }
+
+      document.body.append(controls);
+      updateChapterButtons();
+      window.addEventListener("scroll", updateChapterButtons, { passive: true });
+      window.addEventListener("resize", updateChapterButtons);
+    });
+  </script>
+<meta name="description" content="《더하기와 곱하기》 — 코시 응력 텐서 — 어느 면을 자르면 어떻게 밀릴까 — 부록. 주요 내용: 한 점에서 단면마다 다른 힘, 계산 1 — 인장 시험편을 비스듬히 자른다, 계산 2 — 순전단을 인장과 압축으로 읽는다, 계산 3 — 세 방향에서 잰 변형률로 응력을 추정한다.">
+<link rel="canonical" href="https://yunskim.github.io/notes/cauchy-stress.html">
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">코시 응력 텐서 — 어느 면을 자르면 어떻게 밀릴까 —
+부록</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#한-점에서-단면마다-다른-힘"
+id="toc-한-점에서-단면마다-다른-힘">1. 한 점에서 단면마다 다른
+힘</a></li>
+<li><a href="#계산-1-인장-시험편을-비스듬히-자른다"
+id="toc-계산-1-인장-시험편을-비스듬히-자른다">2. 계산 1 — 인장 시험편을
+비스듬히 자른다</a></li>
+<li><a href="#계산-2-순전단을-인장과-압축으로-읽는다"
+id="toc-계산-2-순전단을-인장과-압축으로-읽는다">3. 계산 2 — 순전단을
+인장과 압축으로 읽는다</a></li>
+<li><a href="#계산-3-세-방향에서-잰-변형률로-응력을-추정한다"
+id="toc-계산-3-세-방향에서-잰-변형률로-응력을-추정한다">4. 계산 3 — 세
+방향에서 잰 변형률로 응력을 추정한다</a></li>
+<li><a href="#계산-4-챌린저-해연에서-실제로-잰-압력"
+id="toc-계산-4-챌린저-해연에서-실제로-잰-압력">5. 계산 4 — 챌린저
+해연에서 실제로 잰 압력</a></li>
+<li><a href="#계산-5-모어-원은-고유값-분해를-그린-그림이다"
+id="toc-계산-5-모어-원은-고유값-분해를-그린-그림이다">6. 계산 5 — 모어
+원은 고유값 분해를 그린 그림이다</a></li>
+<li><a href="#계산-6-로제트의-게이지-배치는-관측행렬의-랭크로-정한다"
+id="toc-계산-6-로제트의-게이지-배치는-관측행렬의-랭크로-정한다">7. 계산
+6 — 로제트의 게이지 배치는 관측행렬의 랭크로 정한다</a></li>
+</ul>
+</nav>
+<p><a href="../index.html">전체 목차</a> · <a
+href="../index.html#노트">노트 목록</a></p>
+<span id="코시-응력-텐서-어느-면을-자르면-어떻게-밀릴까-부록"></span>
+<p><a
+href="../volumes/04.html#82a%EC%9E%A5-%EB%AC%BC%EC%B2%B4%EC%99%80-%EB%AC%BC%EC%A7%88%EC%9D%98-%EB%B3%80%ED%99%94--%EC%9A%B4%EB%8F%99%EB%9F%89%EC%97%90%EB%84%88%EC%A7%80%EA%B0%81%EC%9A%B4%EB%8F%99%EB%9F%89">82A.13절</a>에서
+이어진다. 아래에서 인장은 양수, 압축은 음수로 센다.</p>
+<h2 id="한-점에서-단면마다-다른-힘">1. 한 점에서 단면마다 다른 힘</h2>
+<p>단면의 바깥 단위법선이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>이면,
+그 면에 작용하는 단위면적당 힘(표면력)은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mi>σ</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">t=\sigma n</annotation></semantics></math>이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>σ</mi><annotation encoding="application/x-tex">\sigma</annotation></semantics></math>의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>번째
+열은 법선이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>e</mi><mi>j</mi></msub><annotation encoding="application/x-tex">e_j</annotation></semantics></math>인
+면의 표면력이다. 수직응력은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>n</mi></msub><mo>=</mo><msup><mi>n</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>σ</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">s_n=n^\mathsf T\sigma n</annotation></semantics></math>,
+전단응력 벡터는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>−</mo><msub><mi>s</mi><mi>n</mi></msub><mi>n</mi></mrow><annotation encoding="application/x-tex">t-s_n n</annotation></semantics></math>이다.
+따라서 면을 돌리는 일은 입력 벡터
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>을
+바꾸는 일이고, 힘을 두 성분으로 읽는 일은 직교사영이다.</p>
+<p>국소적인 쌍응력을 따로 두지 않는 고전 연속체에서는 각운동량 평형으로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>=</mo><msup><mi>σ</mi><mi mathvariant="sans-serif">𝖳</mi></msup></mrow><annotation encoding="application/x-tex">\sigma=\sigma^\mathsf T</annotation></semantics></math>다.
+그러면 직교 고유기저가 존재하고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mi>n</mi><mo>=</mo><mi>λ</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">\sigma n=\lambda n</annotation></semantics></math>인
+면에서는 전단응력이 0이다. 이때
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>를
+<strong>주응력</strong>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>을
+<strong>주방향</strong>이라 한다. 직교행렬
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>의
+열을 새 기저로 두면 새 좌표의 응력은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>Q</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>σ</mi><mi>Q</mi></mrow><annotation encoding="application/x-tex">Q^\mathsf T\sigma Q</annotation></semantics></math>다.
+가장 큰 주응력은 단위법선 위에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>n</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>σ</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">n^\mathsf T\sigma n</annotation></semantics></math>을
+최대화한다.</p>
+<h2 id="계산-1-인장-시험편을-비스듬히-자른다">2. 계산 1 — 인장 시험편을
+비스듬히 자른다</h2>
+<p>단면적 100 mm²인 판에 10 kN을 길이 방향으로 가한다. 가장자리와
+집게에서 떨어진 균일한 부분의 평면응력을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>=</mo><mrow><mi mathvariant="normal">diag</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>100</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\sigma=\operatorname{diag}(100,0)</annotation></semantics></math>
+MPa로 놓는다. 단면 자체의 각도가 아니라 <strong>법선</strong>의 각도를
+길이 방향에서 잰다. 법선을 45°로 두면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><msqrt><mn>2</mn></msqrt></mrow><annotation encoding="application/x-tex">n=(1,1)/\sqrt2</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>100</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><msqrt><mn>2</mn></msqrt></mrow><annotation encoding="application/x-tex">t=(100,0)/\sqrt2</annotation></semantics></math>다.
+수직응력은 50 MPa, 전단응력의 크기도 50 MPa다. 주응력은 100과 0 MPa이고
+45° 법선은 주방향이 아니다. 판의 크기와 하중은 계산을 위해 정한
+값이다.</p>
+<h2 id="계산-2-순전단을-인장과-압축으로-읽는다">3. 계산 2 — 순전단을
+인장과 압축으로 읽는다</h2>
+<p>모의 순전단 상태를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>40</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>40</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\sigma=\begin{pmatrix}0&amp;40\\40&amp;0\end{pmatrix}</annotation></semantics></math>
+MPa로 둔다. 좌표축을 법선으로 삼으면 수직응력은 0이고 전단응력의 크기는
+40 MPa다. 법선을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><msqrt><mn>2</mn></msqrt></mrow><annotation encoding="application/x-tex">(1,1)/\sqrt2</annotation></semantics></math>와
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mi>−</mi><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><msqrt><mn>2</mn></msqrt></mrow><annotation encoding="application/x-tex">(1,-1)/\sqrt2</annotation></semantics></math>로
+바꾸면 각각 +40 MPa의 인장과 −40 MPa의 압축만 남는다. 두 벡터를 열로
+놓은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>Q</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>σ</mi><mi>Q</mi></mrow><annotation encoding="application/x-tex">Q^\mathsf T\sigma Q</annotation></semantics></math>를
+계산하면 그 두 값이 대각에 온다.</p>
+<h2 id="계산-3-세-방향에서-잰-변형률로-응력을-추정한다">4. 계산 3 — 세
+방향에서 잰 변형률로 응력을 추정한다</h2>
+<p>판 표면에 붙인 0°, 45°, 90° 변형률 게이지가 각각 300, 250, 100
+마이크로변형률을 냈다고 하자. 이 숫자는 모의 계측이다. 게이지는 방향
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>n</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>ε</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">n^\mathsf T\varepsilon n</annotation></semantics></math>을
+읽으므로,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ε</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub><mo>=</mo><mn>300</mn></mrow><annotation encoding="application/x-tex">\varepsilon_{xx}=300</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ε</mi><mrow><mi>y</mi><mi>y</mi></mrow></msub><mo>=</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">\varepsilon_{yy}=100</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ε</mi><mrow><mi>x</mi><mi>y</mi></mrow></msub><mo>=</mo><mn>250</mn><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mn>300</mn><mo>+</mo><mn>100</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn><mo>=</mo><mn>50</mn></mrow><annotation encoding="application/x-tex">\varepsilon_{xy}=250-(300+100)/2=50</annotation></semantics></math>
+마이크로변형률이다. 공학전단변형률은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mi>ε</mi><mrow><mi>x</mi><mi>y</mi></mrow></msub></mrow><annotation encoding="application/x-tex">2\varepsilon_{xy}</annotation></semantics></math>다.</p>
+<p>판이 등방 선형탄성이고 평면응력이라 가정하고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>=</mo><mn>200</mn></mrow><annotation encoding="application/x-tex">E=200</annotation></semantics></math>
+GPa,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ν</mi><mo>=</mo><mn>0.30</mn></mrow><annotation encoding="application/x-tex">\nu=0.30</annotation></semantics></math>을
+쓰면</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>=</mo><mfrac><mi>E</mi><mrow><mn>1</mn><mo>−</mo><msup><mi>ν</mi><mn>2</mn></msup></mrow></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><msub><mi>ε</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub><mo>+</mo><mi>ν</mi><msub><mi>ε</mi><mrow><mi>y</mi><mi>y</mi></mrow></msub></mtd><mtd columnalign="center" style="text-align: center"><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>ν</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>ε</mi><mrow><mi>x</mi><mi>y</mi></mrow></msub></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>ν</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>ε</mi><mrow><mi>x</mi><mi>y</mi></mrow></msub></mtd><mtd columnalign="center" style="text-align: center"><msub><mi>ε</mi><mrow><mi>y</mi><mi>y</mi></mrow></msub><mo>+</mo><mi>ν</mi><msub><mi>ε</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\sigma=\frac{E}{1-\nu^2}
+\begin{pmatrix}
+\varepsilon_{xx}+\nu\varepsilon_{yy} &amp;(1-\nu)\varepsilon_{xy}\\
+(1-\nu)\varepsilon_{xy} &amp;\varepsilon_{yy}+\nu\varepsilon_{xx}
+\end{pmatrix}.</annotation></semantics></math></p>
+<p>세 성분은 약 72.53, 41.76, 7.69 MPa(두 대각과 전단 순)다. 45°
+게이지는 좌표축 두 게이지만으로는 보이지 않는 전단변형률을 식별한다.
+응력을 얻는 데에는 게이지 값에 더해 재료 상수와 평면응력 가정이
+필요하다. 두꺼운 부품이나 소성 변형에서는 같은 구성식을 그대로 쓸 수
+없다.</p>
+<h2 id="계산-4-챌린저-해연에서-실제로-잰-압력">5. 계산 4 — 챌린저
+해연에서 실제로 잰 압력</h2>
+<p>NOAA 연구진은 챌린저 해연에 내린 계류 장비의 압력 기록에 10,956.8
+dbar를 보고했다. 이 관측값을 MPa로 환산하면 109.568 MPa다. 이 압력
+기준에서 정수압만 고려하면 물의 응력은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>=</mo><mi>−</mi><mi>p</mi><mi>I</mi></mrow><annotation encoding="application/x-tex">\sigma=-pI</annotation></semantics></math>로
+모델링된다. 어떤 법선에서든 수직응력은 −109.568 MPa, 전단응력은 0이다.
+면적 1 cm²의 작은 평면에 균일하게 작용한다고 보면 힘의 크기는 약 10.96
+kN이다. <strong>실측량은 압력</strong>이고, 텐서와 힘은 국소 정수압
+근사에서 계산한 값이다.
+<input type="checkbox" id="sn-notes-cauchy-stress-ref-1" class="margin-toggle"><label for="sn-notes-cauchy-stress-ref-1" class="sidenote-number" aria-label="출처 1 열기">1</label><span
+class="sidenote"><sup>1</sup> <a
+href="https://www.pmel.noaa.gov/pubs/PDF/dzia4367/dzia4367.pdf#page=6">NOAA
+계류 실험 보고서, 그림 6</a></span></p>
+<h2 id="계산-5-모어-원은-고유값-분해를-그린-그림이다">6. 계산 5 — 모어
+원은 고유값 분해를 그린 그림이다</h2>
+<p>2×2 대칭 응력에서 법선을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math>만큼
+돌리면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mtext mathvariant="normal">수직</mtext><mo>,</mo><mtext mathvariant="normal">전단</mtext><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>n</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>σ</mi><mi>n</mi><mo>,</mo><mspace width="0.278em"></mspace><msup><mi>m</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>σ</mi><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(\text{수직},\text{전단})=(n^{\mathsf T}\sigma n,\;m^{\mathsf T}\sigma n)</annotation></semantics></math>이
+된다(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>90</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">90^\circ</annotation></semantics></math>
+돌린 접선 방향). 배각 공식으로 정리하면 이 점은 중심
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mrow><mi mathvariant="normal">tr</mi><mo>&#8289;</mo></mrow><mi>σ</mi></mrow><annotation encoding="application/x-tex">\tfrac12\operatorname{tr}\sigma</annotation></semantics></math>,
+반지름
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mrow><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>σ</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub><mo>−</mo><msub><mi>σ</mi><mrow><mi>y</mi><mi>y</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>+</mo><msubsup><mi>σ</mi><mrow><mi>x</mi><mi>y</mi></mrow><mn>2</mn></msubsup></mrow></msqrt><annotation encoding="application/x-tex">\sqrt{((\sigma_{xx}-\sigma_{yy})/2)^2+\sigma_{xy}^2}</annotation></semantics></math>인
+원 위를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>θ</mi></mrow><annotation encoding="application/x-tex">2\theta</annotation></semantics></math>만큼
+돈다. 원이 가로축과 만나는 두 점이 전단이 0인 곳, 곧 고유값이다. 중심은
+두 고유값의 평균(대각합의 절반)이고 반지름은 두 고유값 차의
+절반이다.</p>
+<p>계산 3의 응력
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>72.53</mn><mo>,</mo><mn>7.69</mn><mo>,</mo><mn>41.76</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(72.53, 7.69, 41.76)</annotation></semantics></math>
+MPa에서 중심은 57.14, 반지름은 17.20 MPa이고, 고유값
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>57.14</mn><mo>∓</mo><mn>17.20</mn><mo>=</mo><mn>39.94</mn><mo>,</mo><mspace width="0.167em"></mspace><mn>74.34</mn></mrow><annotation encoding="application/x-tex">57.14\mp17.20=39.94,\,74.34</annotation></semantics></math>
+MPa가 앞에서 구한 주응력과 같다. 법선을 0°, 30°, 45°, 90°로 돌리면 원
+위의 점은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>26.57</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">26.57^\circ</annotation></semantics></math>에서
+시작해
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><msup><mn>33.43</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">-33.43^\circ</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><msup><mn>63.43</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">-63.43^\circ</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><msup><mn>153.43</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">-153.43^\circ</annotation></semantics></math>로,
+법선 각도의 두 배씩 움직인다. 주방향은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>13.28</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">13.28^\circ</annotation></semantics></math>이다.
+행렬을 직교행렬로 돌리는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>Q</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>σ</mi><mi>Q</mi></mrow><annotation encoding="application/x-tex">Q^{\mathsf T}\sigma Q</annotation></semantics></math>를
+손으로 그릴 수 있게 한 것이 모어 원이다.</p>
+<h2 id="계산-6-로제트의-게이지-배치는-관측행렬의-랭크로-정한다">7. 계산
+6 — 로제트의 게이지 배치는 관측행렬의 랭크로 정한다</h2>
+<p>방향
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math>의
+게이지가 읽는 값
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>n</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>ε</mi><mi>n</mi><mo>=</mo><msup><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mn>2</mn></msup><mi>θ</mi><mspace width="0.167em"></mspace><msub><mi>ε</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub><mo>+</mo><mn>2</mn><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mi>θ</mi><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mi>θ</mi><mspace width="0.167em"></mspace><msub><mi>ε</mi><mrow><mi>x</mi><mi>y</mi></mrow></msub><mo>+</mo><msup><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mn>2</mn></msup><mi>θ</mi><mspace width="0.167em"></mspace><msub><mi>ε</mi><mrow><mi>y</mi><mi>y</mi></mrow></msub></mrow><annotation encoding="application/x-tex">n^{\mathsf T}\varepsilon n=\cos^2\theta\,\varepsilon_{xx}+2\sin\theta\cos\theta\,\varepsilon_{xy}+\sin^2\theta\,\varepsilon_{yy}</annotation></semantics></math>는
+세 미지수에 대해 선형이다. 게이지마다 행
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msup><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mn>2</mn></msup><mi>θ</mi><mo>,</mo><mspace width="0.167em"></mspace><mn>2</mn><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mi>θ</mi><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mi>θ</mi><mo>,</mo><mspace width="0.167em"></mspace><msup><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mn>2</mn></msup><mi>θ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(\cos^2\theta,\,2\sin\theta\cos\theta,\,\sin^2\theta)</annotation></semantics></math>를
+쌓은 관측행렬로 연립방정식을 푸는 문제다.</p>
+<table>
+<thead>
+<tr>
+<th>게이지 각도</th>
+<th style="text-align: right;">랭크</th>
+<th>특잇값</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0°, 90°</td>
+<td style="text-align: right;">2</td>
+<td>1, 1</td>
+</tr>
+<tr>
+<td>0°, 45°, 90°</td>
+<td style="text-align: right;">3</td>
+<td>1.414, 1, 0.707</td>
+</tr>
+<tr>
+<td>0°, 60°, 120°</td>
+<td style="text-align: right;">3</td>
+<td>1.225, 1.225, 0.866</td>
+</tr>
+<tr>
+<td>0°, 10°, 20°</td>
+<td style="text-align: right;">3</td>
+<td>1.746, 0.463, 0.026</td>
+</tr>
+</tbody>
+</table>
+<p>0°와 90°만으로는 랭크가 2이고, 영공간 방향은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,1,0)</annotation></semantics></math>,
+곧 전단 성분이다. 계산 3에서 45° 게이지가 전단변형률을 식별한 이유다. 세
+게이지가 있어도 각도가 몰리면 가장 작은 특잇값이 0.026이 되어 측정
+오차가 크게 부풀어 오른다. 60° 간격의 배치는 특잇값이 고르게 나온다.
+126A.4절의 관측 가능성, <a href="ct-reconstruction.html">CT 노트</a>의
+약한 방향과 같은 질문이다. <span>수치 확인</span></p>
+<p><span>Python 실습</span></p>
+<div id="feedback-note" class="volume-feedback">
+<p><a
+href="mailto:addition.and.multiplication@gmail.com?subject=%E3%80%8A%EB%8D%94%ED%95%98%EA%B8%B0%EC%99%80%20%EA%B3%B1%ED%95%98%EA%B8%B0%E3%80%8B%20%EC%BD%94%EC%8B%9C%20%EC%9D%91%EB%A0%A5%20%ED%85%90%EC%84%9C%20%E2%80%94%20%EC%96%B4%EB%8A%90%20%EB%A9%B4%EC%9D%84%20%EC%9E%90%EB%A5%B4%EB%A9%B4%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EB%B0%80%EB%A6%B4%EA%B9%8C%20%E2%80%94%20%EB%B6%80%EB%A1%9D%EC%97%90%20%EB%8C%80%ED%95%9C%20%EC%9D%98%EA%B2%AC">이
+부록에 의견 보내기</a></p>
+</div>
+</body>
+</html>

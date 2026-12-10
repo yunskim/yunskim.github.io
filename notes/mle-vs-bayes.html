@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ko" xml:lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>MLE는 베이즈인가: 우도의 꼭대기와 사후분포의 차이 — 부록</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" data-external="1" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400..700&amp;family=Noto+Serif+KR:wght@400..700&amp;display=swap">
+  <style>
+    /* Adapt the Tufte CSS layout to Pandoc's flat book markup. */
+    html {
+      --book-serif: "Noto Serif KR", "Noto Serif CJK KR", serif;
+      --book-sans: "Noto Sans KR", "Noto Sans CJK KR", sans-serif;
+      --book-mono: Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      --reading-width: 42rem;
+      color: #111;
+      background: #fffff8;
+      color-scheme: light;
+      font-family: var(--book-serif);
+    }
+
+    body {
+      box-sizing: border-box;
+      max-width: 88rem;
+      padding: 3rem clamp(1.25rem, 10vw, 9rem) 5rem;
+      font-size: 1.0625rem;
+      line-height: 1.75;
+      word-break: keep-all;
+    }
+
+    body > :is(header, nav, p, ul, ol, dl, blockquote, pre, div.sourceCode, hr, h1, h2, h3, h4, h5, h6) {
+      max-width: var(--reading-width);
+    }
+
+    body > :is(ul, ol) {
+      box-sizing: border-box;
+    }
+
+    .math-statement,
+    .math-proof {
+      box-sizing: border-box;
+      max-width: var(--reading-width);
+      margin-block: 1.25rem;
+      padding: 0.65rem clamp(0.75rem, 2.5vw, 1.25rem);
+    }
+
+    .math-statement {
+      border-inline-start: 0.25rem solid #416858;
+      background: #edf3ed;
+    }
+
+    .math-proof {
+      border-inline-start: 0.125rem solid #a8b7af;
+    }
+
+    :is(.math-statement, .math-proof) > :first-child {
+      margin-top: 0;
+    }
+
+    :is(.math-statement, .math-proof) > :last-child {
+      margin-bottom: 0;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--book-serif);
+    }
+
+    table, figcaption {
+      font-family: var(--book-sans);
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      line-height: 1.35;
+    }
+
+    h1 {
+      font-weight: 400;
+      margin-top: 4rem;
+      margin-bottom: 1.5rem;
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      font-style: italic;
+      font-weight: 400;
+      margin-top: 2.1rem;
+      margin-bottom: 1.4rem;
+    }
+
+    h3 {
+      font-size: 1.7rem;
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1;
+      margin-top: 2rem;
+      margin-bottom: 1.4rem;
+    }
+
+    h1[id="노트"] {
+      font-size: 1.9rem;
+    }
+
+    h2.note-group-heading {
+      font-size: 1.25rem;
+      font-style: normal;
+      font-weight: 600;
+      margin-top: 1.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    #title-block-header {
+      margin-bottom: 3.5rem;
+      text-align: left;
+    }
+
+    #title-block-header h1 {
+      margin: 0;
+      font-size: clamp(2.3rem, 5vw, 3.7rem);
+      font-weight: 400;
+      letter-spacing: -0.035em;
+    }
+
+    a:any-link {
+      color: inherit;
+      font-style: italic;
+      text-decoration-line: underline;
+      text-decoration-skip-ink: auto;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.18em;
+    }
+
+    a:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 0.15em;
+    }
+
+    body > hr {
+      width: min(100%, var(--reading-width));
+      margin: 1em 0;
+      border: 0;
+      border-top: 1px solid #ccc;
+    }
+
+    body > table {
+      max-width: 100%;
+      font-size: 0.9em;
+      line-height: 1.5;
+    }
+
+    body > figure {
+      max-width: var(--reading-width);
+      margin: 1.6rem 0;
+    }
+
+    figcaption {
+      margin-top: 0.6rem;
+      color: #555;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+
+    pre,
+    pre > code {
+      font-family: var(--book-mono);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      font-variant-ligatures: none;
+      tab-size: 4;
+    }
+
+    pre > code.sourceCode > span {
+      line-height: inherit;
+    }
+
+    @media screen {
+      div.sourceCode {
+        overflow: visible;
+      }
+
+      pre {
+        box-sizing: border-box;
+        max-width: 100%;
+        padding-inline: 0.75rem;
+        overflow-x: auto;
+        white-space: pre;
+        word-break: normal;
+        overflow-wrap: normal;
+      }
+
+      pre > code,
+      pre > code.sourceCode {
+        white-space: pre;
+        word-break: normal;
+        overflow-wrap: normal;
+      }
+    }
+
+    .fullwidth > figure {
+      max-width: 62rem;
+      margin: 1.6rem 0;
+    }
+
+    .fullwidth img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .margin-toggle {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+    }
+
+    .margin-toggle + label {
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 0.15em;
+    }
+
+    .margin-toggle:focus-visible + label {
+      outline: 2px solid currentColor;
+      outline-offset: 0.15em;
+    }
+
+    .sidenote-number,
+    .sidenote > sup {
+      font-size: 0.75em;
+      vertical-align: super;
+      line-height: 0;
+    }
+
+    .sidenote,
+    .marginnote {
+      display: none;
+      color: #555;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+
+    .heading-with-sidenote > .sidenote {
+      font-weight: normal;
+      font-style: normal;
+    }
+
+    .margin-toggle:checked + label + :is(.sidenote, .marginnote) {
+      display: block;
+      margin: 0.5rem 0;
+    }
+
+    /* Leave room for the reading column, note gap, and outer gutter. */
+    @media screen and (min-width: 60rem) {
+      :is(p, li, .heading-with-sidenote) > :is(.sidenote, .marginnote),
+      :is(p, li, .heading-with-sidenote) > .margin-toggle:checked + label + :is(.sidenote, .marginnote) {
+        --note-width: min(14rem, calc(90vw - var(--reading-width) - 3rem));
+        display: block;
+        float: right;
+        clear: right;
+        width: var(--note-width);
+        margin: 0 calc(-1.75rem - var(--note-width)) 0.5rem 0;
+        overflow-wrap: anywhere;
+      }
+
+      .margin-toggle,
+      .margin-toggle + label:not(.sidenote-number) {
+        display: none;
+      }
+
+      .margin-toggle + .sidenote-number {
+        cursor: auto;
+        text-decoration: none;
+      }
+    }
+
+    math[display="block"] {
+      margin-block: 0.55rem;
+    }
+
+    p:has(> math[display="block"]) {
+      overflow-x: auto;
+    }
+
+    @media screen and (min-width: 68rem) {
+      body > figure:has(> figcaption) {
+        display: grid;
+        grid-template-columns: minmax(0, var(--reading-width)) minmax(8rem, 14rem);
+        gap: 1.75rem;
+        max-width: 57.75rem;
+        align-items: start;
+      }
+
+      body > figure > figcaption {
+        margin-top: 0.2rem;
+      }
+    }
+
+    @media screen and (max-width: 48rem) {
+      body {
+        padding: 1.6rem 1.25rem 3rem;
+        font-size: 1rem;
+      }
+    }
+
+    .page-jump {
+      position: fixed;
+      right: max(0.75rem, env(safe-area-inset-right));
+      bottom: max(0.75rem, env(safe-area-inset-bottom));
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid #a8b7af;
+      border-radius: 0.65rem;
+      background: #fffff8;
+      box-shadow: 0 2px 8px #20393022;
+    }
+
+    .page-jump button {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 34px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: #294c3e;
+      cursor: pointer;
+    }
+
+    .page-jump-icon {
+      display: grid;
+      grid-auto-rows: 5px;
+      align-items: center;
+    }
+
+    .page-jump-icon span {
+      box-sizing: border-box;
+      width: 8px;
+      height: 8px;
+      border-top: 2px solid currentColor;
+      border-left: 2px solid currentColor;
+      transform: translateY(2px) rotate(45deg);
+    }
+
+    .page-jump-icon.is-down {
+      transform: rotate(180deg);
+    }
+
+    .page-jump button + button {
+      border-block-start: 1px solid #d8e0d8;
+    }
+
+    .page-jump button:disabled {
+      color: #687870;
+      opacity: 0.55;
+      cursor: default;
+    }
+
+    .page-jump button:enabled:hover {
+      background: #edf3ed;
+    }
+
+    .page-jump button:focus-visible {
+      outline: 2px solid #416858;
+      outline-offset: -3px;
+    }
+
+    @media print {
+      .page-jump {
+        display: none;
+      }
+
+      html {
+        background: #fff;
+      }
+
+      body {
+        max-width: none;
+        padding: 0;
+      }
+
+      body > :is(header, nav, p, ul, ol, dl, blockquote, pre, hr, figure, h1, h2, h3, h4, h5, h6) {
+        max-width: none;
+      }
+
+      .math-statement,
+      .math-proof {
+        max-width: none;
+      }
+
+      .margin-toggle,
+      .margin-toggle + label {
+        display: none;
+      }
+
+      .sidenote,
+      .marginnote {
+        display: block;
+      }
+
+      body > figure,
+      .fullwidth > figure {
+        break-inside: avoid;
+      }
+    }
+  </style>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const controls = document.createElement("nav");
+      controls.className = "page-jump";
+      controls.setAttribute("aria-label", "페이지 이동");
+
+      const page = document.scrollingElement;
+      const chapters = [...document.querySelectorAll('a[id^="xref-"]')]
+        .filter(anchor => /^xref-[0-9]+[a-z]*$/.test(anchor.id))
+        .map(anchor => {
+          const parent = anchor.closest("p") ?? anchor;
+          const heading = parent.previousElementSibling;
+          return { anchor, start: heading?.matches("h3") ? heading : anchor };
+        });
+      const neighbors = document.getElementById("page-chapter-neighbors")?.dataset;
+      const buttons = new Map();
+
+      function chapterTarget(direction) {
+        if (!chapters.length) return null;
+        let first = 0;
+        let last = chapters.length;
+        while (first < last) {
+          const middle = Math.floor((first + last) / 2);
+          if (chapters[middle].start.getBoundingClientRect().top <= 8) first = middle + 1;
+          else last = middle;
+        }
+        const current = first - 1;
+        const index = direction === "previous" ? current - 1 : current + 1;
+        const chapter = chapters[index];
+        return chapter ? "#" + chapter.anchor.id : neighbors?.[direction] ?? null;
+      }
+
+      for (const [action, label, down, count] of [
+        ["top", "맨 위로", false, 2],
+        ["previous", "이전 장", false, 1],
+        ["next", "다음 장", true, 1],
+        ["bottom", "맨 아래로", true, 2],
+      ]) {
+        const button = document.createElement("button");
+        button.type = "button";
+        const icon = document.createElement("span");
+        icon.className = down ? "page-jump-icon is-down" : "page-jump-icon";
+        icon.setAttribute("aria-hidden", "true");
+        for (let i = 0; i < count; i++) icon.append(document.createElement("span"));
+        button.append(icon);
+        button.title = label;
+        button.setAttribute("aria-label", label);
+        button.addEventListener("click", () => {
+          if (action === "previous" || action === "next") {
+            const target = chapterTarget(action);
+            if (target) window.location.assign(target);
+          } else {
+            window.scrollTo({ top: action === "bottom" ? page.scrollHeight : 0, behavior: "instant" });
+          }
+        });
+        buttons.set(action, button);
+        controls.append(button);
+      }
+
+      function updateChapterButtons() {
+        for (const direction of ["previous", "next"]) {
+          buttons.get(direction).disabled = !chapterTarget(direction);
+        }
+      }
+
+      document.body.append(controls);
+      updateChapterButtons();
+      window.addEventListener("scroll", updateChapterButtons, { passive: true });
+      window.addEventListener("resize", updateChapterButtons);
+    });
+  </script>
+<meta name="description" content="《더하기와 곱하기》 — MLE는 베이즈인가: 우도의 꼭대기와 사후분포의 차이 — 부록. 주요 내용: 세 개의 양, 같아지는 세 경우, 갈라지는 다섯 지점, B1. 영국 탄광 사고 간격 — 좌표를 바꾸면 MAP가 움직인다, B2. 메이저리그 타율 — 타석이 적을 때, 다음 시즌으로 채점.">
+<link rel="canonical" href="https://yunskim.github.io/notes/mle-vs-bayes.html">
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">MLE는 베이즈인가: 우도의 꼭대기와 사후분포의 차이 —
+부록</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#세-개의-양" id="toc-세-개의-양">1. 세 개의 양</a></li>
+<li><a href="#같아지는-세-경우" id="toc-같아지는-세-경우">2. 같아지는 세
+경우</a></li>
+<li><a href="#갈라지는-다섯-지점" id="toc-갈라지는-다섯-지점">3.
+갈라지는 다섯 지점</a></li>
+<li><a href="#b1.-영국-탄광-사고-간격-좌표를-바꾸면-map가-움직인다"
+id="toc-b1.-영국-탄광-사고-간격-좌표를-바꾸면-map가-움직인다">5. B1.
+영국 탄광 사고 간격 — 좌표를 바꾸면 MAP가 움직인다</a></li>
+<li><a href="#b2.-메이저리그-타율-타석이-적을-때-다음-시즌으로-채점"
+id="toc-b2.-메이저리그-타율-타석이-적을-때-다음-시즌으로-채점">6. B2.
+메이저리그 타율 — 타석이 적을 때, 다음 시즌으로 채점</a></li>
+<li><a href="#b3.-저체중-출생-비율-표본이-커지면-두-구간이-만난다"
+id="toc-b3.-저체중-출생-비율-표본이-커지면-두-구간이-만난다">7. B3.
+저체중 출생 비율 — 표본이 커지면 두 구간이 만난다</a></li>
+<li><a href="#b4.-올드페이스풀-mle는-퇴화하고-map는-퇴화하지-않는다"
+id="toc-b4.-올드페이스풀-mle는-퇴화하고-map는-퇴화하지-않는다">8. B4.
+올드페이스풀 — MLE는 퇴화하고 MAP는 퇴화하지 않는다</a></li>
+<li><a
+href="#b5.-미국-고용-리지는-사후평균이고-자료가-못-정하는-방향은-사전분포가-정한다"
+id="toc-b5.-미국-고용-리지는-사후평균이고-자료가-못-정하는-방향은-사전분포가-정한다">9.
+B5. 미국 고용 — 리지는 사후평균이고, 자료가 못 정하는 방향은 사전분포가
+정한다</a></li>
+<li><a href="#정리-언제-같고-언제-다른가"
+id="toc-정리-언제-같고-언제-다른가">4. 정리 — 언제 같고, 언제
+다른가</a></li>
+<li><a href="#참고-문헌" id="toc-참고-문헌">10. 참고 문헌</a></li>
+</ul>
+</nav>
+<p><a href="../index.html">전체 목차</a> · <a
+href="../index.html#노트">노트 목록</a></p>
+<span id="mle는-베이즈인가-우도의-꼭대기와-사후분포의-차이-부록"></span>
+<p><a
+href="../volumes/06.html#129h%EC%9E%A5-%EB%B9%88%EB%8F%84%EC%A3%BC%EC%9D%98%EC%99%80-%EB%B2%A0%EC%9D%B4%EC%A6%88%EC%A3%BC%EC%9D%98%EC%9D%98-%EB%85%BC%EC%9F%81--%EA%B0%99%EC%9D%80-%EC%9E%90%EB%A3%8C-%EB%8B%A4%EB%A5%B8-%EC%A7%88%EB%AC%B8%EA%B3%BC-%EB%B3%B4%EC%9E%A5">본편
+129H.12절</a>의 부록이다. 최대우도추정(MLE)은 베이즈 방법이 아니다.
+피셔가 사전분포를 쓰는 역확률을 피하려고 내세운 빈도주의 쪽
+방법이다(129G.1절). 그런데 계산이 겹치는 곳이 많아 둘을 같은 것으로
+오해하기 쉽다. 이 부록은 <strong>어디서 같아지고 어디서
+갈라지는지</strong>를 정리하고, 실제 자료 다섯 개로 확인한다. 수치는
+<code>python examples/mle-vs-bayes.py</code>로 계산한다(NumPy, SciPy,
+pandas, 약 35초). <span>Python 풀이</span></p>
+<h2 id="세-개의-양">1. 세 개의 양</h2>
+<p>자료
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>와
+모수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math>에
+대해 세 가지를 구분한다.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>양</th>
+<th>식</th>
+<th>무엇인가</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MLE</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>θ</mi><mo accent="true">̂</mo></mover><mo>=</mo><mrow><mi mathvariant="normal">arg</mi><mo>&#8289;</mo></mrow><msub><mrow><mi mathvariant="normal">max</mi><mo>&#8289;</mo></mrow><mi>θ</mi></msub><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo>∣</mo><mi>θ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\hat\theta=\arg\max_\theta p(y\mid\theta)</annotation></semantics></math></td>
+<td>우도의 꼭대기. 사전분포가 없다</td>
+</tr>
+<tr>
+<td>MAP(사후 최빈값)</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>θ</mi><mo accent="true">̃</mo></mover><mo>=</mo><mrow><mi mathvariant="normal">arg</mi><mo>&#8289;</mo></mrow><msub><mrow><mi mathvariant="normal">max</mi><mo>&#8289;</mo></mrow><mi>θ</mi></msub><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo>∣</mo><mi>θ</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>θ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\tilde\theta=\arg\max_\theta p(y\mid\theta)\,p(\theta)</annotation></semantics></math></td>
+<td>사후분포의 꼭대기. 점 하나</td>
+</tr>
+<tr>
+<td>사후분포</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>θ</mi><mo>∣</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>∝</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo>∣</mo><mi>θ</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>θ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p(\theta\mid y)\propto p(y\mid\theta)\,p(\theta)</annotation></semantics></math></td>
+<td>베이즈 추론의 답 전체. 평균, 구간, 예측이 모두 여기서 나온다</td>
+</tr>
+</tbody>
+</table>
+<h2 id="같아지는-세-경우">2. 같아지는 세 경우</h2>
+<ol type="1">
+<li><strong>평평한 사전분포.</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>θ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p(\theta)</annotation></semantics></math>가
+상수이면 MAP가 MLE와 같다. 다만 “평평하다”는 말은 어떤 좌표를 기준으로
+하는지가 따라붙는다(3절의 ③).</li>
+<li><strong>벌점 우도.</strong> 리지 회귀의 벌점
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo stretchy="false" form="postfix">∥</mo><mi>β</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\lambda\|\beta\|^2</annotation></semantics></math>는
+정규 사전분포
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>∼</mo><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><msup><mi>σ</mi><mn>2</mn></msup><mi>/</mi><mi>λ</mi><mspace width="0.167em"></mspace><mi>I</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\beta\sim N(0,\sigma^2/\lambda\,I)</annotation></semantics></math>의
+로그를 더한 것이다. 라소의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo stretchy="false" form="postfix">∥</mo><mi>β</mi><msub><mo stretchy="false" form="postfix">∥</mo><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">\lambda\|\beta\|_1</annotation></semantics></math>은
+라플라스 사전분포에 해당한다. 벌점 MLE는 MAP와 같은 식이다. 정규
+선형모형에서는 사후분포가 정규이므로 MAP가 사후평균과도 같다(B5).</li>
+<li><strong>큰 표본.</strong> 정칙 조건 아래 표본이 커지면 사후분포가
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mover><mi>θ</mi><mo accent="true">̂</mo></mover><mo>,</mo><mspace width="0.222em"></mspace><mi>I</mi><mo stretchy="false" form="prefix">(</mo><mover><mi>θ</mi><mo accent="true">̂</mo></mover><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">N(\hat\theta,\ I(\hat\theta)^{-1})</annotation></semantics></math>에
+가까워진다(번스타인–폰 미제스 정리). 사전분포의 영향은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">1/n</annotation></semantics></math>
+속도로 사라지고, 왈드 신뢰구간과 사후 신용구간이 거의 같아진다(B3).</li>
+</ol>
+<h2 id="갈라지는-다섯-지점">3. 갈라지는 다섯 지점</h2>
+<ol type="1">
+<li><strong>답의 형태.</strong> MLE와 MAP는 점 하나다. 베이즈의 답은
+분포 전체이고, 예측도 모수의 불확실성을 적분해 만든다. 모수를 점 하나로
+고정하고 예측하면 예측구간이 너무 좁아진다(B2).</li>
+<li><strong>확률을 붙이는 대상.</strong> MLE의 표준오차와 신뢰구간은
+“같은 실험을 되풀이하면 추정값이 얼마나 흔들리는가”(표집분포)에 대한
+말이다. 사후 신용구간은 “이 자료가 주어졌을 때 모수가 이 범위에 있을
+확률”이다. 같은 숫자의 구간이라도 뜻이 다르다(129H.3).</li>
+<li><strong>좌표를 바꿀 때.</strong> MLE는 불변이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math>로
+구한 MLE를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>θ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">g(\theta)</annotation></semantics></math>에
+넣으면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>θ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">g(\theta)</annotation></semantics></math>의
+MLE가 된다. MAP는 불변이 아니다. 밀도는 좌표를 바꿀 때 야코비안
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>d</mi><mi>θ</mi><mi>/</mi><mi>d</mi><mi>ϕ</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">|d\theta/d\phi|</annotation></semantics></math>가
+곱해지므로 꼭대기가 움직인다. 사후중앙값은 단조 변환에
+불변이다(B1).</li>
+<li><strong>표본이 작거나 모수가 경계에 있을 때.</strong> 사건이 하나도
+없으면 MLE는 확률 0을, 모두 사건이면 1을 낸다. 분산 같은 모수는 0으로
+퇴화할 수 있다. 사전분포는 이것을 막는다(B2, B4). 왈드 구간은 0과 1
+밖으로 나가거나 포함률이 명목보다 낮아진다(B3).</li>
+<li><strong>자료가 정하지 못하는 방향.</strong> 공선성처럼 자료가 거의
+정보를 주지 않는 방향에서는 MLE가 크게 흔들리고, 사후분포는 그 방향을
+사전분포가 정한다. 사전분포를 바꾸면 그 방향의 결론이 바뀐다. 이것은
+결함이 아니라 “자료가 말하지 않는 부분”을 드러내는 것이다(B5).</li>
+</ol>
+<h2 id="b1.-영국-탄광-사고-간격-좌표를-바꾸면-map가-움직인다">5. B1.
+영국 탄광 사고 간격 — 좌표를 바꾸면 MAP가 움직인다</h2>
+<p>1851–1962년 영국 탄광 폭발 사고 191건의 간격(일)을 지수분포로 본다.
+사고율
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>의
+MLE는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>/</mi><mi>S</mi></mrow><annotation encoding="application/x-tex">n/S</annotation></semantics></math>(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>는
+간격의 합)이고, 평균 간격
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>=</mo><mn>1</mn><mi>/</mi><mi>λ</mi></mrow><annotation encoding="application/x-tex">\mu=1/\lambda</annotation></semantics></math>의
+MLE는 그 역수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">S/n</annotation></semantics></math>이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>에서
+평평한 사전분포를 두면 사후분포는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>∣</mo><mi>y</mi><mo>∼</mo><mrow><mi mathvariant="normal">G</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">a</mi></mrow><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo>,</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\lambda\mid y\sim\mathrm{Gamma}(n+1,S)</annotation></semantics></math>이고,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>
+좌표의 꼭대기는 MLE와 같다. 같은 사후분포를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math>
+좌표로 옮기면 밀도가
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>μ</mi><mrow><mi>−</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow></msup><msup><mi>e</mi><mrow><mi>−</mi><mi>S</mi><mi>/</mi><mi>μ</mi></mrow></msup></mrow><annotation encoding="application/x-tex">\mu^{-(n+2)}e^{-S/\mu}</annotation></semantics></math>가
+되어 꼭대기는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">S/(n+2)</annotation></semantics></math>다.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;">처음 간격 수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math></th>
+<th style="text-align: right;">평균 간격의 MLE</th>
+<th
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>
+좌표 MAP의 역수</th>
+<th
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math>
+좌표에서의 MAP</th>
+<th style="text-align: right;">사후중앙값</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">83.6일</td>
+<td style="text-align: right;">83.6일</td>
+<td style="text-align: right;">59.7일</td>
+<td style="text-align: right;">73.7일</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">74.0일</td>
+<td style="text-align: right;">74.0일</td>
+<td style="text-align: right;">61.7일</td>
+<td style="text-align: right;">69.4일</td>
+</tr>
+<tr>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">116.7일</td>
+<td style="text-align: right;">116.7일</td>
+<td style="text-align: right;">111.2일</td>
+<td style="text-align: right;">114.8일</td>
+</tr>
+<tr>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">213.4일</td>
+<td style="text-align: right;">213.4일</td>
+<td style="text-align: right;">211.2일</td>
+<td style="text-align: right;">212.7일</td>
+</tr>
+</tbody>
+</table>
+<p>같은 사후분포인데 어느 좌표에서 꼭대기를 찾느냐에 따라 간격 다섯
+개로는 83.6일과 59.7일로 약 29% 다르다. MLE는 좌표와 상관없이 하나이고,
+사후중앙값도 단조 변환에 불변이다. 그래서 “MAP = MLE”는 사전분포가
+평평한 <strong>바로 그 좌표에서만</strong> 성립한다. 간격이 190개가 되면
+차이가 1% 남짓으로 줄어든다(2절의 ③). 평균 간격 자체가 1851–1962년
+사이에 크게 길어졌으므로(83.6일 → 213.4일) 하나의 지수분포가 전 기간에
+맞는 것은 아니다. 여기서는 좌표 효과만 본다.</p>
+<h2 id="b2.-메이저리그-타율-타석이-적을-때-다음-시즌으로-채점">6. B2.
+메이저리그 타율 — 타석이 적을 때, 다음 시즌으로 채점</h2>
+<p>Efron–Morris(1975)의 고전적 예를 Lahman 자료로 다시 한다. 한 시즌에
+10–60타석만 선 선수의 타율을 추정하고, 그 선수가 다음 시즌 100타석
+이상을 섰을 때의 타율로 채점한다. 사전분포
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">a</mi></mrow><mo stretchy="false" form="prefix">(</mo><mi>α</mi><mo>,</mo><mi>β</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathrm{Beta}(\alpha,\beta)</annotation></semantics></math>는
+그 시즌 타석이 있는 모든 선수의 베타–이항 주변우도로 정한다(경험적
+베이즈). 사후평균은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>H</mi><mo>+</mo><mi>α</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mi>B</mi><mo>+</mo><mi>α</mi><mo>+</mo><mi>β</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(H+\alpha)/(AB+\alpha+\beta)</annotation></semantics></math>다.</p>
+<table>
+<colgroup>
+<col style="width: 9%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr>
+<th>시즌 → 다음</th>
+<th style="text-align: right;">선수</th>
+<th style="text-align: right;">사전분포 평균</th>
+<th style="text-align: right;">MSE×1000: MLE</th>
+<th style="text-align: right;">경험적 베이즈</th>
+<th style="text-align: right;">사전평균만</th>
+<th style="text-align: right;">다음 시즌 안타 수 80% 구간 포함률: MLE
+대입</th>
+<th style="text-align: right;">사후예측</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2014 → 2015</td>
+<td style="text-align: right;">29</td>
+<td style="text-align: right;">0.238</td>
+<td style="text-align: right;">6.79</td>
+<td style="text-align: right;">0.87</td>
+<td style="text-align: right;">0.89</td>
+<td style="text-align: right;">0.48</td>
+<td style="text-align: right;">0.93</td>
+</tr>
+<tr>
+<td>2015 → 2016</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">0.244</td>
+<td style="text-align: right;">6.70</td>
+<td style="text-align: right;">1.45</td>
+<td style="text-align: right;">1.30</td>
+<td style="text-align: right;">0.46</td>
+<td style="text-align: right;">0.82</td>
+</tr>
+<tr>
+<td>2016 → 2017</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">0.245</td>
+<td style="text-align: right;">9.99</td>
+<td style="text-align: right;">1.25</td>
+<td style="text-align: right;">1.22</td>
+<td style="text-align: right;">0.40</td>
+<td style="text-align: right;">0.85</td>
+</tr>
+<tr>
+<td>2017 → 2018</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">0.244</td>
+<td style="text-align: right;">9.08</td>
+<td style="text-align: right;">1.85</td>
+<td style="text-align: right;">1.88</td>
+<td style="text-align: right;">0.40</td>
+<td style="text-align: right;">0.80</td>
+</tr>
+<tr>
+<td>2018 → 2019</td>
+<td style="text-align: right;">29</td>
+<td style="text-align: right;">0.237</td>
+<td style="text-align: right;">6.59</td>
+<td style="text-align: right;">1.35</td>
+<td style="text-align: right;">1.06</td>
+<td style="text-align: right;">0.31</td>
+<td style="text-align: right;">0.79</td>
+</tr>
+</tbody>
+</table>
+<p>다섯 해 모두 경험적 베이즈의 제곱오차가 MLE의 5–8분의 1이다. 타석이
+수십 개면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mi>/</mi><mi>A</mi><mi>B</mi></mrow><annotation encoding="application/x-tex">H/AB</annotation></semantics></math>의
+표집 변동(표준오차 약 0.055–0.135)이 선수 사이 실력 차이(사전분포의
+표준편차 약 0.03)보다 훨씬 크다. 그래서 사후평균은 거의 리그 평균 쪽으로
+당겨지고, 사전평균만 쓴 예측과 비슷한 성적을 낸다. MLE는 .400
+이상(2016년 2명)이나 0을 그대로 믿는다.</p>
+<p>마지막 두 열은 3절의 ①이다. MLE를 참값처럼 대입한 이항분포의 80%
+예측구간은 다음 시즌 안타 수를 31–48%만 포함한다. 모수의 불확실성을
+적분한 사후예측(베타–이항) 구간은 79–93%를 포함한다. 점추정을 넣은
+예측은 <strong>모수를 모른다는 사실</strong>을 빠뜨린다. 다음 시즌에는
+실력 자체도 변하므로 사후예측도 완벽하지 않다.</p>
+<h2 id="b3.-저체중-출생-비율-표본이-커지면-두-구간이-만난다">7. B3.
+저체중 출생 비율 — 표본이 커지면 두 구간이 만난다</h2>
+<p>출생아 189명 가운데 저체중(2.5 kg 미만) 비율을, 무작위 순서로 앞의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>명만
+써서 추정한다. 왈드 구간
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>p</mi><mo accent="true">̂</mo></mover><mo>±</mo><mn>1.96</mn><msqrt><mrow><mover><mi>p</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mover><mi>p</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>n</mi></mrow></msqrt></mrow><annotation encoding="application/x-tex">\hat p\pm1.96\sqrt{\hat p(1-\hat p)/n}</annotation></semantics></math>과
+제프리스 사전분포
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">a</mi></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo>,</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathrm{Beta}(1/2,1/2)</annotation></semantics></math>의
+사후 95% 구간을 비교한다.</p>
+<table>
+<thead>
+<tr>
+<th
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math></th>
+<th style="text-align: right;">저체중</th>
+<th style="text-align: right;">MLE</th>
+<th>왈드 95%</th>
+<th>제프리스 사후 95%</th>
+<th style="text-align: right;">끝점 차이</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.600</td>
+<td>[0.171, <strong>1.029</strong>]</td>
+<td>[0.209, 0.906]</td>
+<td style="text-align: right;">0.124</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0.400</td>
+<td>[0.096, 0.704]</td>
+<td>[0.153, 0.696]</td>
+<td style="text-align: right;">0.057</td>
+</tr>
+<tr>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">0.367</td>
+<td>[0.194, 0.539]</td>
+<td>[0.213, 0.545]</td>
+<td style="text-align: right;">0.019</td>
+</tr>
+<tr>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">0.320</td>
+<td>[0.229, 0.411]</td>
+<td>[0.235, 0.416]</td>
+<td style="text-align: right;">0.006</td>
+</tr>
+<tr>
+<td style="text-align: right;">189</td>
+<td style="text-align: right;">59</td>
+<td style="text-align: right;">0.312</td>
+<td>[0.246, 0.378]</td>
+<td>[0.249, 0.381]</td>
+<td style="text-align: right;">0.003</td>
+</tr>
+</tbody>
+</table>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">n=5</annotation></semantics></math>의
+왈드 구간은 1을 넘는다. 끝점 차이는 0.124에서 0.003으로 줄어 번스타인–폰
+미제스 정리가 실제 자료에서 보인다. 반복표집 성질도 확인했다. 참 비율을
+전체 비율 0.312로 두고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">n=10</annotation></semantics></math>짜리
+표본을 2만 번 뽑으면, 명목 95% 구간의 실제 포함률은 왈드 0.854, 제프리스
+0.963이다. 여기서는 베이즈 구간이 빈도주의의 기준으로도 더 낫다. 두
+학파의 구분과 상관없이, 작은 표본에서는 정규근사에 기댄 MLE 구간이
+약하다.</p>
+<h2 id="b4.-올드페이스풀-mle는-퇴화하고-map는-퇴화하지-않는다">8. B4.
+올드페이스풀 — MLE는 퇴화하고 MAP는 퇴화하지 않는다</h2>
+<p><a href="model-selection-general.html">모형 선택 부록 D8</a>에서 네
+성분 정규 혼합의 MLE가 한 성분의 표준편차를 0으로 보내며 로그우도를
+키웠다. 분 단위로 기록되어 같은 값이 여러 번 나오기 때문이다. 같은 30개
+시작점에서 EM과, 분산에 역감마 사전분포
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">I</mi><mi mathvariant="normal">G</mi></mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>50</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathrm{IG}(2,50)</annotation></semantics></math>을
+둔 MAP-EM을 돌렸다. MAP의 M단계는 분산을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>γ</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><msubsup><mi>r</mi><mrow><mi>i</mi><mi>k</mi></mrow><mn>2</mn></msubsup><mo>+</mo><mn>2</mn><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>N</mi><mi>k</mi></msub><mo>+</mo><mn>2</mn><mi>a</mi><mo>+</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(\sum_i\gamma_{ik}r_{ik}^2+2b)/(N_k+2a+2)</annotation></semantics></math>로
+갱신한다. 분모와 분자에 사전분포의 가상 관측이 더해진다.</p>
+<table style="width:99%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 22%" />
+<col style="width: 22%" />
+<col style="width: 22%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th></th>
+<th style="text-align: right;">성분 SD가 0.1분 미만으로 끝난 시작점</th>
+<th style="text-align: right;">최고 로그우도</th>
+<th style="text-align: right;">그 해의 가장 작은 SD</th>
+<th>성분 평균</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MLE</td>
+<td style="text-align: right;">30개 중 2개</td>
+<td style="text-align: right;">−847.66</td>
+<td style="text-align: right;">0.000분</td>
+<td>50.3, 58.6, 78.0, 80.4</td>
+</tr>
+<tr>
+<td>MAP</td>
+<td style="text-align: right;">30개 중 0개</td>
+<td style="text-align: right;">−1,031.24</td>
+<td style="text-align: right;">3.896분</td>
+<td>51.3, 60.8, 79.2, 88.3</td>
+</tr>
+</tbody>
+</table>
+<p>MLE의 “최고” 해는 한 점에 붙은 성분이 만든 것이다. 우도는 그 방향으로
+끝없이 커지므로 최댓값이 존재하지 않는다. 사전분포가 분산 0 근처에
+확률을 거의 주지 않으므로, MAP는 하한 같은 임시 규칙 없이 퇴화를 막는다.
+모형 선택 부록에서 SD ≥ 1분이라는 하한을 둔 것은 사실상 사전 정보를 넣은
+것이다.</p>
+<h2
+id="b5.-미국-고용-리지는-사후평균이고-자료가-못-정하는-방향은-사전분포가-정한다">9.
+B5. 미국 고용 — 리지는 사후평균이고, 자료가 못 정하는 방향은 사전분포가
+정한다</h2>
+<p>1947–1962년 고용을 표준화한 여섯 변수로 회귀한다(조건수 111, <a
+href="model-selection-general.html">D7</a>). 사전분포
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>∼</mo><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><msup><mi>τ</mi><mn>2</mn></msup><mi>I</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\beta\sim N(0,\tau^2I)</annotation></semantics></math>의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>τ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\tau^2</annotation></semantics></math>와
+잡음
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>σ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\sigma^2</annotation></semantics></math>를
+주변우도
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>∼</mo><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><msup><mi>σ</mi><mn>2</mn></msup><mi>I</mi><mo>+</mo><msup><mi>τ</mi><mn>2</mn></msup><mi>Z</mi><msup><mi>Z</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">y\sim N(0,\sigma^2I+\tau^2ZZ^{\mathsf T})</annotation></semantics></math>로
+정하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>σ</mi><mn>2</mn></msup><mo>=</mo><mn>0.1054</mn></mrow><annotation encoding="application/x-tex">\sigma^2=0.1054</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>τ</mi><mn>2</mn></msup><mo>=</mo><mn>4.81</mn></mrow><annotation encoding="application/x-tex">\tau^2=4.81</annotation></semantics></math>이다.
+리지 벌점은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><msup><mi>σ</mi><mn>2</mn></msup><mi>/</mi><msup><mi>τ</mi><mn>2</mn></msup><mo>=</mo><mn>0.022</mn></mrow><annotation encoding="application/x-tex">\lambda=\sigma^2/\tau^2=0.022</annotation></semantics></math>다.
+리지 해와 사후 밀도를 수치로 최대화한 해의 차이는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.3</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>7</mn></mrow></msup></mrow><annotation encoding="application/x-tex">1.3\times10^{-7}</annotation></semantics></math>로,
+리지 = MAP = 사후평균이다.</p>
+<table>
+<thead>
+<tr>
+<th>변수</th>
+<th style="text-align: right;">최소제곱(MLE)</th>
+<th style="text-align: right;">표준오차</th>
+<th style="text-align: right;">사후평균</th>
+<th style="text-align: right;">사후 SD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GNP 디플레이터</td>
+<td style="text-align: right;">+0.157</td>
+<td style="text-align: right;">0.887</td>
+<td style="text-align: right;">+0.122</td>
+<td style="text-align: right;">0.718</td>
+</tr>
+<tr>
+<td>GNP</td>
+<td style="text-align: right;">−3.447</td>
+<td style="text-align: right;">3.223</td>
+<td style="text-align: right;">+0.568</td>
+<td style="text-align: right;">1.604</td>
+</tr>
+<tr>
+<td>실업자</td>
+<td style="text-align: right;">−1.828</td>
+<td style="text-align: right;">0.442</td>
+<td style="text-align: right;">−1.232</td>
+<td style="text-align: right;">0.251</td>
+</tr>
+<tr>
+<td>군인</td>
+<td style="text-align: right;">−0.696</td>
+<td style="text-align: right;">0.144</td>
+<td style="text-align: right;">−0.542</td>
+<td style="text-align: right;">0.136</td>
+</tr>
+<tr>
+<td>인구</td>
+<td style="text-align: right;">−0.344</td>
+<td style="text-align: right;">1.523</td>
+<td style="text-align: right;">−0.833</td>
+<td style="text-align: right;">1.007</td>
+</tr>
+<tr>
+<td>연도</td>
+<td style="text-align: right;">+8.432</td>
+<td style="text-align: right;">2.100</td>
+<td style="text-align: right;">+4.487</td>
+<td style="text-align: right;">1.308</td>
+</tr>
+</tbody>
+</table>
+<p>GNP 계수는 MLE에서 −3.45인데 사후평균은 +0.57로 부호가 바뀐다.
+사전분포의 크기를 바꿔 보면 원인이 드러난다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>를
+10분의 1로 하면 −2.02(SD 2.94), 10배로 하면 +1.16(SD 0.57)이다. MLE의
+표준오차 3.22가 이미 말하듯, 자료는 GNP 계수를 정하지 못한다.
+연도·인구·GNP가 함께 움직이는 방향에서는 사후분포가 사전분포를 따른다.
+이 결과를 “베이즈가 부호를 바로잡았다”로 읽으면 안 된다. 개별 계수에
+대해서는 <strong>자료가 말하지 않으며, 답은 사전분포가 정한
+것</strong>이라고 읽어야 한다. 실업자·군인처럼 자료가 정하는 방향에서는
+사전분포를 바꿔도 결론이 크게 움직이지 않는다. 사후 SD가 표준오차보다
+작은 것은 사전분포가 정보를 더했기 때문이고, 그 정보의 출처는 자료가
+아니다.</p>
+<h2 id="정리-언제-같고-언제-다른가">4. 정리 — 언제 같고, 언제
+다른가</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>상황</th>
+<th>MLE</th>
+<th>사후분포</th>
+<th>실제 자료</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>큰 표본, 정칙 모형</td>
+<td>사후분포의 중심과 거의 같다</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mover><mi>θ</mi><mo accent="true">̂</mo></mover><mo>,</mo><msup><mi>I</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">N(\hat\theta,I^{-1})</annotation></semantics></math>에
+가까워진다</td>
+<td>B3: 끝점 차이 0.124 → 0.003</td>
+</tr>
+<tr>
+<td>평평한 사전분포</td>
+<td>그 좌표의 MAP와 같다</td>
+<td>다른 좌표의 MAP는 다르다</td>
+<td>B1: 83.6일 대 59.7일</td>
+</tr>
+<tr>
+<td>벌점·정규 사전분포</td>
+<td>벌점 MLE = MAP</td>
+<td>정규 모형에서는 사후평균과도 같다</td>
+<td>B5: 차이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>7</mn></mrow></msup><annotation encoding="application/x-tex">10^{-7}</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>작은 표본, 많은 집단</td>
+<td>각 집단을 따로 믿어 극단값을 낸다</td>
+<td>집단 사이의 정보를 빌려 당긴다</td>
+<td>B2: 제곱오차 5–8분의 1</td>
+</tr>
+<tr>
+<td>예측</td>
+<td>점을 대입해 구간이 좁다</td>
+<td>모수 불확실성을 적분한다</td>
+<td>B2: 포함률 0.31–0.48 대 0.79–0.93</td>
+</tr>
+<tr>
+<td>경계·퇴화</td>
+<td>0, 1, 분산 0으로 갈 수 있다</td>
+<td>사전분포가 막는다</td>
+<td>B4: SD 0.000 대 3.9분</td>
+</tr>
+<tr>
+<td>자료가 정보를 주지 않는 방향</td>
+<td>크게 흔들린다</td>
+<td>사전분포가 답을 정한다</td>
+<td>B5: GNP 계수 −2.0 ~ +1.2</td>
+</tr>
+</tbody>
+</table>
+<p><strong>한 문장으로:</strong> MLE는 우도만 쓰는 빈도주의 방법이다.
+평평한 사전분포를 둔 좌표에서 사후분포의 꼭대기와 일치하고, 큰
+표본에서는 사후분포의 중심과 일치한다. 그러나 표본이 작거나, 모수가
+경계에 있거나, 자료가 정보를 주지 않는 방향이 있거나, 예측의 불확실성이
+필요할 때는 갈라진다. 그 갈라짐을 사전분포가 메우는데, 메운 부분이
+자료가 아니라 사전분포에서 왔다는 사실을 함께 보고해야 한다.</p>
+<h2 id="참고-문헌">10. 참고 문헌</h2>
+<ul>
+<li>Fisher, R. A. (1922). On the mathematical foundations of theoretical
+statistics. <em>Philosophical Transactions of the Royal Society A</em>
+222, 309–368.</li>
+<li>Efron, B. &amp; Morris, C. (1975). Data analysis using Stein’s
+estimator and its generalizations. <em>JASA</em> 70, 311–319.</li>
+<li>van der Vaart, A. W. (1998). <em>Asymptotic Statistics</em>,
+10장(번스타인–폰 미제스 정리). Cambridge University Press.</li>
+<li>Brown, L. D., Cai, T. T. &amp; DasGupta, A. (2001). Interval
+estimation for a binomial proportion. <em>Statistical Science</em>
+16(2), 101–133.</li>
+<li>Hoerl, A. E. &amp; Kennard, R. W. (1970). Ridge regression: biased
+estimation for nonorthogonal problems. <em>Technometrics</em> 12,
+55–67.</li>
+<li>Fraley, C. &amp; Raftery, A. E. (2007). Bayesian regularization for
+normal mixture estimation and model-based clustering. <em>Journal of
+Classification</em> 24, 155–181.</li>
+<li>자료: Jarrett(1979)(탄광 사고, boot::coal); Lahman 야구
+자료(Lahman::Batting); Hosmer–Lemeshow(birthwt);
+Azzalini–Bowman(1990)(faithful); Longley(1967). 모두 <a
+href="https://vincentarelbundock.github.io/Rdatasets/">Rdatasets</a>에서
+받는다.</li>
+</ul>
+<div id="feedback-note" class="volume-feedback">
+<p><a
+href="mailto:addition.and.multiplication@gmail.com?subject=%E3%80%8A%EB%8D%94%ED%95%98%EA%B8%B0%EC%99%80%20%EA%B3%B1%ED%95%98%EA%B8%B0%E3%80%8B%20MLE%EB%8A%94%20%EB%B2%A0%EC%9D%B4%EC%A6%88%EC%9D%B8%EA%B0%80%3A%20%EC%9A%B0%EB%8F%84%EC%9D%98%20%EA%BC%AD%EB%8C%80%EA%B8%B0%EC%99%80%20%EC%82%AC%ED%9B%84%EB%B6%84%ED%8F%AC%EC%9D%98%20%EC%B0%A8%EC%9D%B4%20%E2%80%94%20%EB%B6%80%EB%A1%9D%EC%97%90%20%EB%8C%80%ED%95%9C%20%EC%9D%98%EA%B2%AC">이
+부록에 의견 보내기</a></p>
+</div>
+</body>
+</html>

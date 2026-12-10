@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ko" xml:lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>비모수통계 — 경험분포·순위·재표집·평활의 실제 분석 — 부록</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" data-external="1" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400..700&amp;family=Noto+Serif+KR:wght@400..700&amp;display=swap">
+  <style>
+    /* Adapt the Tufte CSS layout to Pandoc's flat book markup. */
+    html {
+      --book-serif: "Noto Serif KR", "Noto Serif CJK KR", serif;
+      --book-sans: "Noto Sans KR", "Noto Sans CJK KR", sans-serif;
+      --book-mono: Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      --reading-width: 42rem;
+      color: #111;
+      background: #fffff8;
+      color-scheme: light;
+      font-family: var(--book-serif);
+    }
+
+    body {
+      box-sizing: border-box;
+      max-width: 88rem;
+      padding: 3rem clamp(1.25rem, 10vw, 9rem) 5rem;
+      font-size: 1.0625rem;
+      line-height: 1.75;
+      word-break: keep-all;
+    }
+
+    body > :is(header, nav, p, ul, ol, dl, blockquote, pre, div.sourceCode, hr, h1, h2, h3, h4, h5, h6) {
+      max-width: var(--reading-width);
+    }
+
+    body > :is(ul, ol) {
+      box-sizing: border-box;
+    }
+
+    .math-statement,
+    .math-proof {
+      box-sizing: border-box;
+      max-width: var(--reading-width);
+      margin-block: 1.25rem;
+      padding: 0.65rem clamp(0.75rem, 2.5vw, 1.25rem);
+    }
+
+    .math-statement {
+      border-inline-start: 0.25rem solid #416858;
+      background: #edf3ed;
+    }
+
+    .math-proof {
+      border-inline-start: 0.125rem solid #a8b7af;
+    }
+
+    :is(.math-statement, .math-proof) > :first-child {
+      margin-top: 0;
+    }
+
+    :is(.math-statement, .math-proof) > :last-child {
+      margin-bottom: 0;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--book-serif);
+    }
+
+    table, figcaption {
+      font-family: var(--book-sans);
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      line-height: 1.35;
+    }
+
+    h1 {
+      font-weight: 400;
+      margin-top: 4rem;
+      margin-bottom: 1.5rem;
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      font-style: italic;
+      font-weight: 400;
+      margin-top: 2.1rem;
+      margin-bottom: 1.4rem;
+    }
+
+    h3 {
+      font-size: 1.7rem;
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1;
+      margin-top: 2rem;
+      margin-bottom: 1.4rem;
+    }
+
+    h1[id="노트"] {
+      font-size: 1.9rem;
+    }
+
+    h2.note-group-heading {
+      font-size: 1.25rem;
+      font-style: normal;
+      font-weight: 600;
+      margin-top: 1.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    #title-block-header {
+      margin-bottom: 3.5rem;
+      text-align: left;
+    }
+
+    #title-block-header h1 {
+      margin: 0;
+      font-size: clamp(2.3rem, 5vw, 3.7rem);
+      font-weight: 400;
+      letter-spacing: -0.035em;
+    }
+
+    a:any-link {
+      color: inherit;
+      font-style: italic;
+      text-decoration-line: underline;
+      text-decoration-skip-ink: auto;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.18em;
+    }
+
+    a:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 0.15em;
+    }
+
+    body > hr {
+      width: min(100%, var(--reading-width));
+      margin: 1em 0;
+      border: 0;
+      border-top: 1px solid #ccc;
+    }
+
+    body > table {
+      max-width: 100%;
+      font-size: 0.9em;
+      line-height: 1.5;
+    }
+
+    body > figure {
+      max-width: var(--reading-width);
+      margin: 1.6rem 0;
+    }
+
+    figcaption {
+      margin-top: 0.6rem;
+      color: #555;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+
+    pre,
+    pre > code {
+      font-family: var(--book-mono);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      font-variant-ligatures: none;
+      tab-size: 4;
+    }
+
+    pre > code.sourceCode > span {
+      line-height: inherit;
+    }
+
+    @media screen {
+      div.sourceCode {
+        overflow: visible;
+      }
+
+      pre {
+        box-sizing: border-box;
+        max-width: 100%;
+        padding-inline: 0.75rem;
+        overflow-x: auto;
+        white-space: pre;
+        word-break: normal;
+        overflow-wrap: normal;
+      }
+
+      pre > code,
+      pre > code.sourceCode {
+        white-space: pre;
+        word-break: normal;
+        overflow-wrap: normal;
+      }
+    }
+
+    .fullwidth > figure {
+      max-width: 62rem;
+      margin: 1.6rem 0;
+    }
+
+    .fullwidth img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .margin-toggle {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+    }
+
+    .margin-toggle + label {
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 0.15em;
+    }
+
+    .margin-toggle:focus-visible + label {
+      outline: 2px solid currentColor;
+      outline-offset: 0.15em;
+    }
+
+    .sidenote-number,
+    .sidenote > sup {
+      font-size: 0.75em;
+      vertical-align: super;
+      line-height: 0;
+    }
+
+    .sidenote,
+    .marginnote {
+      display: none;
+      color: #555;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+
+    .heading-with-sidenote > .sidenote {
+      font-weight: normal;
+      font-style: normal;
+    }
+
+    .margin-toggle:checked + label + :is(.sidenote, .marginnote) {
+      display: block;
+      margin: 0.5rem 0;
+    }
+
+    /* Leave room for the reading column, note gap, and outer gutter. */
+    @media screen and (min-width: 60rem) {
+      :is(p, li, .heading-with-sidenote) > :is(.sidenote, .marginnote),
+      :is(p, li, .heading-with-sidenote) > .margin-toggle:checked + label + :is(.sidenote, .marginnote) {
+        --note-width: min(14rem, calc(90vw - var(--reading-width) - 3rem));
+        display: block;
+        float: right;
+        clear: right;
+        width: var(--note-width);
+        margin: 0 calc(-1.75rem - var(--note-width)) 0.5rem 0;
+        overflow-wrap: anywhere;
+      }
+
+      .margin-toggle,
+      .margin-toggle + label:not(.sidenote-number) {
+        display: none;
+      }
+
+      .margin-toggle + .sidenote-number {
+        cursor: auto;
+        text-decoration: none;
+      }
+    }
+
+    math[display="block"] {
+      margin-block: 0.55rem;
+    }
+
+    p:has(> math[display="block"]) {
+      overflow-x: auto;
+    }
+
+    @media screen and (min-width: 68rem) {
+      body > figure:has(> figcaption) {
+        display: grid;
+        grid-template-columns: minmax(0, var(--reading-width)) minmax(8rem, 14rem);
+        gap: 1.75rem;
+        max-width: 57.75rem;
+        align-items: start;
+      }
+
+      body > figure > figcaption {
+        margin-top: 0.2rem;
+      }
+    }
+
+    @media screen and (max-width: 48rem) {
+      body {
+        padding: 1.6rem 1.25rem 3rem;
+        font-size: 1rem;
+      }
+    }
+
+    .page-jump {
+      position: fixed;
+      right: max(0.75rem, env(safe-area-inset-right));
+      bottom: max(0.75rem, env(safe-area-inset-bottom));
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid #a8b7af;
+      border-radius: 0.65rem;
+      background: #fffff8;
+      box-shadow: 0 2px 8px #20393022;
+    }
+
+    .page-jump button {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 34px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: #294c3e;
+      cursor: pointer;
+    }
+
+    .page-jump-icon {
+      display: grid;
+      grid-auto-rows: 5px;
+      align-items: center;
+    }
+
+    .page-jump-icon span {
+      box-sizing: border-box;
+      width: 8px;
+      height: 8px;
+      border-top: 2px solid currentColor;
+      border-left: 2px solid currentColor;
+      transform: translateY(2px) rotate(45deg);
+    }
+
+    .page-jump-icon.is-down {
+      transform: rotate(180deg);
+    }
+
+    .page-jump button + button {
+      border-block-start: 1px solid #d8e0d8;
+    }
+
+    .page-jump button:disabled {
+      color: #687870;
+      opacity: 0.55;
+      cursor: default;
+    }
+
+    .page-jump button:enabled:hover {
+      background: #edf3ed;
+    }
+
+    .page-jump button:focus-visible {
+      outline: 2px solid #416858;
+      outline-offset: -3px;
+    }
+
+    @media print {
+      .page-jump {
+        display: none;
+      }
+
+      html {
+        background: #fff;
+      }
+
+      body {
+        max-width: none;
+        padding: 0;
+      }
+
+      body > :is(header, nav, p, ul, ol, dl, blockquote, pre, hr, figure, h1, h2, h3, h4, h5, h6) {
+        max-width: none;
+      }
+
+      .math-statement,
+      .math-proof {
+        max-width: none;
+      }
+
+      .margin-toggle,
+      .margin-toggle + label {
+        display: none;
+      }
+
+      .sidenote,
+      .marginnote {
+        display: block;
+      }
+
+      body > figure,
+      .fullwidth > figure {
+        break-inside: avoid;
+      }
+    }
+  </style>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const controls = document.createElement("nav");
+      controls.className = "page-jump";
+      controls.setAttribute("aria-label", "페이지 이동");
+
+      const page = document.scrollingElement;
+      const chapters = [...document.querySelectorAll('a[id^="xref-"]')]
+        .filter(anchor => /^xref-[0-9]+[a-z]*$/.test(anchor.id))
+        .map(anchor => {
+          const parent = anchor.closest("p") ?? anchor;
+          const heading = parent.previousElementSibling;
+          return { anchor, start: heading?.matches("h3") ? heading : anchor };
+        });
+      const neighbors = document.getElementById("page-chapter-neighbors")?.dataset;
+      const buttons = new Map();
+
+      function chapterTarget(direction) {
+        if (!chapters.length) return null;
+        let first = 0;
+        let last = chapters.length;
+        while (first < last) {
+          const middle = Math.floor((first + last) / 2);
+          if (chapters[middle].start.getBoundingClientRect().top <= 8) first = middle + 1;
+          else last = middle;
+        }
+        const current = first - 1;
+        const index = direction === "previous" ? current - 1 : current + 1;
+        const chapter = chapters[index];
+        return chapter ? "#" + chapter.anchor.id : neighbors?.[direction] ?? null;
+      }
+
+      for (const [action, label, down, count] of [
+        ["top", "맨 위로", false, 2],
+        ["previous", "이전 장", false, 1],
+        ["next", "다음 장", true, 1],
+        ["bottom", "맨 아래로", true, 2],
+      ]) {
+        const button = document.createElement("button");
+        button.type = "button";
+        const icon = document.createElement("span");
+        icon.className = down ? "page-jump-icon is-down" : "page-jump-icon";
+        icon.setAttribute("aria-hidden", "true");
+        for (let i = 0; i < count; i++) icon.append(document.createElement("span"));
+        button.append(icon);
+        button.title = label;
+        button.setAttribute("aria-label", label);
+        button.addEventListener("click", () => {
+          if (action === "previous" || action === "next") {
+            const target = chapterTarget(action);
+            if (target) window.location.assign(target);
+          } else {
+            window.scrollTo({ top: action === "bottom" ? page.scrollHeight : 0, behavior: "instant" });
+          }
+        });
+        buttons.set(action, button);
+        controls.append(button);
+      }
+
+      function updateChapterButtons() {
+        for (const direction of ["previous", "next"]) {
+          buttons.get(direction).disabled = !chapterTarget(direction);
+        }
+      }
+
+      document.body.append(controls);
+      updateChapterButtons();
+      window.addEventListener("scroll", updateChapterButtons, { passive: true });
+      window.addEventListener("resize", updateChapterButtons);
+    });
+  </script>
+<meta name="description" content="《더하기와 곱하기》 — 비모수통계 — 경험분포·순위·재표집·평활의 실제 분석 — 부록. 주요 내용: 검토 — 이 책에 비모수통계가 어디에 있었고 무엇이 비어 있었나, 124A장 첫머리 — 왜 비모수통계가 필요한가: 계산 설정, 경험분포함수와 DKW 띠.">
+<link rel="canonical" href="https://yunskim.github.io/notes/nonparametric.html">
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">비모수통계 — 경험분포·순위·재표집·평활의 실제 분석 —
+부록</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a
+href="#검토-이-책에-비모수통계가-어디에-있었고-무엇이-비어-있었나"
+id="toc-검토-이-책에-비모수통계가-어디에-있었고-무엇이-비어-있었나">0.
+검토 — 이 책에 비모수통계가 어디에 있었고 무엇이 비어 있었나</a></li>
+<li><a href="#a장-첫머리-왜-비모수통계가-필요한가-계산-설정"
+id="toc-a장-첫머리-왜-비모수통계가-필요한가-계산-설정">1. 124A장 첫머리
+— 왜 비모수통계가 필요한가: 계산 설정</a></li>
+<li><a href="#a.1-경험분포함수와-dkw-띠"
+id="toc-a.1-경험분포함수와-dkw-띠">124A.1 경험분포함수와 DKW 띠</a></li>
+<li><a href="#a.2-분위수-중앙값-구간과-무거운-꼬리"
+id="toc-a.2-분위수-중앙값-구간과-무거운-꼬리">124A.2 분위수 — 중앙값
+구간과 무거운 꼬리</a></li>
+<li><a href="#a.3124a.4-다윈의-옥수수"
+id="toc-a.3124a.4-다윈의-옥수수">124A.3–124A.4 다윈의 옥수수</a></li>
+<li><a href="#a.3124a.5-흡연과-출생-체중"
+id="toc-a.3124a.5-흡연과-출생-체중">124A.3–124A.5 흡연과 출생
+체중</a></li>
+<li><a href="#a.6-부트스트랩과-잭나이프"
+id="toc-a.6-부트스트랩과-잭나이프">124A.6 부트스트랩과 잭나이프</a></li>
+<li><a href="#a.7-부트스트랩의-실패-최댓값"
+id="toc-a.7-부트스트랩의-실패-최댓값">124A.7 부트스트랩의 실패 —
+최댓값</a></li>
+<li><a href="#a.1128a.2-커널-밀도와-대역폭"
+id="toc-a.1128a.2-커널-밀도와-대역폭">128A.1–128A.2 커널 밀도와
+대역폭</a></li>
+<li><a href="#a.3128a.5-오토바이-충돌-세-평활기"
+id="toc-a.3128a.5-오토바이-충돌-세-평활기">128A.3–128A.5 오토바이 충돌 —
+세 평활기</a></li>
+<li><a href="#a.6-올드페이스풀의-단조-회귀"
+id="toc-a.6-올드페이스풀의-단조-회귀">128A.6 올드페이스풀의 단조
+회귀</a></li>
+<li><a href="#a.7-분위수-회귀-베트남-의료비"
+id="toc-a.7-분위수-회귀-베트남-의료비">128A.7 분위수 회귀 — 베트남
+의료비</a></li>
+<li><a href="#더-읽을-책" id="toc-더-읽을-책">2. 더 읽을 책</a></li>
+</ul>
+</nav>
+<p><a href="../index.html">전체 목차</a> · <a
+href="../index.html#노트">노트 목록</a></p>
+<span id="비모수통계-경험분포순위재표집평활의-실제-분석-부록"></span>
+<p><a href="../index.html">본편 목차</a>. 124A장과 128A장에서 이어진다.
+저장소 루트에서 <code>python examples/nonparametric.py</code>를 실행하면
+아래 수치가 절 번호와 함께 출력되고, 본문에 적은 값은
+<code>assert</code>로 맞춘다. 자료는 Rdatasets에서 처음 한 번 내려받아
+<code>examples/external_data/rdatasets/</code>에 저장한다. 재표집의 난수
+시드는 <code>20261202</code>이고, 시드를 바꾸면 부트스트랩·순열 수치의
+셋째 자리가 조금 움직인다. <span>Python 풀이</span>
+<input type="checkbox" id="sn-notes-nonparametric-ref-1" class="margin-toggle"><label for="sn-notes-nonparametric-ref-1" class="sidenote-number" aria-label="출처 1 열기">1</label><span
+class="sidenote"><sup>1</sup> <a
+href="https://github.com/vincentarelbundock/Rdatasets">Rdatasets</a></span></p>
+<h2 id="검토-이-책에-비모수통계가-어디에-있었고-무엇이-비어-있었나">0.
+검토 — 이 책에 비모수통계가 어디에 있었고 무엇이 비어 있었나</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>이미 있던 곳</th>
+<th>내용</th>
+<th>빠져 있던 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>126C.3절</td>
+<td>브라운 다리와 콜모고로프–스미르노프 통계량의 극한</td>
+<td>경험분포함수 자체, 글리벤코–칸텔리, 유한 표본의 DKW 띠</td>
+</tr>
+<tr>
+<td>132.5·132.8절</td>
+<td>카플란–마이어, 아알렌–요한센</td>
+<td>검열이 없는 경우의 경험분포와 분위수 추론</td>
+</tr>
+<tr>
+<td>129D.15절</td>
+<td>합성통제의 위약 순열검정</td>
+<td>순열검정의 일반 논리(설계에서 나온 기준분포), 순위 검정</td>
+</tr>
+<tr>
+<td>129E장</td>
+<td>부트스트랩 내부 검증, 교차검증</td>
+<td>부트스트랩의 원리·구간·실패 조건, 잭나이프</td>
+</tr>
+<tr>
+<td>128장</td>
+<td>사영으로서의 회귀</td>
+<td>커널·국소선형·스플라인 평활, 평활 행렬의 대각합과 고유값, 단조 회귀,
+분위수 회귀</td>
+</tr>
+<tr>
+<td>122.5절 등</td>
+<td>모수적 밀도</td>
+<td>커널 밀도 추정과 대역폭 선택</td>
+</tr>
+</tbody>
+</table>
+<p>그래서 두 장으로 나누었다. 124A장은 <strong>분포 전체를 자료로
+대신하는 추론</strong>(경험분포, 분위수, 순열, 순위, 부트스트랩)이고,
+128A장은 <strong>함수의 모양을 정하지 않는 추정</strong>(밀도와
+회귀함수의 평활, 단조 회귀, 분위수 회귀)이다. 두 장 모두 실제 자료를
+쓴다.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>자료</th>
+<th>출처(Rdatasets)</th>
+<th>쓰는 곳</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>출생 체중 189명</td>
+<td><code>MASS::birthwt</code> (Hosmer–Lemeshow)</td>
+<td>124A.1–124A.5</td>
+</tr>
+<tr>
+<td>베트남 가구 의료비 5,006가구</td>
+<td><code>camerondata::vietnamlss</code> (세계은행 1997–98 생활수준조사,
+Cameron–Trivedi 2005)</td>
+<td>124A.2, 128A.7</td>
+</tr>
+<tr>
+<td>다윈의 옥수수 15쌍</td>
+<td><code>HistData::ZeaMays</code></td>
+<td>124A.3–124A.4</td>
+</tr>
+<tr>
+<td>HIV 환자 CD4 20명</td>
+<td><code>boot::cd4</code> (Davison–Hinkley 1997)</td>
+<td>124A.6</td>
+</tr>
+<tr>
+<td>에어컨 고장 간격 12개</td>
+<td><code>boot::aircondit</code> (Proschan 1963, Davison–Hinkley
+1997)</td>
+<td>124A.6</td>
+</tr>
+<tr>
+<td>은하 후퇴 속도 82개</td>
+<td><code>MASS::galaxies</code> (Roeder 1990)</td>
+<td>128A.2</td>
+</tr>
+<tr>
+<td>올드페이스풀 272회</td>
+<td><code>datasets::faithful</code></td>
+<td>128A.1, 128A.6</td>
+</tr>
+<tr>
+<td>오토바이 충돌 133개</td>
+<td><code>MASS::mcycle</code> (Silverman 1985)</td>
+<td>128A.3–128A.4</td>
+</tr>
+</tbody>
+</table>
+<h2 id="a장-첫머리-왜-비모수통계가-필요한가-계산-설정">1. 124A장 첫머리
+— 왜 비모수통계가 필요한가: 계산 설정</h2>
+<p>본문의 여섯 근거 가운데 수치가 있는 것의 설정이다. 함수는
+<code>why_needed()</code>.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>근거</th>
+<th>설정</th>
+<th>결과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>꼬리</td>
+<td>베트남 의료비 5,006가구에
+정규(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>x</mi><mo accent="true">‾</mo></mover><annotation encoding="application/x-tex">\bar x</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>)와
+로그정규(로그값의 평균·표준편차)를 맞춤</td>
+<td>90%/99% 분위수: 경험 3,938/18,283, 정규 8,970/14,797, 로그정규
+4,240/22,396; 정규 모형의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mtext mathvariant="normal">의료비</mtext><mo>&lt;</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0.372</mn></mrow><annotation encoding="application/x-tex">P(\text{의료비}&lt;0)=0.372</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>모양</td>
+<td>올드페이스풀 분출 시간에 정규를 맞춤</td>
+<td>2.5–3.5분의 비율: 관측 0.044, 정규 0.311</td>
+</tr>
+<tr>
+<td>평균 구간</td>
+<td>로그정규
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mn>1.5</mn><mi>Z</mi></mrow></msup><annotation encoding="application/x-tex">e^{1.5Z}</annotation></semantics></math>,
+참 평균
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mn>1.125</mn></msup><annotation encoding="application/x-tex">e^{1.125}</annotation></semantics></math>,
+각 4,000번(부트스트랩 400번)</td>
+<td>본문 표</td>
+</tr>
+<tr>
+<td>중앙값 구간</td>
+<td>같은 자료, 참 중앙값 1, 124A.2절의 순서통계량 구간</td>
+<td>0.956–0.964 (명목 0.960–0.967)</td>
+</tr>
+<tr>
+<td>상관계수</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>=</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">\rho=0.5</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>30</mn></mrow><annotation encoding="application/x-tex">n=30</annotation></semantics></math>,
+2,000번, 부트스트랩 1,000번; 이변량
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mn>4</mn></msub><annotation encoding="application/x-tex">t_4</annotation></semantics></math>는
+공통 척도
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mrow><msubsup><mi>χ</mi><mn>4</mn><mn>2</mn></msubsup><mi>/</mi><mn>4</mn></mrow></msqrt><annotation encoding="application/x-tex">\sqrt{\chi^2_4/4}</annotation></semantics></math>로
+나눔</td>
+<td>피셔
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>:
+정규 0.956,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mn>4</mn></msub><annotation encoding="application/x-tex">t_4</annotation></semantics></math>
+0.821; 부트스트랩: 0.930, 0.907</td>
+</tr>
+<tr>
+<td>검정력</td>
+<td>각 20명, 분산 1로 표준화한 분포에 0.6 이동, 2,000번</td>
+<td>본문 표; 귀무가설 아래 기각률은 모두 0.038–0.050</td>
+</tr>
+</tbody>
+</table>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mn>4</mn></msub><annotation encoding="application/x-tex">t_4</annotation></semantics></math>에서
+부트스트랩 구간도 0.907로 명목 0.95에 못 미친다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>30</mn></mrow><annotation encoding="application/x-tex">n=30</annotation></semantics></math>의
+상관계수는 어느 방법으로도 정확한 95%를 보장하지 않는다는 뜻이다. 차이는
+정규 가정이 틀렸을 때 얼마나 무너지는가에 있다.</p>
+<h2 id="a.1-경험분포함수와-dkw-띠">124A.1 경험분포함수와 DKW 띠</h2>
+<p>출생 체중
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>189</mn></mrow><annotation encoding="application/x-tex">n=189</annotation></semantics></math>.
+2,500g 미만의 경험 비율
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>59</mn><mi>/</mi><mn>189</mn><mo>=</mo><mn>0.3122</mn></mrow><annotation encoding="application/x-tex">59/189=0.3122</annotation></semantics></math>.</p>
+<table>
+<thead>
+<tr>
+<th>구간</th>
+<th>대상</th>
+<th>95% 구간</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DKW</td>
+<td>모든
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>에서
+동시에</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>F</mi><mo accent="true">̂</mo></mover><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>±</mo><mn>0.0988</mn></mrow><annotation encoding="application/x-tex">\widehat F_n(x)\pm0.0988</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>클로퍼–피어슨</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>2500</mn></mrow><annotation encoding="application/x-tex">x=2500</annotation></semantics></math>
+한 점</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>0.247</mn><mo>,</mo><mspace width="0.167em"></mspace><mn>0.383</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0.247,\,0.383]</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p>DKW의 반폭
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>=</mo><msqrt><mrow><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>/</mi><mi>α</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow></msqrt></mrow><annotation encoding="application/x-tex">\varepsilon=\sqrt{\ln(2/\alpha)/(2n)}</annotation></semantics></math>은
+분포와 무관하다. 매사트(1990)가 상수 2를 최적으로 줄였다.</p>
+<h2 id="a.2-분위수-중앙값-구간과-무거운-꼬리">124A.2 분위수 — 중앙값
+구간과 무거운 꼬리</h2>
+<p><strong>출생 체중의 중앙값.</strong> 2,977g.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>∼</mo><mrow><mi mathvariant="normal">Binomial</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>189</mn><mo>,</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">B\sim\operatorname{Binomial}(189,1/2)</annotation></semantics></math>에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mn>81</mn><mo>≤</mo><mi>B</mi><mo>≤</mo><mn>108</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0.959</mn></mrow><annotation encoding="application/x-tex">P(81\le B\le108)=0.959</annotation></semantics></math>이므로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><msub><mi>X</mi><mrow><mo stretchy="false" form="prefix">(</mo><mn>81</mn><mo stretchy="false" form="postfix">)</mo></mrow></msub><mo>,</mo><msub><mi>X</mi><mrow><mo stretchy="false" form="prefix">(</mo><mn>109</mn><mo stretchy="false" form="postfix">)</mo></mrow></msub><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mo stretchy="false" form="prefix">[</mo><mn>2835</mn><mo>,</mo><mn>3090</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[X_{(81)},X_{(109)}]=[2835,3090]</annotation></semantics></math>이
+분포에 무관한 95.9% 구간이다. 이산 분포라 정확히 95%는 만들 수 없고,
+95%를 넘는 가장 짧은 대칭 구간을 골랐다.</p>
+<p><strong>베트남 가구 의료비.</strong> 의료비가 기록된 5,006가구,
+금액은 <code>exp(lhhex12m)</code>(자료 문서의 통화 단위).</p>
+<table>
+<thead>
+<tr>
+<th>평균</th>
+<th>10%</th>
+<th>50%</th>
+<th>90%</th>
+<th>99%</th>
+<th>상위 10% 가구의 몫</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1,822</td>
+<td>65</td>
+<td>585</td>
+<td>3,938</td>
+<td>18,283</td>
+<td>59.0%</td>
+</tr>
+</tbody>
+</table>
+<p>2,000번 부트스트랩의 표준오차: 평균 77(상대 4.2%), 90% 분위수
+112(상대 2.8%).</p>
+<h2 id="a.3124a.4-다윈의-옥수수">124A.3–124A.4 다윈의 옥수수</h2>
+<p>15쌍의 키 차이(타가수분 − 자가수분, 인치) 합 39.25, 평균 2.617.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>방법</th>
+<th>쓰는 정보</th>
+<th>양측
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>무작위화(부호 뒤집기
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mn>15</mn></msup><annotation encoding="application/x-tex">2^{15}</annotation></semantics></math>)</td>
+<td>차이의 크기와 부호</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1726</mn><mi>/</mi><mn>32768</mn><mo>=</mo><mn>0.0527</mn></mrow><annotation encoding="application/x-tex">1726/32768=0.0527</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>대응
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>검정</td>
+<td>크기, 정규 근사</td>
+<td>0.0497</td>
+</tr>
+<tr>
+<td>부호 검정</td>
+<td>부호만(13/15 양수)</td>
+<td>0.0074</td>
+</tr>
+<tr>
+<td>윌콕슨 부호순위</td>
+<td>절댓값의 순위와 부호</td>
+<td>0.0413</td>
+</tr>
+</tbody>
+</table>
+<p>부호 뒤집기에서 관측 이상의 합을 주는 경우는 863가지이고, 양측으로
+1,726가지다. 피셔가 『실험계획법』(1935)에서 손으로 센 수와 같다. 가장
+작은 두 차이는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>8.375</mn></mrow><annotation encoding="application/x-tex">-8.375</annotation></semantics></math>와
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>6.0</mn></mrow><annotation encoding="application/x-tex">-6.0</annotation></semantics></math>이다.</p>
+<h2 id="a.3124a.5-흡연과-출생-체중">124A.3–124A.5 흡연과 출생 체중</h2>
+<p>비흡연 115명, 흡연 74명.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>질문</th>
+<th>방법</th>
+<th>결과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>평균 차이</td>
+<td>관측값</td>
+<td>283.8g</td>
+</tr>
+<tr>
+<td></td>
+<td>순열검정(10만 번)</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>0.0087</mn></mrow><annotation encoding="application/x-tex">p=0.0087</annotation></semantics></math></td>
+</tr>
+<tr>
+<td></td>
+<td>웰치
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>0.0070</mn></mrow><annotation encoding="application/x-tex">p=0.0070</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>한쪽이 큰 경향</td>
+<td>만–휘트니
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>=</mo><mn>5249.5</mn></mrow><annotation encoding="application/x-tex">U=5249.5</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>0.0068</mn></mrow><annotation encoding="application/x-tex">p=0.0068</annotation></semantics></math></td>
+</tr>
+<tr>
+<td></td>
+<td>AUC
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mi>U</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>n</mi><mn>0</mn></msub><msub><mi>n</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">=U/(n_0n_1)</annotation></semantics></math></td>
+<td>0.617</td>
+</tr>
+<tr>
+<td>위치 이동</td>
+<td>호지스–레만</td>
+<td>307g</td>
+</tr>
+<tr>
+<td>분포 전체</td>
+<td>콜모고로프–스미르노프</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mn>0.220</mn></mrow><annotation encoding="application/x-tex">D=0.220</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>0.021</mn></mrow><annotation encoding="application/x-tex">p=0.021</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>중앙값 차이</td>
+<td>관측값과 부트스트랩 백분위(5,000번)</td>
+<td>324.5g,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>42</mn><mo>,</mo><mspace width="0.167em"></mspace><mn>663</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[42,\,663]</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p>중앙값 차이의 구간이 평균 차이의 검정보다 넓은 것은 중앙값이 가운데
+몇 개 관측에만 의존하기 때문이다.</p>
+<h2 id="a.6-부트스트랩과-잭나이프">124A.6 부트스트랩과 잭나이프</h2>
+<p><strong>CD4.</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>0.723</mn></mrow><annotation encoding="application/x-tex">r=0.723</annotation></semantics></math>,
+1만 번 재표집.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>값</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>부트스트랩 표준오차</td>
+<td>0.0899</td>
+</tr>
+<tr>
+<td>잭나이프 표준오차</td>
+<td>0.0905</td>
+</tr>
+<tr>
+<td>백분위 95%</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>0.515</mn><mo>,</mo><mspace width="0.167em"></mspace><mn>0.861</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0.515,\,0.861]</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>BCa 95%
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mn>0</mn></msub><mo>=</mo><mi>−</mi><mn>0.085</mn></mrow><annotation encoding="application/x-tex">z_0=-0.085</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>0.032</mn></mrow><annotation encoding="application/x-tex">a=0.032</annotation></semantics></math>)</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>0.509</mn><mo>,</mo><mspace width="0.167em"></mspace><mn>0.859</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0.509,\,0.859]</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>피셔
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>
+(이변량 정규 가정)</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>0.413</mn><mo>,</mo><mspace width="0.167em"></mspace><mn>0.883</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0.413,\,0.883]</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>잭나이프 영향값이 가장 큰 환자</td>
+<td>6번(1.043), 1번(0.654)</td>
+</tr>
+</tbody>
+</table>
+<p>BCa의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>z</mi><mn>0</mn></msub><annotation encoding="application/x-tex">z_0</annotation></semantics></math>는
+부트스트랩 값이 원래
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>보다
+작은 비율의 정규 분위수(편향 보정),
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>는
+잭나이프 값의 3차 적률로 잰 가속(비대칭 보정)이다.</p>
+<p><strong>에어컨 고장 간격.</strong> 12개, 평균 108.1시간.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>구간(95%)</th>
+<th>가정</th>
+<th>값</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>정규 근사</td>
+<td>중심극한정리</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>31.0</mn><mo>,</mo><mspace width="0.167em"></mspace><mn>185.2</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[31.0,\,185.2]</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>부트스트랩 백분위(2만 번)</td>
+<td>경험분포</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>47.2</mn><mo>,</mo><mspace width="0.167em"></mspace><mn>191.1</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[47.2,\,191.1]</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>지수분포 정확 구간</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>n</mi><mover><mi>X</mi><mo accent="true">‾</mo></mover><mi>/</mi><mi>μ</mi><mo>∼</mo><msubsup><mi>χ</mi><mrow><mn>2</mn><mi>n</mi></mrow><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">2n\bar X/\mu\sim\chi^2_{2n}</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>65.9</mn><mo>,</mo><mspace width="0.167em"></mspace><mn>209.2</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[65.9,\,209.2]</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<h2 id="a.7-부트스트랩의-실패-최댓값">124A.7 부트스트랩의 실패 —
+최댓값</h2>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">U(0,1)</annotation></semantics></math>에서
+50개. 부트스트랩 최댓값이 표본 최댓값과 같을 확률은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mn>1</mn><mi>/</mi><mn>50</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>50</mn></msup><mo>=</mo><mn>0.636</mn></mrow><annotation encoding="application/x-tex">1-(1-1/50)^{50}=0.636</annotation></semantics></math>(모의
+0.637, 극한
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo>=</mo><mn>0.632</mn></mrow><annotation encoding="application/x-tex">1-e^{-1}=0.632</annotation></semantics></math>).
+참 분포에서는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>X</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>→</mo><mrow><mi mathvariant="normal">Exp</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">n(1-X_{(n)})\to\operatorname{Exp}(1)</annotation></semantics></math>이라
+한 점의 확률이 0이다. 백분위 95% 구간이 참값 1을 덮은 비율은 2,000번 중
+0이다.</p>
+<h2 id="a.1128a.2-커널-밀도와-대역폭">128A.1–128A.2 커널 밀도와
+대역폭</h2>
+<p><strong>올드페이스풀 분출 시간.</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>272</mn></mrow><annotation encoding="application/x-tex">n=272</annotation></semantics></math>,
+실버먼
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mn>0.335</mn></mrow><annotation encoding="application/x-tex">h=0.335</annotation></semantics></math>분,
+봉우리 2개.</p>
+<p><strong>은하 속도.</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>82</mn></mrow><annotation encoding="application/x-tex">n=82</annotation></semantics></math>,
+표준편차 4.56, IQR 3.60(단위 1,000km/s). 실버먼
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mn>1.002</mn></mrow><annotation encoding="application/x-tex">h=1.002</annotation></semantics></math>,
+최소제곱 교차검증
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mn>0.62</mn></mrow><annotation encoding="application/x-tex">h=0.62</annotation></semantics></math>.
+가우스 커널의 LSCV는</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">L</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">C</mi><mi mathvariant="normal">V</mi></mrow><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><msup><mi>n</mi><mn>2</mn></msup><mi>h</mi><msqrt><mi>π</mi></msqrt></mrow></mfrac><munder><mo>∑</mo><mrow><mi>i</mi><mo>,</mo><mi>j</mi></mrow></munder><msup><mi>e</mi><mrow><mi>−</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><msub><mi>x</mi><mi>j</mi></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mi>/</mi><mn>4</mn><msup><mi>h</mi><mn>2</mn></msup></mrow></msup><mo>−</mo><mfrac><mn>2</mn><mrow><mi>n</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><munder><mo>∑</mo><mrow><mi>i</mi><mo>≠</mo><mi>j</mi></mrow></munder><msub><mi>K</mi><mi>h</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><msub><mi>x</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathrm{LSCV}(h)=\frac{1}{2n^2h\sqrt\pi}\sum_{i,j}e^{-(x_i-x_j)^2/4h^2}-\frac{2}{n(n-1)}\sum_{i\ne j}K_h(x_i-x_j)</annotation></semantics></math></p>
+<p>로 닫힌 꼴이다. 봉우리 수는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">h=0.5</annotation></semantics></math>에서
+7, 0.62에서 7, 1.0에서 3, 3.0에서 2, 4.0에서 1이고, 봉우리가 하나가 되는
+가장 작은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>는
+3.05다.</p>
+<h2 id="a.3128a.5-오토바이-충돌-세-평활기">128A.3–128A.5 오토바이 충돌 —
+세 평활기</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>평활기</th>
+<th>조율 모수(LOOCV/GCV)</th>
+<th>유효 자유도
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">tr</mi><mo>&#8289;</mo></mrow><mi>S</mi></mrow><annotation encoding="application/x-tex">\operatorname{tr}S</annotation></semantics></math></th>
+<th>LOOCV MSE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>나다라야–왓슨</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mn>0.90</mn></mrow><annotation encoding="application/x-tex">h=0.90</annotation></semantics></math>ms</td>
+<td>23.74</td>
+<td>596</td>
+</tr>
+<tr>
+<td>국소 선형</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mn>1.50</mn></mrow><annotation encoding="application/x-tex">h=1.50</annotation></semantics></math>ms</td>
+<td>16.36</td>
+<td>561</td>
+</tr>
+<tr>
+<td>평활 스플라인</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>20</mn></mrow><annotation encoding="application/x-tex">\lambda=20</annotation></semantics></math>
+(GCV)</td>
+<td>12.06</td>
+<td>—</td>
+</tr>
+<tr>
+<td>3차 다항식</td>
+<td>—</td>
+<td>4</td>
+<td>1,633</td>
+</tr>
+<tr>
+<td>6차 다항식</td>
+<td>—</td>
+<td>7</td>
+<td>1,162</td>
+</tr>
+</tbody>
+</table>
+<p>평활 행렬의 행의 합은 모두 1(오차
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>15</mn></mrow></msup><annotation encoding="application/x-tex">10^{-15}</annotation></semantics></math>)이다.
+국소 선형은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi mathvariant="bold-italic">𝒙</mi><mo>=</mo><mi mathvariant="bold-italic">𝒙</mi></mrow><annotation encoding="application/x-tex">S\mathbf x=\mathbf x</annotation></semantics></math>를
+기계 정밀도로 만족하고 나다라야–왓슨은 최대 0.769ms 어긋난다. 첫 시각
+2.4ms에서 나다라야–왓슨 적합
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1.12</mn></mrow><annotation encoding="application/x-tex">-1.12</annotation></semantics></math>,
+국소 선형
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>0.78</mn></mrow><annotation encoding="application/x-tex">-0.78</annotation></semantics></math>,
+처음 5개 관측의 평균
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1.34</mn></mrow><annotation encoding="application/x-tex">-1.34</annotation></semantics></math>다.</p>
+<p>평활 스플라인은 같은 시각의 관측을 가중 평균으로 묶어
+<code>scipy.interpolate.make_smoothing_spline</code>으로 맞추고, 133개
+단위벡터를 넣어 원래 자료에 대한
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>를
+열마다 구했다. 고유값 상위 6개는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.000</mn><mo>,</mo><mn>1.000</mn><mo>,</mo><mn>0.999</mn><mo>,</mo><mn>0.996</mn><mo>,</mo><mn>0.987</mn><mo>,</mo><mn>0.960</mn></mrow><annotation encoding="application/x-tex">1.000,1.000,0.999,0.996,0.987,0.960</annotation></semantics></math>,
+0.5를 넘는 것은 11개, 합은 12.06이다. 스플라인 잔차의 표준편차는 15ms
+이전 6.7, 이후 24.1이다.</p>
+<h2 id="a.6-올드페이스풀의-단조-회귀">128A.6 올드페이스풀의 단조
+회귀</h2>
+<p>PAVA로 대기 시간을 분출 시간에 단조 증가하도록 맞춘다. 같은 분출
+시간은 한 묶음으로 시작한다.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>블록 수</th>
+<th>잔차 제곱합</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>단조 회귀</td>
+<td>17</td>
+<td>7,660</td>
+</tr>
+<tr>
+<td>직선(기울기 10.73)</td>
+<td>2 모수</td>
+<td>9,443</td>
+</tr>
+</tbody>
+</table>
+<p>맞춘 값은 52.0분에서 96.0분 사이. 가장 큰 계단 11.9분은 분출 시간
+5.07분과 5.10분 사이다. KKT 점검: 블록마다 잔차 합이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>8</mn></mrow></msup><annotation encoding="application/x-tex">10^{-8}</annotation></semantics></math>
+안에서 0이고, 맞춘 값이 감소하는 곳이 없다.</p>
+<h2 id="a.7-분위수-회귀-베트남-의료비">128A.7 분위수 회귀 — 베트남
+의료비</h2>
+<p>로그 의료비를 로그 총지출에 회귀한다.
+<code>scipy.optimize.linprog</code>(HiGHS)로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mi>τ</mi><msup><mn mathvariant="bold">𝟏</mn><mi mathvariant="sans-serif">𝖳</mi></msup><mi mathvariant="bold-italic">𝒖</mi><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>τ</mi><mo stretchy="false" form="postfix">)</mo><msup><mn mathvariant="bold">𝟏</mn><mi mathvariant="sans-serif">𝖳</mi></msup><mi mathvariant="bold-italic">𝒗</mi></mrow><annotation encoding="application/x-tex">\min\tau\mathbf 1^{\mathsf T}\mathbf u+(1-\tau)\mathbf 1^{\mathsf T}\mathbf v</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mi mathvariant="bold-italic">𝜷</mi><mo>+</mo><mi mathvariant="bold-italic">𝒖</mi><mo>−</mo><mi mathvariant="bold-italic">𝒗</mi><mo>=</mo><mi mathvariant="bold-italic">𝒚</mi></mrow><annotation encoding="application/x-tex">X\boldsymbol\beta+\mathbf u-\mathbf v=\mathbf y</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold-italic">𝒖</mi><mo>,</mo><mi mathvariant="bold-italic">𝒗</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\mathbf u,\mathbf v\ge0</annotation></semantics></math>을
+푼다.</p>
+<table>
+<thead>
+<tr>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>τ</mi><annotation encoding="application/x-tex">\tau</annotation></semantics></math></th>
+<th>절편</th>
+<th>기울기</th>
+<th>정확히 지나는 관측</th>
+<th>적합선 아래 비율</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.1</td>
+<td>2.825</td>
+<td>0.151</td>
+<td>2</td>
+<td>0.100</td>
+</tr>
+<tr>
+<td>0.5</td>
+<td>0.592</td>
+<td>0.621</td>
+<td>2</td>
+<td>0.500</td>
+</tr>
+<tr>
+<td>0.9</td>
+<td>0.675</td>
+<td>0.800</td>
+<td>2</td>
+<td>0.900</td>
+</tr>
+<tr>
+<td>최소제곱</td>
+<td>—</td>
+<td>0.574</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h2 id="더-읽을-책">2. 더 읽을 책</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>책</th>
+<th>쓰는 곳</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wasserman, 『All of Nonparametric Statistics』(2006, Springer)</td>
+<td>두 장 전체의 수학적 개관</td>
+</tr>
+<tr>
+<td>Hollander·Wolfe·Chicken, 『Nonparametric Statistical Methods』
+3판(2014, Wiley)</td>
+<td>순위·부호 검정의 표준 교재</td>
+</tr>
+<tr>
+<td>Efron·Tibshirani, 『An Introduction to the Bootstrap』(1993, Chapman
+&amp; Hall)</td>
+<td>부트스트랩, BCa</td>
+</tr>
+<tr>
+<td>Davison·Hinkley, 『Bootstrap Methods and their Application』(1997,
+Cambridge)</td>
+<td><code>cd4</code>, <code>aircondit</code>의 출처, 실패 조건</td>
+</tr>
+<tr>
+<td>Silverman, 『Density Estimation for Statistics and Data
+Analysis』(1986, Chapman &amp; Hall)</td>
+<td>커널 밀도, 대역폭</td>
+</tr>
+<tr>
+<td>Green·Silverman, 『Nonparametric Regression and Generalized Linear
+Models』(1994)</td>
+<td>평활 스플라인, 평활 행렬의 고유값</td>
+</tr>
+<tr>
+<td>Koenker, 『Quantile Regression』(2005, Cambridge)</td>
+<td>분위수 회귀와 선형계획</td>
+</tr>
+<tr>
+<td>Cameron·Trivedi, 『Microeconometrics』(2005, Cambridge) 4.6절</td>
+<td>베트남 의료비의 분위수 회귀</td>
+</tr>
+</tbody>
+</table>
+<div id="feedback-note" class="volume-feedback">
+<p><a
+href="mailto:addition.and.multiplication@gmail.com?subject=%E3%80%8A%EB%8D%94%ED%95%98%EA%B8%B0%EC%99%80%20%EA%B3%B1%ED%95%98%EA%B8%B0%E3%80%8B%20%EB%B9%84%EB%AA%A8%EC%88%98%ED%86%B5%EA%B3%84%20%E2%80%94%20%EA%B2%BD%ED%97%98%EB%B6%84%ED%8F%AC%C2%B7%EC%88%9C%EC%9C%84%C2%B7%EC%9E%AC%ED%91%9C%EC%A7%91%C2%B7%ED%8F%89%ED%99%9C%EC%9D%98%20%EC%8B%A4%EC%A0%9C%20%EB%B6%84%EC%84%9D%20%E2%80%94%20%EB%B6%80%EB%A1%9D%EC%97%90%20%EB%8C%80%ED%95%9C%20%EC%9D%98%EA%B2%AC">이
+부록에 의견 보내기</a></p>
+</div>
+</body>
+</html>

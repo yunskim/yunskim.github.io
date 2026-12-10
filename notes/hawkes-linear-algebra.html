@@ -1,0 +1,1543 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ko" xml:lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>호크스 과정의 선형대수: 사건이 사건을 낳는 구조를 행렬로 읽기 — 부록</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" data-external="1" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400..700&amp;family=Noto+Serif+KR:wght@400..700&amp;display=swap">
+  <style>
+    /* Adapt the Tufte CSS layout to Pandoc's flat book markup. */
+    html {
+      --book-serif: "Noto Serif KR", "Noto Serif CJK KR", serif;
+      --book-sans: "Noto Sans KR", "Noto Sans CJK KR", sans-serif;
+      --book-mono: Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      --reading-width: 42rem;
+      color: #111;
+      background: #fffff8;
+      color-scheme: light;
+      font-family: var(--book-serif);
+    }
+
+    body {
+      box-sizing: border-box;
+      max-width: 88rem;
+      padding: 3rem clamp(1.25rem, 10vw, 9rem) 5rem;
+      font-size: 1.0625rem;
+      line-height: 1.75;
+      word-break: keep-all;
+    }
+
+    body > :is(header, nav, p, ul, ol, dl, blockquote, pre, div.sourceCode, hr, h1, h2, h3, h4, h5, h6) {
+      max-width: var(--reading-width);
+    }
+
+    body > :is(ul, ol) {
+      box-sizing: border-box;
+    }
+
+    .math-statement,
+    .math-proof {
+      box-sizing: border-box;
+      max-width: var(--reading-width);
+      margin-block: 1.25rem;
+      padding: 0.65rem clamp(0.75rem, 2.5vw, 1.25rem);
+    }
+
+    .math-statement {
+      border-inline-start: 0.25rem solid #416858;
+      background: #edf3ed;
+    }
+
+    .math-proof {
+      border-inline-start: 0.125rem solid #a8b7af;
+    }
+
+    :is(.math-statement, .math-proof) > :first-child {
+      margin-top: 0;
+    }
+
+    :is(.math-statement, .math-proof) > :last-child {
+      margin-bottom: 0;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--book-serif);
+    }
+
+    table, figcaption {
+      font-family: var(--book-sans);
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      line-height: 1.35;
+    }
+
+    h1 {
+      font-weight: 400;
+      margin-top: 4rem;
+      margin-bottom: 1.5rem;
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      font-style: italic;
+      font-weight: 400;
+      margin-top: 2.1rem;
+      margin-bottom: 1.4rem;
+    }
+
+    h3 {
+      font-size: 1.7rem;
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1;
+      margin-top: 2rem;
+      margin-bottom: 1.4rem;
+    }
+
+    h1[id="노트"] {
+      font-size: 1.9rem;
+    }
+
+    h2.note-group-heading {
+      font-size: 1.25rem;
+      font-style: normal;
+      font-weight: 600;
+      margin-top: 1.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    #title-block-header {
+      margin-bottom: 3.5rem;
+      text-align: left;
+    }
+
+    #title-block-header h1 {
+      margin: 0;
+      font-size: clamp(2.3rem, 5vw, 3.7rem);
+      font-weight: 400;
+      letter-spacing: -0.035em;
+    }
+
+    a:any-link {
+      color: inherit;
+      font-style: italic;
+      text-decoration-line: underline;
+      text-decoration-skip-ink: auto;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.18em;
+    }
+
+    a:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 0.15em;
+    }
+
+    body > hr {
+      width: min(100%, var(--reading-width));
+      margin: 1em 0;
+      border: 0;
+      border-top: 1px solid #ccc;
+    }
+
+    body > table {
+      max-width: 100%;
+      font-size: 0.9em;
+      line-height: 1.5;
+    }
+
+    body > figure {
+      max-width: var(--reading-width);
+      margin: 1.6rem 0;
+    }
+
+    figcaption {
+      margin-top: 0.6rem;
+      color: #555;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+
+    pre,
+    pre > code {
+      font-family: var(--book-mono);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      font-variant-ligatures: none;
+      tab-size: 4;
+    }
+
+    pre > code.sourceCode > span {
+      line-height: inherit;
+    }
+
+    @media screen {
+      div.sourceCode {
+        overflow: visible;
+      }
+
+      pre {
+        box-sizing: border-box;
+        max-width: 100%;
+        padding-inline: 0.75rem;
+        overflow-x: auto;
+        white-space: pre;
+        word-break: normal;
+        overflow-wrap: normal;
+      }
+
+      pre > code,
+      pre > code.sourceCode {
+        white-space: pre;
+        word-break: normal;
+        overflow-wrap: normal;
+      }
+    }
+
+    .fullwidth > figure {
+      max-width: 62rem;
+      margin: 1.6rem 0;
+    }
+
+    .fullwidth img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .margin-toggle {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+    }
+
+    .margin-toggle + label {
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 0.15em;
+    }
+
+    .margin-toggle:focus-visible + label {
+      outline: 2px solid currentColor;
+      outline-offset: 0.15em;
+    }
+
+    .sidenote-number,
+    .sidenote > sup {
+      font-size: 0.75em;
+      vertical-align: super;
+      line-height: 0;
+    }
+
+    .sidenote,
+    .marginnote {
+      display: none;
+      color: #555;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+
+    .heading-with-sidenote > .sidenote {
+      font-weight: normal;
+      font-style: normal;
+    }
+
+    .margin-toggle:checked + label + :is(.sidenote, .marginnote) {
+      display: block;
+      margin: 0.5rem 0;
+    }
+
+    /* Leave room for the reading column, note gap, and outer gutter. */
+    @media screen and (min-width: 60rem) {
+      :is(p, li, .heading-with-sidenote) > :is(.sidenote, .marginnote),
+      :is(p, li, .heading-with-sidenote) > .margin-toggle:checked + label + :is(.sidenote, .marginnote) {
+        --note-width: min(14rem, calc(90vw - var(--reading-width) - 3rem));
+        display: block;
+        float: right;
+        clear: right;
+        width: var(--note-width);
+        margin: 0 calc(-1.75rem - var(--note-width)) 0.5rem 0;
+        overflow-wrap: anywhere;
+      }
+
+      .margin-toggle,
+      .margin-toggle + label:not(.sidenote-number) {
+        display: none;
+      }
+
+      .margin-toggle + .sidenote-number {
+        cursor: auto;
+        text-decoration: none;
+      }
+    }
+
+    math[display="block"] {
+      margin-block: 0.55rem;
+    }
+
+    p:has(> math[display="block"]) {
+      overflow-x: auto;
+    }
+
+    @media screen and (min-width: 68rem) {
+      body > figure:has(> figcaption) {
+        display: grid;
+        grid-template-columns: minmax(0, var(--reading-width)) minmax(8rem, 14rem);
+        gap: 1.75rem;
+        max-width: 57.75rem;
+        align-items: start;
+      }
+
+      body > figure > figcaption {
+        margin-top: 0.2rem;
+      }
+    }
+
+    @media screen and (max-width: 48rem) {
+      body {
+        padding: 1.6rem 1.25rem 3rem;
+        font-size: 1rem;
+      }
+    }
+
+    .page-jump {
+      position: fixed;
+      right: max(0.75rem, env(safe-area-inset-right));
+      bottom: max(0.75rem, env(safe-area-inset-bottom));
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid #a8b7af;
+      border-radius: 0.65rem;
+      background: #fffff8;
+      box-shadow: 0 2px 8px #20393022;
+    }
+
+    .page-jump button {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 34px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: #294c3e;
+      cursor: pointer;
+    }
+
+    .page-jump-icon {
+      display: grid;
+      grid-auto-rows: 5px;
+      align-items: center;
+    }
+
+    .page-jump-icon span {
+      box-sizing: border-box;
+      width: 8px;
+      height: 8px;
+      border-top: 2px solid currentColor;
+      border-left: 2px solid currentColor;
+      transform: translateY(2px) rotate(45deg);
+    }
+
+    .page-jump-icon.is-down {
+      transform: rotate(180deg);
+    }
+
+    .page-jump button + button {
+      border-block-start: 1px solid #d8e0d8;
+    }
+
+    .page-jump button:disabled {
+      color: #687870;
+      opacity: 0.55;
+      cursor: default;
+    }
+
+    .page-jump button:enabled:hover {
+      background: #edf3ed;
+    }
+
+    .page-jump button:focus-visible {
+      outline: 2px solid #416858;
+      outline-offset: -3px;
+    }
+
+    @media print {
+      .page-jump {
+        display: none;
+      }
+
+      html {
+        background: #fff;
+      }
+
+      body {
+        max-width: none;
+        padding: 0;
+      }
+
+      body > :is(header, nav, p, ul, ol, dl, blockquote, pre, hr, figure, h1, h2, h3, h4, h5, h6) {
+        max-width: none;
+      }
+
+      .math-statement,
+      .math-proof {
+        max-width: none;
+      }
+
+      .margin-toggle,
+      .margin-toggle + label {
+        display: none;
+      }
+
+      .sidenote,
+      .marginnote {
+        display: block;
+      }
+
+      body > figure,
+      .fullwidth > figure {
+        break-inside: avoid;
+      }
+    }
+  </style>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const controls = document.createElement("nav");
+      controls.className = "page-jump";
+      controls.setAttribute("aria-label", "페이지 이동");
+
+      const page = document.scrollingElement;
+      const chapters = [...document.querySelectorAll('a[id^="xref-"]')]
+        .filter(anchor => /^xref-[0-9]+[a-z]*$/.test(anchor.id))
+        .map(anchor => {
+          const parent = anchor.closest("p") ?? anchor;
+          const heading = parent.previousElementSibling;
+          return { anchor, start: heading?.matches("h3") ? heading : anchor };
+        });
+      const neighbors = document.getElementById("page-chapter-neighbors")?.dataset;
+      const buttons = new Map();
+
+      function chapterTarget(direction) {
+        if (!chapters.length) return null;
+        let first = 0;
+        let last = chapters.length;
+        while (first < last) {
+          const middle = Math.floor((first + last) / 2);
+          if (chapters[middle].start.getBoundingClientRect().top <= 8) first = middle + 1;
+          else last = middle;
+        }
+        const current = first - 1;
+        const index = direction === "previous" ? current - 1 : current + 1;
+        const chapter = chapters[index];
+        return chapter ? "#" + chapter.anchor.id : neighbors?.[direction] ?? null;
+      }
+
+      for (const [action, label, down, count] of [
+        ["top", "맨 위로", false, 2],
+        ["previous", "이전 장", false, 1],
+        ["next", "다음 장", true, 1],
+        ["bottom", "맨 아래로", true, 2],
+      ]) {
+        const button = document.createElement("button");
+        button.type = "button";
+        const icon = document.createElement("span");
+        icon.className = down ? "page-jump-icon is-down" : "page-jump-icon";
+        icon.setAttribute("aria-hidden", "true");
+        for (let i = 0; i < count; i++) icon.append(document.createElement("span"));
+        button.append(icon);
+        button.title = label;
+        button.setAttribute("aria-label", label);
+        button.addEventListener("click", () => {
+          if (action === "previous" || action === "next") {
+            const target = chapterTarget(action);
+            if (target) window.location.assign(target);
+          } else {
+            window.scrollTo({ top: action === "bottom" ? page.scrollHeight : 0, behavior: "instant" });
+          }
+        });
+        buttons.set(action, button);
+        controls.append(button);
+      }
+
+      function updateChapterButtons() {
+        for (const direction of ["previous", "next"]) {
+          buttons.get(direction).disabled = !chapterTarget(direction);
+        }
+      }
+
+      document.body.append(controls);
+      updateChapterButtons();
+      window.addEventListener("scroll", updateChapterButtons, { passive: true });
+      window.addEventListener("resize", updateChapterButtons);
+    });
+  </script>
+<meta name="description" content="《더하기와 곱하기》 — 호크스 과정의 선형대수: 사건이 사건을 낳는 구조를 행렬로 읽기 — 부록. 주요 내용: H0. 가정은 하나다 — 강도가 과거 사건의 선형 함수, H1. 평균 — 재생방정식과, H2. 세대 — 노이만 급수의 각 항이 실재한다.">
+<link rel="canonical" href="https://yunskim.github.io/notes/hawkes-linear-algebra.html">
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">호크스 과정의 선형대수: 사건이 사건을 낳는 구조를
+행렬로 읽기 — 부록</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#h0.-가정은-하나다-강도가-과거-사건의-선형-함수"
+id="toc-h0.-가정은-하나다-강도가-과거-사건의-선형-함수">1. H0. 가정은
+하나다 — 강도가 과거 사건의 선형 함수</a></li>
+<li><a href="#h1.-평균-재생방정식과-i-g-1"
+id="toc-h1.-평균-재생방정식과-i-g-1">2. H1. 평균 — 재생방정식과
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo>−</mo><mi>G</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">(I-G)^{-1}</annotation></semantics></math></a></li>
+<li><a href="#h2.-세대-노이만-급수의-각-항이-실재한다"
+id="toc-h2.-세대-노이만-급수의-각-항이-실재한다">3. H2. 세대 — 노이만
+급수의 각 항이 실재한다</a></li>
+<li><a href="#h3.-페론프로베니우스-긴-연쇄는-출발점을-잊는다"
+id="toc-h3.-페론프로베니우스-긴-연쇄는-출발점을-잊는다">4. H3.
+페론–프로베니우스 — 긴 연쇄는 출발점을 잊는다</a></li>
+<li><a href="#h4.-상태공간-지수-커널이면-기억이-벡터-하나에-담긴다"
+id="toc-h4.-상태공간-지수-커널이면-기억이-벡터-하나에-담긴다">5. H4.
+상태공간 — 지수 커널이면 기억이 벡터 하나에 담긴다</a></li>
+<li><a href="#h5.-추정-β를-고정하면-오목하다"
+id="toc-h5.-추정-β를-고정하면-오목하다">6. H5. 추정 — β를 고정하면
+오목하다</a></li>
+<li><a href="#h6.-분산-같은-r이-두-번-곱해진다"
+id="toc-h6.-분산-같은-r이-두-번-곱해진다">7. H6. 분산 — 같은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>이
+두 번 곱해진다</a></li>
+<li><a href="#h7.-식별-적분-공분산만으로는-방향을-정할-수-없다"
+id="toc-h7.-식별-적분-공분산만으로는-방향을-정할-수-없다">8. H7. 식별 —
+적분 공분산만으로는 방향을 정할 수 없다</a></li>
+<li><a href="#h8.-이산시간-호크스는-음이-아닌-벡터-자기회귀의-극한이다"
+id="toc-h8.-이산시간-호크스는-음이-아닌-벡터-자기회귀의-극한이다">9. H8.
+이산시간 — 호크스는 음이 아닌 벡터 자기회귀의 극한이다</a></li>
+<li><a href="#정리-가정-하나-행렬-하나"
+id="toc-정리-가정-하나-행렬-하나">10. 정리 — 가정 하나, 행렬
+하나</a></li>
+<li><a href="#참고-문헌" id="toc-참고-문헌">11. 참고 문헌</a></li>
+</ul>
+</nav>
+<p><a href="../index.html">전체 목차</a> · <a
+href="../index.html#노트">노트 목록</a></p>
+<span id="호크스-과정의-선형대수-사건이-사건을-낳는-구조를-행렬로-읽기-부록"></span>
+<p><a
+href="../volumes/06.html#132a%EC%9E%A5-%ED%98%B8%ED%81%AC%EC%8A%A4-%EA%B3%BC%EC%A0%95--%EC%A7%80%EC%A7%84-%EC%9D%B4%ED%9B%84-%EB%8B%A4%EC%9D%8C-%EC%82%AC%EA%B1%B4%EA%B9%8C%EC%A7%80">본편
+132A장 호크스 과정</a>에서 이어진다. 132A.4절은 분기행렬
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>와
+노이만 급수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo>−</mo><mi>G</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi>μ</mi></mrow><annotation encoding="application/x-tex">(I-G)^{-1}\mu</annotation></semantics></math>를
+한 문단으로 소개했다. 이 부록은 그 식이 왜 성립하는지, 같은 행렬이
+평균·연쇄의 구성·계산·추정·분산·식별에서 어떻게 다시 나오는지를 차례로
+정당화한다. 저장소 루트에서
+<code>python examples/hawkes-linear-algebra.py</code>를 실행하면 아래
+수치가 나온다(NumPy, SciPy, pandas, pyreadr 필요). 실제 자료는 <a
+href="point-process-research.html">점과정 연구 노트</a>와 같은 일본
+기상청 목록(규모 5.5 이상 1,992개, 1926–2007년)이다. <span>Python
+풀이</span></p>
+<p>모의실험의 기본 예는 132A.4절과 같다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0.2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0.1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>G</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0.5</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0.3</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0.2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0.4</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>β</mi><mo>=</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\mu=\begin{pmatrix}0.2\\0.1\end{pmatrix},\qquad G=\begin{pmatrix}0.5&amp;0.3\\0.2&amp;0.4\end{pmatrix},\qquad \beta=1.</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">G_{ij}</annotation></semantics></math>는
+유형
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>의
+사건 하나가 유형
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>에
+직접 낳는 평균 후속 사건 수다. 열
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>는
+‘유형
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>
+사건 하나의 자식 구성’, 행
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>는
+’유형
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+강도에 들어오는 입력’이다.</p>
+<h2 id="h0.-가정은-하나다-강도가-과거-사건의-선형-함수">1. H0. 가정은
+하나다 — 강도가 과거 사건의 선형 함수</h2>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>개
+유형의 계수과정
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">N_j(t)</annotation></semantics></math>에서
+호크스 과정은</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>μ</mi><mi>i</mi></msub><mo>+</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>d</mi></munderover><msubsup><mo>∫</mo><mrow><mi>−</mi><mi>∞</mi></mrow><mi>t</mi></msubsup><msub><mi>φ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>−</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><msub><mi>N</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>φ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>≥</mo><mn>0</mn><mo>,</mo><mspace width="1.0em"></mspace><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><msub><mi>φ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><msub><mi>G</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\lambda_i(t)=\mu_i+\sum_{j=1}^d\int_{-\infty}^{t}\varphi_{ij}(t-s)\,dN_j(s),\qquad \varphi_{ij}\ge0,\quad \int_0^\infty\varphi_{ij}=G_{ij}</annotation></semantics></math></p>
+<p>이다. 강도는 과거 사건의 <strong>선형</strong> 함수이고, 과거
+사건열에 대한 105장의 합성곱이다. 조건부 강도의 정의는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo stretchy="false" form="prefix">[</mo><mi>d</mi><msub><mi>N</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>∣</mo><mtext mathvariant="normal">과거</mtext><mo stretchy="false" form="postfix">]</mo><mo>=</mo><msub><mi>λ</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">E[dN_i(t)\mid\text{과거}]=\lambda_i(t)\,dt</annotation></semantics></math>다.
+반복 기댓값(125장)으로 양변의 기댓값을 취하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo stretchy="false" form="prefix">[</mo><mi>d</mi><msub><mi>N</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mi>E</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>λ</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">E[dN_i(t)]=E[\lambda_i(t)]\,dt</annotation></semantics></math>가
+된다. 선형식의 기댓값은 기댓값의 선형식이므로, 평균에 대한 식이 닫힌다.
+이 부록의 모든 결과는 이 두 줄에서 나온다. 강도를 로그 연결이나 상한이
+있는 함수로 바꾸면(억제를 허용하는 비선형 호크스) 아래 식들은 근사로만
+남는다.</p>
+<h2 id="h1.-평균-재생방정식과-i-g-1">2. H1. 평균 — 재생방정식과
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo>−</mo><mi>G</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">(I-G)^{-1}</annotation></semantics></math></h2>
+<p>평균 강도
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>E</mi><mi>λ</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">m(t)=E\lambda(t)</annotation></semantics></math>에
+H0의 기댓값을 넣으면</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>μ</mi><mo>+</mo><msubsup><mo>∫</mo><mrow><mi>−</mi><mi>∞</mi></mrow><mi>t</mi></msubsup><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>−</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>m</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">m(t)=\mu+\int_{-\infty}^{t}\Phi(t-s)\,m(s)\,ds</annotation></semantics></math></p>
+<p>다(볼테라 형의 재생방정식). 정상 상태에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>이
+상수이면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><mi mathvariant="normal">Φ</mi><mo>=</mo><mi>G</mi></mrow><annotation encoding="application/x-tex">\int\Phi=G</annotation></semantics></math>이므로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mi>μ</mi><mo>+</mo><mi>G</mi><mi>m</mi></mrow><annotation encoding="application/x-tex">m=\mu+Gm</annotation></semantics></math>,
+곧
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo>−</mo><mi>G</mi><mo stretchy="false" form="postfix">)</mo><mi>m</mi><mo>=</mo><mi>μ</mi></mrow><annotation encoding="application/x-tex">(I-G)m=\mu</annotation></semantics></math>다.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th style="text-align: right;">유형 1</th>
+<th style="text-align: right;">유형 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo>−</mo><mi>G</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi>μ</mi></mrow><annotation encoding="application/x-tex">(I-G)^{-1}\mu</annotation></semantics></math></td>
+<td style="text-align: right;">0.625</td>
+<td style="text-align: right;">0.375</td>
+</tr>
+<tr>
+<td>모의실험
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mn>200</mn><mo>,</mo><mn>000</mn></mrow><annotation encoding="application/x-tex">T=200{,}000</annotation></semantics></math>
+(사건 198,471개)</td>
+<td style="text-align: right;">0.6205</td>
+<td style="text-align: right;">0.3718</td>
+</tr>
+</tbody>
+</table>
+<p><strong>음이 아닌 해가 있다는 것과
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo stretchy="false" form="prefix">(</mo><mi>G</mi><mo stretchy="false" form="postfix">)</mo><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\rho(G)&lt;1</annotation></semantics></math>은
+같은 말이다.</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\mu&gt;0</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">G\ge0</annotation></semantics></math>이고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>가
+기약(irreducible)일 때,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mi>μ</mi><mo>+</mo><mi>G</mi><mi>m</mi></mrow><annotation encoding="application/x-tex">m=\mu+Gm</annotation></semantics></math>의
+해
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">m\ge0</annotation></semantics></math>이
+존재할 필요충분조건은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo stretchy="false" form="prefix">(</mo><mi>G</mi><mo stretchy="false" form="postfix">)</mo><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\rho(G)&lt;1</annotation></semantics></math>이다(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>−</mo><mi>G</mi></mrow><annotation encoding="application/x-tex">I-G</annotation></semantics></math>가
+M-행렬).
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\rho&lt;1</annotation></semantics></math>이면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo>−</mo><mi>G</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo>=</mo><mi>I</mi><mo>+</mo><mi>G</mi><mo>+</mo><msup><mi>G</mi><mn>2</mn></msup><mo>+</mo><mi>⋯</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">(I-G)^{-1}=I+G+G^2+\cdots\ge0</annotation></semantics></math>이고,
+반대로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">m\ge0</annotation></semantics></math>이
+해이면, 페론–프로베니우스 정리(H3)의 양의 왼쪽 고유벡터
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>를
+양변에 곱해
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>ρ</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><msup><mi>w</mi><mi>⊤</mi></msup><mi>m</mi><mo>=</mo><msup><mi>w</mi><mi>⊤</mi></msup><mi>μ</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">(1-\rho)\,w^\top m=w^\top\mu&gt;0</annotation></semantics></math>을
+얻는다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>w</mi><mi>⊤</mi></msup><mi>m</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">w^\top m\ge0</annotation></semantics></math>이므로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\rho&lt;1</annotation></semantics></math>이어야
+한다. 같은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>를
+키워
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>=</mo><mn>1.2</mn></mrow><annotation encoding="application/x-tex">\rho=1.2</annotation></semantics></math>로
+만들면 선형방정식의 해는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>0.87</mn><mo>,</mo><mi>−</mi><mn>0.63</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-0.87,-0.63)</annotation></semantics></math>이다.
+수식은 답을 내지만 강도로 읽을 수 없는 답이다. 이때는 세대가 거듭될수록
+사건 수가 지수적으로 늘어 정상 평균이 없다.</p>
+<h2 id="h2.-세대-노이만-급수의-각-항이-실재한다">3. H2. 세대 — 노이만
+급수의 각 항이 실재한다</h2>
+<p>강도가 합이라는 것은 과정이 독립인 과정들의
+<strong>중첩</strong>이라는 뜻이다(호크스–오크스 1974). 배경은 강도
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math>의
+포아송 과정(0세대 이민자)이고, 시각
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mi>k</mi></msub><annotation encoding="application/x-tex">t_k</annotation></semantics></math>의
+유형
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>
+사건은 각 유형
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>에
+강도
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>φ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>−</mo><msub><mi>t</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\varphi_{ij}(t-t_k)</annotation></semantics></math>인
+비동질 포아송 과정으로 자식(다음 세대)을 낳는다. 강도를 더하는 것과
+과정을 합치는 것이 같으므로, 이 ‘이민자–자손’ 표현은 H0과 같은 분포의
+사건열을 만든다. 위 모의실험도 이 표현으로 만들었다.</p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>세대의
+평균 강도는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>G</mi><mi>k</mi></msup><mi>μ</mi></mrow><annotation encoding="application/x-tex">G^k\mu</annotation></semantics></math>다.
+자식의 기대 수가 부모 수의 선형사상이기 때문이다.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">세대
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>G</mi><mi>k</mi></msup><mi>μ</mi></mrow><annotation encoding="application/x-tex">G^k\mu</annotation></semantics></math></th>
+<th>모의실험</th>
+<th style="text-align: right;">유형 1의 몫(모의)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td>(0.200, 0.100)</td>
+<td>(0.1996, 0.0988)</td>
+<td style="text-align: right;">0.669</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td>(0.130, 0.080)</td>
+<td>(0.1290, 0.0798)</td>
+<td style="text-align: right;">0.618</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>(0.089, 0.058)</td>
+<td>(0.0887, 0.0573)</td>
+<td style="text-align: right;">0.607</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>(0.0619, 0.0410)</td>
+<td>(0.0617, 0.0403)</td>
+<td style="text-align: right;">0.605</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>(0.0433, 0.0288)</td>
+<td>(0.0426, 0.0288)</td>
+<td style="text-align: right;">0.597</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td>(0.0303, 0.0202)</td>
+<td>(0.0297, 0.0197)</td>
+<td style="text-align: right;">0.601</td>
+</tr>
+</tbody>
+</table>
+<p>세대를 다 더한 것이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo>+</mo><mi>G</mi><mo>+</mo><msup><mi>G</mi><mn>2</mn></msup><mo>+</mo><mi>⋯</mi><mo stretchy="false" form="postfix">)</mo><mi>μ</mi></mrow><annotation encoding="application/x-tex">(I+G+G^2+\cdots)\mu</annotation></semantics></math>,
+48.4절의 노이만 급수다. 132A.4절의 식은 ’후속의 후속까지 더한다’는 말을
+그대로 행렬로 적은 것이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo>−</mo><mi>G</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">R=(I-G)^{-1}</annotation></semantics></math>의
+열
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>는
+유형
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>
+이민자 하나가 만드는 가족(자신 포함)의 유형별 기대 크기다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2.5</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1.25</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0.833</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2.083</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mtext mathvariant="normal">열합</mtext><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>3.33</mn><mo>,</mo><mspace width="0.222em"></mspace><mn>3.33</mn><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">R=\begin{pmatrix}2.5&amp;1.25\\0.833&amp;2.083\end{pmatrix},\qquad \text{열합}=(3.33,\ 3.33).</annotation></semantics></math></p>
+<h2 id="h3.-페론프로베니우스-긴-연쇄는-출발점을-잊는다">4. H3.
+페론–프로베니우스 — 긴 연쇄는 출발점을 잊는다</h2>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">G\ge0</annotation></semantics></math>이고
+기약이면 페론–프로베니우스 정리에 따라 스펙트럼 반지름
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">\rho</annotation></semantics></math>는
+그 자체가 고유값이고, 양의 오른쪽 고유벡터
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>와
+왼쪽 고유벡터
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>를
+가진다. 그래서</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>G</mi><mi>k</mi></msup><mi>μ</mi><mo>≈</mo><msup><mi>ρ</mi><mi>k</mi></msup><mspace width="0.167em"></mspace><mfrac><mrow><msup><mi>w</mi><mi>⊤</mi></msup><mi>μ</mi></mrow><mrow><msup><mi>w</mi><mi>⊤</mi></msup><mi>v</mi></mrow></mfrac><mspace width="0.167em"></mspace><mi>v</mi><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo>→</mo><mi>∞</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">G^k\mu\approx\rho^k\,\frac{w^\top\mu}{w^\top v}\,v\qquad(k\to\infty)</annotation></semantics></math></p>
+<p>이고, 수렴 속도는 둘째 고유값과의 비
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><msub><mi>λ</mi><mn>2</mn></msub><mo stretchy="false" form="prefix">|</mo><mi>/</mi><mi>ρ</mi></mrow><annotation encoding="application/x-tex">|\lambda_2|/\rho</annotation></semantics></math>로
+정해진다(35장의 거듭제곱 반복).</p>
+<ul>
+<li>기본 예의 고유값은 0.7과 0.2,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>0.6</mn><mo>,</mo><mn>0.4</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">v=(0.6,0.4)</annotation></semantics></math>다.
+위 표의 유형 1 몫이 0.669에서 0.6으로 빠르게
+다가간다(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.2</mn><mi>/</mi><mn>0.7</mn><mo>≈</mo><mn>0.29</mn></mrow><annotation encoding="application/x-tex">0.2/0.7\approx0.29</annotation></semantics></math>배씩).
+0세대의 구성이 무엇이든, 몇 세대만 지나면 연쇄는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>의
+구성을 갖는다.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>의
+두 열합이 모두 0.7이므로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">w=(1,1)</annotation></semantics></math>이다.
+어느 유형의 사건이든 직접 자식이 평균 0.7개라는 뜻이다. 일반적으로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>w</mi><mi>j</mi></msub><annotation encoding="application/x-tex">w_j</annotation></semantics></math>는
+유형
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>
+사건 하나가 먼 미래 세대에 남기는 상대적 기여, 집단유전학의 ’번식
+가치’다.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">\rho</annotation></semantics></math>는
+최소 열합과 최대 열합 사이에 있다. 일본 두 지역의 분기행렬(점과정 노트
+P1.3절) 열합은 0.206과 0.332이고, 실제
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>=</mo><mn>0.330</mn></mrow><annotation encoding="application/x-tex">\rho=0.330</annotation></semantics></math>이다.
+열합만 보고도 안정성을 확인할 수 있다.</li>
+</ul>
+<p><strong>임계 근처에서는 한 방향만 남는다.</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>를
+같은 모양으로 키워
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>→</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\rho\to1</annotation></semantics></math>로
+보내면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>≈</mo><mi>v</mi><mspace width="0.167em"></mspace><msup><mi>w</mi><mi>⊤</mi></msup><mi>/</mi><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>w</mi><mi>⊤</mi></msup><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>ρ</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">R\approx v\,w^\top/\{(w^\top v)(1-\rho)\}</annotation></semantics></math>,
+곧 계수 1 행렬로 수렴한다.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">\rho</annotation></semantics></math></th>
+<th style="text-align: right;">가족 크기
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>ρ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">1/(1-\rho)</annotation></semantics></math></th>
+<th
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">cond</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo>−</mo><mi>G</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\operatorname{cond}(I-G)</annotation></semantics></math></th>
+<th style="text-align: right;">계수 1 근사의 상대오차</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0.7</td>
+<td style="text-align: right;">3.3</td>
+<td style="text-align: right;">2.7</td>
+<td style="text-align: right;">0.356</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.9</td>
+<td style="text-align: right;">10.0</td>
+<td style="text-align: right;">7.7</td>
+<td style="text-align: right;">0.134</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.99</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">74.5</td>
+<td style="text-align: right;">0.014</td>
+</tr>
+</tbody>
+</table>
+<p>임계 근처에서는 평균 강도가 거의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>
+방향 하나로 정해지고,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>의
+작은 오차가 평균을 크게 바꾼다(조건수). 배경
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math>와
+분기
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>를
+따로 추정하기 어려워지는 수치적 이유다.</p>
+<h2 id="h4.-상태공간-지수-커널이면-기억이-벡터-하나에-담긴다">5. H4.
+상태공간 — 지수 커널이면 기억이 벡터 하나에 담긴다</h2>
+<p>지수 커널
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>φ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>G</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mi>β</mi><msup><mi>e</mi><mrow><mi>−</mi><mi>β</mi><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">\varphi_{ij}(t)=G_{ij}\beta e^{-\beta t}</annotation></semantics></math>에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mo>∑</mo><mrow><msubsup><mi>t</mi><mi>k</mi><mi>j</mi></msubsup><mo>&lt;</mo><mi>t</mi></mrow></msub><msup><mi>e</mi><mrow><mi>−</mi><mi>β</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>−</mo><msubsup><mi>t</mi><mi>k</mi><mi>j</mi></msubsup><mo stretchy="false" form="postfix">)</mo></mrow></msup></mrow><annotation encoding="application/x-tex">x_j(t)=\sum_{t_k^j&lt;t}e^{-\beta(t-t_k^j)}</annotation></semantics></math>로
+두면, 사건 사이에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>x</mi><mo accent="true">̇</mo></mover><mo>=</mo><mi>−</mi><mi>β</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\dot x=-\beta x</annotation></semantics></math>,
+유형
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>
+사건에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mi>j</mi></msub><annotation encoding="application/x-tex">x_j</annotation></semantics></math>가
+1 뛴다. 강도는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>μ</mi><mo>+</mo><mi>β</mi><mi>G</mi><mi>x</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\lambda(t)=\mu+\beta Gx(t)</annotation></semantics></math>다.
+과거 전체가
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>차원
+벡터
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+하나에 요약되므로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo>,</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(\lambda,x)</annotation></semantics></math>는
+마르코프 과정이고, 132A.2절의 로그우도를 한 번 훑는 재귀로 계산할 수
+있다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>β</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mi>k</mi></msub><mo>−</mo><msub><mi>t</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow></msup><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mi>e</mi><msub><mi>j</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub></msub><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">x(t_{k})=e^{-\beta(t_k-t_{k-1})}\bigl(x(t_{k-1})+e_{j_{k-1}}\bigr).</annotation></semantics></math></p>
+<p>일본 자료 1,992개에서 재귀와
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>×</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">n\times n</annotation></semantics></math>
+직접합의 최대 차이는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.6</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>15</mn></mrow></msup></mrow><annotation encoding="application/x-tex">3.6\times10^{-15}</annotation></semantics></math>다.
+계산량은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math>
+대
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>n</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(n^2)</annotation></semantics></math>이고,
+이 크기에서도 약 0.6ms 대 62ms다.</p>
+<p>감쇠율이 여러 개면 상태는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∈</mo><msup><mi mathvariant="double-struck">ℝ</mi><mrow><mi>d</mi><mi>K</mi></mrow></msup></mrow><annotation encoding="application/x-tex">x\in\mathbb R^{dK}</annotation></semantics></math>,
+전이는 대각 행렬지수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mi>−</mi><mi>B</mi><mi mathvariant="normal">Δ</mi><mi>t</mi></mrow></msup><annotation encoding="application/x-tex">e^{-B\Delta t}</annotation></semantics></math>(81장)다.
+이 표현이 거듭제곱 커널까지 닿는 이유는 감마 적분이다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>+</mo><mi>c</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mi>p</mi></mrow></msup><mo>=</mo><mfrac><mn>1</mn><mrow><mi mathvariant="normal">Γ</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><msup><mi>b</mi><mrow><mi>p</mi><mo>−</mo><mn>1</mn></mrow></msup><msup><mi>e</mi><mrow><mi>−</mi><mi>c</mi><mi>b</mi></mrow></msup><mspace width="0.167em"></mspace><msup><mi>e</mi><mrow><mi>−</mi><mi>b</mi><mi>t</mi></mrow></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>b</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">(t+c)^{-p}=\frac{1}{\Gamma(p)}\int_0^\infty b^{p-1}e^{-cb}\,e^{-bt}\,db.</annotation></semantics></math></p>
+<p>오모리–우츠 커널은 지수 커널의 연속 혼합이다(완전 단조함수에 대한
+번스타인 정리). 감쇠율
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>b</mi><mi>K</mi></msub></mrow><annotation encoding="application/x-tex">b_1,\dots,b_K</annotation></semantics></math>를
+로그 간격으로 고정하면 가중치는 선형 문제가 되어, 음이 아닌
+최소제곱(NNLS)으로 구한다. 점과정 노트 P1.5절의 미야기 여진
+적합(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>0.058</mn></mrow><annotation encoding="application/x-tex">c=0.058</annotation></semantics></math>일,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>0.969</mn></mrow><annotation encoding="application/x-tex">p=0.969</annotation></semantics></math>)을
+0.001–18.4일에서 근사한 최대 상대오차는 다음과 같다.</p>
+<table>
+<thead>
+<tr>
+<th>지수 개수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math></th>
+<th style="text-align: right;">2</th>
+<th style="text-align: right;">4</th>
+<th style="text-align: right;">8</th>
+<th style="text-align: right;">16</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>최대 상대오차</td>
+<td style="text-align: right;">0.981</td>
+<td style="text-align: right;">0.343</td>
+<td style="text-align: right;">0.057</td>
+<td style="text-align: right;">0.012</td>
+</tr>
+</tbody>
+</table>
+<p>상태 차원 16으로 다섯 자릿수 시간 범위의 거듭제곱 감쇠를 1.2% 안에서
+따라간다. 지수 커널 호크스가 모자랄 때(H8, 점과정 노트 P2.5절) 모형을
+버리지 않고 상태를 늘리는 길이다.</p>
+<h2 id="h5.-추정-β를-고정하면-오목하다">6. H5. 추정 — β를 고정하면
+오목하다</h2>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>β</mi><annotation encoding="application/x-tex">\beta</annotation></semantics></math>를
+고정하면 사건
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>에서의
+강도는 모수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>μ</mi><mo>,</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\theta=(\mu,n)</annotation></semantics></math>의
+선형식
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mi>i</mi></msub><mo>=</mo><msubsup><mi>x</mi><mi>i</mi><mi>⊤</mi></msubsup><mi>θ</mi></mrow><annotation encoding="application/x-tex">\lambda_i=x_i^\top\theta</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>i</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>S</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">x_i=(1,\ S_i)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>i</mi></msub><mo>=</mo><msub><mo>∑</mo><mrow><msub><mi>t</mi><mi>j</mi></msub><mo>&lt;</mo><msub><mi>t</mi><mi>i</mi></msub></mrow></msub><mi>β</mi><msup><mi>e</mi><mrow><mi>−</mi><mi>β</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mi>i</mi></msub><mo>−</mo><msub><mi>t</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow></msup></mrow><annotation encoding="application/x-tex">S_i=\sum_{t_j&lt;t_i}\beta e^{-\beta(t_i-t_j)}</annotation></semantics></math>다.
+누적 강도도
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>c</mi><mi>⊤</mi></msup><mi>θ</mi></mrow><annotation encoding="application/x-tex">c^\top\theta</annotation></semantics></math>로
+선형이다. 그래서</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mi>θ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msubsup><mi>x</mi><mi>i</mi><mi>⊤</mi></msubsup><mi>θ</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msup><mi>c</mi><mi>⊤</mi></msup><mi>θ</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>∇</mi><mi>ℓ</mi><mo>=</mo><msup><mi>X</mi><mi>⊤</mi></msup><msup><mi>λ</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo>−</mo><mi>c</mi><mo>,</mo><mspace width="2.0em"></mspace><msup><mi>∇</mi><mn>2</mn></msup><mi>ℓ</mi><mo>=</mo><mi>−</mi><msup><mi>X</mi><mi>⊤</mi></msup><mrow><mi mathvariant="normal">diag</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msup><mi>λ</mi><mrow><mi>−</mi><mn>2</mn></mrow></msup><mo stretchy="false" form="postfix">)</mo><mi>X</mi><mo>≼</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\ell(\theta)=\sum_i\log(x_i^\top\theta)-c^\top\theta,\qquad
+\nabla\ell=X^\top\lambda^{-1}-c,\qquad
+\nabla^2\ell=-X^\top\operatorname{diag}(\lambda^{-2})X\preceq0.</annotation></semantics></math></p>
+<p>헤세 행렬은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><msup><mi>X</mi><mi>⊤</mi></msup><mi>W</mi><mi>X</mi></mrow><annotation encoding="application/x-tex">-X^\top WX</annotation></semantics></math>
+꼴로 음의 반정부호이고,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>의
+열이 일차독립이면 음의 정부호다(128장의 정규방정식과 같은 꼴). 볼록 집합
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\theta\ge0</annotation></semantics></math>
+위의 오목 함수이므로 국소 최댓값이 곧 전역 최댓값이다. 호크스 우도에서
+비선형인 것은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>β</mi><annotation encoding="application/x-tex">\beta</annotation></semantics></math>
+하나뿐이고,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>β</mi><annotation encoding="application/x-tex">\beta</annotation></semantics></math>는
+1차원 프로파일로 찾는다.</p>
+<table>
+<thead>
+<tr>
+<th>일본 단일 사건열</th>
+<th>값</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>프로파일
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>β</mi></mrow><annotation encoding="application/x-tex">1/\beta</annotation></semantics></math></td>
+<td>0.374일</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math></td>
+<td>한 해 17.81 (표준오차 0.48)</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math></td>
+<td>0.267 (표준오차 0.012)</td>
+</tr>
+<tr>
+<td>세 출발점의 해 차이</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>16</mn></mrow></msup></mrow><annotation encoding="application/x-tex">2\times10^{-16}</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>뉴턴 반복</td>
+<td>9회, 헤세 고유값 둘 다 음수</td>
+</tr>
+</tbody>
+</table>
+<p>점과정 노트 P1.2절에서 세 모수를 넬더–미드로 함께 찾은 값과 같다.
+표준오차는 헤세 행렬의 역행렬(관측 피셔 정보)에서 나오고, 정상 과정에서
+이 추정량의 일치성과 점근정규성은 Ogata(1978)가 보였다.</p>
+<p><strong>행마다 따로 푼다.</strong> 다변량에서는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>λ</mi><mi>i</mi></msub><annotation encoding="application/x-tex">\lambda_i</annotation></semantics></math>가
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>행과
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>μ</mi><mi>i</mi></msub><annotation encoding="application/x-tex">\mu_i</annotation></semantics></math>에만
+의존하고 누적 강도도 행별로 더해지므로, 로그우도가
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℓ</mi><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>ℓ</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>μ</mi><mi>i</mi></msub><mo>,</mo><msub><mi>G</mi><mrow><mi>i</mi><mo>⋅</mo></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\ell=\sum_i\ell_i(\mu_i,G_{i\cdot})</annotation></semantics></math>로
+분리된다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>차원
+문제가
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(d+1)</annotation></semantics></math>개
+모수의 오목 문제
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>개가
+된다. 일본 두 지역에서 공통
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>β</mi></mrow><annotation encoding="application/x-tex">1/\beta</annotation></semantics></math>를
+프로파일로 0.424일로 잡고 행별로 풀면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0.203</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0.002</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0.003</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0.330</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">G=\begin{pmatrix}0.203&amp;0.002\\0.003&amp;0.330\end{pmatrix}</annotation></semantics></math>로,
+일곱 모수를 함께 찾은 점과정 노트의 값과 같다. 두 행의 헤세 고유값은
+모두 음수다.</p>
+<p><strong>EM은 곱셈 갱신이다.</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><mo>=</mo><msub><mi>θ</mi><mi>k</mi></msub><msub><mi>x</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><mi>/</mi><msub><mi>λ</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">p_{ik}=\theta_kx_{ik}/\lambda_i</annotation></semantics></math>는
+사건
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>를
+원인
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>(배경
+또는 앞선 사건)에 귀속할 확률이고, EM 갱신은</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mi>k</mi></msub><mo>←</mo><mfrac><msub><mi>θ</mi><mi>k</mi></msub><msub><mi>c</mi><mi>k</mi></msub></mfrac><munder><mo>∑</mo><mi>i</mi></munder><mfrac><msub><mi>x</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><msub><mi>λ</mi><mi>i</mi></msub></mfrac></mrow><annotation encoding="application/x-tex">\theta_k\leftarrow\frac{\theta_k}{c_k}\sum_i\frac{x_{ik}}{\lambda_i}</annotation></semantics></math></p>
+<p>이다. 고정점에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mi>k</mi></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\theta_k&gt;0</annotation></semantics></math>인
+성분은 기울기 0, 곧 KKT 조건을 만족한다. 일본 자료에서 10회 만에 뉴턴과
+같은 해(로그우도 차이 0)에 닿는다. 이 갱신은 PET 영상 재구성의
+셰프–바르디 EM, 천문 영상의 리처드슨–루시 디컨볼루션과 같은 식이다. 셋
+모두 ’관측 = 음이 아닌 원천들의 선형 결합 + 포아송 잡음’이기 때문이다.
+E단계의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><annotation encoding="application/x-tex">p_{ik}</annotation></semantics></math>가
+점과정 노트 P1.4절의 확률적 군집 해체다.</p>
+<h2 id="h6.-분산-같은-r이-두-번-곱해진다">7. H6. 분산 — 같은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>이
+두 번 곱해진다</h2>
+<p>H0을 잡음과 신호로 나누면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>N</mi><mo>=</mo><mi>λ</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mo>+</mo><mi>d</mi><mi>M</mi></mrow><annotation encoding="application/x-tex">dN=\lambda\,dt+dM</annotation></semantics></math>이고,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>은
+마팅게일로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">Cov</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mi>M</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">diag</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">\operatorname{Cov}(dM)=\operatorname{diag}(m)\,dt</annotation></semantics></math>다.
+강도의 정의를 넣으면</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>N</mi><mo>=</mo><mi>μ</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mo>+</mo><mi mathvariant="normal">Φ</mi><mo>*</mo><mi>d</mi><mi>N</mi><mo>+</mo><mi>d</mi><mi>M</mi><mspace width="1.0em"></mspace><mo>⇒</mo><mspace width="1.0em"></mspace><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><mi>I</mi><mo>−</mo><mover><mi mathvariant="normal">Φ</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="prefix">(</mo><mi>ω</mi><mo stretchy="false" form="postfix">)</mo><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo><mover><mrow><mi>d</mi><mi>N</mi></mrow><mo accent="true">̂</mo></mover><mo stretchy="false" form="prefix">(</mo><mi>ω</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mover><mi>μ</mi><mo accent="true">̂</mo></mover><mo>+</mo><mover><mrow><mi>d</mi><mi>M</mi></mrow><mo accent="true">̂</mo></mover><mo stretchy="false" form="prefix">(</mo><mi>ω</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">dN=\mu\,dt+\Phi*dN+dM\quad\Longrightarrow\quad \bigl(I-\hat\Phi(\omega)\bigr)\widehat{dN}(\omega)=\hat\mu+\widehat{dM}(\omega).</annotation></semantics></math></p>
+<p>푸리에 변환(109장)이 합성곱을 곱으로 바꾸므로, 사건열은 백색잡음
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>M</mi></mrow><annotation encoding="application/x-tex">dM</annotation></semantics></math>을
+선형 필터
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo>−</mo><mover><mi mathvariant="normal">Φ</mi><mo accent="true">̂</mo></mover><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">(I-\hat\Phi)^{-1}</annotation></semantics></math>에
+통과시킨 것이다. 스펙트럼 밀도는</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>ω</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><mi>I</mi><mo>−</mo><mover><mi mathvariant="normal">Φ</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="prefix">(</mo><mi>ω</mi><mo stretchy="false" form="postfix">)</mo><msup><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo><mrow><mi>−</mi><mn>1</mn></mrow></msup><mrow><mi mathvariant="normal">diag</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo stretchy="false" form="postfix">)</mo><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><mi>I</mi><mo>−</mo><mover><mi mathvariant="normal">Φ</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="prefix">(</mo><mi>ω</mi><mo stretchy="false" form="postfix">)</mo><msup><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo><mrow><mi>−</mi><mo>*</mo></mrow></msup></mrow><annotation encoding="application/x-tex">S(\omega)=\bigl(I-\hat\Phi(\omega)\bigr)^{-1}\operatorname{diag}(m)\bigl(I-\hat\Phi(\omega)\bigr)^{-*}</annotation></semantics></math></p>
+<p>이고(Bartlett 1963, Hawkes 1971),
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\omega=0</annotation></semantics></math>에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi mathvariant="normal">Φ</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>G</mi></mrow><annotation encoding="application/x-tex">\hat\Phi(0)=G</annotation></semantics></math>이므로
+긴 창의 적분 공분산은</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mi mathvariant="normal">lim</mi><mrow><mi>L</mi><mo>→</mo><mi>∞</mi></mrow></munder><mfrac><mrow><mrow><mi mathvariant="normal">Cov</mi><mo>&#8289;</mo></mrow><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mi>L</mi><mo stretchy="false" form="postfix">)</mo></mrow><mi>L</mi></mfrac><mo>=</mo><mi>R</mi><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">diag</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><msup><mi>R</mi><mi>⊤</mi></msup><mo>,</mo><mspace width="2.0em"></mspace><mi>R</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo>−</mo><mi>G</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">\lim_{L\to\infty}\frac{\operatorname{Cov}N(L)}{L}=R\,\operatorname{diag}(m)\,R^\top,\qquad R=(I-G)^{-1}.</annotation></semantics></math></p>
+<p>평균에서 한 번 곱해진
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>이
+공분산에서 양쪽에 한 번씩 곱해진다(119장의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi mathvariant="normal">Σ</mi><msup><mi>A</mi><mi>⊤</mi></msup></mrow><annotation encoding="application/x-tex">A\Sigma A^\top</annotation></semantics></math>).</p>
+<p><strong>단변량 파노 인자.</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">d=1</annotation></semantics></math>이면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">Var</mi><mo>&#8289;</mo></mrow><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mi>L</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>E</mi><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mi>L</mi><mo stretchy="false" form="postfix">)</mo><mo>→</mo><mn>1</mn><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>n</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\operatorname{Var}N(L)/EN(L)\to1/(1-n)^2</annotation></semantics></math>이다.
+지수 커널에서는 축약 공분산 밀도가
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mi>τ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>m</mi><mspace width="0.167em"></mspace><mfrac><mrow><mi>n</mi><mi>β</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>−</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><msup><mi>e</mi><mrow><mi>−</mi><mi>β</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">|</mo><mi>τ</mi><mo stretchy="false" form="prefix">|</mo></mrow></msup></mrow><annotation encoding="application/x-tex">c(\tau)=m\,\frac{n\beta(2-n)}{2(1-n)}e^{-\beta(1-n)|\tau|}</annotation></semantics></math>로
+닫힌 꼴이어서, 창 길이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>마다
+정확한 파노 인자를 계산할 수 있다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\mu=1</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">n=0.5</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\beta=1</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mn>400</mn><mo>,</mo><mn>000</mn></mrow><annotation encoding="application/x-tex">T=400{,}000</annotation></semantics></math>이다.</p>
+<table>
+<thead>
+<tr>
+<th>창 길이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math></th>
+<th style="text-align: right;">1</th>
+<th style="text-align: right;">10</th>
+<th style="text-align: right;">100</th>
+<th
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∞</mi><annotation encoding="application/x-tex">\infty</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>공식</td>
+<td style="text-align: right;">1.639</td>
+<td style="text-align: right;">3.404</td>
+<td style="text-align: right;">3.940</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>모의실험</td>
+<td style="text-align: right;">1.637</td>
+<td style="text-align: right;">3.349</td>
+<td style="text-align: right;">3.907</td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table>
+<p><strong>2차원.</strong> 기본 예에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mrow><mi mathvariant="normal">diag</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo stretchy="false" form="postfix">)</mo><msup><mi>R</mi><mi>⊤</mi></msup><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>4.492</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2.279</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>2.279</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2.062</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">R\operatorname{diag}(m)R^\top=\begin{pmatrix}4.492&amp;2.279\\2.279&amp;2.062\end{pmatrix}</annotation></semantics></math>,
+길이 200 창의 모의 공분산 ÷ 200은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>4.418</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2.212</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>2.212</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2.041</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\begin{pmatrix}4.418&amp;2.212\\2.212&amp;2.041\end{pmatrix}</annotation></semantics></math>이다.</p>
+<p><strong>일본 자료로 점검.</strong> 연간 사건 수의 평균은 24.5, 분산은
+225.4로 파노 인자가 9.21이다. 지수 커널
+호크스(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>0.267</mn></mrow><annotation encoding="application/x-tex">n=0.267</annotation></semantics></math>)가
+예측하는 값은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mn>0.267</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>=</mo><mn>1.86</mn></mrow><annotation encoding="application/x-tex">1/(1-0.267)^2=1.86</annotation></semantics></math>이다.
+1차 적률(평균)을 맞춘 모형이 2차 적률을 다섯 배 가까이 과소평가한다.
+거듭제곱 꼬리(H8), 대형 지진 뒤의 큰 연쇄, 관측망 감지 능력의 시기별
+변화가 후보다. 121.6절에서 ’분산이 크다는 것만으로 자기여기를 판정할 수
+없다’고 했는데, 거꾸로 자기여기 모형이 분산을 다 설명하는지도 이렇게
+따로 확인해야 한다.</p>
+<h2 id="h7.-식별-적분-공분산만으로는-방향을-정할-수-없다">8. H7. 식별 —
+적분 공분산만으로는 방향을 정할 수 없다</h2>
+<p>평균
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>과
+적분 공분산
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mi>R</mi><mrow><mi mathvariant="normal">diag</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo stretchy="false" form="postfix">)</mo><msup><mi>R</mi><mi>⊤</mi></msup></mrow><annotation encoding="application/x-tex">C=R\operatorname{diag}(m)R^\top</annotation></semantics></math>만
+안다고 하자.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mi>R</mi><mrow><mi mathvariant="normal">diag</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>m</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">L=R\operatorname{diag}(m)^{1/2}</annotation></semantics></math>로
+두면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mi>L</mi><msup><mi>L</mi><mi>⊤</mi></msup></mrow><annotation encoding="application/x-tex">C=LL^\top</annotation></semantics></math>이고,
+임의의 직교행렬
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>O</mi><annotation encoding="application/x-tex">O</annotation></semantics></math>에
+대해
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>L</mi><mi>O</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>L</mi><mi>O</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>⊤</mi></msup><mo>=</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">(LO)(LO)^\top=C</annotation></semantics></math>다.
+그래서</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>R</mi><mo>′</mo></msup><mo>=</mo><mi>L</mi><mi>O</mi><mrow><mi mathvariant="normal">diag</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>m</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msup><mo>,</mo><mspace width="2.0em"></mspace><msup><mi>G</mi><mo>′</mo></msup><mo>=</mo><mi>I</mi><mo>−</mo><msup><mi>R</mi><mo>′</mo></msup><msup><mi></mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo>,</mo><mspace width="2.0em"></mspace><msup><mi>μ</mi><mo>′</mo></msup><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo>−</mo><msup><mi>G</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">R&#39;=LO\operatorname{diag}(m)^{-1/2},\qquad G&#39;=I-R&#39;^{-1},\qquad \mu&#39;=(I-G&#39;)m</annotation></semantics></math></p>
+<p>도 같은 평균과 같은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>를
+준다. 모수를 세면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>d</mi><mn>2</mn></msup><annotation encoding="application/x-tex">d^2</annotation></semantics></math>개,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>의
+방정식은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">d(d+1)/2</annotation></semantics></math>개다.
+2×2에서는 4 대 3으로 회전각 하나가 남는다. 127장의 주성분이나
+인자분석에서 축을 회전해도 공분산이 같은 것과 같은 비식별성이다.</p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>G</mi><mo>′</mo></msup><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">G&#39;\ge0</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>μ</mi><mo>′</mo></msup><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\mu&#39;\ge0</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>G</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\rho(G&#39;)&lt;1</annotation></semantics></math>을
+요구하면 회전각은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>−</mi><mn>0.477</mn><mo>,</mo><mspace width="0.222em"></mspace><mn>0.369</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-0.477,\ 0.369]</annotation></semantics></math>로
+좁혀지지만 하나로 정해지지 않는다. 양 끝은 한쪽 방향의 촉발만 있는
+모형이다.</p>
+<table>
+<colgroup>
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 23%" />
+<col style="width: 23%" />
+</colgroup>
+<thead>
+<tr>
+<th>모형</th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math></th>
+<th
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">Cov</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>N</mi><mn>1</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><msub><mi>N</mi><mn>2</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>+</mo><mn>0.5</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\operatorname{Cov}(N_1(t),N_2(t+0.5))</annotation></semantics></math></th>
+<th
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">Cov</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>N</mi><mn>2</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><msub><mi>N</mi><mn>1</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>+</mo><mn>0.5</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\operatorname{Cov}(N_2(t),N_1(t+0.5))</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>원래</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0.5</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0.3</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0.2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0.4</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\begin{pmatrix}0.5&amp;0.3\\0.2&amp;0.4\end{pmatrix}</annotation></semantics></math></td>
+<td>(0.2, 0.1)</td>
+<td style="text-align: right;">0.0708</td>
+<td style="text-align: right;">0.0674</td>
+</tr>
+<tr>
+<td>2→1만</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0.437</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0.622</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0.574</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\begin{pmatrix}0.437&amp;0.622\\0&amp;0.574\end{pmatrix}</annotation></semantics></math></td>
+<td>(0.118, 0.160)</td>
+<td style="text-align: right;">0.0474</td>
+<td style="text-align: right;">0.1096</td>
+</tr>
+<tr>
+<td>1→2만</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0.627</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0.326</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0.357</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\begin{pmatrix}0.627&amp;0\\0.326&amp;0.357\end{pmatrix}</annotation></semantics></math></td>
+<td>(0.233, 0.037)</td>
+<td style="text-align: right;">0.1016</td>
+<td style="text-align: right;">0.0475</td>
+</tr>
+</tbody>
+</table>
+<p>세 모형의 평균은 (0.625, 0.375), 적분 공분산의 차이는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>15</mn></mrow></msup><annotation encoding="application/x-tex">10^{-15}</annotation></semantics></math>
+수준이고, 모의실험에서도 셋 다
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>와
+맞는다. 그러나 0.5 시간 칸의 시차 공분산은 방향에 따라 비대칭이
+뒤집힌다. 유형 1이 유형 2를 촉발하면 ’1이 먼저, 2가 나중’의 공분산이
+크다. 인과 방향의 정보는 동시 공분산이 아니라 <strong>시간
+순서</strong>(시차 공분산, 커널의 모양)나 3차 적률(Achab 외 2017)에
+있다. 129D장의 상관과 인과의 구분이 점과정에서는 이 회전 자유도로
+나타난다. 시간 순서에서 얻은 방향도 ’모형 아래의 촉발’이지, 관측되지
+않은 공통 원인을 배제한 인과는 아니다.</p>
+<h2 id="h8.-이산시간-호크스는-음이-아닌-벡터-자기회귀의-극한이다">9. H8.
+이산시간 — 호크스는 음이 아닌 벡터 자기회귀의 극한이다</h2>
+<p>시간을 폭
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Δ</mi><annotation encoding="application/x-tex">\Delta</annotation></semantics></math>의
+칸으로 나누고 칸별 사건 수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>t</mi></msub><mo>∈</mo><msup><mi mathvariant="double-struck">ℕ</mi><mi>d</mi></msup></mrow><annotation encoding="application/x-tex">y_t\in\mathbb N^d</annotation></semantics></math>를
+세면</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>t</mi></msub><mo>≈</mo><mi>μ</mi><mi mathvariant="normal">Δ</mi><mo>+</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>p</mi></munderover><msub><mi mathvariant="normal">Φ</mi><mi>k</mi></msub><mspace width="0.167em"></mspace><msub><mi>y</mi><mrow><mi>t</mi><mo>−</mo><mi>k</mi></mrow></msub><mo>+</mo><msub><mi>ε</mi><mi>t</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi mathvariant="normal">Φ</mi><mi>k</mi></msub><mo>≈</mo><mi mathvariant="normal">Δ</mi><mspace width="0.167em"></mspace><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mi mathvariant="normal">Δ</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><munder><mo>∑</mo><mi>k</mi></munder><msub><mi mathvariant="normal">Φ</mi><mi>k</mi></msub><mo>≈</mo><mi>G</mi></mrow><annotation encoding="application/x-tex">y_t\approx\mu\Delta+\sum_{k=1}^{p}\Phi_k\,y_{t-k}+\varepsilon_t,\qquad \Phi_k\approx\Delta\,\Phi(k\Delta),\qquad \sum_k\Phi_k\approx G</annotation></semantics></math></p>
+<p>로, 계수가 음이 아닌 벡터 자기회귀(정수값 자기회귀 INAR)다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mo>→</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\Delta\to0</annotation></semantics></math>에서
+이 모형이 호크스 과정으로 수렴한다(Kirchner 2016). 최소제곱의
+정규방정식은 자기공분산으로 된 블록 퇴플리츠 행렬, 곧 율–워커
+방정식이고, 자기공분산은 FFT로 한 번에 구한다(107장). 커널 모양을
+가정하지 않는 추정이다.</p>
+<ul>
+<li><strong>모의실험.</strong> 기본
+예(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\beta=1</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mn>200</mn><mo>,</mo><mn>000</mn></mrow><annotation encoding="application/x-tex">T=200{,}000</annotation></semantics></math>)를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mo>=</mo><mn>0.05</mn></mrow><annotation encoding="application/x-tex">\Delta=0.05</annotation></semantics></math>,
+160개 시차로 추정하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><msub><mi mathvariant="normal">Φ</mi><mi>k</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0.517</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0.258</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0.216</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0.376</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\sum\Phi_k=\begin{pmatrix}0.517&amp;0.258\\0.216&amp;0.376\end{pmatrix}</annotation></semantics></math>다.
+원소별 차이는 0.042 이하다. 같은 칸 안에 떨어진 자식이 시차 1 이상에
+잡히지 않는 칸 나누기의 편향과 표본오차를 감안하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>를
+되찾는다.</li>
+<li><strong>일본 두 지역.</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mo>=</mo><mn>0.01</mn></mrow><annotation encoding="application/x-tex">\Delta=0.01</annotation></semantics></math>일,
+500개 시차(5일)로 추정한 누적 계수와, 지수 커널
+MLE(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>β</mi><mo>=</mo><mn>0.424</mn></mrow><annotation encoding="application/x-tex">1/\beta=0.424</annotation></semantics></math>일)가
+같은 시간까지 허용하는 몫
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mrow><mi>i</mi><mi>i</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>β</mi><mi>u</mi></mrow></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">G_{ii}(1-e^{-\beta u})</annotation></semantics></math>를
+비교한다.</li>
+</ul>
+<table>
+<colgroup>
+<col style="width: 26%" />
+<col style="width: 26%" />
+<col style="width: 26%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;">시차 상한
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math></th>
+<th style="text-align: right;">남부 대각(자기회귀)</th>
+<th style="text-align: right;">북부 대각(자기회귀)</th>
+<th>남부·북부 대각(지수 MLE)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0.1일</td>
+<td style="text-align: right;">0.106</td>
+<td style="text-align: right;">0.156</td>
+<td>0.043, 0.069</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.5일</td>
+<td style="text-align: right;">0.176</td>
+<td style="text-align: right;">0.360</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;">1일</td>
+<td style="text-align: right;">0.230</td>
+<td style="text-align: right;">0.424</td>
+<td>0.184, 0.299</td>
+</tr>
+<tr>
+<td style="text-align: right;">2일</td>
+<td style="text-align: right;">0.291</td>
+<td style="text-align: right;">0.451</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;">5일</td>
+<td style="text-align: right;">0.355</td>
+<td style="text-align: right;">0.542</td>
+<td>0.203, 0.330 (전체)</td>
+</tr>
+</tbody>
+</table>
+<p>커널 모양을 정하지 않은 추정은 처음 0.1일 동안의 촉발이 지수 커널의
+2배 이상이고, 1일 뒤에도 계속 쌓인다. 처음에 더 급하고 꼬리가 더 긴
+오모리형 감쇠다(점과정 노트 P1.5절). 지수 커널 하나가 시간 재척도화
+점검(P2.5절)과 파노 인자(H6)에서 모자랐던 이유가 계수에 보인다. 다만
+최소제곱은 음이 아닌 제약을 두지 않아 2,000개 계수 중 920개가 음수이고,
+긴 시차의 합에는 잡음과 배경 강도의 느린 변화가 섞인다. 비대각(지역 간)
+누적 계수는 5일까지 0.075와 −0.018로 작다. 지역 간 촉발이 약하다는
+P1.3절의 결론은 커널 모양을 바꿔도 유지된다.</p>
+<h2 id="정리-가정-하나-행렬-하나">10. 정리 — 가정 하나, 행렬 하나</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>질문</th>
+<th>선형대수의 대상</th>
+<th>결과</th>
+<th>이 부록의 수치</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>평균 강도는?</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo>−</mo><mi>G</mi><mo stretchy="false" form="postfix">)</mo><mi>m</mi><mo>=</mo><mi>μ</mi></mrow><annotation encoding="application/x-tex">(I-G)m=\mu</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo>−</mo><mi>G</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi>μ</mi></mrow><annotation encoding="application/x-tex">m=(I-G)^{-1}\mu</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>≥</mo><mn>0</mn><mo>⇔</mo><mi>ρ</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">m\ge0\iff\rho&lt;1</annotation></semantics></math></td>
+<td>(0.625, 0.375);
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>=</mo><mn>1.2</mn></mrow><annotation encoding="application/x-tex">\rho=1.2</annotation></semantics></math>이면
+음수 해</td>
+</tr>
+<tr>
+<td>연쇄는 어떻게 쌓이나?</td>
+<td>노이만 급수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><msup><mi>G</mi><mi>k</mi></msup><mi>μ</mi></mrow><annotation encoding="application/x-tex">\sum G^k\mu</annotation></semantics></math></td>
+<td>세대
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>의
+강도
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>G</mi><mi>k</mi></msup><mi>μ</mi></mrow><annotation encoding="application/x-tex">G^k\mu</annotation></semantics></math></td>
+<td>표 H2</td>
+</tr>
+<tr>
+<td>긴 연쇄의 구성은?</td>
+<td>페론 벡터
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math></td>
+<td>출발점을 잊고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>로
+수렴</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>0.6</mn><mo>,</mo><mn>0.4</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">v=(0.6,0.4)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">w=(1,1)</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>왜
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math>에
+계산되나?</td>
+<td>상태벡터, 행렬지수</td>
+<td>지수 커널은 마르코프</td>
+<td>차이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.6</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>15</mn></mrow></msup></mrow><annotation encoding="application/x-tex">3.6\times10^{-15}</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>거듭제곱 커널은?</td>
+<td>지수 혼합 + NNLS</td>
+<td>상태 차원으로 근사</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mn>16</mn></mrow><annotation encoding="application/x-tex">K=16</annotation></semantics></math>에서
+1.2%</td>
+</tr>
+<tr>
+<td>추정은 믿을 만한가?</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><msup><mi>X</mi><mi>⊤</mi></msup><mi>W</mi><mi>X</mi><mo>≼</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">-X^\top WX\preceq0</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>β</mi><annotation encoding="application/x-tex">\beta</annotation></semantics></math>
+고정 시 오목, 행별 분리</td>
+<td>출발점 무관, EM 10회</td>
+</tr>
+<tr>
+<td>분산은?</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mrow><mi mathvariant="normal">diag</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo stretchy="false" form="postfix">)</mo><msup><mi>R</mi><mi>⊤</mi></msup></mrow><annotation encoding="application/x-tex">R\operatorname{diag}(m)R^\top</annotation></semantics></math></td>
+<td>파노 인자
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>n</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">1/(1-n)^2</annotation></semantics></math></td>
+<td>일본 9.21 대 1.86</td>
+</tr>
+<tr>
+<td>방향은 식별되나?</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mi>L</mi><msup><mi>L</mi><mi>⊤</mi></msup><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>L</mi><mi>O</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>L</mi><mi>O</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>⊤</mi></msup></mrow><annotation encoding="application/x-tex">C=LL^\top=(LO)(LO)^\top</annotation></semantics></math></td>
+<td>동시 공분산으로는 불가</td>
+<td>회전각
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>−</mi><mn>0.477</mn><mo>,</mo><mn>0.369</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-0.477,0.369]</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>커널 모양 없이?</td>
+<td>블록 퇴플리츠(율–워커)</td>
+<td>비음수 VAR의 극한</td>
+<td>0.1일에 지수 커널의 2배 이상</td>
+</tr>
+</tbody>
+</table>
+<h2 id="참고-문헌">11. 참고 문헌</h2>
+<ul>
+<li>Hawkes, A. G. (1971). Spectra of some self-exciting and mutually
+exciting point processes. <em>Biometrika</em> 58, 83–90.</li>
+<li>Hawkes, A. G. &amp; Oakes, D. (1974). A cluster process
+representation of a self-exciting process. <em>Journal of Applied
+Probability</em> 11, 493–503.</li>
+<li>Bartlett, M. S. (1963). The spectral analysis of point processes.
+<em>JRSS B</em> 25, 264–296.</li>
+<li>Ogata, Y. (1978). The asymptotic behaviour of maximum likelihood
+estimators for stationary point processes. <em>Annals of the Institute
+of Statistical Mathematics</em> 30, 243–261.</li>
+<li>Shepp, L. A. &amp; Vardi, Y. (1982). Maximum likelihood
+reconstruction for emission tomography. <em>IEEE Transactions on Medical
+Imaging</em> 1, 113–122.</li>
+<li>Kirchner, M. (2016). Hawkes and INAR(∞) processes. <em>Stochastic
+Processes and their Applications</em> 126, 2494–2525.</li>
+<li>Achab, M., Bacry, E., Gaïffas, S., Mastromatteo, I. &amp; Muzy,
+J.-F. (2017). Uncovering causality from multivariate Hawkes integrated
+cumulants. <em>Journal of Machine Learning Research</em> 18(192),
+1–28.</li>
+<li>Bacry, E., Mastromatteo, I. &amp; Muzy, J.-F. (2015). Hawkes
+processes in finance. <em>Market Microstructure and Liquidity</em> 1,
+1550005.</li>
+<li>Berman, A. &amp; Plemmons, R. J. (1994). <em>Nonnegative Matrices in
+the Mathematical Sciences</em>. SIAM. (M-행렬과 페론–프로베니우스)</li>
+</ul>
+<div id="feedback-note" class="volume-feedback">
+<p><a
+href="mailto:addition.and.multiplication@gmail.com?subject=%E3%80%8A%EB%8D%94%ED%95%98%EA%B8%B0%EC%99%80%20%EA%B3%B1%ED%95%98%EA%B8%B0%E3%80%8B%20%ED%98%B8%ED%81%AC%EC%8A%A4%20%EA%B3%BC%EC%A0%95%EC%9D%98%20%EC%84%A0%ED%98%95%EB%8C%80%EC%88%98%3A%20%EC%82%AC%EA%B1%B4%EC%9D%B4%20%EC%82%AC%EA%B1%B4%EC%9D%84%20%EB%82%B3%EB%8A%94%20%EA%B5%AC%EC%A1%B0%EB%A5%BC%20%ED%96%89%EB%A0%AC%EB%A1%9C%20%EC%9D%BD%EA%B8%B0%20%E2%80%94%20%EB%B6%80%EB%A1%9D%EC%97%90%20%EB%8C%80%ED%95%9C%20%EC%9D%98%EA%B2%AC">이
+부록에 의견 보내기</a></p>
+</div>
+</body>
+</html>
