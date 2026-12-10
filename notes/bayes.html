@@ -477,7 +477,48 @@
       }
     }
 
+    .page-jump {
+      position: fixed;
+      right: max(0.75rem, env(safe-area-inset-right));
+      bottom: max(0.75rem, env(safe-area-inset-bottom));
+      z-index: 5;
+      display: flex;
+      overflow: hidden;
+      border: 1px solid #a8b7af;
+      border-radius: 0.65rem;
+      background: #fffff8;
+      box-shadow: 0 2px 8px #20393022;
+    }
+
+    .page-jump button {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: #294c3e;
+      font: 1.15rem/1 var(--book-sans);
+      cursor: pointer;
+    }
+
+    .page-jump button + button {
+      border-inline-start: 1px solid #d8e0d8;
+    }
+
+    .page-jump button:hover {
+      background: #edf3ed;
+    }
+
+    .page-jump button:focus-visible {
+      outline: 2px solid #416858;
+      outline-offset: -3px;
+    }
+
     @media print {
+      .page-jump {
+        display: none;
+      }
+
       html {
         background: #fff;
       }
@@ -512,6 +553,32 @@
       }
     }
   </style>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const controls = document.createElement("nav");
+      controls.className = "page-jump";
+      controls.setAttribute("aria-label", "페이지 이동");
+
+      for (const [symbol, label, bottom] of [
+        ["↑", "맨 위로", false],
+        ["↓", "맨 아래로", true],
+      ]) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = symbol;
+        button.title = label;
+        button.setAttribute("aria-label", label);
+        button.addEventListener("click", () => {
+          const page = document.scrollingElement;
+          window.scrollTo({ top: bottom ? page.scrollHeight : 0, behavior: "instant" });
+        });
+        controls.append(button);
+      }
+
+      document.body.append(controls);
+    });
+  </script>
 </head>
 <body>
 <header id="title-block-header">
