@@ -548,6 +548,7 @@
       bottom: max(0.75rem, env(safe-area-inset-bottom));
       z-index: 5;
       display: flex;
+      flex-direction: column;
       overflow: hidden;
       border: 1px solid #a8b7af;
       border-radius: 0.65rem;
@@ -567,10 +568,16 @@
     }
 
     .page-jump button + button {
-      border-inline-start: 1px solid #d8e0d8;
+      border-block-start: 1px solid #d8e0d8;
     }
 
-    .page-jump button:hover {
+    .page-jump button:disabled {
+      color: #687870;
+      opacity: 0.55;
+      cursor: default;
+    }
+
+    .page-jump button:enabled:hover {
       background: #edf3ed;
     }
 
@@ -625,9 +632,37 @@
       controls.className = "page-jump";
       controls.setAttribute("aria-label", "페이지 이동");
 
-      for (const [symbol, label, bottom] of [
-        ["↑", "맨 위로", false],
-        ["↓", "맨 아래로", true],
+      const page = document.scrollingElement;
+      const chapters = [...document.querySelectorAll('a[id^="xref-"]')]
+        .filter(anchor => /^xref-[0-9]+[a-z]*$/.test(anchor.id))
+        .map(anchor => {
+          const parent = anchor.closest("p") ?? anchor;
+          const heading = parent.previousElementSibling;
+          return { anchor, start: heading?.matches("h3") ? heading : anchor };
+        });
+      const neighbors = document.getElementById("page-chapter-neighbors")?.dataset;
+      const buttons = new Map();
+
+      function chapterTarget(direction) {
+        if (!chapters.length) return null;
+        let first = 0;
+        let last = chapters.length;
+        while (first < last) {
+          const middle = Math.floor((first + last) / 2);
+          if (chapters[middle].start.getBoundingClientRect().top <= 8) first = middle + 1;
+          else last = middle;
+        }
+        const current = first - 1;
+        const index = direction === "previous" ? current - 1 : current + 1;
+        const chapter = chapters[index];
+        return chapter ? "#" + chapter.anchor.id : neighbors?.[direction] ?? null;
+      }
+
+      for (const [action, symbol, label] of [
+        ["top", "↑", "맨 위로"],
+        ["previous", "‹", "이전 장"],
+        ["next", "›", "다음 장"],
+        ["bottom", "↓", "맨 아래로"],
       ]) {
         const button = document.createElement("button");
         button.type = "button";
@@ -635,13 +670,27 @@
         button.title = label;
         button.setAttribute("aria-label", label);
         button.addEventListener("click", () => {
-          const page = document.scrollingElement;
-          window.scrollTo({ top: bottom ? page.scrollHeight : 0, behavior: "instant" });
+          if (action === "previous" || action === "next") {
+            const target = chapterTarget(action);
+            if (target) window.location.assign(target);
+          } else {
+            window.scrollTo({ top: action === "bottom" ? page.scrollHeight : 0, behavior: "instant" });
+          }
         });
+        buttons.set(action, button);
         controls.append(button);
       }
 
+      function updateChapterButtons() {
+        for (const direction of ["previous", "next"]) {
+          buttons.get(direction).disabled = !chapterTarget(direction);
+        }
+      }
+
       document.body.append(controls);
+      updateChapterButtons();
+      window.addEventListener("scroll", updateChapterButtons, { passive: true });
+      window.addEventListener("resize", updateChapterButtons);
     });
   </script>
 </head>
