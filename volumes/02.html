@@ -21738,7 +21738,9 @@ Form)</h3>
 <p>어떤 행렬은 고유방향만으로 좌표계를 만들 수 없다. 예를 들어 한 번마다
 둘째 좌표가 첫째 좌표에 더해지면, 고유값이 1이더라도 반복할수록 첫째
 좌표가 커질 수 있다. Jordan 블록은 고유값만 기록할 때 사라지는 이 누적을
-보여 준다.</p>
+보여 준다. 먼저 연산자를 소거하는 다항식으로 공간을 고유값별로 나눈다.
+그다음 각 조각에서 고유벡터가 얼마나 많은 방향을 채우는지 보고, 남은
+방향은 사슬로 연결한다.</p>
 <h4
 id="최소다항식-반복되는-연산을-얼마나-짧은-관계로-설명할-수-있는가-minimal-polynomial">36.1
 최소다항식 — 반복되는 연산을 얼마나 짧은 관계로 설명할 수 있는가?
@@ -21757,11 +21759,20 @@ href="#annihilating-polynomial-existence">33.2.2절</a>에서 그 존재를
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>n</mi><mn>2</mn></msup><annotation encoding="application/x-tex">n^2</annotation></semantics></math>차원
 공간
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">End</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>V</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\operatorname{End}(V)</annotation></semantics></math>에
-놓인
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>n</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n^2+1</annotation></semantics></math>개의
-사상이므로 선형종속이다. 이 선형관계의 계수를 다항식의 계수로 쓰면
-소거다항식을 얻는다. 그중 가장 낮은 차수의 것을 최고차항 계수가 1이
-되도록 정규화하여 최소다항식
+놓인다. 차수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>
+이하의 다항식 공간은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mi>t</mi><mo>,</mo><mi>…</mi><mo>,</mo><msup><mi>t</mi><mi>d</mi></msup></mrow><annotation encoding="application/x-tex">1,t,\ldots,t^d</annotation></semantics></math>를
+기저로 하므로 차원이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">d+1</annotation></semantics></math>이다.
+이 기저를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>,</mo><mi>T</mi><mo>,</mo><mi>…</mi><mo>,</mo><msup><mi>T</mi><mi>d</mi></msup></mrow><annotation encoding="application/x-tex">I,T,\ldots,T^d</annotation></semantics></math>로
+보내는 대입은 선형사상이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><msup><mi>n</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">d=n^2</annotation></semantics></math>이면
+도착하는 공간의 차원보다 출발하는 공간의 차원이 하나 더 크므로,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>에
+대입했을 때 영사상이 되는 0 아닌 다항식이 있다. 그중 가장 낮은 차수의
+것을 최고차항 계수가 1이 되도록 정규화하여 최소다항식
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>m</mi><mi>T</mi></msub><annotation encoding="application/x-tex">m_T</annotation></semantics></math>라
 한다.</p>
 <p><strong>왜 하나로 정해지는가?</strong> 같은 최소차수의 <a
@@ -21820,11 +21831,92 @@ J=\begin{bmatrix}1&amp;1\\0&amp;1\end{bmatrix}\\[4pt]
 몫
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>가
 무엇이든 그 항 전체가 영사상이 된다.</p>
-<p><a href="#xref-36-3">36.3절</a>에서는 서로소 인수로 공간을 나누고
-멱영 부분의 사슬을 구성한다.</p>
+<h5
+id="소거다항식을-인수분해하면-공간을-어떻게-나눌-수-있는가">소거다항식을
+인수분해하면 공간을 어떻게 나눌 수 있는가?</h5>
+<p><a id="jordan-primary-decomposition"></a></p>
+<p><strong>먼저 고유값마다 인수를 하나씩 모은다.</strong> 복소수 위에서
+차수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>인
+다항식은 중복도를 포함해 근을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>개
+가진다. 최소다항식의 같은 근을 모아 쓰면</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mi>T</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>−</mo><msub><mi>λ</mi><mn>1</mn></msub><msup><mo stretchy="false" form="postfix">)</mo><msub><mi>k</mi><mn>1</mn></msub></msup><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>−</mo><msub><mi>λ</mi><mn>2</mn></msub><msup><mo stretchy="false" form="postfix">)</mo><msub><mi>k</mi><mn>2</mn></msub></msup><mi>⋯</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>−</mo><msub><mi>λ</mi><mi>s</mi></msub><msup><mo stretchy="false" form="postfix">)</mo><msub><mi>k</mi><mi>s</mi></msub></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">m_T(t)=(t-\lambda_1)^{k_1}(t-\lambda_2)^{k_2}\cdots(t-\lambda_s)^{k_s}.</annotation></semantics></math></p>
+<p>여기서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>λ</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">\lambda_1,\ldots,\lambda_s</annotation></semantics></math>는
+서로 다른 고유값이고,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>k</mi><mn>1</mn></msub><mo>+</mo><mi>⋯</mi><mo>+</mo><msub><mi>k</mi><mi>s</mi></msub><mo>=</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">k_1+\cdots+k_s=d</annotation></semantics></math>다.
+이 인수분해는 <a href="01.html#xref-15-2">15.2절의 대수학의
+기본정리</a>에서 얻는다. 고유벡터에
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mi>T</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">m_T(T)</annotation></semantics></math>를
+적용하면 그 고유값에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>m</mi><mi>T</mi></msub><annotation encoding="application/x-tex">m_T</annotation></semantics></math>의
+값이 0임을 알 수 있다. 거꾸로 근
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>에
+대해
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>−</mo><mi>λ</mi><mi>I</mi></mrow><annotation encoding="application/x-tex">T-\lambda I</annotation></semantics></math>가
+가역이라면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mi>T</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">m_T(T)=0</annotation></semantics></math>에서
+이 인자를 지워 더 낮은 차수의 소거다항식을 얻으므로 최소성에 어긋난다.
+같은 근에서 나온 인수는 한 묶음으로 두고, 서로 다른 근에서 나온 묶음끼리
+분리한다.</p>
+<p><strong>베주 항등식으로 두 조각을 꺼낸다.</strong> 먼저 인수가 두
+묶음이라고 하자.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>−</mo><msub><mi>λ</mi><mn>1</mn></msub><msup><mo stretchy="false" form="postfix">)</mo><msub><mi>k</mi><mn>1</mn></msub></msup></mrow><annotation encoding="application/x-tex">a(t)=(t-\lambda_1)^{k_1}</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>−</mo><msub><mi>λ</mi><mn>2</mn></msub><msup><mo stretchy="false" form="postfix">)</mo><msub><mi>k</mi><mn>2</mn></msub></msup></mrow><annotation encoding="application/x-tex">b(t)=(t-\lambda_2)^{k_2}</annotation></semantics></math>라
+두면 두 다항식의 근이 달라 서로소다. <a
+href="#xref-33-4">33.4절</a>에서처럼 베주 항등식
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mi>a</mi><mo>+</mo><mi>v</mi><mi>b</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">ua+vb=1</annotation></semantics></math>에
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>를
+대입하면</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><munder><munder><mrow><mi>v</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mi>b</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mi>x</mi></mrow><mo accent="true">⏟</mo></munder><mrow><mrow><mi mathvariant="normal">ker</mi><mo>&#8289;</mo></mrow><mi>a</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> 성분</mtext></mrow></mrow></munder><mo>+</mo><munder><munder><mrow><mi>u</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mi>a</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mi>x</mi></mrow><mo accent="true">⏟</mo></munder><mrow><mrow><mi mathvariant="normal">ker</mi><mo>&#8289;</mo></mrow><mi>b</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> 성분</mtext></mrow></mrow></munder><mi>.</mi></mrow><annotation encoding="application/x-tex">x=\underbrace{v(T)b(T)x}_{\ker a(T)\text{ 성분}}
+ +\underbrace{u(T)a(T)x}_{\ker b(T)\text{ 성분}}.</annotation></semantics></math></p>
+<p>첫째 항에
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">a(T)</annotation></semantics></math>를
+적용하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mi>b</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>m</mi><mi>T</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a(T)b(T)=m_T(T)=0</annotation></semantics></math>
+때문에 사라진다. 둘째 항에
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">b(T)</annotation></semantics></math>를
+적용해도 마찬가지다. 두 핵에 모두 속하는 벡터는 양쪽 항이 모두 0이므로
+영벡터뿐이다. 따라서 각 항을 꺼내는 연산자는 해당 성분을 보존하고 다른
+성분을 지우는 사영이다.</p>
+<p><strong>인수가 더 많으면 같은 분해를 반복한다.</strong> 한 묶음과
+나머지 인수의 곱을 먼저 떼고, 두 번째 조각 안에서 다시 나눈다. 이렇게
+얻은 직합이 공간 전체를 채우는 이유는 소거다항식의 핵
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">ker</mi><mo>&#8289;</mo></mrow><msub><mi>m</mi><mi>T</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\ker m_T(T)</annotation></semantics></math>가
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>
+전체이기 때문이다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><msub><mi>V</mi><msub><mi>λ</mi><mn>1</mn></msub></msub><mo>⊕</mo><mi>⋯</mi><mo>⊕</mo><msub><mi>V</mi><msub><mi>λ</mi><mi>s</mi></msub></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>V</mi><msub><mi>λ</mi><mi>i</mi></msub></msub><mo>=</mo><mrow><mi mathvariant="normal">ker</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo>−</mo><msub><mi>λ</mi><mi>i</mi></msub><mi>I</mi><msup><mo stretchy="false" form="postfix">)</mo><msub><mi>k</mi><mi>i</mi></msub></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">V=V_{\lambda_1}\oplus\cdots\oplus V_{\lambda_s},
+\qquad V_{\lambda_i}=\ker(T-\lambda_i I)^{k_i}.</annotation></semantics></math></p>
 <h4 id="일반화된-고유공간과-거듭제곱의-핵-eigenspace-kernel">36.2
 일반화된 고유공간과 거듭제곱의 핵 (eigenspace; kernel)</h4>
 <p><a id="362-일반화된-고유공간과-거듭제곱의-핵"></a></p>
+<p><strong>이제 각 조각에서 어떤 기저를 고를 것인가?</strong> 조각
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><msub><mi>λ</mi><mi>i</mi></msub></msub><annotation encoding="application/x-tex">V_{\lambda_i}</annotation></semantics></math>
+안에서 먼저
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mi>v</mi><mo>=</mo><msub><mi>λ</mi><mi>i</mi></msub><mi>v</mi></mrow><annotation encoding="application/x-tex">Tv=\lambda_i v</annotation></semantics></math>인
+고유벡터를 모은다. 모든 조각을 고유벡터만으로 채울 수 있다면 그 기저들을
+합쳤을 때
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>의
+고유기저가 된다. 대각화가 끝난다.</p>
+<p>고유벡터만으로 채워지지 않는 조각에서는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mi>T</mi><mo>−</mo><msub><mi>λ</mi><mi>i</mi></msub><mi>I</mi></mrow><annotation encoding="application/x-tex">N=T-\lambda_i I</annotation></semantics></math>를
+써서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>λ</mi><mi>i</mi></msub><annotation encoding="application/x-tex">\lambda_i</annotation></semantics></math>배
+하는 부분을 걷어 낸다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><msub><mi>λ</mi><mi>i</mi></msub></msub><annotation encoding="application/x-tex">V_{\lambda_i}</annotation></semantics></math>
+위에서는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>N</mi><msub><mi>k</mi><mi>i</mi></msub></msup><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">N^{k_i}=0</annotation></semantics></math>이다.
+즉 어떤 벡터는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>을
+한 번 적용하면 사라지고, 어떤 벡터는 두 번 이상 적용해야 사라진다. 이
+조각을 <strong>일반화된 고유공간</strong>이라 한다. 이제 할 일은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>을
+반복 적용할 때 이어지는 벡터들을 모아 기저를 만드는 것이다. 먼저 다음
+예에서 연결 계수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>이
+어디서 나오는지 읽고, <a href="#xref-36-3">36.3절</a>에서 그 사슬을
+체계적으로 고른다.</p>
 <h4 id="a-왜-jordan-블록의-대각선-바로-위에는-1만-남는가">36.2A 왜
 Jordan 블록의 대각선 바로 위에는 1만 남는가?</h4>
 <p><a id="jordan-why-one"></a></p>
@@ -22110,29 +22202,11 @@ Jordan 사슬은 왜 반드시 존재하는가? — 멱영연산자의 구조 (H
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mn>4</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">E_4=0</annotation></semantics></math>이다.
 길이 3과 1인 사슬이 하나씩 나온다.</p>
 <p><a id="jordan-form-construction"></a></p>
-<p>일반 복소 연산자
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>에서는
-<a href="#xref-36-1">36.1절</a>에서 존재를 보인 최소다항식을
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mi>T</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mo>∏</mo><mi>λ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>−</mo><mi>λ</mi><msup><mo stretchy="false" form="postfix">)</mo><msub><mi>k</mi><mi>λ</mi></msub></msup></mrow><annotation encoding="application/x-tex">m_T(t)=\prod_\lambda(t-\lambda)^{k_\lambda}</annotation></semantics></math>로
-분해한다. 서로소인 두 다항식
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a,b</annotation></semantics></math>에
-대해
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mi>b</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a(T)b(T)=0</annotation></semantics></math>이면
-Bézout 항등식
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mi>a</mi><mo>+</mo><mi>v</mi><mi>b</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">ua+vb=1</annotation></semantics></math>을
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>에
-적용하여</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>u</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mi>a</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mi>x</mi><mo>+</mo><mi>v</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mi>b</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">x=u(T)a(T)x+v(T)b(T)x</annotation></semantics></math></p>
-<p>로 나눈다. 첫 항은
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">ker</mi><mo>&#8289;</mo></mrow><mi>b</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\ker b(T)</annotation></semantics></math>에,
-둘째 항은
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">ker</mi><mo>&#8289;</mo></mrow><mi>a</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\ker a(T)</annotation></semantics></math>에
-속한다. 두 핵에 동시에 속하는 벡터는 같은 항등식에 의해 0이다. 따라서
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><mrow><mi mathvariant="normal">ker</mi><mo>&#8289;</mo></mrow><mi>a</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mo>⊕</mo><mrow><mi mathvariant="normal">ker</mi><mo>&#8289;</mo></mrow><mi>b</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">V=\ker a(T)\oplus\ker b(T)</annotation></semantics></math>이고,
-이 논리를 서로소인 인수들에 반복하면</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><msub><mo>⨁</mo><mi>λ</mi></msub><msub><mi>V</mi><mi>λ</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>V</mi><mi>λ</mi></msub><mo>=</mo><mrow><mi mathvariant="normal">ker</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo>−</mo><mi>λ</mi><mi>I</mi><msup><mo stretchy="false" form="postfix">)</mo><msub><mi>k</mi><mi>λ</mi></msub></msup></mrow><annotation encoding="application/x-tex">V=\bigoplus_\lambda V_\lambda,\qquad
-V_\lambda=\ker(T-\lambda I)^{k_\lambda}</annotation></semantics></math></p>
-<p>를 얻는다.
+<p><a href="#jordan-primary-decomposition">36.1절의 직합 분해</a>로
+고유값별 조각
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mi>λ</mi></msub><annotation encoding="application/x-tex">V_\lambda</annotation></semantics></math>를
+얻었다. 이제 각 조각에서 위의 사슬 구성을 적용하고, 얻은 기저를 한데
+모은다.
 <input type="checkbox" id="mn-36-why-bezout" class="margin-toggle"><label for="mn-36-why-bezout" class="sidenote-number" aria-label="베주 항등식을 준비한 이유 사이드노트 1 열기">1</label><span
 class="sidenote"><sup>1</sup> <strong>이 분해를 하려고 베주 항등식을
 준비했습니다.</strong> 정수에서 나머지를 거슬러 올라가 두 수의 조합으로
