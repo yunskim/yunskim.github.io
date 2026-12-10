@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ko" xml:lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>호크스 과정 부록 — 사건이 다음 사건을 부를 때</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" data-external="1" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400..700&amp;family=Noto+Serif+KR:wght@400..700&amp;display=swap">
+  <style>
+    /* Adapt the Tufte CSS layout to Pandoc's flat book markup. */
+    html {
+      --book-serif: "Noto Serif KR", "Noto Serif CJK KR", serif;
+      --book-sans: "Noto Sans KR", "Noto Sans CJK KR", sans-serif;
+      --book-mono: Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      --reading-width: 42rem;
+      color: #111;
+      background: #fffff8;
+      color-scheme: light;
+      font-family: var(--book-serif);
+    }
+
+    body {
+      box-sizing: border-box;
+      max-width: 88rem;
+      padding: 3rem clamp(1.25rem, 10vw, 9rem) 5rem;
+      font-size: 1.0625rem;
+      line-height: 1.75;
+      word-break: keep-all;
+    }
+
+    body > :is(header, nav, p, ul, ol, dl, blockquote, pre, div.sourceCode, hr, h1, h2, h3, h4, h5, h6) {
+      max-width: var(--reading-width);
+    }
+
+    body > :is(ul, ol) {
+      box-sizing: border-box;
+    }
+
+    .math-statement,
+    .math-proof {
+      box-sizing: border-box;
+      max-width: var(--reading-width);
+      margin-block: 1.25rem;
+      padding: 0.65rem clamp(0.75rem, 2.5vw, 1.25rem);
+    }
+
+    .math-statement {
+      border-inline-start: 0.25rem solid #416858;
+      background: #edf3ed;
+    }
+
+    .math-proof {
+      border-inline-start: 0.125rem solid #a8b7af;
+    }
+
+    :is(.math-statement, .math-proof) > :first-child {
+      margin-top: 0;
+    }
+
+    :is(.math-statement, .math-proof) > :last-child {
+      margin-bottom: 0;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--book-serif);
+    }
+
+    table, figcaption {
+      font-family: var(--book-sans);
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      line-height: 1.35;
+    }
+
+    h1 {
+      font-weight: 400;
+      margin-top: 4rem;
+      margin-bottom: 1.5rem;
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      font-style: italic;
+      font-weight: 400;
+      margin-top: 2.1rem;
+      margin-bottom: 1.4rem;
+    }
+
+    h3 {
+      font-size: 1.7rem;
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1;
+      margin-top: 2rem;
+      margin-bottom: 1.4rem;
+    }
+
+    h1[id="노트"] {
+      font-size: 1.9rem;
+    }
+
+    h2.note-group-heading {
+      font-size: 1.25rem;
+      font-style: normal;
+      font-weight: 600;
+      margin-top: 1.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    #title-block-header {
+      margin-bottom: 3.5rem;
+      text-align: left;
+    }
+
+    #title-block-header h1 {
+      margin: 0;
+      font-size: clamp(2.3rem, 5vw, 3.7rem);
+      font-weight: 400;
+      letter-spacing: -0.035em;
+    }
+
+    a:any-link {
+      color: inherit;
+      font-style: italic;
+      text-decoration-line: underline;
+      text-decoration-skip-ink: auto;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.18em;
+    }
+
+    a:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 0.15em;
+    }
+
+    body > hr {
+      width: min(100%, var(--reading-width));
+      margin: 1em 0;
+      border: 0;
+      border-top: 1px solid #ccc;
+    }
+
+    body > table {
+      max-width: 100%;
+      font-size: 0.9em;
+      line-height: 1.5;
+    }
+
+    body > figure {
+      max-width: var(--reading-width);
+      margin: 1.6rem 0;
+    }
+
+    figcaption {
+      margin-top: 0.6rem;
+      color: #555;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+
+    pre,
+    pre > code {
+      font-family: var(--book-mono);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      font-variant-ligatures: none;
+      tab-size: 4;
+    }
+
+    pre > code.sourceCode > span {
+      line-height: inherit;
+    }
+
+    @media screen {
+      div.sourceCode {
+        overflow: visible;
+      }
+
+      pre {
+        box-sizing: border-box;
+        max-width: 100%;
+        padding-inline: 0.75rem;
+        overflow-x: auto;
+        white-space: pre;
+        word-break: normal;
+        overflow-wrap: normal;
+      }
+
+      pre > code,
+      pre > code.sourceCode {
+        white-space: pre;
+        word-break: normal;
+        overflow-wrap: normal;
+      }
+    }
+
+    .fullwidth > figure {
+      max-width: 62rem;
+      margin: 1.6rem 0;
+    }
+
+    .fullwidth img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .margin-toggle {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+    }
+
+    .margin-toggle + label {
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 0.15em;
+    }
+
+    .margin-toggle:focus-visible + label {
+      outline: 2px solid currentColor;
+      outline-offset: 0.15em;
+    }
+
+    .sidenote-number,
+    .sidenote > sup {
+      font-size: 0.75em;
+      vertical-align: super;
+      line-height: 0;
+    }
+
+    .sidenote,
+    .marginnote {
+      display: none;
+      color: #555;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+
+    .margin-toggle:checked + label + :is(.sidenote, .marginnote) {
+      display: block;
+      margin: 0.5rem 0;
+    }
+
+    /* Leave room for the reading column, note gap, and outer gutter. */
+    @media screen and (min-width: 60rem) {
+      :is(p, li) > :is(.sidenote, .marginnote),
+      :is(p, li) > .margin-toggle:checked + label + :is(.sidenote, .marginnote) {
+        --note-width: min(14rem, calc(90vw - var(--reading-width) - 3rem));
+        display: block;
+        float: right;
+        clear: right;
+        width: var(--note-width);
+        margin: 0 calc(-1.75rem - var(--note-width)) 0.5rem 0;
+        overflow-wrap: anywhere;
+      }
+
+      .margin-toggle,
+      .margin-toggle + label:not(.sidenote-number) {
+        display: none;
+      }
+
+      .margin-toggle + .sidenote-number {
+        cursor: auto;
+        text-decoration: none;
+      }
+    }
+
+    math[display="block"] {
+      margin-block: 0.55rem;
+    }
+
+    p:has(> math[display="block"]) {
+      overflow-x: auto;
+    }
+
+    @media screen and (min-width: 68rem) {
+      body > figure:has(> figcaption) {
+        display: grid;
+        grid-template-columns: minmax(0, var(--reading-width)) minmax(8rem, 14rem);
+        gap: 1.75rem;
+        max-width: 57.75rem;
+        align-items: start;
+      }
+
+      body > figure > figcaption {
+        margin-top: 0.2rem;
+      }
+    }
+
+    @media screen and (max-width: 48rem) {
+      body {
+        padding: 1.6rem 1.25rem 3rem;
+        font-size: 1rem;
+      }
+    }
+
+    @media print {
+      html {
+        background: #fff;
+      }
+
+      body {
+        max-width: none;
+        padding: 0;
+      }
+
+      body > :is(header, nav, p, ul, ol, dl, blockquote, pre, hr, figure, h1, h2, h3, h4, h5, h6) {
+        max-width: none;
+      }
+
+      .math-statement,
+      .math-proof {
+        max-width: none;
+      }
+
+      .margin-toggle,
+      .margin-toggle + label {
+        display: none;
+      }
+
+      .sidenote,
+      .marginnote {
+        display: block;
+      }
+
+      body > figure,
+      .fullwidth > figure {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">호크스 과정 부록 — 사건이 다음 사건을 부를 때</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#두-사건이-일어난-뒤의-강도를-읽는다"
+id="toc-두-사건이-일어난-뒤의-강도를-읽는다">1. 두 사건이 일어난 뒤의
+강도를 읽는다</a></li>
+<li><a href="#사건-하나가-직접-낳는-후속-사건-수"
+id="toc-사건-하나가-직접-낳는-후속-사건-수">2. 사건 하나가 직접 낳는
+후속 사건 수</a></li>
+<li><a href="#두-가지-시뮬레이션" id="toc-두-가지-시뮬레이션">3. 두 가지
+시뮬레이션</a>
+<ul>
+<li><a href="#ogata-솎아내기" id="toc-ogata-솎아내기">3.1 Ogata
+솎아내기</a></li>
+<li><a href="#포아송-군집으로-세대를-만든다"
+id="toc-포아송-군집으로-세대를-만든다">3.2 포아송 군집으로 세대를
+만든다</a></li>
+</ul></li>
+<li><a href="#사건-시각만-보고-모수를-맞춘다"
+id="toc-사건-시각만-보고-모수를-맞춘다">4. 사건 시각만 보고 모수를
+맞춘다</a></li>
+<li><a href="#실제-자료-리지크레스트의-7월로-맞추고-8월에-평가한다"
+id="toc-실제-자료-리지크레스트의-7월로-맞추고-8월에-평가한다">5. 실제
+자료 — 리지크레스트의 7월로 맞추고 8월에 평가한다</a></li>
+<li><a href="#더-잘-맞는-모형에서-무엇이-남는가"
+id="toc-더-잘-맞는-모형에서-무엇이-남는가">6. 더 잘 맞는 모형에서 무엇이
+남는가?</a></li>
+<li><a href="#python으로-다시-해-보기"
+id="toc-python으로-다시-해-보기">7. Python으로 다시 해 보기</a></li>
+</ul>
+</nav>
+<p><a href="../index.html">전체 목차</a> · <a
+href="../index.html#노트">노트 목록</a></p>
+<span id="호크스-과정-부록-사건이-다음-사건을-부를-때"></span>
+<p><strong>핵심 질문.</strong> 사건 직후에 다른 사건이 몰려온다면, 그
+패턴을 어떻게 모의실험하고 실제 사건 시각으로 점검할 수 있는가?</p>
+<p><a href="../volumes/06.html#xref-132a">132A장</a>의 조건부 강도에서
+출발해 두 사건의 예를 손으로 계산한다. 같은 모형을 두 가지 방법으로
+시뮬레이션하고, 미국 리지크레스트 지진 목록의 7월로 모형을 맞춰 8월에
+평가한다. <a href="../examples/hawkes-process.py"
+download="hawkes-process.py">Python 실습 내려받기</a></p>
+<h2 id="두-사건이-일어난-뒤의-강도를-읽는다">1. 두 사건이 일어난 뒤의
+강도를 읽는다</h2>
+<p>카페에 평소 시간당 평균 한 명이 들어온다고 하자. 누군가 들어온
+직후에는 지나가던 사람이 가게를 더 쉽게 눈여겨보고, 이 효과는 시간이
+지나면서 약해진다고 가정한다. 배경 강도를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math>,
+사건 직후 강도의 증가 폭을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math>,
+증가분의 감쇠율을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>β</mi><annotation encoding="application/x-tex">\beta</annotation></semantics></math>로
+두면</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>μ</mi><mo>+</mo><munder><mo>∑</mo><mrow><msub><mi>t</mi><mi>i</mi></msub><mo>&lt;</mo><mi>t</mi></mrow></munder><mi>α</mi><msup><mi>e</mi><mrow><mi>−</mi><mi>β</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>−</mo><msub><mi>t</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">\lambda(t)=\mu+\sum_{t_i&lt;t}\alpha e^{-\beta(t-t_i)}.</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\lambda(t)</annotation></semantics></math>의
+단위는 시간당 사건 수다. 짧은 구간의 조건부 사건 발생 확률은 대략
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi mathvariant="normal">Δ</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">\lambda(t)\,\Delta t</annotation></semantics></math>다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mi>i</mi></msub><mo>&lt;</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">t_i&lt;t</annotation></semantics></math>로
+쓴 것은 사건의 발생 가능성을 평가할 때 <strong>그 사건 자체가 만들어 낼
+강도 상승</strong>을 빼기 위해서다.</p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\mu=1</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\alpha=1</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mn>2</mn></mrow><annotation encoding="application/x-tex">\beta=\log 2</annotation></semantics></math>면
+한 시간마다 각 사건의 기여가 반으로 줄어든다. 1시와 2시에 사건이 나고
+3시까지 추가 사건이 없다면 다음과 같다.</p>
+<table>
+<thead>
+<tr>
+<th>시각</th>
+<th style="text-align: right;">배경</th>
+<th style="text-align: right;">1시 사건</th>
+<th style="text-align: right;">2시 사건</th>
+<th style="text-align: right;">강도</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1시 직전</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>1시 직후</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>2시 직전</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1.5</td>
+</tr>
+<tr>
+<td>2시 직후</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2.5</td>
+</tr>
+<tr>
+<td>3시</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">1.75</td>
+</tr>
+</tbody>
+</table>
+<h2 id="사건-하나가-직접-낳는-후속-사건-수">2. 사건 하나가 직접 낳는
+후속 사건 수</h2>
+<p>강도의 증가분을 시간에 대해 적분하면 사건 하나에 배정되는
+<strong>직접</strong> 후속 사건 수의 평균, 곧 분기비
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>이
+된다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><mi>α</mi><msup><mi>e</mi><mrow><mi>−</mi><mi>β</mi><mi>s</mi></mrow></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>s</mi><mo>=</mo><mfrac><mi>α</mi><mi>β</mi></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">n=\int_0^\infty \alpha e^{-\beta s}\,ds=\frac{\alpha}{\beta}.</annotation></semantics></math></p>
+<p>위 손계산 예에서는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n&gt;1</annotation></semantics></math>이다.
+장기 평균까지 계산할 수 있는 예로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\mu=1</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>0.6</mn></mrow><annotation encoding="application/x-tex">n=0.6</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\beta=2</annotation></semantics></math>를
+택하자. 사건 직후 강도는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mi>n</mi><mi>β</mi><mo>=</mo><mn>1.2</mn></mrow><annotation encoding="application/x-tex">\alpha=n\beta=1.2</annotation></semantics></math>만큼
+뛰고, 직접 후속 사건은 평균 0.6개다. 후속 사건도 새 사건을 낳으므로 배경
+사건 하나를 포함한 군집의 평균 크기는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mn>0.6</mn><mo>+</mo><msup><mn>0.6</mn><mn>2</mn></msup><mo>+</mo><mi>⋯</mi><mo>=</mo><mn>2.5</mn></mrow><annotation encoding="application/x-tex">1+0.6+0.6^2+\cdots=2.5</annotation></semantics></math>다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>n</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0\le n&lt;1</annotation></semantics></math>인
+정상 상태의 평균 강도는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mu/(1-n)</annotation></semantics></math>이다.
+시작 전에 사건이 없다고 놓은 짧은 실험에서는 초반에 이전 세대가 빠져
+있다.</p>
+<h2 id="두-가지-시뮬레이션">3. 두 가지 시뮬레이션</h2>
+<h3 id="ogata-솎아내기">3.1 Ogata 솎아내기</h3>
+<p>지금 배경 외 증가분을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>라
+하자. 다음 사건 전까지
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>는
+감소하므로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>+</mo><mi>z</mi></mrow><annotation encoding="application/x-tex">\mu+z</annotation></semantics></math>를
+강도의 상한으로 삼는다. 이 상한으로 지수 대기시간을 뽑는다. 후보까지
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Δ</mi><annotation encoding="application/x-tex">\Delta</annotation></semantics></math>만큼
+기다리면 강도는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>+</mo><mi>z</mi><msup><mi>e</mi><mrow><mi>−</mi><mi>β</mi><mi mathvariant="normal">Δ</mi></mrow></msup></mrow><annotation encoding="application/x-tex">\mu+ze^{-\beta\Delta}</annotation></semantics></math>다.
+실제 강도와 상한의 비율로 후보를 채택한다. 채택했을 때만
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>β</mi></mrow><annotation encoding="application/x-tex">n\beta</annotation></semantics></math>를
+더한다. <strong>기각했어도 시계는 후보 시각까지 움직인다.</strong>
+후보가 관측 끝을 지나면 종료한다.
+<input type="checkbox" id="sn-hawkes-ogata" class="margin-toggle"><label for="sn-hawkes-ogata" class="sidenote-number" aria-label="출처 1 열기">1</label><span
+class="sidenote"><sup>1</sup>
+<a href="https://www.corssa.ethz.ch/export/sites/corssa/.galleries/articles-pdf/zhuang-touati.pdf_2063069299.pdf#page=12">Zhuang과
+Touati의 지진 목록 시뮬레이션 해설</a>에서 알고리즘 6을
+참조합니다.</span></p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>bound <span class="op">=</span> mu <span class="op">+</span> excitation</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>wait <span class="op">=</span> rng.exponential(<span class="dv">1</span> <span class="op">/</span> bound)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>time <span class="op">+=</span> wait</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>excitation <span class="op">*=</span> np.exp(<span class="op">-</span>beta <span class="op">*</span> wait)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> rng.random() <span class="op">*</span> bound <span class="op">&lt;</span> mu <span class="op">+</span> excitation:</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    events.append(time)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    excitation <span class="op">+=</span> n <span class="op">*</span> beta</span></code></pre></div>
+<p>시간이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Δ</mi><annotation encoding="application/x-tex">\Delta</annotation></semantics></math>
+지난 동안 이전 사건의 기여가 모두 같은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mi>−</mi><mi>β</mi><mi mathvariant="normal">Δ</mi></mrow></msup><annotation encoding="application/x-tex">e^{-\beta\Delta}</annotation></semantics></math>만큼
+줄어든다. 그래서 과거 사건을 매번 훑지 않고 합계 하나만 갱신한다.</p>
+<h3 id="포아송-군집으로-세대를-만든다">3.2 포아송 군집으로 세대를
+만든다</h3>
+<p>창 안의 배경 사건 수를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">Poisson</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>μ</mi><mi>T</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\operatorname{Poisson}(\mu T)</annotation></semantics></math>에서
+뽑고, 주어진 개수의 시각을 균등분포로 뽑는다. 각 사건에 대해 직접 자손의
+수를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">Poisson</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\operatorname{Poisson}(n)</annotation></semantics></math>에서,
+자손까지의 대기시간을 평균
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>β</mi></mrow><annotation encoding="application/x-tex">1/\beta</annotation></semantics></math>인
+지수분포에서 뽑는다. 창 밖에 떨어진 자손은 그 뒤의 후손도 창 밖이므로
+넘긴다.</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>events <span class="op">=</span> <span class="bu">list</span>(rng.uniform(<span class="dv">0</span>, end, rng.poisson(mu <span class="op">*</span> end)))</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> parent <span class="kw">in</span> events:</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    children <span class="op">=</span> parent <span class="op">+</span> rng.exponential(<span class="dv">1</span> <span class="op">/</span> beta, rng.poisson(n))</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    events.extend(children[children <span class="op">&lt;</span> end])</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>times <span class="op">=</span> np.sort(events)</span></code></pre></div>
+<p>새 자손을 리스트의 뒤에 붙이므로 이후에 그 자손도 부모로 처리된다.
+솎아내기는 시간순으로, 군집 방법은 부모를 먼저 만든 뒤 자손을 만든다. 위
+모수로 길이 500인 관측창을 100번씩 모의실험하니, 단위시간당 평균 사건
+수는 솎아내기 <strong>2.492</strong>, 군집 <strong>2.483</strong>이었다.
+정상 상태의 기준값 2.5에 가깝다. 두 방법을 더 비교하려면 짧은 사건
+간격이 얼마나 자주 나오는지, 같은 길이의 창마다 사건 수가 얼마나
+흔들리는지도 살핀다.</p>
+<h2 id="사건-시각만-보고-모수를-맞춘다">4. 사건 시각만 보고 모수를
+맞춘다</h2>
+<p>우도는 실제 사건 시각에 높은 강도를 주면 올라가고, 관측창 내내 강도를
+높여 두면 적분 항만큼 내려간다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℓ</mi><mo>=</mo><munder><mo>∑</mo><mrow><mn>0</mn><mo>≤</mo><msub><mi>t</mi><mi>i</mi></msub><mo>&lt;</mo><mi>T</mi></mrow></munder><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>λ</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msubsup><mo>∫</mo><mn>0</mn><mi>T</mi></msubsup><mi>λ</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\ell=\sum_{0\le t_i&lt;T}\log\lambda(t_i)-\int_0^T\lambda(t)\,dt.</annotation></semantics></math></p>
+<p>배경이 적분에 보태는 양은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">\mu T</annotation></semantics></math>이고
+사건 하나가 창 끝까지 보태는 양은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>β</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo>−</mo><msub><mi>t</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">n(1-e^{-\beta(T-t_i)})</annotation></semantics></math>이다.
+끝에 가까운 사건은 강도를 올리더라도 창 안에 영향을 미칠 시간이
+짧다.</p>
+<p>사건
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+직전까지의 지수항 합을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>r</mi><mi>i</mi></msub><annotation encoding="application/x-tex">r_i</annotation></semantics></math>로
+둔다. 첫 사건에 대해서는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mn>1</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">r_1=0</annotation></semantics></math>이고
+그 뒤에는</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mi>i</mi></msub><mo>=</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>β</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mi>i</mi></msub><mo>−</mo><msub><mi>t</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow></msup><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><msub><mi>r</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><mi>λ</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>μ</mi><mo>+</mo><mi>n</mi><mi>β</mi><msub><mi>r</mi><mi>i</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">r_i=e^{-\beta(t_i-t_{i-1})}(1+r_{i-1}),\qquad
+\lambda(t_i)=\mu+n\beta r_i.</annotation></semantics></math></p>
+<p>괄호 안의 1이 직전 사건이다. 이 점화식을 사용하면 사건 시각 하나당
+계산량이 일정하다. 실습은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>,</mo><mi>β</mi></mrow><annotation encoding="application/x-tex">\mu,\beta</annotation></semantics></math>의
+로그와
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>을
+수치 최적화하고,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>n</mi><mo>≤</mo><mn>0.999</mn></mrow><annotation encoding="application/x-tex">0\le n\le0.999</annotation></semantics></math>로
+제한한다. 초기 감쇠율을 세 가지로 바꾸어 실행하고 우도가 가장 높은 수렴
+결과를 택한다.</p>
+<h2 id="실제-자료-리지크레스트의-7월로-맞추고-8월에-평가한다">5. 실제
+자료 — 리지크레스트의 7월로 맞추고 8월에 평가한다</h2>
+<p>USGS 목록에서 2019년 7월 1일 0시부터 9월 1일 0시 직전까지(UTC), 북위
+35.77도·서경 117.60도에서 반경 50 km 이내에 있는 규모 2.5 이상 지진을
+가져왔다. 위치와 규모는 표본을 고르는 데 쓰고 모형은 사건 시각만
+사용했다. 7월로 모수를 맞춘 뒤 8월에는 그 값을 고정했다. 8월 시각을
+평가할 때는 그 시각 직전까지 실제로 관측한 7월과 8월 사건을 사용한다. 매
+사건 직전의 조건부 예측을 비교하는 방식이다.
+<input type="checkbox" id="sn-hawkes-usgs" class="margin-toggle"><label for="sn-hawkes-usgs" class="sidenote-number" aria-label="출처 2 열기">2</label><span
+class="sidenote"><sup>2</sup>
+<a href="https://earthquake.usgs.gov/fdsnws/event/1/">USGS 지진 목록
+API</a>는 기간, 위치와 반경, 최소 규모를 지정할 수 있습니다. 카탈로그
+정정에 따라 재조회 수치가 달라질 수 있습니다.</span></p>
+<table style="width:99%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;">최소 규모</th>
+<th style="text-align: right;">7월·8월 건수</th>
+<th style="text-align: right;">호크스
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math>
+(일당)</th>
+<th
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math></th>
+<th style="text-align: right;">감쇠 시간
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>β</mi></mrow><annotation encoding="application/x-tex">1/\beta</annotation></semantics></math></th>
+<th style="text-align: right;">8월 로그우도 포아송 / 호크스</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">2.5</td>
+<td style="text-align: right;">2,404 · 151</td>
+<td style="text-align: right;">7.79</td>
+<td style="text-align: right;">0.900</td>
+<td style="text-align: right;">약 32분</td>
+<td style="text-align: right;">−1,747.01 / 13.88</td>
+</tr>
+<tr>
+<td style="text-align: right;">3.0</td>
+<td style="text-align: right;">1,034 · 39</td>
+<td style="text-align: right;">4.57</td>
+<td style="text-align: right;">0.863</td>
+<td style="text-align: right;">약 23분</td>
+<td style="text-align: right;">−897.22 / −98.56</td>
+</tr>
+</tbody>
+</table>
+<p>두 규모 기준에서 호크스의 8월 로그우도가 더 높았다. 그러나 7월의
+평균을 그대로 쓴 일정 강도 포아송은 비교 기준 중 하나다. 7월에는 규모가
+큰 지진 뒤에 사건이 몰렸으므로, 시간에 따라 배경 강도가 바뀌는 포아송
+모형도 후속 비교로 적절하다. 이 비교만으로 개별 사건의 촉발 관계를
+확인할 수는 없다.</p>
+<h2 id="더-잘-맞는-모형에서-무엇이-남는가">6. 더 잘 맞는 모형에서 무엇이
+남는가?</h2>
+<p>인접 사건 사이의 실제 시간을 그 사이의 <strong>누적 강도</strong>로
+바꿔 읽는다. 모형이 맞으면 이 새 시간 간격은 평균 1의 지수분포를 따른다.
+8월 안에 양 끝이 있는 간격만 쓰면, 규모 2.5 이상에서 경험분포와 지수분포
+사이의 최대 차이(KS 거리)는 포아송 <strong>0.667</strong>, 호크스
+<strong>0.423</strong>이다. 규모 3.0 이상에서는 각각
+<strong>0.722</strong>, <strong>0.528</strong>이다. 표본 크기가 다른 두
+규모 기준의 거리를 직접 순위처럼 비교하기보다 각 기준 안에서 포아송과
+호크스를 비교한다.</p>
+<figure>
+<img src="../assets/hawkes-ridgecrest-holdout.png"
+alt="리지크레스트 일별 지진 수와 8월 재척도화 간격의 분위수 비교" />
+<figcaption aria-hidden="true">리지크레스트 일별 지진 수와 8월 재척도화
+간격의 분위수 비교</figcaption>
+</figure>
+<p>왼쪽 그림의 세로 점선이 8월 시작이다. 오른쪽 그림은 지수분포의 중앙부
+분위수와 재척도화한 간격의 분위수를 비교한다. 맞는 모형이라면 대각선
+가까이에 놓여야 한다. 호크스가 대각선에 가까워지지만 점의 상당 부분이
+여전히 대각선 위에 있다. 규모 2.5 기준으로 8월의 실제 사건 수는 하루
+평균
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>151</mn><mi>/</mi><mn>31</mn><mo>≈</mo><mn>4.87</mn></mrow><annotation encoding="application/x-tex">151/31\approx4.87</annotation></semantics></math>개다.
+그런데 7월에 맞춘 호크스 모형의 배경 강도만 하루 7.79개이고, 자기여기
+항은 여기에 증가분을 더한다. 사건 수가 줄어든 8월을 7월에 맞춘 배경
+강도로 읽으면, 사건이 오지 않은 구간에도 강도를 과하게 쌓는 이유를
+여기서 볼 수 있다. 하나의 지수 감쇠가 긴 여진 꼬리까지 설명할 수 있는지,
+규모를 무시해도 되는지, 큰 지진 직후 작은 사건이 덜 검출되었는지 추가로
+물을 수 있다. <span>점과정 연구 부록</span>에서는 규모를 반영하고 여러
+사건열을 비교한다. <span>호크스 과정의 선형대수 부록</span>에서는 여러
+사건 유형이 서로 촉발할 때 분기비가 행렬로 바뀌는 과정을 본다.</p>
+<h2 id="python으로-다시-해-보기">7. Python으로 다시 해 보기</h2>
+<p>Python 3.10 이상과 NumPy·SciPy를 사용한다. 그림을 저장하려면
+Matplotlib도 설치한다. 저장소 루트에서 실행하면 모의실험 결과와 적합
+모수, 검증 점수가 출력된다.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pip install numpy scipy matplotlib</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> examples/hawkes-process.py <span class="at">--save-csv</span> ridgecrest.csv <span class="at">--plot</span> ridgecrest.png</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> examples/hawkes-process.py <span class="at">--csv</span> ridgecrest.csv</span></code></pre></div>
+<p>다운로드한 실습 파일만 있다면 경로를 파일명으로 바꾸면 된다. 저장한
+CSV를 다시 읽으면 같은 목록으로 수치를 비교할 수 있다. 배경 강도나
+분기비를 바꿔 두 시뮬레이터의 평균 건수를 비교해 보자. 분기비를 그대로
+두고 감쇠율만 올리면 평균 군집 크기는 같지만 자손이 부모 가까이에
+모인다. <strong>총 몇 건이 오는가와 얼마나 빨리 몰려오는가는 별개의
+질문</strong>이다.</p>
+<div id="feedback-note" class="volume-feedback">
+<p><a
+href="mailto:addition.and.multiplication@gmail.com?subject=%E3%80%8A%EB%8D%94%ED%95%98%EA%B8%B0%EC%99%80%20%EA%B3%B1%ED%95%98%EA%B8%B0%E3%80%8B%20%ED%98%B8%ED%81%AC%EC%8A%A4%20%EA%B3%BC%EC%A0%95%20%EB%B6%80%EB%A1%9D%20%E2%80%94%20%EC%82%AC%EA%B1%B4%EC%9D%B4%20%EB%8B%A4%EC%9D%8C%20%EC%82%AC%EA%B1%B4%EC%9D%84%20%EB%B6%80%EB%A5%BC%20%EB%95%8C%EC%97%90%20%EB%8C%80%ED%95%9C%20%EC%9D%98%EA%B2%AC">이
+부록에 의견 보내기</a></p>
+</div>
+</body>
+</html>
