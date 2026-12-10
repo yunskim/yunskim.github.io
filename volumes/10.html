@@ -492,14 +492,34 @@
     }
 
     .page-jump button {
-      min-width: 44px;
-      min-height: 44px;
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 34px;
       padding: 0;
       border: 0;
       background: transparent;
       color: #294c3e;
-      font: 1.15rem/1 var(--book-sans);
       cursor: pointer;
+    }
+
+    .page-jump-icon {
+      display: grid;
+      grid-auto-rows: 5px;
+      align-items: center;
+    }
+
+    .page-jump-icon span {
+      box-sizing: border-box;
+      width: 8px;
+      height: 8px;
+      border-top: 2px solid currentColor;
+      border-left: 2px solid currentColor;
+      transform: translateY(2px) rotate(45deg);
+    }
+
+    .page-jump-icon.is-down {
+      transform: rotate(180deg);
     }
 
     .page-jump button + button {
@@ -593,15 +613,19 @@
         return chapter ? "#" + chapter.anchor.id : neighbors?.[direction] ?? null;
       }
 
-      for (const [action, symbol, label] of [
-        ["top", "↑", "맨 위로"],
-        ["previous", "‹", "이전 장"],
-        ["next", "›", "다음 장"],
-        ["bottom", "↓", "맨 아래로"],
+      for (const [action, label, down, count] of [
+        ["top", "맨 위로", false, 2],
+        ["previous", "이전 장", false, 1],
+        ["next", "다음 장", true, 1],
+        ["bottom", "맨 아래로", true, 2],
       ]) {
         const button = document.createElement("button");
         button.type = "button";
-        button.textContent = symbol;
+        const icon = document.createElement("span");
+        icon.className = down ? "page-jump-icon is-down" : "page-jump-icon";
+        icon.setAttribute("aria-hidden", "true");
+        for (let i = 0; i < count; i++) icon.append(document.createElement("span"));
+        button.append(icon);
         button.title = label;
         button.setAttribute("aria-label", label);
         button.addEventListener("click", () => {
