@@ -250,12 +250,14 @@
         page-break-after: avoid;
       }
     }  </style>
+  <link rel="preconnect" data-external="1" href="https://fonts.googleapis.com">
+  <link rel="preconnect" data-external="1" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" data-external="1" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400..700&amp;family=Noto+Serif+KR:wght@400..700&amp;display=swap">
   <style>
     /* Adapt the Tufte CSS layout to Pandoc's flat book markup. */
     html {
-      --book-serif: "Noto Serif KR", "Noto Serif CJK KR", serif;
-      --book-sans: "Noto Sans KR", "Noto Sans CJK KR", sans-serif;
+      --book-serif: "Noto Serif KR", "Noto Serif CJK KR", "AppleMyungjo", "Nanum Myeongjo", serif;
+      --book-sans: "Noto Sans KR", "Noto Sans CJK KR", "Apple SD Gothic Neo", sans-serif;
       --book-mono: Consolas, "Liberation Mono", Menlo, Courier, monospace;
       --reading-width: 42rem;
       color: #111;
@@ -722,8 +724,6 @@
       window.addEventListener("resize", updateChapterButtons);
     });
   </script>
-<meta name="description" content="《더하기와 곱하기》 — 제8편 확률과 통계로 불확실성을 읽다. 주요 내용: 확률공간과 사건, 확률의 역설과 희귀성 (Probability Paradoxes and Rare Events) — 어떤 확률측도를 선택할 것인가?.">
-<link rel="canonical" href="https://yunskim.github.io/volumes/06.html">
 </head>
 <body>
 <header id="title-block-header">
@@ -942,6 +942,9 @@ href="#w장-베이지안-내부의-논쟁-bayesian-inference-and-scientific-reas
 id="toc-w장-베이지안-내부의-논쟁-bayesian-inference-and-scientific-reasoning-믿음의-갱신만으로-과학적-추론이-끝나는가">129W장
 베이지안 내부의 논쟁 (Bayesian Inference and Scientific Reasoning) —
 믿음의 갱신만으로 과학적 추론이 끝나는가?</a></li>
+<li><a href="#x장-마르코프-연쇄-몬테카를로-markov-chain-monte-carlo"
+id="toc-x장-마르코프-연쇄-몬테카를로-markov-chain-monte-carlo">129X장
+마르코프 연쇄 몬테카를로 (Markov Chain Monte Carlo)</a></li>
 </ul></li>
 <li><a href="#제16b부-베이즈-추론과-정보이론의-응용"
 id="toc-제16b부-베이즈-추론과-정보이론의-응용">제16B부 베이즈 추론과
@@ -6138,8 +6141,16 @@ id="a장-분포의-관계-relationships-between-distributions-같은-실험-다�
 </tr>
 </tbody>
 </table>
-<p>이름을 정리하는 표만으로는 관계를 이해하기 어렵다. 실제 계산으로
-연결한다.</p>
+<figure>
+<img src="../assets/probability-distribution-relationships.svg"
+alt="이산 시행과 연속시간의 분포 관계. 가로 화살표는 시간 세분화에 따른 극한, 세로 화살표는 독립합을 나타낸다. 아래에는 사건 수와 도착시간의 대응 및 조건화·혼합을 표시했다." />
+<figcaption aria-hidden="true">이산 시행과 연속시간의 분포 관계. 가로
+화살표는 시간 세분화에 따른 극한, 세로 화살표는 독립합을 나타낸다.
+아래에는 사건 수와 도착시간의 대응 및 조건화·혼합을
+표시했다.</figcaption>
+</figure>
+<p>표의 같은 행은 비슷한 질문을 뜻한다. 그림의 화살표에는 한 분포에서
+다른 분포를 얻기 위해 하는 계산을 적었다.</p>
 <h4
 id="a.1-기하분포에서-지수분포-geometric-distribution-exponential-distribution">123A.1
 기하분포에서 지수분포 (geometric distribution; exponential
@@ -12242,14 +12253,13 @@ P2.2절</a>에서도 공유 프레일티로 환자별 재입원 위험의 차이
 표현한다(대장암 재입원 자료의 감마 분산 2.04).</p>
 <h4 id="a.4-계산과-진단.">129A.4 계산과 진단.</h4>
 <p><a id="xref-129a-4"></a></p>
-<p>동전 예는 정규화 적분을 직접 계산하고 격자 근사로도 확인한다. 모수가
-많아지면 마르코프 연쇄 몬테카를로(MCMC) 표본으로 사후평균과 예측확률을
-근사한다. 여러 연쇄의 궤적,
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>R</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\widehat R</annotation></semantics></math>,
-유효 표본 크기로 계산을 점검한다. 이어 사후분포에서 모수를 뽑아 새
-기록을 만들고, 관측 기록의 통계량을 재현하는지 본다. 앞면 횟수가
-그럴듯해도 연속해서 앞면이 나온 최장 길이가 모형에서 드물다면 시행의
-독립성을 다시 살펴볼 이유가 생긴다.</p>
+<p>동전 예는 정규화 적분을 직접 계산하고 격자 근사로도 확인한다. 적분이
+어려워지면 <a href="#xref-129x">129X장의 마르코프 연쇄
+몬테카를로(MCMC)</a>로 사후평균과 예측확률을 근사할 수 있다. 같은 동전
+예에서 후보를 제안하고 받아들이는 과정을 먼저 확인한다. 이어
+사후분포에서 모수를 뽑아 새 기록을 만들고, 관측 기록의 통계량을
+재현하는지 본다. 앞면 횟수가 그럴듯해도 연속해서 앞면이 나온 최장 길이가
+모형에서 드물다면 시행의 독립성을 다시 살펴볼 이유가 생긴다.</p>
 <h4
 id="a.5-같은-자료를-빈도주의와-베이즈의-두-질문으로-읽기.-frequentist">129A.5
 같은 자료를 빈도주의와 베이즈의 두 질문으로 읽기. (frequentist)</h4>
@@ -12596,9 +12606,11 @@ MCMC를 행렬로 보기: 작은 상태공간의 메트로폴리스 전이행렬
 eigenvalue)</h4>
 <p><a id="xref-129b-4"></a></p>
 <p><a id="129b4-mcmc를-행렬로-보기-작은-상태공간의-메트로폴리스-전이행렬에서-사후분포는-고유값-1의-고유벡터다"></a></p>
-<p>상세 균형 때문에 고유값이 모두 실수이고, 기약·비주기 사슬에서는 정상
-모드를 제외한 최대 고유값 절댓값이 최악의 경우 수렴률을 정한다. 음의
-모드는 부호를 바꾸며 감쇠한다</p>
+<p><a href="#xref-129x-2">129X.2절의 동전 예</a>에서 상세 균형이 어떻게
+성립하는지 확인했다. 이 전이를 행렬로 쓰면 상세 균형 때문에 고유값이
+모두 실수이고, 기약·비주기 사슬에서는 정상 모드를 제외한 최대 고유값
+절댓값이 최악의 경우 수렴률을 정한다. 음의 모드는 부호를 바꾸며
+감쇠한다</p>
 <h4
 id="b.5-정보로-본-갱신-사후분포와-사전분포-사이-kl-발산의-기댓값은-모수와-자료의-상호정보125a.3절다.-posterior-distribution-prior-distribution-expectation">129B.5
 정보로 본 갱신: 사후분포와 사전분포 사이 KL 발산의 기댓값은 모수와
@@ -12773,6 +12785,8 @@ MCMC: 메트로폴리스, 깁스, 해밀턴 몬테카를로를 직접 짜고
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>R</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\widehat R</annotation></semantics></math>과
 유효 표본 크기로 점검하기 (Monte Carlo; Hamiltonian)</h4>
 <p><a id="xref-129c-10"></a></p>
+<p><a href="#xref-129x">129X장</a>에서 MCMC의 정의와 동전 예를 먼저 읽을
+수 있다.</p>
 <p><a id="129c10-mcmc-메트로폴리스-깁스-해밀턴-몬테카를로를-직접-짜고-widehat-r과-유효-표본-크기로-점검하기"></a></p>
 <p><strong>선행:</strong> <a href="#xref-129a">129A</a>–<a
 href="#xref-129b">129B장</a>. <a href="#xref-129c-8">129C.8</a>–<a
@@ -19209,6 +19223,133 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb8-1"><a hr
 할 것인가, 순차적 규칙의 전체 오류를 보장할 것인가, 모형의 참 확률과
 예측 가중치 중 무엇을 원하는가, 초모수의 불확실성을 통합할 것인가.
 단순히 베이즈 공식을 적용하는 것으로는 이 질문들에 답할 수 없다.</p>
+<h3 id="x장-마르코프-연쇄-몬테카를로-markov-chain-monte-carlo">129X장
+마르코프 연쇄 몬테카를로 (Markov Chain Monte Carlo)</h3>
+<p><a id="xref-129x"></a></p>
+<p><strong>핵심 질문:</strong> 사후분포의 정규화 상수를 몰라도, 그
+분포에 따른 평균과 예측확률을 구할 수 있는가?</p>
+<h4 id="x.1-분포를-직접-적분하는-대신-상태를-옮긴다">129X.1 분포를 직접
+적분하는 대신 상태를 옮긴다</h4>
+<p><a id="xref-129x-1"></a></p>
+<p><strong>정의 (마르코프 연쇄 몬테카를로, Markov chain Monte
+Carlo).</strong> 관심 있는 분포를 정상분포로 갖도록 마르코프 연쇄를
+만들고, 그 연쇄가 방문한 상태들을 이용해 평균이나 확률을 근사하는
+방법이다. 마르코프 연쇄에서는 다음 상태의 확률을 정하는 데 현재 상태만
+사용한다. 정상분포는 현재 상태가 그 분포를 따를 때 한 번 움직인 뒤에도
+그대로 유지되는 분포다.</p>
+<p>우리는 보통 한 점에서 출발한다. 연쇄가 충분히 상태 공간을 오갈 수
+있고 장기 평균이 목표분포의 평균으로 수렴하는 조건을 만족하면, 방문한
+상태에서 관심량을 계산해 그 값들을 평균할 수 있다. 이웃한 표본들은 서로
+의존할 수 있다.</p>
+<h4 id="x.2-동전의-앞면-확률을-아홉-칸에서-추정한다">129X.2 동전의 앞면
+확률을 아홉 칸에서 추정한다</h4>
+<p><a id="xref-129x-2"></a></p>
+<p><a href="#xref-129a">129A장의 동전</a>을 열 번 던져 앞면이 일곱 번
+나왔다. 가능한 앞면 확률을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.1</mn><mo>,</mo><mn>0.2</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>0.9</mn></mrow><annotation encoding="application/x-tex">0.1,0.2,\ldots,0.9</annotation></semantics></math>
+아홉 개로 제한하고 모두 같은 사전확률을 주자. 사후 가중치는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>p</mi><mn>7</mn></msup><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">w(p)=p^7(1-p)^3</annotation></semantics></math>에
+비례한다. 관심량은 다음 두 번이 모두 앞면일 확률이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>를
+안다면 이 확률은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>p</mi><mn>2</mn></msup><annotation encoding="application/x-tex">p^2</annotation></semantics></math>이므로,
+우리가 구할 값은 사후분포에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>p</mi><mn>2</mn></msup><annotation encoding="application/x-tex">p^2</annotation></semantics></math>의
+평균이다.</p>
+<p><strong>메트로폴리스 한 걸음.</strong> 현재
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>에서
+아홉 칸 중 하나를 같은 확률로 뽑아 후보
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>p</mi><mo>′</mo></msup><annotation encoding="application/x-tex">p&#39;</annotation></semantics></math>로
+삼는다. 후보를 받아들일 확률은</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>,</mo><msup><mi>p</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mfrac><mrow><mi>w</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>p</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mi>w</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\alpha(p,p&#39;)=\min\left(1,\frac{w(p&#39;)}{w(p)}\right).</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.6</mn><annotation encoding="application/x-tex">0.6</annotation></semantics></math>에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.7</mn><annotation encoding="application/x-tex">0.7</annotation></semantics></math>을
+제안하면 가중치가 커져 반드시 옮긴다. 거꾸로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.7</mn><annotation encoding="application/x-tex">0.7</annotation></semantics></math>에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.6</mn><annotation encoding="application/x-tex">0.6</annotation></semantics></math>을
+제안하면 수락확률은 약
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.81</mn><annotation encoding="application/x-tex">0.81</annotation></semantics></math>이다.
+이때
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>과
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>
+사이에서 뽑은 난수가
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.90</mn><annotation encoding="application/x-tex">0.90</annotation></semantics></math>이라면
+그대로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.7</mn><annotation encoding="application/x-tex">0.7</annotation></semantics></math>에
+머문다. <strong>머문 상태도 그 단계의 표본으로 센다.</strong></p>
+<p>정규화 상수는 두 가중치의 비에서 약분된다. 두 칸 사이의 후보 제안
+확률은 양방향 모두
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>9</mn></mrow><annotation encoding="application/x-tex">1/9</annotation></semantics></math>다.
+따라서 가중치에 제안 확률과 수락 확률을 곱한 값은 양방향 모두
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mn>9</mn></mfrac><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>w</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>w</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>p</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\frac{1}{9}\min(w(p),w(p&#39;))</annotation></semantics></math>이다.
+이처럼 두 칸 사이에서 오가는 확률의 흐름이 맞는 조건을 <strong>상세
+균형</strong>이라 한다. 그 결과 사후분포는 한 걸음 뒤에도 유지된다. 이
+예에서는 모든 칸으로 이동할 확률이 양수이고 제자리에 머물 수도 있으므로,
+장기 방문 비율이 사후확률로 수렴한다. 행렬로 보면 사후확률을 담은 행벡터
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>π</mi><annotation encoding="application/x-tex">\pi</annotation></semantics></math>가
+전이행렬
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>에
+대해
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi><mi>P</mi><mo>=</mo><mi>π</mi></mrow><annotation encoding="application/x-tex">\pi P=\pi</annotation></semantics></math>를
+만족한다. <a href="#xref-129b-4">129B.4절</a></p>
+<div class="sourceCode" id="cb9"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> random <span class="im">import</span> Random</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> Random(<span class="dv">42</span>)</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>grid <span class="op">=</span> [i <span class="op">/</span> <span class="dv">10</span> <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">10</span>)]</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>weights <span class="op">=</span> {p: p<span class="op">**</span><span class="dv">7</span> <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> p)<span class="op">**</span><span class="dv">3</span> <span class="cf">for</span> p <span class="kw">in</span> grid}</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>p <span class="op">=</span> grid[<span class="dv">0</span>]</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>samples <span class="op">=</span> []</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> step <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">51_000</span>):</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>    candidate <span class="op">=</span> rng.choice(grid)</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>    acceptance <span class="op">=</span> <span class="bu">min</span>(<span class="dv">1</span>, weights[candidate] <span class="op">/</span> weights[p])</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> rng.random() <span class="op">&lt;</span> acceptance:</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>        p <span class="op">=</span> candidate</span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> step <span class="op">&gt;=</span> <span class="dv">1_000</span>:</span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>        samples.append(p)</span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>estimate <span class="op">=</span> <span class="bu">sum</span>(p<span class="op">**</span><span class="dv">2</span> <span class="cf">for</span> p <span class="kw">in</span> samples) <span class="op">/</span> <span class="bu">len</span>(samples)</span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>exact_grid <span class="op">=</span> <span class="bu">sum</span>(p<span class="op">**</span><span class="dv">2</span> <span class="op">*</span> weights[p] <span class="cf">for</span> p <span class="kw">in</span> grid) <span class="op">/</span> <span class="bu">sum</span>(weights.values())</span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;MCMC: </span><span class="sc">{</span>estimate<span class="sc">:.4f}</span><span class="ss">, 격자의 정확한 값: </span><span class="sc">{</span>exact_grid<span class="sc">:.4f}</span><span class="ss">&quot;</span>)</span></code></pre></div>
+<p>앞의 1,000단계는 초기 상태의 영향을 줄이기 위해 평균에서 뺐다. 검산에
+쓴 정확한 값도 아홉 칸 모형의 값이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>가
+연속적으로 움직일 수 있는 <a href="#xref-129a">129A장</a>의 답은 별개의
+적분에서 얻는다.</p>
+<h4 id="x.3-모수가-여러-개일-때는-어느-쪽으로-움직이는가">129X.3 모수가
+여러 개일 때는 어느 쪽으로 움직이는가?</h4>
+<p><a id="xref-129x-3"></a></p>
+<p><strong>깁스 표본추출(Gibbs sampling).</strong> 모수가 두 개라면 둘째
+값을 고정하고 첫째 값을 그 조건에서의 사후분포로부터 뽑는다. 이어 방금
+뽑은 첫째 값을 고정하고 둘째 값을 뽑는다. 모수별 조건부분포에서 직접
+뽑기 쉬울 때 유용하다. 두 모수가 강하게 얽혀 있으면 한 좌표씩 움직이는
+연쇄는 천천히 탐색할 수 있다.</p>
+<p><strong>해밀턴 몬테카를로(Hamiltonian Monte Carlo, HMC).</strong>
+미분 가능한 연속 목표밀도에서는 로그 밀도의 기울기를 이용할 수 있다.
+보조 운동량을 뽑고, 기울기에 따라 운동량과 위치를 여러 번 갱신해
+한꺼번에 이동할 후보를 만든다. 마지막 수락 단계에서 수치적분의 오차를
+보정한다. 알고리즘별 계산 실습은 <a
+href="#xref-129c-10">129C.10절</a>에서 이어진다.</p>
+<h4 id="x.4-표본을-믿기-전에-무엇을-보는가">129X.4 표본을 믿기 전에
+무엇을 보는가?</h4>
+<p><a id="xref-129x-4"></a></p>
+<p>서로 다른 곳에서 여러 연쇄를 출발시켜 궤적이 비슷한 범위를 탐색하는지
+본다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>R</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\widehat R</annotation></semantics></math>이
+1에 가까운지는 연쇄 사이의 일치를 점검하는 한 방법이다. 유효 표본
+크기(ESS)는 관심량을 추정할 때 연쇄가 준 정보가 독립 표본 몇 개에
+해당하는지 가늠한다. 예측확률이 관심사라면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>뿐
+아니라
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>p</mi><mn>2</mn></msup><annotation encoding="application/x-tex">p^2</annotation></semantics></math>의
+표본도 점검한다. 몬테카를로 표준오차(MCSE)는 표본을 다시 생성했을 때
+추정값이 얼마나 흔들릴지 재는 척도다.</p>
+<p>핵심 질문으로 돌아가자. 목표분포의 정규화 상수가 약분되는 전이 규칙을
+만들면, 방문한 상태에서 관심량을 계산해 평균으로 근사할 수 있다. 여러
+연쇄의 진단은 그 근사의 품질을 살피는 데 쓰인다. 자료에서 보이는 특징을
+모형이 재현하는지는 <a href="#xref-129a-4">129A.4절</a>의 사후예측
+점검에서 따로 확인한다.</p>
 <h2 id="제16b부-베이즈-추론과-정보이론의-응용">제16B부 베이즈 추론과
 정보이론의 응용</h2>
 <p><strong>핵심 질문:</strong> 관측만으로 답이 정해지지 않을 때 어떤
@@ -22017,41 +22158,41 @@ style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/
 </tbody>
 </table>
 <p><strong>Python</strong></p>
-<div class="sourceCode" id="cb9"><pre
-class="sourceCode python"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> math <span class="im">import</span> cos, exp, log, log2, pi, sqrt</span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> show(label, value):</span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>label<span class="sc">}</span><span class="ss"> </span><span class="sc">{</span>value<span class="sc">:.10f}</span><span class="ss">&quot;</span>)</span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> uniform_samples(count):</span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>    <span class="co"># A small generator with a fixed seed.</span></span>
-<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>    seed <span class="op">=</span> <span class="dv">1</span></span>
-<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(count):</span>
-<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>        seed <span class="op">=</span> (<span class="dv">48271</span> <span class="op">*</span> seed) <span class="op">%</span> <span class="dv">2147483647</span></span>
-<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>        <span class="cf">yield</span> seed <span class="op">/</span> <span class="dv">2147483647</span></span>
-<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>show(<span class="st">&quot;mixed&quot;</span>, <span class="fl">0.25</span> <span class="op">+</span> <span class="fl">0.75</span> <span class="op">*</span> <span class="fl">0.5</span>)</span>
-<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>likelihood <span class="op">=</span> [<span class="fl">0.5</span><span class="op">**</span><span class="dv">10</span>, <span class="fl">0.75</span><span class="op">**</span><span class="dv">7</span> <span class="op">*</span> <span class="fl">0.25</span><span class="op">**</span><span class="dv">3</span>]</span>
-<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>mass <span class="op">=</span> [<span class="fl">0.5</span> <span class="op">*</span> value <span class="cf">for</span> value <span class="kw">in</span> likelihood]</span>
-<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>show(<span class="st">&quot;posterior&quot;</span>, mass[<span class="dv">1</span>] <span class="op">/</span> <span class="bu">sum</span>(mass))</span>
-<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>count <span class="op">=</span> <span class="dv">20000</span></span>
-<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>samples <span class="op">=</span> <span class="bu">list</span>(uniform_samples(<span class="dv">2</span> <span class="op">*</span> count))</span>
-<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a>show(<span class="st">&quot;importance_mean&quot;</span>, <span class="bu">sum</span>(<span class="dv">2</span><span class="op">*</span>x<span class="op">*</span>x <span class="cf">for</span> x <span class="kw">in</span> samples[:count]) <span class="op">/</span> count)</span>
-<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a>show(<span class="st">&quot;importance_exact&quot;</span>, <span class="dv">2</span><span class="op">/</span><span class="dv">3</span>)</span>
-<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a>show(<span class="st">&quot;transformed_interval&quot;</span>, sqrt(<span class="fl">0.25</span>) <span class="op">-</span> sqrt(<span class="dv">0</span>))</span>
-<span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a>show(<span class="st">&quot;relative_entropy&quot;</span>, <span class="fl">0.75</span><span class="op">*</span>log2(<span class="fl">1.5</span>) <span class="op">+</span> <span class="fl">0.25</span><span class="op">*</span>log2(<span class="fl">0.5</span>))</span>
-<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-27"><a href="#cb9-27" aria-hidden="true" tabindex="-1"></a><span class="co"># Box–Muller: simulate the terminal value W_1 under the reference law.</span></span>
-<span id="cb9-28"><a href="#cb9-28" aria-hidden="true" tabindex="-1"></a>terminal <span class="op">=</span> [sqrt(<span class="op">-</span><span class="dv">2</span><span class="op">*</span>log(u)) <span class="op">*</span> cos(<span class="dv">2</span><span class="op">*</span>pi<span class="op">*</span>v)</span>
-<span id="cb9-29"><a href="#cb9-29" aria-hidden="true" tabindex="-1"></a>            <span class="cf">for</span> u, v <span class="kw">in</span> <span class="bu">zip</span>(samples[::<span class="dv">2</span>], samples[<span class="dv">1</span>::<span class="dv">2</span>])]</span>
-<span id="cb9-30"><a href="#cb9-30" aria-hidden="true" tabindex="-1"></a>theta <span class="op">=</span> <span class="fl">0.5</span></span>
-<span id="cb9-31"><a href="#cb9-31" aria-hidden="true" tabindex="-1"></a>weights <span class="op">=</span> [exp(theta<span class="op">*</span>z <span class="op">-</span> theta<span class="op">**</span><span class="dv">2</span><span class="op">/</span><span class="dv">2</span>) <span class="cf">for</span> z <span class="kw">in</span> terminal]</span>
-<span id="cb9-32"><a href="#cb9-32" aria-hidden="true" tabindex="-1"></a>show(<span class="st">&quot;brownian_unweighted_mean&quot;</span>, <span class="bu">sum</span>(terminal) <span class="op">/</span> count)</span>
-<span id="cb9-33"><a href="#cb9-33" aria-hidden="true" tabindex="-1"></a>show(<span class="st">&quot;brownian_weight_mean&quot;</span>, <span class="bu">sum</span>(weights) <span class="op">/</span> count)</span>
-<span id="cb9-34"><a href="#cb9-34" aria-hidden="true" tabindex="-1"></a>show(<span class="st">&quot;brownian_weighted_mean&quot;</span>, <span class="bu">sum</span>(w<span class="op">*</span>z <span class="cf">for</span> w, z <span class="kw">in</span> <span class="bu">zip</span>(weights, terminal)) <span class="op">/</span> count)</span></code></pre></div>
+<div class="sourceCode" id="cb10"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> math <span class="im">import</span> cos, exp, log, log2, pi, sqrt</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> show(label, value):</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>label<span class="sc">}</span><span class="ss"> </span><span class="sc">{</span>value<span class="sc">:.10f}</span><span class="ss">&quot;</span>)</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> uniform_samples(count):</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>    <span class="co"># A small generator with a fixed seed.</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>    seed <span class="op">=</span> <span class="dv">1</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(count):</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>        seed <span class="op">=</span> (<span class="dv">48271</span> <span class="op">*</span> seed) <span class="op">%</span> <span class="dv">2147483647</span></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>        <span class="cf">yield</span> seed <span class="op">/</span> <span class="dv">2147483647</span></span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>show(<span class="st">&quot;mixed&quot;</span>, <span class="fl">0.25</span> <span class="op">+</span> <span class="fl">0.75</span> <span class="op">*</span> <span class="fl">0.5</span>)</span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>likelihood <span class="op">=</span> [<span class="fl">0.5</span><span class="op">**</span><span class="dv">10</span>, <span class="fl">0.75</span><span class="op">**</span><span class="dv">7</span> <span class="op">*</span> <span class="fl">0.25</span><span class="op">**</span><span class="dv">3</span>]</span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>mass <span class="op">=</span> [<span class="fl">0.5</span> <span class="op">*</span> value <span class="cf">for</span> value <span class="kw">in</span> likelihood]</span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>show(<span class="st">&quot;posterior&quot;</span>, mass[<span class="dv">1</span>] <span class="op">/</span> <span class="bu">sum</span>(mass))</span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a>count <span class="op">=</span> <span class="dv">20000</span></span>
+<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a>samples <span class="op">=</span> <span class="bu">list</span>(uniform_samples(<span class="dv">2</span> <span class="op">*</span> count))</span>
+<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a>show(<span class="st">&quot;importance_mean&quot;</span>, <span class="bu">sum</span>(<span class="dv">2</span><span class="op">*</span>x<span class="op">*</span>x <span class="cf">for</span> x <span class="kw">in</span> samples[:count]) <span class="op">/</span> count)</span>
+<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a>show(<span class="st">&quot;importance_exact&quot;</span>, <span class="dv">2</span><span class="op">/</span><span class="dv">3</span>)</span>
+<span id="cb10-23"><a href="#cb10-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-24"><a href="#cb10-24" aria-hidden="true" tabindex="-1"></a>show(<span class="st">&quot;transformed_interval&quot;</span>, sqrt(<span class="fl">0.25</span>) <span class="op">-</span> sqrt(<span class="dv">0</span>))</span>
+<span id="cb10-25"><a href="#cb10-25" aria-hidden="true" tabindex="-1"></a>show(<span class="st">&quot;relative_entropy&quot;</span>, <span class="fl">0.75</span><span class="op">*</span>log2(<span class="fl">1.5</span>) <span class="op">+</span> <span class="fl">0.25</span><span class="op">*</span>log2(<span class="fl">0.5</span>))</span>
+<span id="cb10-26"><a href="#cb10-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-27"><a href="#cb10-27" aria-hidden="true" tabindex="-1"></a><span class="co"># Box–Muller: simulate the terminal value W_1 under the reference law.</span></span>
+<span id="cb10-28"><a href="#cb10-28" aria-hidden="true" tabindex="-1"></a>terminal <span class="op">=</span> [sqrt(<span class="op">-</span><span class="dv">2</span><span class="op">*</span>log(u)) <span class="op">*</span> cos(<span class="dv">2</span><span class="op">*</span>pi<span class="op">*</span>v)</span>
+<span id="cb10-29"><a href="#cb10-29" aria-hidden="true" tabindex="-1"></a>            <span class="cf">for</span> u, v <span class="kw">in</span> <span class="bu">zip</span>(samples[::<span class="dv">2</span>], samples[<span class="dv">1</span>::<span class="dv">2</span>])]</span>
+<span id="cb10-30"><a href="#cb10-30" aria-hidden="true" tabindex="-1"></a>theta <span class="op">=</span> <span class="fl">0.5</span></span>
+<span id="cb10-31"><a href="#cb10-31" aria-hidden="true" tabindex="-1"></a>weights <span class="op">=</span> [exp(theta<span class="op">*</span>z <span class="op">-</span> theta<span class="op">**</span><span class="dv">2</span><span class="op">/</span><span class="dv">2</span>) <span class="cf">for</span> z <span class="kw">in</span> terminal]</span>
+<span id="cb10-32"><a href="#cb10-32" aria-hidden="true" tabindex="-1"></a>show(<span class="st">&quot;brownian_unweighted_mean&quot;</span>, <span class="bu">sum</span>(terminal) <span class="op">/</span> count)</span>
+<span id="cb10-33"><a href="#cb10-33" aria-hidden="true" tabindex="-1"></a>show(<span class="st">&quot;brownian_weight_mean&quot;</span>, <span class="bu">sum</span>(weights) <span class="op">/</span> count)</span>
+<span id="cb10-34"><a href="#cb10-34" aria-hidden="true" tabindex="-1"></a>show(<span class="st">&quot;brownian_weighted_mean&quot;</span>, <span class="bu">sum</span>(w<span class="op">*</span>z <span class="cf">for</span> w, z <span class="kw">in</span> <span class="bu">zip</span>(weights, terminal)) <span class="op">/</span> count)</span></code></pre></div>
 <p><strong>계산 실습 — 경로의 격자를 좁힌다.</strong> <span>Python
 코드</span>를 실행한다.</p>
 <p>각 격자에서 4,096개 경로를 뽑고, 왼쪽 끝점의 합을 같은 경로의
