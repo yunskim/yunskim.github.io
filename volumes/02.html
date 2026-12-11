@@ -4072,7 +4072,7 @@ alt="같은 두 끝점을 가진 이차 베지에 곡선 두 개. 가운데 제�
 1로 올라간다.</figcaption>
 </figure>
 <div id="bezier-height-demo" style="box-sizing: border-box; width: 100%; max-width: 30rem; margin: 1.5rem 0; padding: clamp(0.7rem, 3vw, 1.2rem); border: 1px solid #c6d0c8; border-radius: 0.6rem;">
-  <p style="width: auto; margin: 0 0 0.4rem; font-size: 1rem;">갈색 제어점을 위아래로 끌어 보세요. 점선은 처음 곡선입니다.</p>
+  <p style="width: auto; margin: 0 0 0.4rem; font-size: 1rem;">베른슈타인 기저에서는 갈색 제어점을 직접 위아래로 끌 수 있습니다. 점선은 처음 곡선입니다.</p>
   <svg id="bezier-height-plot" viewBox="0 0 420 253" width="420" height="253" style="display: block; width: 100%; height: auto;" role="img" aria-labelledby="bezier-height-title bezier-height-desc">
     <title id="bezier-height-title">가운데 제어점과 곡선 가운데의 움직임</title>
     <desc id="bezier-height-desc">양 끝점은 (0, 0)과 (2, 0)에 고정됩니다. 갈색 제어점의 높이를 바꾸면 초록 점으로 표시한 곡선 가운데의 높이는 그 절반입니다.</desc>
@@ -4150,22 +4150,113 @@ alt="같은 두 끝점을 가진 이차 베지에 곡선 두 개. 가운데 제�
   draw();
 })();
 </script>
-<p><strong>기저를 바꾸면 무엇을 조절하기 쉬워질까?</strong> 위 식을
+<p><strong>기본 기저에서는 어느 계수를 바꿔야 할까?</strong> 위 식을
 전개하면 같은 곡선이
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>t</mi><mo>,</mo><mspace width="0.167em"></mspace><mn>2</mn><mi>h</mi><mi>t</mi><mo>−</mo><mn>2</mn><mi>h</mi><msup><mi>t</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">B(t)=(2t,\,2ht-2ht^2)</annotation></semantics></math>가
-된다.
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mi>t</mi><mo>,</mo><msup><mi>t</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">1,t,t^2</annotation></semantics></math>를
-기저로 쓰면
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>를
-바꿀 때 세로 좌표의
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>항과
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>t</mi><mn>2</mn></msup><annotation encoding="application/x-tex">t^2</annotation></semantics></math>항의
-계수를 함께 바꿔야 한다. 처음 식의 <strong>베른슈타인 기저</strong>
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>t</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>,</mo><mspace width="0.167em"></mspace><mn>2</mn><mi>t</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="0.167em"></mspace><msup><mi>t</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">(1-t)^2,\,2t(1-t),\,t^2</annotation></semantics></math>로
-쓰면 가운데 계수
+된다. 이번에는 세로 좌표를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>t</mi><mo>+</mo><mi>b</mi><msup><mi>t</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">at+bt^2</annotation></semantics></math>로
+쓰고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a,b</annotation></semantics></math>를
+따로 움직여 보자. 상수항은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>으로
+두어 시작점을 고정했다. 처음에는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">a=2</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mi>−</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">b=-2</annotation></semantics></math>여서
+위 그래프의 처음 곡선과 같다.</p>
+<div id="bezier-power-demo" style="box-sizing: border-box; width: 100%; max-width: 30rem; margin: 1.5rem 0; padding: clamp(0.7rem, 3vw, 1.2rem); border: 1px solid #c6d0c8; border-radius: 0.6rem;">
+  <p style="width: auto; margin: 0 0 0.4rem; font-size: 1rem;">먼저 <var>a</var>만 바꾸어 오른쪽 끝점을 보세요. 그다음 끝점 고정을 켜고 다시 움직여 보세요. 점선은 처음 곡선입니다.</p>
+  <svg viewBox="0 0 420 338" width="420" height="338" style="display: block; width: 100%; height: auto;" role="img" aria-labelledby="bezier-power-title bezier-power-desc">
+    <title id="bezier-power-title">기본 기저에서 계수를 바꾼 이차 곡선</title>
+    <desc id="bezier-power-desc">시작점은 고정됩니다. 두 계수의 합이 달라지면 오른쪽 끝점의 높이도 달라집니다. 초록 점은 곡선의 가운데입니다.</desc>
+    <path d="M36 170H384M210 38V298" fill="none" stroke="#a4aca9" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <path d="M60 170Q210 108 360 170" fill="none" stroke="#83948c" stroke-width="2" stroke-dasharray="5 5"/>
+    <circle cx="360" cy="170" r="5" fill="#fff" stroke="#83948c" stroke-width="1.5"/>
+    <path id="bezier-power-curve" d="M60 170Q210 108 360 170" fill="none" stroke="#176654" stroke-width="3.5"/>
+    <circle cx="60" cy="170" r="5" fill="#176654"/>
+    <circle id="bezier-power-midpoint" cx="210" cy="139" r="5.5" fill="#176654"/>
+    <circle id="bezier-power-endpoint" cx="360" cy="170" r="6" fill="#9b5a32"/>
+    <g font-family="Noto Sans KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="17">
+      <text x="60" y="195" text-anchor="middle" fill="#263b35">(0, 0)</text>
+      <text id="bezier-power-midpoint-label" x="199" y="128" text-anchor="end" fill="#176654">곡선 가운데</text>
+      <text id="bezier-power-endpoint-label" x="360" y="194" text-anchor="middle" fill="#864421">오른쪽 끝점</text>
+    </g>
+  </svg>
+  <label for="bezier-power-a" style="font-size: 1rem;"><var>t</var>의 계수 <var>a</var> <output id="bezier-power-a-value" for="bezier-power-a">2</output></label>
+  <input id="bezier-power-a" type="range" min="2" max="4" step="0.1" value="2" style="display: block; width: 100%; accent-color: #176654; margin-bottom: 0.65rem;">
+  <label for="bezier-power-b" style="font-size: 1rem;"><var>t</var><sup>2</sup>의 계수 <var>b</var> <output id="bezier-power-b-value" for="bezier-power-b">−2</output></label>
+  <input id="bezier-power-b" type="range" min="-4" max="-2" step="0.1" value="-2" style="display: block; width: 100%; accent-color: #176654; margin-bottom: 0.65rem;">
+  <label style="display: inline-block; font-size: 1rem;"><input id="bezier-power-pin" type="checkbox"> 오른쪽 끝점 고정</label>
+  <div style="font-size: 0.95rem; line-height: 1.65; margin-top: 0.45rem;">
+    <div>곡선 가운데 높이 <output id="bezier-power-midpoint-value" for="bezier-power-a bezier-power-b">0.5</output></div>
+    <div>오른쪽 끝점 높이 <output id="bezier-power-endpoint-value" for="bezier-power-a bezier-power-b">0</output></div>
+  </div>
+</div>
+<script>
+(() => {
+  const demo = document.getElementById("bezier-power-demo");
+  const find = (name) => demo.querySelector("#bezier-power-" + name);
+  const linear = find("a");
+  const quadratic = find("b");
+  const pinned = find("pin");
+  const baseline = 170;
+  const pixelsPerUnit = 62;
+  const format = new Intl.NumberFormat("ko-KR", { maximumFractionDigits: 3 });
+
+  function draw() {
+    const a = linear.valueAsNumber;
+    quadratic.disabled = pinned.checked;
+    if (pinned.checked) quadratic.value = -a;
+    const b = quadratic.valueAsNumber;
+    const midpoint = a / 2 + b / 4;
+    const endpoint = a + b;
+    const controlY = baseline - pixelsPerUnit * a / 2;
+    const midpointY = baseline - pixelsPerUnit * midpoint;
+    const endpointY = baseline - pixelsPerUnit * endpoint;
+    find("curve").setAttribute("d", `M60 170Q210 ${controlY} 360 ${endpointY}`);
+    find("midpoint").setAttribute("cy", midpointY);
+    find("midpoint-label").setAttribute("y", midpointY - 11);
+    find("endpoint").setAttribute("cy", endpointY);
+    find("endpoint-label").setAttribute("y", endpointY + 24);
+    find("a-value").value = format.format(a);
+    find("b-value").value = format.format(b);
+    find("midpoint-value").value = format.format(midpoint);
+    find("endpoint-value").value = format.format(endpoint);
+  }
+
+  linear.addEventListener("input", draw);
+  quadratic.addEventListener("input", draw);
+  pinned.addEventListener("change", draw);
+  draw();
+})();
+</script>
+<p>오른쪽 끝은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t=1</annotation></semantics></math>이므로
+그 높이는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a+b</annotation></semantics></math>다.
+끝을 높이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>에
+두려면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>를
+늘린 만큼
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>를
+줄여야 한다. 예를 들어
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>만
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4</mn><annotation encoding="application/x-tex">4</annotation></semantics></math>로
+바꾸면 오른쪽 끝도
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>만큼
+올라간다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>까지
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">-2</annotation></semantics></math>에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">-4</annotation></semantics></math>로
+바꾸면 오른쪽 끝은 제자리에 있고, 곡선 가운데 높이는 처음의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>1</mn><mn>2</mn></mfrac><annotation encoding="application/x-tex">\frac12</annotation></semantics></math>에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>로
+올라간다. 위의 <strong>베른슈타인 기저</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>t</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>,</mo><mspace width="0.167em"></mspace><mn>2</mn><mi>t</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="0.167em"></mspace><msup><mi>t</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">(1-t)^2,\,2t(1-t),\,t^2</annotation></semantics></math>에서는
+가운데 제어점
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mn>1</mn></msub><annotation encoding="application/x-tex">P_1</annotation></semantics></math>만
-움직이면 된다. 기저를 어떻게 고르느냐에 따라 계수가 화면에서 곡선을
-다루기 좋은 손잡이가 된다.
+옮기면 같은 변화가 일어난다.
 <input type="checkbox" id="sn-19-bezier-basis" class="margin-toggle"><label for="sn-19-bezier-basis" class="sidenote-number" aria-label="베지에 곡선 출처 열기">3</label><span
 class="sidenote"><sup>3</sup> <a
 href="https://pages.mtu.edu/~shene/COURSES/cs3621/NOTES/spline/Bezier/bezier-construct.html">Michigan
