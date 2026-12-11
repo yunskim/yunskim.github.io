@@ -3466,6 +3466,56 @@ href="#basis-edge-comparison">19A장의 네 픽셀 비교</a>에서 기저의 �
 관점을 가우스 소거법에 실제로 적용한다. 연립방정식의 조건을 읽기 쉬운
 좌표로 바꾸면서도 해를 보존하는 이유가 바로 여기에 있다. 좌표를 읽는
 규칙 자체는 <a href="#xref-24">24장</a>의 쌍대공간에서 다시 만난다.</p>
+<p><a id="basis-bezier-control-points"></a></p>
+<p><strong>예 6 — 양 끝은 그대로 두고 가운데만 더 휘게 하려면?</strong>
+화면에서 곡선을 그린다고 하자. 시작점은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mn>0</mn></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P_0=(0,0)</annotation></semantics></math>,
+끝점은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mn>2</mn></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P_2=(2,0)</annotation></semantics></math>이다.
+가운데 제어점
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mn>1</mn></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P_1=(1,h)</annotation></semantics></math>를
+위로 옮겨 곡선의 휘어짐을 조절하고 싶다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>가
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>까지
+움직일 때, 세 점을 각각 다음만큼 곱해 더한다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>t</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><msub><mi>P</mi><mn>0</mn></msub><mo>+</mo><mn>2</mn><mi>t</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>P</mi><mn>1</mn></msub><mo>+</mo><msup><mi>t</mi><mn>2</mn></msup><msub><mi>P</mi><mn>2</mn></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">B(t)=(1-t)^2P_0+2t(1-t)P_1+t^2P_2.</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t=0</annotation></semantics></math>에서는
+첫째 항만,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t=1</annotation></semantics></math>에서는
+마지막 항만 남는다. 그래서 가운데 점을 움직여도 양 끝은 그대로다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">t=\frac12</annotation></semantics></math>에서는
+가운데 점에 붙는 수가
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>1</mn><mn>2</mn></mfrac><annotation encoding="application/x-tex">\frac12</annotation></semantics></math>이므로,
+그 점을 한 칸 올리면 곡선의 가운데는 반 칸만 올라간다.</p>
+<figure>
+<img src="../assets/bezier-basis-control-points.svg"
+alt="같은 두 끝점을 가진 이차 베지에 곡선 두 개. 가운데 제어점을 높이 1에서 2로 올리면 곡선 가운데의 높이는 0.5에서 1로 올라간다." />
+<figcaption aria-hidden="true">같은 두 끝점을 가진 이차 베지에 곡선 두
+개. 가운데 제어점을 높이 1에서 2로 올리면 곡선 가운데의 높이는 0.5에서
+1로 올라간다.</figcaption>
+</figure>
+<p><strong>기저를 바꾸면 무엇을 조절하기 쉬워질까?</strong> 위 식을
+전개하면 같은 곡선이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>t</mi><mo>,</mo><mspace width="0.167em"></mspace><mn>2</mn><mi>h</mi><mi>t</mi><mo>−</mo><mn>2</mn><mi>h</mi><msup><mi>t</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">B(t)=(2t,\,2ht-2ht^2)</annotation></semantics></math>가
+된다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mi>t</mi><mo>,</mo><msup><mi>t</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">1,t,t^2</annotation></semantics></math>를
+기저로 쓰면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>를
+바꿀 때 세로 좌표의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>항과
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>t</mi><mn>2</mn></msup><annotation encoding="application/x-tex">t^2</annotation></semantics></math>항의
+계수를 함께 바꿔야 한다. 처음 식의 <strong>베른슈타인 기저</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>t</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>,</mo><mspace width="0.167em"></mspace><mn>2</mn><mi>t</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="0.167em"></mspace><msup><mi>t</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">(1-t)^2,\,2t(1-t),\,t^2</annotation></semantics></math>로
+쓰면 가운데 계수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mn>1</mn></msub><annotation encoding="application/x-tex">P_1</annotation></semantics></math>만
+움직이면 된다. 기저를 어떻게 고르느냐에 따라 계수가 화면에서 곡선을
+다루기 좋은 손잡이가 된다.
+<input type="checkbox" id="sn-19-bezier-basis" class="margin-toggle"><label for="sn-19-bezier-basis" class="sidenote-number" aria-label="베지에 곡선 출처 열기">2</label><span
+class="sidenote"><sup>2</sup> <a
+href="https://pages.mtu.edu/~shene/COURSES/cs3621/NOTES/spline/Bezier/bezier-construct.html">Michigan
+Tech의 베지에 곡선 설명</a>에서 제어점과 베른슈타인 기저의 관계를 더
+살펴볼 수 있습니다.</span></p>
 <p><strong>이것만은 기억하자.</strong> 기저를 바꾸어도 표현하는 공간은
 그대로다. 그러나 계산하기 편한지, 알고 싶은 성질을 바로 읽을 수 있는지는
 기저에 따라 달라진다. <strong>좋은 기저를 선택하는 일 자체가 선형대수의
