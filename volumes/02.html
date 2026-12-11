@@ -4071,6 +4071,85 @@ alt="같은 두 끝점을 가진 이차 베지에 곡선 두 개. 가운데 제�
 개. 가운데 제어점을 높이 1에서 2로 올리면 곡선 가운데의 높이는 0.5에서
 1로 올라간다.</figcaption>
 </figure>
+<div id="bezier-height-demo" style="box-sizing: border-box; width: 100%; max-width: 30rem; margin: 1.5rem 0; padding: clamp(0.7rem, 3vw, 1.2rem); border: 1px solid #c6d0c8; border-radius: 0.6rem;">
+  <p style="width: auto; margin: 0 0 0.4rem; font-size: 1rem;">갈색 제어점을 위아래로 끌어 보세요. 점선은 처음 곡선입니다.</p>
+  <svg id="bezier-height-plot" viewBox="0 0 420 253" width="420" height="253" style="display: block; width: 100%; height: auto;" role="img" aria-labelledby="bezier-height-title bezier-height-desc">
+    <title id="bezier-height-title">가운데 제어점과 곡선 가운데의 움직임</title>
+    <desc id="bezier-height-desc">양 끝점은 (0, 0)과 (2, 0)에 고정됩니다. 갈색 제어점의 높이를 바꾸면 초록 점으로 표시한 곡선 가운데의 높이는 그 절반입니다.</desc>
+    <path d="M36 214H384M210 40V214" fill="none" stroke="#a4aca9" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <path d="M60 214Q210 152 360 214" fill="none" stroke="#83948c" stroke-width="2" stroke-dasharray="5 5"/>
+    <path id="bezier-height-polygon" d="M60 214L210 152L360 214" fill="none" stroke="#9b5a32" stroke-width="1.6" stroke-dasharray="6 5"/>
+    <path id="bezier-height-curve" d="M60 214Q210 152 360 214" fill="none" stroke="#176654" stroke-width="3.5"/>
+    <circle cx="60" cy="214" r="5" fill="#176654"/>
+    <circle cx="360" cy="214" r="5" fill="#176654"/>
+    <circle id="bezier-height-midpoint" cx="210" cy="183" r="5.5" fill="#176654"/>
+    <g font-family="Noto Sans KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="17">
+      <text x="60" y="243" text-anchor="middle" fill="#263b35">(0, 0)</text>
+      <text x="360" y="243" text-anchor="middle" fill="#263b35">(2, 0)</text>
+      <text id="bezier-height-midpoint-label" x="224" y="178" fill="#176654">곡선 가운데</text>
+      <text id="bezier-height-control-label" x="194" y="144" text-anchor="end" fill="#864421">제어점</text>
+    </g>
+    <g id="bezier-height-handle" transform="translate(210 152)" style="cursor: ns-resize; touch-action: none;">
+      <circle r="23" fill="transparent"/>
+      <circle r="7.5" fill="#9b5a32" stroke="#fff" stroke-width="2"/>
+    </g>
+  </svg>
+  <label for="bezier-height-value" style="font-size: 1rem;">제어점 높이</label>
+  <input id="bezier-height-value" type="range" min="0.5" max="2.5" step="0.1" value="1" style="display: block; width: 100%; accent-color: #9b5a32;">
+  <div style="font-size: 0.95rem; line-height: 1.65;">
+    <div>제어점 높이 <output id="bezier-height-control-output" for="bezier-height-value">1 (처음보다 0)</output></div>
+    <div>곡선 가운데 높이 <output id="bezier-height-midpoint-output" for="bezier-height-value">0.5 (처음보다 0)</output></div>
+  </div>
+</div>
+<script>
+(() => {
+  const demo = document.getElementById("bezier-height-demo");
+  const find = (name) => demo.querySelector("#bezier-height-" + name);
+  const plot = find("plot");
+  const slider = find("value");
+  const handle = find("handle");
+  const baseline = 214;
+  const pixelsPerUnit = 62;
+  const format = new Intl.NumberFormat("ko-KR", { maximumFractionDigits: 2 });
+  const change = new Intl.NumberFormat("ko-KR", {
+    maximumFractionDigits: 2,
+    signDisplay: "exceptZero"
+  });
+
+  function draw() {
+    const height = slider.valueAsNumber;
+    const midpoint = height / 2;
+    const controlY = baseline - pixelsPerUnit * height;
+    const midpointY = baseline - pixelsPerUnit * midpoint;
+    find("curve").setAttribute("d", `M60 214Q210 ${controlY} 360 214`);
+    find("polygon").setAttribute("d", `M60 214L210 ${controlY}L360 214`);
+    handle.setAttribute("transform", `translate(210 ${controlY})`);
+    find("midpoint").setAttribute("cy", midpointY);
+    find("control-label").setAttribute("y", controlY - 8);
+    find("midpoint-label").setAttribute("y", midpointY - 5);
+    find("control-output").value = `${format.format(height)} (처음보다 ${change.format(height - 1)})`;
+    find("midpoint-output").value = `${format.format(midpoint)} (처음보다 ${change.format(midpoint - 0.5)})`;
+  }
+
+  handle.addEventListener("pointerdown", (event) => {
+    if (event.isPrimary && event.button === 0) {
+      handle.setPointerCapture(event.pointerId);
+    }
+  });
+
+  handle.addEventListener("pointermove", (event) => {
+    if (!handle.hasPointerCapture(event.pointerId)) return;
+    const transform = plot.getScreenCTM();
+    if (!transform) return;
+    const point = new DOMPoint(event.clientX, event.clientY).matrixTransform(transform.inverse());
+    slider.value = Math.round((baseline - point.y) / pixelsPerUnit * 10) / 10;
+    draw();
+  });
+
+  slider.addEventListener("input", draw);
+  draw();
+})();
+</script>
 <p><strong>기저를 바꾸면 무엇을 조절하기 쉬워질까?</strong> 위 식을
 전개하면 같은 곡선이
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>t</mi><mo>,</mo><mspace width="0.167em"></mspace><mn>2</mn><mi>h</mi><mi>t</mi><mo>−</mo><mn>2</mn><mi>h</mi><msup><mi>t</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">B(t)=(2t,\,2ht-2ht^2)</annotation></semantics></math>가
