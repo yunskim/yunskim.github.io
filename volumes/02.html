@@ -19758,6 +19758,47 @@ d&#39;&amp;=0.5d.
 때 두 결과를
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mi>m</mi><mo>+</mo><mi>d</mi><mo>,</mo><mspace width="0.222em"></mspace><mi>b</mi><mo>=</mo><mi>m</mi><mo>−</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">a=m+d,\ b=m-d</annotation></semantics></math>로
 합친다.</p>
+<p><strong>변수가 10만 개라면 차이가 얼마나 클까?</strong> 다음 상태를
+계산하는 큰 선형사상이 있다고 하자. 모든 입력이 모든 출력에 영향을 주는
+빽빽한 행렬이라면, 출력 한 개를 갱신하는 데 곱셈이 10만 번 필요하다.
+반면 불변인 조각 1,000개를 찾아 각각 변수 100개짜리 하위 시스템으로
+운영할 수 있다면, 출력 한 개는 자기 조각의 입력 100개만 보면 된다. 각
+블록 안에서는 여전히 모든 변수가 서로 영향을 준다고 하자.</p>
+<table>
+<thead>
+<tr>
+<th>전체 상태를 한 번 갱신할 때</th>
+<th style="text-align: right;">빽빽한 전체 행렬</th>
+<th style="text-align: right;">불변인 블록 1,000개</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>출력 하나당 읽는 입력 수</td>
+<td style="text-align: right;">100,000개</td>
+<td style="text-align: right;">100개</td>
+</tr>
+<tr>
+<td>전체 곱셈 횟수</td>
+<td style="text-align: right;">100억 번</td>
+<td style="text-align: right;">1,000만 번</td>
+</tr>
+<tr>
+<td>행렬 계수 저장량 (개당 8바이트)</td>
+<td style="text-align: right;">80 GB</td>
+<td style="text-align: right;">80 MB</td>
+</tr>
+</tbody>
+</table>
+<p>오른쪽에서는 한 블록을 갱신하는 데
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>100</mn><mn>2</mn></msup><annotation encoding="application/x-tex">100^2</annotation></semantics></math>번,
+전부 갱신하는 데
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mn>000</mn><mo>⋅</mo><msup><mn>100</mn><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">1{,}000\cdot100^2</annotation></semantics></math>번의
+곱셈이 필요하다. <strong>곱셈 횟수와 행렬 계수 저장량이 각각 1,000분의
+1</strong>로 줄어든다. 한 하위 시스템의 상태만 필요한 때에는 그 블록에서
+1만 번의 곱셈을 하면 된다. 이 수치는 분해를 이미 알고 상태도 그 좌표로
+관리하는 경우의 비교다. 분해를 찾거나 매번 원래 좌표로 오가는 데 드는
+비용은 별도로 고려한다.</p>
 <p>복잡한 시스템에서도 불변부분공간을 하나 찾으면 <strong>그 조각에서
 출발한 상태의 변화</strong>를 그 안에서 연구할 수 있다. 이 예에서 두
 방이 같은 온도로 출발하면 그 관계가 계속 유지된다. 서로 보완하는
