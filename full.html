@@ -26233,7 +26233,43 @@ d&#39;&amp;=0.5d.
 1</strong>로 줄어든다. 한 하위 시스템의 상태만 필요한 때에는 그 블록에서
 1만 번의 곱셈을 하면 된다. 이 수치는 분해를 이미 알고 상태도 그 좌표로
 관리하는 경우의 비교다. 분해를 찾거나 매번 원래 좌표로 오가는 데 드는
-비용은 별도로 고려한다.</p>
+비용은 별도로 고려한다. 이렇게
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">Ax</annotation></semantics></math>를
+계산할 때 0인 계수의 곱셈을 건너뛰면, 곱셈 횟수는 0이 아닌 계수의 개수로
+셀 수 있다. <a
+href="https://www.cs.cornell.edu/courses/cs6210/2025fa/lec/2025-09-03.html">Cornell,
+<em>Matrix Computations</em>의 희소행렬 강의</a></p>
+<p><strong>블록 사이에 한쪽 방향의 영향이 남으면?</strong> <a
+href="#343-공간의-분해가-행렬의-블록-구조로-나타나는-이유">34.2절</a>처럼
+오른쪽 위 블록만 남는 상황에서, 이번에는 목표 출력
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>를
+주고 어떤 입력
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>가
+그 출력을 만드는지 구해 보자.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><msub><mi>A</mi><mn>1</mn></msub></mtd><mtd columnalign="center" style="text-align: center"><mi>B</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><msub><mi>A</mi><mn>2</mn></msub></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><msub><mi>x</mi><mn>1</mn></msub></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><msub><mi>x</mi><mn>2</mn></msub></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><msub><mi>b</mi><mn>1</mn></msub></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><msub><mi>b</mi><mn>2</mn></msub></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\begin{pmatrix}A_1&amp;B\\0&amp;A_2\end{pmatrix}
+\begin{pmatrix}x_1\\x_2\end{pmatrix}
+=
+\begin{pmatrix}b_1\\b_2\end{pmatrix}.</annotation></semantics></math></p>
+<p>두 대각 블록이 가역이면 둘째 식
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mn>2</mn></msub><msub><mi>x</mi><mn>2</mn></msub><mo>=</mo><msub><mi>b</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">A_2x_2=b_2</annotation></semantics></math>를
+먼저 푼다. 그러면 첫째 식의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><msub><mi>x</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">Bx_2</annotation></semantics></math>를
+알게 되므로, 남은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mn>1</mn></msub><msub><mi>x</mi><mn>1</mn></msub><mo>=</mo><msub><mi>b</mi><mn>1</mn></msub><mo>−</mo><mi>B</mi><msub><mi>x</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">A_1x_1=b_1-Bx_2</annotation></semantics></math>를
+풀 수 있다. <strong>블록 대각인 경우에는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">B=0</annotation></semantics></math>이어서
+두 문제를 독립적으로 풀고, 블록 위삼각인 경우에는 필요한 결과를 한
+방향으로 전달하며 푼다.</strong> 희소 선형계에서는 방정식과 미지수의
+순서를 바꿔 이런 블록 구조를 드러내기도 한다. <a
+href="https://people.engr.tamu.edu/davis/publications_files/survey_tech_report.pdf#page=83">Davis
+외, <em>Sparse Direct Methods</em>, §8.7</a>
+<input type="checkbox" id="sn-34-6-klu" class="margin-toggle"><label for="sn-34-6-klu" class="sidenote-number" aria-label="보충 1 열기">1</label><span
+class="sidenote"><sup>1</sup> 회로 시뮬레이션용 희소 선형계 풀이 도구
+KLU는 행과 열을 재배열해 블록 위삼각형을 드러내고, 대각 블록마다 희소 LU
+분해를 적용합니다. 큰 연립방정식을 남아 있는 의존성에 따라 더 작은
+문제로 푸는 실제 사례입니다. <a
+href="https://scholars.library.tamu.edu/vivo/display/n325391SE">Davis–Natarajan,
+<em>Algorithm 907: KLU</em></a></span></p>
 <p>복잡한 시스템에서도 불변부분공간을 하나 찾으면 <strong>그 조각에서
 출발한 상태의 변화</strong>를 그 안에서 연구할 수 있다. 이 예에서 두
 방이 같은 온도로 출발하면 그 관계가 계속 유지된다. 서로 보완하는
