@@ -287,6 +287,17 @@
 
     h6 {
       font-weight: 600;
+      margin-bottom: 0.55rem;
+    }
+
+    :is(h2, h3, h4, h5, h6)[id],
+    .heading-anchor {
+      scroll-margin-top: 0.8rem;
+    }
+
+    .heading-anchor {
+      display: block;
+      height: 0;
     }
 
     h1 {
@@ -373,6 +384,11 @@
       color: #555;
       font-size: 0.85rem;
       line-height: 1.55;
+    }
+
+    .figure-number {
+      font-weight: 650;
+      white-space: nowrap;
     }
 
     pre,
@@ -647,11 +663,11 @@
       controls.setAttribute("aria-label", "페이지 이동");
 
       const page = document.scrollingElement;
-      const chapters = [...document.querySelectorAll('a[id^="xref-"]')]
+      const chapters = [...document.querySelectorAll('[id^="xref-"]')]
         .filter(anchor => /^xref-[0-9]+[a-z]*$/.test(anchor.id))
         .map(anchor => {
           const parent = anchor.closest("p") ?? anchor;
-          const heading = parent.previousElementSibling;
+          const heading = anchor.closest("h3") ?? parent.previousElementSibling;
           return { anchor, start: heading?.matches("h3") ? heading : anchor };
         });
       const neighbors = document.getElementById("page-chapter-neighbors")?.dataset;
@@ -1202,8 +1218,8 @@ style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998
 하나로 정해진다. 나머지 성분은 첨자가 겹치면 0이고, 서로 다른 첨자의
 재배열이면 그 성분에 부호를 곱한 값이다. 그래서 교대형식의 공간이
 1차원이고(31.3절), 그 하나를 기준 부피로 정한 것이 행렬식이다.</p>
-<h2 id="행렬식의-라이프니츠-공식">7. 행렬식의 라이프니츠 공식</h2>
-<p><a id="leibniz-determinant-formula"></a></p>
+<h2
+id="행렬식의-라이프니츠-공식"><span id="leibniz-determinant-formula" class="heading-anchor" aria-hidden="true"></span>7. 행렬식의 라이프니츠 공식</h2>
 <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>의
 열
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>j</mi></msub><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>a</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>e</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">a_j=\sum_ia_{ij}e_i</annotation></semantics></math>를
@@ -1303,9 +1319,9 @@ style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/
 실제 계산은 소거(21.4절, LU 분해는 43.6절)로
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>n</mi><mn>3</mn></msup><annotation encoding="application/x-tex">n^3</annotation></semantics></math>
 정도의 연산에 끝낸다.</p>
-<h3 id="전치해도-행렬식이-같은-이유-순열을-거꾸로-읽기">7.1 전치해도
+<h3
+id="전치해도-행렬식이-같은-이유-순열을-거꾸로-읽기"><span id="determinant-transpose-inverse-permutation" class="heading-anchor" aria-hidden="true"></span>7.1 전치해도
 행렬식이 같은 이유 — 순열을 거꾸로 읽기</h3>
-<p><a id="determinant-transpose-inverse-permutation"></a></p>
 <p>라이프니츠 공식의 한 항
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mrow><mi>σ</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mn>1</mn></mrow></msub><msub><mi>a</mi><mrow><mi>σ</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mn>2</mn></mrow></msub><mi>⋯</mi><msub><mi>a</mi><mrow><mi>σ</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mi>n</mi></mrow></msub></mrow><annotation encoding="application/x-tex">a_{\sigma(1)1}a_{\sigma(2)2}\cdots a_{\sigma(n)n}</annotation></semantics></math>은
 행렬에서 <strong>각 열에서 하나씩, 각 행에서도 하나씩</strong> 고른

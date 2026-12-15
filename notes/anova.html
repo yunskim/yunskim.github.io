@@ -352,6 +352,17 @@
 
     h6 {
       font-weight: 600;
+      margin-bottom: 0.55rem;
+    }
+
+    :is(h2, h3, h4, h5, h6)[id],
+    .heading-anchor {
+      scroll-margin-top: 0.8rem;
+    }
+
+    .heading-anchor {
+      display: block;
+      height: 0;
     }
 
     h1 {
@@ -438,6 +449,11 @@
       color: #555;
       font-size: 0.85rem;
       line-height: 1.55;
+    }
+
+    .figure-number {
+      font-weight: 650;
+      white-space: nowrap;
     }
 
     pre,
@@ -712,11 +728,11 @@
       controls.setAttribute("aria-label", "페이지 이동");
 
       const page = document.scrollingElement;
-      const chapters = [...document.querySelectorAll('a[id^="xref-"]')]
+      const chapters = [...document.querySelectorAll('[id^="xref-"]')]
         .filter(anchor => /^xref-[0-9]+[a-z]*$/.test(anchor.id))
         .map(anchor => {
           const parent = anchor.closest("p") ?? anchor;
-          const heading = parent.previousElementSibling;
+          const heading = anchor.closest("h3") ?? parent.previousElementSibling;
           return { anchor, start: heading?.matches("h3") ? heading : anchor };
         });
       const neighbors = document.getElementById("page-chapter-neighbors")?.dataset;
@@ -850,10 +866,11 @@ href="../index.html#노트">노트 목록</a></p>
 연결한다.</strong> 확장 사례도 어떤 가정이 바뀌는지 확인하면서 진행한다.
 <span>코드</span>, <span>전체 수치</span>, <a
 href="chi-square.html">카이제곱 계산 해설</a>을 제공한다.</p>
-<figure>
+<figure id="fig-note-anova-anova-real-cases">
 <img src="../assets/notes/figures/anova-real-cases.svg"
 alt="집단 비교에서 조건부 비교와 반복측정으로" />
-<figcaption aria-hidden="true">집단 비교에서 조건부 비교와
+<figcaption><a href="#fig-note-anova-anova-real-cases"
+class="figure-number">그림 1</a> 집단 비교에서 조건부 비교와
 반복측정으로</figcaption>
 </figure>
 <h2 id="첫-번째-분석-1.-어떤-차이를-알고-싶은가">1. 첫 번째 분석 1. 어떤

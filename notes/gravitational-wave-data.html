@@ -352,6 +352,17 @@
 
     h6 {
       font-weight: 600;
+      margin-bottom: 0.55rem;
+    }
+
+    :is(h2, h3, h4, h5, h6)[id],
+    .heading-anchor {
+      scroll-margin-top: 0.8rem;
+    }
+
+    .heading-anchor {
+      display: block;
+      height: 0;
     }
 
     h1 {
@@ -438,6 +449,11 @@
       color: #555;
       font-size: 0.85rem;
       line-height: 1.55;
+    }
+
+    .figure-number {
+      font-weight: 650;
+      white-space: nowrap;
     }
 
     pre,
@@ -712,11 +728,11 @@
       controls.setAttribute("aria-label", "페이지 이동");
 
       const page = document.scrollingElement;
-      const chapters = [...document.querySelectorAll('a[id^="xref-"]')]
+      const chapters = [...document.querySelectorAll('[id^="xref-"]')]
         .filter(anchor => /^xref-[0-9]+[a-z]*$/.test(anchor.id))
         .map(anchor => {
           const parent = anchor.closest("p") ?? anchor;
-          const heading = parent.previousElementSibling;
+          const heading = anchor.closest("h3") ?? parent.previousElementSibling;
           return { anchor, start: heading?.matches("h3") ? heading : anchor };
         });
       const neighbors = document.getElementById("page-chapter-neighbors")?.dataset;
@@ -980,11 +996,13 @@ class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="
 strain 제곱/Hz, 진폭 스펙트럼 밀도 ASD는
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mrow><msub><mi>S</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>f</mi><mo stretchy="false" form="postfix">)</mo></mrow></msqrt><annotation encoding="application/x-tex">\sqrt{S_n(f)}</annotation></semantics></math>다.
 유한 기간 추정이므로 실제 잡음 공분산을 정확히 아는 것은 아니다.</p>
-<figure>
+<figure id="fig-note-gravitational-wave-data-gw150914-overview">
 <img src="../assets/notes/figures/gw150914-overview.svg"
 alt="실제 GW150914 strain, 잡음 ASD, 백색화와 정합필터 결과" />
-<figcaption aria-hidden="true">실제 GW150914 strain, 잡음 ASD, 백색화와
-정합필터 결과</figcaption>
+<figcaption><a
+href="#fig-note-gravitational-wave-data-gw150914-overview"
+class="figure-number">그림 1</a> 실제 GW150914 strain, 잡음 ASD,
+백색화와 정합필터 결과</figcaption>
 </figure>
 <p>그림의 왼쪽 위는 보정 strain, 오른쪽 위는 사건 밖 자료로 추정한
 ASD다. 큰 저주파 변동과 좁은 주파수의 잡음 봉우리를 볼 수 있다. 왼쪽
@@ -1028,10 +1046,12 @@ ASD다. 큰 저주파 변동과 좁은 주파수의 잡음 봉우리를 볼 수 
 512표본(0.125초) Hann 창을 두고 32표본씩 이동하며 단시간 Fourier
 변환(STFT)을 적용한다. 8Hz 간격의 주파수 좌표와 약 7.8ms 간격의 중심
 시각으로 지역별 주파수 성분을 읽는다.</p>
-<figure>
+<figure id="fig-note-gravitational-wave-data-gw150914-spectrogram">
 <img src="../assets/notes/figures/gw150914-spectrogram.svg"
 alt="L1의 실제 단시간 Fourier 스펙트로그램" />
-<figcaption aria-hidden="true">L1의 실제 단시간 Fourier
+<figcaption><a
+href="#fig-note-gravitational-wave-data-gw150914-spectrogram"
+class="figure-number">그림 2</a> L1의 실제 단시간 Fourier
 스펙트로그램</figcaption>
 </figure>
 <p>사건 무렵 주파수가 증가하는 밝은 흔적이 보인다. 이것은 한 대역에서
@@ -1121,10 +1141,12 @@ FFT에 관한 정규화는 NumPy의 기본 FFT 정의에 따른다. 순환이동
 늦었다</strong>. 이 값은 물리적 병합 시각을 절대 정밀도로 측정한 결과가
 아니다. 템플릿의 진폭 기준점, 추정 PSD, 위상 적합, 이산 표본률에
 의존한다.</p>
-<figure>
+<figure id="fig-note-gravitational-wave-data-gw150914-template">
 <img src="../assets/notes/figures/gw150914-template.svg"
 alt="실제 관측 자료와 공개 템플릿 사영, 남은 잔차" />
-<figcaption aria-hidden="true">실제 관측 자료와 공개 템플릿 사영, 남은
+<figcaption><a
+href="#fig-note-gravitational-wave-data-gw150914-template"
+class="figure-number">그림 3</a> 실제 관측 자료와 공개 템플릿 사영, 남은
 잔차</figcaption>
 </figure>
 <p>색 선은 백색화된 관측, 어두운 선은 해당 시각의 추정 파형, 회색 선은
@@ -1440,11 +1462,13 @@ class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="
 6,105개 셀을 평가했다. FFT 내적과 직접 계산, 도착시간 합성곱과 직접
 이중합이 일치하는지 검산했다. 사후확률 합은 부동소수점 오차 범위에서
 1이었다.</p>
-<figure>
+<figure id="fig-note-gravitational-wave-data-gw150914-bayes-grid">
 <img src="../assets/notes/figures/gw150914-bayes-grid.svg"
 alt="GW150914 실제 관측에서 계산한 조건부 결합 사후분포와 주변분포" />
-<figcaption aria-hidden="true">GW150914 실제 관측에서 계산한 조건부 결합
-사후분포와 주변분포</figcaption>
+<figcaption><a
+href="#fig-note-gravitational-wave-data-gw150914-bayes-grid"
+class="figure-number">그림 4</a> GW150914 실제 관측에서 계산한 조건부
+결합 사후분포와 주변분포</figcaption>
 </figure>
 <table>
 <thead>

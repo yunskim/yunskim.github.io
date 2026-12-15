@@ -287,6 +287,17 @@
 
     h6 {
       font-weight: 600;
+      margin-bottom: 0.55rem;
+    }
+
+    :is(h2, h3, h4, h5, h6)[id],
+    .heading-anchor {
+      scroll-margin-top: 0.8rem;
+    }
+
+    .heading-anchor {
+      display: block;
+      height: 0;
     }
 
     h1 {
@@ -373,6 +384,11 @@
       color: #555;
       font-size: 0.85rem;
       line-height: 1.55;
+    }
+
+    .figure-number {
+      font-weight: 650;
+      white-space: nowrap;
     }
 
     pre,
@@ -647,11 +663,11 @@
       controls.setAttribute("aria-label", "페이지 이동");
 
       const page = document.scrollingElement;
-      const chapters = [...document.querySelectorAll('a[id^="xref-"]')]
+      const chapters = [...document.querySelectorAll('[id^="xref-"]')]
         .filter(anchor => /^xref-[0-9]+[a-z]*$/.test(anchor.id))
         .map(anchor => {
           const parent = anchor.closest("p") ?? anchor;
-          const heading = parent.previousElementSibling;
+          const heading = anchor.closest("h3") ?? parent.previousElementSibling;
           return { anchor, start: heading?.matches("h3") ? heading : anchor };
         });
       const neighbors = document.getElementById("page-chapter-neighbors")?.dataset;
@@ -869,11 +885,12 @@ href="../index.html#노트">노트 목록</a></p>
 토넬리·푸비니 정리다.</p>
 <h2 id="칸이-무한히-많으면-순서를-바꿀-수-없는-표">3. 칸이 무한히 많으면
 — 순서를 바꿀 수 없는 표</h2>
-<figure>
+<figure id="fig-note-fubini-fubini-infinite-table">
 <img src="../assets/notes/figures/fubini-infinite-table.svg"
 alt="대각선에 +1, 바로 오른쪽에 −1을 놓은 무한 표. 행 합은 모두 0이고 열 합은 첫 열만 1이다" />
-<figcaption aria-hidden="true">대각선에 +1, 바로 오른쪽에 −1을 놓은 무한
-표. 행 합은 모두 0이고 열 합은 첫 열만 1이다</figcaption>
+<figcaption><a href="#fig-note-fubini-fubini-infinite-table"
+class="figure-number">그림 1</a> 대각선에 +1, 바로 오른쪽에 −1을 놓은
+무한 표. 행 합은 모두 0이고 열 합은 첫 열만 1이다</figcaption>
 </figure>
 <p>대각선에
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">+1</annotation></semantics></math>,
@@ -904,10 +921,11 @@ alt="대각선에 +1, 바로 오른쪽에 −1을 놓은 무한 표. 행 합은 
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mn>1</mn><mo>+</mo><mn>1</mn><mo>+</mo><mi>⋯</mi><mo>=</mo><mi>∞</mi></mrow><annotation encoding="application/x-tex">1+1+1+\cdots=\infty</annotation></semantics></math>다.</p>
 <p><strong>연속 반례.</strong> 같은 일이 적분에서도 생긴다.</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><msup><mi>y</mi><mn>2</mn></msup></mrow><mrow><mo stretchy="false" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo><mo>×</mo><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">h(x,y)=\frac{x^2-y^2}{(x^2+y^2)^2},\qquad [0,1]\times[0,1].</annotation></semantics></math></p>
-<figure>
+<figure id="fig-note-fubini-fubini-continuous-counterexample">
 <img src="../assets/notes/figures/fubini-continuous-counterexample.svg"
 alt="h = (x²−y²)/(x²+y²)²는 원점 근처에서 x&gt;y 쪽은 큰 양수, x&lt;y 쪽은 큰 음수다. y로 먼저 적분하면 1/(1+x²), x로 먼저 적분하면 −1/(1+y²)가 된다" />
-<figcaption aria-hidden="true">h = (x²−y²)/(x²+y²)²는 원점 근처에서
+<figcaption><a href="#fig-note-fubini-fubini-continuous-counterexample"
+class="figure-number">그림 2</a> h = (x²−y²)/(x²+y²)²는 원점 근처에서
 x&gt;y 쪽은 큰 양수, x&lt;y 쪽은 큰 음수다. y로 먼저 적분하면 1/(1+x²),
 x로 먼저 적분하면 −1/(1+y²)가 된다</figcaption>
 </figure>
@@ -1008,11 +1026,12 @@ x로 먼저 적분하면 −1/(1+y²)가 된다</figcaption>
 <h2 id="기댓값-mathbb-exint-sdt-생존-표를-세로로-더하기">5. 기댓값
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="double-struck">𝔼</mi><mo stretchy="false" form="prefix">[</mo><mi>X</mi><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mo>∫</mo><mi>S</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">\mathbb E[X]=\int S\,dt</annotation></semantics></math>
 — 생존 표를 세로로 더하기</h2>
-<figure>
+<figure id="fig-note-fubini-fubini-die-table">
 <img src="../assets/notes/figures/fubini-die-table.svg"
 alt="주사위 값 1–6을 행으로, 시간 칸을 열로 둔 계단 모양 표. 행 합은 x/6, 열 합은 S(t)이고 둘 다 3.5가 된다" />
-<figcaption aria-hidden="true">주사위 값 1–6을 행으로, 시간 칸을 열로 둔
-계단 모양 표. 행 합은 x/6, 열 합은 S(t)이고 둘 다 3.5가
+<figcaption><a href="#fig-note-fubini-fubini-die-table"
+class="figure-number">그림 3</a> 주사위 값 1–6을 행으로, 시간 칸을 열로
+둔 계단 모양 표. 행 합은 x/6, 열 합은 S(t)이고 둘 다 3.5가
 된다</figcaption>
 </figure>
 <p>주사위
@@ -1079,10 +1098,11 @@ alt="주사위 값 1–6을 행으로, 시간 칸을 열로 둔 계단 모양 �
 나이 방향으로 더한 열 합이다.</p>
 <h2 id="부분적분-정사각형-표를-대각선으로-자르기">6. 부분적분 — 정사각형
 표를 대각선으로 자르기</h2>
-<figure>
+<figure id="fig-note-fubini-fubini-parts-table">
 <img src="../assets/notes/figures/fubini-parts-table.svg"
 alt="두 계단함수 f와 α, 그리고 점프의 곱으로 만든 3×3 표. 위 삼각형 10은 ∫f dα, 아래 삼각형 7은 ∫α df, 대각선 7은 공통 점프의 곱이다" />
-<figcaption aria-hidden="true">두 계단함수 f와 α, 그리고 점프의 곱으로
+<figcaption><a href="#fig-note-fubini-fubini-parts-table"
+class="figure-number">그림 4</a> 두 계단함수 f와 α, 그리고 점프의 곱으로
 만든 3×3 표. 위 삼각형 10은 ∫f dα, 아래 삼각형 7은 ∫α df, 대각선 7은
 공통 점프의 곱이다</figcaption>
 </figure>
@@ -1206,10 +1226,11 @@ style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/
 <h3 id="그림으로-보면-부분적분은-정사각형을-두-삼각형으로-자른-것">6.1
 그림으로 보면 — 부분적분은 정사각형을 두 삼각형으로 자른 것</h3>
 <p>아래 그림의 세 칸이 같은 이야기를 순서대로 보여 준다.</p>
-<figure>
+<figure id="fig-note-fubini-fubini-parts-square">
 <img src="../assets/notes/figures/fubini-parts-square.svg"
 alt="부분적분: (가) [a,b]×[a,b] 정사각형을 대각선으로 자른 두 삼각형, (나) 칸의 가로를 Δf, 세로를 Δα로 늘이면 대각선이 곡선 (f(t), α(t))가 되고 두 삼각형이 곡선 왼쪽 넓이 ∫f dα와 아래 넓이 ∫α df가 된다, (다) 계단함수에서는 대각선 칸이 넓이를 가진다" />
-<figcaption aria-hidden="true">부분적분: (가) [a,b]×[a,b] 정사각형을
+<figcaption><a href="#fig-note-fubini-fubini-parts-square"
+class="figure-number">그림 5</a> 부분적분: (가) [a,b]×[a,b] 정사각형을
 대각선으로 자른 두 삼각형, (나) 칸의 가로를 Δf, 세로를 Δα로 늘이면
 대각선이 곡선 (f(t), α(t))가 되고 두 삼각형이 곡선 왼쪽 넓이 ∫f dα와
 아래 넓이 ∫α df가 된다, (다) 계단함수에서는 대각선 칸이 넓이를
