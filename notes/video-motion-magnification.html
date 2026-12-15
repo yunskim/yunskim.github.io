@@ -352,6 +352,17 @@
 
     h6 {
       font-weight: 600;
+      margin-bottom: 0.55rem;
+    }
+
+    :is(h2, h3, h4, h5, h6)[id],
+    .heading-anchor {
+      scroll-margin-top: 0.8rem;
+    }
+
+    .heading-anchor {
+      display: block;
+      height: 0;
     }
 
     h1 {
@@ -438,6 +449,11 @@
       color: #555;
       font-size: 0.85rem;
       line-height: 1.55;
+    }
+
+    .figure-number {
+      font-weight: 650;
+      white-space: nowrap;
     }
 
     pre,
@@ -712,11 +728,11 @@
       controls.setAttribute("aria-label", "페이지 이동");
 
       const page = document.scrollingElement;
-      const chapters = [...document.querySelectorAll('a[id^="xref-"]')]
+      const chapters = [...document.querySelectorAll('[id^="xref-"]')]
         .filter(anchor => /^xref-[0-9]+[a-z]*$/.test(anchor.id))
         .map(anchor => {
           const parent = anchor.closest("p") ?? anchor;
-          const heading = parent.previousElementSibling;
+          const heading = anchor.closest("h3") ?? parent.previousElementSibling;
           return { anchor, start: heading?.matches("h3") ? heading : anchor };
         });
       const neighbors = document.getElementById("page-chapter-neighbors")?.dataset;
@@ -1742,10 +1758,11 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a hr
 좌우로 움직이는 합성 영상을 만든다. 30 fps, 120 프레임, 1.25 Hz, 진폭
 0.2픽셀의 진동이다. 공간 피라미드를 생략한 선형 방식의 교육용 최소
 구현이다.</p>
-<figure>
+<figure id="fig-note-video-motion-magnification-motion">
 <img src="../assets/notes/video-motion-demo/motion.svg"
 alt="시간-위치 단면: 원 영상, 선형 확대, 정확한 10배 이동" />
-<figcaption aria-hidden="true">시간-위치 단면: 원 영상, 선형 확대,
+<figcaption><a href="#fig-note-video-motion-magnification-motion"
+class="figure-number">그림 1</a> 시간-위치 단면: 원 영상, 선형 확대,
 정확한 10배 이동</figcaption>
 </figure>
 <p>세 그림에서 가로는 공간, 세로는 시간이다. 밝은 띠가 이동하면 그

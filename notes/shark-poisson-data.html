@@ -287,6 +287,17 @@
 
     h6 {
       font-weight: 600;
+      margin-bottom: 0.55rem;
+    }
+
+    :is(h2, h3, h4, h5, h6)[id],
+    .heading-anchor {
+      scroll-margin-top: 0.8rem;
+    }
+
+    .heading-anchor {
+      display: block;
+      height: 0;
     }
 
     h1 {
@@ -373,6 +384,11 @@
       color: #555;
       font-size: 0.85rem;
       line-height: 1.55;
+    }
+
+    .figure-number {
+      font-weight: 650;
+      white-space: nowrap;
     }
 
     pre,
@@ -647,11 +663,11 @@
       controls.setAttribute("aria-label", "페이지 이동");
 
       const page = document.scrollingElement;
-      const chapters = [...document.querySelectorAll('a[id^="xref-"]')]
+      const chapters = [...document.querySelectorAll('[id^="xref-"]')]
         .filter(anchor => /^xref-[0-9]+[a-z]*$/.test(anchor.id))
         .map(anchor => {
           const parent = anchor.closest("p") ?? anchor;
-          const heading = parent.previousElementSibling;
+          const heading = anchor.closest("h3") ?? parent.previousElementSibling;
           return { anchor, start: heading?.matches("h3") ? heading : anchor };
         });
       const neighbors = document.getElementById("page-chapter-neighbors")?.dataset;
@@ -762,10 +778,11 @@ href="https://www.taronga.org.au/wildlife-and-conservation/the-institute/austral
 Hawkes 적합을 한 것처럼 주장하지 않는다. 300개월을 관측 단위로 정한다.
 사고가 0건인 달도 포함한다. 실제 기록 건수를 분석하며 개인의 해수욕 또는
 서핑 노출당 위험은 별도로 자료가 필요하다.</p>
-<figure>
+<figure id="fig-note-shark-poisson-data-shark-poisson-counts">
 <img src="../assets/shark-poisson-counts.svg"
 alt="호주 비유발 상어 사고의 연도별 건수와 월별 평균" />
-<figcaption aria-hidden="true">호주 비유발 상어 사고의 연도별 건수와
+<figcaption><a href="#fig-note-shark-poisson-data-shark-poisson-counts"
+class="figure-number">그림 1</a> 호주 비유발 상어 사고의 연도별 건수와
 월별 평균</figcaption>
 </figure>
 <table style="width:99%;">

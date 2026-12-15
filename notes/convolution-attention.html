@@ -352,6 +352,17 @@
 
     h6 {
       font-weight: 600;
+      margin-bottom: 0.55rem;
+    }
+
+    :is(h2, h3, h4, h5, h6)[id],
+    .heading-anchor {
+      scroll-margin-top: 0.8rem;
+    }
+
+    .heading-anchor {
+      display: block;
+      height: 0;
     }
 
     h1 {
@@ -438,6 +449,11 @@
       color: #555;
       font-size: 0.85rem;
       line-height: 1.55;
+    }
+
+    .figure-number {
+      font-weight: 650;
+      white-space: nowrap;
     }
 
     pre,
@@ -712,11 +728,11 @@
       controls.setAttribute("aria-label", "페이지 이동");
 
       const page = document.scrollingElement;
-      const chapters = [...document.querySelectorAll('a[id^="xref-"]')]
+      const chapters = [...document.querySelectorAll('[id^="xref-"]')]
         .filter(anchor => /^xref-[0-9]+[a-z]*$/.test(anchor.id))
         .map(anchor => {
           const parent = anchor.closest("p") ?? anchor;
-          const heading = parent.previousElementSibling;
+          const heading = anchor.closest("h3") ?? parent.previousElementSibling;
           return { anchor, start: heading?.matches("h3") ? heading : anchor };
         });
       const neighbors = document.getElementById("page-chapter-neighbors")?.dataset;
@@ -1889,10 +1905,11 @@ id="실제-손글씨-이미지로-여덟-개의-convolution-필터를-동시에-
 있다.</p>
 <h3 id="무작위-초기값에서-학습된-필터까지">15.3 무작위 초기값에서 학습된
 필터까지</h3>
-<figure>
+<figure id="fig-note-convolution-attention-kernels">
 <img src="../assets/notes/conv-image-demo/kernels.svg"
 alt="여덟 필터의 학습 과정: 0, 1, 5, 15, 30 epoch" />
-<figcaption aria-hidden="true">여덟 필터의 학습 과정: 0, 1, 5, 15, 30
+<figcaption><a href="#fig-note-convolution-attention-kernels"
+class="figure-number">그림 1</a> 여덟 필터의 학습 과정: 0, 1, 5, 15, 30
 epoch</figcaption>
 </figure>
 <p>각 열이 동일한 필터의 시간에 따른 변화다. 빨강은 양의 계수, 파랑은
@@ -1902,10 +1919,11 @@ epoch</figcaption>
 양·음의 계수의 배치가 어떤 국소 형태에 반응할지 결정한다.</p>
 <h3 id="같은-시험-이미지를-여덟-개-필터로-읽어-보기">15.4 같은 시험
 이미지를 여덟 개 필터로 읽어 보기</h3>
-<figure>
+<figure id="fig-note-convolution-attention-features">
 <img src="../assets/notes/conv-image-demo/features.svg"
 alt="시험 이미지 8과 학습 전후의 특징 맵" />
-<figcaption aria-hidden="true">시험 이미지 8과 학습 전후의 특징
+<figcaption><a href="#fig-note-convolution-attention-features"
+class="figure-number">그림 2</a> 시험 이미지 8과 학습 전후의 특징
 맵</figcaption>
 </figure>
 <p>첫 번째로 등장하는 시험 세트의 숫자 8을 골랐다(예측 결과로 선별하지
@@ -1918,10 +1936,11 @@ alt="시험 이미지 8과 학습 전후의 특징 맵" />
 패턴만으로 필터의 의미가 확정된다는 의미도 아니다. 이 이미지의 최종
 예측은 8이었다.</p>
 <h3 id="얼마나-학습되었는가">15.5 얼마나 학습되었는가</h3>
-<figure>
+<figure id="fig-note-convolution-attention-learning">
 <img src="../assets/notes/conv-image-demo/learning.svg"
 alt="실제 학습 손실과 정확도" />
-<figcaption aria-hidden="true">실제 학습 손실과 정확도</figcaption>
+<figcaption><a href="#fig-note-convolution-attention-learning"
+class="figure-number">그림 3</a> 실제 학습 손실과 정확도</figcaption>
 </figure>
 <table>
 <thead>

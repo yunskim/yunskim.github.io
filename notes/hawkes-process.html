@@ -352,6 +352,17 @@
 
     h6 {
       font-weight: 600;
+      margin-bottom: 0.55rem;
+    }
+
+    :is(h2, h3, h4, h5, h6)[id],
+    .heading-anchor {
+      scroll-margin-top: 0.8rem;
+    }
+
+    .heading-anchor {
+      display: block;
+      height: 0;
     }
 
     h1 {
@@ -438,6 +449,11 @@
       color: #555;
       font-size: 0.85rem;
       line-height: 1.55;
+    }
+
+    .figure-number {
+      font-weight: 650;
+      white-space: nowrap;
     }
 
     pre,
@@ -712,11 +728,11 @@
       controls.setAttribute("aria-label", "페이지 이동");
 
       const page = document.scrollingElement;
-      const chapters = [...document.querySelectorAll('a[id^="xref-"]')]
+      const chapters = [...document.querySelectorAll('[id^="xref-"]')]
         .filter(anchor => /^xref-[0-9]+[a-z]*$/.test(anchor.id))
         .map(anchor => {
           const parent = anchor.closest("p") ?? anchor;
-          const heading = parent.previousElementSibling;
+          const heading = anchor.closest("h3") ?? parent.previousElementSibling;
           return { anchor, start: heading?.matches("h3") ? heading : anchor };
         });
       const neighbors = document.getElementById("page-chapter-neighbors")?.dataset;
@@ -1090,11 +1106,12 @@ style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/
 <strong>0.722</strong>, <strong>0.528</strong>이다. 표본 크기가 다른 두
 규모 기준의 거리를 직접 순위처럼 비교하기보다 각 기준 안에서 포아송과
 호크스를 비교한다.</p>
-<figure>
+<figure id="fig-note-hawkes-process-hawkes-ridgecrest-holdout">
 <img src="../assets/hawkes-ridgecrest-holdout.svg"
 alt="리지크레스트 일별 지진 수와 8월 재척도화 간격의 분위수 비교" />
-<figcaption aria-hidden="true">리지크레스트 일별 지진 수와 8월 재척도화
-간격의 분위수 비교</figcaption>
+<figcaption><a href="#fig-note-hawkes-process-hawkes-ridgecrest-holdout"
+class="figure-number">그림 1</a> 리지크레스트 일별 지진 수와 8월
+재척도화 간격의 분위수 비교</figcaption>
 </figure>
 <p>왼쪽 그림의 세로 점선이 8월 시작이다. 오른쪽 그림은 지수분포의 중앙부
 분위수와 재척도화한 간격의 분위수를 비교한다. 맞는 모형이라면 대각선
