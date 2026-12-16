@@ -706,6 +706,18 @@
 
   <script>
     document.addEventListener("DOMContentLoaded", () => {
+      for (const link of document.querySelectorAll("[data-edition-anchors]")) {
+        const destination = new URL(link.href);
+        const sharedAnchors = link.dataset.editionAnchors.split(" ");
+        const updateEditionLink = () => {
+          const anchor = location.hash.slice(1);
+          destination.hash = sharedAnchors.includes(anchor) ? anchor : "";
+          link.href = destination.href;
+        };
+        updateEditionLink();
+        window.addEventListener("hashchange", updateEditionLink);
+      }
+
       const english = document.documentElement.lang.startsWith("en");
       const controls = document.createElement("nav");
       controls.className = "page-jump";
@@ -783,6 +795,8 @@
 <header id="title-block-header">
 <h1 class="title">더하기와 곱하기</h1>
 </header>
+<p><a href="en/index.html" lang="en" hreflang="en">English
+contents</a></p>
 <p><a href="full.html">전체 열람본</a> · <a href="term-index.html">용어
 색인</a></p>
 <h2 id="편별-목차">편별 목차</h2>

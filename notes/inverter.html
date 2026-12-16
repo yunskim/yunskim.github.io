@@ -771,6 +771,18 @@
 
   <script>
     document.addEventListener("DOMContentLoaded", () => {
+      for (const link of document.querySelectorAll("[data-edition-anchors]")) {
+        const destination = new URL(link.href);
+        const sharedAnchors = link.dataset.editionAnchors.split(" ");
+        const updateEditionLink = () => {
+          const anchor = location.hash.slice(1);
+          destination.hash = sharedAnchors.includes(anchor) ? anchor : "";
+          link.href = destination.href;
+        };
+        updateEditionLink();
+        window.addEventListener("hashchange", updateEditionLink);
+      }
+
       const english = document.documentElement.lang.startsWith("en");
       const controls = document.createElement("nav");
       controls.className = "page-jump";
