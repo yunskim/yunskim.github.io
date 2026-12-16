@@ -40594,6 +40594,7 @@ Pr&amp;=P(x-Px)\\
       <circle cx="156" cy="168" r="3"/><circle cx="206" cy="118" r="3"/>
       <circle cx="256" cy="68" r="3"/>
     </g>
+    <circle cx="206" cy="118" r="8" fill="none" stroke="#126483" stroke-opacity=".55" stroke-width="1.4"/>
     <path data-projection-right-angle d="M199 125L206 132L213 125" fill="none" stroke="#126483" stroke-width="2" visibility="hidden"/>
     <line data-projection-arrow x1="256" y1="168" x2="256" y2="74" stroke="#126483" stroke-width="3" marker-end="url(#projection-distance-arrowhead)"/>
     <circle data-projection-point cx="256" cy="68" r="5.5" fill="#126483"/>
@@ -40615,7 +40616,7 @@ Pr&amp;=P(x-Px)\\
   </svg>
   <div class="animation-controls" data-projection-controls hidden>
     <div class="animation-buttons"><button type="button" data-projection-play>▶ 재생</button></div>
-    <p class="animation-instructions">W 위에서 누르거나 점 p를 끌어 보자. 키보드에서는 W에 초점을 맞춘 뒤 방향키를 쓴다.</p>
+    <p class="animation-instructions">W 위에서 누르거나 점 p를 끌어 보자. 직각이 되는 점 근처에서는 p가 그 점에 붙는다. 키보드에서는 W에 초점을 맞춘 뒤 방향키를 쓴다.</p>
   </div>
   <div class="animation-status" data-projection-values>p = (3, 3), r = (0, −2)</div>
   <div class="animation-status" data-projection-length>잔차 길이 = √(0² + (−2)²) = 2</div>
@@ -40703,7 +40704,8 @@ Pr&amp;=P(x-Px)\\
     pointer.x = event.clientX;
     pointer.y = event.clientY;
     const position = pointer.matrixTransform(matrix.inverse());
-    choose((position.x - 106 + 218 - position.y) / 100);
+    const t = (position.x - 106 + 218 - position.y) / 100;
+    choose(Math.abs(t - 2) <= 0.15 ? 2 : t);
   }
 
   track.addEventListener("pointerdown", (event) => {
@@ -40733,13 +40735,16 @@ Pr&amp;=P(x-Px)\\
     }
     play.textContent = "■ 정지";
     const start = performance.now();
+    const stops = [[0, 3], [1100, 2], [1850, 2], [2900, 0.5], [4100, 2]];
+    const duration = stops[stops.length - 1][0];
     const sweep = (now) => {
-      const elapsed = Math.max(now - start, 0);
-      const t = elapsed < 2300
-        ? 3 - 2.5 * elapsed / 2300
-        : 0.5 + 1.5 * Math.min((elapsed - 2300) / 1600, 1);
+      const elapsed = Math.min(Math.max(now - start, 0), duration);
+      const next = stops.findIndex(([time], index) => index > 0 && elapsed <= time);
+      const [fromTime, from] = stops[next - 1];
+      const [toTime, to] = stops[next];
+      const t = from + (to - from) * (elapsed - fromTime) / (toTime - fromTime);
       draw(Number(t.toFixed(2)));
-      if (elapsed < 3900) frame = window.requestAnimationFrame(sweep);
+      if (elapsed < duration) frame = window.requestAnimationFrame(sweep);
       else stop();
     };
     frame = window.requestAnimationFrame(sweep);
