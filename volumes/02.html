@@ -32308,7 +32308,8 @@ Pr&amp;=P(x-Px)\\
     <div class="animation-buttons"><button type="button" data-projection-play>▶ 재생</button></div>
     <p class="animation-instructions">W 위에서 누르거나 점 p를 끌어 보자. 직각이 되는 점 근처에서는 p가 그 점에 붙는다. 키보드에서는 W에 초점을 맞춘 뒤 방향키를 쓴다.</p>
   </div>
-  <div class="animation-status" data-projection-values>p = (3, 3), r = (0, −2)</div>
+  <div class="animation-status" data-projection-values>p = (3, 3), r = x − p = (0, −2)</div>
+  <div class="animation-status" data-projection-span>U = span{r} = span{(0, −2)}</div>
   <div class="animation-status" data-projection-length>잔차 길이 = √(0² + (−2)²) = 2</div>
   <div class="animation-status" data-projection-basis-values>U의 단위기저 u = (0, −1)</div>
 </div>
@@ -32328,6 +32329,7 @@ Pr&amp;=P(x-Px)\\
   const label = get("label");
   const angle = get("right-angle");
   const values = get("values");
+  const spanValues = get("span");
   const residualLength = get("length");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let frame = null;
@@ -32363,9 +32365,12 @@ Pr&amp;=P(x-Px)\\
     const distance = length / 50;
     const rx = Number((3 - t).toFixed(2));
     const ry = Number((1 - t).toFixed(2));
-    values.textContent = "p = (" + t + ", " + t + "), r = (" + rx + ", " + ry + ")";
+    const residualCoordinates = "(" + rx + ", " + ry + ")";
+    values.textContent = "p = (" + t + ", " + t + "), r = x − p = " + residualCoordinates;
+    spanValues.textContent = "U = span{r} = span{" + residualCoordinates + "}" +
+      (shortest ? " = W⊥" : "");
     const square = (component) => component < 0 ? "(−" + Math.abs(component) + ")²" : component + "²";
-    const lengthValue = shortest ? " = √2 (최소) · U = W⊥" :
+    const lengthValue = shortest ? " = √2 (최소)" :
       (Number.isInteger(distance) ? " = " : " ≈ ") + Number(distance.toFixed(2));
     residualLength.textContent = "잔차 길이 = √(" + square(rx) + " + " + square(ry) + ")" + lengthValue;
     const unitCoordinates = shortest ? "1/√2, −1/√2" :
@@ -32373,7 +32378,7 @@ Pr&amp;=P(x-Px)\\
     const basisSign = shortest || tangentX === 0 || tangentY === 0 ? " = " : " ≈ ";
     basisValues.textContent = "U의 단위기저 u" + basisSign + "(" + unitCoordinates + ")";
     track.setAttribute("aria-valuenow", t);
-    track.setAttribute("aria-valuetext", [values, residualLength, basisValues].map((line) => line.textContent).join(". "));
+    track.setAttribute("aria-valuetext", [values, spanValues, residualLength, basisValues].map((line) => line.textContent).join(". "));
   }
 
   function stop() {
