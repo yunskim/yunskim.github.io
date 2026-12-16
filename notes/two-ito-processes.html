@@ -706,9 +706,10 @@
 
   <script>
     document.addEventListener("DOMContentLoaded", () => {
+      const english = document.documentElement.lang.startsWith("en");
       const controls = document.createElement("nav");
       controls.className = "page-jump";
-      controls.setAttribute("aria-label", "페이지 이동");
+      controls.setAttribute("aria-label", english ? "Page navigation" : "페이지 이동");
 
       const page = document.scrollingElement;
       const chapters = [...document.querySelectorAll('[id^="xref-"]')]
@@ -737,10 +738,10 @@
       }
 
       for (const [action, label, down, count] of [
-        ["top", "맨 위로", false, 2],
-        ["previous", "이전 장", false, 1],
-        ["next", "다음 장", true, 1],
-        ["bottom", "맨 아래로", true, 2],
+        ["top", english ? "Go to top" : "맨 위로", false, 2],
+        ["previous", english ? "Previous chapter" : "이전 장", false, 1],
+        ["next", english ? "Next chapter" : "다음 장", true, 1],
+        ["bottom", english ? "Go to bottom" : "맨 아래로", true, 2],
       ]) {
         const button = document.createElement("button");
         button.type = "button";
