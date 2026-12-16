@@ -32637,12 +32637,116 @@ style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/
 class="figure-ref">그림 39.6</a>으로 비교해 보자. 김 대리의 기록을
 고정하면 세로로 움직이고, 평균으로 맞추면 두 기록이 같은 대각선에
 수직으로 닿는다.</p>
-<figure id="fig-39-projection-same-range-different-kernels">
-<img src="../assets/projection-same-range-different-kernels.svg"
-alt="김 대리 값을 고정하면 (3, 3), 두 값을 평균으로 맞추면 (2, 2)에 닿는다." />
-<figcaption><a href="#fig-39-projection-same-range-different-kernels"
-class="figure-number">그림 39.6</a> 김 대리 값을 고정하면 (3, 3), 두
-값을 평균으로 맞추면 (2, 2)에 닿는다.</figcaption>
+<figure id="fig-39-projection-same-range-different-kernels"
+class="numbered-figure">
+<div id="hr-projection-demo" class="book-animation">
+  <svg viewBox="0 0 380 270" width="380" height="270" role="img" aria-labelledby="hr-projection-title hr-projection-desc">
+    <title id="hr-projection-title">인사 기록을 맞추는 두 경로</title>
+    <desc id="hr-projection-desc">김 대리의 기록을 고정하면 (3, 1)에서 (3, 3)으로 세로로 움직인다. 두 기록을 평균으로 맞추면 (2, 2)로 움직인다. 회계 기록은 두 경우 모두 7이다.</desc>
+    <rect x="4" y="4" width="372" height="262" rx="12" fill="#faf8f2"/>
+    <path d="M59 30V238H350 M59 184H275 M59 130H275 M59 76H275 M113 30V238 M167 30V238 M221 30V238 M275 30V238" fill="none" stroke="#dedcd3"/>
+    <path d="M59 30V238H279" fill="none" stroke="#6c7772" stroke-width="1.5"/>
+    <path d="M59 238L275 22" fill="none" stroke="#426653" stroke-width="2.6"/>
+    <path d="M221 184V76" fill="none" stroke="#a04c2a" stroke-width="2" stroke-dasharray="5 4"/>
+    <path d="M221 184L167 130" fill="none" stroke="#126483" stroke-width="2" stroke-dasharray="5 4"/>
+    <path d="M161 136L167 142L173 136" fill="none" stroke="#126483" stroke-width="1.5"/>
+    <line data-hr-path x1="221" y1="184" x2="221" y2="184" stroke="#a04c2a" stroke-width="3"/>
+    <circle cx="221" cy="76" r="4" fill="#a04c2a"/>
+    <circle cx="167" cy="130" r="4" fill="#126483"/>
+    <circle cx="221" cy="184" r="4" fill="#24362e"/>
+    <circle data-hr-point cx="221" cy="184" r="5.5" fill="#24362e" stroke="#faf8f2" stroke-width="1.5"/>
+    <g font-family="Noto Sans KR, Apple SD Gothic Neo, sans-serif" font-size="15">
+      <text x="282" y="31" fill="#426653" font-weight="700">두 기록 일치</text>
+      <text x="231" y="72" fill="#a04c2a">김 대리 값 고정 (3, 3)</text>
+      <text x="156" y="116" text-anchor="end" fill="#126483">평균으로 (2, 2)</text>
+      <text x="234" y="190" fill="#24362e">원래 기록 (3, 1)</text>
+      <text x="282" y="244" fill="#56635d">김 대리</text>
+      <text x="17" y="26" fill="#56635d">최 과장</text>
+      <g fill="#56635d" font-size="13" text-anchor="middle">
+        <text x="113" y="255">1</text><text x="167" y="255">2</text><text x="221" y="255">3</text>
+        <text x="48" y="189">1</text><text x="48" y="135">2</text><text x="48" y="81">3</text>
+      </g>
+    </g>
+  </svg>
+  <div class="animation-controls" data-hr-controls hidden>
+    <div class="animation-buttons">
+      <button type="button" data-hr-rule="fixed">김 대리 값 고정</button>
+      <button type="button" data-hr-rule="average">두 값을 평균으로</button>
+    </div>
+  </div>
+  <div class="animation-status" data-hr-record>김 대리 3 · 최 과장 1 · 회계 7</div>
+  <div class="animation-status" data-hr-cost>수정량의 제곱합 = 0² + 0² = 0</div>
+  <div class="animation-status" data-hr-result role="status"></div>
+</div>
+<script>
+(() => {
+  const demo = document.getElementById("hr-projection-demo");
+  const get = (name) => demo.querySelector("[data-hr-" + name + "]");
+  const point = get("point");
+  const path = get("path");
+  const record = get("record");
+  const cost = get("cost");
+  const result = get("result");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const rules = {
+    fixed: { name: "김 대리 값 고정", kim: 3, choi: 3, color: "#a04c2a" },
+    average: { name: "두 값을 평균으로", kim: 2, choi: 2, color: "#126483" },
+  };
+  const round = (value) => Number(value.toFixed(2));
+  const square = (value) => value < 0 ? "(−" + Math.abs(value) + ")²" : value + "²";
+  let frame = null;
+
+  function draw(rule, progress) {
+    const kim = round(3 + (rule.kim - 3) * progress);
+    const choi = round(1 + (rule.choi - 1) * progress);
+    const deltaKim = round(kim - 3);
+    const deltaChoi = round(choi - 1);
+    const squared = deltaKim ** 2 + deltaChoi ** 2;
+    const x = 59 + 54 * kim;
+    const y = 238 - 54 * choi;
+    point.setAttribute("cx", x);
+    point.setAttribute("cy", y);
+    point.setAttribute("fill", rule.color);
+    path.setAttribute("x2", x);
+    path.setAttribute("y2", y);
+    path.setAttribute("stroke", rule.color);
+    record.textContent = "김 대리 " + kim + " · 최 과장 " + choi + " · 회계 7";
+    cost.textContent = "수정량의 제곱합 = " + square(deltaKim) + " + " + square(deltaChoi) +
+      (round(squared) === squared ? " = " : " ≈ ") + round(squared);
+    if (progress === 1) result.textContent = rule.name + " 완료. " + record.textContent + ". 제곱합 " + squared + ".";
+  }
+
+  function play(rule) {
+    if (frame !== null) window.cancelAnimationFrame(frame);
+    frame = null;
+    result.textContent = "";
+    if (reducedMotion.matches) {
+      draw(rule, 1);
+      return;
+    }
+    draw(rule, 0);
+    const start = performance.now();
+    const step = (now) => {
+      const progress = Math.max(0, Math.min((now - start) / 950, 1));
+      draw(rule, progress);
+      frame = progress < 1 ? window.requestAnimationFrame(step) : null;
+    };
+    frame = window.requestAnimationFrame(step);
+  }
+
+  for (const button of demo.querySelectorAll("[data-hr-rule]")) {
+    button.addEventListener("click", () => play(rules[button.dataset.hrRule]));
+  }
+  get("controls").hidden = false;
+})();
+</script>
+<figcaption><p><a href="#fig-39-projection-same-range-different-kernels"
+class="figure-number">그림 39.6</a> 두 버튼은 각각 원래 기록
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(3,1)</annotation></semantics></math>에서
+출발한다. 두 인사 기록이 같아지는 점에 닿으면 수정량의 제곱합을 비교할
+수 있다. 그림에는 회계 값
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>7</mn><annotation encoding="application/x-tex">7</annotation></semantics></math>을
+고정하고 인사 기록 두 좌표만 그렸다.</p></figcaption>
 </figure>
 <p><strong>같은 곳으로 보내는 두 사영.</strong> 두 규칙 모두 기록이 이미
 일치하면 그대로 둔다. 그래서 두 규칙은 사영이고, 두 기록이 같은 보고서의
@@ -32748,6 +32852,182 @@ r=\begin{pmatrix}2+\frac{2i}{3}\\\frac{4}{3}\\2-\frac{2i}{3}\end{pmatrix}.</anno
 이유는 목표가
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>에
 속하지 않기 때문이다.</p>
+<figure id="fig-39-rudin-coefficient-minimum" class="numbered-figure">
+<div id="rudin-coefficient-demo" class="book-animation">
+  <svg viewBox="0 0 380 249" width="380" height="249" role="group" aria-labelledby="rudin-coefficient-title rudin-coefficient-desc">
+    <title id="rudin-coefficient-title">복소 계수 평면에서 제곱오차를 줄이기</title>
+    <desc id="rudin-coefficient-desc">파란 점은 후보 wa를 정하는 복소 계수 w이다. 같은 원 위에서는 제곱오차가 같다. 원들이 모이는 중심 w=−2i/3에서 제곱오차는 32/3으로 가장 작다.</desc>
+    <rect x="4" y="4" width="372" height="241" rx="12" fill="#faf8f2"/>
+    <path d="M44 115H338 M178 29V221 M106 29V221 M250 29V221 M44 43H330 M44 187H330" fill="none" stroke="#dedcd3"/>
+    <path d="M44 115H338 M178 29V221" fill="none" stroke="#6c7772" stroke-width="1.5"/>
+    <g fill="none" stroke="#a0afa6" stroke-width="1.2">
+      <circle cx="178" cy="163" r="20"/><circle cx="178" cy="163" r="38"/><circle cx="178" cy="163" r="56"/>
+    </g>
+    <line data-rudin-line x1="178" y1="163" x2="250" y2="79" stroke="#126483" stroke-width="2"/>
+    <circle cx="178" cy="163" r="5" fill="#426653"/>
+    <circle data-rudin-point cx="250" cy="79" r="6" fill="#126483" stroke="#faf8f2" stroke-width="1.5"/>
+    <g font-family="Noto Sans KR, Apple SD Gothic Neo, sans-serif" font-size="15" fill="#24362e">
+      <text x="343" y="121">Re w</text><text x="188" y="27">Im w</text>
+      <text x="162" y="109">0</text>
+      <text x="188" y="157" fill="#315846">−2i/3</text>
+      <text data-rudin-label x="260" y="73" fill="#126483" font-weight="700">w</text>
+    </g>
+    <rect data-rudin-plane class="animation-track" x="48" y="29" width="260" height="192"
+      fill="transparent" stroke="transparent" stroke-width="3" visibility="hidden"
+      role="group" aria-label="복소 계수 w를 움직이는 평면" aria-describedby="rudin-coefficient-instructions"/>
+  </svg>
+  <div class="animation-controls" data-rudin-controls hidden>
+    <div class="animation-buttons">
+      <button type="button" data-rudin-best>최솟값으로 이동</button>
+      <button type="button" class="animation-secondary" data-rudin-reset>초기화</button>
+    </div>
+    <p id="rudin-coefficient-instructions" class="animation-instructions">평면에서 점을 누르거나 끌어 보자. 키보드에서는 평면에 초점을 맞춘 뒤 방향키를 쓴다.</p>
+  </div>
+  <div class="animation-status" data-rudin-value>w = 1 + 0.5i</div>
+  <div class="animation-status" data-rudin-candidate>wa의 세 성분 · 1 + 0.5i, −0.5 + i, −1 − 0.5i</div>
+  <div class="animation-status" data-rudin-error>제곱오차 = 17.75</div>
+  <div class="animation-status" data-rudin-status role="status"></div>
+</div>
+<script>
+(() => {
+  const demo = document.getElementById("rudin-coefficient-demo");
+  const get = (name) => demo.querySelector("[data-rudin-" + name + "]");
+  const svg = demo.querySelector("svg");
+  const plane = get("plane");
+  const point = get("point");
+  const line = get("line");
+  const label = get("label");
+  const value = get("value");
+  const candidate = get("candidate");
+  const error = get("error");
+  const status = get("status");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const initial = [1, 0.5];
+  const minimum = [0, -2 / 3];
+  let current = initial;
+  let frame = null;
+
+  const round = (n) => Number(n.toFixed(2));
+  const signed = (n) => String(round(n)).replace("-", "−");
+  function complex(re, im) {
+    const a = round(re);
+    const b = round(im);
+    if (b === 0) return signed(a);
+    const part = (Math.abs(b) === 1 ? "" : Math.abs(b)) + "i";
+    if (a === 0) return (b < 0 ? "−" : "") + part;
+    return signed(a) + (b < 0 ? " − " : " + ") + part;
+  }
+
+  function draw(re, im) {
+    current = [re, im];
+    const x = 178 + 72 * re;
+    const y = 115 - 72 * im;
+    const best = re === minimum[0] && im === minimum[1];
+    point.setAttribute("cx", x);
+    point.setAttribute("cy", y);
+    line.setAttribute("x2", x);
+    line.setAttribute("y2", y);
+    label.setAttribute("x", x + 10);
+    label.setAttribute("y", y - 6);
+    value.textContent = "w = " + (best ? "−2i/3" : complex(re, im));
+    candidate.textContent = "wa의 세 성분 · " + (best ? "−2i/3, 2/3, 2i/3" :
+      [complex(re, im), complex(-im, re), complex(-re, -im)].join(", "));
+    const squared = 32 / 3 + 3 * (re ** 2 + (im + 2 / 3) ** 2);
+    error.textContent = best ? "제곱오차 = 32/3 (최소)" :
+      "제곱오차 " + (Math.abs(round(squared) - squared) < 1e-9 ? "= " : "≈ ") + round(squared);
+  }
+
+  function stop() {
+    if (frame !== null) window.cancelAnimationFrame(frame);
+    frame = null;
+    status.textContent = "";
+  }
+
+  function choose(re, im) {
+    stop();
+    const x = Math.max(-1.8, Math.min(1.8, re));
+    const y = Math.max(-1.45, Math.min(1.15, im));
+    if (Math.hypot(x, y - minimum[1]) < 0.12) draw(...minimum);
+    else draw(round(x), round(y));
+  }
+
+  function chooseAtPointer(event) {
+    const matrix = svg.getScreenCTM();
+    if (!matrix) return;
+    const pointer = svg.createSVGPoint();
+    pointer.x = event.clientX;
+    pointer.y = event.clientY;
+    const position = pointer.matrixTransform(matrix.inverse());
+    choose((position.x - 178) / 72, (115 - position.y) / 72);
+  }
+
+  plane.addEventListener("pointerdown", (event) => {
+    if (!event.isPrimary || event.button !== 0) return;
+    plane.setPointerCapture(event.pointerId);
+    chooseAtPointer(event);
+  });
+  plane.addEventListener("pointermove", (event) => {
+    if (plane.hasPointerCapture(event.pointerId)) chooseAtPointer(event);
+  });
+  plane.addEventListener("keydown", (event) => {
+    const [re, im] = current;
+    const positions = { ArrowLeft: [re - 0.15, im], ArrowRight: [re + 0.15, im],
+      ArrowDown: [re, im - 0.15], ArrowUp: [re, im + 0.15], Home: initial, End: minimum };
+    if (!Object.hasOwn(positions, event.key)) return;
+    event.preventDefault();
+    choose(...positions[event.key]);
+    status.textContent = value.textContent + ". " + error.textContent + ".";
+  });
+
+  get("best").addEventListener("click", () => {
+    stop();
+    const finish = () => {
+      draw(...minimum);
+      status.textContent = value.textContent + ". " + error.textContent + ".";
+    };
+    if (reducedMotion.matches) {
+      finish();
+      return;
+    }
+    const [re, im] = current;
+    const start = performance.now();
+    const step = (now) => {
+      const t = Math.max(0, Math.min((now - start) / 900, 1));
+      if (t === 1) {
+        frame = null;
+        finish();
+        return;
+      }
+      draw(re * (1 - t), im + (minimum[1] - im) * t);
+      frame = window.requestAnimationFrame(step);
+    };
+    frame = window.requestAnimationFrame(step);
+  });
+  get("reset").addEventListener("click", () => {
+    stop();
+    draw(...initial);
+    status.textContent = value.textContent + ". " + error.textContent + ".";
+  });
+  draw(...initial);
+  plane.setAttribute("visibility", "visible");
+  plane.setAttribute("tabindex", "0");
+  get("controls").hidden = false;
+})();
+</script>
+<figcaption><p><a href="#fig-39-rudin-coefficient-minimum"
+class="figure-number">그림 39.8</a> 그림의 점은 후보 벡터
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mi>a</mi></mrow><annotation encoding="application/x-tex">wa</annotation></semantics></math>를
+정하는 복소 계수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>다.
+같은 원 위에서는 중심까지의 거리가 같아 제곱오차도 같다. 중심
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><mi>−</mi><mfrac><mrow><mn>2</mn><mi>i</mi></mrow><mn>3</mn></mfrac></mrow><annotation encoding="application/x-tex">w=-\frac{2i}{3}</annotation></semantics></math>에서는
+추가 오차
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo stretchy="false" form="prefix">|</mo><mi>w</mi><mo>+</mo><mfrac><mrow><mn>2</mn><mi>i</mi></mrow><mn>3</mn></mfrac><msup><mo stretchy="false" form="prefix">|</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">3|w+\frac{2i}{3}|^2</annotation></semantics></math>가
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>이
+되고, 제곱오차는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>32</mn><mn>3</mn></mfrac><annotation encoding="application/x-tex">\frac{32}{3}</annotation></semantics></math>으로
+최소다.</p></figcaption>
+</figure>
 <h5
 id="a.3-직교사영의-행렬-표현-matrix-representation-orthogonal-projection"><span id="392a3-직교사영의-행렬-표현" class="heading-anchor" aria-hidden="true"></span>39.2A.3
 직교사영의 행렬 표현 (matrix representation; orthogonal projection)</h5>
@@ -33392,7 +33672,7 @@ class="figure-ref">그림 39.1</a>의 오른쪽 갈래에서 가로축의 한 �
 <img src="../assets/direct-sum-projection-recap.svg"
 alt="오른쪽의 직교 직합 상자에 다음 사영점까지 구할 조건을 적었다. T를 적용한 뒤에도 버린 성분이 W의 직교여공간에 머물러야 한다." />
 <figcaption><a href="#fig-39-direct-sum-projection-recap"
-class="figure-number">그림 39.8</a> 오른쪽의 직교 직합 상자에 다음
+class="figure-number">그림 39.9</a> 오른쪽의 직교 직합 상자에 다음
 사영점까지 구할 조건을 적었다. T를 적용한 뒤에도 버린 성분이 W의
 직교여공간에 머물러야 한다.</figcaption>
 </figure>
