@@ -9507,32 +9507,67 @@ with mean zero. Averaging independent trials estimates the trace.
 class="sidenote"><sup>3</sup> See
 <a href="https://www.cs.tau.ac.il/~stoledo/Bib/Pubs/randomized-trace.pdf">Avron
 and Toledo on randomized trace estimation</a>.</span></p>
-<h5 id="trace-adjoint">Example 6. Backpropagation and the adjoint</h5>
-<p>For real matrices the Frobenius inner product is</p>
+<h5 id="trace-adjoint">Example 6. The adjoint in neural network
+training</h5>
+<p><strong>How does a neural network pass a gradient back through a
+layer?</strong> Consider a linear layer that takes an input matrix
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>
+and produces
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mi>A</mi></mrow><annotation encoding="application/x-tex">XA</annotation></semantics></math>,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+is its weight matrix. In backpropagation, the next layer sends back a
+matrix
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math>,
+the gradient of the loss with respect to the output
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mi>A</mi></mrow><annotation encoding="application/x-tex">XA</annotation></semantics></math>.
+Holding
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+fixed, we want the gradient with respect to the input
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>.</p>
+<p>To see how the two gradients are related, vary the input by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>X</mi></mrow><annotation encoding="application/x-tex">\Delta X</annotation></semantics></math>.
+The output changes by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">Δ</mi><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">(\Delta X)A</annotation></semantics></math>,
+and the first-order change in the loss is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">Δ</mi><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mi>A</mi><mo>,</mo><mi>Y</mi><msub><mo stretchy="false" form="postfix">⟩</mo><mi>F</mi></msub></mrow><annotation encoding="application/x-tex">\langle (\Delta X)A,Y\rangle_F</annotation></semantics></math>.
+The <strong>Frobenius inner product</strong> pairs two real matrices of
+the same size by multiplying corresponding entries and adding the
+products.</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><mi>X</mi><mo>,</mo><mi>Y</mi><msub><mo stretchy="false" form="postfix">⟩</mo><mi>F</mi></msub><mo>=</mo><munder><mo>∑</mo><mrow><mi>i</mi><mo>,</mo><mi>j</mi></mrow></munder><msub><mi>x</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>y</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mrow><mi mathvariant="normal">tr</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msup><mi>X</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>Y</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\langle X,Y\rangle_F=\sum_{i,j}x_{ij}y_{ij}
 =\operatorname{tr}(X^{\mathsf T}Y).</annotation></semantics></math></p>
 <p>Here
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="sans-serif">𝖳</mi><annotation encoding="application/x-tex">\mathsf T</annotation></semantics></math>
-denotes <a href="#matrix-transpose">transpose</a>. The adjoint of
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>
-moves the operation to the other side of the inner product.</p>
+denotes <a href="#matrix-transpose">transpose, defined in Section
+22.1</a>. We want to write the same change in the loss as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><mi mathvariant="normal">Δ</mi><mi>X</mi><mo>,</mo><msup><mi>L</mi><mo>*</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>Y</mi><mo stretchy="false" form="postfix">)</mo><msub><mo stretchy="false" form="postfix">⟩</mo><mi>F</mi></msub></mrow><annotation encoding="application/x-tex">\langle \Delta X,L^*(Y)\rangle_F</annotation></semantics></math>.
+This is what the <strong>adjoint</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>L</mi><mo>*</mo></msup><annotation encoding="application/x-tex">L^*</annotation></semantics></math>
+does. For the linear map
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>,
+it satisfies</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><mi>L</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>Y</mi><msub><mo stretchy="false" form="postfix">⟩</mo><mi>F</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">⟨</mo><mi>X</mi><mo>,</mo><msup><mi>L</mi><mo>*</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>Y</mi><mo stretchy="false" form="postfix">)</mo><msub><mo stretchy="false" form="postfix">⟩</mo><mi>F</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">\langle L(X),Y\rangle_F=\langle X,L^*(Y)\rangle_F.</annotation></semantics></math></p>
-<p>For right multiplication
+<p>For the layer
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>X</mi><mi>A</mi></mrow><annotation encoding="application/x-tex">L(X)=XA</annotation></semantics></math>,
-use cyclicity to move
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mi mathvariant="sans-serif">𝖳</mi></msup><annotation encoding="application/x-tex">A^{\mathsf T}</annotation></semantics></math>
-from the front to the back.</p>
+compute its adjoint using the cyclic property of the trace.</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mo stretchy="false" form="prefix">⟨</mo><mi>X</mi><mi>A</mi><mo>,</mo><mi>Y</mi><msub><mo stretchy="false" form="postfix">⟩</mo><mi>F</mi></msub></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mrow><mi mathvariant="normal">tr</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msup><mi>A</mi><mi mathvariant="sans-serif">𝖳</mi></msup><msup><mi>X</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>Y</mi><mo stretchy="false" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mrow><mi mathvariant="normal">tr</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msup><mi>X</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>Y</mi><msup><mi>A</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mo stretchy="false" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mo stretchy="false" form="prefix">⟨</mo><mi>X</mi><mo>,</mo><mi>Y</mi><msup><mi>A</mi><mi mathvariant="sans-serif">𝖳</mi></msup><msub><mo stretchy="false" form="postfix">⟩</mo><mi>F</mi></msub><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
 \langle XA,Y\rangle_F
 &amp;=\operatorname{tr}(A^{\mathsf T}X^{\mathsf T}Y)\\
 &amp;=\operatorname{tr}(X^{\mathsf T}YA^{\mathsf T})\\
 &amp;=\langle X,YA^{\mathsf T}\rangle_F.
 \end{aligned}</annotation></semantics></math></p>
-<p>Thus
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>L</mi><mo>*</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>Y</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>Y</mi><msup><mi>A</mi><mi mathvariant="sans-serif">𝖳</mi></msup></mrow><annotation encoding="application/x-tex">L^*(Y)=YA^{\mathsf T}</annotation></semantics></math>,
-with dimensions chosen to make the products valid. <a
-href="../../ko/volumes/02.html#xref-40">Chapter 40 (Korean)</a> develops
-the adjoint.</p>
+<p><strong>Look at the second equality.</strong> The cyclic property of
+the trace moves
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mi mathvariant="sans-serif">𝖳</mi></msup><annotation encoding="application/x-tex">A^{\mathsf T}</annotation></semantics></math>
+from the front to the back. Hence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>L</mi><mo>*</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>Y</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>Y</mi><msup><mi>A</mi><mi mathvariant="sans-serif">𝖳</mi></msup></mrow><annotation encoding="application/x-tex">L^*(Y)=YA^{\mathsf T}</annotation></semantics></math>.
+That is the gradient the layer sends back to its input when the incoming
+gradient is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math>.
+<a href="../../ko/volumes/02.html#xref-40">Chapter 40 (Korean)</a>
+develops the adjoint and backpropagation, and <a
+href="../../ko/volumes/06.html#xref-129k">Chapter 129K (Korean)</a>
+works through neural network training.</p>
 <h5 id="trace-rank-one-proof">Further reading. Cyclicity from rank-one
 maps</h5>
 <p>Take
