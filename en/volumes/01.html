@@ -758,29 +758,42 @@
       controls.setAttribute("aria-label", english ? "Page navigation" : "페이지 이동");
 
       const page = document.scrollingElement;
-      const chapters = [...document.querySelectorAll('[id^="xref-"]')]
-        .filter(anchor => /^xref-[0-9]+[a-z]*$/.test(anchor.id))
-        .map(anchor => {
-          const parent = anchor.closest("p") ?? anchor;
-          const heading = anchor.closest("h3") ?? parent.previousElementSibling;
-          return { anchor, start: heading?.matches("h3") ? heading : anchor };
-        });
+      const chapters = [...document.querySelectorAll('h3[id^="xref-"], h3 > .heading-anchor[id^="xref-"]')]
+        .filter(anchor => /^xref-[0-9]+[a-z]*$/.test(anchor.id));
       const neighbors = document.getElementById("page-chapter-neighbors")?.dataset;
       const buttons = new Map();
 
-      function chapterTarget(direction) {
-        if (!chapters.length) return null;
+      function chapterReached(anchor) {
+        // Fragment navigation stops above the heading by its CSS scroll margin.
+        const margin = Number.parseFloat(getComputedStyle(anchor).scrollMarginTop) || 0;
+        return anchor.getBoundingClientRect().top <= margin + 1;
+      }
+
+      function currentChapter() {
         let first = 0;
         let last = chapters.length;
         while (first < last) {
           const middle = Math.floor((first + last) / 2);
-          if (chapters[middle].start.getBoundingClientRect().top <= 8) first = middle + 1;
+          if (chapterReached(chapters[middle])) first = middle + 1;
           else last = middle;
         }
-        const current = first - 1;
+
+        const scrollLimit = page.scrollHeight - page.clientHeight;
+        if (first < chapters.length && scrollLimit > 0 && page.scrollTop >= scrollLimit - 1) {
+          // A short chapter at the end may never reach the usual reading line.
+          const targetHeading = document.querySelector(":target")?.closest("h3");
+          const targetIndex = chapters.findIndex(anchor => anchor.closest("h3") === targetHeading);
+          return targetIndex >= first ? targetIndex : chapters.length - 1;
+        }
+        return first - 1;
+      }
+
+      function chapterTarget(direction) {
+        if (!chapters.length) return null;
+        const current = currentChapter();
         const index = direction === "previous" ? current - 1 : current + 1;
         const chapter = chapters[index];
-        return chapter ? "#" + chapter.anchor.id : neighbors?.[direction] ?? null;
+        return chapter ? "#" + chapter.id : neighbors?.[direction] ?? null;
       }
 
       for (const [action, label, down, count] of [
@@ -818,6 +831,7 @@
 
       document.body.append(controls);
       updateChapterButtons();
+      window.addEventListener("hashchange", updateChapterButtons);
       window.addEventListener("scroll", updateChapterButtons, { passive: true });
       window.addEventListener("resize", updateChapterButtons);
     });
@@ -6877,5 +6891,6 @@ volume</a></p>
 href="mailto:addition.and.multiplication@gmail.com?subject=Addition%20and%20Multiplication%20%E2%80%94%20feedback%20on%20Volume%201">Send
 feedback on this volume</a></p>
 </div>
+<div id="page-chapter-neighbors" hidden data-next="02.html#xref-16"></div>
 </body>
 </html>
