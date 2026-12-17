@@ -839,6 +839,31 @@
       font-size: 1rem;
     }
 
+    @media screen and (min-width: 70rem) {
+      .section-preview-button {
+        display: none;
+      }
+
+      p > .section-preview-panel.marginnote {
+        --note-width: min(18rem, calc(90vw - var(--reading-width) - 3rem));
+        position: static;
+        display: block;
+        width: var(--note-width);
+        max-height: none;
+        margin: 0 calc(-1.75rem - var(--note-width)) 0.5rem 0;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        color: #555;
+        box-shadow: none;
+      }
+
+      .section-preview-panel.marginnote math {
+        font-size: 0.85rem;
+      }
+    }
+
     @media print {
       .section-preview-button,
       .section-preview-panel {
@@ -850,6 +875,7 @@
   <script>
     document.addEventListener("DOMContentLoaded", () => {
       if ("showPopover" in HTMLElement.prototype) {
+        const marginFits = window.matchMedia("screen and (min-width: 70rem)");
         for (const link of document.querySelectorAll("[data-preview-sources]")) {
           const formulas = link.dataset.previewSources.split(/\s+/).flatMap(id =>
             [...(document.getElementById(id)?.querySelectorAll("math") ?? [])]
@@ -861,15 +887,28 @@
           button.className = "section-preview-button";
           button.textContent = "⊕";
           button.setAttribute("aria-label", link.dataset.previewLabel);
-          const panel = document.createElement("div");
+          const panel = document.createElement("span");
           panel.className = "section-preview-panel";
-          panel.popover = "auto";
           panel.setAttribute("role", "region");
           panel.setAttribute("aria-label", link.dataset.previewLabel);
           panel.append(...formulas.map(formula => formula.cloneNode(true)));
           button.popoverTargetElement = panel;
           link.after(button);
-          document.body.append(panel);
+
+          function updateLayout() {
+            cancelClose();
+            if (panel.matches(":popover-open")) panel.hidePopover();
+            openedByButton = false;
+            if (marginFits.matches) {
+              panel.removeAttribute("popover");
+              panel.classList.add("marginnote");
+              button.after(panel);
+            } else {
+              panel.classList.remove("marginnote");
+              panel.popover = "auto";
+              document.body.append(panel);
+            }
+          }
 
           function positionPanel() {
             const anchor = link.getBoundingClientRect();
@@ -889,9 +928,12 @@
           }
           function scheduleClose() {
             cancelClose();
-            if (!openedByButton) closeTimer = setTimeout(() => panel.hidePopover(), 180);
+            if (!marginFits.matches && !openedByButton) {
+              closeTimer = setTimeout(() => panel.hidePopover(), 180);
+            }
           }
           function showPreview() {
+            if (marginFits.matches) return;
             cancelClose();
             if (!panel.matches(":popover-open")) panel.showPopover();
             positionPanel();
@@ -922,6 +964,8 @@
           window.addEventListener("scroll", () => {
             if (panel.matches(":popover-open")) positionPanel();
           }, { passive: true });
+          marginFits.addEventListener("change", updateLayout);
+          updateLayout();
         }
       }
 
