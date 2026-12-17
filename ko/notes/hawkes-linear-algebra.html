@@ -796,7 +796,7 @@
       window.addEventListener("resize", updateChapterButtons);
     });
   </script>
-<meta name="description" content="《더하기와 곱하기》 — 호크스 과정의 선형대수: 사건이 사건을 낳는 구조를 행렬로 읽기 — 부록. 주요 내용: H0. 가정은 하나다 — 강도가 과거 사건의 선형 함수, H1. 평균 — 재생방정식과, H2. 세대 — 노이만 급수의 각 항이 실재한다.">
+<meta name="description" content="《더하기와 곱하기》 — 호크스 과정의 선형대수: 사건이 사건을 낳는 구조를 행렬로 읽기 — 부록. 주요 내용: H0. 과거 사건은 지금의 강도를 어떻게 바꾸는가?, H1. 촉발을 모두 합치면 평균 강도는 얼마인가?, H2. 노이만 급수의 각 항은 어느 세대인가?.">
 <link rel="canonical" href="https://yunskim.github.io/ko/notes/hawkes-linear-algebra.html">
 </head>
 <body>
@@ -806,37 +806,26 @@
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
-<li><a href="#h0.-가정은-하나다-강도가-과거-사건의-선형-함수"
-id="toc-h0.-가정은-하나다-강도가-과거-사건의-선형-함수">1. H0. 가정은
-하나다 — 강도가 과거 사건의 선형 함수</a></li>
-<li><a href="#h1.-평균-재생방정식과-i-g-1"
-id="toc-h1.-평균-재생방정식과-i-g-1">2. H1. 평균 — 재생방정식과
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo>−</mo><mi>G</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">(I-G)^{-1}</annotation></semantics></math></a></li>
-<li><a href="#h2.-세대-노이만-급수의-각-항이-실재한다"
-id="toc-h2.-세대-노이만-급수의-각-항이-실재한다">3. H2. 세대 — 노이만
-급수의 각 항이 실재한다</a></li>
-<li><a href="#h3.-페론프로베니우스-긴-연쇄는-출발점을-잊는다"
-id="toc-h3.-페론프로베니우스-긴-연쇄는-출발점을-잊는다">4. H3.
-페론–프로베니우스 — 긴 연쇄는 출발점을 잊는다</a></li>
-<li><a href="#h4.-상태공간-지수-커널이면-기억이-벡터-하나에-담긴다"
-id="toc-h4.-상태공간-지수-커널이면-기억이-벡터-하나에-담긴다">5. H4.
-상태공간 — 지수 커널이면 기억이 벡터 하나에 담긴다</a></li>
-<li><a href="#h5.-추정-β를-고정하면-오목하다"
-id="toc-h5.-추정-β를-고정하면-오목하다">6. H5. 추정 — β를 고정하면
-오목하다</a></li>
-<li><a href="#h6.-분산-같은-r이-두-번-곱해진다"
-id="toc-h6.-분산-같은-r이-두-번-곱해진다">7. H6. 분산 — 같은
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>이
-두 번 곱해진다</a></li>
-<li><a href="#h7.-식별-적분-공분산만으로는-방향을-정할-수-없다"
-id="toc-h7.-식별-적분-공분산만으로는-방향을-정할-수-없다">8. H7. 식별 —
-적분 공분산만으로는 방향을 정할 수 없다</a></li>
-<li><a href="#h8.-이산시간-호크스는-음이-아닌-벡터-자기회귀의-극한이다"
-id="toc-h8.-이산시간-호크스는-음이-아닌-벡터-자기회귀의-극한이다">9. H8.
-이산시간 — 호크스는 음이 아닌 벡터 자기회귀의 극한이다</a></li>
-<li><a href="#정리-가정-하나-행렬-하나"
-id="toc-정리-가정-하나-행렬-하나">10. 정리 — 가정 하나, 행렬
-하나</a></li>
+<li><a href="#hawkes-h0" id="toc-hawkes-h0">1. H0. 과거 사건은 지금의
+강도를 어떻게 바꾸는가?</a></li>
+<li><a href="#hawkes-h1" id="toc-hawkes-h1">2. H1. 촉발을 모두 합치면
+평균 강도는 얼마인가?</a></li>
+<li><a href="#hawkes-h2" id="toc-hawkes-h2">3. H2. 노이만 급수의 각 항은
+어느 세대인가?</a></li>
+<li><a href="#hawkes-h3" id="toc-hawkes-h3">4. H3. 긴 연쇄에서 사건
+유형의 비율은 어디로 향하는가?</a></li>
+<li><a href="#hawkes-h4" id="toc-hawkes-h4">5. H4. 지수 커널은 과거를
+어떻게 벡터 하나에 담는가?</a></li>
+<li><a href="#hawkes-h5" id="toc-hawkes-h5">6. H5. 감쇠율을 고정하면 왜
+로그우도가 오목한가?</a></li>
+<li><a href="#hawkes-h6" id="toc-hawkes-h6">7. H6. 사건 수의 공분산에 왜
+같은 행렬이 양쪽에 나타나는가?</a></li>
+<li><a href="#hawkes-h7" id="toc-hawkes-h7">8. H7. 적분 공분산만으로
+어느 유형이 다른 유형을 촉발했는지 알 수 있는가?</a></li>
+<li><a href="#hawkes-h8" id="toc-hawkes-h8">9. H8. 시간 칸을 좁히면 벡터
+자기회귀는 어떻게 호크스 과정으로 이어지는가?</a></li>
+<li><a href="#hawkes-summary" id="toc-hawkes-summary">10. 정리 —
+분기행렬 하나로 무엇을 읽을 수 있는가?</a></li>
 <li><a href="#참고-문헌" id="toc-참고-문헌">11. 참고 문헌</a></li>
 </ul>
 </nav>
@@ -873,8 +862,8 @@ href="point-process-research.html">점과정 연구 노트</a>와 같은 일본
 ’유형
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
 강도에 들어오는 입력’이다.</p>
-<h2 id="h0.-가정은-하나다-강도가-과거-사건의-선형-함수">1. H0. 가정은
-하나다 — 강도가 과거 사건의 선형 함수</h2>
+<h2
+id="hawkes-h0"><span id="h0.-가정은-하나다-강도가-과거-사건의-선형-함수" class="heading-anchor" aria-hidden="true"></span><span id="h0-가정은-하나다--강도가-과거-사건의-선형-함수" class="heading-anchor" aria-hidden="true"></span>1. H0. 과거 사건은 지금의 강도를 어떻게 바꾸는가?</h2>
 <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>개
 유형의 계수과정
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">N_j(t)</annotation></semantics></math>에서
@@ -889,8 +878,8 @@ href="point-process-research.html">점과정 연구 노트</a>와 같은 일본
 이 부록의 모든 결과는 이 두 줄에서 나온다. 강도를 로그 연결이나 상한이
 있는 함수로 바꾸면(억제를 허용하는 비선형 호크스) 아래 식들은 근사로만
 남는다.</p>
-<h2 id="h1.-평균-재생방정식과-i-g-1">2. H1. 평균 — 재생방정식과
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo>−</mo><mi>G</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">(I-G)^{-1}</annotation></semantics></math></h2>
+<h2 id="hawkes-h1"><span id="h1.-평균-재생방정식과-i-g-1" class="heading-anchor" aria-hidden="true"></span>2.
+H1. 촉발을 모두 합치면 평균 강도는 얼마인가?</h2>
 <p>평균 강도
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>E</mi><mi>λ</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">m(t)=E\lambda(t)</annotation></semantics></math>에
 H0의 기댓값을 넣으면</p>
@@ -957,8 +946,8 @@ M-행렬).
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>0.87</mn><mo>,</mo><mi>−</mi><mn>0.63</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-0.87,-0.63)</annotation></semantics></math>이다.
 수식은 답을 내지만 강도로 읽을 수 없는 답이다. 이때는 세대가 거듭될수록
 사건 수가 지수적으로 늘어 정상 평균이 없다.</p>
-<h2 id="h2.-세대-노이만-급수의-각-항이-실재한다">3. H2. 세대 — 노이만
-급수의 각 항이 실재한다</h2>
+<h2
+id="hawkes-h2"><span id="h2.-세대-노이만-급수의-각-항이-실재한다" class="heading-anchor" aria-hidden="true"></span>3. H2. 노이만 급수의 각 항은 어느 세대인가?</h2>
 <p>강도가 합이라는 것은 과정이 독립인 과정들의
 <strong>중첩</strong>이라는 뜻이다(호크스–오크스 1974). 배경은 강도
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math>의
@@ -1037,8 +1026,9 @@ M-행렬).
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>
 이민자 하나가 만드는 가족(자신 포함)의 유형별 기대 크기다.</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2.5</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1.25</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0.833</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2.083</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mtext mathvariant="normal">열합</mtext><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>3.33</mn><mo>,</mo><mspace width="0.222em"></mspace><mn>3.33</mn><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">R=\begin{pmatrix}2.5&amp;1.25\\0.833&amp;2.083\end{pmatrix},\qquad \text{열합}=(3.33,\ 3.33).</annotation></semantics></math></p>
-<h2 id="h3.-페론프로베니우스-긴-연쇄는-출발점을-잊는다">4. H3.
-페론–프로베니우스 — 긴 연쇄는 출발점을 잊는다</h2>
+<h2
+id="hawkes-h3"><span id="h3.-페론프로베니우스-긴-연쇄는-출발점을-잊는다" class="heading-anchor" aria-hidden="true"></span><span id="h3-페론프로베니우스--긴-연쇄는-출발점을-잊는다" class="heading-anchor" aria-hidden="true"></span>4. H3. 긴 연쇄에서 사건 유형의 비율은 어디로
+향하는가?</h2>
 <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">G\ge0</annotation></semantics></math>이고
 기약이면 페론–프로베니우스 정리에 따라 스펙트럼 반지름
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">\rho</annotation></semantics></math>는
@@ -1129,8 +1119,8 @@ style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/
 분기
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>를
 따로 추정하기 어려워지는 수치적 이유다.</p>
-<h2 id="h4.-상태공간-지수-커널이면-기억이-벡터-하나에-담긴다">5. H4.
-상태공간 — 지수 커널이면 기억이 벡터 하나에 담긴다</h2>
+<h2
+id="hawkes-h4"><span id="h4.-상태공간-지수-커널이면-기억이-벡터-하나에-담긴다" class="heading-anchor" aria-hidden="true"></span><span id="h4-상태공간--지수-커널이면-기억이-벡터-하나에-담긴다" class="heading-anchor" aria-hidden="true"></span>5. H4. 지수 커널은 과거를 어떻게 벡터 하나에 담는가?</h2>
 <p>지수 커널
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>φ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>G</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mi>β</mi><msup><mi>e</mi><mrow><mi>−</mi><mi>β</mi><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">\varphi_{ij}(t)=G_{ij}\beta e^{-\beta t}</annotation></semantics></math>에서
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mo>∑</mo><mrow><msubsup><mi>t</mi><mi>k</mi><mi>j</mi></msubsup><mo>&lt;</mo><mi>t</mi></mrow></msub><msup><mi>e</mi><mrow><mi>−</mi><mi>β</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>−</mo><msubsup><mi>t</mi><mi>k</mi><mi>j</mi></msubsup><mo stretchy="false" form="postfix">)</mo></mrow></msup></mrow><annotation encoding="application/x-tex">x_j(t)=\sum_{t_k^j&lt;t}e^{-\beta(t-t_k^j)}</annotation></semantics></math>로
@@ -1198,8 +1188,8 @@ style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/
 <p>상태 차원 16으로 다섯 자릿수 시간 범위의 거듭제곱 감쇠를 1.2% 안에서
 따라간다. 지수 커널 호크스가 모자랄 때(H8, 점과정 노트 P2.5절) 모형을
 버리지 않고 상태를 늘리는 길이다.</p>
-<h2 id="h5.-추정-β를-고정하면-오목하다">6. H5. 추정 — β를 고정하면
-오목하다</h2>
+<h2
+id="hawkes-h5"><span id="h5.-추정-β를-고정하면-오목하다" class="heading-anchor" aria-hidden="true"></span><span id="h5-추정--β를-고정하면-오목하다" class="heading-anchor" aria-hidden="true"></span>6. H5. 감쇠율을 고정하면 왜 로그우도가 오목한가?</h2>
 <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>β</mi><annotation encoding="application/x-tex">\beta</annotation></semantics></math>를
 고정하면 사건
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>에서의
@@ -1297,9 +1287,9 @@ style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/
 E단계의
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><annotation encoding="application/x-tex">p_{ik}</annotation></semantics></math>가
 점과정 노트 P1.4절의 확률적 군집 해체다.</p>
-<h2 id="h6.-분산-같은-r이-두-번-곱해진다">7. H6. 분산 — 같은
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>이
-두 번 곱해진다</h2>
+<h2
+id="hawkes-h6"><span id="h6.-분산-같은-r이-두-번-곱해진다" class="heading-anchor" aria-hidden="true"></span><span id="h6-분산--같은-r이-두-번-곱해진다" class="heading-anchor" aria-hidden="true"></span>7. H6. 사건 수의 공분산에 왜 같은 행렬이 양쪽에
+나타나는가?</h2>
 <p>H0을 잡음과 신호로 나누면
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>N</mi><mo>=</mo><mi>λ</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mo>+</mo><mi>d</mi><mi>M</mi></mrow><annotation encoding="application/x-tex">dN=\lambda\,dt+dM</annotation></semantics></math>이고,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>은
@@ -1377,8 +1367,9 @@ style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/
 변화가 후보다. 121.6절에서 ’분산이 크다는 것만으로 자기여기를 판정할 수
 없다’고 했는데, 거꾸로 자기여기 모형이 분산을 다 설명하는지도 이렇게
 따로 확인해야 한다.</p>
-<h2 id="h7.-식별-적분-공분산만으로는-방향을-정할-수-없다">8. H7. 식별 —
-적분 공분산만으로는 방향을 정할 수 없다</h2>
+<h2
+id="hawkes-h7"><span id="h7.-식별-적분-공분산만으로는-방향을-정할-수-없다" class="heading-anchor" aria-hidden="true"></span><span id="h7-식별--적분-공분산만으로는-방향을-정할-수-없다" class="heading-anchor" aria-hidden="true"></span>8. H7. 적분 공분산만으로 어느 유형이 다른 유형을
+촉발했는지 알 수 있는가?</h2>
 <p>평균
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>과
 적분 공분산
@@ -1464,8 +1455,9 @@ style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/
 있다. 129D장의 상관과 인과의 구분이 점과정에서는 이 회전 자유도로
 나타난다. 시간 순서에서 얻은 방향도 ’모형 아래의 촉발’이지, 관측되지
 않은 공통 원인을 배제한 인과는 아니다.</p>
-<h2 id="h8.-이산시간-호크스는-음이-아닌-벡터-자기회귀의-극한이다">9. H8.
-이산시간 — 호크스는 음이 아닌 벡터 자기회귀의 극한이다</h2>
+<h2
+id="hawkes-h8"><span id="h8.-이산시간-호크스는-음이-아닌-벡터-자기회귀의-극한이다" class="heading-anchor" aria-hidden="true"></span><span id="h8-이산시간--호크스는-음이-아닌-벡터-자기회귀의-극한이다" class="heading-anchor" aria-hidden="true"></span>9. H8. 시간 칸을 좁히면 벡터 자기회귀는 어떻게 호크스
+과정으로 이어지는가?</h2>
 <p>시간을 폭
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Δ</mi><annotation encoding="application/x-tex">\Delta</annotation></semantics></math>의
 칸으로 나누고 칸별 사건 수
@@ -1554,7 +1546,9 @@ MLE(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics
 긴 시차의 합에는 잡음과 배경 강도의 느린 변화가 섞인다. 비대각(지역 간)
 누적 계수는 5일까지 0.075와 −0.018로 작다. 지역 간 촉발이 약하다는
 P1.3절의 결론은 커널 모양을 바꿔도 유지된다.</p>
-<h2 id="정리-가정-하나-행렬-하나">10. 정리 — 가정 하나, 행렬 하나</h2>
+<h2
+id="hawkes-summary"><span id="정리-가정-하나-행렬-하나" class="heading-anchor" aria-hidden="true"></span>10. 정리 — 분기행렬 하나로 무엇을 읽을 수
+있는가?</h2>
 <table>
 <colgroup>
 <col style="width: 25%" />
