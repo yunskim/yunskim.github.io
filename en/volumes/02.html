@@ -801,10 +801,125 @@
         break-inside: avoid;
       }
     }
+    .section-preview-button {
+      margin-inline-start: 0.35em;
+      padding: 0.1em 0.35em;
+      border: 1px solid currentColor;
+      border-radius: 0.3em;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      font-size: 0.7em;
+      cursor: pointer;
+    }
+
+    .section-preview-panel {
+      position: fixed;
+      inset: auto;
+      margin: 0;
+      box-sizing: border-box;
+      width: min(25rem, calc(100vw - 1rem));
+      max-height: calc(100vh - 1rem);
+      padding: 0.75rem 1rem;
+      overflow: auto;
+      border: 1px solid #acb8ae;
+      border-inline-start: 3px solid #3d6051;
+      border-radius: 0.3rem;
+      background: #fffff8;
+      color: #111;
+      box-shadow: 0 0.3rem 1.2rem #1112;
+    }
+
+    .section-preview-panel math {
+      margin: 0.35rem auto;
+      font-size: 1rem;
+    }
+
+    @media print {
+      .section-preview-button,
+      .section-preview-panel {
+        display: none;
+      }
+    }
   </style>
 
   <script>
     document.addEventListener("DOMContentLoaded", () => {
+      if ("showPopover" in HTMLElement.prototype) {
+        for (const link of document.querySelectorAll("[data-preview-sources]")) {
+          const formulas = link.dataset.previewSources.split(/\s+/).flatMap(id =>
+            [...(document.getElementById(id)?.querySelectorAll("math") ?? [])]
+          );
+          if (!formulas.length) continue;
+
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "section-preview-button";
+          button.textContent = link.dataset.previewLabel;
+          const panel = document.createElement("div");
+          panel.className = "section-preview-panel";
+          panel.popover = "auto";
+          panel.setAttribute("role", "region");
+          panel.setAttribute("aria-label", button.textContent);
+          panel.append(...formulas.map(formula => formula.cloneNode(true)));
+          button.popoverTargetElement = panel;
+          link.after(button);
+          document.body.append(panel);
+
+          function positionPanel() {
+            const anchor = link.getBoundingClientRect();
+            const x = Math.max(8, Math.min(anchor.left, document.documentElement.clientWidth - panel.offsetWidth - 8));
+            const spaceBelow = window.innerHeight - anchor.bottom;
+            const y = panel.offsetHeight + 16 <= spaceBelow
+              ? anchor.bottom + 8
+              : Math.max(8, anchor.top - panel.offsetHeight - 8);
+            panel.style.left = `${x}px`;
+            panel.style.top = `${y}px`;
+          }
+
+          let closeTimer;
+          let openedByButton = false;
+          function cancelClose() {
+            clearTimeout(closeTimer);
+          }
+          function scheduleClose() {
+            cancelClose();
+            if (!openedByButton) closeTimer = setTimeout(() => panel.hidePopover(), 180);
+          }
+          function showPreview() {
+            cancelClose();
+            if (!panel.matches(":popover-open")) panel.showPopover();
+            positionPanel();
+          }
+          link.addEventListener("pointerenter", event => {
+            if (event.pointerType === "mouse") showPreview();
+          });
+          link.addEventListener("pointerleave", event => {
+            if (event.pointerType === "mouse") scheduleClose();
+          });
+          link.addEventListener("focus", () => {
+            if (link.matches(":focus-visible")) showPreview();
+          });
+          link.addEventListener("blur", scheduleClose);
+          panel.addEventListener("pointerenter", cancelClose);
+          panel.addEventListener("pointerleave", scheduleClose);
+          button.addEventListener("click", () => {
+            cancelClose();
+            openedByButton = !panel.matches(":popover-open");
+          });
+          panel.addEventListener("toggle", event => {
+            if (event.newState === "open") positionPanel();
+            else openedByButton = false;
+          });
+          window.addEventListener("resize", () => {
+            if (panel.matches(":popover-open")) positionPanel();
+          });
+          window.addEventListener("scroll", () => {
+            if (panel.matches(":popover-open")) positionPanel();
+          }, { passive: true });
+        }
+      }
+
       for (const link of document.querySelectorAll("[data-edition-anchors]")) {
         const destination = new URL(link.href);
         const sharedAnchors = link.dataset.editionAnchors.split(" ");
@@ -20731,12 +20846,14 @@ Subtract the common diagonal entry
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>
 to obtain
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mi>M</mi><mo>−</mo><msub><mi>I</mi><mn>4</mn></msub></mrow><annotation encoding="application/x-tex">N=M-I_4</annotation></semantics></math>.</p>
+<div id="preview-36c-matrices">
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>N</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">M=\begin{pmatrix}
 1&amp;1&amp;0&amp;0\\0&amp;1&amp;0&amp;0\\0&amp;0&amp;1&amp;1\\0&amp;0&amp;0&amp;1
 \end{pmatrix},
 \qquad N=\begin{pmatrix}
 0&amp;1&amp;0&amp;0\\0&amp;0&amp;0&amp;0\\0&amp;0&amp;0&amp;1\\0&amp;0&amp;0&amp;0
 \end{pmatrix}.</annotation></semantics></math></p>
+</div>
 <p><strong>The eigenvalue is shared by two separate blocks.</strong> The
 first two diagonal
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>s
@@ -20765,17 +20882,26 @@ above the diagonal record those additions. Subtracting the identity
 removes the original component, leaving these links in the second and
 fourth columns of
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>.</p>
+<div id="preview-36c-chains">
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mn>2</mn></msub><mover><mo>→</mo><mrow><mspace width="0.278em"></mspace><mi>N</mi><mspace width="0.278em"></mspace></mrow></mover><munder><munder><msub><mi>e</mi><mn>1</mn></msub><mo accent="true">⏟</mo></munder><mtext mathvariant="normal">eigenvector</mtext></munder><mover><mo>→</mo><mrow><mspace width="0.278em"></mspace><mi>N</mi><mspace width="0.278em"></mspace></mrow></mover><mn>0</mn><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>e</mi><mn>4</mn></msub><mover><mo>→</mo><mrow><mspace width="0.278em"></mspace><mi>N</mi><mspace width="0.278em"></mspace></mrow></mover><munder><munder><msub><mi>e</mi><mn>3</mn></msub><mo accent="true">⏟</mo></munder><mtext mathvariant="normal">eigenvector</mtext></munder><mover><mo>→</mo><mrow><mspace width="0.278em"></mspace><mi>N</mi><mspace width="0.278em"></mspace></mrow></mover><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">e_2\xrightarrow{\;N\;}\underbrace{e_1}_{\text{eigenvector}}\xrightarrow{\;N\;}0,
 \qquad e_4\xrightarrow{\;N\;}\underbrace{e_3}_{\text{eigenvector}}\xrightarrow{\;N\;}0.</annotation></semantics></math></p>
-<p>Thus
+</div>
+<p>Since
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>N</mi><mn>2</mn></msup><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">N^2=0</annotation></semantics></math>
 and
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">N\ne0</annotation></semantics></math>,
-so the minimal polynomial is
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mi>M</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>−</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">m_M(t)=(t-1)^2</annotation></semantics></math>.
-Remove one factor of
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t-1</annotation></semantics></math>,
-leaving
+the minimal polynomial is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>−</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">(t-1)^2</annotation></semantics></math>.
+The matrix
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><msub><mi>I</mi><mn>4</mn></msub><mo>−</mo><mi>M</mi></mrow><annotation encoding="application/x-tex">tI_4-M</annotation></semantics></math>
+is upper triangular, and each of its four diagonal entries is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t-1</annotation></semantics></math>.
+Multiplying those four entries gives the characteristic polynomial. Here
+are the two polynomials together.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>M</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">det</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>t</mi><msub><mi>I</mi><mn>4</mn></msub><mo>−</mo><mi>M</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>−</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>4</mn></msup><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>m</mi><mi>M</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>−</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">p_M(t)=\det(tI_4-M)=(t-1)^4,\qquad m_M(t)=(t-1)^2.</annotation></semantics></math></p>
+<p>Remove one factor of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t-1</annotation></semantics></math>
+from the minimal polynomial, leaving
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>t</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">q(t)=t-1</annotation></semantics></math>.
 Applying
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo stretchy="false" form="prefix">(</mo><mi>M</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>N</mi></mrow><annotation encoding="application/x-tex">q(M)=N</annotation></semantics></math>
@@ -20886,10 +21012,19 @@ is given, the construction works over the same field. The complex
 numbers were used to guarantee that at least one root exists. <a
 href="https://linear.axler.net/LADR4e.pdf#page=160">Axler, 4th ed.,
 theorem 5.27</a></p>
+<p>Once we have one eigenvector, we know how
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
+acts on its line. To split the computation across the whole space, we
+also need to know where vectors outside that line belong. We removed one
+factor from the minimal polynomial to find an eigenvector. <strong>Can
+we group the factors belonging to the same root to find the whole
+subspace associated with that eigenvalue?</strong></p>
 <h4
 id="c.3-from-one-eigenvector-to-the-decomposition-by-eigenvalue"><span id="xref-36c-3" class="heading-anchor" aria-hidden="true"></span>36C.3
 From one eigenvector to the decomposition by eigenvalue</h4>
-<p>Return to <a href="#xref-36c-1">the matrix
+<p>Return to <a href="#xref-36c-1"
+data-preview-sources="preview-36c-matrices preview-36c-chains"
+data-preview-label="Preview">the matrix
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>
 from Section 36C.1</a>. Let us read how many independent eigenvectors
 belong to the same eigenvalue
