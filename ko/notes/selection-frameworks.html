@@ -735,10 +735,125 @@
         break-inside: avoid;
       }
     }
+    .section-preview-button {
+      margin-inline-start: 0.35em;
+      padding: 0.1em 0.35em;
+      border: 1px solid currentColor;
+      border-radius: 0.3em;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      font-size: 0.7em;
+      cursor: pointer;
+    }
+
+    .section-preview-panel {
+      position: fixed;
+      inset: auto;
+      margin: 0;
+      box-sizing: border-box;
+      width: min(25rem, calc(100vw - 1rem));
+      max-height: calc(100vh - 1rem);
+      padding: 0.75rem 1rem;
+      overflow: auto;
+      border: 1px solid #acb8ae;
+      border-inline-start: 3px solid #3d6051;
+      border-radius: 0.3rem;
+      background: #fffff8;
+      color: #111;
+      box-shadow: 0 0.3rem 1.2rem #1112;
+    }
+
+    .section-preview-panel math {
+      margin: 0.35rem auto;
+      font-size: 1rem;
+    }
+
+    @media print {
+      .section-preview-button,
+      .section-preview-panel {
+        display: none;
+      }
+    }
   </style>
 
   <script>
     document.addEventListener("DOMContentLoaded", () => {
+      if ("showPopover" in HTMLElement.prototype) {
+        for (const link of document.querySelectorAll("[data-preview-sources]")) {
+          const formulas = link.dataset.previewSources.split(/\s+/).flatMap(id =>
+            [...(document.getElementById(id)?.querySelectorAll("math") ?? [])]
+          );
+          if (!formulas.length) continue;
+
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "section-preview-button";
+          button.textContent = link.dataset.previewLabel;
+          const panel = document.createElement("div");
+          panel.className = "section-preview-panel";
+          panel.popover = "auto";
+          panel.setAttribute("role", "region");
+          panel.setAttribute("aria-label", button.textContent);
+          panel.append(...formulas.map(formula => formula.cloneNode(true)));
+          button.popoverTargetElement = panel;
+          link.after(button);
+          document.body.append(panel);
+
+          function positionPanel() {
+            const anchor = link.getBoundingClientRect();
+            const x = Math.max(8, Math.min(anchor.left, document.documentElement.clientWidth - panel.offsetWidth - 8));
+            const spaceBelow = window.innerHeight - anchor.bottom;
+            const y = panel.offsetHeight + 16 <= spaceBelow
+              ? anchor.bottom + 8
+              : Math.max(8, anchor.top - panel.offsetHeight - 8);
+            panel.style.left = `${x}px`;
+            panel.style.top = `${y}px`;
+          }
+
+          let closeTimer;
+          let openedByButton = false;
+          function cancelClose() {
+            clearTimeout(closeTimer);
+          }
+          function scheduleClose() {
+            cancelClose();
+            if (!openedByButton) closeTimer = setTimeout(() => panel.hidePopover(), 180);
+          }
+          function showPreview() {
+            cancelClose();
+            if (!panel.matches(":popover-open")) panel.showPopover();
+            positionPanel();
+          }
+          link.addEventListener("pointerenter", event => {
+            if (event.pointerType === "mouse") showPreview();
+          });
+          link.addEventListener("pointerleave", event => {
+            if (event.pointerType === "mouse") scheduleClose();
+          });
+          link.addEventListener("focus", () => {
+            if (link.matches(":focus-visible")) showPreview();
+          });
+          link.addEventListener("blur", scheduleClose);
+          panel.addEventListener("pointerenter", cancelClose);
+          panel.addEventListener("pointerleave", scheduleClose);
+          button.addEventListener("click", () => {
+            cancelClose();
+            openedByButton = !panel.matches(":popover-open");
+          });
+          panel.addEventListener("toggle", event => {
+            if (event.newState === "open") positionPanel();
+            else openedByButton = false;
+          });
+          window.addEventListener("resize", () => {
+            if (panel.matches(":popover-open")) positionPanel();
+          });
+          window.addEventListener("scroll", () => {
+            if (panel.matches(":popover-open")) positionPanel();
+          }, { passive: true });
+        }
+      }
+
       for (const link of document.querySelectorAll("[data-edition-anchors]")) {
         const destination = new URL(link.href);
         const sharedAnchors = link.dataset.editionAnchors.split(" ");

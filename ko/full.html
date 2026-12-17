@@ -800,10 +800,125 @@
         break-inside: avoid;
       }
     }
+    .section-preview-button {
+      margin-inline-start: 0.35em;
+      padding: 0.1em 0.35em;
+      border: 1px solid currentColor;
+      border-radius: 0.3em;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      font-size: 0.7em;
+      cursor: pointer;
+    }
+
+    .section-preview-panel {
+      position: fixed;
+      inset: auto;
+      margin: 0;
+      box-sizing: border-box;
+      width: min(25rem, calc(100vw - 1rem));
+      max-height: calc(100vh - 1rem);
+      padding: 0.75rem 1rem;
+      overflow: auto;
+      border: 1px solid #acb8ae;
+      border-inline-start: 3px solid #3d6051;
+      border-radius: 0.3rem;
+      background: #fffff8;
+      color: #111;
+      box-shadow: 0 0.3rem 1.2rem #1112;
+    }
+
+    .section-preview-panel math {
+      margin: 0.35rem auto;
+      font-size: 1rem;
+    }
+
+    @media print {
+      .section-preview-button,
+      .section-preview-panel {
+        display: none;
+      }
+    }
   </style>
 
   <script>
     document.addEventListener("DOMContentLoaded", () => {
+      if ("showPopover" in HTMLElement.prototype) {
+        for (const link of document.querySelectorAll("[data-preview-sources]")) {
+          const formulas = link.dataset.previewSources.split(/\s+/).flatMap(id =>
+            [...(document.getElementById(id)?.querySelectorAll("math") ?? [])]
+          );
+          if (!formulas.length) continue;
+
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "section-preview-button";
+          button.textContent = link.dataset.previewLabel;
+          const panel = document.createElement("div");
+          panel.className = "section-preview-panel";
+          panel.popover = "auto";
+          panel.setAttribute("role", "region");
+          panel.setAttribute("aria-label", button.textContent);
+          panel.append(...formulas.map(formula => formula.cloneNode(true)));
+          button.popoverTargetElement = panel;
+          link.after(button);
+          document.body.append(panel);
+
+          function positionPanel() {
+            const anchor = link.getBoundingClientRect();
+            const x = Math.max(8, Math.min(anchor.left, document.documentElement.clientWidth - panel.offsetWidth - 8));
+            const spaceBelow = window.innerHeight - anchor.bottom;
+            const y = panel.offsetHeight + 16 <= spaceBelow
+              ? anchor.bottom + 8
+              : Math.max(8, anchor.top - panel.offsetHeight - 8);
+            panel.style.left = `${x}px`;
+            panel.style.top = `${y}px`;
+          }
+
+          let closeTimer;
+          let openedByButton = false;
+          function cancelClose() {
+            clearTimeout(closeTimer);
+          }
+          function scheduleClose() {
+            cancelClose();
+            if (!openedByButton) closeTimer = setTimeout(() => panel.hidePopover(), 180);
+          }
+          function showPreview() {
+            cancelClose();
+            if (!panel.matches(":popover-open")) panel.showPopover();
+            positionPanel();
+          }
+          link.addEventListener("pointerenter", event => {
+            if (event.pointerType === "mouse") showPreview();
+          });
+          link.addEventListener("pointerleave", event => {
+            if (event.pointerType === "mouse") scheduleClose();
+          });
+          link.addEventListener("focus", () => {
+            if (link.matches(":focus-visible")) showPreview();
+          });
+          link.addEventListener("blur", scheduleClose);
+          panel.addEventListener("pointerenter", cancelClose);
+          panel.addEventListener("pointerleave", scheduleClose);
+          button.addEventListener("click", () => {
+            cancelClose();
+            openedByButton = !panel.matches(":popover-open");
+          });
+          panel.addEventListener("toggle", event => {
+            if (event.newState === "open") positionPanel();
+            else openedByButton = false;
+          });
+          window.addEventListener("resize", () => {
+            if (panel.matches(":popover-open")) positionPanel();
+          });
+          window.addEventListener("scroll", () => {
+            if (panel.matches(":popover-open")) positionPanel();
+          }, { passive: true });
+        }
+      }
+
       for (const link of document.querySelectorAll("[data-edition-anchors]")) {
         const destination = new URL(link.href);
         const sharedAnchors = link.dataset.editionAnchors.split(" ");
@@ -36012,6 +36127,7 @@ id="c.1-4times4-행렬에서-고유벡터를-만들어-본다"><span id="xref-36
 뺀 행렬을
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mi>M</mi><mo>−</mo><msub><mi>I</mi><mn>4</mn></msub></mrow><annotation encoding="application/x-tex">N=M-I_4</annotation></semantics></math>라
 하자.</p>
+<div id="preview-36c-matrices">
 <!-- shared-math: two-jordan-block-matrices -->
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>N</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">M=\begin{pmatrix}
 1&amp;1&amp;0&amp;0\\0&amp;1&amp;0&amp;0\\0&amp;0&amp;1&amp;1\\0&amp;0&amp;0&amp;1
@@ -36019,6 +36135,7 @@ id="c.1-4times4-행렬에서-고유벡터를-만들어-본다"><span id="xref-36
 \qquad N=\begin{pmatrix}
 0&amp;1&amp;0&amp;0\\0&amp;0&amp;0&amp;0\\0&amp;0&amp;0&amp;1\\0&amp;0&amp;0&amp;0
 \end{pmatrix}.</annotation></semantics></math></p>
+</div>
 <p><strong>고유값은 같고 블록은 두 개다.</strong> 대각선의 앞 두
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>은
 첫째 블록에, 뒤 두
@@ -36044,15 +36161,23 @@ id="c.1-4times4-행렬에서-고유벡터를-만들어-본다"><span id="xref-36
 항등행렬을 빼면 원래 성분이 사라져
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>의
 둘째 열과 넷째 열에 이 연결만 남는다.</p>
+<div id="preview-36c-chains">
 <!-- shared-math: two-jordan-block-chains -->
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mn>2</mn></msub><mover><mo>→</mo><mrow><mspace width="0.278em"></mspace><mi>N</mi><mspace width="0.278em"></mspace></mrow></mover><munder><munder><msub><mi>e</mi><mn>1</mn></msub><mo accent="true">⏟</mo></munder><mtext mathvariant="normal">eigenvector</mtext></munder><mover><mo>→</mo><mrow><mspace width="0.278em"></mspace><mi>N</mi><mspace width="0.278em"></mspace></mrow></mover><mn>0</mn><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>e</mi><mn>4</mn></msub><mover><mo>→</mo><mrow><mspace width="0.278em"></mspace><mi>N</mi><mspace width="0.278em"></mspace></mrow></mover><munder><munder><msub><mi>e</mi><mn>3</mn></msub><mo accent="true">⏟</mo></munder><mtext mathvariant="normal">eigenvector</mtext></munder><mover><mo>→</mo><mrow><mspace width="0.278em"></mspace><mi>N</mi><mspace width="0.278em"></mspace></mrow></mover><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">e_2\xrightarrow{\;N\;}\underbrace{e_1}_{\text{eigenvector}}\xrightarrow{\;N\;}0,
 \qquad e_4\xrightarrow{\;N\;}\underbrace{e_3}_{\text{eigenvector}}\xrightarrow{\;N\;}0.</annotation></semantics></math></p>
-<p>따라서
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>N</mi><mn>2</mn></msup><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">N^2=0</annotation></semantics></math>이고
+</div>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>N</mi><mn>2</mn></msup><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">N^2=0</annotation></semantics></math>이고
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">N\ne0</annotation></semantics></math>이므로
 최소다항식은
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mi>M</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>−</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">m_M(t)=(t-1)^2</annotation></semantics></math>이다.
-여기서 인수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>−</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">(t-1)^2</annotation></semantics></math>이다.
+한편
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><msub><mi>I</mi><mn>4</mn></msub><mo>−</mo><mi>M</mi></mrow><annotation encoding="application/x-tex">tI_4-M</annotation></semantics></math>은
+위삼각행렬이고 대각선의 네 칸이 모두
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t-1</annotation></semantics></math>이다.
+그 네 칸을 곱하면 특성다항식이 나온다. 두 식을 나란히 놓자.</p>
+<!-- shared-math: two-jordan-block-polynomials -->
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>M</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">det</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>t</mi><msub><mi>I</mi><mn>4</mn></msub><mo>−</mo><mi>M</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>−</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>4</mn></msup><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>m</mi><mi>M</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>−</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">p_M(t)=\det(tI_4-M)=(t-1)^4,\qquad m_M(t)=(t-1)^2.</annotation></semantics></math></p>
+<p>이제 최소다항식에서 인수
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t-1</annotation></semantics></math>을
 하나 떼면
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>t</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">q(t)=t-1</annotation></semantics></math>이
@@ -36159,10 +36284,18 @@ class="sidenote"><sup>1</sup>
 복소수라는 가정은 근이 적어도 하나 있음을 보장하는 데 쓰였다. <a
 href="https://linear.axler.net/LADR4e.pdf#page=160">Axler 4판, 정리
 5.27</a></p>
+<p>고유벡터 하나를 찾았으니 그 직선에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>가
+어떻게 작용하는지 안다. 공간 전체를 나누어 계산하려면 그 직선 밖의
+벡터들도 어느 조각에 속하는지 알아야 한다. 최소다항식에서 인수 하나를
+떼어 고유벡터를 얻었는데, 이번에는 <strong>같은 근에 속한 인수를 한데
+묶어 그 고유값에 딸린 공간 전체를 찾을 수 있을까?</strong></p>
 <h4
 id="c.3-고유벡터-하나에서-고유값별-분해로"><span id="xref-36c-3" class="heading-anchor" aria-hidden="true"></span>36C.3 고유벡터 하나에서
 고유값별 분해로</h4>
-<p><a href="#xref-36c-1">36C.1절의 행렬
+<p><a href="#xref-36c-1"
+data-preview-sources="preview-36c-matrices preview-36c-chains"
+data-preview-label="미리보기">36C.1절의 행렬
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math></a>로
 돌아가자. 같은 고유값
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>에서
