@@ -802,15 +802,20 @@
       }
     }
     .section-preview-button {
-      margin-inline-start: 0.35em;
-      padding: 0.1em 0.35em;
-      border: 1px solid currentColor;
-      border-radius: 0.3em;
+      margin-inline: 0.1em;
+      padding: 0 0.2em;
+      border: 0;
       background: transparent;
       color: inherit;
       font: inherit;
-      font-size: 0.7em;
+      text-decoration: underline;
+      text-underline-offset: 0.15em;
       cursor: pointer;
+    }
+
+    .section-preview-button:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 0.15em;
     }
 
     .section-preview-panel {
@@ -855,12 +860,13 @@
           const button = document.createElement("button");
           button.type = "button";
           button.className = "section-preview-button";
-          button.textContent = link.dataset.previewLabel;
+          button.textContent = "⊕";
+          button.setAttribute("aria-label", link.dataset.previewLabel);
           const panel = document.createElement("div");
           panel.className = "section-preview-panel";
           panel.popover = "auto";
           panel.setAttribute("role", "region");
-          panel.setAttribute("aria-label", button.textContent);
+          panel.setAttribute("aria-label", link.dataset.previewLabel);
           panel.append(...formulas.map(formula => formula.cloneNode(true)));
           button.popoverTargetElement = panel;
           link.after(button);
