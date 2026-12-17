@@ -845,21 +845,13 @@
         break-inside: avoid;
       }
     }
-    .section-preview-button {
-      margin-inline: 0.1em;
-      padding: 0 0.2em;
-      border: 0;
-      background: transparent;
-      color: inherit;
-      font: inherit;
-      text-decoration: underline;
-      text-underline-offset: 0.15em;
-      cursor: pointer;
+    .section-preview-note {
+      overflow-x: auto;
     }
 
-    .section-preview-button:focus-visible {
-      outline: 2px solid currentColor;
-      outline-offset: 0.15em;
+    .section-preview-note math,
+    .section-preview-panel math {
+      margin: 0.35rem auto;
     }
 
     .section-preview-panel {
@@ -879,38 +871,37 @@
       box-shadow: 0 0.3rem 1.2rem #1112;
     }
 
-    .section-preview-panel math {
-      margin: 0.35rem auto;
-      font-size: 1rem;
+    @media screen and (60rem <= width < 70rem) {
+      .section-preview-toggle,
+      .section-preview-toggle + label:not(.sidenote-number) {
+        display: inline;
+      }
+
+      p > .marginnote.section-preview-note,
+      p > .margin-toggle.section-preview-toggle:checked + label + .marginnote.section-preview-note {
+        float: none;
+        clear: none;
+        width: auto;
+        margin: 0.5rem 0;
+      }
+
+      p > .section-preview-toggle:not(:checked) + label + .section-preview-note {
+        display: none;
+      }
     }
 
     @media screen and (min-width: 70rem) {
-      .section-preview-button {
-        display: none;
-      }
-
-      p > .section-preview-panel.marginnote {
+      p > .marginnote.section-preview-note,
+      p > .margin-toggle.section-preview-toggle:checked + label + .marginnote.section-preview-note {
         --note-width: min(18rem, calc(90vw - var(--reading-width) - 3rem));
-        position: static;
-        display: block;
-        width: var(--note-width);
-        max-height: none;
-        margin: 0 calc(-1.75rem - var(--note-width)) 0.5rem 0;
-        padding: 0;
-        border: 0;
-        border-radius: 0;
-        background: transparent;
-        color: #555;
-        box-shadow: none;
       }
 
-      .section-preview-panel.marginnote math {
+      .section-preview-note math {
         font-size: 0.85rem;
       }
     }
 
     @media print {
-      .section-preview-button,
       .section-preview-panel {
         display: none;
       }
@@ -919,99 +910,65 @@
 
   <script>
     document.addEventListener("DOMContentLoaded", () => {
-      if ("showPopover" in HTMLElement.prototype) {
-        const marginFits = window.matchMedia("screen and (min-width: 70rem)");
-        for (const link of document.querySelectorAll("[data-preview-sources]")) {
-          const formulas = link.dataset.previewSources.split(/\s+/).flatMap(id =>
-            [...(document.getElementById(id)?.querySelectorAll("math") ?? [])]
-          );
-          if (!formulas.length) continue;
+      const marginFits = window.matchMedia("screen and (min-width: 70rem)");
+      for (const [index, link] of [...document.querySelectorAll("[data-preview-sources]")].entries()) {
+        const formulas = link.dataset.previewSources.split(/\s+/).flatMap(id =>
+          [...(document.getElementById(id)?.querySelectorAll("math") ?? [])]
+        );
+        if (!formulas.length) continue;
 
-          const button = document.createElement("button");
-          button.type = "button";
-          button.className = "section-preview-button";
-          button.textContent = "⊕";
-          button.setAttribute("aria-label", link.dataset.previewLabel);
-          const panel = document.createElement("span");
-          panel.className = "section-preview-panel";
-          panel.setAttribute("role", "region");
-          panel.setAttribute("aria-label", link.dataset.previewLabel);
-          panel.append(...formulas.map(formula => formula.cloneNode(true)));
-          button.popoverTargetElement = panel;
-          link.after(button);
+        const toggle = document.createElement("input");
+        toggle.type = "checkbox";
+        toggle.id = `section-preview-toggle-${index + 1}`;
+        toggle.className = "margin-toggle section-preview-toggle";
+        toggle.setAttribute("aria-label", link.dataset.previewLabel);
+        const label = document.createElement("label");
+        label.htmlFor = toggle.id;
+        label.textContent = "⊕";
+        label.setAttribute("aria-label", link.dataset.previewLabel);
+        const note = document.createElement("span");
+        note.className = "marginnote section-preview-note";
+        note.id = `${toggle.id}-note`;
+        toggle.setAttribute("aria-controls", note.id);
+        note.append(...formulas.map(formula => formula.cloneNode(true)));
+        link.after(toggle, label, note);
 
-          function updateLayout() {
-            cancelClose();
-            if (panel.matches(":popover-open")) panel.hidePopover();
-            openedByButton = false;
-            if (marginFits.matches) {
-              panel.removeAttribute("popover");
-              panel.classList.add("marginnote");
-              button.after(panel);
-            } else {
-              panel.classList.remove("marginnote");
-              panel.popover = "auto";
-              document.body.append(panel);
-            }
-          }
+        if (!("showPopover" in HTMLElement.prototype)) continue;
+        const preview = document.createElement("div");
+        preview.className = "section-preview-panel";
+        preview.popover = "auto";
+        preview.setAttribute("aria-hidden", "true");
+        preview.append(...formulas.map(formula => formula.cloneNode(true)));
+        document.body.append(preview);
 
-          function positionPanel() {
-            const anchor = link.getBoundingClientRect();
-            const x = Math.max(8, Math.min(anchor.left, document.documentElement.clientWidth - panel.offsetWidth - 8));
-            const spaceBelow = window.innerHeight - anchor.bottom;
-            const y = panel.offsetHeight + 16 <= spaceBelow
-              ? anchor.bottom + 8
-              : Math.max(8, anchor.top - panel.offsetHeight - 8);
-            panel.style.left = `${x}px`;
-            panel.style.top = `${y}px`;
-          }
-
-          let closeTimer;
-          let openedByButton = false;
-          function cancelClose() {
-            clearTimeout(closeTimer);
-          }
-          function scheduleClose() {
-            cancelClose();
-            if (!marginFits.matches && !openedByButton) {
-              closeTimer = setTimeout(() => panel.hidePopover(), 180);
-            }
-          }
-          function showPreview() {
-            if (marginFits.matches) return;
-            cancelClose();
-            if (!panel.matches(":popover-open")) panel.showPopover();
-            positionPanel();
-          }
-          link.addEventListener("pointerenter", event => {
-            if (event.pointerType === "mouse") showPreview();
-          });
-          link.addEventListener("pointerleave", event => {
-            if (event.pointerType === "mouse") scheduleClose();
-          });
-          link.addEventListener("focus", () => {
-            if (link.matches(":focus-visible")) showPreview();
-          });
-          link.addEventListener("blur", scheduleClose);
-          panel.addEventListener("pointerenter", cancelClose);
-          panel.addEventListener("pointerleave", scheduleClose);
-          button.addEventListener("click", () => {
-            cancelClose();
-            openedByButton = !panel.matches(":popover-open");
-          });
-          panel.addEventListener("toggle", event => {
-            if (event.newState === "open") positionPanel();
-            else openedByButton = false;
-          });
-          window.addEventListener("resize", () => {
-            if (panel.matches(":popover-open")) positionPanel();
-          });
-          window.addEventListener("scroll", () => {
-            if (panel.matches(":popover-open")) positionPanel();
-          }, { passive: true });
-          marginFits.addEventListener("change", updateLayout);
-          updateLayout();
+        let closeTimer;
+        function closePreview() {
+          clearTimeout(closeTimer);
+          preview.hidePopover();
         }
+        function scheduleClose() {
+          clearTimeout(closeTimer);
+          closeTimer = setTimeout(closePreview, 180);
+        }
+        link.addEventListener("pointerenter", event => {
+          if (event.pointerType !== "mouse" || marginFits.matches || toggle.checked) return;
+          clearTimeout(closeTimer);
+          preview.showPopover();
+          const anchor = link.getBoundingClientRect();
+          const x = Math.max(8, Math.min(anchor.left, document.documentElement.clientWidth - preview.offsetWidth - 8));
+          const y = preview.offsetHeight + 16 <= window.innerHeight - anchor.bottom
+            ? anchor.bottom + 8
+            : Math.max(8, anchor.top - preview.offsetHeight - 8);
+          preview.style.left = `${x}px`;
+          preview.style.top = `${y}px`;
+        });
+        link.addEventListener("pointerleave", scheduleClose);
+        link.addEventListener("click", closePreview);
+        preview.addEventListener("pointerenter", () => clearTimeout(closeTimer));
+        preview.addEventListener("pointerleave", scheduleClose);
+        toggle.addEventListener("change", closePreview);
+        window.addEventListener("scroll", closePreview, { passive: true });
+        marginFits.addEventListener("change", closePreview);
       }
 
       for (const link of document.querySelectorAll("[data-edition-anchors]")) {
