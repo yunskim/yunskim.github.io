@@ -489,6 +489,31 @@
       line-height: 1.5;
     }
 
+    .department-block-matrix table {
+      border-collapse: collapse;
+      font-size: 0.9em;
+      line-height: 1.5;
+      margin-block: 1rem;
+    }
+
+    .department-block-matrix :is(th, td) {
+      padding: 0.3em 0.65em;
+    }
+
+    .department-block-matrix tr > :last-child {
+      border-inline-start: 1px solid #758b80;
+    }
+
+    .department-block-matrix tbody tr:last-child > td {
+      border-top: 1px solid #758b80;
+    }
+
+    .department-block-matrix tbody tr:not(:last-child) > td:nth-child(2),
+    .department-block-matrix tbody tr:not(:last-child) > td:nth-child(3),
+    .department-block-matrix tbody tr:last-child > td:last-child {
+      background: #eaf1ec;
+    }
+
     body > figure {
       max-width: var(--reading-width);
       margin: 1.6rem 0;
@@ -15667,24 +15692,106 @@ compare the two orders of the department basis.</p>
 [T]_{(\text{accounting},\,\text{personnel})}=
 \begin{pmatrix}3&amp;1\\0&amp;2\end{pmatrix}.</annotation></semantics></math></p>
 <p>The trace and determinant stay the same. The accounting direction is
-invariant in either ordering. To separate both updates, we also need an
-invariant partner. In this example
+invariant in either order. <strong>Does invariance of one component let
+us update both separately?</strong> In the accounting-first triangular
+matrix, the upper-right
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>
+sends a personnel change into accounting. <strong>Both
+components</strong> must be invariant for separate updates.</p>
+<p>Keep the accounting axis and try
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mi>−</mi><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,-1)</annotation></semantics></math>
-supplies that direction. The whole space is then the direct sum of two
-nonzero invariant subspaces, so
+in place of the personnel axis. Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+be the original matrix in personnel–accounting order. Put the accounting
+direction
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,1)</annotation></semantics></math>
+first and the new direction
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mi>−</mi><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,-1)</annotation></semantics></math>
+second in the columns of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>.
+Each column of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>C</mi></mrow><annotation encoding="application/x-tex">AC</annotation></semantics></math>
+is the result of applying
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
-is reducible in the sense of <a href="#xref-34-3">Section 34.3</a>.</p>
+to one of those directions.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>A</mi><mi>C</mi></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>2</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>2</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+AC
+&amp;=\begin{pmatrix}2&amp;0\\1&amp;3\end{pmatrix}
+  \begin{pmatrix}0&amp;1\\1&amp;-1\end{pmatrix}
+ =\begin{pmatrix}0&amp;2\\3&amp;-2\end{pmatrix},\\[4pt]
+\begin{pmatrix}0&amp;2\\3&amp;-2\end{pmatrix}
+&amp;=\begin{pmatrix}0&amp;1\\1&amp;-1\end{pmatrix}
+  \begin{pmatrix}3&amp;0\\0&amp;2\end{pmatrix}.
+\end{aligned}</annotation></semantics></math></p>
+<p>The first column is three times the accounting direction. The second
+is twice the new direction. The matrix on the right records those
+factors in the new basis. Both off-diagonal entries are zero, so each
+component can now be updated separately. The two directions split the
+plane into a direct sum of invariant lines, so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
+is <strong>reducible</strong>. <a href="#xref-34-4">Section 34.3 on
+reducibility</a> · <a href="#xref-34-4a">Section 34.3A on the company
+example</a></p>
+<p>For the two departments, we asked whether each department stays in
+its own space. Now look within personnel and ask whether the two teams’
+records can be split into parts that update separately. This asks about
+reducibility of the restriction to personnel.</p>
 <h4
 id="xref-35-1"><span id="why-eigenvectors-use-the-kernel" class="heading-anchor" aria-hidden="true"></span>35.1 An invariant line and the kernel of
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>−</mo><mi>λ</mi><mi>I</mi></mrow><annotation encoding="application/x-tex">T-\lambda I</annotation></semantics></math></h4>
 <p>Now consider this personnel and accounting rule.</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>h</mi><mn>1</mn></msub><mo>,</mo><msub><mi>h</mi><mn>2</mn></msub><mo>,</mo><mi>r</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><msub><mi>h</mi><mn>1</mn></msub><mo>+</mo><msub><mi>h</mi><mn>2</mn></msub><mo>,</mo><mspace width="0.222em"></mspace><mn>2</mn><msub><mi>h</mi><mn>2</mn></msub><mo>,</mo><mspace width="0.222em"></mspace><mn>4</mn><mi>r</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">[</mo><mi>T</mi><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">T(h_1,h_2,r)=(2h_1+h_2,\ 2h_2,\ 4r),
-\qquad
-[T]=\begin{pmatrix}
-2&amp;1&amp;0\\
-0&amp;2&amp;0\\
-0&amp;0&amp;4
-\end{pmatrix}.</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>h</mi><mn>1</mn></msub><mo>,</mo><msub><mi>h</mi><mn>2</mn></msub><mo>,</mo><mi>r</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><msub><mi>h</mi><mn>1</mn></msub><mo>+</mo><msub><mi>h</mi><mn>2</mn></msub><mo>,</mo><mspace width="0.222em"></mspace><mn>2</mn><msub><mi>h</mi><mn>2</mn></msub><mo>,</mo><mspace width="0.222em"></mspace><mn>4</mn><mi>r</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">T(h_1,h_2,r)=(2h_1+h_2,\ 2h_2,\ 4r).</annotation></semantics></math></p>
+<p>The columns of the coefficient matrix
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>T</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[T]</annotation></semantics></math>
+are the inputs, and the rows are the updated records. The dividing lines
+separate the personnel and accounting blocks.</p>
+<div class="department-block-matrix">
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Output ＼ input</th>
+<th
+style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>h</mi><mn>1</mn></msub><annotation encoding="application/x-tex">h_1</annotation></semantics></math></th>
+<th
+style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>h</mi><mn>2</mn></msub><annotation encoding="application/x-tex">h_2</annotation></semantics></math></th>
+<th
+style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Kim’s record
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>h</mi><mn>1</mn><mo>′</mo></msubsup><annotation encoding="application/x-tex">h_1&#39;</annotation></semantics></math></td>
+<td
+style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math></td>
+<td
+style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math></td>
+<td
+style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: left;">Choi’s record
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>h</mi><mn>2</mn><mo>′</mo></msubsup><annotation encoding="application/x-tex">h_2&#39;</annotation></semantics></math></td>
+<td
+style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math></td>
+<td
+style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math></td>
+<td
+style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: left;">Accounting
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>r</mi><mo>′</mo></msup><annotation encoding="application/x-tex">r&#39;</annotation></semantics></math></td>
+<td
+style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math></td>
+<td
+style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math></td>
+<td
+style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4</mn><annotation encoding="application/x-tex">4</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+</div>
 <p>The department spaces are invariant. Within personnel, the first team
 needs the second team’s record, while the second team can update alone.
 Can another choice of two record directions separate their
@@ -15710,15 +15817,42 @@ with eigenvalue
 if
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mi>v</mi><mo>=</mo><mi>λ</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">Tv=\lambda v</annotation></semantics></math>.</p>
 </div>
-<p>On the personnel plane, a candidate with
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mn>2</mn></msub><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">h_2\ne0</annotation></semantics></math>
-forces
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\lambda=2</annotation></semantics></math>
-from its second component. The first component then forces
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mn>2</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">h_2=0</annotation></semantics></math>.
-Only the first team’s axis is invariant, so no pair of invariant lines
-spans the plane. In two dimensions, reducibility and diagonalizability
-are equivalent because any two nonzero summands must both be lines.
+<p>Set the accounting coordinate aside and look at the upper-left
+personnel block. If an eigenvector has
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mn>2</mn></msub><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">h_2\ne0</annotation></semantics></math>,
+the matrix product must be
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>
+times the input column.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><msub><mi>h</mi><mn>1</mn></msub></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><msub><mi>h</mi><mn>2</mn></msub></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn><msub><mi>h</mi><mn>1</mn></msub><mo>+</mo><msub><mi>h</mi><mn>2</mn></msub></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn><msub><mi>h</mi><mn>2</mn></msub></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>λ</mi><msub><mi>h</mi><mn>1</mn></msub></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>λ</mi><msub><mi>h</mi><mn>2</mn></msub></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\begin{pmatrix}2&amp;1\\0&amp;2\end{pmatrix}
+\begin{pmatrix}h_1\\h_2\end{pmatrix}
+=\begin{pmatrix}2h_1+h_2\\2h_2\end{pmatrix}
+=\begin{pmatrix}\lambda h_1\\\lambda h_2\end{pmatrix}.</annotation></semantics></math></p>
+<p>The second row,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mi>h</mi><mn>2</mn></msub><mo>=</mo><mi>λ</mi><msub><mi>h</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">2h_2=\lambda h_2</annotation></semantics></math>,
+gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\lambda=2</annotation></semantics></math>.
+Substituting in the first row gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mi>h</mi><mn>1</mn></msub><mo>+</mo><msub><mi>h</mi><mn>2</mn></msub><mo>=</mo><mn>2</mn><msub><mi>h</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">2h_1+h_2=2h_1</annotation></semantics></math>,
+so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mn>2</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">h_2=0</annotation></semantics></math>,
+contradicting our choice. Vectors with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mn>2</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">h_2=0</annotation></semantics></math>
+do scale by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>.
+Kim’s original record axis is therefore the only invariant line in the
+personnel plane. Accounting and personnel can update separately, but
+there is no way to split personnel into two lines that update
+independently.</p>
+<p>If the personnel plane splits as a direct sum of two invariant lines,
+choose a nonzero vector
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>v</mi><mi>i</mi></msub><annotation encoding="application/x-tex">v_i</annotation></semantics></math>
+on each line. They form a basis and satisfy
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><msub><mi>v</mi><mi>i</mi></msub><mo>=</mo><msub><mi>λ</mi><mi>i</mi></msub><msub><mi>v</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">Tv_i=\lambda_i v_i</annotation></semantics></math>.
+In that basis, the personnel matrix is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>T</mi><msub><mo stretchy="false" form="postfix">]</mo><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>v</mi><mn>1</mn></msub><mo>,</mo><msub><mi>v</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow></msub><mo>=</mo><mrow><mi mathvariant="normal">diag</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>λ</mi><mn>1</mn></msub><mo>,</mo><msub><mi>λ</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><msub><mi>λ</mi><mn>1</mn></msub></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><msub><mi>λ</mi><mn>2</mn></msub></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">[T]_{(v_1,v_2)}=\operatorname{diag}(\lambda_1,\lambda_2)
+=\begin{pmatrix}\lambda_1&amp;0\\0&amp;\lambda_2\end{pmatrix}.</annotation></semantics></math></p>
+<p>In two dimensions, reducibility and diagonalizability are equivalent
+because any two nonzero summands must both be lines.
 <input type="checkbox" id="sn-35-invariance-diagonalization" class="margin-toggle"><label for="sn-35-invariance-diagonalization" class="sidenote-number" aria-label="Show the references on invariance and diagonalization">1</label><span
 class="sidenote"><sup>1</sup> Halmos distinguishes having one invariant
 subspace from splitting the space into a direct sum of two invariant
@@ -15848,26 +15982,13 @@ a real plane. A real initial state can be recovered by combining the
 conjugate modes.</p>
 <h5 id="fibonacci-eigenbasis">Split the Fibonacci update into two
 directions</h5>
-<figure id="fig-35-fibonacci-sunflower">
-<img src="../../assets/fibonacci-sunflower.en.svg"
-alt="The same sunflower model with opposite spirals. Seven of the 34 and seven of the 55 spirals are highlighted." />
-<figcaption><a href="#fig-35-fibonacci-sunflower"
-class="figure-number">Figure 35.1</a> The same sunflower model with
-opposite spirals. Seven of the 34 and seven of the 55 spirals are
-highlighted.</figcaption>
-</figure>
-<p>In this model, each successive seed turns about
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>137.5</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">137.5^\circ</annotation></semantics></math>.
-Connect seeds
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>34</mn><annotation encoding="application/x-tex">34</annotation></semantics></math>
-indices apart and then
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>55</mn><annotation encoding="application/x-tex">55</annotation></semantics></math>
-indices apart. The two spiral families turn in opposite directions, and
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>34</mn><mo>,</mo><mn>55</mn></mrow><annotation encoding="application/x-tex">34,55</annotation></semantics></math>
-are consecutive Fibonacci numbers.</p>
-<p>The state with entries
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>,</mo><msub><mi>F</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">F_{k+1},F_k</annotation></semantics></math>
-advances by
+<p>Each Fibonacci number is the sum of the preceding two. The sequence
+starts
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>5</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>34</mn><mo>,</mo><mn>55</mn></mrow><annotation encoding="application/x-tex">0,1,1,2,3,5,\ldots,34,55</annotation></semantics></math>.
+To update the pair
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>F</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>,</mo><msub><mi>F</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(F_{k+1},F_k)</annotation></semantics></math>,
+put the sum in the first slot and move the previous first entry into the
+second. The state advances by
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">A=\begin{pmatrix}1&amp;1\\1&amp;0\end{pmatrix}</annotation></semantics></math>.
 Its characteristic polynomial is
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>t</mi><mn>2</mn></msup><mo>−</mo><mi>t</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t^2-t-1</annotation></semantics></math>.
@@ -15905,6 +16026,50 @@ update to
 separately, so the new matrix is
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">diag</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>ϕ</mi><mo>,</mo><mi>ψ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\operatorname{diag}(\phi,\psi)</annotation></semantics></math>.</p></li>
 </ul>
+<p><strong>What do the two eigenvalues mean under repeated
+updates?</strong> The
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ϕ</mi><annotation encoding="application/x-tex">\phi</annotation></semantics></math>
+component grows by a factor of about
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1.618</mn><annotation encoding="application/x-tex">1.618</annotation></semantics></math>
+each time. The
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ψ</mi><annotation encoding="application/x-tex">\psi</annotation></semantics></math>
+component is multiplied by about
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>0.618</mn></mrow><annotation encoding="application/x-tex">-0.618</annotation></semantics></math>,
+so it alternates in sign and shrinks. The usual Fibonacci starting state
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>F</mi><mn>1</mn></msub><mo>,</mo><msub><mi>F</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(F_1,F_0)=(1,0)</annotation></semantics></math>
+has a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ϕ</mi><annotation encoding="application/x-tex">\phi</annotation></semantics></math>
+component. Under repeated updates the state approaches the direction
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>ϕ</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>ϕ</mi><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">v_\phi=(\phi,1)</annotation></semantics></math>,
+so the ratio of consecutive terms approaches the golden ratio
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ϕ</mi><annotation encoding="application/x-tex">\phi</annotation></semantics></math>.
+The same
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ϕ</mi><annotation encoding="application/x-tex">\phi</annotation></semantics></math>
+gives the golden angle used in the sunflower model.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><msub><mi>F</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><msub><mi>F</mi><mi>k</mi></msub></mfrac><mo>→</mo><mi>ϕ</mi><mo>=</mo><mfrac><mrow><mn>1</mn><mo>+</mo><msqrt><mn>5</mn></msqrt></mrow><mn>2</mn></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mfrac><msup><mn>360</mn><mo>∘</mo></msup><msup><mi>ϕ</mi><mn>2</mn></msup></mfrac><mo>≈</mo><msup><mn>137.5</mn><mo>∘</mo></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{F_{k+1}}{F_k}\longrightarrow \phi=\frac{1+\sqrt5}{2},
+\qquad \frac{360^\circ}{\phi^2}\approx137.5^\circ.</annotation></semantics></math></p>
+<figure id="fig-35-fibonacci-sunflower">
+<img src="../../assets/fibonacci-sunflower.en.svg"
+alt="The same sunflower model with opposite spirals. Seven of the 34 and seven of the 55 spirals are highlighted." />
+<figcaption><a href="#fig-35-fibonacci-sunflower"
+class="figure-number">Figure 35.1</a> The same sunflower model with
+opposite spirals. Seven of the 34 and seven of the 55 spirals are
+highlighted.</figcaption>
+</figure>
+<p><strong>The Fibonacci numbers reappear in a sunflower model.</strong>
+Place the seeds one by one, turning through the angle above at every
+step. Steps
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>34</mn><annotation encoding="application/x-tex">34</annotation></semantics></math>
+or
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>55</mn><annotation encoding="application/x-tex">55</annotation></semantics></math>
+positions apart make almost a whole number of turns, so the seeds they
+connect lie in nearly the same direction. The small angular offsets
+build up in opposite senses, producing the two spiral families. The
+numbers
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>34</mn><annotation encoding="application/x-tex">34</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>55</mn><annotation encoding="application/x-tex">55</annotation></semantics></math>
+are consecutive Fibonacci numbers.</p>
 <p><strong>Recover the common and difference directions without
 guessing.</strong> For the sensor matrix
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">A=\begin{pmatrix}2&amp;1\\1&amp;2\end{pmatrix}</annotation></semantics></math>,
@@ -15922,14 +16087,27 @@ part. The general workflow is to find the roots, then the kernels, then
 look for a basis in those kernels. If the eigendirections do not fill
 the space, coprime factors can still separate larger invariant pieces.
 <a href="#xref-36-1">Chapter 36</a></p>
-<p>Even with the same starting point
+<p><strong>The same initial state can give different long-term
+behavior.</strong> Compare these two diagonal matrices.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>A</mi></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mrow><mi mathvariant="normal">diag</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>0.5</mn><mo>,</mo><mn>0.9</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0.5</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0.9</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>B</mi></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mrow><mi mathvariant="normal">diag</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>0.5</mn><mo>,</mo><mn>1.1</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0.5</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1.1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+A&amp;=\operatorname{diag}(0.5,0.9)=\begin{pmatrix}0.5&amp;0\\0&amp;0.9\end{pmatrix},\\[4pt]
+B&amp;=\operatorname{diag}(0.5,1.1)=\begin{pmatrix}0.5&amp;0\\0&amp;1.1\end{pmatrix}.
+\end{aligned}</annotation></semantics></math></p>
+<p>Starting at
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,1)</annotation></semantics></math>,
-diagonal factors
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.5</mn><mo>,</mo><mn>0.9</mn></mrow><annotation encoding="application/x-tex">0.5,0.9</annotation></semantics></math>
-give decay in both components, while factors
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.5</mn><mo>,</mo><mn>1.1</mn></mrow><annotation encoding="application/x-tex">0.5,1.1</annotation></semantics></math>
-give growth in the second. <a
-href="../../ko/volumes/04.html#xref-81">Continuous-time models
+the first component becomes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>0.5</mn><mi>k</mi></msup><annotation encoding="application/x-tex">0.5^k</annotation></semantics></math>
+in both cases after
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+updates. The second decays as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>0.9</mn><mi>k</mi></msup><annotation encoding="application/x-tex">0.9^k</annotation></semantics></math>
+under
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+and grows as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>1.1</mn><mi>k</mi></msup><annotation encoding="application/x-tex">1.1^k</annotation></semantics></math>
+under
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>.
+<a href="../../ko/volumes/04.html#xref-81">Continuous-time models
 (Korean)</a> use exponentials in place of powers. A nondiagonal block
 can require a separate analysis.</p>
 <figure id="fig-35-characteristic-polynomial">
@@ -15982,17 +16160,40 @@ is neither diagonalizable nor reducible in the sense used here. Their
 different minimal polynomials distinguish the operators despite their
 identical characteristic polynomials. <a href="#xref-35b">Chapter
 35B</a></p>
-<p>If the eigenspace has dimension
+<p><strong>Why can geometric multiplicity never exceed algebraic
+multiplicity?</strong> If the eigenspace has dimension
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>,
-put its basis first and extend it to a basis of the whole space. The
-upper-left block of
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
-is
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><msub><mi>I</mi><mi>g</mi></msub></mrow><annotation encoding="application/x-tex">\lambda I_g</annotation></semantics></math>,
-with a zero block below. Thus
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">det</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mi>I</mi><mo>−</mo><mi>A</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\det(tI-A)</annotation></semantics></math>
-contains the factor
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>−</mo><mi>λ</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>g</mi></msup></mrow><annotation encoding="application/x-tex">(t-\lambda)^g</annotation></semantics></math>.</p>
+put its basis first and extend it to a basis
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="script">ℬ</mi><annotation encoding="application/x-tex">\mathcal B</annotation></semantics></math>
+of the whole space. The first
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>
+columns are the images of eigenvectors, so the upper-left block is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><msub><mi>I</mi><mi>g</mi></msub></mrow><annotation encoding="application/x-tex">\lambda I_g</annotation></semantics></math>
+and the lower-left block is zero.</p>
+<div class="math-highlight">
+<p><strong>The upper-left block contributes the factor
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>−</mo><mi>λ</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>g</mi></msup></mrow><annotation encoding="application/x-tex">(t-\lambda)^g</annotation></semantics></math>.</strong>
+The lower-left block is zero, so the determinant is the product of the
+determinants of the two diagonal blocks.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mo stretchy="false" form="prefix">[</mo><mi>A</mi><msub><mo stretchy="false" form="postfix">]</mo><mi mathvariant="script">ℬ</mi></msub></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>λ</mi><msub><mi>I</mi><mi>g</mi></msub></mtd><mtd columnalign="center" style="text-align: center"><mi>B</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>C</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>t</mi><mi>I</mi><mo>−</mo><mo stretchy="false" form="prefix">[</mo><mi>A</mi><msub><mo stretchy="false" form="postfix">]</mo><mi mathvariant="script">ℬ</mi></msub></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>−</mo><mi>λ</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>I</mi><mi>g</mi></msub></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mi>B</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>t</mi><msub><mi>I</mi><mrow><mi>n</mi><mo>−</mo><mi>g</mi></mrow></msub><mo>−</mo><mi>C</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mrow><mi mathvariant="normal">det</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mi>I</mi><mo>−</mo><mi>A</mi><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><munder><munder><mrow><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>−</mo><mi>λ</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>g</mi></msup></mrow><mo accent="true">⏟</mo></munder><mrow><mrow><mi mathvariant="normal">det</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>−</mo><mi>λ</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>I</mi><mi>g</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow></munder><mrow><mi mathvariant="normal">det</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>t</mi><msub><mi>I</mi><mrow><mi>n</mi><mo>−</mo><mi>g</mi></mrow></msub><mo>−</mo><mi>C</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+[A]_{\mathcal B}
+&amp;=\begin{pmatrix}\lambda I_g&amp;B\\0&amp;C\end{pmatrix},\\[4pt]
+tI-[A]_{\mathcal B}
+&amp;=\begin{pmatrix}(t-\lambda)I_g&amp;-B\\0&amp;tI_{n-g}-C\end{pmatrix},\\[4pt]
+\det(tI-A)
+&amp;=\underbrace{(t-\lambda)^g}_{\det((t-\lambda)I_g)}
+  \det(tI_{n-g}-C).
+\end{aligned}</annotation></semantics></math></p>
+</div>
+<p>Thus if we can choose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>
+independent eigenvectors for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>,
+the factor
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>−</mo><mi>λ</mi></mrow><annotation encoding="application/x-tex">t-\lambda</annotation></semantics></math>
+occurs at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>
+times in the characteristic polynomial.</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">geometric multiplicity</mtext><mspace width="0.222em"></mspace><mo>≤</mo><mspace width="0.222em"></mspace><mtext mathvariant="normal">algebraic multiplicity</mtext><mi>.</mi></mrow><annotation encoding="application/x-tex">\text{geometric multiplicity}\ \le\ \text{algebraic multiplicity}.</annotation></semantics></math></p>
 <p>Diagonalization is possible exactly when the characteristic
 polynomial splits over the given field and the two multiplicities agree
