@@ -822,29 +822,42 @@
       controls.setAttribute("aria-label", english ? "Page navigation" : "페이지 이동");
 
       const page = document.scrollingElement;
-      const chapters = [...document.querySelectorAll('[id^="xref-"]')]
-        .filter(anchor => /^xref-[0-9]+[a-z]*$/.test(anchor.id))
-        .map(anchor => {
-          const parent = anchor.closest("p") ?? anchor;
-          const heading = anchor.closest("h3") ?? parent.previousElementSibling;
-          return { anchor, start: heading?.matches("h3") ? heading : anchor };
-        });
+      const chapters = [...document.querySelectorAll('h3[id^="xref-"], h3 > .heading-anchor[id^="xref-"]')]
+        .filter(anchor => /^xref-[0-9]+[a-z]*$/.test(anchor.id));
       const neighbors = document.getElementById("page-chapter-neighbors")?.dataset;
       const buttons = new Map();
 
-      function chapterTarget(direction) {
-        if (!chapters.length) return null;
+      function chapterReached(anchor) {
+        // Fragment navigation stops above the heading by its CSS scroll margin.
+        const margin = Number.parseFloat(getComputedStyle(anchor).scrollMarginTop) || 0;
+        return anchor.getBoundingClientRect().top <= margin + 1;
+      }
+
+      function currentChapter() {
         let first = 0;
         let last = chapters.length;
         while (first < last) {
           const middle = Math.floor((first + last) / 2);
-          if (chapters[middle].start.getBoundingClientRect().top <= 8) first = middle + 1;
+          if (chapterReached(chapters[middle])) first = middle + 1;
           else last = middle;
         }
-        const current = first - 1;
+
+        const scrollLimit = page.scrollHeight - page.clientHeight;
+        if (first < chapters.length && scrollLimit > 0 && page.scrollTop >= scrollLimit - 1) {
+          // A short chapter at the end may never reach the usual reading line.
+          const targetHeading = document.querySelector(":target")?.closest("h3");
+          const targetIndex = chapters.findIndex(anchor => anchor.closest("h3") === targetHeading);
+          return targetIndex >= first ? targetIndex : chapters.length - 1;
+        }
+        return first - 1;
+      }
+
+      function chapterTarget(direction) {
+        if (!chapters.length) return null;
+        const current = currentChapter();
         const index = direction === "previous" ? current - 1 : current + 1;
         const chapter = chapters[index];
-        return chapter ? "#" + chapter.anchor.id : neighbors?.[direction] ?? null;
+        return chapter ? "#" + chapter.id : neighbors?.[direction] ?? null;
       }
 
       for (const [action, label, down, count] of [
@@ -882,6 +895,7 @@
 
       document.body.append(controls);
       updateChapterButtons();
+      window.addEventListener("hashchange", updateChapterButtons);
       window.addEventListener("scroll", updateChapterButtons, { passive: true });
       window.addEventListener("resize", updateChapterButtons);
     });
@@ -5874,8 +5888,8 @@ distribution)</h4>
 베타분포는 이름을 별도로 외울 대상이 아니라 같은 율의 독립 감마 변수에서
 총량에 대한 비율을 읽은 분포다. <a href="04.html#xref-80">80장</a>의
 정규화 적분을 실제 확률변수의 변환으로 다시 이해했다.</p>
-<p><strong>분포 사이의 관계를 한곳에서 정리한다:</strong>
-<span>123A장</span>은 생성함수를 배운 뒤
+<p><strong>분포 사이의 관계를 한곳에서 정리한다:</strong> <a
+href="#xref-123a">123A장</a>은 생성함수를 배운 뒤
 이항·기하·음이항·포아송·지수·감마·베타의 관계를 계산한다.</p>
 <h4 id="a-score로-앞의-가중치-회수하기">121.5A score로 앞의 가중치
 회수하기</h4>
@@ -6225,11 +6239,11 @@ href="#xref-118">118</a>–<a href="#xref-122">122장</a> 기댓값·독립·분
 푸리에 해석과 일반적인 반전·유일성의 정당화는 <a
 href="05.html#xref-95">95</a>–<a href="05.html#xref-96">96</a>·<a
 href="05.html#xref-109">109장</a>에서 보충한다.</p>
-<p><strong>다시 만나는 곳:</strong> <span>123A장</span> 분포의 관계를
-생성함수로 다시 유도; <a href="#xref-124">124장</a> 극한정리; <a
-href="09.html#xref-156">156장</a> character와 확률측도</p>
+<p><strong>다시 만나는 곳:</strong> <a href="#xref-123a">123A장</a>
+분포의 관계를 생성함수로 다시 유도; <a href="#xref-124">124장</a>
+극한정리; <a href="09.html#xref-156">156장</a> character와 확률측도</p>
 <h3
-id="a장-분포의-관계-relationships-between-distributions-같은-실험-다른-질문"><span id="123a장-분포의-관계--같은-실험-다른-질문" class="heading-anchor" aria-hidden="true"></span>123A장
+id="a장-분포의-관계-relationships-between-distributions-같은-실험-다른-질문"><span id="xref-123a" class="heading-anchor" aria-hidden="true"></span><span id="123a장-분포의-관계--같은-실험-다른-질문" class="heading-anchor" aria-hidden="true"></span>123A장
 분포의 관계 (Relationships between Distributions) — 같은 실험, 다른
 질문</h3>
 <div class="key-question">
@@ -15494,9 +15508,9 @@ href="#xref-129a">129A</a>–<a href="#xref-129b">129B장</a>
 href="#xref-129h">129H장</a>에서 두 접근이 실제로 다른 답을 내는 이유를
 분해한다. 적합성과 사용 여부는 <a href="#xref-129e">129E장</a>의 공통
 절차로 판단한다.</p>
-<p><strong>베이지안 내부의 논쟁:</strong> <span>129W장</span>에서
-사전분포, 모형의 검증과 수정, 순차적 분석, 모형 평균의 서로 다른
-정당화를 수치로 비교한다.</p>
+<p><strong>베이지안 내부의 논쟁:</strong> <a
+href="#xref-129w">129W장</a>에서 사전분포, 모형의 검증과 수정, 순차적
+분석, 모형 평균의 서로 다른 정당화를 수치로 비교한다.</p>
 <h3
 id="h장-빈도주의와-베이즈주의의-논쟁-frequentist-and-bayesian-inference-같은-자료-다른-질문과-보장"><span id="xref-129h" class="heading-anchor" aria-hidden="true"></span><span id="129h장-빈도주의와-베이즈주의의-논쟁--같은-자료-다른-질문과-보장" class="heading-anchor" aria-hidden="true"></span>129H장
 빈도주의와 베이즈주의의 논쟁 (Frequentist and Bayesian Inference) — 같은
@@ -18180,7 +18194,7 @@ href="#xref-129d">129D장</a> 인과, <a href="#xref-129e">129E장</a> 모형
 href="#xref-132">132장</a>의 생존 모형 비교에서 같은 단계를 밟는다.</p>
 <hr />
 <h3
-id="q장-빈도주의와-통계적-판단을-둘러싼-논쟁-frequentist-statistical-judgment-무엇을-계산하고-무엇을-판단하는가"><span id="129q장-빈도주의와-통계적-판단을-둘러싼-논쟁--무엇을-계산하고-무엇을-판단하는가" class="heading-anchor" aria-hidden="true"></span>129Q장
+id="q장-빈도주의와-통계적-판단을-둘러싼-논쟁-frequentist-statistical-judgment-무엇을-계산하고-무엇을-판단하는가"><span id="xref-129q" class="heading-anchor" aria-hidden="true"></span><span id="129q장-빈도주의와-통계적-판단을-둘러싼-논쟁--무엇을-계산하고-무엇을-판단하는가" class="heading-anchor" aria-hidden="true"></span>129Q장
 빈도주의와 통계적 판단을 둘러싼 논쟁 (Frequentist Statistical Judgment)
 — 무엇을 계산하고 무엇을 판단하는가?</h3>
 <div class="key-question">
@@ -18192,8 +18206,8 @@ id="q장-빈도주의와-통계적-판단을-둘러싼-논쟁-frequentist-statis
 <p>우도 원리와 정지 규칙, Jeffreys–Lindley 역설, Stein의 역설, Breiman의
 두 문화, Tukey의 탐색적 자료분석, AIC와 BIC를 한곳에서 비교한다. 이들은
 모두 빈도주의에 대한 반대 주장만은 아니며, 학파를 가로지르는 논쟁이다.
-<a href="#xref-129f">129F장</a>의 검정 역사와 <span>129W장</span>의
-베이지안 내부 논쟁을 함께 읽는다.</p>
+<a href="#xref-129f">129F장</a>의 검정 역사와 <a
+href="#xref-129w">129W장</a>의 베이지안 내부 논쟁을 함께 읽는다.</p>
 <h4
 id="q.1-우도-원리와-정지-규칙-관측하지-않은-결과도-증거인가-likelihood"><span id="xref-129q-1" class="heading-anchor" aria-hidden="true"></span><span id="129q1-우도-원리와-정지-규칙--관측하지-않은-결과도-증거인가" class="heading-anchor" aria-hidden="true"></span>129Q.1
 우도 원리와 정지 규칙 — 관측하지 않은 결과도 증거인가? (likelihood)</h4>
@@ -19130,7 +19144,7 @@ href="#xref-129q-2">129Q.2절</a> Jeffreys–Lindley 역설, <a
 href="#xref-129q-3">129Q.3절</a> 손실함수, <a
 href="#xref-129q-4">129Q.4절</a> 예측과 설명.</p>
 <h3
-id="w장-베이지안-내부의-논쟁-bayesian-inference-and-scientific-reasoning-믿음의-갱신만으로-과학적-추론이-끝나는가"><span id="129w장-베이지안-내부의-논쟁--믿음의-갱신만으로-과학적-추론이-끝나는가" class="heading-anchor" aria-hidden="true"></span>129W장
+id="w장-베이지안-내부의-논쟁-bayesian-inference-and-scientific-reasoning-믿음의-갱신만으로-과학적-추론이-끝나는가"><span id="xref-129w" class="heading-anchor" aria-hidden="true"></span><span id="129w장-베이지안-내부의-논쟁--믿음의-갱신만으로-과학적-추론이-끝나는가" class="heading-anchor" aria-hidden="true"></span>129W장
 베이지안 내부의 논쟁 (Bayesian Inference and Scientific Reasoning) —
 믿음의 갱신만으로 과학적 추론이 끝나는가?</h3>
 <div class="key-question">

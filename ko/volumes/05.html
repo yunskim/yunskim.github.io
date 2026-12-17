@@ -822,29 +822,42 @@
       controls.setAttribute("aria-label", english ? "Page navigation" : "페이지 이동");
 
       const page = document.scrollingElement;
-      const chapters = [...document.querySelectorAll('[id^="xref-"]')]
-        .filter(anchor => /^xref-[0-9]+[a-z]*$/.test(anchor.id))
-        .map(anchor => {
-          const parent = anchor.closest("p") ?? anchor;
-          const heading = anchor.closest("h3") ?? parent.previousElementSibling;
-          return { anchor, start: heading?.matches("h3") ? heading : anchor };
-        });
+      const chapters = [...document.querySelectorAll('h3[id^="xref-"], h3 > .heading-anchor[id^="xref-"]')]
+        .filter(anchor => /^xref-[0-9]+[a-z]*$/.test(anchor.id));
       const neighbors = document.getElementById("page-chapter-neighbors")?.dataset;
       const buttons = new Map();
 
-      function chapterTarget(direction) {
-        if (!chapters.length) return null;
+      function chapterReached(anchor) {
+        // Fragment navigation stops above the heading by its CSS scroll margin.
+        const margin = Number.parseFloat(getComputedStyle(anchor).scrollMarginTop) || 0;
+        return anchor.getBoundingClientRect().top <= margin + 1;
+      }
+
+      function currentChapter() {
         let first = 0;
         let last = chapters.length;
         while (first < last) {
           const middle = Math.floor((first + last) / 2);
-          if (chapters[middle].start.getBoundingClientRect().top <= 8) first = middle + 1;
+          if (chapterReached(chapters[middle])) first = middle + 1;
           else last = middle;
         }
-        const current = first - 1;
+
+        const scrollLimit = page.scrollHeight - page.clientHeight;
+        if (first < chapters.length && scrollLimit > 0 && page.scrollTop >= scrollLimit - 1) {
+          // A short chapter at the end may never reach the usual reading line.
+          const targetHeading = document.querySelector(":target")?.closest("h3");
+          const targetIndex = chapters.findIndex(anchor => anchor.closest("h3") === targetHeading);
+          return targetIndex >= first ? targetIndex : chapters.length - 1;
+        }
+        return first - 1;
+      }
+
+      function chapterTarget(direction) {
+        if (!chapters.length) return null;
+        const current = currentChapter();
         const index = direction === "previous" ? current - 1 : current + 1;
         const chapter = chapters[index];
-        return chapter ? "#" + chapter.anchor.id : neighbors?.[direction] ?? null;
+        return chapter ? "#" + chapter.id : neighbors?.[direction] ?? null;
       }
 
       for (const [action, label, down, count] of [
@@ -882,6 +895,7 @@
 
       document.body.append(controls);
       updateChapterButtons();
+      window.addEventListener("hashchange", updateChapterButtons);
       window.addEventListener("scroll", updateChapterButtons, { passive: true });
       window.addEventListener("resize", updateChapterButtons);
     });
@@ -7579,8 +7593,8 @@ Fourier 변환은 Plancherel 정리로 정의하고 역변환의 수렴 의미�
 문제이다. <a href="#xref-106">106</a>–<a href="#xref-107">107장</a>에서
 이 차이를 다시 만난다.</p>
 <p><strong>다음 질문:</strong> 유한차원에서 성립하던 성질은
-무한차원에서도 성립할까? <span>98A장</span>에서 원하는 계산, 반례, 회복
-조건을 하나씩 비교한다.</p>
+무한차원에서도 성립할까? <a href="#xref-98a">98A장</a>에서 원하는 계산,
+반례, 회복 조건을 하나씩 비교한다.</p>
 <p><strong>선행:</strong> <a href="02.html#xref-16">16</a>–<a
 href="02.html#xref-25">25장</a> 벡터공간, <a
 href="03.html#xref-44">44</a>–<a href="03.html#xref-51">51장</a>
@@ -7588,7 +7602,7 @@ href="03.html#xref-44">44</a>–<a href="03.html#xref-51">51장</a>
 <p><strong>다시 만나는 곳:</strong> <a href="#xref-102">102장</a>
 Hilbert 기저</p>
 <h3
-id="a장-유한차원-선형대수를-무한차원에서-다시-해-보기-infinite-dimensional-linear-algebra"><span id="98a장-유한차원-선형대수를-무한차원에서-다시-해-보기" class="heading-anchor" aria-hidden="true"></span>98A장
+id="a장-유한차원-선형대수를-무한차원에서-다시-해-보기-infinite-dimensional-linear-algebra"><span id="xref-98a" class="heading-anchor" aria-hidden="true"></span><span id="98a장-유한차원-선형대수를-무한차원에서-다시-해-보기" class="heading-anchor" aria-hidden="true"></span>98A장
 유한차원 선형대수를 무한차원에서 다시 해 보기 (Infinite-dimensional
 Linear Algebra)</h3>
 <div class="key-question">
@@ -9090,8 +9104,8 @@ href="#xref-103">103장 Riesz 표현정리</a>의 질문이다.</p>
 선택하는 조건이다.</strong> 모든 비유계 연산자를 버리자는 뜻도 아니다.
 미분처럼 중요한 비유계 연산은 정의역과 추가 조건을 명시하여 따로
 연구한다. 또한 이러한 조건을 만족해도 단사와 전사의 동치 같은 성질까지
-회복되는 것은 아니다(<span>98A장</span>의 이동연산자와 스펙트럼 반례
-참고).</p>
+회복되는 것은 아니다(<a href="#xref-98a">98A장</a>의 이동연산자와
+스펙트럼 반례 참고).</p>
 <p><strong>이 장에서 다음 두 장으로.</strong> Hilbert 공간은 내적의
 기하와 완비성이 보장하는 극한을 함께 갖춘 공간이고, 사영정리는 닫힌
 부분공간에서 가장 가까운 해와 잔차의 직교성을 보장한다. <a
@@ -9985,7 +9999,7 @@ href="#xref-98">98</a>–<a href="#xref-101">101장</a> 함수공간</p>
 고유함수; <a href="07.html#xref-134">134</a>–<a
 href="07.html#xref-135">135장</a> 미분연산자</p>
 <h3
-id="a장-합성곱-convolution-옮겨-가는-읽기-규칙"><span id="chapter-convolution" class="heading-anchor" aria-hidden="true"></span>105A장 합성곱
+id="a장-합성곱-convolution-옮겨-가는-읽기-규칙"><span id="xref-105a" class="heading-anchor" aria-hidden="true"></span><span id="chapter-convolution" class="heading-anchor" aria-hidden="true"></span>105A장 합성곱
 (Convolution) — 옮겨 가는 읽기 규칙</h3>
 <div class="key-question">
 <p><span class="key-question-label">핵심 질문</span></p>
