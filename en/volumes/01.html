@@ -1552,18 +1552,32 @@ class="figure-number">Figure 1.1</a> Visit zero first, then alternate
 right and left. The positions in the list give 0, 1, −1, 2, −2, and so
 on.</figcaption>
 </figure>
-<p><strong>Let us count time with integers on a computer.</strong> Unix
-time assigns
+<p><strong>Let us count time with integers on a computer.</strong> Put
+times on a number line and decide where to place
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>.
+Unix time chooses midnight UTC on January 1, 1970, as
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>
-to midnight UTC on January 1, 1970. One second later the count is
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>,
-and at the same time the next day it is
+and makes each step one second. A second earlier, the last second of
+1969, is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math>.
+A second later is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>.
+Moving left takes us to an earlier time, and moving right to a later
+one. Midnight the next day is numbered
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>86</mn><mo>,</mo><mn>400</mn></mrow><annotation encoding="application/x-tex">86{,}400</annotation></semantics></math>.
 This convention counts
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>86</mn><mo>,</mo><mn>400</mn></mrow><annotation encoding="application/x-tex">86{,}400</annotation></semantics></math>
 seconds per day and leaves leap seconds out of the count.</p>
-<p><strong>How many years can we count with 32 bits?</strong> With a
-signed 32-bit integer for the second count, the largest number is
+<p><strong>How many years can we count with 32 bits?</strong> Each bit
+can be
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>
+or
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>,
+so 32 bits give
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>32</mn></msup><mo>=</mo><mn>4</mn><mo>,</mo><mn>294</mn><mo>,</mo><mn>967</mn><mo>,</mo><mn>296</mn></mrow><annotation encoding="application/x-tex">2^{32}=4{,}294{,}967{,}296</annotation></semantics></math>
+distinct numbers. For signed integers, half are negative and the other
+half are zero or positive. Starting at the reference instant and
+counting in steps of one second, the largest number is
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>31</mn></msup><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2^{31}-1</annotation></semantics></math>,
 or
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>,</mo><mn>147</mn><mo>,</mo><mn>483</mn><mo>,</mo><mn>647</mn></mrow><annotation encoding="application/x-tex">2{,}147{,}483{,}647</annotation></semantics></math>.
@@ -1572,9 +1586,35 @@ the reference instant. One second later, at 03:14:08, the count no
 longer fits in that integer. A wider integer covers later dates with the
 same one-second spacing. If we imagine adding digits whenever needed,
 any particular integer, however large, can be reached in the counting
-order. <a href="https://man7.org/linux/man-pages/man2/time.2.html"
+order.
+<input type="checkbox" id="sn-1-year-2038" class="margin-toggle"><label for="sn-1-year-2038" class="sidenote-number" aria-label="Open sidenote on the year 2038 problem">1</label><span
+class="sidenote"><sup>1</sup> <strong>What can happen in the next
+second?</strong> If a signed 32-bit count wraps to its smallest value,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><msup><mn>2</mn><mn>31</mn></msup></mrow><annotation encoding="application/x-tex">-2^{31}</annotation></semantics></math>,
+a program can read it as 20:45:52 UTC on December 13, 1901. Some
+programs report an out-of-range error. If the date is read as being in
+the past, new log entries may sort ahead of old ones, and scheduled jobs
+may run at the wrong time. To the engineers keeping these clocks and
+records in order: hang in there. <a
+href="https://man7.org/linux/man-pages/man3/function%3A%3Actime.3stap.html"
+class="related-reference" data-preview="none">Range of 32-bit
+timestamps</a> · <a
+href="https://man7.org/linux/man-pages/man2/time.2.html"
 class="related-reference" data-preview="none">Unix time in the Linux
-manual</a></p>
+manual</a> · <a
+href="https://pandas.pydata.org/pandas-docs/stable/user_guide/timeseries.html#timestamp-limitations"
+class="related-reference" data-preview="none">Timestamp limits in
+pandas</a></span></p>
+<p><strong>How far can we go with one-nanosecond steps?</strong> In the
+same 32-bit storage, the last number
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>31</mn></msup><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2^{31}-1</annotation></semantics></math>
+now means only about 2.15 seconds. Starting at midnight UTC on January
+1, 1970, we can go as far as 00:00:02.147483647. Keep the nanosecond
+step and extend the storage to 64 bits, and we can record times about
+292 years after the reference instant. In pandas, a Python tool for
+working with dates and times, the last 64-bit nanosecond timestamp is
+April 11, 2262, at 23:47:16.854775807. Storing times as integers lets us
+subtract two readings to find how many ticks elapsed between them.</p>
 <p><strong>Can more digits record times between the marks?</strong> Set
 the spacing to one nanosecond and we can count 1 nanosecond, 2
 nanoseconds, 3 nanoseconds, and so on. No integer tick number gives the
@@ -1594,12 +1634,25 @@ ten pieces and move three ticks to get
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>3</mn><mn>10</mn></mfrac><annotation encoding="application/x-tex">\frac{3}{10}</annotation></semantics></math>
 of a second. Divide it into a hundred pieces and move three ticks to get
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>3</mn><mn>100</mn></mfrac><annotation encoding="application/x-tex">\frac{3}{100}</annotation></semantics></math>
-of a second. The counting problem now involves both a numerator and a
-denominator.</p>
-<p><strong>How can we list numerators and denominators
-together?</strong> Put integer numerators along the horizontal axis in
-the order just chosen. Put positive integer denominators along the
-vertical axis. Start at
+of a second. If we imagine using as many digits as we need, we can
+choose a large
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
+and record a rational spacing as small as we like exactly. In this way
+we use two familiar integers to represent the rational number
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mi>p</mi><mi>q</mi></mfrac><annotation encoding="application/x-tex">\frac pq</annotation></semantics></math>.</p>
+<p><strong>We can list the numerators and we can list the denominators.
+Can we also list the fractions that pair them up?</strong> Suppose we
+try to finish counting all numerators with denominator
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>
+before moving to denominator
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>.
+The numerator list has no end, so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>1</mn><mn>2</mn></mfrac><annotation encoding="application/x-tex">\frac12</annotation></semantics></math>
+never gets its turn. How should we change the two numbers so that every
+fraction gets a turn?</p>
+<p><strong>Visit the diagonals one at a time.</strong> Put integer
+numerators along the horizontal axis in the order just chosen. Put
+positive integer denominators along the vertical axis. Start at
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>0</mn><mn>1</mn></mfrac><annotation encoding="application/x-tex">\frac01</annotation></semantics></math>.
 Visit
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>1</mn><mn>1</mn></mfrac><annotation encoding="application/x-tex">\frac11</annotation></semantics></math>
@@ -1607,8 +1660,10 @@ and
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>0</mn><mn>2</mn></mfrac><annotation encoding="application/x-tex">\frac02</annotation></semantics></math>,
 then return to the top row at
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mrow><mi>−</mi><mn>1</mn></mrow><mn>1</mn></mfrac><annotation encoding="application/x-tex">\frac{-1}{1}</annotation></semantics></math>
-to begin the next diagonal. Each cell has only finitely many visits
-before it. Skip repetitions of rational numbers already listed.</p>
+to begin the next diagonal. Each diagonal has finitely many cells, and
+there are only finitely many diagonals before any chosen one. So every
+cell eventually gets a visit. Skip repetitions of rational numbers
+already listed.</p>
 <figure id="fig-1-countability-rational-enumeration">
 <img src="../../assets/countability-rational-enumeration.en.svg"
 alt="Solid arrows follow each diagonal. Dotted arrows return to the top of the next diagonal. Crossed-out fractions repeat values already listed." />
@@ -1617,6 +1672,9 @@ class="figure-number">Figure 1.2</a> Solid arrows follow each diagonal.
 Dotted arrows return to the top of the next diagonal. Crossed-out
 fractions repeat values already listed.</figcaption>
 </figure>
+<p>The same diagonal order lets us count the union of countably many
+countable sets when each comes with a list, and the tuples formed by
+choosing one element from each of finitely many countable sets.</p>
 <p><strong>How does floating-point arithmetic change the
 spacing?</strong> Suppose we want to express a time shorter than one
 second. The first three places to the right of the binary point stand
@@ -1673,10 +1731,14 @@ is
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.625</mn><mo>+</mo><msup><mn>2</mn><mrow><mi>−</mi><mn>24</mn></mrow></msup></mrow><annotation encoding="application/x-tex">0.625+2^{-24}</annotation></semantics></math>.
 With the same number of digits and exponent
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">-2</annotation></semantics></math>,
-the spacing in that range halves again. <a
+the spacing in that range halves again.
+<input type="checkbox" id="sn-1-binary-float-reference" class="margin-toggle"><label for="sn-1-binary-float-reference" class="sidenote-number" aria-label="Open the floating-point reference sidenote">2</label><span
+class="sidenote"><sup>2</sup> The guide to IEEE 754 formats shows the
+bits used for the sign, exponent, and significand and how to recover the
+number from them. <a
 href="https://docs.oracle.com/cd/E77782_01/html/E77791/z4000ac019878.html"
 class="related-reference" data-preview="none">Guide to binary
-floating-point formats</a></p>
+floating-point formats</a></span></p>
 <p>Counting whole seconds gave us the ticks
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mi>…</mi></mrow><annotation encoding="application/x-tex">0,1,2,\ldots</annotation></semantics></math>.
 Binary floating point subdivides the unit by powers of two and counts
@@ -1691,11 +1753,8 @@ rational grid above, the integer
 counts the ticks, and we can choose any positive integer
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
 for the number of equal parts in one second.</p>
-<p>If a countable family of countable sets comes with a list for each
-set, place the lists in rows and visit by diagonals, skipping
-duplicates. This lists the union. A finite Cartesian product of
-countable sets is countable as well. Can the same kind of list hold all
-real numbers?</p>
+<p><strong>Can the same kind of list hold every real number, even when
+its decimal digits go on forever?</strong></p>
 <p><a id="countability-real-diagonal"></a></p>
 <p><strong>Write a measured length as a decimal.</strong> A book
 measuring
@@ -1778,8 +1837,8 @@ once, a list always leaves some out. We will often argue uniformly for
 every input or work with an entire interval. If a proof chooses a
 representative from each of many sets at once, we also need to justify
 the choice.
-<input type="checkbox" id="sn-1-axiom-of-choice" class="margin-toggle"><label for="sn-1-axiom-of-choice" class="sidenote-number" aria-label="Show note">1</label><span
-class="sidenote"><sup>1</sup> <strong>Axiom of choice.</strong> Each
+<input type="checkbox" id="sn-1-axiom-of-choice" class="margin-toggle"><label for="sn-1-axiom-of-choice" class="sidenote-number" aria-label="Show note">3</label><span
+class="sidenote"><sup>3</sup> <strong>Axiom of choice.</strong> Each
 nonempty set has an element. The axiom says a family of nonempty sets
 admits one function that chooses an element from each.
 <br><br><strong>When the rational list is available.</strong> For each
