@@ -1536,6 +1536,48 @@ class="figure-number">Figure 1.1</a> Visit zero first, then alternate
 right and left. The positions in the list give 0, 1, −1, 2, −2, and so
 on.</figcaption>
 </figure>
+<p><strong>Let us count time with integers on a computer.</strong> As
+with Unix time, suppose we choose a reference instant and record how
+many whole seconds have passed since then. When we run out of digits for
+the integer, we can add more as long as memory allows. If we imagine
+being able to add digits whenever needed, any particular integer,
+however large, can be reached in the counting order.</p>
+<p><strong>Can we also represent “three ticks” using a
+function?</strong> In lambda calculus, a <strong>Church numeral</strong>
+takes a function and a starting value and applies the function the
+specified number of times. Give the Church numeral
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3</mn><annotation encoding="application/x-tex">3</annotation></semantics></math>
+the function
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>t</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">f(t)=t+1</annotation></semantics></math>,
+which advances the clock by one tick, and the starting value
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>.
+The result is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">f(f(f(0)))=3</annotation></semantics></math>.
+Switching the tick size from a second to a nanosecond leaves the rule
+“apply it three times” intact. <a href="#xref-5-1"
+class="related-reference" data-preview="none">Church numerals in Section
+5.1</a></p>
+<p><strong>Can more digits record times between the marks?</strong> Set
+the spacing to one nanosecond and we can count 1 nanosecond, 2
+nanoseconds, 3 nanoseconds, and so on. No integer tick number gives the
+point between them at 1.5 nanoseconds. Change the spacing to one
+picosecond and 1.5 nanoseconds becomes 1500 ticks, but there are values
+between the picosecond marks too. More memory lets us number ticks
+farther out. Changing the unit changes the spacing. For any fixed
+spacing, some values still fall between the marks.</p>
+<p><strong>What if we record the spacing too?</strong> Use two integers.
+A positive integer
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
+specifies how many equal pieces we divide one second into, and an
+integer
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+tells us how many of those small ticks to count. Divide a second into
+ten pieces and move three ticks to get
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>3</mn><mn>10</mn></mfrac><annotation encoding="application/x-tex">\frac{3}{10}</annotation></semantics></math>
+of a second. Divide it into a hundred pieces and move three ticks to get
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>3</mn><mn>100</mn></mfrac><annotation encoding="application/x-tex">\frac{3}{100}</annotation></semantics></math>
+of a second. The counting problem now involves both a numerator and a
+denominator.</p>
 <p><strong>How can we list numerators and denominators
 together?</strong> Put integer numerators along the horizontal axis in
 the order just chosen. Put positive integer denominators along the
@@ -1557,6 +1599,33 @@ class="figure-number">Figure 1.2</a> Solid arrows follow each diagonal.
 Dotted arrows return to the top of the next diagonal. Crossed-out
 fractions repeat values already listed.</figcaption>
 </figure>
+<p><strong>How does floating-point arithmetic change the
+spacing?</strong> A value in a common binary floating-point format can
+be thought of as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>⋅</mo><msup><mn>2</mn><mi>e</mi></msup></mrow><annotation encoding="application/x-tex">m\cdot2^e</annotation></semantics></math>.
+Here
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+counts the ticks and the exponent
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>e</mi><annotation encoding="application/x-tex">e</annotation></semantics></math>
+sets their spacing. For example,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>⋅</mo><msup><mn>2</mn><mrow><mi>−</mi><mn>3</mn></mrow></msup><mo>=</mo><mfrac><mn>5</mn><mn>8</mn></mfrac></mrow><annotation encoding="application/x-tex">5\cdot2^{-3}=\frac58</annotation></semantics></math>
+is five ticks of size
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>1</mn><mn>8</mn></mfrac><annotation encoding="application/x-tex">\frac18</annotation></semantics></math>,
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>⋅</mo><msup><mn>2</mn><mrow><mi>−</mi><mn>4</mn></mrow></msup><mo>=</mo><mfrac><mn>5</mn><mn>16</mn></mfrac></mrow><annotation encoding="application/x-tex">5\cdot2^{-4}=\frac5{16}</annotation></semantics></math>
+is five ticks of size
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>1</mn><mn>16</mn></mfrac><annotation encoding="application/x-tex">\frac1{16}</annotation></semantics></math>.
+An actual format has fixed storage for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>e</mi><annotation encoding="application/x-tex">e</annotation></semantics></math>,
+which limits its precision and range. The binary spacing changes by
+powers of two, so adding digits still cannot represent numbers such as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>1</mn><mn>10</mn></mfrac><annotation encoding="application/x-tex">\frac1{10}</annotation></semantics></math>
+exactly, since their reduced denominators contain a factor of 5. In our
+grid for counting all rational numbers,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
+can be any positive integer.</p>
 <p>If a countable family of countable sets comes with a list for each
 set, place the lists in rows and visit by diagonals, skipping
 duplicates. This lists the union. A finite Cartesian product of
