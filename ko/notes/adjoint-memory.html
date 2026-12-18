@@ -854,6 +854,34 @@
       margin: 0.35rem auto;
     }
 
+    .section-preview-figure {
+      display: block;
+    }
+
+    .section-preview-figure img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 0.25rem auto;
+    }
+
+    .section-preview-caption {
+      display: block;
+      font-size: 0.85em;
+      line-height: 1.5;
+    }
+
+    :is(.section-preview-note, .section-preview-panel) table {
+      max-width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85em;
+    }
+
+    :is(.section-preview-note, .section-preview-panel) :is(th, td) {
+      padding: 0.25em 0.35em;
+      border-bottom: 1px solid #d9ddd3;
+    }
+
     .section-preview-panel {
       position: fixed;
       inset: auto;
@@ -911,34 +939,114 @@
   <script>
     document.addEventListener("DOMContentLoaded", () => {
       const marginFits = window.matchMedia("screen and (min-width: 70rem)");
-      for (const [index, link] of [...document.querySelectorAll("[data-preview-sources]")].entries()) {
-        const formulas = link.dataset.previewSources.split(/\s+/).flatMap(id =>
-          [...(document.getElementById(id)?.querySelectorAll("math") ?? [])]
-        );
-        if (!formulas.length) continue;
+      const previewPages = new Map();
+      const englishPreview = document.documentElement.lang.startsWith("en");
 
+      function previewDocument(url) {
+        if (url.origin === location.origin && url.pathname === location.pathname) {
+          return Promise.resolve(document);
+        }
+        if (url.origin !== location.origin || !/^https?:$/.test(url.protocol)) {
+          return Promise.reject(new Error("Preview must be within the book site"));
+        }
+        const address = `${url.origin}${url.pathname}`;
+        if (!previewPages.has(address)) {
+          previewPages.set(address, fetch(address).then(response => {
+            if (!response.ok) throw new Error("Preview page unavailable");
+            return response.text();
+          }).then(html => new DOMParser().parseFromString(html, "text/html")));
+        }
+        return previewPages.get(address);
+      }
+
+      function previewPieces(target, url) {
+        if (target.matches("figure")) {
+          const media = target.querySelector("img, svg");
+          if (!media) return [];
+          const figure = document.createElement("span");
+          figure.className = "section-preview-figure";
+          const picture = document.createElement("img");
+          picture.loading = "lazy";
+          if (media.tagName.toLowerCase() === "svg") {
+            // An SVG rendered as an image keeps its own marker IDs and has no live controls.
+            picture.src = "data:image/svg+xml," + encodeURIComponent(new XMLSerializer().serializeToString(media));
+            picture.alt = media.querySelector("title")?.textContent || "";
+          } else {
+            picture.src = new URL(media.getAttribute("src"), url).href;
+            picture.alt = media.alt;
+          }
+          figure.append(picture);
+          const caption = target.querySelector("figcaption");
+          if (caption) {
+            const line = document.createElement("span");
+            line.className = "section-preview-caption";
+            line.textContent = caption.textContent.trim();
+            figure.append(line);
+          }
+          return [figure];
+        }
+        const items = target.matches("math,table") ? [target] : [...target.querySelectorAll("math")];
+        return items.map(item => {
+          const clone = item.cloneNode(true);
+          clone.removeAttribute("id");
+          for (const node of clone.querySelectorAll("[id]")) node.removeAttribute("id");
+          for (const anchor of clone.querySelectorAll("a")) anchor.replaceWith(...anchor.childNodes);
+          for (const control of clone.querySelectorAll("script,button,input,iframe,select,textarea")) control.remove();
+          for (const image of clone.querySelectorAll("img[src]")) {
+            image.src = new URL(image.getAttribute("src"), url).href;
+          }
+          return clone;
+        });
+      }
+
+      for (const [index, link] of [...document.querySelectorAll('a.reading-material[data-preview="ready"]')].entries()) {
+        const url = new URL(link.href);
+        const ids = link.dataset.previewSources?.trim().split(/\s+/)
+          ?? [decodeURIComponent(url.hash.slice(1))];
+        const previewLabel = link.dataset.previewLabel || (englishPreview ? "Preview" : "미리보기");
         const toggle = document.createElement("input");
         toggle.type = "checkbox";
         toggle.id = `section-preview-toggle-${index + 1}`;
         toggle.className = "margin-toggle section-preview-toggle";
-        toggle.setAttribute("aria-label", link.dataset.previewLabel);
+        toggle.setAttribute("aria-label", previewLabel);
         const label = document.createElement("label");
         label.htmlFor = toggle.id;
         label.textContent = "⊕";
-        label.setAttribute("aria-label", link.dataset.previewLabel);
+        label.setAttribute("aria-label", previewLabel);
         const note = document.createElement("span");
         note.className = "marginnote section-preview-note";
         note.id = `${toggle.id}-note`;
         toggle.setAttribute("aria-controls", note.id);
-        note.append(...formulas.map(formula => formula.cloneNode(true)));
-        link.after(toggle, label, note);
+        let insertion = link;
+        while (insertion.parentElement?.matches("strong,em")) insertion = insertion.parentElement;
+        insertion.after(toggle, label, note);
+
+        let loaded;
+        function loadPreview() {
+          if (!loaded) loaded = previewDocument(url).then(doc => {
+            const targets = ids.map(id => doc.getElementById(id));
+            const pieces = targets.flatMap(target => target ? previewPieces(target, url) : []);
+            if (!pieces.length) throw new Error("Preview content unavailable");
+            note.replaceChildren(...pieces);
+            return pieces;
+          }).catch(() => {
+            note.textContent = englishPreview ? "Open the link to view the material." : "자료를 보려면 링크를 여세요.";
+            return [];
+          });
+          return loaded;
+        }
+        const loadWhenOpen = () => {
+          if (toggle.checked || marginFits.matches) loadPreview();
+        };
+        toggle.addEventListener("change", loadWhenOpen);
+        marginFits.addEventListener("change", loadWhenOpen);
+        loadWhenOpen();
 
         if (!("showPopover" in HTMLElement.prototype)) continue;
         const preview = document.createElement("div");
         preview.className = "section-preview-panel";
         preview.popover = "auto";
         preview.setAttribute("aria-hidden", "true");
-        preview.append(...formulas.map(formula => formula.cloneNode(true)));
         document.body.append(preview);
 
         let closeTimer;
@@ -950,10 +1058,7 @@
           clearTimeout(closeTimer);
           closeTimer = setTimeout(closePreview, 180);
         }
-        link.addEventListener("pointerenter", event => {
-          if (event.pointerType !== "mouse" || marginFits.matches || toggle.checked) return;
-          clearTimeout(closeTimer);
-          preview.showPopover();
+        function positionPreview() {
           const anchor = link.getBoundingClientRect();
           const x = Math.max(8, Math.min(anchor.left, document.documentElement.clientWidth - preview.offsetWidth - 8));
           const y = preview.offsetHeight + 16 <= window.innerHeight - anchor.bottom
@@ -961,7 +1066,20 @@
             : Math.max(8, anchor.top - preview.offsetHeight - 8);
           preview.style.left = `${x}px`;
           preview.style.top = `${y}px`;
+        }
+        link.addEventListener("pointerenter", async event => {
+          if (event.pointerType !== "mouse" || marginFits.matches || toggle.checked) return;
+          clearTimeout(closeTimer);
+          const pieces = await loadPreview();
+          if (!pieces.length || !link.matches(":hover") || marginFits.matches || toggle.checked) return;
+          preview.replaceChildren(...pieces.map(piece => piece.cloneNode(true)));
+          for (const image of preview.querySelectorAll("img")) image.loading = "eager";
+          preview.showPopover();
+          positionPreview();
         });
+        preview.addEventListener("load", () => {
+          if (preview.matches(":popover-open")) positionPreview();
+        }, true);
         link.addEventListener("pointerleave", scheduleClose);
         link.addEventListener("click", closePreview);
         preview.addEventListener("pointerenter", () => clearTimeout(closeTimer));

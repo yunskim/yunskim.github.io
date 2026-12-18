@@ -854,6 +854,34 @@
       margin: 0.35rem auto;
     }
 
+    .section-preview-figure {
+      display: block;
+    }
+
+    .section-preview-figure img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 0.25rem auto;
+    }
+
+    .section-preview-caption {
+      display: block;
+      font-size: 0.85em;
+      line-height: 1.5;
+    }
+
+    :is(.section-preview-note, .section-preview-panel) table {
+      max-width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85em;
+    }
+
+    :is(.section-preview-note, .section-preview-panel) :is(th, td) {
+      padding: 0.25em 0.35em;
+      border-bottom: 1px solid #d9ddd3;
+    }
+
     .section-preview-panel {
       position: fixed;
       inset: auto;
@@ -911,34 +939,114 @@
   <script>
     document.addEventListener("DOMContentLoaded", () => {
       const marginFits = window.matchMedia("screen and (min-width: 70rem)");
-      for (const [index, link] of [...document.querySelectorAll("[data-preview-sources]")].entries()) {
-        const formulas = link.dataset.previewSources.split(/\s+/).flatMap(id =>
-          [...(document.getElementById(id)?.querySelectorAll("math") ?? [])]
-        );
-        if (!formulas.length) continue;
+      const previewPages = new Map();
+      const englishPreview = document.documentElement.lang.startsWith("en");
 
+      function previewDocument(url) {
+        if (url.origin === location.origin && url.pathname === location.pathname) {
+          return Promise.resolve(document);
+        }
+        if (url.origin !== location.origin || !/^https?:$/.test(url.protocol)) {
+          return Promise.reject(new Error("Preview must be within the book site"));
+        }
+        const address = `${url.origin}${url.pathname}`;
+        if (!previewPages.has(address)) {
+          previewPages.set(address, fetch(address).then(response => {
+            if (!response.ok) throw new Error("Preview page unavailable");
+            return response.text();
+          }).then(html => new DOMParser().parseFromString(html, "text/html")));
+        }
+        return previewPages.get(address);
+      }
+
+      function previewPieces(target, url) {
+        if (target.matches("figure")) {
+          const media = target.querySelector("img, svg");
+          if (!media) return [];
+          const figure = document.createElement("span");
+          figure.className = "section-preview-figure";
+          const picture = document.createElement("img");
+          picture.loading = "lazy";
+          if (media.tagName.toLowerCase() === "svg") {
+            // An SVG rendered as an image keeps its own marker IDs and has no live controls.
+            picture.src = "data:image/svg+xml," + encodeURIComponent(new XMLSerializer().serializeToString(media));
+            picture.alt = media.querySelector("title")?.textContent || "";
+          } else {
+            picture.src = new URL(media.getAttribute("src"), url).href;
+            picture.alt = media.alt;
+          }
+          figure.append(picture);
+          const caption = target.querySelector("figcaption");
+          if (caption) {
+            const line = document.createElement("span");
+            line.className = "section-preview-caption";
+            line.textContent = caption.textContent.trim();
+            figure.append(line);
+          }
+          return [figure];
+        }
+        const items = target.matches("math,table") ? [target] : [...target.querySelectorAll("math")];
+        return items.map(item => {
+          const clone = item.cloneNode(true);
+          clone.removeAttribute("id");
+          for (const node of clone.querySelectorAll("[id]")) node.removeAttribute("id");
+          for (const anchor of clone.querySelectorAll("a")) anchor.replaceWith(...anchor.childNodes);
+          for (const control of clone.querySelectorAll("script,button,input,iframe,select,textarea")) control.remove();
+          for (const image of clone.querySelectorAll("img[src]")) {
+            image.src = new URL(image.getAttribute("src"), url).href;
+          }
+          return clone;
+        });
+      }
+
+      for (const [index, link] of [...document.querySelectorAll('a.reading-material[data-preview="ready"]')].entries()) {
+        const url = new URL(link.href);
+        const ids = link.dataset.previewSources?.trim().split(/\s+/)
+          ?? [decodeURIComponent(url.hash.slice(1))];
+        const previewLabel = link.dataset.previewLabel || (englishPreview ? "Preview" : "미리보기");
         const toggle = document.createElement("input");
         toggle.type = "checkbox";
         toggle.id = `section-preview-toggle-${index + 1}`;
         toggle.className = "margin-toggle section-preview-toggle";
-        toggle.setAttribute("aria-label", link.dataset.previewLabel);
+        toggle.setAttribute("aria-label", previewLabel);
         const label = document.createElement("label");
         label.htmlFor = toggle.id;
         label.textContent = "⊕";
-        label.setAttribute("aria-label", link.dataset.previewLabel);
+        label.setAttribute("aria-label", previewLabel);
         const note = document.createElement("span");
         note.className = "marginnote section-preview-note";
         note.id = `${toggle.id}-note`;
         toggle.setAttribute("aria-controls", note.id);
-        note.append(...formulas.map(formula => formula.cloneNode(true)));
-        link.after(toggle, label, note);
+        let insertion = link;
+        while (insertion.parentElement?.matches("strong,em")) insertion = insertion.parentElement;
+        insertion.after(toggle, label, note);
+
+        let loaded;
+        function loadPreview() {
+          if (!loaded) loaded = previewDocument(url).then(doc => {
+            const targets = ids.map(id => doc.getElementById(id));
+            const pieces = targets.flatMap(target => target ? previewPieces(target, url) : []);
+            if (!pieces.length) throw new Error("Preview content unavailable");
+            note.replaceChildren(...pieces);
+            return pieces;
+          }).catch(() => {
+            note.textContent = englishPreview ? "Open the link to view the material." : "자료를 보려면 링크를 여세요.";
+            return [];
+          });
+          return loaded;
+        }
+        const loadWhenOpen = () => {
+          if (toggle.checked || marginFits.matches) loadPreview();
+        };
+        toggle.addEventListener("change", loadWhenOpen);
+        marginFits.addEventListener("change", loadWhenOpen);
+        loadWhenOpen();
 
         if (!("showPopover" in HTMLElement.prototype)) continue;
         const preview = document.createElement("div");
         preview.className = "section-preview-panel";
         preview.popover = "auto";
         preview.setAttribute("aria-hidden", "true");
-        preview.append(...formulas.map(formula => formula.cloneNode(true)));
         document.body.append(preview);
 
         let closeTimer;
@@ -950,10 +1058,7 @@
           clearTimeout(closeTimer);
           closeTimer = setTimeout(closePreview, 180);
         }
-        link.addEventListener("pointerenter", event => {
-          if (event.pointerType !== "mouse" || marginFits.matches || toggle.checked) return;
-          clearTimeout(closeTimer);
-          preview.showPopover();
+        function positionPreview() {
           const anchor = link.getBoundingClientRect();
           const x = Math.max(8, Math.min(anchor.left, document.documentElement.clientWidth - preview.offsetWidth - 8));
           const y = preview.offsetHeight + 16 <= window.innerHeight - anchor.bottom
@@ -961,7 +1066,20 @@
             : Math.max(8, anchor.top - preview.offsetHeight - 8);
           preview.style.left = `${x}px`;
           preview.style.top = `${y}px`;
+        }
+        link.addEventListener("pointerenter", async event => {
+          if (event.pointerType !== "mouse" || marginFits.matches || toggle.checked) return;
+          clearTimeout(closeTimer);
+          const pieces = await loadPreview();
+          if (!pieces.length || !link.matches(":hover") || marginFits.matches || toggle.checked) return;
+          preview.replaceChildren(...pieces.map(piece => piece.cloneNode(true)));
+          for (const image of preview.querySelectorAll("img")) image.loading = "eager";
+          preview.showPopover();
+          positionPreview();
         });
+        preview.addEventListener("load", () => {
+          if (preview.matches(":popover-open")) positionPreview();
+        }, true);
         link.addEventListener("pointerleave", scheduleClose);
         link.addEventListener("click", closePreview);
         preview.addEventListener("pointerenter", () => clearTimeout(closeTimer));
@@ -15448,8 +15566,9 @@ data-reference-label="(24B.3)">
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>0</mn><msup><mo stretchy="false" form="postfix">}</mo><mo>∘</mo></msup><mo>=</mo><msup><mi>V</mi><mo>*</mo></msup></mrow><annotation encoding="application/x-tex">\{0\}^\circ=V^*</annotation></semantics></math>이고
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>V</mi><mo>∘</mo></msup><mo>=</mo><mo stretchy="false" form="prefix">{</mo><msub><mn>0</mn><msup><mi>V</mi><mo>*</mo></msup></msub><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">V^\circ=\{0_{V^*}\}</annotation></semantics></math>이다.</p>
 <p><strong><a href="#rank-nullity-independent-constraints"
-class="reading-material">24A.4절의 증명 그림</a>을 다시 읽는다.</strong>
-그때는 벡터
+class="reading-material" data-preview="ready"
+data-preview-sources="eq-24a-equation-ay">24A.4절의 공통 핵 계산</a>을
+다시 읽는다.</strong> 그때는 벡터
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>를
 움직이고 범함수
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ℓ</mi><mi>i</mi></msub><annotation encoding="application/x-tex">\ell_i</annotation></semantics></math>를
@@ -15459,10 +15578,9 @@ class="reading-material">24A.4절의 증명 그림</a>을 다시 읽는다.</str
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>를
 고정하고 왼쪽 범함수
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ℓ</mi><annotation encoding="application/x-tex">\ell</annotation></semantics></math>을
-움직인다. 그림의 공간 이름만
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>에서
+움직인다. 아래 그림에서는 공간을
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>V</mi><mo>*</mo></msup><annotation encoding="application/x-tex">V^*</annotation></semantics></math>로
-바꾸고 읽기 규칙 대신 소멸시키려는 기저벡터를 하나씩 추가하면 된다.</p>
+놓고, 소멸시킬 기저벡터를 하나씩 추가한다.</p>
 <figure id="fig-24b-annihilator-dimension">
 <img src="../../assets/annihilator-dimension.svg"
 alt="독립 제약 하나마다 소멸자의 차원이 하나씩 줄어드는 그림" />
@@ -24574,7 +24692,8 @@ data-reference-label="(35.32)">
 특성다항식이 같지만 서로 다른 최소다항식을 가진다. 이 차이와
 불변부분공간의 관계는 <a href="#xref-35b">35B장</a>에서 자세히 다룬다.
 최소다항식과 특성다항식이 각각 무엇을 알려 주는지 더 살펴보려면, <a
-href="#xref-36c-1" class="related-reference">36C.1절의
+href="#xref-36c-1" class="related-reference"
+data-preview="none">36C.1절의
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>×</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">4\times4</annotation></semantics></math>
 행렬 예</a>에서 두 다항식의 지수를 비교해 보자.</p>
 <p><strong>왜 기하적 중복도가 대수적 중복도를 넘을 수 없을까?</strong>
@@ -29464,7 +29583,8 @@ class="equation-number">(36.48)</a>
 class="sidenote"><sup>6</sup> 이
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math>를
 대각에 두 블록으로 놓으면 두 다항식의 차이가 더 뚜렷해집니다. <a
-href="#xref-36c-1" class="related-reference">36C.1절의
+href="#xref-36c-1" class="related-reference"
+data-preview="none">36C.1절의
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>×</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">4\times4</annotation></semantics></math>
 예</a>에서 특성다항식의 지수는 왜
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4</mn><annotation encoding="application/x-tex">4</annotation></semantics></math>가
@@ -30471,6 +30591,7 @@ href="https://linear.axler.net/LADR4e.pdf#page=160">Axler 4판, 정리
 id="c.3-고유벡터-하나에서-고유값별-분해로"><span id="xref-36c-3" class="heading-anchor" aria-hidden="true"></span>36C.3 고유벡터 하나에서
 고유값별 분해로</h4>
 <p><a href="#eq-36c-two-jordan-block-matrices" class="reading-material"
+data-preview="ready"
 data-preview-sources="preview-36c-matrices preview-36c-chains"
 data-preview-label="미리보기">36C.1절의 행렬
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math></a>로
@@ -30550,7 +30671,8 @@ class="equation-number">(36C.7)</a>
 <p>고유값
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>에
 대해 이 세 수가 무엇을 세는지 <a href="#tbl-36c-multiplicities"
-class="table-ref reading-material">표 36C.1</a>에서 나란히 보자.</p>
+class="table-ref reading-material" data-preview="ready">표 36C.1</a>에서
+나란히 보자.</p>
 <table id="tbl-36c-multiplicities" class="numbered-table"
 data-reference-label="표 36C.1">
 <caption><a href="#tbl-36c-multiplicities" class="table-number">표
@@ -36823,9 +36945,9 @@ href="#jordan-primary-decomposition">36장</a>에서는 고유값마다 성분�
 그때 왜 그렇게 나눴는지는 흐려지기 쉽다. 여기서 잠깐 멈춰 보자. 각
 경우에 왜 그 두 공간을 짝지었을까? 나누고 나면 어떤 일을 할 수 있을까?
 <a href="#fig-39-direct-sum-projection-hierarchy"
-class="figure-ref reading-material">그림 39.1</a>로 지금까지 만난 직합을
-정리하자. 이번에는 원래 벡터와 남길 성분 사이의 거리가 가장 짧아지도록,
-남길 공간
+class="figure-ref reading-material" data-preview="ready">그림 39.1</a>로
+지금까지 만난 직합을 정리하자. 이번에는 원래 벡터와 남길 성분 사이의
+거리가 가장 짧아지도록, 남길 공간
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>의
 짝
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>를
@@ -36922,8 +37044,8 @@ class="figure-number">그림 39.2</a> 34장의 그림. 같은 사상을 기존
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>이
 되어 두 방향을 따로 계산할 수 있다.</p>
 <p><a href="#fig-39-direct-sum-projection-hierarchy"
-class="figure-ref reading-material">그림 39.1</a>의 왼쪽 상자는 이처럼
-선형사상
+class="figure-ref reading-material" data-preview="ready">그림 39.1</a>의
+왼쪽 상자는 이처럼 선형사상
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>를
 적용한 뒤에도 두 성분이 각자의 공간에 머무는 경우다.
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mi>W</mi><mo stretchy="false" form="postfix">)</mo><mo>⊆</mo><mi>W</mi></mrow><annotation encoding="application/x-tex">T(W)\subseteq W</annotation></semantics></math>이고
@@ -37663,8 +37785,9 @@ data-reference-label="(39.10)">
 id="직선-위의-사영점을-바로-구한다"><span id="xref-39-2-1" class="heading-anchor" aria-hidden="true"></span><span id="평면에서-가장-가까운-점을-직접-계산한다" class="heading-anchor" aria-hidden="true"></span>39.2.1 직선 위의 사영점을 바로
 구한다</h5>
 <p><a href="#fig-39-projection-two-residuals"
-class="figure-ref reading-material">그림 39.5</a>에서 사영점을 움직여
-어느 점이 가장 가까운지 확인했다. 이제 영벡터가 아닌 방향벡터
+class="figure-ref reading-material" data-preview="ready">그림
+39.5</a>에서 사영점을 움직여 어느 점이 가장 가까운지 확인했다. 이제
+영벡터가 아닌 방향벡터
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>가
 주어지면, 길이를
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>로
@@ -37721,11 +37844,12 @@ p=cv.</annotation></semantics></math></p>
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mi>c</mi><mn>2</mn></mfrac><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>c</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">\frac{c}{2}(2v)=cv</annotation></semantics></math>로
 같다. 기준 한 칸이 두 배로 길어진 만큼 필요한 칸 수가 절반으로
 줄어든다.</p>
-<p><a href="#xref-43" class="related-reference">43장</a>의 최소제곱, <a
-href="06.html#xref-126" class="related-reference">126장</a>의 조건부
-기댓값, <a href="10.html#xref-172a"
-class="related-reference">172A장</a>의 중력파 템플릿 사영에서도 잔차가
-남길 공간에 직교하도록 계수를 정한다.</p>
+<p><a href="#xref-43" class="related-reference"
+data-preview="none">43장</a>의 최소제곱, <a href="06.html#xref-126"
+class="related-reference" data-preview="none">126장</a>의 조건부 기댓값,
+<a href="10.html#xref-172a" class="related-reference"
+data-preview="none">172A장</a>의 중력파 템플릿 사영에서도 잔차가 남길
+공간에 직교하도록 계수를 정한다.</p>
 <h5
 id="두-인사-기록을-맞추는-두-가지-사영"><span id="xref-39-2-2" class="heading-anchor" aria-hidden="true"></span><span id="xref-39-0a" class="heading-anchor" aria-hidden="true"></span><span id="a-같은-공간으로-보내는-두-가지-사영" class="heading-anchor" aria-hidden="true"></span><span id="xref-39-0-2" class="heading-anchor" aria-hidden="true"></span><span id="projection-hr-example" class="heading-anchor" aria-hidden="true"></span><span id="xref-39-0a-2" class="heading-anchor" aria-hidden="true"></span><span id="390-두-인사-기록을-맞추는-두-가지-사영" class="heading-anchor" aria-hidden="true"></span><span id="인사-자료는-두고-회계-장부를-맞춘다" class="heading-anchor" aria-hidden="true"></span>39.2.2 두 인사 기록을 맞추는 두
 가지 사영</h5>
@@ -37848,7 +37972,8 @@ data-reference-label="(39.12)">
 부분만 잘라 본 것이다.</strong> 전체 보고서 공간에서
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>는
 평면이다. <a href="#fig-39-projection-same-range-different-kernels"
-class="figure-ref reading-material">그림 39.6</a>에서는 회계 칸을
+class="figure-ref reading-material" data-preview="ready">그림
+39.6</a>에서는 회계 칸을
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>7</mn><annotation encoding="application/x-tex">7</annotation></semantics></math>에
 고정하고 인사 기록 두 칸만 그렸으므로 그 단면이 대각선
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mn>1</mn></msub><mo>=</mo><msub><mi>h</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">h_1=h_2</annotation></semantics></math>로
@@ -38004,8 +38129,8 @@ class="figure-number">그림 39.6</a> 두 버튼은 각각 원래 기록
 <strong>직교사영</strong>이므로, 앞에서 보인 대로 일치하는 보고서 중
 원래 보고서에 가장 가까운 것을 돌려준다. 한쪽 기록의 수정량에 더 큰
 비중을 주면 가장 가까운 점도 달라진다. <a href="#xref-39-5"
-class="related-reference">39.5절</a>에서 내적을 바꾸어 이 차이를
-살펴본다.</p>
+class="related-reference" data-preview="none">39.5절</a>에서 내적을
+바꾸어 이 차이를 살펴본다.</p>
 <h4
 id="a-rudin의-세-성분-예를-다시-풀기-허용된-부분공간-안에서-최선을-다한다-subspace"><span id="392a-rudin의-세-성분-예를-다시-풀기--허용된-부분공간-안에서-최선을-다한다" class="heading-anchor" aria-hidden="true"></span>39.2A
 Rudin의 세 성분 예를 다시 풀기 — 허용된 부분공간 안에서 최선을 다한다
@@ -38703,9 +38828,9 @@ href="05.html#xref-104">104장</a></p>
 id="일반-사영과-직교사영의-차이-orthogonal-projection-projection"><span id="3932-일반-사영과-직교사영의-차이" class="heading-anchor" aria-hidden="true"></span>39.3.2
 일반 사영과 직교사영의 차이 (orthogonal projection; projection)</h6>
 <p><a href="#fig-39-projection-eigenspace-versus-orthogonal"
-class="figure-ref reading-material">그림 39.3</a>에서 두 화살표는 같은
-가로축에 닿지만, 하나는 대각선을 따라가고 다른 하나는 수직으로 내려간다.
-이번에도 남길 공간
+class="figure-ref reading-material" data-preview="ready">그림
+39.3</a>에서 두 화살표는 같은 가로축에 닿지만, 하나는 대각선을 따라가고
+다른 하나는 수직으로 내려간다. 이번에도 남길 공간
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>는
 가로축이다. 그림의 갈색 화살표는 대각선
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">y=x</annotation></semantics></math>를
@@ -39446,7 +39571,8 @@ data-reference-label="(39.44)">
 <a href="#eq-39-display-044" class="equation-number">(39.44)</a>
 </div>
 <p><a href="#fig-39-projection-eigenspace-versus-orthogonal"
-class="figure-ref reading-material">그림 39.3</a>의 갈색 화살표는 점
+class="figure-ref reading-material" data-preview="ready">그림 39.3</a>의
+갈색 화살표는 점
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,1)</annotation></semantics></math>에서
 대각선을 따라 원점에 닿았다. 이제 그 화살표를 고유값
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3</mn><annotation encoding="application/x-tex">3</annotation></semantics></math>의
@@ -39485,9 +39611,9 @@ class="figure-ref reading-material">그림 39.3</a>의 갈색 화살표는 점
 두 방향이 모두 보존된다.</p>
 <p><strong>같은 가장 가까운 점으로 보내지는 입력을 모아 보자.</strong>
 <a href="#fig-39-direct-sum-projection-hierarchy"
-class="figure-ref reading-material">그림 39.1</a>의 오른쪽 갈래에서
-가로축의 한 점으로 사영되는 입력은 그 점을 지나는 세로선 위에 놓인다.
-일반적으로
+class="figure-ref reading-material" data-preview="ready">그림 39.1</a>의
+오른쪽 갈래에서 가로축의 한 점으로 사영되는 입력은 그 점을 지나는 세로선
+위에 놓인다. 일반적으로
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>∈</mo><mi>W</mi></mrow><annotation encoding="application/x-tex">w\in W</annotation></semantics></math>로
 사영되는 점들은
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>+</mo><msup><mi>W</mi><mo>⟂</mo></msup></mrow><annotation encoding="application/x-tex">w+W^\perp</annotation></semantics></math>를
@@ -39553,10 +39679,11 @@ Riesz 표현과 라돈–니코딤 정리까지 부록</a> — 복소수 배열,
 href="#xref-37">37</a>–<a href="#xref-38">38장</a> 내적과 정규직교기저.
 Trace 연결은 <a href="#xref-23a-2">23A.2절</a>을 참조한다.</p>
 <p><strong>다시 만나는 곳:</strong> <a href="#xref-43"
-class="related-reference">43장</a>의 최소제곱, <a
-href="05.html#xref-101" class="related-reference">101장</a>의 닫힌
-부분공간 사영, <a href="06.html#xref-126"
-class="related-reference">126장</a>의 조건부 기댓값으로 연결한다.</p>
+class="related-reference" data-preview="none">43장</a>의 최소제곱, <a
+href="05.html#xref-101" class="related-reference"
+data-preview="none">101장</a>의 닫힌 부분공간 사영, <a
+href="06.html#xref-126" class="related-reference"
+data-preview="none">126장</a>의 조건부 기댓값으로 연결한다.</p>
 <h3
 id="장-수반과-자기수반-연산자-adjoint-and-self-adjoint-operators"><span id="xref-40" class="heading-anchor" aria-hidden="true"></span><span id="40장-수반과-자기수반-연산자" class="heading-anchor" aria-hidden="true"></span>40장
 수반과 자기수반 연산자 (Adjoint and Self-adjoint Operators)</h3>
