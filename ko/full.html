@@ -30501,6 +30501,93 @@ interpolation)</strong>이라고 한다. <a
 href="https://opencolorio.readthedocs.io/en/stable/api/enums.html#PyOpenColorIO.Interpolation"
 class="related-reference" data-preview="none">OpenColorIO의 3차원 색
 보정 표 보간</a></p>
+<p><strong>같은 검정을 찍는 데 왜 잉크 배합은 달라질까?</strong> 화면의
+RGB 값 하나를 인쇄하려면 시안·마젠타·노랑·검정 잉크의 비중을 정해야
+한다. 같은 sRGB 검정
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,0,0)</annotation></semantics></math>을
+FOGRA39 기반 공개 프로파일 두 개에 넣어 보자. Little CMS에서 상대 색도
+방식으로 변환하면 <code>ISOcoated_v2_eci</code>는 잉크 사용률의 합이 약
+330%, <code>ISOcoated_v2_300_eci</code>는 약 300%인 배합을 준다. 이 합은
+네 잉크의 채널별 백분율을 더한 것이다. 프로파일을 고른다는 것은 색을
+재현할 인쇄 조건과 잉크 한도를 함께 고른다는 뜻이다. <a
+href="https://eci.org/lib/exe/20090625_kmeinecke-iso_12647-4_gravure_new_input_en.pdf#page=19"
+class="related-reference" data-preview="none">ECI의 프로파일
+비교표</a></p>
+<p>그 배합을 종이에 찍었을 때 어떤 색이 나올지는 어떻게 알까?
+시안·마젠타·노랑·검정의 네 축마다 재어 둔 양끝의 비중을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo>,</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">a,b,c,d</annotation></semantics></math>라
+하자. 주변 측정점은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>4</mn></msup><mo>=</mo><mn>16</mn></mrow><annotation encoding="application/x-tex">2^4=16</annotation></semantics></math>개다.
+측정한 색의 좌표를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mrow><mi>i</mi><mi>j</mi><mi>k</mi><mi>l</mi></mrow></msub><annotation encoding="application/x-tex">L_{ijkl}</annotation></semantics></math>로
+적고 앞의 RGB 보간과 같은 방식으로 네 비중을 곱한다.</p>
+<div id="eq-28-four-ink-grid-interpolation" class="numbered-equation"
+data-reference-label="(28.5)">
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mo>∑</mo><mrow><mi>i</mi><mo>,</mo><mi>j</mi><mo>,</mo><mi>k</mi><mo>,</mo><mi>l</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">}</mo></mrow></munder><msub><mi>a</mi><mi>i</mi></msub><msub><mi>b</mi><mi>j</mi></msub><msub><mi>c</mi><mi>k</mi></msub><msub><mi>d</mi><mi>l</mi></msub><mspace width="0.167em"></mspace><msub><mi>L</mi><mrow><mi>i</mi><mi>j</mi><mi>k</mi><mi>l</mi></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">G(a,b,c,d)=\sum_{i,j,k,l\in\{0,1\}}a_i b_j c_k d_l\,L_{ijkl}.</annotation></semantics></math></p>
+<a href="#eq-28-four-ink-grid-interpolation"
+class="equation-number">(28.5)</a>
+</div>
+<p>다른 세 축의 비중을 고정하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>는
+남은 비중 벡터에 대해 선형이다. 예를 들어 한 꼭짓점에서
+시안·마젠타·노랑의 눈금을 고정하고 검정만 절반 옮기면 검정 축 양끝의
+색을 반씩 섞는다. 색 좌표에서 한 성분만 읽으면 같은 네 비중을 받는
+4중선형형식을 얻는다. 이 계산은 한 격자 칸에서 쓰는 보간의 한 방법이다.
+실제 구현에서는 주변 측정점을 섞는 방식을 다르게 고르기도 한다. <a
+href="https://pdfium.googlesource.com/pdfium/+/refs/heads/chromium/4202/third_party/lcms/src/cmsintrp.c"
+class="related-reference" data-preview="none">Little CMS의 보간
+구현</a></p>
+<p><strong>카메라에서는 색을 조정하는 순서를 바꿔도 될까?</strong>
+빨강과 초록만 남긴 작은 모형을 만들자.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>는
+빨강을 두 배로 하고,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>은
+들어온 빨강의 절반을 초록에 보탠다. 열벡터
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>에서
+채널별 배율을 먼저 적용하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mi>D</mi><mi>p</mi></mrow><annotation encoding="application/x-tex">MDp</annotation></semantics></math>,
+색을 섞고 나서 배율을 적용하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mi>M</mi><mi>p</mi></mrow><annotation encoding="application/x-tex">DMp</annotation></semantics></math>다.</p>
+<div id="eq-28-camera-colour-correction-order" class="numbered-equation"
+data-reference-label="(28.6)">
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>D</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>M</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>p</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>M</mi><mi>D</mi><mi>p</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>D</mi><mi>M</mi><mi>p</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{gathered}
+D=\begin{pmatrix}2&amp;0\\0&amp;1\end{pmatrix},\qquad
+M=\begin{pmatrix}1&amp;0\\\tfrac12&amp;1\end{pmatrix},\qquad
+p=\begin{pmatrix}1\\0\end{pmatrix},\\[3pt]
+MDp=\begin{pmatrix}2\\1\end{pmatrix},\qquad
+DMp=\begin{pmatrix}2\\\tfrac12\end{pmatrix}.
+\end{gathered}</annotation></semantics></math></p>
+<a href="#eq-28-camera-colour-correction-order"
+class="equation-number">(28.6)</a>
+</div>
+<p>빨강을 먼저 키우면 그 커진 값의 절반이 초록에 들어가므로 결과가
+달라진다. libcamera에서도 채널별 화이트밸런스와 색 보정 행렬의 적용
+순서를 바로잡은 사례가 있다. 한 순서를 정하고 나면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>M</mi><mo>,</mo><mi>D</mi><mo>,</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mo>↦</mo><mi>M</mi><mi>D</mi><mi>p</mi></mrow><annotation encoding="application/x-tex">(M,D,p)\mapsto MDp</annotation></semantics></math>는
+색 보정 행렬, 채널 배율 행렬, 픽셀 벡터를 각각 한 자리에 받는
+삼중선형사상이다. <a href="https://patchwork.libcamera.org/patch/23180/"
+class="related-reference" data-preview="none">libcamera의 수정
+기록</a></p>
+<p><strong>다항식 세 개를 곱하는 일도 삼중선형일까?</strong> 차수 1
+이하의 다항식 세 개를 받아 곱하면 차수 3 이하의 다항식 하나가 나온다.
+둘째와 셋째 다항식을 고정해 보자. 첫째 자리에
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mn>1</mn></msub><mo>+</mo><msub><mi>p</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">p_1+p_2</annotation></semantics></math>를
+넣으면 분배법칙에 따라
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mn>1</mn></msub><mi>q</mi><mi>r</mi><mo>+</mo><msub><mi>p</mi><mn>2</mn></msub><mi>q</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">p_1qr+p_2qr</annotation></semantics></math>가
+되고, 첫째 자리에 스칼라를 곱하면 곱 전체에 그 스칼라가 붙는다. 다른
+자리에서도 같은 계산이 된다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>1</mn><mo>+</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">p=1+t</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mn>2</mn><mo>+</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">q=2+t</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">r=t</annotation></semantics></math>를
+넣으면 다음 다항식을 얻는다.</p>
+<div id="eq-28-three-polynomial-product-and-coefficient"
+class="numbered-equation" data-reference-label="(28.7)">
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>+</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mi>t</mi><mo>=</mo><mn>2</mn><mi>t</mi><mo>+</mo><mn>3</mn><msup><mi>t</mi><mn>2</mn></msup><mo>+</mo><msup><mi>t</mi><mn>3</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">(1+t)(2+t)t=2t+3t^2+t^3.</annotation></semantics></math></p>
+<a href="#eq-28-three-polynomial-product-and-coefficient"
+class="equation-number">(28.7)</a>
+</div>
+<p>여기서 얻은 출력은 다항식이다. 그 다항식에서 계수 하나만 읽으면 어떤
+형식이 되는지 다음 절에서 보자.</p>
 <p><a id="기저-원소에-대한-값으로-전체-사상을-결정하기.-basis"></a></p>
 <p><a id="282-기저-원소에-대한-값으로-전체-사상을-결정하기"></a></p>
 <p><strong>기저 입력에서의 값만으로 모든 출력을 알 수 있을까?</strong>
@@ -30522,6 +30609,47 @@ RGB 벡터의 빨강 성분만 읽으면
 다중선형사상 뒤에 붙이면 다중선형형식이 된다. <a href="#bilinear-maps"
 class="related-reference" data-preview="none">26장의 합성곱</a>에서
 가운데 칸만 읽던 계산과 같은 원리다.</p>
+<p><strong>다항식에서 계수 하나만 읽으면 어떤 형식이 될까?</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><msup><mi>t</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">]</mo><mi>s</mi></mrow><annotation encoding="application/x-tex">[t^2]s</annotation></semantics></math>를
+다항식
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>t</mi><mn>2</mn></msup><annotation encoding="application/x-tex">t^2</annotation></semantics></math>의
+계수를 읽는 기호로 쓰자. 앞의 곱에서는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><msup><mi>t</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">]</mo><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mi>q</mi><mi>r</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">[t^2](pqr)=3</annotation></semantics></math>이다.
+두 다항식을 더한 뒤 계수를 읽으면 각 계수를 더한 값이 나오므로, 계수를
+읽는 규칙은 선형범함수다. 따라서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>,</mo><mi>q</mi><mo>,</mo><mi>r</mi><mo stretchy="false" form="postfix">)</mo><mo>↦</mo><mo stretchy="false" form="prefix">[</mo><msup><mi>t</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">]</mo><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mi>q</mi><mi>r</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(p,q,r)\mapsto[t^2](pqr)</annotation></semantics></math>은
+세 다항식에 각각 선형인 삼중선형형식이다.</p>
+<p><strong>행렬 세 개를 곱한 뒤 대각합을 읽으면 무엇이 남을까?</strong>
+행렬곱은 각 자리에 대해 선형이고, <a href="#glossary-trace"
+class="related-reference" data-preview="none">23A장의 대각합</a>은
+행렬에서 수 하나를 선형으로 읽는다. 따라서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">tr</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mi>B</mi><mi>C</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\operatorname{tr}(ABC)</annotation></semantics></math>는
+세 정사각행렬에 대한 삼중선형형식이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>E</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">E_{ij}</annotation></semantics></math>를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo>,</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(i,j)</annotation></semantics></math>
+자리에만
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>이
+있는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">2\times2</annotation></semantics></math>
+행렬이라 하자.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>E</mi><mn>12</mn></msub><annotation encoding="application/x-tex">E_{12}</annotation></semantics></math>는
+둘째 축에서 첫째 축으로 보내고,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>E</mi><mn>21</mn></msub><annotation encoding="application/x-tex">E_{21}</annotation></semantics></math>은
+그 반대로 보낸다. 오른쪽부터 작용시켜 보자.</p>
+<div id="eq-28-trace-of-three-matrix-units" class="numbered-equation"
+data-reference-label="(28.8)">
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">tr</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>E</mi><mn>12</mn></msub><msub><mi>E</mi><mn>21</mn></msub><msub><mi>E</mi><mn>11</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">tr</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>E</mi><mn>11</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn><mo>,</mo><mspace width="2.0em"></mspace><mrow><mi mathvariant="normal">tr</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>E</mi><mn>21</mn></msub><msub><mi>E</mi><mn>12</mn></msub><msub><mi>E</mi><mn>11</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">tr</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\operatorname{tr}(E_{12}E_{21}E_{11})=\operatorname{tr}(E_{11})=1,
+\qquad
+\operatorname{tr}(E_{21}E_{12}E_{11})=\operatorname{tr}(0)=0.</annotation></semantics></math></p>
+<a href="#eq-28-trace-of-three-matrix-units"
+class="equation-number">(28.8)</a>
+</div>
+<p>첫 식에서는 첫째 축에서 출발해 둘째 축을 거쳐 첫째 축으로 돌아온다.
+둘째 식에서는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mn>12</mn></msub><msub><mi>E</mi><mn>11</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">E_{12}E_{11}=0</annotation></semantics></math>이라
+경로가 끊긴다. 대각합은 이렇게 곱을 거친 뒤 출발한 좌표로 돌아온 성분을
+읽는다.</p>
 <p><strong>사면체의 방향까지 기록하는 부피는 어떻게 구할까?</strong>
 사면체 격자를 다루는 기하 소프트웨어에서는 부피의 크기와 함께 꼭짓점의
 순서가 정하는 방향도 사용한다. 한 꼭짓점을 기준으로 다른 세 꼭짓점으로
@@ -30536,7 +30664,7 @@ class="related-reference" data-preview="none">26장의 합성곱</a>에서
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,1,4)</annotation></semantics></math>이면
 밑면에 평행한 마지막 변의 성분은 높이를 바꾸지 않는다.</p>
 <div id="eq-28-multilinear-signed-tetrahedron" class="numbered-equation"
-data-reference-label="(28.5)">
+data-reference-label="(28.9)">
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mn>6</mn></mfrac><mrow><mi mathvariant="normal">det</mi><mo>&#8289;</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><mn>2</mn><mo>⋅</mo><mn>3</mn><mo>⋅</mo><mn>4</mn></mrow><mn>6</mn></mfrac><mo>=</mo><mn>4</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac16\det
 \begin{pmatrix}
 2&amp;0&amp;1\\
@@ -30545,7 +30673,7 @@ data-reference-label="(28.5)">
 \end{pmatrix}
 =\frac{2\cdot3\cdot4}{6}=4.</annotation></semantics></math></p>
 <a href="#eq-28-multilinear-signed-tetrahedron"
-class="equation-number">(28.5)</a>
+class="equation-number">(28.9)</a>
 </div>
 <p>첫째와 둘째 변의 순서를 바꾸면
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">-4</annotation></semantics></math>가
@@ -30567,10 +30695,10 @@ data-preview="none">26장</a>에서는 두 수익률의 편차를 곱해 평균�
 놓자. 날짜마다 하나씩 읽어 세 값을 곱한 뒤 평균을 내면 세 수익률의
 <strong>공동 3차 중심모멘트</strong>를 얻는다.</p>
 <div id="eq-28-multilinear-third-central-moment"
-class="numbered-equation" data-reference-label="(28.6)">
+class="numbered-equation" data-reference-label="(28.10)">
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>,</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mn>1</mn><mi>N</mi></mfrac><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mn>1</mn></msub><msub><mi>y</mi><mn>1</mn></msub><msub><mi>z</mi><mn>1</mn></msub><mo>+</mo><mi>⋯</mi><mo>+</mo><msub><mi>x</mi><mi>N</mi></msub><msub><mi>y</mi><mi>N</mi></msub><msub><mi>z</mi><mi>N</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">K(x,y,z)=\frac1N(x_1y_1z_1+\cdots+x_Ny_Nz_N).</annotation></semantics></math></p>
 <a href="#eq-28-multilinear-third-central-moment"
-class="equation-number">(28.6)</a>
+class="equation-number">(28.10)</a>
 </div>
 <p>예를 들어
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>,</mo><mi>z</mi></mrow><annotation encoding="application/x-tex">y,z</annotation></semantics></math>를
@@ -30631,11 +30759,11 @@ data-preview="none">65장</a>에서 이 방향들을 고차 근사에 사용한�
 쓰는 읽기 규칙을 얻는 일을 <strong>당김(pullback)</strong>이라고
 한다.</p>
 <div id="eq-28-multilinear-form-pullback" class="numbered-equation"
-data-reference-label="(28.7)">
+data-reference-label="(28.11)">
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msup><mi>T</mi><mo>⋆</mo></msup><mi>ω</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>u</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>u</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>ω</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><msub><mi>u</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><mi>T</mi><msub><mi>u</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">(T^\star\omega)(u_1,\ldots,u_k)
 =\omega(Tu_1,\ldots,Tu_k).</annotation></semantics></math></p>
 <a href="#eq-28-multilinear-form-pullback"
-class="equation-number">(28.7)</a>
+class="equation-number">(28.11)</a>
 </div>
 <p>한 자리에 두 벡터의 합을 넣으면
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>가
@@ -30667,13 +30795,13 @@ data-preview="none">146장</a>에서는 같은 방식을 미분형식에 적용�
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">m(x,y)=y</annotation></semantics></math>를
 수직선 쪽으로 옮겨 보자.</p>
 <div id="eq-28-multilinear-pullback-forgets-a-coordinate"
-class="numbered-equation" data-reference-label="(28.8)">
+class="numbered-equation" data-reference-label="(28.12)">
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>m</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="2.0em"></mspace><mi>m</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
 T(1,0)&amp;=T(1,1)=1,\\
 m(1,0)&amp;=0,\qquad m(1,1)=1.
 \end{aligned}</annotation></semantics></math></p>
 <a href="#eq-28-multilinear-pullback-forgets-a-coordinate"
-class="equation-number">(28.8)</a>
+class="equation-number">(28.12)</a>
 </div>
 <p>두 입력이 모두
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>에
@@ -30683,6 +30811,11 @@ class="equation-number">(28.8)</a>
 모두 읽어야 하므로 그런 규칙은 정할 수 없다. 미분형식에서 당김을 자주
 쓰는 이유는, 입력을 보내는 사상이 주어지면 도착 쪽의 읽는 규칙을 출발
 쪽에서 바로 쓸 수 있기 때문이다.</p>
+<p>터치 좌표, 마이크, 사진 정렬, 위성 위치, 교통량, 영상 압축, 센서
+신호에서 어떤 계산을 고르는지는 <a
+href="notes/linear-algebra-in-engineering.html"
+class="related-reference" data-preview="none">실제 문제 일곱 가지
+부록</a>에서 살펴본다.</p>
 <p><strong>선행:</strong> <a href="#xref-19">19</a>–<a
 href="#xref-20">20장</a>의 기저와 선형사상, <a
 href="#xref-26">26장</a>의 쌍선형사상과 쌍선형형식</p>
@@ -119298,6 +119431,8 @@ href="notes/gauge.html">게이지 변환 부록 5절</a>을 본다.</p>
 <ul>
 <li><a href="notes/distances-and-norms.html">거리 — 무엇을 같고 가깝다고
 볼 것인가 부록</a></li>
+<li><a href="notes/linear-algebra-in-engineering.html">실제 문제 일곱
+가지 — 선형대수로 무엇을 고를까? 부록</a></li>
 <li><a href="notes/four-subspaces.html">네 기본 부분공간을 실제 관측에서
 읽기 부록</a></li>
 <li><a href="notes/rank-factorization-and-rank.html">랭크 분해와 행렬의
