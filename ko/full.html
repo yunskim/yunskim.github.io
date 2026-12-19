@@ -30503,11 +30503,32 @@ Forms)</h3>
 </div>
 <p><a href="#eq-26-bilinear-pixel-interpolation"
 class="related-reference" data-preview="none">26장의 사진 보간</a>에서는
-가로와 세로의 위치를 알면 어느 네 픽셀에서 밝기를 얼마나 가져올지 정할
-수 있었다. <strong>RGB 색 보정에서도 두 위치만 알면 충분할까?</strong>
-색 보정 표는 빨강·초록·파랑의 세 축을 가진다. 두 색의 빨강 값과 초록
-값이 각각 같아도 파랑이 다르면 표에서 서로 다른 곳을 읽어야 한다. 빨강과
-초록만 넣는 규칙은 두 색을 같은 입력으로 읽는다.</p>
+가로와 세로의 위치를 알면 네 픽셀에서 밝기를 얼마나 가져올지 정할 수
+있었다. 이번에는 픽셀 하나의 <strong>색</strong>을 읽어 보자.</p>
+<p><strong>RGB로 색을 어떻게 적을까?</strong> 화면의 한 픽셀은
+빨강(Red), 초록(Green), 파랑(Blue) 빛을 섞어 색을 만든다. 각 빛을 어느
+정도 낼지 나타내는 세 숫자를 빨강, 초록, 파랑 순서로 적은 것이
+<strong>RGB 값</strong>이다. 예를 들어 각 값을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>부터
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>255</mn><annotation encoding="application/x-tex">255</annotation></semantics></math>까지
+적는 방식에서는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,0,0)</annotation></semantics></math>이
+검정이고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>255</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(255,0,0)</annotation></semantics></math>은
+빨강만 켠 색이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>120</mn><mo>,</mo><mn>80</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(120,80,0)</annotation></semantics></math>에
+파랑을 보태면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>120</mn><mo>,</mo><mn>80</mn><mo>,</mo><mn>80</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(120,80,80)</annotation></semantics></math>처럼
+다른 색이 된다.</p>
+<p><strong>RGB 색 보정에서도 두 위치만 알면 충분할까?</strong> 색 보정은
+원래 색을 읽고 그에 대응하는 새 색을 정하는 일이다. 색 보정 표에서는
+픽셀에 기록된 세 숫자가 빨강·초록·파랑 축의 위치를 하나씩 정한다. 방금
+본
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>120</mn><mo>,</mo><mn>80</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(120,80,0)</annotation></semantics></math>과
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>120</mn><mo>,</mo><mn>80</mn><mo>,</mo><mn>80</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(120,80,80)</annotation></semantics></math>은
+빨강과 초록 축에서 같은 위치에 있지만 파랑 축에서 서로 다른 위치에 있다.
+빨강과 초록만 읽으면 두 색의 입력이 같아진다. 파랑 값까지 읽어야 각 색에
+해당하는 표의 위치를 정할 수 있다.</p>
 <p>빨강과 초록을 고정한 채 파랑 축을 따라 움직여 보자. 한 칸의 두 끝에서
 보정된 파랑 값이 각각
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>40</mn><annotation encoding="application/x-tex">40</annotation></semantics></math>과
