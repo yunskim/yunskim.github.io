@@ -2203,12 +2203,32 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb13-1"><a h
 읽기</a></p>
 <h2 id="implement-index-contraction">8. 첨자 한 줄을 배열 계산으로 풀어
 본다</h2>
-<p>앞에서는 수축할 때마다 합할 축을 찾고, 두 배열에서 그 축이 만나는
-위치로 옮긴 뒤, 남은 축의 순서를 맞췄다. 배열의 축 순서가 바뀔 때마다 이
-일을 다시 해 주어야 할까? <code>aik,bi-&gt;akb</code>처럼 <strong>입력의
-축 이름과 결과에 남길 축</strong>만 적고, 축을 옮기고 합하는 일은 함수에
-맡겨 보자. 이번 절에서는 그 한 줄이 뜻하는 배열 계산을 Python과 J에서
-나란히 펼친다.</p>
+<p>앞에서는 수축할 때마다 합할 축을 찾아 옮긴 뒤, 남은 축의 순서를
+맞췄다. 배열의 축 순서가 바뀔 때마다 이 일을 다시 해야 할까?
+<strong>아인슈타인 합 규약</strong>은 합할 첨자를 반복해서 적어 합
+기호를 생략하는 방법이다. NumPy에서는 이 아이디어를
+<code>aik,bi-&gt;akb</code>처럼 적는다. 쉼표 앞뒤는 두 입력의 축
+순서이고, 화살표 오른쪽은 결과에 남길 축의 순서다.</p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>k</mi><mo>,</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a,k,b</annotation></semantics></math>를
+하나씩 정하면 결과의 한 칸이 정해진다. 두 입력에 반복되고 결과에는 없는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>만
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">0,1,2</annotation></semantics></math>로
+바꾸어, 같은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>에
+있는 두 값을 곱한 뒤 더한다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><msub><mi>R</mi><mrow><mi>a</mi><mi>k</mi><mi>b</mi></mrow></msub></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><msub><mi>X</mi><mrow><mi>a</mi><mn>0</mn><mi>k</mi></mrow></msub><msub><mi>Y</mi><mrow><mi>b</mi><mn>0</mn></mrow></msub><mo>+</mo><msub><mi>X</mi><mrow><mi>a</mi><mn>1</mn><mi>k</mi></mrow></msub><msub><mi>Y</mi><mrow><mi>b</mi><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>X</mi><mrow><mi>a</mi><mn>2</mn><mi>k</mi></mrow></msub><msub><mi>Y</mi><mrow><mi>b</mi><mn>2</mn></mrow></msub></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>0</mn></mrow><mn>2</mn></munderover><msub><mi>X</mi><mrow><mi>a</mi><mi>i</mi><mi>k</mi></mrow></msub><msub><mi>Y</mi><mrow><mi>b</mi><mi>i</mi></mrow></msub><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+R_{akb}
+  &amp;= X_{a0k}Y_{b0}+X_{a1k}Y_{b1}+X_{a2k}Y_{b2} \\
+  &amp;= \sum_{i=0}^{2} X_{aik}Y_{bi}.
+\end{aligned}</annotation></semantics></math></p>
+<p>이렇게 계산한 칸을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>k</mi><mo>,</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a,k,b</annotation></semantics></math>
+순서로 놓는다. Python에서는 <code>np.einsum</code>에 첨자 한 줄을 넘겨
+축 이동과 합산을 맡길 수 있다. 아래에서는 Python과 J로 축을 직접 옮겨
+보고, 그 한 줄이 어떤 계산을 대신하는지 확인한다. 위·아래 첨자를
+사용하는 합 규약은 <a href="../volumes/02.html#xref-30-1-1"
+class="related-reference" data-preview="none">교재 30.1.1절</a>에서 볼
+수 있다.</p>
 <h3 id="두-배열에서-가운데-축을-합한다">8.1 두 배열에서 가운데 축을
 합한다</h3>
 <p><a href="#합할-축이-가운데-있으면-어디로-옮길까"
@@ -2222,9 +2242,7 @@ data-preview-sources="axis-order-before-contraction">6.2절</a>의 배열을
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>,</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(b,i)</annotation></semantics></math>이고
 모양은
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>5</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(5,3)</annotation></semantics></math>이다.
-두 입력에 함께 등장하는
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>는
-합한다. 화살표 오른쪽에 남길 이름을 <code>akb</code>로 쓰면 모양은
+결과 축을 <code>akb</code> 순서로 놓으면 모양은
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>5</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2,4,5)</annotation></semantics></math>이다.
 결과를
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>부터
