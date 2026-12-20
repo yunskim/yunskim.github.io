@@ -14891,20 +14891,31 @@ In the earlier shape
 the batch number and the image number within that batch are combined
 into one axis. Both shapes have the same number of pixel values when
 flattened.</p>
-<p>To compare colours in two images, it is easier to start by choosing
-two image numbers. View the array as a collection of
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>60</mn><mo>,</mo><mn>000</mn></mrow><annotation encoding="application/x-tex">60{,}000</annotation></semantics></math>
-images. Pick one image and lay out its pixel values to get a vector with
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>,</mo><mn>072</mn></mrow><annotation encoding="application/x-tex">3{,}072</annotation></semantics></math>
-entries. Pick a location within that image and we get a colour vector
-with three entries for red, green and blue. Once we know what the values
-at each position mean, <strong>we can choose which values to group into
-one vector to suit the calculation.</strong> It helps to see a
-collection of image vectors when choosing images and a collection of
-colour vectors when comparing pixels.</p>
-<p>Let us now work with the vectors we have grouped together. Giving
-each vector its own input slot lets us see how the result changes when
-we replace one image or one pixel at a time.</p>
+<p><strong>Why keep the axes?</strong> Laying the pixel values out in
+one line keeps all the numbers. To recover the boundaries between images
+and channels, we need the original shape and storage order. With the
+axes in place, we can select one image by its image number. To compare
+the colour at the same location in two images, we hold the row and
+column fixed and change only the image number. To apply the same colour
+transformation to a whole batch, we can work through its images in turn.
+<strong>We can choose what to group into one vector to suit the
+calculation.</strong></p>
+<p><strong>When do we need two vectors?</strong> Suppose we want one
+brightness value from a pixel’s red, green and blue values. Put the
+weights for those three colours in a second vector, multiply
+corresponding entries and add the products. Holding the weights fixed
+lets us apply the same filter to several pixels. Holding the pixel fixed
+lets us compare the brightness readings from different filters. With
+either input fixed, addition and scalar multiplication in the other
+carry through to the brightness calculation. Giving each input its own
+slot and <strong>checking linearity one slot at a time</strong> is the
+starting point for bilinearity.
+<input type="checkbox" id="sn-part-04-ml-nonlinearity" class="margin-toggle"><label for="sn-part-04-ml-nonlinearity" class="sidenote-number" aria-label="Open the sidenote on nonlinear operations in machine learning">1</label><span
+class="sidenote"><sup>1</sup> In machine learning, we can represent an
+image as a vector and apply a nonlinear operation to it. For example, we
+can set every negative entry of a vector to zero. What we group into a
+vector and what operation we apply to it are separate
+choices.</span></p>
 <p>In Part III we used the dual basis to read a vector one coordinate at
 a time. Now read one coordinate from each of two vectors and multiply
 the readings. Adding the products of matching coordinates and
