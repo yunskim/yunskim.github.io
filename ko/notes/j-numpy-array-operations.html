@@ -1238,6 +1238,13 @@ id="toc-합할-축이-가운데-있으면-어디로-옮길까">6.2 합할 축이
 <li><a href="#여러-행렬을-한-번에-곱하면-두-규칙이-어디에서-만날까"
 id="toc-여러-행렬을-한-번에-곱하면-두-규칙이-어디에서-만날까">7. 여러
 행렬을 한 번에 곱하면 두 규칙이 어디에서 만날까?</a></li>
+<li><a href="#implement-index-contraction"
+id="toc-implement-index-contraction">8. 첨자 식을 읽는 작은 수축 연산을
+만든다</a>
+<ul>
+<li><a href="#python-구현" id="toc-python-구현">8.1 Python 구현</a></li>
+<li><a href="#j-구현" id="toc-j-구현">8.2 J 구현</a></li>
+</ul></li>
 </ul>
 </nav>
 <p><a href="../index.html">전체 목차</a> · <a
@@ -2187,6 +2194,239 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb13-1"><a h
 4절에서 바깥 축의 배치를 J의 랭크 지정으로 옮기는 과정을 따라가면 된다.
 <a href="https://arxiv.org/html/2609.16064v2#S3.SS2">논문 3.2절부터
 읽기</a></p>
+<h2 id="implement-index-contraction">8. 첨자 식을 읽는 작은 수축 연산을
+만든다</h2>
+<p><code>aik,bi-&gt;akb</code>를 보고 어떤 축을 움직일지 매번 계산하는
+대신, 그 일을 하는 함수를 만들어 보자. <code>aik</code>와
+<code>bi</code>는 두 입력의 축 이름이고, 화살표 뒤의 <code>akb</code>는
+결과에 남길 축과 그 순서다. 실제 배열은 문자열과 따로 전달한다.</p>
+<p>이번 구현에서 두 입력을 줄 때는 각 배열 안의 이름이 서로 달라야 한다.
+두 배열에 공통인 이름은 모두 합하고, 한쪽에만 나오는 이름은 결과에
+남긴다. 공통 이름이 없으면 외적이다. 입력이 하나라면 같은 이름이 정확히
+한 쌍 있어야 한다. 그 두 축에서 대각 성분을 고른 뒤 합하고, 다른 축은
+모두 남긴다. 각 축의 길이는 양수이며, 짝지을 축의 길이는 같아야
+한다.</p>
+<table>
+<thead>
+<tr>
+<th>식</th>
+<th>합하는 축</th>
+<th>남는 축</th>
+<th>예제 결과의 모양</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>i,j-&gt;ij</code></td>
+<td>없음</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>,</mo><mi>j</mi></mrow><annotation encoding="application/x-tex">i,j</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2,2)</annotation></semantics></math></td>
+</tr>
+<tr>
+<td><code>ij,jk-&gt;ik</code></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>,</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">i,k</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2,4)</annotation></semantics></math></td>
+</tr>
+<tr>
+<td><code>iik-&gt;k</code></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>가
+같은 칸을 고른 뒤
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>를
+합함</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2)</annotation></semantics></math></td>
+</tr>
+<tr>
+<td><code>aik,bi-&gt;akb</code></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>k</mi><mo>,</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a,k,b</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>5</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2,4,5)</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p><strong>두 입력은 곱하기 전에 축을 세 묶음으로 정리한다.</strong>
+왼쪽에서 남길 축, 두 입력에 공통인 축, 오른쪽에서 남길 축을 찾는다. 왼쪽
+배열에서는 공통 축을 끝에, 오른쪽 배열에서는 같은 순서로 맨 앞에 놓는다.
+각 묶음을 한 축으로 펼쳐 둘을 행렬로 곱하면 공통 축이 사라진다. 공통
+축이 없을 때는 곱셈이 만나는 축의 길이를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>로
+두어 외적을 얻는다. 마지막에 남은 축의 모양을 복구하고, 화살표 오른쪽에
+적힌 순서로 배열한다.</p>
+<p><strong>한 입력은 대각을 먼저 고른다.</strong>
+<code>iik-&gt;k</code>에서는 같은 번호의 칸만 모아 더한다. Python의 대각
+선택은 고른 축을 맨 끝에 놓으므로 끝 축을 더한다. 아래 J 구현은 일반화된
+전치로 대각 축을 맨 앞에 놓고 첫 축을 더한다.</p>
+<h3 id="python-구현">8.1 Python 구현</h3>
+<p>실제 계산은 축 재배열, 대각 선택, 합산, 행렬곱으로 이루어진다. 예제
+마지막의 <code>np.einsum</code>은 계산의 답을 확인하는 데 쓴다.</p>
+<div class="sourceCode" id="cb14"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> math <span class="im">import</span> prod</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> re</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> contract(spec, <span class="op">*</span>operands):</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="kw">not</span> re.fullmatch(<span class="vs">r&quot;</span><span class="pp">[a-z]</span><span class="op">+</span>(?:<span class="vs">,</span><span class="pp">[a-z]</span><span class="op">+</span>)<span class="op">?</span><span class="vs">-&gt;</span><span class="pp">[a-z]</span><span class="op">*</span><span class="vs">&quot;</span>, spec):</span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>        <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="st">&quot;write input labels and explicit output labels&quot;</span>)</span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>    inputs, output <span class="op">=</span> spec.split(<span class="st">&quot;-&gt;&quot;</span>)</span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>    labels <span class="op">=</span> inputs.split(<span class="st">&quot;,&quot;</span>)</span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>    arrays <span class="op">=</span> [np.asarray(value) <span class="cf">for</span> value <span class="kw">in</span> operands]</span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="bu">len</span>(labels) <span class="op">!=</span> <span class="bu">len</span>(arrays) <span class="kw">or</span> <span class="bu">any</span>(</span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a>        <span class="bu">len</span>(names) <span class="op">!=</span> arr.ndim <span class="kw">or</span> <span class="dv">0</span> <span class="kw">in</span> arr.shape</span>
+<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> names, arr <span class="kw">in</span> <span class="bu">zip</span>(labels, arrays)</span>
+<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a>    ):</span>
+<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a>        <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="st">&quot;provide one label per nonempty axis&quot;</span>)</span>
+<span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-19"><a href="#cb14-19" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="bu">len</span>(arrays) <span class="op">==</span> <span class="dv">1</span>:</span>
+<span id="cb14-20"><a href="#cb14-20" aria-hidden="true" tabindex="-1"></a>        names, arr <span class="op">=</span> labels[<span class="dv">0</span>], arrays[<span class="dv">0</span>]</span>
+<span id="cb14-21"><a href="#cb14-21" aria-hidden="true" tabindex="-1"></a>        repeated <span class="op">=</span> [name <span class="cf">for</span> name <span class="kw">in</span> names <span class="cf">if</span> names.count(name) <span class="op">&gt;</span> <span class="dv">1</span>]</span>
+<span id="cb14-22"><a href="#cb14-22" aria-hidden="true" tabindex="-1"></a>        free <span class="op">=</span> <span class="st">&quot;&quot;</span>.join(name <span class="cf">for</span> name <span class="kw">in</span> names <span class="cf">if</span> name <span class="kw">not</span> <span class="kw">in</span> repeated)</span>
+<span id="cb14-23"><a href="#cb14-23" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="bu">len</span>(repeated) <span class="op">!=</span> <span class="dv">2</span> <span class="kw">or</span> <span class="bu">sorted</span>(output) <span class="op">!=</span> <span class="bu">sorted</span>(free):</span>
+<span id="cb14-24"><a href="#cb14-24" aria-hidden="true" tabindex="-1"></a>            <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="st">&quot;one array needs one diagonal pair to sum&quot;</span>)</span>
+<span id="cb14-25"><a href="#cb14-25" aria-hidden="true" tabindex="-1"></a>        axes <span class="op">=</span> [i <span class="cf">for</span> i, name <span class="kw">in</span> <span class="bu">enumerate</span>(names) <span class="cf">if</span> name <span class="op">==</span> repeated[<span class="dv">0</span>]]</span>
+<span id="cb14-26"><a href="#cb14-26" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> arr.shape[axes[<span class="dv">0</span>]] <span class="op">!=</span> arr.shape[axes[<span class="dv">1</span>]]:</span>
+<span id="cb14-27"><a href="#cb14-27" aria-hidden="true" tabindex="-1"></a>            <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="st">&quot;diagonal axes must have equal lengths&quot;</span>)</span>
+<span id="cb14-28"><a href="#cb14-28" aria-hidden="true" tabindex="-1"></a>        result <span class="op">=</span> np.diagonal(arr, axis1<span class="op">=</span>axes[<span class="dv">0</span>], axis2<span class="op">=</span>axes[<span class="dv">1</span>]).<span class="bu">sum</span>(axis<span class="op">=-</span><span class="dv">1</span>)</span>
+<span id="cb14-29"><a href="#cb14-29" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
+<span id="cb14-30"><a href="#cb14-30" aria-hidden="true" tabindex="-1"></a>        left, right <span class="op">=</span> labels</span>
+<span id="cb14-31"><a href="#cb14-31" aria-hidden="true" tabindex="-1"></a>        a, b <span class="op">=</span> arrays</span>
+<span id="cb14-32"><a href="#cb14-32" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="bu">len</span>(<span class="bu">set</span>(left)) <span class="op">!=</span> a.ndim <span class="kw">or</span> <span class="bu">len</span>(<span class="bu">set</span>(right)) <span class="op">!=</span> b.ndim:</span>
+<span id="cb14-33"><a href="#cb14-33" aria-hidden="true" tabindex="-1"></a>            <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="st">&quot;labels in each input must be distinct&quot;</span>)</span>
+<span id="cb14-34"><a href="#cb14-34" aria-hidden="true" tabindex="-1"></a>        common <span class="op">=</span> <span class="st">&quot;&quot;</span>.join(name <span class="cf">for</span> name <span class="kw">in</span> left <span class="cf">if</span> name <span class="kw">in</span> right)</span>
+<span id="cb14-35"><a href="#cb14-35" aria-hidden="true" tabindex="-1"></a>        left_free <span class="op">=</span> <span class="st">&quot;&quot;</span>.join(name <span class="cf">for</span> name <span class="kw">in</span> left <span class="cf">if</span> name <span class="kw">not</span> <span class="kw">in</span> common)</span>
+<span id="cb14-36"><a href="#cb14-36" aria-hidden="true" tabindex="-1"></a>        right_free <span class="op">=</span> <span class="st">&quot;&quot;</span>.join(name <span class="cf">for</span> name <span class="kw">in</span> right <span class="cf">if</span> name <span class="kw">not</span> <span class="kw">in</span> common)</span>
+<span id="cb14-37"><a href="#cb14-37" aria-hidden="true" tabindex="-1"></a>        free <span class="op">=</span> left_free <span class="op">+</span> right_free</span>
+<span id="cb14-38"><a href="#cb14-38" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="bu">sorted</span>(output) <span class="op">!=</span> <span class="bu">sorted</span>(free):</span>
+<span id="cb14-39"><a href="#cb14-39" aria-hidden="true" tabindex="-1"></a>            <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="st">&quot;keep all free labels and sum all common ones&quot;</span>)</span>
+<span id="cb14-40"><a href="#cb14-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-41"><a href="#cb14-41" aria-hidden="true" tabindex="-1"></a>        a_size <span class="op">=</span> <span class="bu">dict</span>(<span class="bu">zip</span>(left, a.shape))</span>
+<span id="cb14-42"><a href="#cb14-42" aria-hidden="true" tabindex="-1"></a>        b_size <span class="op">=</span> <span class="bu">dict</span>(<span class="bu">zip</span>(right, b.shape))</span>
+<span id="cb14-43"><a href="#cb14-43" aria-hidden="true" tabindex="-1"></a>        inner <span class="op">=</span> <span class="bu">tuple</span>(a_size[name] <span class="cf">for</span> name <span class="kw">in</span> common)</span>
+<span id="cb14-44"><a href="#cb14-44" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> inner <span class="op">!=</span> <span class="bu">tuple</span>(b_size[name] <span class="cf">for</span> name <span class="kw">in</span> common):</span>
+<span id="cb14-45"><a href="#cb14-45" aria-hidden="true" tabindex="-1"></a>            <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="st">&quot;common axes must have equal lengths&quot;</span>)</span>
+<span id="cb14-46"><a href="#cb14-46" aria-hidden="true" tabindex="-1"></a>        rows <span class="op">=</span> <span class="bu">tuple</span>(a_size[name] <span class="cf">for</span> name <span class="kw">in</span> left_free)</span>
+<span id="cb14-47"><a href="#cb14-47" aria-hidden="true" tabindex="-1"></a>        columns <span class="op">=</span> <span class="bu">tuple</span>(b_size[name] <span class="cf">for</span> name <span class="kw">in</span> right_free)</span>
+<span id="cb14-48"><a href="#cb14-48" aria-hidden="true" tabindex="-1"></a>        a <span class="op">=</span> a.transpose([left.index(name) <span class="cf">for</span> name <span class="kw">in</span> left_free <span class="op">+</span> common])</span>
+<span id="cb14-49"><a href="#cb14-49" aria-hidden="true" tabindex="-1"></a>        b <span class="op">=</span> b.transpose([right.index(name) <span class="cf">for</span> name <span class="kw">in</span> common <span class="op">+</span> right_free])</span>
+<span id="cb14-50"><a href="#cb14-50" aria-hidden="true" tabindex="-1"></a>        result <span class="op">=</span> (a.reshape(prod(rows), prod(inner))</span>
+<span id="cb14-51"><a href="#cb14-51" aria-hidden="true" tabindex="-1"></a>                  <span class="op">@</span> b.reshape(prod(inner), prod(columns))).reshape(rows <span class="op">+</span> columns)</span>
+<span id="cb14-52"><a href="#cb14-52" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-53"><a href="#cb14-53" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> result.transpose([free.index(name) <span class="cf">for</span> name <span class="kw">in</span> output])</span>
+<span id="cb14-54"><a href="#cb14-54" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-55"><a href="#cb14-55" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-56"><a href="#cb14-56" aria-hidden="true" tabindex="-1"></a>v, w <span class="op">=</span> np.array([<span class="dv">2</span>, <span class="dv">3</span>]), np.array([<span class="dv">4</span>, <span class="dv">5</span>])</span>
+<span id="cb14-57"><a href="#cb14-57" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> np.arange(<span class="dv">6</span>).reshape(<span class="dv">2</span>, <span class="dv">3</span>)</span>
+<span id="cb14-58"><a href="#cb14-58" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> np.arange(<span class="dv">12</span>).reshape(<span class="dv">3</span>, <span class="dv">4</span>)</span>
+<span id="cb14-59"><a href="#cb14-59" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> np.arange(<span class="dv">8</span>).reshape(<span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">2</span>)</span>
+<span id="cb14-60"><a href="#cb14-60" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.arange(<span class="dv">24</span>).reshape(<span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>)</span>
+<span id="cb14-61"><a href="#cb14-61" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> np.arange(<span class="dv">15</span>).reshape(<span class="dv">5</span>, <span class="dv">3</span>)</span>
+<span id="cb14-62"><a href="#cb14-62" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-63"><a href="#cb14-63" aria-hidden="true" tabindex="-1"></a>cases <span class="op">=</span> [</span>
+<span id="cb14-64"><a href="#cb14-64" aria-hidden="true" tabindex="-1"></a>    (<span class="st">&quot;i,j-&gt;ij&quot;</span>, (v, w), (<span class="dv">2</span>, <span class="dv">2</span>), <span class="dv">15</span>),</span>
+<span id="cb14-65"><a href="#cb14-65" aria-hidden="true" tabindex="-1"></a>    (<span class="st">&quot;ij,jk-&gt;ik&quot;</span>, (a, b), (<span class="dv">2</span>, <span class="dv">4</span>), <span class="dv">92</span>),</span>
+<span id="cb14-66"><a href="#cb14-66" aria-hidden="true" tabindex="-1"></a>    (<span class="st">&quot;iik-&gt;k&quot;</span>, (t,), (<span class="dv">2</span>,), <span class="dv">8</span>),</span>
+<span id="cb14-67"><a href="#cb14-67" aria-hidden="true" tabindex="-1"></a>    (<span class="st">&quot;aik,bi-&gt;akb&quot;</span>, (x, y), (<span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">5</span>), <span class="dv">749</span>),</span>
+<span id="cb14-68"><a href="#cb14-68" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb14-69"><a href="#cb14-69" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-70"><a href="#cb14-70" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> spec, operands, shape, last <span class="kw">in</span> cases:</span>
+<span id="cb14-71"><a href="#cb14-71" aria-hidden="true" tabindex="-1"></a>    result <span class="op">=</span> contract(spec, <span class="op">*</span>operands)</span>
+<span id="cb14-72"><a href="#cb14-72" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> result.shape <span class="op">==</span> shape</span>
+<span id="cb14-73"><a href="#cb14-73" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> result.flat[<span class="op">-</span><span class="dv">1</span>] <span class="op">==</span> last, (spec, result.flat[<span class="op">-</span><span class="dv">1</span>])</span>
+<span id="cb14-74"><a href="#cb14-74" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> np.array_equal(result, np.einsum(spec, <span class="op">*</span>operands))</span>
+<span id="cb14-75"><a href="#cb14-75" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(spec, result.shape, result.flat[<span class="op">-</span><span class="dv">1</span>])</span></code></pre></div>
+<h3 id="j-구현">8.2 J 구현</h3>
+<p>두 입력은 <code>;</code>로 한 목록에 넣고, 입력 하나는
+<code>&lt;</code>로 감싸 한 항목짜리 목록에 넣는다. <code>i.</code>는
+이름을 축 번호로 바꾸고, <code>|:</code>는 그 순서로 축을 옮긴다. 두 축
+번호를 같은 상자에 넣어 <code>|:</code>에 넘기면 같은 번호의 칸만 고를
+수 있다. 대각 축을 목록 맨 앞에 놓았으므로 <code>+/</code>가 그 축을
+더한다. 두 입력인 경우에는 Python처럼 두 배열을 행렬로 펼쳐
+<code>+/ . *</code>로 곱한다. <a
+href="https://www.jsoftware.com/docs/help902/learning/16.htm">J의 축
+재배열과 대각 선택</a> · <a
+href="https://www.jsoftware.com/docs/help902/learning/22.htm">J의 배열
+내적</a></p>
+<div class="sourceCode" id="cb15"><pre class="sourceCode j"><code class="sourceCode j"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>contract <span class="bu">=:</span> <span class="dv">4</span> <span class="re">: 0</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  arrows <span class="bu">=.</span> <span class="op">I.</span> <span class="st">&#39;-&gt;&#39;</span> <span class="op">E.</span> <span class="kw">x</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>  <span class="cf">assert.</span> <span class="dv">1</span> <span class="op">=</span> <span class="op">#</span> arrows</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>  split <span class="bu">=.</span> <span class="op">{.</span> arrows</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>  labels <span class="bu">=.</span> <span class="op">&lt;;.</span><span class="dv">_1</span> <span class="st">&#39;,&#39;</span> <span class="op">,</span> split <span class="op">{.</span> <span class="kw">x</span></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>  out <span class="bu">=.</span> <span class="re">(</span>split <span class="op">+</span> <span class="dv">2</span><span class="re">)</span> <span class="op">}.</span> <span class="kw">x</span></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>  <span class="cf">assert.</span> <span class="re">(</span><span class="op">#</span> labels<span class="re">)</span> <span class="op">e.</span> <span class="dv">1</span> <span class="dv">2</span></span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>  <span class="cf">assert.</span> <span class="re">(</span><span class="op">#</span> labels<span class="re">)</span> <span class="op">=</span> <span class="op">#</span> <span class="kw">y</span></span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>  <span class="cf">assert.</span> <span class="op">*./</span> <span class="dv">0</span> <span class="op">&lt;</span> <span class="op">#&amp;&gt;</span> labels</span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if.</span> <span class="dv">1</span> <span class="op">=</span> <span class="op">#</span> labels <span class="cf">do.</span></span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>    names <span class="bu">=.</span> <span class="op">&gt;</span> <span class="op">{.</span> labels</span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>    a <span class="bu">=.</span> <span class="op">&gt;</span> <span class="op">{.</span> <span class="kw">y</span></span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert.</span> <span class="re">(</span><span class="op">#</span> names<span class="re">)</span> <span class="op">=</span> <span class="op">#</span> <span class="op">$</span> a</span>
+<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert.</span> <span class="op">*./</span> names <span class="op">e.</span> <span class="st">&#39;abcdefghijklmnopqrstuvwxyz&#39;</span></span>
+<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert.</span> <span class="dv">0</span> <span class="op">&lt;</span> <span class="op">*/</span> <span class="op">$</span> a</span>
+<span id="cb15-17"><a href="#cb15-17" aria-hidden="true" tabindex="-1"></a>    repeated <span class="bu">=.</span> names <span class="op">#~</span> <span class="dv">1</span> <span class="op">&lt;</span> <span class="op">+/&quot;</span><span class="dv">1</span> names <span class="op">=/</span> names</span>
+<span id="cb15-18"><a href="#cb15-18" aria-hidden="true" tabindex="-1"></a>    free <span class="bu">=.</span> names <span class="op">-.</span> repeated</span>
+<span id="cb15-19"><a href="#cb15-19" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert.</span> <span class="dv">2</span> <span class="op">=</span> <span class="op">#</span> repeated</span>
+<span id="cb15-20"><a href="#cb15-20" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert.</span> <span class="re">(</span><span class="op">/:~</span> out<span class="re">)</span> <span class="op">-:</span> <span class="op">/:~</span> free</span>
+<span id="cb15-21"><a href="#cb15-21" aria-hidden="true" tabindex="-1"></a>    pair <span class="bu">=.</span> <span class="op">I.</span> names <span class="op">=</span> <span class="op">{.</span> repeated</span>
+<span id="cb15-22"><a href="#cb15-22" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert.</span> <span class="dv">1</span> <span class="op">=</span> <span class="op">#</span> <span class="op">~.</span> pair <span class="op">{</span> <span class="op">$</span> a</span>
+<span id="cb15-23"><a href="#cb15-23" aria-hidden="true" tabindex="-1"></a>    groups <span class="bu">=.</span> <span class="re">(</span><span class="op">&lt;</span> pair<span class="re">)</span> <span class="op">,</span> <span class="op">&lt;&quot;</span><span class="dv">0</span> names <span class="op">i.</span> out</span>
+<span id="cb15-24"><a href="#cb15-24" aria-hidden="true" tabindex="-1"></a>    <span class="op">+/</span> groups <span class="op">|:</span> a</span>
+<span id="cb15-25"><a href="#cb15-25" aria-hidden="true" tabindex="-1"></a>  <span class="cf">else.</span></span>
+<span id="cb15-26"><a href="#cb15-26" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;left right&#39;</span> <span class="bu">=.</span> labels</span>
+<span id="cb15-27"><a href="#cb15-27" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;a b&#39;</span> <span class="bu">=.</span> <span class="kw">y</span></span>
+<span id="cb15-28"><a href="#cb15-28" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert.</span> <span class="re">(</span><span class="op">#</span> left<span class="re">)</span> <span class="op">=</span> <span class="op">#</span> <span class="op">$</span> a</span>
+<span id="cb15-29"><a href="#cb15-29" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert.</span> <span class="re">(</span><span class="op">#</span> right<span class="re">)</span> <span class="op">=</span> <span class="op">#</span> <span class="op">$</span> b</span>
+<span id="cb15-30"><a href="#cb15-30" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert.</span> <span class="op">*./</span> <span class="re">(</span>left <span class="op">,</span> right<span class="re">)</span> <span class="op">e.</span> <span class="st">&#39;abcdefghijklmnopqrstuvwxyz&#39;</span></span>
+<span id="cb15-31"><a href="#cb15-31" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert.</span> <span class="re">(</span><span class="dv">0</span> <span class="op">&lt;</span> <span class="op">*/</span> <span class="op">$</span> a<span class="re">)</span> <span class="op">*.</span> <span class="dv">0</span> <span class="op">&lt;</span> <span class="op">*/</span> <span class="op">$</span> b</span>
+<span id="cb15-32"><a href="#cb15-32" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert.</span> left <span class="op">-:</span> <span class="op">~.</span> left</span>
+<span id="cb15-33"><a href="#cb15-33" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert.</span> right <span class="op">-:</span> <span class="op">~.</span> right</span>
+<span id="cb15-34"><a href="#cb15-34" aria-hidden="true" tabindex="-1"></a>    common <span class="bu">=.</span> left <span class="op">#~</span> left <span class="op">e.</span> right</span>
+<span id="cb15-35"><a href="#cb15-35" aria-hidden="true" tabindex="-1"></a>    left_free <span class="bu">=.</span> left <span class="op">-.</span> common</span>
+<span id="cb15-36"><a href="#cb15-36" aria-hidden="true" tabindex="-1"></a>    right_free <span class="bu">=.</span> right <span class="op">-.</span> common</span>
+<span id="cb15-37"><a href="#cb15-37" aria-hidden="true" tabindex="-1"></a>    free <span class="bu">=.</span> left_free <span class="op">,</span> right_free</span>
+<span id="cb15-38"><a href="#cb15-38" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert.</span> <span class="re">(</span><span class="op">/:~</span> out<span class="re">)</span> <span class="op">-:</span> <span class="op">/:~</span> free</span>
+<span id="cb15-39"><a href="#cb15-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-40"><a href="#cb15-40" aria-hidden="true" tabindex="-1"></a>    inner <span class="bu">=.</span> <span class="re">(</span>left <span class="op">i.</span> common<span class="re">)</span> <span class="op">{</span> <span class="op">$</span> a</span>
+<span id="cb15-41"><a href="#cb15-41" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert.</span> inner <span class="op">-:</span> <span class="re">(</span>right <span class="op">i.</span> common<span class="re">)</span> <span class="op">{</span> <span class="op">$</span> b</span>
+<span id="cb15-42"><a href="#cb15-42" aria-hidden="true" tabindex="-1"></a>    rows <span class="bu">=.</span> <span class="re">(</span>left <span class="op">i.</span> left_free<span class="re">)</span> <span class="op">{</span> <span class="op">$</span> a</span>
+<span id="cb15-43"><a href="#cb15-43" aria-hidden="true" tabindex="-1"></a>    columns <span class="bu">=.</span> <span class="re">(</span>right <span class="op">i.</span> right_free<span class="re">)</span> <span class="op">{</span> <span class="op">$</span> b</span>
+<span id="cb15-44"><a href="#cb15-44" aria-hidden="true" tabindex="-1"></a>    a <span class="bu">=.</span> <span class="re">(</span>left <span class="op">i.</span> left_free <span class="op">,</span> common<span class="re">)</span> <span class="op">|:</span> a</span>
+<span id="cb15-45"><a href="#cb15-45" aria-hidden="true" tabindex="-1"></a>    b <span class="bu">=.</span> <span class="re">(</span>right <span class="op">i.</span> common <span class="op">,</span> right_free<span class="re">)</span> <span class="op">|:</span> b</span>
+<span id="cb15-46"><a href="#cb15-46" aria-hidden="true" tabindex="-1"></a>    a <span class="bu">=.</span> <span class="re">((</span><span class="op">*/</span> rows<span class="re">)</span><span class="op">,</span> <span class="op">*/</span> inner<span class="re">)</span> <span class="op">$</span> <span class="op">,</span> a</span>
+<span id="cb15-47"><a href="#cb15-47" aria-hidden="true" tabindex="-1"></a>    b <span class="bu">=.</span> <span class="re">((</span><span class="op">*/</span> inner<span class="re">)</span><span class="op">,</span> <span class="op">*/</span> columns<span class="re">)</span> <span class="op">$</span> <span class="op">,</span> b</span>
+<span id="cb15-48"><a href="#cb15-48" aria-hidden="true" tabindex="-1"></a>    result <span class="bu">=.</span> <span class="re">(</span>rows <span class="op">,</span> columns<span class="re">)</span> <span class="op">$</span> <span class="op">,</span> a <span class="re">(</span><span class="op">+/</span> <span class="op">.</span> <span class="op">*</span><span class="re">)</span> b</span>
+<span id="cb15-49"><a href="#cb15-49" aria-hidden="true" tabindex="-1"></a>    <span class="re">(</span>free <span class="op">i.</span> out<span class="re">)</span> <span class="op">|:</span> result</span>
+<span id="cb15-50"><a href="#cb15-50" aria-hidden="true" tabindex="-1"></a>  <span class="cf">end.</span></span>
+<span id="cb15-51"><a href="#cb15-51" aria-hidden="true" tabindex="-1"></a><span class="re">)</span></span>
+<span id="cb15-52"><a href="#cb15-52" aria-hidden="true" tabindex="-1"></a><span class="op">v</span> <span class="bu">=:</span> <span class="dv">2</span> <span class="dv">3</span></span>
+<span id="cb15-53"><a href="#cb15-53" aria-hidden="true" tabindex="-1"></a>w <span class="bu">=:</span> <span class="dv">4</span> <span class="dv">5</span></span>
+<span id="cb15-54"><a href="#cb15-54" aria-hidden="true" tabindex="-1"></a>a <span class="bu">=:</span> <span class="op">i.</span> <span class="dv">2</span> <span class="dv">3</span></span>
+<span id="cb15-55"><a href="#cb15-55" aria-hidden="true" tabindex="-1"></a>b <span class="bu">=:</span> <span class="op">i.</span> <span class="dv">3</span> <span class="dv">4</span></span>
+<span id="cb15-56"><a href="#cb15-56" aria-hidden="true" tabindex="-1"></a>t <span class="bu">=:</span> <span class="op">i.</span> <span class="dv">2</span> <span class="dv">2</span> <span class="dv">2</span></span>
+<span id="cb15-57"><a href="#cb15-57" aria-hidden="true" tabindex="-1"></a><span class="kw">x</span> <span class="bu">=:</span> <span class="op">i.</span> <span class="dv">2</span> <span class="dv">3</span> <span class="dv">4</span></span>
+<span id="cb15-58"><a href="#cb15-58" aria-hidden="true" tabindex="-1"></a><span class="kw">y</span> <span class="bu">=:</span> <span class="op">i.</span> <span class="dv">5</span> <span class="dv">3</span></span>
+<span id="cb15-59"><a href="#cb15-59" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-60"><a href="#cb15-60" aria-hidden="true" tabindex="-1"></a>r1 <span class="bu">=:</span> <span class="st">&#39;i,j-&gt;ij&#39;</span> contract <span class="re">(</span><span class="op">v</span> <span class="op">;</span> w<span class="re">)</span></span>
+<span id="cb15-61"><a href="#cb15-61" aria-hidden="true" tabindex="-1"></a>r2 <span class="bu">=:</span> <span class="st">&#39;ij,jk-&gt;ik&#39;</span> contract <span class="re">(</span>a <span class="op">;</span> b<span class="re">)</span></span>
+<span id="cb15-62"><a href="#cb15-62" aria-hidden="true" tabindex="-1"></a>r3 <span class="bu">=:</span> <span class="st">&#39;iik-&gt;k&#39;</span> contract <span class="re">(</span><span class="op">,</span> <span class="op">&lt;</span> t<span class="re">)</span></span>
+<span id="cb15-63"><a href="#cb15-63" aria-hidden="true" tabindex="-1"></a>r4 <span class="bu">=:</span> <span class="st">&#39;aik,bi-&gt;akb&#39;</span> contract <span class="re">(</span><span class="kw">x</span> <span class="op">;</span> <span class="kw">y</span><span class="re">)</span></span>
+<span id="cb15-64"><a href="#cb15-64" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-65"><a href="#cb15-65" aria-hidden="true" tabindex="-1"></a><span class="re">(</span><span class="op">$</span> r1<span class="re">)</span><span class="op">;</span><span class="re">(</span><span class="op">{:</span> <span class="op">,</span> r1<span class="re">)</span></span>
+<span id="cb15-66"><a href="#cb15-66" aria-hidden="true" tabindex="-1"></a><span class="re">(</span><span class="op">$</span> r2<span class="re">)</span><span class="op">;</span><span class="re">(</span><span class="op">{:</span> <span class="op">,</span> r2<span class="re">)</span></span>
+<span id="cb15-67"><a href="#cb15-67" aria-hidden="true" tabindex="-1"></a><span class="re">(</span><span class="op">$</span> r3<span class="re">)</span><span class="op">;</span><span class="re">(</span><span class="op">{:</span> <span class="op">,</span> r3<span class="re">)</span></span>
+<span id="cb15-68"><a href="#cb15-68" aria-hidden="true" tabindex="-1"></a><span class="re">(</span><span class="op">$</span> r4<span class="re">)</span><span class="op">;</span><span class="re">(</span><span class="op">{:</span> <span class="op">,</span> r4<span class="re">)</span></span></code></pre></div>
+<p>두 언어에서 네 식의 마지막 값은 차례로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>15</mn><mo>,</mo><mn>92</mn><mo>,</mo><mn>8</mn><mo>,</mo><mn>749</mn></mrow><annotation encoding="application/x-tex">15,92,8,749</annotation></semantics></math>다.
+Python 예제의 검산에서는 <code>np.einsum</code>과 결과의 모든 칸이
+일치하는지도 확인한다.</p>
+<p>같은 글자로 표시한 두 축은 길이가 같아야 한다. 텐서의 성분을 수축할
+때 어느 축을 짝지을 수 있는지는 <a href="../volumes/02.html#xref-30-2"
+class="related-reference" data-preview="none">30.2절의 벡터와 여벡터의
+짝짓기</a>처럼 수학적으로 정한다. 첨자 식은 그렇게 정한 짝을 어느 축에서
+찾아 계산할지 프로그램에 넘긴다. <a
+href="https://numpy.org/doc/stable/reference/generated/numpy.einsum.html">NumPy
+einsum 문서</a></p>
 <div id="feedback-note" class="volume-feedback">
 <p><a
 href="mailto:addition.and.multiplication@gmail.com?subject=%E3%80%8A%EB%8D%94%ED%95%98%EA%B8%B0%EC%99%80%20%EA%B3%B1%ED%95%98%EA%B8%B0%E3%80%8B%20J%EC%9D%98%20%EB%B0%B0%EC%97%B4%20%EC%97%B0%EC%82%B0%20%E2%80%94%20%EC%85%80%EA%B3%BC%20%EB%9E%AD%ED%81%AC%EC%97%90%EC%84%9C%20%ED%85%90%EC%84%9C%20%EC%88%98%EC%B6%95%EA%B9%8C%EC%A7%80%EC%97%90%20%EB%8C%80%ED%95%9C%20%EC%9D%98%EA%B2%AC">이
