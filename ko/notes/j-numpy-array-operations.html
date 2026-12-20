@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ko" xml:lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>J와 NumPy의 배열 연산 — 어떤 축을 맞추고 어떤 축을 합할까</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="preconnect" data-external="1" href="https://fonts.googleapis.com">
+  <link rel="preconnect" data-external="1" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" data-external="1" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400..700&amp;family=Noto+Serif+KR:wght@400..700&amp;display=swap">
+  <style>
+    /* Adapt the Tufte CSS layout to Pandoc's flat book markup. */
+    html {
+      --book-serif: "Noto Serif KR", "Noto Serif CJK KR", "AppleMyungjo", "Nanum Myeongjo", serif;
+      --book-sans: "Noto Sans KR", "Noto Sans CJK KR", "Apple SD Gothic Neo", sans-serif;
+      --book-mono: Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      --reading-width: 42rem;
+      color: #111;
+      background: #fffff8;
+      color-scheme: light;
+      font-family: var(--book-serif);
+    }
+
+    body {
+      box-sizing: border-box;
+      max-width: 88rem;
+      padding: 3rem clamp(1.25rem, 10vw, 9rem) 5rem;
+      font-size: 1.0625rem;
+      line-height: 1.75;
+      word-break: keep-all;
+    }
+
+    body > :is(header, nav, p, ul, ol, dl, blockquote, pre, div.sourceCode, hr, h1, h2, h3, h4, h5, h6) {
+      max-width: var(--reading-width);
+    }
+
+    body > :is(ul, ol) {
+      box-sizing: border-box;
+    }
+
+    .book-animation {
+      box-sizing: border-box;
+      width: 100%;
+      max-width: 31rem;
+      margin: 1rem 0;
+      padding: 0.75rem;
+      border: 1px solid #c6d0c8;
+      border-radius: 0.65rem;
+    }
+
+    .book-animation svg { display: block; width: 100%; height: auto; }
+    .book-animation svg + svg { margin-top: 0.75rem; }
+    .animation-controls { margin-top: 0.7rem; }
+
+    .animation-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .animation-buttons button {
+      min-height: 44px;
+      padding: 0.35rem 0.85rem;
+      border: 1px solid #315846;
+      border-radius: 0.5rem;
+      background: #315846;
+      color: #fff;
+      font: 600 0.9rem/1.4 var(--book-sans);
+      cursor: pointer;
+    }
+
+    .animation-buttons .animation-secondary { background: #f4f7f2; color: #315846; }
+    .animation-buttons button:hover { background: #244b3a; color: #fff; }
+    .animation-buttons button:focus-visible { outline: 2px solid #315846; outline-offset: 3px; }
+    .animation-track { touch-action: none; cursor: grab; }
+    .animation-track:active { cursor: grabbing; }
+    .animation-track:focus-visible { stroke: #126483; stroke-opacity: 0.22; outline: none; }
+
+    .animation-status,
+    .animation-instructions {
+      margin: 0.5rem 0 0;
+      font: 0.9rem/1.55 var(--book-sans);
+      color: #24362e;
+    }
+
+    .key-question,
+    .math-highlight,
+    .math-statement,
+    .math-proof {
+      box-sizing: border-box;
+      max-width: var(--reading-width);
+      margin-block: 1.25rem;
+      padding: 0.65rem clamp(0.75rem, 2.5vw, 1.25rem);
+    }
+
+    .math-statement {
+      border-inline-start: 0.25rem solid #416858;
+      background: #edf3ed;
+    }
+
+    .math-highlight {
+      border-inline-start: 0.125rem solid #416858;
+      background: #f3f6ef;
+    }
+
+    .math-proof {
+      border-inline-start: 0.125rem solid #a8b7af;
+    }
+
+    .key-question {
+      border-inline-start: 0.125rem solid #416858;
+      font-family: var(--book-serif);
+      font-size: 1.15em;
+      line-height: 1.55;
+    }
+
+    .key-question > :first-child {
+      margin-bottom: 0.32rem;
+      line-height: 1.4;
+    }
+
+    .key-question-label {
+      color: #416858;
+      font-family: var(--book-sans);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .key-question > :nth-child(2) {
+      margin-top: 0;
+    }
+
+    :is(.key-question, .math-highlight, .math-statement, .math-proof) > :first-child {
+      margin-top: 0;
+    }
+
+    :is(.key-question, .math-highlight, .math-statement, .math-proof) > :last-child {
+      margin-bottom: 0;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--book-serif);
+    }
+
+    table, figcaption {
+      font-family: var(--book-sans);
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      line-height: 1.35;
+    }
+
+    h6 {
+      font-weight: 600;
+      margin-bottom: 0.55rem;
+    }
+
+    :is(h2, h3, h4, h5, h6)[id],
+    .heading-anchor {
+      scroll-margin-top: 0.8rem;
+    }
+
+    .heading-anchor {
+      display: block;
+      height: 0;
+    }
+
+    h1 {
+      font-weight: 400;
+      margin-top: 4rem;
+      margin-bottom: 1.5rem;
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      font-style: italic;
+      font-weight: 400;
+      margin-top: 2.1rem;
+      margin-bottom: 1.4rem;
+    }
+
+    h3 {
+      font-size: 1.7rem;
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1;
+      margin-top: 2rem;
+      margin-bottom: 1.4rem;
+    }
+
+    h1[id="노트"] {
+      font-size: 1.9rem;
+    }
+
+    h2.note-group-heading {
+      font-size: 1.25rem;
+      font-style: normal;
+      font-weight: 600;
+      margin-top: 1.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    #title-block-header {
+      margin-bottom: 3.5rem;
+      text-align: left;
+    }
+
+    #title-block-header h1 {
+      font-size: clamp(2.3rem, 5vw, 3.7rem);
+      font-weight: 400;
+      letter-spacing: -0.035em;
+    }
+
+    a:any-link {
+      color: inherit;
+      font-style: italic;
+      text-decoration-line: underline;
+      text-decoration-skip-ink: auto;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.18em;
+    }
+
+    a:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 0.15em;
+    }
+
+    body > hr {
+      width: min(100%, var(--reading-width));
+      margin: 1em 0;
+      border: 0;
+      border-top: 1px solid #ccc;
+    }
+
+    body > table {
+      max-width: 100%;
+      font-size: 0.9em;
+      line-height: 1.5;
+    }
+
+    .department-block-matrix table {
+      border-collapse: collapse;
+      font-size: 0.9em;
+      line-height: 1.5;
+      margin-block: 1rem;
+    }
+
+    .department-block-matrix :is(th, td) {
+      padding: 0.3em 0.65em;
+    }
+
+    .department-block-matrix tr > :last-child {
+      border-inline-start: 1px solid #758b80;
+    }
+
+    .department-block-matrix tbody tr:last-child > td {
+      border-top: 1px solid #758b80;
+    }
+
+    .department-block-matrix tbody tr:not(:last-child) > td:nth-child(2),
+    .department-block-matrix tbody tr:not(:last-child) > td:nth-child(3),
+    .department-block-matrix tbody tr:last-child > td:last-child {
+      background: #eaf1ec;
+    }
+
+    body > figure {
+      max-width: var(--reading-width);
+      margin: 1.6rem 0;
+    }
+
+    figcaption {
+      margin-top: 0.6rem;
+      color: #555;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+
+    .figure-number, .figure-ref {
+      white-space: nowrap;
+    }
+
+    .figure-number {
+      font-weight: 650;
+    }
+
+    pre,
+    pre > code {
+      font-family: var(--book-mono);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      font-variant-ligatures: none;
+      tab-size: 4;
+    }
+
+    pre > code.sourceCode > span {
+      line-height: inherit;
+    }
+
+    @media screen {
+      div.sourceCode {
+        overflow: visible;
+      }
+
+      pre {
+        box-sizing: border-box;
+        max-width: 100%;
+        padding-inline: 0.75rem;
+        overflow-x: auto;
+        white-space: pre;
+        word-break: normal;
+        overflow-wrap: normal;
+      }
+
+      pre > code,
+      pre > code.sourceCode {
+        white-space: pre;
+        word-break: normal;
+        overflow-wrap: normal;
+      }
+    }
+
+    .fullwidth > figure {
+      max-width: 62rem;
+      margin: 1.6rem 0;
+    }
+
+    .fullwidth img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .margin-toggle {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+    }
+
+    .margin-toggle + label {
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 0.15em;
+    }
+
+    .margin-toggle:focus-visible + label {
+      outline: 2px solid currentColor;
+      outline-offset: 0.15em;
+    }
+
+    .sidenote-number,
+    .sidenote > sup {
+      font-size: 0.75em;
+      vertical-align: super;
+      line-height: 0;
+    }
+
+    .sidenote,
+    .marginnote {
+      display: none;
+      color: #555;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+
+    .sidenote-answer {
+      display: block;
+      transform: rotate(180deg);
+    }
+
+    .heading-with-sidenote > .sidenote {
+      font-weight: normal;
+      font-style: normal;
+    }
+
+    .margin-toggle:checked + label + :is(.sidenote, .marginnote) {
+      display: block;
+      margin: 0.5rem 0;
+    }
+
+    /* Leave room for the reading column, note gap, and outer gutter. */
+    @media screen and (min-width: 60rem) {
+      :is(p, li, .heading-with-sidenote) > :is(.sidenote, .marginnote),
+      :is(p, li, .heading-with-sidenote) > .margin-toggle:checked + label + :is(.sidenote, .marginnote) {
+        --note-width: min(14rem, calc(90vw - var(--reading-width) - 3rem));
+        display: block;
+        float: right;
+        clear: right;
+        width: var(--note-width);
+        margin: 0 calc(-1.75rem - var(--note-width)) 0.5rem 0;
+        overflow-wrap: anywhere;
+      }
+
+      .margin-toggle,
+      .margin-toggle + label:not(.sidenote-number) {
+        display: none;
+      }
+
+      .margin-toggle + .sidenote-number {
+        cursor: auto;
+        text-decoration: none;
+      }
+    }
+
+    math[display="block"] {
+      margin-block: 0.55rem;
+    }
+
+    p:has(> math[display="block"]) {
+      overflow-x: auto;
+    }
+
+    .numbered-equation {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: baseline;
+      gap: 0.65rem;
+      max-width: var(--reading-width);
+      margin-block: 1rem;
+    }
+
+    .numbered-equation > p {
+      width: auto;
+      margin: 0;
+    }
+
+    .equation-number,
+    .table-number {
+      color: inherit;
+      font-variant-numeric: tabular-nums;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .equation-number:hover,
+    .equation-number:focus-visible,
+    .table-number:hover,
+    .table-number:focus-visible {
+      text-decoration: underline;
+    }
+
+    .numbered-table caption {
+      margin-bottom: 0.35rem;
+      text-align: left;
+    }
+
+    @media screen and (max-width: 38rem) {
+      .numbered-equation {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+      }
+
+      .equation-number {
+        justify-self: end;
+      }
+    }
+
+    /* Draw the overline across its base, independent of the math font's accent glyph. */
+    math mover:has(> .math-overline) > :first-child {
+      border-top: max(1px, 0.075em) solid currentColor;
+      padding-top: 0.09em;
+    }
+
+    math mover:has(> .math-overline) > .math-overline {
+      position: absolute;
+      opacity: 0;
+    }
+
+    @media screen and (min-width: 68rem) {
+      body > figure:has(> figcaption) {
+        display: grid;
+        grid-template-columns: minmax(0, var(--reading-width)) minmax(8rem, 14rem);
+        gap: 1.75rem;
+        max-width: 57.75rem;
+        align-items: start;
+      }
+
+      body > figure > figcaption {
+        margin-top: 0.2rem;
+      }
+
+      body > p:has(> .figure-source) + figure:has(> figcaption) {
+        display: block;
+        max-width: var(--reading-width);
+      }
+    }
+
+    @media screen and (max-width: 48rem) {
+      body {
+        padding: 1.6rem 1.25rem 3rem;
+        font-size: 1rem;
+      }
+
+      html[lang|="en"] div.sourceCode {
+        overflow-x: auto;
+      }
+    }
+
+    .page-jump {
+      position: fixed;
+      right: max(0.75rem, env(safe-area-inset-right));
+      bottom: max(0.75rem, env(safe-area-inset-bottom));
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid #a8b7af;
+      border-radius: 0.65rem;
+      background: #fffff8;
+      box-shadow: 0 2px 8px #20393022;
+    }
+
+    .page-jump button {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 34px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: #294c3e;
+      cursor: pointer;
+    }
+
+    .page-jump-icon {
+      display: grid;
+      grid-auto-rows: 5px;
+      align-items: center;
+    }
+
+    .page-jump-icon span {
+      box-sizing: border-box;
+      width: 8px;
+      height: 8px;
+      border-top: 2px solid currentColor;
+      border-left: 2px solid currentColor;
+      transform: translateY(2px) rotate(45deg);
+    }
+
+    .page-jump-icon.is-down {
+      transform: rotate(180deg);
+    }
+
+    .page-jump button + button {
+      border-block-start: 1px solid #d8e0d8;
+    }
+
+    .page-jump button:disabled {
+      color: #687870;
+      opacity: 0.55;
+      cursor: default;
+    }
+
+    .page-jump button:enabled:hover {
+      background: #edf3ed;
+    }
+
+    .page-jump button:focus-visible {
+      outline: 2px solid #416858;
+      outline-offset: -3px;
+    }
+
+    @media print {
+      .page-jump {
+        display: none;
+      }
+
+      html {
+        background: #fff;
+      }
+
+      body {
+        max-width: none;
+        padding: 0;
+      }
+
+      body > :is(header, nav, p, ul, ol, dl, blockquote, pre, hr, figure, h1, h2, h3, h4, h5, h6) {
+        max-width: none;
+      }
+
+      .key-question,
+      .math-highlight,
+      .math-statement,
+      .math-proof {
+        max-width: none;
+      }
+
+      .margin-toggle,
+      .margin-toggle + label {
+        display: none;
+      }
+
+      .sidenote,
+      .marginnote {
+        display: block;
+      }
+
+      body > figure,
+      .fullwidth > figure {
+        break-inside: avoid;
+      }
+    }
+    .section-preview-toggle + label {
+      margin-inline-start: 0.25em;
+    }
+
+    .section-preview-note {
+      overflow-x: auto;
+    }
+
+    .section-preview-note math,
+    .section-preview-panel math {
+      margin: 0.35rem auto;
+    }
+
+    .section-preview-figure {
+      display: block;
+    }
+
+    .section-preview-figure img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 0.25rem auto;
+    }
+
+    .section-preview-caption {
+      display: block;
+      font-size: 0.85em;
+      line-height: 1.5;
+    }
+
+    :is(.section-preview-note, .section-preview-panel) table {
+      max-width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85em;
+    }
+
+    :is(.section-preview-note, .section-preview-panel) :is(th, td) {
+      padding: 0.25em 0.35em;
+      border-bottom: 1px solid #d9ddd3;
+    }
+
+    .section-preview-panel {
+      position: fixed;
+      inset: auto;
+      margin: 0;
+      box-sizing: border-box;
+      width: min(25rem, calc(100vw - 1rem));
+      max-height: calc(100vh - 1rem);
+      padding: 0.75rem 1rem;
+      overflow: auto;
+      border: 1px solid #acb8ae;
+      border-inline-start: 3px solid #3d6051;
+      border-radius: 0.3rem;
+      background: #fffff8;
+      color: #111;
+      box-shadow: 0 0.3rem 1.2rem #1112;
+    }
+
+    @media screen and (60rem <= width < 70rem) {
+      .section-preview-toggle,
+      .section-preview-toggle + label:not(.sidenote-number) {
+        display: inline;
+      }
+
+      p > .marginnote.section-preview-note,
+      p > .margin-toggle.section-preview-toggle:checked + label + .marginnote.section-preview-note {
+        float: none;
+        clear: none;
+        width: auto;
+        margin: 0.5rem 0;
+      }
+
+      p > .section-preview-toggle:not(:checked) + label + .section-preview-note {
+        display: none;
+      }
+    }
+
+    @media screen and (min-width: 70rem) {
+      p > .marginnote.section-preview-note,
+      p > .margin-toggle.section-preview-toggle:checked + label + .marginnote.section-preview-note {
+        --note-width: min(18rem, calc(90vw - var(--reading-width) - 3rem));
+      }
+
+      .section-preview-note math {
+        font-size: 0.85rem;
+      }
+    }
+
+    @media print {
+      .section-preview-panel {
+        display: none;
+      }
+    }
+  </style>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const marginFits = window.matchMedia("screen and (min-width: 70rem)");
+      const previewPages = new Map();
+      const englishPreview = document.documentElement.lang.startsWith("en");
+
+      function previewDocument(url) {
+        if (url.origin === location.origin && url.pathname === location.pathname) {
+          return Promise.resolve(document);
+        }
+        if (url.origin !== location.origin || !/^https?:$/.test(url.protocol)) {
+          return Promise.reject(new Error("Preview must be within the book site"));
+        }
+        const address = `${url.origin}${url.pathname}`;
+        if (!previewPages.has(address)) {
+          previewPages.set(address, fetch(address).then(response => {
+            if (!response.ok) throw new Error("Preview page unavailable");
+            return response.text();
+          }).then(html => new DOMParser().parseFromString(html, "text/html")));
+        }
+        return previewPages.get(address);
+      }
+
+      function previewPieces(target, url) {
+        if (target.matches("figure")) {
+          const media = target.querySelector("img, svg");
+          if (!media) return [];
+          const figure = document.createElement("span");
+          figure.className = "section-preview-figure";
+          const picture = document.createElement("img");
+          picture.loading = "lazy";
+          if (media.tagName.toLowerCase() === "svg") {
+            // An SVG rendered as an image keeps its own marker IDs and has no live controls.
+            picture.src = "data:image/svg+xml," + encodeURIComponent(new XMLSerializer().serializeToString(media));
+            picture.alt = media.querySelector("title")?.textContent || "";
+          } else {
+            picture.src = new URL(media.getAttribute("src"), url).href;
+            picture.alt = media.alt;
+          }
+          figure.append(picture);
+          const caption = target.querySelector("figcaption");
+          if (caption) {
+            const line = document.createElement("span");
+            line.className = "section-preview-caption";
+            line.textContent = caption.textContent.trim();
+            figure.append(line);
+          }
+          return [figure];
+        }
+        const items = target.matches("math,table") ? [target] : [...target.querySelectorAll("math")];
+        return items.map(item => {
+          const clone = item.cloneNode(true);
+          clone.removeAttribute("id");
+          for (const node of clone.querySelectorAll("[id]")) node.removeAttribute("id");
+          for (const anchor of clone.querySelectorAll("a")) anchor.replaceWith(...anchor.childNodes);
+          for (const control of clone.querySelectorAll("script,button,input,iframe,select,textarea")) control.remove();
+          for (const image of clone.querySelectorAll("img[src]")) {
+            image.src = new URL(image.getAttribute("src"), url).href;
+          }
+          return clone;
+        });
+      }
+
+      for (const [index, link] of [...document.querySelectorAll('a.reading-material[data-preview="ready"]')].entries()) {
+        const url = new URL(link.href);
+        const ids = link.dataset.previewSources?.trim().split(/\s+/)
+          ?? [decodeURIComponent(url.hash.slice(1))];
+        const previewLabel = link.dataset.previewLabel || (englishPreview ? "Preview" : "미리보기");
+        const toggle = document.createElement("input");
+        toggle.type = "checkbox";
+        toggle.id = `section-preview-toggle-${index + 1}`;
+        toggle.className = "margin-toggle section-preview-toggle";
+        toggle.setAttribute("aria-label", previewLabel);
+        const label = document.createElement("label");
+        label.htmlFor = toggle.id;
+        label.textContent = "⊕";
+        label.setAttribute("aria-label", previewLabel);
+        const note = document.createElement("span");
+        note.className = "marginnote section-preview-note";
+        note.id = `${toggle.id}-note`;
+        toggle.setAttribute("aria-controls", note.id);
+        let insertion = link;
+        while (insertion.parentElement?.matches("strong,em")) insertion = insertion.parentElement;
+        insertion.after(toggle, label, note);
+
+        let loaded;
+        function loadPreview() {
+          if (!loaded) loaded = previewDocument(url).then(doc => {
+            const targets = ids.map(id => doc.getElementById(id));
+            const pieces = targets.flatMap(target => target ? previewPieces(target, url) : []);
+            if (!pieces.length) throw new Error("Preview content unavailable");
+            note.replaceChildren(...pieces);
+            return pieces;
+          }).catch(() => {
+            note.textContent = englishPreview ? "Open the link to view the material." : "자료를 보려면 링크를 여세요.";
+            return [];
+          });
+          return loaded;
+        }
+        const loadWhenOpen = () => {
+          if (toggle.checked || marginFits.matches) loadPreview();
+        };
+        toggle.addEventListener("change", loadWhenOpen);
+        marginFits.addEventListener("change", loadWhenOpen);
+        loadWhenOpen();
+
+        if (!("showPopover" in HTMLElement.prototype)) continue;
+        const preview = document.createElement("div");
+        preview.className = "section-preview-panel";
+        preview.popover = "auto";
+        preview.setAttribute("aria-hidden", "true");
+        document.body.append(preview);
+
+        let closeTimer;
+        function closePreview() {
+          clearTimeout(closeTimer);
+          preview.hidePopover();
+        }
+        function scheduleClose() {
+          clearTimeout(closeTimer);
+          closeTimer = setTimeout(closePreview, 180);
+        }
+        function positionPreview() {
+          const anchor = link.getBoundingClientRect();
+          const x = Math.max(8, Math.min(anchor.left, document.documentElement.clientWidth - preview.offsetWidth - 8));
+          const y = preview.offsetHeight + 16 <= window.innerHeight - anchor.bottom
+            ? anchor.bottom + 8
+            : Math.max(8, anchor.top - preview.offsetHeight - 8);
+          preview.style.left = `${x}px`;
+          preview.style.top = `${y}px`;
+        }
+        link.addEventListener("pointerenter", async event => {
+          if (event.pointerType !== "mouse" || marginFits.matches || toggle.checked) return;
+          clearTimeout(closeTimer);
+          const pieces = await loadPreview();
+          if (!pieces.length || !link.matches(":hover") || marginFits.matches || toggle.checked) return;
+          preview.replaceChildren(...pieces.map(piece => piece.cloneNode(true)));
+          for (const image of preview.querySelectorAll("img")) image.loading = "eager";
+          preview.showPopover();
+          positionPreview();
+        });
+        preview.addEventListener("load", () => {
+          if (preview.matches(":popover-open")) positionPreview();
+        }, true);
+        link.addEventListener("pointerleave", scheduleClose);
+        link.addEventListener("click", closePreview);
+        preview.addEventListener("pointerenter", () => clearTimeout(closeTimer));
+        preview.addEventListener("pointerleave", scheduleClose);
+        toggle.addEventListener("change", closePreview);
+        window.addEventListener("scroll", closePreview, { passive: true });
+        marginFits.addEventListener("change", closePreview);
+      }
+
+      for (const link of document.querySelectorAll("[data-edition-anchors]")) {
+        const destination = new URL(link.href);
+        const sharedAnchors = link.dataset.editionAnchors.split(" ");
+        const updateEditionLink = () => {
+          const anchor = location.hash.slice(1);
+          destination.hash = sharedAnchors.includes(anchor) ? anchor : "";
+          link.href = destination.href;
+        };
+        updateEditionLink();
+        window.addEventListener("hashchange", updateEditionLink);
+      }
+
+      const english = document.documentElement.lang.startsWith("en");
+      const controls = document.createElement("nav");
+      controls.className = "page-jump";
+      controls.setAttribute("aria-label", english ? "Page navigation" : "페이지 이동");
+
+      const page = document.scrollingElement;
+      const chapters = [...document.querySelectorAll('h3[id^="xref-"], h3 > .heading-anchor[id^="xref-"]')]
+        .filter(anchor => /^xref-[0-9]+[a-z]*$/.test(anchor.id));
+      const neighbors = document.getElementById("page-chapter-neighbors")?.dataset;
+      const buttons = new Map();
+
+      function chapterReached(anchor) {
+        // Fragment navigation stops above the heading by its CSS scroll margin.
+        const margin = Number.parseFloat(getComputedStyle(anchor).scrollMarginTop) || 0;
+        return anchor.getBoundingClientRect().top <= margin + 1;
+      }
+
+      function currentChapter() {
+        let first = 0;
+        let last = chapters.length;
+        while (first < last) {
+          const middle = Math.floor((first + last) / 2);
+          if (chapterReached(chapters[middle])) first = middle + 1;
+          else last = middle;
+        }
+
+        const scrollLimit = page.scrollHeight - page.clientHeight;
+        if (first < chapters.length && scrollLimit > 0 && page.scrollTop >= scrollLimit - 1) {
+          // A short chapter at the end may never reach the usual reading line.
+          const targetHeading = document.querySelector(":target")?.closest("h3");
+          const targetIndex = chapters.findIndex(anchor => anchor.closest("h3") === targetHeading);
+          return targetIndex >= first ? targetIndex : chapters.length - 1;
+        }
+        return first - 1;
+      }
+
+      function chapterTarget(direction) {
+        if (!chapters.length) return null;
+        const current = currentChapter();
+        const index = direction === "previous" ? current - 1 : current + 1;
+        const chapter = chapters[index];
+        return chapter ? "#" + chapter.id : neighbors?.[direction] ?? null;
+      }
+
+      for (const [action, label, down, count] of [
+        ["top", english ? "Go to top" : "맨 위로", false, 2],
+        ["previous", english ? "Previous chapter" : "이전 장", false, 1],
+        ["next", english ? "Next chapter" : "다음 장", true, 1],
+        ["bottom", english ? "Go to bottom" : "맨 아래로", true, 2],
+      ]) {
+        const button = document.createElement("button");
+        button.type = "button";
+        const icon = document.createElement("span");
+        icon.className = down ? "page-jump-icon is-down" : "page-jump-icon";
+        icon.setAttribute("aria-hidden", "true");
+        for (let i = 0; i < count; i++) icon.append(document.createElement("span"));
+        button.append(icon);
+        button.title = label;
+        button.setAttribute("aria-label", label);
+        button.addEventListener("click", () => {
+          if (action === "previous" || action === "next") {
+            const target = chapterTarget(action);
+            if (target) window.location.assign(target);
+          } else {
+            window.scrollTo({ top: action === "bottom" ? page.scrollHeight : 0, behavior: "instant" });
+          }
+        });
+        buttons.set(action, button);
+        controls.append(button);
+      }
+
+      function updateChapterButtons() {
+        for (const direction of ["previous", "next"]) {
+          buttons.get(direction).disabled = !chapterTarget(direction);
+        }
+      }
+
+      document.body.append(controls);
+      updateChapterButtons();
+      window.addEventListener("hashchange", updateChapterButtons);
+      window.addEventListener("scroll", updateChapterButtons, { passive: true });
+      window.addEventListener("resize", updateChapterButtons);
+    });
+  </script>
+<meta name="description" content="《더하기와 곱하기》 — J와 NumPy의 배열 연산 — 어떤 축을 맞추고 어떤 축을 합할까. 주요 내용: 같은 표에서 행을 보정할까, 열을 보정할까?, J에서는 연산에 넘길 덩어리부터 고른다, 논문의 Broadcastly는 무엇을 옮겼을까?, 행렬곱에서는 어느 첨자가 남을까?.">
+<link rel="canonical" href="https://yunskim.github.io/ko/notes/j-numpy-array-operations.html">
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">J와 NumPy의 배열 연산 — 어떤 축을 맞추고 어떤 축을
+합할까</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#같은-표에서-행을-보정할까-열을-보정할까"
+id="toc-같은-표에서-행을-보정할까-열을-보정할까">1. 같은 표에서 행을
+보정할까, 열을 보정할까?</a></li>
+<li><a href="#j에서는-연산에-넘길-덩어리부터-고른다"
+id="toc-j에서는-연산에-넘길-덩어리부터-고른다">2. J에서는 연산에 넘길
+덩어리부터 고른다</a></li>
+<li><a href="#논문의-broadcastly는-무엇을-옮겼을까"
+id="toc-논문의-broadcastly는-무엇을-옮겼을까">3. 논문의 Broadcastly는
+무엇을 옮겼을까?</a></li>
+<li><a href="#행렬곱에서는-어느-첨자가-남을까"
+id="toc-행렬곱에서는-어느-첨자가-남을까">4. 행렬곱에서는 어느 첨자가
+남을까?</a></li>
+<li><a href="#여러-행렬을-한-번에-곱하면-두-규칙이-어디에서-만날까"
+id="toc-여러-행렬을-한-번에-곱하면-두-규칙이-어디에서-만날까">5. 여러
+행렬을 한 번에 곱하면 두 규칙이 어디에서 만날까?</a></li>
+</ul>
+</nav>
+<p><a href="../index.html">전체 목차</a> · <a
+href="../index.html#노트">노트 목록</a></p>
+<span id="j와-numpy의-배열-연산-어떤-축을-맞추고-어떤-축을-합할까"></span>
+<div class="key-question">
+<p><span class="key-question-label">핵심 질문</span></p>
+<p>표 하나와 짧은 숫자 목록을 받았을 때, 목록의 숫자를 각 행에 하나씩
+줄까, 각 열에 하나씩 줄까? 곱한 값을 더할 때는 어느 번호가 결과에서
+사라질까?</p>
+</div>
+<p>읽을 논문은 Marcin Żołek의 <em>Expressing NumPy Broadcasting via Verb
+Rank in J</em>이다. 2026년 9월 16일자 arXiv v2를 기준으로 읽었다. 논문은
+NumPy가 배열의 모양으로 반복 위치를 정하는 방식과 J가 동사의 랭크로
+처리할 덩어리를 정하는 방식을 연결한다. 3절에서 두 규칙을 설명하고
+4절에서 NumPy의 브로드캐스팅을 J의 랭크로 표현하는 방법을 구성한다. <a
+href="https://arxiv.org/abs/2609.16064v2">논문 정보</a> · <a
+href="https://arxiv.org/html/2609.16064v2">논문 원문</a></p>
+<h2 id="같은-표에서-행을-보정할까-열을-보정할까">1. 같은 표에서 행을
+보정할까, 열을 보정할까?</h2>
+<p>두 센서가 오전·정오·오후에 값을 한 번씩 기록했다. 행은 센서, 열은
+측정 시각이다.</p>
+<table>
+<thead>
+<tr>
+<th>센서</th>
+<th style="text-align: right;">오전</th>
+<th style="text-align: right;">정오</th>
+<th style="text-align: right;">오후</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>첫째</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">30</td>
+</tr>
+<tr>
+<td>둘째</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">60</td>
+</tr>
+</tbody>
+</table>
+<p>첫째 센서의 기록에는 모두
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>100</mn><annotation encoding="application/x-tex">100</annotation></semantics></math>을
+더하고 둘째에는 모두
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>200</mn><annotation encoding="application/x-tex">200</annotation></semantics></math>을
+더하고 싶다. NumPy에 길이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>인
+목록을 그대로 주면 표의 오른쪽 끝 축인 열의 길이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3</mn><annotation encoding="application/x-tex">3</annotation></semantics></math>과
+맞춰 보므로 오류가 난다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn><mo>,</mo><mn>200</mn></mrow><annotation encoding="application/x-tex">100,200</annotation></semantics></math>을
+두 행 한 열짜리 배열로 주면 각 행의 숫자를 그 행의 세 열에 적용한다.
+반면 길이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3</mn><annotation encoding="application/x-tex">3</annotation></semantics></math>인
+시각별 보정값을 그대로 주면 열 번호와 맞는다. <a
+href="https://numpy.org/doc/stable/user/basics.broadcasting.html">NumPy
+브로드캐스팅 규칙</a></p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>readings <span class="op">=</span> np.array([[<span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">30</span>], [<span class="dv">40</span>, <span class="dv">50</span>, <span class="dv">60</span>]])</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>sensor_offset <span class="op">=</span> np.array([<span class="dv">100</span>, <span class="dv">200</span>])</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>time_offset <span class="op">=</span> np.array([<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>])</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>by_sensor <span class="op">=</span> readings <span class="op">+</span> sensor_offset[:, <span class="va">None</span>]</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>by_time <span class="op">=</span> readings <span class="op">+</span> time_offset</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> by_sensor.tolist() <span class="op">==</span> [[<span class="dv">110</span>, <span class="dv">120</span>, <span class="dv">130</span>], [<span class="dv">240</span>, <span class="dv">250</span>, <span class="dv">260</span>]]</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> by_time.tolist() <span class="op">==</span> [[<span class="dv">11</span>, <span class="dv">22</span>, <span class="dv">33</span>], [<span class="dv">41</span>, <span class="dv">52</span>, <span class="dv">63</span>]]</span></code></pre></div>
+<p>두 계산 모두 결과의 모양은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2,3)</annotation></semantics></math>이다.
+달라진 것은 보정값을 센서 번호로 고를지 시각 번호로 고를지다.</p>
+<h2 id="j에서는-연산에-넘길-덩어리부터-고른다">2. J에서는 연산에 넘길
+덩어리부터 고른다</h2>
+<p>J에서 <strong>셀(cell)</strong>은 연산이 한 번에 받는 덩어리이고,
+<strong>프레임(frame)</strong>은 그 덩어리를 어디서 꺼낼지 표시하는 앞쪽
+축이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2,3)</annotation></semantics></math>
+표를 숫자 하나씩 보면 프레임은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2,3)</annotation></semantics></math>이다.
+한 행씩 보면 셀의 모양은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(3)</annotation></semantics></math>이고
+프레임은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2)</annotation></semantics></math>다.
+두 입력을 받는 동사는 왼쪽과 오른쪽에 적용할 셀 랭크를 각각 갖는다. <a
+href="https://arxiv.org/html/2609.16064v2#S3.SS1">논문 3.1절</a></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>하고 싶은 일</th>
+<th>NumPy에서 주는 모양</th>
+<th>J에서 덩어리를 읽는 법</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>센서마다 한 수 더하기</td>
+<td>표
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2,3)</annotation></semantics></math>과
+열
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2,1)</annotation></semantics></math></td>
+<td>숫자끼리 더한다. 프레임
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2)</annotation></semantics></math>가
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2,3)</annotation></semantics></math>의
+앞부분과 맞아 센서별 수를 그 행의 각 칸에 쓴다.</td>
+</tr>
+<tr>
+<td>각 센서에 같은 시각별 목록 더하기</td>
+<td>표
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2,3)</annotation></semantics></math>과
+목록
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(3)</annotation></semantics></math></td>
+<td>표에서 한 행씩, 다른 쪽에서 목록 하나를 통째로 받게 한다. 같은
+목록을 두 행에 적용한다.</td>
+</tr>
+</tbody>
+</table>
+<p>NumPy의 일반 브로드캐스팅은 오른쪽 끝부터 축 길이를 비교한다. 길이가
+같거나 한쪽이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>이면
+그 축을 맞출 수 있고, 왼쪽에 없는 축은 길이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>로
+본다. J에서는 셀을 먼저 떼고, 남은 프레임 중 짧은 쪽이 긴 쪽의 앞부분과
+맞는지 본다. 그래서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2,3)</annotation></semantics></math>과
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2)</annotation></semantics></math>를
+그대로 주면 NumPy의 원소별 덧셈에서는 모양이 맞지 않고, J의 기본 스칼라
+덧셈에서는 센서 번호끼리 맞는다. 여기서 셀의 랭크는 한 번의 계산에
+들어가는 배열의 축 개수다. <a
+href="https://arxiv.org/html/2609.16064v2#S3">논문 3절</a> · <a
+href="https://numpy.org/doc/stable/user/basics.broadcasting.html">NumPy
+브로드캐스팅 규칙</a></p>
+<h2 id="논문의-broadcastly는-무엇을-옮겼을까">3. 논문의 Broadcastly는
+무엇을 옮겼을까?</h2>
+<p>논문은 NumPy식으로 배열을 맞추는 <strong>Broadcastly</strong>라는
+연산자(adverb)를 J에서 구성한다. 한 번의 계산이 처리할 핵심 축과 반복에
+쓸 바깥 축을 먼저 나눈다. 다음으로 NumPy의 규칙에 따라 바깥 축을 맞춰
+어떤 셀을 반복 사용할지 정하고, 그 선택을 J의 랭크 지정으로 옮긴다. <a
+href="https://arxiv.org/html/2609.16064v2#S4">논문 4절의 알고리즘과
+구현</a></p>
+<p>예를 들어 이미
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2,1)</annotation></semantics></math>로
+놓은 센서 보정값을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2,3)</annotation></semantics></math>
+표에 더할 때, 첫째 축에서는 센서 번호를 맞추고 둘째 축에서는 같은
+보정값을 세 번 사용한다. 원소별 덧셈에서 한 번의 계산은 수 두 개를
+받는다. 행렬곱에서는 한 번의 계산 자체가 행렬 두 개를 받아 그 안에서
+합을 낸다. 논문이 옮기는 것은 그런 계산을 <strong>어떤 셀에, 어느
+위치에서 반복할지</strong> 정하는 방법이다.</p>
+<p>같은 결과를 내려면 대응하는 J 동사와 NumPy 함수가 같은 셀에서 같은
+계산을 해야 한다. NumPy 함수의 시그니처가 요구하는 최소 차원도 확인해야
+한다. 입력의 차원이 모자라면 NumPy가 거부하는 경우에도 J 동사는 그 입력
+전체를 셀로 받아 계산할 수 있다. <a
+href="https://arxiv.org/html/2609.16064v2#S4">논문 4절, 표 1 앞의
+가정</a> · <a
+href="https://numpy.org/doc/stable/reference/generated/numpy.ufunc.signature.html">NumPy의
+핵심 축</a></p>
+<h2 id="행렬곱에서는-어느-첨자가-남을까">4. 행렬곱에서는 어느 첨자가
+남을까?</h2>
+<p><a href="../volumes/02.html#xref-30-2" class="related-reference"
+data-preview="none">30.2절의 수축</a>에서 읽는 규칙
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ℓ</mi><annotation encoding="application/x-tex">\ell</annotation></semantics></math>을
+행
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\begin{pmatrix}2&amp;-1\end{pmatrix}</annotation></semantics></math>로
+적었다. 입력 벡터
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>의
+성분은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>,</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">3,4</annotation></semantics></math>이고,
+남길 벡터
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>의
+성분은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">1,3</annotation></semantics></math>이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>배와
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3</mn><annotation encoding="application/x-tex">3</annotation></semantics></math>배를
+각 열에 놓으면 행렬의 성분은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><mo>=</mo><msup><mi>v</mi><mi>i</mi></msup><msup><mi>w</mi><mi>k</mi></msup></mrow><annotation encoding="application/x-tex">M_{ik}=v^i w^k</annotation></semantics></math>가
+된다. 행 번호
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>는
+읽을 좌표이고, 열 번호
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>는
+남길
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>의
+좌표다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>9</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>12</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>6</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\begin{pmatrix}2&amp;-1\end{pmatrix}
+\begin{pmatrix}3&amp;9\\4&amp;12\end{pmatrix}
+=\begin{pmatrix}2&amp;6\end{pmatrix}.</annotation></semantics></math></p>
+<p>첫째 열에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>⋅</mo><mn>3</mn><mo>−</mo><mn>4</mn><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">2\cdot3-4=2</annotation></semantics></math>,
+둘째 열에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>⋅</mo><mn>9</mn><mo>−</mo><mn>12</mn><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">2\cdot9-12=6</annotation></semantics></math>이다.
+어느 열에서나 행 번호
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>를
+따라 곱해 더했다. 결과를 적을 때는 열 번호
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>만
+있으면 된다.</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>ell <span class="op">=</span> np.array([[<span class="dv">2</span>, <span class="op">-</span><span class="dv">1</span>]])</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>columns <span class="op">=</span> np.array([[<span class="dv">3</span>, <span class="dv">9</span>], [<span class="dv">4</span>, <span class="dv">12</span>]])</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>by_matmul <span class="op">=</span> ell <span class="op">@</span> columns</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>by_indices <span class="op">=</span> np.einsum(<span class="st">&quot;i,ik-&gt;k&quot;</span>, ell[<span class="dv">0</span>], columns)</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> by_matmul.tolist() <span class="op">==</span> [[<span class="dv">2</span>, <span class="dv">6</span>]]</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> by_indices.tolist() <span class="op">==</span> [<span class="dv">2</span>, <span class="dv">6</span>]</span></code></pre></div>
+<p><code>"i,ik-&gt;k"</code>에서 화살표 오른쪽의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>는
+결과 축이다. <code>@</code>는 행렬 모양
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,2)</annotation></semantics></math>를
+유지하고, 이 <code>einsum</code>은 길이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>인
+벡터를 돌려준다. J의 배열 내적에서도 왼쪽 배열의 마지막 축과 오른쪽
+배열의 첫 축을 짝지어 이와 같은 곱의 합을 계산할 수 있다. 이 예에서는
+여벡터가 벡터를 읽은 값
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\ell(v)</annotation></semantics></math>에
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>를
+곱한 결과다. <a
+href="https://numpy.org/doc/stable/reference/generated/numpy.einsum.html">NumPy
+einsum</a> · <a
+href="https://www.jsoftware.com/docs/help902/learning/22.htm">J의 배열
+내적</a></p>
+<h2 id="여러-행렬을-한-번에-곱하면-두-규칙이-어디에서-만날까">5. 여러
+행렬을 한 번에 곱하면 두 규칙이 어디에서 만날까?</h2>
+<p>모양이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2,1,2,3)</annotation></semantics></math>인
+배열
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>와
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,4,3,2)</annotation></semantics></math>인
+배열
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>를
+곱해 보자. NumPy의 <code>matmul</code>에서는 끝의 두 축이 한 번의
+행렬곱을 만드는 핵심 축이다. 앞의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2,1)</annotation></semantics></math>과
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,4)</annotation></semantics></math>는
+반복할 위치를 나타낸다. <a
+href="https://numpy.org/doc/stable/reference/generated/numpy.matmul.html">NumPy
+matmul</a></p>
+<ol type="1">
+<li>바깥의 두 모양을 맞추면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2,4)</annotation></semantics></math>다.
+행렬곱을 할 위치가 여덟 개 생긴다.</li>
+<li>위치마다
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2,3)</annotation></semantics></math>
+행렬과
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(3,2)</annotation></semantics></math>
+행렬을 곱한다. 안쪽 길이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3</mn><annotation encoding="application/x-tex">3</annotation></semantics></math>을
+따라 곱해 더하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2,2)</annotation></semantics></math>
+행렬이 나온다.</li>
+<li>여덟 결과를 바깥 위치에 맞춰 모으면 전체 모양은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2,4,2,2)</annotation></semantics></math>다.</li>
+</ol>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> np.arange(<span class="dv">12</span>).reshape(<span class="dv">2</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> np.arange(<span class="dv">24</span>).reshape(<span class="dv">1</span>, <span class="dv">4</span>, <span class="dv">3</span>, <span class="dv">2</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>result <span class="op">=</span> a <span class="op">@</span> b</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> result.shape <span class="op">==</span> (<span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">2</span>, <span class="dv">2</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> np.array_equal(result[<span class="dv">1</span>, <span class="dv">3</span>], a[<span class="dv">1</span>, <span class="dv">0</span>] <span class="op">@</span> b[<span class="dv">0</span>, <span class="dv">3</span>])</span></code></pre></div>
+<p>브로드캐스팅이 <strong>어느 위치에서 어느 행렬을 가져올지</strong>
+정하고, 수축이 <strong>그 두 행렬 안에서 어느 축을 따라 곱해
+더할지</strong> 정한다. 논문 3.2절에서 바깥 축과 핵심 축을 구분한 뒤,
+4절에서 바깥 축의 배치를 J의 랭크 지정으로 옮기는 과정을 따라가면 된다.
+<a href="https://arxiv.org/html/2609.16064v2#S3.SS2">논문 3.2절부터
+읽기</a></p>
+<div id="feedback-note" class="volume-feedback">
+<p><a
+href="mailto:addition.and.multiplication@gmail.com?subject=%E3%80%8A%EB%8D%94%ED%95%98%EA%B8%B0%EC%99%80%20%EA%B3%B1%ED%95%98%EA%B8%B0%E3%80%8B%20J%EC%99%80%20NumPy%EC%9D%98%20%EB%B0%B0%EC%97%B4%20%EC%97%B0%EC%82%B0%20%E2%80%94%20%EC%96%B4%EB%96%A4%20%EC%B6%95%EC%9D%84%20%EB%A7%9E%EC%B6%94%EA%B3%A0%20%EC%96%B4%EB%96%A4%20%EC%B6%95%EC%9D%84%20%ED%95%A9%ED%95%A0%EA%B9%8C%EC%97%90%20%EB%8C%80%ED%95%9C%20%EC%9D%98%EA%B2%AC">이
+부록에 의견 보내기</a></p>
+</div>
+<footer class="book-copyright"><p><small>© 2026 김연승</small></p></footer>
+</body>
+</html>
