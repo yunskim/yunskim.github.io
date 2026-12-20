@@ -18648,9 +18648,10 @@ href="#xref-25">25장</a> 직합과 사영.</p>
 읽을 수 있을까?</p>
 </div>
 <p>수 하나로 적기 어려운 것을 다루려고 우리는 스칼라에서 벡터로 관심을
-넓혔다. 벡터 하나만 보아서는 알 수 없는 것도 있다. 두 벡터가 이루는 각을
-알려면 두 벡터를 함께 보아야 한다. 벡터를 하나씩 읽는 데서 출발해,
-이제는 여러 벡터를 한 계산에 넣어 보자.</p>
+넓혔다. 벡터가 어떤 모양이어야 하는지는 정해져 있지 않다. 덧셈과
+스칼라곱을 정하고 그 연산들이 벡터공간의 법칙을 따르면, 숫자 배열도
+다항식도 하나의 벡터로 다룰 수 있다. 그런데 같은 배열도 무엇을
+계산하느냐에 따라 작은 벡터들의 묶음으로 보는 편이 편할 때가 있다.</p>
 <p><strong>CIFAR-10의 사진을 어떻게 묶어 볼까?</strong> CIFAR-10에는
 비행기, 고양이, 배 등을 찍은
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>32</mn><mo>×</mo><mn>32</mn></mrow><annotation encoding="application/x-tex">32\times32</annotation></semantics></math>
@@ -18668,16 +18669,18 @@ class="related-reference" data-preview="none">CIFAR-10의 예시 사진과
 href="https://docs.pytorch.org/docs/2.16/generated/torch.nn.Conv2d.html"
 class="related-reference" data-preview="none">PyTorch의 이미지 입력
 형식</a></p>
-<p>하지만 사진 두 장의 색을 비교하고 싶다면 먼저 사진 번호 두 개를
-고르는 편이 쉽다. 배열 전체를 사진
+<p>사진 두 장의 색을 비교하고 싶다면 먼저 사진 번호 두 개를 고르는 편이
+쉽다. 배열 전체를 사진
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>60</mn><mo>,</mo><mn>000</mn></mrow><annotation encoding="application/x-tex">60{,}000</annotation></semantics></math>장의
-묶음으로 보고, 사진 한 장을 꺼내면 성분이
+묶음으로 보고, 사진 한 장을 꺼내 그 픽셀값을 펼치면 성분이
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>,</mo><mn>072</mn></mrow><annotation encoding="application/x-tex">3{,}072</annotation></semantics></math>개인
-벡터 하나가 나온다. 그 사진 안에서 위치를 하나 더 고르면 빨강·초록·파랑
-세 성분을 가진 색 벡터가 나온다. 같은 자료라도 사진을 고를 때는
+벡터가 된다. 그 사진 안에서 위치를 하나 더 고르면 빨강·초록·파랑 세
+성분을 가진 색 벡터가 나온다. 같은 자료라도 사진을 고를 때는
 <strong>사진 벡터의 묶음</strong>으로, 픽셀을 비교할 때는 <strong>색
-벡터의 묶음</strong>으로 보는 것이 편하다. 이제 필요한 벡터를 골랐으니,
-그 벡터들을 함께 읽는 규칙을 만들 차례다.</p>
+벡터의 묶음</strong>으로 보는 것이 편하다.</p>
+<p>이제 이렇게 고른 벡터의 묶음을 다뤄 보자. 벡터마다 입력 자리를 하나씩
+주면, 사진 하나나 픽셀 하나를 바꿀 때 계산 결과가 어떻게 달라지는지 따로
+살펴볼 수 있다.</p>
 <p>제3부에서는 쌍대기저를 써서 벡터 하나의 좌표를 한 칸씩 읽었다.
 이번에는 두 벡터에서 한 값씩 읽어 곱해 보자. 가로 성분끼리, 세로
 성분끼리 곱해 더하는 것과, 서로 다른 방향의 성분을 곱해 빼는 것은 서로
