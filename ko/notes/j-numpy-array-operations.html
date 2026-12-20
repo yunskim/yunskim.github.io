@@ -1474,6 +1474,15 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a hr
 달라진 것은 보정값을 센서 번호로 고를지 시각 번호로 고를지다.</p>
 <h3 id="같은-보정값을-j에서는-어떻게-건넬까">4.1 같은 보정값을 J에서는
 어떻게 건넬까?</h3>
+<p>Python과 같은 표로 먼저 행별·열별 합을 내고 보정값도 더해 보자. 첫 두
+계산에서는 합에 넘기는 셀의 크기를 바꾼다. 마지막 계산에서
+<code>1 1</code>은 왼쪽 표에서 한 행씩, 오른쪽에서 목록 전체를 넘긴다는
+뜻이다.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode j"><code class="sourceCode j"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>readings <span class="bu">=:</span> <span class="dv">2</span> <span class="dv">3</span> <span class="op">$</span> <span class="dv">10</span> <span class="dv">20</span> <span class="dv">30</span> <span class="dv">40</span> <span class="dv">50</span> <span class="dv">60</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="op">+/</span> readings</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="op">+/&quot;</span><span class="dv">1</span> readings</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="dv">100</span> <span class="dv">200</span> <span class="op">+</span> readings</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>readings <span class="re">(</span><span class="op">+&quot;</span><span class="dv">1</span> <span class="dv">1</span><span class="re">)</span> <span class="dv">1</span> <span class="dv">2</span> <span class="dv">3</span></span></code></pre></div>
 <p>앞의 센서 표에 적용할 덩어리를 골라 보자. 행별 보정에서는 센서 번호가
 앞에서 맞고, 시각별 보정에서는 표의 각 행을 하나의 셀로 본다.</p>
 <table>
@@ -1612,47 +1621,85 @@ cm가 남는다. 같은 개체의 꽃받침 너비를 다룰 때는 그 품종�
 쓸지 배열 모양에 기록한 셈이다. <a
 href="https://numpy.org/doc/stable/reference/generated/numpy.mean.html">NumPy
 mean의 keepdims</a></p>
-<div class="sourceCode" id="cb2"><pre
-class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> urllib.request <span class="im">import</span> urlopen</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>url <span class="op">=</span> (</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;https://archive.ics.uci.edu/ml/machine-learning-databases&quot;</span></span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;/iris/bezdekIris.data&quot;</span></span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> urlopen(url, timeout<span class="op">=</span><span class="dv">20</span>) <span class="im">as</span> source:</span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    records <span class="op">=</span> np.loadtxt(source, delimiter<span class="op">=</span><span class="st">&quot;,&quot;</span>, dtype<span class="op">=</span><span class="bu">str</span>, encoding<span class="op">=</span><span class="st">&quot;utf-8&quot;</span>)</span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>values <span class="op">=</span> records[:, :<span class="dv">4</span>].astype(<span class="bu">float</span>)</span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>labels <span class="op">=</span> records[:, <span class="dv">4</span>]</span>
-<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>species <span class="op">=</span> (<span class="st">&quot;Iris-setosa&quot;</span>, <span class="st">&quot;Iris-versicolor&quot;</span>, <span class="st">&quot;Iris-virginica&quot;</span>)</span>
-<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>iris <span class="op">=</span> np.stack([values[labels <span class="op">==</span> name] <span class="cf">for</span> name <span class="kw">in</span> species])</span>
-<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> iris.shape <span class="op">==</span> (<span class="dv">3</span>, <span class="dv">50</span>, <span class="dv">4</span>)</span>
-<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="co"># 가운데 개체 축의 자리를 남기는 방법</span></span>
-<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>average <span class="op">=</span> iris.mean(axis<span class="op">=</span><span class="dv">1</span>, keepdims<span class="op">=</span><span class="va">True</span>)</span>
-<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>centered <span class="op">=</span> iris <span class="op">-</span> average</span>
-<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> average.shape <span class="op">==</span> (<span class="dv">3</span>, <span class="dv">1</span>, <span class="dv">4</span>)</span>
-<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a><span class="co"># J의 프레임 읽기를 Python으로 옮긴 계산</span></span>
-<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>grouped <span class="op">=</span> iris.transpose(<span class="dv">0</span>, <span class="dv">2</span>, <span class="dv">1</span>)</span>
-<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>group_average <span class="op">=</span> grouped.mean(axis<span class="op">=-</span><span class="dv">1</span>)</span>
-<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> group_average.shape <span class="op">==</span> (<span class="dv">3</span>, <span class="dv">4</span>)</span>
-<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>centered_by_group <span class="op">=</span> np.empty_like(grouped)</span>
-<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> kind, measure <span class="kw">in</span> np.ndindex(group_average.shape):</span>
-<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>    centered_by_group[kind, measure] <span class="op">=</span> (</span>
-<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>        grouped[kind, measure] <span class="op">-</span> group_average[kind, measure]</span>
-<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> np.allclose(centered_by_group.transpose(<span class="dv">0</span>, <span class="dv">2</span>, <span class="dv">1</span>), centered)</span>
-<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> np.allclose(centered.mean(axis<span class="op">=</span><span class="dv">1</span>), <span class="dv">0</span>)</span>
-<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(average[:, <span class="dv">0</span>, :].<span class="bu">round</span>(<span class="dv">3</span>))</span>
-<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(centered[<span class="dv">0</span>, <span class="dv">0</span>].<span class="bu">round</span>(<span class="dv">3</span>))  <span class="co"># [ 0.094  0.072 -0.062 -0.046]</span></span></code></pre></div>
-<p>마지막 검산은 품종별로, 그리고 측정 항목별로 평균을 다시 냈을 때 모두
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> urllib.request <span class="im">import</span> urlopen</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>url <span class="op">=</span> (</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;https://archive.ics.uci.edu/ml/machine-learning-databases&quot;</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;/iris/bezdekIris.data&quot;</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> urlopen(url, timeout<span class="op">=</span><span class="dv">20</span>) <span class="im">as</span> source:</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    records <span class="op">=</span> np.loadtxt(source, delimiter<span class="op">=</span><span class="st">&quot;,&quot;</span>, dtype<span class="op">=</span><span class="bu">str</span>, encoding<span class="op">=</span><span class="st">&quot;utf-8&quot;</span>)</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>values <span class="op">=</span> records[:, :<span class="dv">4</span>].astype(<span class="bu">float</span>)</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>labels <span class="op">=</span> records[:, <span class="dv">4</span>]</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>species <span class="op">=</span> (<span class="st">&quot;Iris-setosa&quot;</span>, <span class="st">&quot;Iris-versicolor&quot;</span>, <span class="st">&quot;Iris-virginica&quot;</span>)</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>iris <span class="op">=</span> np.stack([values[labels <span class="op">==</span> name] <span class="cf">for</span> name <span class="kw">in</span> species])</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> iris.shape <span class="op">==</span> (<span class="dv">3</span>, <span class="dv">50</span>, <span class="dv">4</span>)</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a><span class="co"># 가운데 개체 축의 자리를 남기는 방법</span></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>average <span class="op">=</span> iris.mean(axis<span class="op">=</span><span class="dv">1</span>, keepdims<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>centered <span class="op">=</span> iris <span class="op">-</span> average</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> average.shape <span class="op">==</span> (<span class="dv">3</span>, <span class="dv">1</span>, <span class="dv">4</span>)</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a><span class="co"># J의 프레임 읽기를 Python으로 옮긴 계산</span></span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>grouped <span class="op">=</span> iris.transpose(<span class="dv">0</span>, <span class="dv">2</span>, <span class="dv">1</span>)</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>group_average <span class="op">=</span> grouped.mean(axis<span class="op">=-</span><span class="dv">1</span>)</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> group_average.shape <span class="op">==</span> (<span class="dv">3</span>, <span class="dv">4</span>)</span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>centered_by_group <span class="op">=</span> np.empty_like(grouped)</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> kind, measure <span class="kw">in</span> np.ndindex(group_average.shape):</span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>    centered_by_group[kind, measure] <span class="op">=</span> (</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>        grouped[kind, measure] <span class="op">-</span> group_average[kind, measure]</span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> np.allclose(centered_by_group.transpose(<span class="dv">0</span>, <span class="dv">2</span>, <span class="dv">1</span>), centered)</span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> np.allclose(centered.mean(axis<span class="op">=</span><span class="dv">1</span>), <span class="dv">0</span>)</span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(average[:, <span class="dv">0</span>, :].<span class="bu">round</span>(<span class="dv">3</span>))</span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(centered[<span class="dv">0</span>, <span class="dv">0</span>].<span class="bu">round</span>(<span class="dv">3</span>))  <span class="co"># [ 0.094  0.072 -0.062 -0.046]</span></span></code></pre></div>
+<p>J에서도 <a
+href="https://archive.ics.uci.edu/ml/machine-learning-databases/iris/bezdekIris.data">정정값이
+들어 있는 같은 CSV</a>를 사용한다. 파일을 현재 디렉터리에
+<code>bezdekIris.data</code>라는 이름으로 둔다. 품종 순서가 맞으면
+<code>labels -: expected</code>는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>을
+돌려준다. 숫자 표를 <code>,</code>로 한 줄에 펼친 뒤
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo>,</mo><mn>50</mn><mo>,</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(3,50,4)</annotation></semantics></math>로
+모양을 바꾸면 품종별로 50개체씩 묶인다.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode j"><code class="sourceCode j"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>raw <span class="bu">=:</span> <span class="dv">1</span><span class="op">!:</span><span class="dv">1</span> <span class="op">&lt;</span> <span class="st">&#39;bezdekIris.data&#39;</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>raw <span class="bu">=:</span> raw <span class="op">#~</span> raw <span class="op">~:</span> <span class="dv">13</span> <span class="op">{</span> <span class="kw">a.</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>rows <span class="bu">=:</span> <span class="op">&lt;;.</span><span class="dv">_2</span> raw</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>rows <span class="bu">=:</span> rows <span class="op">#~</span> <span class="dv">0</span> <span class="op">&lt;</span> <span class="op">#&amp;&gt;</span> rows</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>split <span class="bu">=:</span> <span class="dv">3</span> <span class="re">: 0</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>  <span class="op">&lt;;.</span><span class="dv">_2</span> <span class="kw">y</span> <span class="op">,</span> <span class="st">&#39;,&#39;</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="re">)</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>fields <span class="bu">=:</span> <span class="op">&gt;</span> split<span class="op">&amp;.&gt;</span> rows</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>labels <span class="bu">=:</span> <span class="dv">4</span> <span class="op">{&quot;</span><span class="dv">1</span> fields</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>expected <span class="bu">=:</span> <span class="dv">50</span> <span class="op">#</span> <span class="st">&#39;Iris-setosa&#39;</span><span class="op">;</span><span class="st">&#39;Iris-versicolor&#39;</span><span class="op">;</span><span class="st">&#39;Iris-virginica&#39;</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>labels <span class="op">-:</span> expected</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>values <span class="bu">=:</span> <span class="dv">0</span> <span class="op">&quot;.</span> <span class="op">&gt;</span> <span class="dv">4</span> <span class="op">{.&quot;</span><span class="dv">1</span> fields</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>iris <span class="bu">=:</span> <span class="dv">3</span> <span class="dv">50</span> <span class="dv">4</span> <span class="op">$</span> <span class="op">,</span> values</span></code></pre></div>
+<p>개체 축을 끝으로 옮기고 길이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>50</mn><annotation encoding="application/x-tex">50</annotation></semantics></math>인
+셀마다 평균을 낸다. 그룹별 평균을 뺀 뒤 Python에서 쓴 축 순서로 돌려놓고
+첫 setosa 개체의 네 값을 읽는다.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode j"><code class="sourceCode j"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>grouped <span class="bu">=:</span> <span class="dv">0</span> <span class="dv">2</span> <span class="dv">1</span> <span class="op">|:</span> iris</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>mean <span class="bu">=:</span> <span class="op">+/</span> <span class="op">%</span> <span class="op">#</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>average <span class="bu">=:</span> mean<span class="op">&quot;</span><span class="dv">1</span> grouped</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>centered <span class="bu">=:</span> grouped <span class="op">-</span> average</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>average</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>centered_original <span class="bu">=:</span> <span class="dv">0</span> <span class="dv">2</span> <span class="dv">1</span> <span class="op">|:</span> centered</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="dv">0</span> <span class="op">{</span> <span class="dv">0</span> <span class="op">{</span> centered_original</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="op">*./</span> <span class="dv">1e_12</span> <span class="op">&gt;</span> <span class="op">|</span> <span class="op">,</span> mean<span class="op">&quot;</span><span class="dv">1</span> centered</span></code></pre></div>
+<p>두 실행에서 평균표와 첫 개체의 중심화 값이 일치한다. J는 음수 앞에
+<code>_</code>를 쓰므로 <code>_0.062</code>는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>0.062</mn></mrow><annotation encoding="application/x-tex">-0.062</annotation></semantics></math>를
+뜻한다. 마지막 검산은 품종별·측정 항목별로 평균을 다시 냈을 때 모두
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>에
-가까운지 확인한다. 개체의 원래 값 대신 같은 품종 평균에서 얼마나
-떨어졌는지를 기록한 결과다.</p>
+가까운지 확인한다.</p>
 <h2 id="논문의-broadcastly는-무엇을-옮겼을까">5. 논문의 Broadcastly는
 무엇을 옮겼을까?</h2>
 <p>논문은 NumPy식으로 배열을 맞추는 <strong>Broadcastly</strong>라는
@@ -1717,15 +1764,15 @@ data-preview="none">30.2절의 수축</a>에서 읽는 규칙
 따라 곱해 더했다. 결과를 적을 때는 열 번호
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>만
 있으면 된다.</p>
-<div class="sourceCode" id="cb3"><pre
-class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>ell <span class="op">=</span> np.array([[<span class="dv">2</span>, <span class="op">-</span><span class="dv">1</span>]])</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>columns <span class="op">=</span> np.array([[<span class="dv">3</span>, <span class="dv">9</span>], [<span class="dv">4</span>, <span class="dv">12</span>]])</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>by_matmul <span class="op">=</span> ell <span class="op">@</span> columns</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>by_indices <span class="op">=</span> np.einsum(<span class="st">&quot;i,ik-&gt;k&quot;</span>, ell[<span class="dv">0</span>], columns)</span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> by_matmul.tolist() <span class="op">==</span> [[<span class="dv">2</span>, <span class="dv">6</span>]]</span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> by_indices.tolist() <span class="op">==</span> [<span class="dv">2</span>, <span class="dv">6</span>]</span></code></pre></div>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>ell <span class="op">=</span> np.array([[<span class="dv">2</span>, <span class="op">-</span><span class="dv">1</span>]])</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>columns <span class="op">=</span> np.array([[<span class="dv">3</span>, <span class="dv">9</span>], [<span class="dv">4</span>, <span class="dv">12</span>]])</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>by_matmul <span class="op">=</span> ell <span class="op">@</span> columns</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>by_indices <span class="op">=</span> np.einsum(<span class="st">&quot;i,ik-&gt;k&quot;</span>, ell[<span class="dv">0</span>], columns)</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> by_matmul.tolist() <span class="op">==</span> [[<span class="dv">2</span>, <span class="dv">6</span>]]</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> by_indices.tolist() <span class="op">==</span> [<span class="dv">2</span>, <span class="dv">6</span>]</span></code></pre></div>
 <p><code>"i,ik-&gt;k"</code>에서 화살표 오른쪽의
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>는
 결과 축이다. <code>@</code>는 행렬 모양
@@ -1740,6 +1787,14 @@ href="https://numpy.org/doc/stable/reference/generated/numpy.einsum.html">NumPy
 einsum</a> · <a
 href="https://www.jsoftware.com/docs/help902/learning/22.htm">J의 배열
 내적</a></p>
+<p>J에서 같은 행렬곱은 배열 내적에 두 표를 주면 된다. 첫째 열에서는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>,
+둘째 열에서는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>6</mn><annotation encoding="application/x-tex">6</annotation></semantics></math>이
+나온다.</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode j"><code class="sourceCode j"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>ell <span class="bu">=:</span> <span class="dv">1</span> <span class="dv">2</span> <span class="op">$</span> <span class="dv">2</span> <span class="dv">_1</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>columns <span class="bu">=:</span> <span class="dv">2</span> <span class="dv">2</span> <span class="op">$</span> <span class="dv">3</span> <span class="dv">9</span> <span class="dv">4</span> <span class="dv">12</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>ell <span class="re">(</span><span class="op">+/</span> <span class="op">.</span> <span class="op">*</span><span class="re">)</span> columns</span></code></pre></div>
 <h3 id="j에서는-합할-축을-어디에-둘까">6.1 J에서는 합할 축을 어디에
 둘까?</h3>
 <p><strong>배열 두 개를 곱해 수축한다.</strong> J의 배열 내적
@@ -1851,7 +1906,17 @@ style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>가
 사라지고, 앞의 행렬곱과 같은
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>6</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2,6)</annotation></semantics></math>을
-얻는다.</p>
+얻는다. 앞서 고른
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>,</mo><mi>ℓ</mi><mo>,</mo><mi>w</mi></mrow><annotation encoding="application/x-tex">v,\ell,w</annotation></semantics></math>로
+세 축짜리 배열을 만들고, 처음 두 축을 함께 움직여 대각 성분을 고른다.
+아래 <code>0 1 ; 2</code>는 처음 두 축을 하나로 묶고 셋째 축은 따로
+두라는 뜻이다.</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode j"><code class="sourceCode j"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="op">v</span> <span class="bu">=:</span> <span class="dv">3</span> <span class="dv">4</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>w <span class="bu">=:</span> <span class="dv">1</span> <span class="dv">3</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>tensor <span class="bu">=:</span> <span class="re">(</span><span class="op">v</span> <span class="op">*/</span> <span class="op">,</span> ell<span class="re">)</span> <span class="op">*/</span> w</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>diagonal <span class="bu">=:</span> <span class="re">(</span><span class="dv">0</span> <span class="dv">1</span> <span class="op">;</span> <span class="dv">2</span><span class="re">)</span> <span class="op">|:</span> tensor</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>diagonal</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="op">+/</span> diagonal</span></code></pre></div>
 <h3 id="합할-축이-가운데-있으면-어디로-옮길까">6.2 합할 축이 가운데
 있으면 어디로 옮길까?</h3>
 <p>왼쪽 배열
@@ -1923,20 +1988,34 @@ einsum</a></p>
 </tr>
 </tbody>
 </table>
-<div class="sourceCode" id="cb4"><pre
-class="sourceCode python"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.arange(<span class="dv">24</span>).reshape(<span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>)  <span class="co"># (a, i, k)</span></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> np.arange(<span class="dv">15</span>).reshape(<span class="dv">5</span>, <span class="dv">3</span>)     <span class="co"># (b, i)</span></span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>by_layout <span class="op">=</span> x.transpose(<span class="dv">0</span>, <span class="dv">2</span>, <span class="dv">1</span>) <span class="op">@</span> y.T</span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>by_axes <span class="op">=</span> np.tensordot(x, y, axes<span class="op">=</span>([<span class="dv">1</span>], [<span class="dv">1</span>]))</span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>by_labels <span class="op">=</span> np.einsum(<span class="st">&quot;aik,bi-&gt;akb&quot;</span>, x, y)</span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> by_layout.shape <span class="op">==</span> (<span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">5</span>)</span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> np.array_equal(by_layout, by_axes)</span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> np.array_equal(by_layout, by_labels)</span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> by_layout[<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">2</span>] <span class="op">==</span> <span class="dv">1</span> <span class="op">*</span> <span class="dv">6</span> <span class="op">+</span> <span class="dv">5</span> <span class="op">*</span> <span class="dv">7</span> <span class="op">+</span> <span class="dv">9</span> <span class="op">*</span> <span class="dv">8</span> <span class="op">==</span> <span class="dv">113</span></span></code></pre></div>
+<div class="sourceCode" id="cb9"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.arange(<span class="dv">24</span>).reshape(<span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>)  <span class="co"># (a, i, k)</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> np.arange(<span class="dv">15</span>).reshape(<span class="dv">5</span>, <span class="dv">3</span>)     <span class="co"># (b, i)</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>by_layout <span class="op">=</span> x.transpose(<span class="dv">0</span>, <span class="dv">2</span>, <span class="dv">1</span>) <span class="op">@</span> y.T</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>by_axes <span class="op">=</span> np.tensordot(x, y, axes<span class="op">=</span>([<span class="dv">1</span>], [<span class="dv">1</span>]))</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>by_labels <span class="op">=</span> np.einsum(<span class="st">&quot;aik,bi-&gt;akb&quot;</span>, x, y)</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> by_layout.shape <span class="op">==</span> (<span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">5</span>)</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> np.array_equal(by_layout, by_axes)</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> np.array_equal(by_layout, by_labels)</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> by_layout[<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">2</span>] <span class="op">==</span> <span class="dv">1</span> <span class="op">*</span> <span class="dv">6</span> <span class="op">+</span> <span class="dv">5</span> <span class="op">*</span> <span class="dv">7</span> <span class="op">+</span> <span class="dv">9</span> <span class="op">*</span> <span class="dv">8</span> <span class="op">==</span> <span class="dv">113</span></span></code></pre></div>
+<p>J에서도
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>축을
+내적이 만나는 위치로 옮겨 같은 결과를 얻는다. 아래에서 왼쪽 배열의
+순서를 바꾸고 오른쪽 배열의 행과 열을 맞바꾼다. 마지막 줄은 Python과
+같은 위치인
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,1,2)</annotation></semantics></math>의
+값
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>113</mn><annotation encoding="application/x-tex">113</annotation></semantics></math>을
+읽는다.</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode j"><code class="sourceCode j"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">x</span> <span class="bu">=:</span> <span class="op">i.</span> <span class="dv">2</span> <span class="dv">3</span> <span class="dv">4</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="kw">y</span> <span class="bu">=:</span> <span class="op">i.</span> <span class="dv">5</span> <span class="dv">3</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>result <span class="bu">=:</span> <span class="re">(</span><span class="dv">0</span> <span class="dv">2</span> <span class="dv">1</span> <span class="op">|:</span> <span class="kw">x</span><span class="re">)</span> <span class="re">(</span><span class="op">+/</span> <span class="op">.</span> <span class="op">*</span><span class="re">)</span> <span class="re">(</span><span class="op">|:</span> <span class="kw">y</span><span class="re">)</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="op">$</span> result</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="dv">2</span> <span class="op">{</span> <span class="dv">1</span> <span class="op">{</span> <span class="dv">0</span> <span class="op">{</span> result</span></code></pre></div>
 <p>두 배열에서 합할 축을 맞출 때는 <strong>같은 번호가 무엇을
 가리키는지도</strong> 확인한다. <a href="../volumes/02.html#xref-30-2"
 class="related-reference" data-preview="none">30.2절</a>에서는
@@ -1975,13 +2054,13 @@ matmul</a></p>
 <li>여덟 결과를 바깥 위치에 맞춰 모으면 전체 모양은
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2,4,2,2)</annotation></semantics></math>다.</li>
 </ol>
-<div class="sourceCode" id="cb5"><pre
-class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> np.arange(<span class="dv">12</span>).reshape(<span class="dv">2</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>)</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> np.arange(<span class="dv">24</span>).reshape(<span class="dv">1</span>, <span class="dv">4</span>, <span class="dv">3</span>, <span class="dv">2</span>)</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>result <span class="op">=</span> a <span class="op">@</span> b</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> result.shape <span class="op">==</span> (<span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">2</span>, <span class="dv">2</span>)</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> np.array_equal(result[<span class="dv">1</span>, <span class="dv">3</span>], a[<span class="dv">1</span>, <span class="dv">0</span>] <span class="op">@</span> b[<span class="dv">0</span>, <span class="dv">3</span>])</span></code></pre></div>
+<div class="sourceCode" id="cb11"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> np.arange(<span class="dv">12</span>).reshape(<span class="dv">2</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>)</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> np.arange(<span class="dv">24</span>).reshape(<span class="dv">1</span>, <span class="dv">4</span>, <span class="dv">3</span>, <span class="dv">2</span>)</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>result <span class="op">=</span> a <span class="op">@</span> b</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> result.shape <span class="op">==</span> (<span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">2</span>, <span class="dv">2</span>)</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> np.array_equal(result[<span class="dv">1</span>, <span class="dv">3</span>], a[<span class="dv">1</span>, <span class="dv">0</span>] <span class="op">@</span> b[<span class="dv">0</span>, <span class="dv">3</span>])</span></code></pre></div>
 <p>브로드캐스팅이 <strong>어느 위치에서 어느 행렬을 가져올지</strong>
 정하고, 수축이 <strong>그 두 행렬 안에서 어느 축을 따라 곱해
 더할지</strong> 정한다. 논문 3.2절에서 바깥 축과 핵심 축을 구분한 뒤,
