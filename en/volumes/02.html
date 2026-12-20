@@ -14824,53 +14824,35 @@ Several Inputs</h2>
 one vector to a rule with several slots?</p>
 </div>
 <p>We moved from scalars to vectors to work with things that are hard to
-describe with a single number. A vector can take many forms. Once we
-define addition and scalar multiplication and these operations satisfy
-the vector space axioms, we can treat an array of numbers or a
-polynomial as a vector. Depending on the calculation, it can be easier
-to think of the same array as a collection of smaller vectors.</p>
-<p><strong>How do we read an array?</strong> An array arranges values so
-we can look them up by position. In a table of numbers, choosing the
-second row and third column picks out one value. If we stack several
-tables of the same size, we first choose a table, then a row and a
-column within it. Each direction in which we choose a position is called
-an <strong>axis</strong>. A single table has two axes for rows and
-columns. Stacking tables adds an axis for choosing which table to
-read.</p>
-<p>We can also lay the pixel values stored on a computer out in one
-line. For example, if we store
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mo>,</mo><mn>255</mn><mo>,</mo><mn>128</mn></mrow><annotation encoding="application/x-tex">10,255,128</annotation></semantics></math>
-in one byte each, we can write those bytes in hexadecimal as
-<code>0A FF 80</code>. The hexadecimal notation shows the value of each
-byte, and the array axes tell us which image, colour channel and
-position the value belongs to.</p>
-<p><strong>How can we group the images in CIFAR-10?</strong> CIFAR-10
-contains
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>60</mn><mo>,</mo><mn>000</mn></mrow><annotation encoding="application/x-tex">60{,}000</annotation></semantics></math>
-colour images of aeroplanes, cats, ships and other subjects, each
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>32</mn><mo>×</mo><mn>32</mn></mrow><annotation encoding="application/x-tex">32\times32</annotation></semantics></math>
-pixels. Stack their pixel values in one format PyTorch uses, with axes
-for image number, colour channel, row and column, and we get one array
-of shape
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>60</mn><mo>,</mo><mn>000</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>32</mn><mo>,</mo><mn>32</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(60{,}000,3,32,32)</annotation></semantics></math>.
-Lay all the numbers out in a row and we can also view the array as one
-vector with
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>184</mn><mo>,</mo><mn>320</mn><mo>,</mo><mn>000</mn></mrow><annotation encoding="application/x-tex">184{,}320{,}000</annotation></semantics></math>
-entries. <a href="https://cave.cs.toronto.edu/kriz/cifar.html"
+describe with a single number. If addition and scalar multiplication
+satisfy the vector space axioms, arrays and polynomials can be vectors
+too.</p>
+<p><strong>How do we read an array?</strong> In a table, choosing a row
+and a column picks out one entry. If we stack several tables, we also
+choose a table number. Each direction in which we choose a position is
+an <strong>axis</strong> of the array.</p>
+<p>CIFAR-10 groups its images in this way. Three colour channels make
+one image, and images are collected into batches. <a
+href="https://cave.cs.toronto.edu/kriz/cifar.html"
 class="related-reference" data-preview="none">CIFAR-10 sample images and
-data format</a> · <a
-href="https://docs.pytorch.org/docs/2.16/generated/torch.nn.Conv2d.html"
-class="related-reference" data-preview="none">PyTorch’s image input
-format</a></p>
+data format</a></p>
 <figure id="fig-part-04-cifar10-hierarchy">
 <img src="../../assets/cifar10-image-hierarchy.en.svg"
-alt="Stack three RGB channel matrices to make one image. One original file groups 10,000 images into a batch. CIFAR-10 has five training batches and one test batch. The thumbnails and grids are schematic." />
+alt="Three channel matrices make one image. Grouping images into batches and then collecting the batches gives the full CIFAR-10 dataset." />
 <figcaption><a href="#fig-part-04-cifar10-hierarchy"
-class="figure-number">Part IV Figure 1</a> Stack three RGB channel
-matrices to make one image. One original file groups 10,000 images into
-a batch. CIFAR-10 has five training batches and one test batch. The
-thumbnails and grids are schematic.</figcaption>
+class="figure-number">Part IV Figure 1</a> Three channel matrices make
+one image. Grouping images into batches and then collecting the batches
+gives the full CIFAR-10 dataset.</figcaption>
 </figure>
+<p><strong>Why keep the axes?</strong> To pick one image, choose a batch
+and an image within that batch, then take its colour channels, rows and
+columns together. To compare colours at the same location in two images,
+hold the position fixed and take one colour vector from each image. What
+we treat as one vector depends on the calculation.</p>
+<details>
+<summary>
+Further reading · splitting an array into a frame and a cell
+</summary>
 <table id="tbl-part-04-cifar10-layout" class="numbered-table"
 data-reference-label="Part IV Table 1">
 <caption><a href="#tbl-part-04-cifar10-layout" class="table-number">Part
@@ -14917,36 +14899,21 @@ one vector?</caption>
 </tr>
 </tbody>
 </table>
-<p>To process one image at a time, choose the batch number and the image
-number within that batch along the first two axes. In J, these outer
-axes form the <strong>frame</strong>. The selected image’s channels,
-rows and columns make up the <strong>cell</strong> we process together.
-If we process all six batches as one unit, the frame is empty.</p>
-<p>Keeping the batch number gives the shape
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>6</mn><mo>,</mo><mn>10</mn><mo>,</mo><mn>000</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>32</mn><mo>,</mo><mn>32</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(6,10{,}000,3,32,32)</annotation></semantics></math>.
-In the earlier shape
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>60</mn><mo>,</mo><mn>000</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>32</mn><mo>,</mo><mn>32</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(60{,}000,3,32,32)</annotation></semantics></math>,
-the batch number and the image number within that batch are combined
-into one axis. Both shapes have the same number of pixel values when
-flattened.</p>
-<p><strong>Why keep the axes?</strong> Laying the pixel values out in
-one line keeps all the numbers. To recover the boundaries between images
-and channels, we need the original shape and storage order. With the
-axes in place, we can select one image by its image number. To compare
-the colour at the same location in two images, we hold the row and
-column fixed and change only the image number. To apply the same colour
-transformation to a whole batch, we can work through its images in turn.
-<strong>We can choose what to group into one vector to suit the
-calculation.</strong></p>
-<p><strong>When do we need two vectors?</strong> Suppose we want one
-brightness value from a pixel’s red, green and blue values. Put the
-weights for those three colours in a second vector, multiply
-corresponding entries and add the products. Holding the weights fixed
-lets us apply the same filter to several pixels. Holding the pixel fixed
-lets us compare the brightness readings from different filters. With
-either input fixed, addition and scalar multiplication in the other
-carry through to the brightness calculation. Giving each input its own
-slot and <strong>checking linearity one slot at a time</strong> is the
+<p>When we read one image, J calls the first two axes that pick it out
+the <strong>frame</strong>, and the channels, rows and columns we read
+together the <strong>cell</strong>. When we read the whole array at
+once, the frame is empty. <a
+href="https://docs.pytorch.org/docs/2.16/generated/torch.nn.Conv2d.html"
+class="related-reference" data-preview="none">PyTorch’s image input
+format</a></p>
+</details>
+<p><strong>When do we need two vectors?</strong> To read a pixel’s
+brightness, put its red, green and blue values in one vector and the
+weights for those colours in another. Multiply corresponding entries and
+add the products. Fix the weights to apply one filter to several pixels,
+or fix the pixel to compare several filters. With either input fixed,
+addition and scalar multiplication in the other carry through to the
+result. <strong>Checking linearity one slot at a time</strong> is the
 starting point for bilinearity.
 <input type="checkbox" id="sn-part-04-ml-nonlinearity" class="margin-toggle"><label for="sn-part-04-ml-nonlinearity" class="sidenote-number" aria-label="Open the sidenote on nonlinear operations in machine learning">1</label><span
 class="sidenote"><sup>1</sup> In machine learning, we can represent an
