@@ -724,9 +724,14 @@
         margin-top: 0.2rem;
       }
 
-      body > p:has(> .figure-source) + figure:has(> figcaption) {
+      body > p:has(> .figure-source) + figure:has(> figcaption),
+      body > figure:has(> img.caption-below) {
         display: block;
         max-width: var(--reading-width);
+      }
+
+      body > figure:has(> img.caption-below) > figcaption {
+        margin-top: 0.6rem;
       }
     }
 
@@ -963,6 +968,18 @@
         return previewPages.get(address);
       }
 
+      function clonePreviewContent(source, url) {
+        const clone = source.cloneNode(true);
+        clone.removeAttribute("id");
+        for (const node of clone.querySelectorAll("[id]")) node.removeAttribute("id");
+        for (const anchor of clone.querySelectorAll("a")) anchor.replaceWith(...anchor.childNodes);
+        for (const control of clone.querySelectorAll("script,button,input,iframe,select,textarea")) control.remove();
+        for (const image of clone.querySelectorAll("img[src]")) {
+          image.src = new URL(image.getAttribute("src"), url).href;
+        }
+        return clone;
+      }
+
       function previewPieces(target, url) {
         if (target.matches("figure")) {
           const media = target.querySelector("img, svg");
@@ -984,23 +1001,14 @@
           if (caption) {
             const line = document.createElement("span");
             line.className = "section-preview-caption";
-            line.textContent = caption.textContent.trim();
+            // Keep MathML markup so its TeX annotation stays hidden.
+            line.append(...clonePreviewContent(caption, url).childNodes);
             figure.append(line);
           }
           return [figure];
         }
         const items = target.matches("math,table") ? [target] : [...target.querySelectorAll("math")];
-        return items.map(item => {
-          const clone = item.cloneNode(true);
-          clone.removeAttribute("id");
-          for (const node of clone.querySelectorAll("[id]")) node.removeAttribute("id");
-          for (const anchor of clone.querySelectorAll("a")) anchor.replaceWith(...anchor.childNodes);
-          for (const control of clone.querySelectorAll("script,button,input,iframe,select,textarea")) control.remove();
-          for (const image of clone.querySelectorAll("img[src]")) {
-            image.src = new URL(image.getAttribute("src"), url).href;
-          }
-          return clone;
-        });
+        return items.map(item => clonePreviewContent(item, url));
       }
 
       for (const [index, link] of [...document.querySelectorAll('a.reading-material[data-preview="ready"]')].entries()) {
@@ -31856,7 +31864,7 @@ class="figure-ref reading-material" data-preview="ready">그림
 29.1</a>에서 왼쪽의 값 하나와 위쪽의 값 하나를 골라 그 둘이 만나는 칸을
 보자.</p>
 <figure id="fig-29-product-basis-grid">
-<img src="../assets/tensor-product-basis-grid.svg"
+<img src="../assets/tensor-product-basis-grid.svg" class="caption-below"
 alt="왼쪽은 v에서 읽은 값, 위는 w에서 읽은 값이다. 예를 들어 e^1(v)=2인 행과 f^2(w)=5인 열이 만나는 칸에는 곱기저 e_1\otimes f_2와 그 좌표 2\cdot5=10이 함께 놓인다." />
 <figcaption><a href="#fig-29-product-basis-grid"
 class="figure-number">그림 29.1</a> 왼쪽은
