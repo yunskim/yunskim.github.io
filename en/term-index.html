@@ -660,9 +660,14 @@
         margin-top: 0.2rem;
       }
 
-      body > p:has(> .figure-source) + figure:has(> figcaption) {
+      body > p:has(> .figure-source) + figure:has(> figcaption),
+      body > figure:has(> img.caption-below) {
         display: block;
         max-width: var(--reading-width);
+      }
+
+      body > figure:has(> img.caption-below) > figcaption {
+        margin-top: 0.6rem;
       }
     }
 
@@ -899,6 +904,18 @@
         return previewPages.get(address);
       }
 
+      function clonePreviewContent(source, url) {
+        const clone = source.cloneNode(true);
+        clone.removeAttribute("id");
+        for (const node of clone.querySelectorAll("[id]")) node.removeAttribute("id");
+        for (const anchor of clone.querySelectorAll("a")) anchor.replaceWith(...anchor.childNodes);
+        for (const control of clone.querySelectorAll("script,button,input,iframe,select,textarea")) control.remove();
+        for (const image of clone.querySelectorAll("img[src]")) {
+          image.src = new URL(image.getAttribute("src"), url).href;
+        }
+        return clone;
+      }
+
       function previewPieces(target, url) {
         if (target.matches("figure")) {
           const media = target.querySelector("img, svg");
@@ -920,23 +937,14 @@
           if (caption) {
             const line = document.createElement("span");
             line.className = "section-preview-caption";
-            line.textContent = caption.textContent.trim();
+            // Keep MathML markup so its TeX annotation stays hidden.
+            line.append(...clonePreviewContent(caption, url).childNodes);
             figure.append(line);
           }
           return [figure];
         }
         const items = target.matches("math,table") ? [target] : [...target.querySelectorAll("math")];
-        return items.map(item => {
-          const clone = item.cloneNode(true);
-          clone.removeAttribute("id");
-          for (const node of clone.querySelectorAll("[id]")) node.removeAttribute("id");
-          for (const anchor of clone.querySelectorAll("a")) anchor.replaceWith(...anchor.childNodes);
-          for (const control of clone.querySelectorAll("script,button,input,iframe,select,textarea")) control.remove();
-          for (const image of clone.querySelectorAll("img[src]")) {
-            image.src = new URL(image.getAttribute("src"), url).href;
-          }
-          return clone;
-        });
+        return items.map(item => clonePreviewContent(item, url));
       }
 
       for (const [index, link] of [...document.querySelectorAll('a.reading-material[data-preview="ready"]')].entries()) {
