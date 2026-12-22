@@ -10675,6 +10675,13 @@ id="가우스-소거와-출력-기저변환-gaussian-elimination-change-of-basis
 <p><a href="#xref-23c">23C장</a>에서 <a href="#xref-21-4">21.4절</a>의
 예제를 다시 풀며 기저 선택, 각 열의 좌표변환, 해집합의 보존을 차근차근
 확인한다.</p>
+<p><a href="#lu-output-basis" class="related-reference"
+data-preview="none">43.6.2절의 LU 분해</a>에서는 새 출력 기저의 열이
+아래삼각행렬
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>에
+어떻게 모이고, 같은 사상을 그 기저로 읽으면 왜 위삼각행렬
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>가
+되는지 계산한다.</p>
 <h4
 id="같은-공간의-연산자와-닮음-p¹ap의-의미-similarity"><span id="xref-23-3" class="heading-anchor" aria-hidden="true"></span><span id="233-같은-공간의-연산자와-닮음-p¹ap의-의미" class="heading-anchor" aria-hidden="true"></span>23.3 같은 공간의
 연산자와 닮음: P⁻¹AP의 의미 (similarity)</h4>
@@ -49758,35 +49765,235 @@ download="matrix-decompositions.py">Python</a></p>
 <h4
 id="lu-분해와-여러-우변.-lu-decomposition"><span id="xref-43-6" class="heading-anchor" aria-hidden="true"></span><span id="436-lu-분해와-여러-우변" class="heading-anchor" aria-hidden="true"></span>43.6 LU 분해와 여러 우변 (LU
 decomposition)</h4>
-<p>소거할 때 쓰는 배수를 아래삼각행렬에 모으면
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mi>A</mi><mo>=</mo><mi>L</mi><mi>U</mi></mrow><annotation encoding="application/x-tex">PA=LU</annotation></semantics></math>가
-된다.
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>는
-안정적인 피벗을 고르는 행 교환이다. 여러
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>에
-대한
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>x</mi><mo>=</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">Ax=b</annotation></semantics></math>에서
-같은 분해를 재사용해, 매번 아래삼각계와 위삼각계만 푼다.</p>
+<p>같은 계수행렬로 여러 연립방정식을 풀 때, 가우스 소거를 한 번만 하고
+그 결과를 다시 쓸 수 있을까? 소거해서 얻은 위삼각행렬
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>와,
+소거를 되돌리는 데 필요한 아래삼각행렬
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>을
+함께 기록해 보자.</p>
+<h5 id="lu-elimination-factors">43.6.1 가우스 소거에서 두 삼각인자를
+얻는다 (Gaussian elimination)</h5>
+<p>둘째 행의 첫 칸
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4</mn><annotation encoding="application/x-tex">4</annotation></semantics></math>를
+지우려면 첫째 행의 두 배를 둘째 행에서 뺀다. 이 연산을 하는 행렬이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>E</mi><annotation encoding="application/x-tex">E</annotation></semantics></math>다.</p>
+<div id="eq-43-lu-elimination-step" class="numbered-equation"
+data-reference-label="(43.11)">
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>E</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>E</mi><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mi>U</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">A=\begin{bmatrix}2&amp;1\\4&amp;3\end{bmatrix},\qquad
+E=\begin{bmatrix}1&amp;0\\-2&amp;1\end{bmatrix},\qquad
+EA=\begin{bmatrix}2&amp;1\\0&amp;1\end{bmatrix}=U.</annotation></semantics></math></p>
+<a href="#eq-43-lu-elimination-step" class="equation-number">(43.11)</a>
+</div>
+<p>이제 거꾸로 첫째 행의 두 배를 둘째 행에 <strong>더하면</strong> 원래
+행렬을 되찾는다. 이때의 배수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>가
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>의
+둘째 행, 첫째 열에 들어간다.</p>
+<div id="eq-43-lu-reverse-elimination" class="numbered-equation"
+data-reference-label="(43.12)">
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><munder><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo accent="true">⏟</mo></munder><mrow><mi>L</mi><mo>=</mo><msup><mi>E</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup></mrow></munder><munder><munder><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo accent="true">⏟</mo></munder><mi>U</mi></munder><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mi>A</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\underbrace{\begin{bmatrix}1&amp;0\\2&amp;1\end{bmatrix}}_{L=E^{-1}}
+\underbrace{\begin{bmatrix}2&amp;1\\0&amp;1\end{bmatrix}}_{U}
+=\begin{bmatrix}2&amp;1\\4&amp;3\end{bmatrix}=A.</annotation></semantics></math></p>
+<a href="#eq-43-lu-reverse-elimination"
+class="equation-number">(43.12)</a>
+</div>
+<p>큰 행렬에도 같은 일을 열마다 적용한다. 피벗 행을 써서 그 아래의
+성분을 지우므로 소거 행렬은 대각이 모두
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>인
+아래삼각행렬이다. 그 역과 곱도 같은 모양이다. 행 교환 없이 소거가
+끝났다면, 모든 소거를 되돌리는 행렬이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>이고
+소거가 끝난 행렬이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>다.</p>
+<h5 id="lu-output-basis">43.6.2 출력 기저를 바꾸어 같은 사상을 읽는다
+(output basis change)</h5>
+<p><a href="#xref-23-2-1" class="related-reference"
+data-preview="none">23.2.1절의 출력 기저변환</a>으로 이 계산을 다시 읽어
+보자. 입력 기저는 그대로 두고, 출력 기저를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><msup><mi>E</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">L=E^{-1}</annotation></semantics></math>의
+두 열로 고른다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>의
+첫째 열은 새 기저의 첫째 벡터를 두 배 한 것이다. 둘째 열은 새 기저의 두
+벡터를 더한 것이다. 그래서 두 출력의 <strong>새 좌표</strong>를 열로
+쌓으면 바로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>가
+된다.</p>
+<div id="eq-43-lu-output-column-coordinates" class="numbered-equation"
+data-reference-label="(43.13)">
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>0</mn><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>1</mn><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>1</mn><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+\begin{pmatrix}2\\4\end{pmatrix}
+ &amp;=2\begin{pmatrix}1\\2\end{pmatrix}+0\begin{pmatrix}0\\1\end{pmatrix},\\
+\begin{pmatrix}1\\3\end{pmatrix}
+ &amp;=1\begin{pmatrix}1\\2\end{pmatrix}+1\begin{pmatrix}0\\1\end{pmatrix}.
+\end{aligned}</annotation></semantics></math></p>
+<a href="#eq-43-lu-output-column-coordinates"
+class="equation-number">(43.13)</a>
+</div>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>x</mi><mo>=</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">Ax=b</annotation></semantics></math>에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>도
+같은 출력 기저로 읽어야 한다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>L</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi>b</mi></mrow><annotation encoding="application/x-tex">L^{-1}b</annotation></semantics></math>를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>라
+쓰면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mi>x</mi><mo>=</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">Ux=y</annotation></semantics></math>가
+된다. 예를 들어
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>의
+기존 좌표가 아래와 같다면, 먼저 아래삼각계
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mi>y</mi><mo>=</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">Ly=b</annotation></semantics></math>를
+풀고 그다음 위삼각계
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mi>x</mi><mo>=</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">Ux=y</annotation></semantics></math>를
+푼다.</p>
+<div id="eq-43-lu-two-triangular-solves" class="numbered-equation"
+data-reference-label="(43.14)">
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>5</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>11</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>y</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>5</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>11</mn><mo>−</mo><mn>2</mn><mo>⋅</mo><mn>5</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>5</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>x</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mfrac><mrow><mn>5</mn><mo>−</mo><mn>1</mn></mrow><mn>2</mn></mfrac></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">b=\begin{pmatrix}5\\11\end{pmatrix},\qquad
+y=\begin{pmatrix}5\\11-2\cdot5\end{pmatrix}=\begin{pmatrix}5\\1\end{pmatrix},\qquad
+x=\begin{pmatrix}\frac{5-1}{2}\\1\end{pmatrix}=\begin{pmatrix}2\\1\end{pmatrix}.</annotation></semantics></math></p>
+<a href="#eq-43-lu-two-triangular-solves"
+class="equation-number">(43.14)</a>
+</div>
+<p>다음 우변이 들어오면 달라지는 것은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>와
+그 새 좌표
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>가
+같으므로 출력 기저를 담은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>과
+그 기저로 읽은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>를
+그대로 쓴다.</p>
+<h5 id="lu-row-pivoting">43.6.3 피벗을 위해 행을 교환한다 (PLU
+factorization)</h5>
+<p>첫째 열에서 절댓값이 가장 큰 성분을 피벗으로 삼으면, 위 예에서는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>와
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4</mn><annotation encoding="application/x-tex">4</annotation></semantics></math>
+중
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4</mn><annotation encoding="application/x-tex">4</annotation></semantics></math>가
+위로 온다. 두 행을 바꾸는 행렬을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>라
+하자. 바뀐 행에서 둘째 행의 첫 칸을 지우는 데 필요한 배수는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>2</mn><mn>4</mn></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{2}{4}=\frac12</annotation></semantics></math>다.</p>
+<div id="eq-43-lu-pivoted-example" class="numbered-equation"
+data-reference-label="(43.15)">
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>S</mi><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><munder><munder><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mfrac><mn>1</mn><mn>2</mn></mfrac></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo accent="true">⏟</mo></munder><msub><mi>L</mi><mi>p</mi></msub></munder><munder><munder><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mfrac><mn>1</mn><mn>2</mn></mfrac></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo accent="true">⏟</mo></munder><msub><mi>U</mi><mi>p</mi></msub></munder><mi>.</mi></mrow><annotation encoding="application/x-tex">S=\begin{bmatrix}0&amp;1\\1&amp;0\end{bmatrix},\qquad
+SA=\begin{bmatrix}4&amp;3\\2&amp;1\end{bmatrix}
+=\underbrace{\begin{bmatrix}1&amp;0\\\frac12&amp;1\end{bmatrix}}_{L_p}
+ \underbrace{\begin{bmatrix}4&amp;3\\0&amp;-\frac12\end{bmatrix}}_{U_p}.</annotation></semantics></math></p>
+<a href="#eq-43-lu-pivoted-example" class="equation-number">(43.15)</a>
+</div>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>A</mi><mo>=</mo><msub><mi>L</mi><mi>p</mi></msub><msub><mi>U</mi><mi>p</mi></msub></mrow><annotation encoding="application/x-tex">SA=L_pU_p</annotation></semantics></math>는
+행을 바꾼 쪽에서 분해를 적은 식이다. 원래 행렬로 돌아가는 순서로 쓰면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><msup><mi>S</mi><mi mathvariant="sans-serif">𝖳</mi></msup><msub><mi>L</mi><mi>p</mi></msub><msub><mi>U</mi><mi>p</mi></msub></mrow><annotation encoding="application/x-tex">A=S^{\mathsf T}L_pU_p</annotation></semantics></math>이고,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><msup><mi>S</mi><mi mathvariant="sans-serif">𝖳</mi></msup></mrow><annotation encoding="application/x-tex">P=S^{\mathsf T}</annotation></semantics></math>로
+두면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mi>P</mi><msub><mi>L</mi><mi>p</mi></msub><msub><mi>U</mi><mi>p</mi></msub></mrow><annotation encoding="application/x-tex">A=PL_pU_p</annotation></semantics></math>다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>x</mi><mo>=</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">Ax=b</annotation></semantics></math>는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>p</mi></msub><mi>y</mi><mo>=</mo><mi>S</mi><mi>b</mi></mrow><annotation encoding="application/x-tex">L_py=Sb</annotation></semantics></math>와
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>U</mi><mi>p</mi></msub><mi>x</mi><mo>=</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">U_px=y</annotation></semantics></math>라는
+두 삼각계로 푼다. 출력 기저의 열을 모은 행렬은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>S</mi><mi mathvariant="sans-serif">𝖳</mi></msup><msub><mi>L</mi><mi>p</mi></msub></mrow><annotation encoding="application/x-tex">S^{\mathsf T}L_p</annotation></semantics></math>이고,
+원래 출력 좌표를 새 좌표로 바꾸는 행렬은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>L</mi><mi>p</mi><mrow><mi>−</mi><mn>1</mn></mrow></msubsup><mi>S</mi></mrow><annotation encoding="application/x-tex">L_p^{-1}S</annotation></semantics></math>다.</p>
 <p><strong>계산 실습 — 행을 교환하는 LU 분해.</strong> <a
 href="../../examples/matrix-decompositions.py"
 download="matrix-decompositions.py">Python</a></p>
-<p><strong>같은 계수의 선형계를 여러 번 풀 때.</strong>
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">A=\begin{bmatrix}2&amp;1\\4&amp;3\end{bmatrix}</annotation></semantics></math>의
-둘째 행에서 첫째 행의 두 배를 빼면
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">U=\begin{bmatrix}2&amp;1\\0&amp;1\end{bmatrix}</annotation></semantics></math>가
-된다. 소거 배수
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>를
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">L=\begin{bmatrix}1&amp;0\\2&amp;1\end{bmatrix}</annotation></semantics></math>에
-넣으면
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mi>L</mi><mi>U</mi></mrow><annotation encoding="application/x-tex">A=LU</annotation></semantics></math>다.
-예를 들어
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>5</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>11</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">b=\begin{pmatrix}5\\11\end{pmatrix}</annotation></semantics></math>일
-때
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mi>y</mi><mo>=</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">Ly=b</annotation></semantics></math>에서
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>5</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">y=\begin{pmatrix}5\\1\end{pmatrix}</annotation></semantics></math>,
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mi>x</mi><mo>=</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">Ux=y</annotation></semantics></math>에서
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">x=\begin{pmatrix}2\\1\end{pmatrix}</annotation></semantics></math>를
-얻는다. 다음 우변에서도 같은 두 삼각행렬을 사용한다.</p>
+<h5 id="lpu-triangular-equivalence">43.6.4 삼각동치에서 순열이 표준형이
+된다 (triangular equivalence)</h5>
+<p>이번에는 가역 정사각행렬
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>의
+양쪽에 삼각행렬을 곱해 어떤 모양까지 정리할 수 있는지 묻는다. 왼쪽에는
+가역 아래삼각행렬을, 오른쪽에는 가역 위삼각행렬을 곱할 수 있을 때 서로
+<strong>삼각동치</strong>라고 한다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mi>L</mi><mi>P</mi><mi>U</mi></mrow><annotation encoding="application/x-tex">A=LPU</annotation></semantics></math>로
+쓰면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><msup><mi>L</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi>A</mi><msup><mi>U</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">P=L^{-1}AU^{-1}</annotation></semantics></math>이다.
+기저변환으로 보면 출력 기저를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>의
+열로, 입력 기저를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>U</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><annotation encoding="application/x-tex">U^{-1}</annotation></semantics></math>의
+열로 잡아 같은 사상을 순열행렬
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>로
+읽는 셈이다.</p>
+<p><strong>순열을 가운데에 놓으려면 피벗을 어떻게 골라야 할까?</strong>
+행을 제자리에 둔 채 왼쪽 열부터 읽는다. 매 열에서 아직 쓰지 않은 행 중
+값이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>이
+아닌 맨 위 행을 피벗으로 기록하고, 그 아래의 미사용 행만 소거한다.
+미사용 행은 이미 처리한 열들이 모두
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>이므로,
+새 소거가 앞 열의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>을
+되살리지 않는다. 가역행렬에서는 매 열에 고를 피벗이 있다. 그렇지 않으면
+그 열은 앞서 고른 피벗 행에만 값이 남고, 앞 열들의 선형결합이 된다.
+소거가 끝난 행렬을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mi>A</mi></mrow><annotation encoding="application/x-tex">EA</annotation></semantics></math>라
+하자. 피벗을 고른 순서로 행을 읽으면 위삼각행렬이 되므로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>P</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>E</mi><mi>A</mi><mo>=</mo><mi>U</mi></mrow><annotation encoding="application/x-tex">P^{\mathsf T}EA=U</annotation></semantics></math>로
+적을 수 있다. 먼저 행 순서를 되돌리고 그다음 소거를 되돌리면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><msup><mi>E</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi>P</mi><mi>U</mi><mo>=</mo><mi>L</mi><mi>P</mi><mi>U</mi></mrow><annotation encoding="application/x-tex">A=E^{-1}PU=LPU</annotation></semantics></math>다.</p>
+<p><strong>같은 행렬에서 두 순열을 비교해 보자.</strong> 위 예의 첫째
+열은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2,4)</annotation></semantics></math>다.
+절댓값이 큰 값을 피벗으로 고른 앞의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mi>L</mi><mi>U</mi></mrow><annotation encoding="application/x-tex">PLU</annotation></semantics></math>
+계산은 둘째 행을 먼저 썼다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mi>P</mi><mi>U</mi></mrow><annotation encoding="application/x-tex">LPU</annotation></semantics></math>
+계산은 값이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>이
+아닌 맨 위 행, 곧 첫째 행을 먼저 쓴다. 둘째 열에서도 둘째 행이 제자리에
+남으므로, 이 예의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mi>P</mi><mi>U</mi></mrow><annotation encoding="application/x-tex">LPU</annotation></semantics></math>는
+처음 계산한
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mi>L</mi><mi>I</mi><mi>U</mi></mrow><annotation encoding="application/x-tex">A=L I U</annotation></semantics></math>이고
+가운데 순열은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math>다.</p>
+<p><strong>왜 가운데 순열은 하나로 정해질까?</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mrow><mo stretchy="false" form="prefix">[</mo><mi>i</mi><mo>,</mo><mi>j</mi><mo stretchy="false" form="postfix">]</mo></mrow></msub><annotation encoding="application/x-tex">A_{[i,j]}</annotation></semantics></math>를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>의
+왼쪽 위
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>행과
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>열로
+자른 직사각형이라 하자. 아래삼각행렬을 왼쪽에 곱하면 위쪽
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>행을
+계산하는 데 그보다 아래의 행은 쓰이지 않는다. 위삼각행렬을 오른쪽에
+곱하면 왼쪽
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>열을
+계산하는 데 그보다 오른쪽의 열은 쓰이지 않는다. 따라서 아래 식이
+성립한다.</p>
+<div id="eq-43-lpu-corner-ranks" class="numbered-equation"
+data-reference-label="(43.16)">
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mrow><mo stretchy="false" form="prefix">[</mo><mi>i</mi><mo>,</mo><mi>j</mi><mo stretchy="false" form="postfix">]</mo></mrow></msub><mo>=</mo><msub><mi>L</mi><mrow><mo stretchy="false" form="prefix">[</mo><mi>i</mi><mo>,</mo><mi>i</mi><mo stretchy="false" form="postfix">]</mo></mrow></msub><msub><mi>P</mi><mrow><mo stretchy="false" form="prefix">[</mo><mi>i</mi><mo>,</mo><mi>j</mi><mo stretchy="false" form="postfix">]</mo></mrow></msub><msub><mi>U</mi><mrow><mo stretchy="false" form="prefix">[</mo><mi>j</mi><mo>,</mo><mi>j</mi><mo stretchy="false" form="postfix">]</mo></mrow></msub><mo>,</mo><mspace width="2.0em"></mspace><mrow><mi mathvariant="normal">rank</mi><mo>&#8289;</mo></mrow><msub><mi>A</mi><mrow><mo stretchy="false" form="prefix">[</mo><mi>i</mi><mo>,</mo><mi>j</mi><mo stretchy="false" form="postfix">]</mo></mrow></msub><mo>=</mo><mrow><mi mathvariant="normal">rank</mi><mo>&#8289;</mo></mrow><msub><mi>P</mi><mrow><mo stretchy="false" form="prefix">[</mo><mi>i</mi><mo>,</mo><mi>j</mi><mo stretchy="false" form="postfix">]</mo></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">A_{[i,j]}=L_{[i,i]}P_{[i,j]}U_{[j,j]},
+\qquad
+\operatorname{rank} A_{[i,j]}=\operatorname{rank} P_{[i,j]}.</annotation></semantics></math></p>
+<a href="#eq-43-lpu-corner-ranks" class="equation-number">(43.16)</a>
+</div>
+<p>양쪽의 정사각 삼각 블록은 가역이므로 가운데 직사각형의 랭크가
+보존된다. 순열행렬에서는 그 랭크가 직사각형 안에 든
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>의
+개수다. 각 칸에서 왼쪽 위부터 센 누적 개수를 알면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>이
+놓인 칸을 모두 찾을 수 있다. 예를 들어
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,1)</annotation></semantics></math>까지의
+개수가
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>이면
+첫째 열의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>은
+첫째 행에 있다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">2\times2</annotation></semantics></math>
+순열행렬에서는 나머지
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>이
+둘째 행, 둘째 열에 놓인다. 위 예의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>는
+왼쪽 위 한 칸이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>라
+랭크가
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>이고,
+그래서 가운데 순열이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math>라는
+사실도 바로 확인된다. 이처럼 삼각동치인 가역행렬은 같은 순열행렬로
+정리된다. 이것이 <strong>삼각동치의 표준형</strong>이다. <a
+href="https://assets.cambridge.org/97805218/39402/toc/9780521839402_toc.pdf#page=2"
+class="related-reference" data-preview="none">Horn과 Johnson, <em>Matrix
+Analysis</em> 제2판 §3.5, 정리 3.5.11–13</a></p>
 <h4
 id="특이한-사상의-극분해.-polar-decomposition"><span id="xref-43-7" class="heading-anchor" aria-hidden="true"></span><span id="437-특이한-사상의-극분해" class="heading-anchor" aria-hidden="true"></span>43.7 특이한 사상의 극분해
 (polar decomposition)</h4>
