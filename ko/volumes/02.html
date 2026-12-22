@@ -19965,16 +19965,31 @@ data-preview="none">39.6절의 Riesz 표현</a>으로 이어진다. 복소
 내적에서는 첫째 자리의 켤레선형성 때문에
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>↦</mo><msub><mi>ℓ</mi><mi>u</mi></msub></mrow><annotation encoding="application/x-tex">u\mapsto\ell_u</annotation></semantics></math>도
 켤레선형이다.</p>
-<h5 id="bilinear-cifar10-brightness">26.2.11 한 픽셀의 색과 비중에서
-밝기를 읽는다</h5>
-<p><strong>배열은 어떻게 읽을까?</strong> 표에서 행과 열을 고르면 한
-칸을 읽을 수 있다. 표를 여러 장 쌓으면 몇 번째 표인지도 골라야 한다.
-이렇게 번호를 고르는 방향 하나하나가 배열의 <strong>축</strong>이다.</p>
+<h4 id="multidimensional-arrays">26.3 다차원 배열 — 무엇을 벡터 하나로
+볼까?</h4>
+<p>사진을 색 채널별로 펼칠 수도 있고, 사진 여러 장을 배치 하나로 묶을
+수도 있다. 같은 숫자를 가지고도 픽셀 하나의 색을 읽는 일과 사진 여러
+장에 같은 필터를 적용하는 일은 서로 다른 자리를 고른다. 먼저 배열의 각
+축이 무엇을 고르는지 정하고, 그중 어느 범위를 벡터 하나로 볼지
+살펴보자.</p>
+<h5 id="array-axes-and-indexing">26.3.1 축을 하나씩 골라 값을
+찾는다</h5>
+<p><strong>배열은 어떻게 읽을까?</strong> 표 한 장에서는 행 번호와 열
+번호를 정하면 한 칸을 찾을 수 있다. 같은 크기의 표를 쌓으면 몇 번째
+표인지도 정해야 한다. 이렇게 번호를 고르는 방향 하나하나가 배열의
+<strong>축</strong>이고, 각 축의 길이를 순서대로 적은 것이 배열의
+<strong>모양(shape)</strong>이다.</p>
 <p>CIFAR-10의 사진도 이렇게 묶여 있다. 세 색 채널이 사진 한 장을 이루고,
 사진을 모으면 배치가 된다. <a
 href="https://cave.cs.toronto.edu/kriz/cifar.html"
 class="related-reference" data-preview="none">CIFAR-10의 예시 사진과
 자료 형식</a></p>
+<p>CIFAR-10을 아래 그림처럼 배치 여섯 개로 모았다고 하자. 배치마다
+사진이 10,000장이고, 사진마다 빨강·초록·파랑의 세 채널이 있다. 한 채널은
+높이 32, 너비 32의 표다. 배치·사진·채널·행·열 순서로 배열
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>를
+적으면 모양은 <code>(6, 10000, 3, 32, 32)</code>다. 각 축의 위치는 0부터
+센다.</p>
 <figure id="fig-part-04-cifar10-hierarchy">
 <img src="../../assets/cifar10-image-hierarchy.svg"
 alt="채널 행렬 세 장이 사진 한 장을 이루고, 사진과 배치를 차례로 모으면 CIFAR-10 전체가 된다." />
@@ -19982,18 +19997,54 @@ alt="채널 행렬 세 장이 사진 한 장을 이루고, 사진과 배치를 �
 class="figure-number">그림 26.3</a> 채널 행렬 세 장이 사진 한 장을
 이루고, 사진과 배치를 차례로 모으면 CIFAR-10 전체가 된다.</figcaption>
 </figure>
-<p><strong>왜 축을 남겨 둘까?</strong> 사진 한 장을 고르려면 배치 번호와
-그 안의 사진 번호를 정하고, 그 사진의 색 채널·행·열은 함께 가져온다. 두
-사진에서 같은 위치의 색을 비교할 때는 그 위치를 고정해 색 벡터를 하나씩
-꺼낸다. 무엇을 벡터 하나로 볼지는 하려는 계산에 따라 달라진다.</p>
-<details>
-<summary>
-보충 · 배열을 프레임과 셀로 나누기
-</summary>
-<table id="tbl-part-04-cifar10-layout" class="numbered-table"
+<table id="tbl-26-text-20bdde9de964" class="numbered-table"
 data-reference-label="표 26.1">
+<caption><a href="#tbl-26-text-20bdde9de964" class="table-number">표
+26.1</a></caption>
+<thead>
+<tr>
+<th>고르는 범위</th>
+<th>배열에서 읽는 자리</th>
+<th>결과의 모양</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>채널의 값 하나</td>
+<td><code>X[b,n,c,y,x]</code></td>
+<td>스칼라</td>
+</tr>
+<tr>
+<td>픽셀 하나의 세 색</td>
+<td><code>X[b,n,:,y,x]</code></td>
+<td><code>(3,)</code></td>
+</tr>
+<tr>
+<td>사진 한 장</td>
+<td><code>X[b,n,:,:,:]</code></td>
+<td><code>(3,32,32)</code></td>
+</tr>
+<tr>
+<td>배치 하나</td>
+<td><code>X[b,:,:,:,:]</code></td>
+<td><code>(10000,3,32,32)</code></td>
+</tr>
+</tbody>
+</table>
+<p>예를 들어 <code>X[0,0,:,5,9]</code>는 첫 배치의 첫 사진에서 여섯째
+행, 열째 열의 픽셀을 읽는다. <code>:</code>는 그 축의 모든 칸을
+가져오라는 뜻이다. 같은 픽셀에서 초록 값 하나만 보고 싶으면 채널 번호를
+1로 고정해 <code>X[0,0,1,5,9]</code>를 읽으면 된다.</p>
+<h5 id="array-frame-and-cell">26.3.2 무엇을 고르고 무엇을 함께
+처리할까?</h5>
+<p>사진마다 같은 계산을 하려면 배치·사진 번호로 대상을 고르고, 세 채널과
+행·열은 한 단위로 처리한다. 채널마다 계산하려면 채널 번호까지 고른 뒤
+행과 열을 한 단위로 가져온다. 아래 표에서 어느 축까지 고르느냐에 따라 한
+단위의 크기가 어떻게 달라지는지 보자.</p>
+<table id="tbl-part-04-cifar10-layout" class="numbered-table"
+data-reference-label="표 26.2">
 <caption><a href="#tbl-part-04-cifar10-layout" class="table-number">표
-26.1</a> <a id="fig-part-04-cifar10-layout"></a> 어디까지를 벡터 하나로
+26.2</a> <a id="fig-part-04-cifar10-layout"></a> 어디까지를 벡터 하나로
 볼까?</caption>
 <colgroup>
 <col style="width: 23%" />
@@ -20036,14 +20087,24 @@ data-reference-label="표 26.1">
 </tr>
 </tbody>
 </table>
-<p>사진 한 장을 읽을 때 고르는 앞의 두 축을 J에서는
-<strong>프레임(frame)</strong>, 함께 읽는 색 채널·행·열을
-<strong>셀(cell)</strong>이라 부른다. 전체를 한꺼번에 읽으면 프레임이
-비어 있다. <a
+<p>J에서는 이 표처럼 처리할 단위의 축이 뒤에 올 때, 앞에서 단위를 고르는
+축을 <strong>프레임(frame)</strong>, 뒤에 묶여 들어오는 단위를
+<strong>셀(cell)</strong>이라 부른다. 예를 들어 사진별 계산의 프레임은
+<code>(6,10000)</code>이고 한 셀의 모양은 <code>(3,32,32)</code>다.
+픽셀마다 같은 방식으로 처리하고 싶다면 채널 축을 맨 뒤에 놓아,
+배치·사진·행·열로 픽셀을 고르고 채널 세 칸을 한 셀로 볼 수 있다. <a
 href="https://docs.pytorch.org/docs/2.16/generated/torch.nn.Conv2d.html"
 class="related-reference" data-preview="none">PyTorch의 이미지 입력
 형식</a></p>
-</details>
+<p>사진 한 장의 축은 세 개지만, 그 값들을 펴서 실수 벡터 하나로 보면
+성분은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>⋅</mo><mn>32</mn><mo>⋅</mo><mn>32</mn><mo>=</mo><mn>3072</mn></mrow><annotation encoding="application/x-tex">3\cdot32\cdot32=3072</annotation></semantics></math>개다.
+이때 배열의 <strong>축 개수는 3</strong>, 사진을 담는 실수 벡터공간의
+<strong>차원은 3072</strong>다. 값을 한 줄로 적어도 성분은 그대로이고,
+축을 적어 두면 어느 성분들이 같은 픽셀이나 같은 채널에 속하는지 바로 알
+수 있다.</p>
+<h5 id="bilinear-cifar10-brightness">26.3.3 픽셀마다 같은 비중을
+적용한다</h5>
 <p><strong>언제 두 벡터가 필요할까?</strong> 픽셀의 색에서 밝기를 구할
 때는 빨강·초록·파랑 값과 각 색의 비중을 두 벡터로 놓고, 대응하는
 성분끼리 곱해 더한다. 비중을 고정하면 여러 픽셀에 같은 필터를 적용하고,
@@ -20070,8 +20131,22 @@ data-reference-label="(26.33)">
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,1,0)</annotation></semantics></math>을
 넣으면
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>80</mn><annotation encoding="application/x-tex">80</annotation></semantics></math>이다.
-입력 두 개는 색 벡터와 비중 벡터이고, 출력은 밝기 값 하나이므로 이
-계산은 쌍선형형식의 예다.</p>
+두 입력은 색 벡터와 비중 벡터이고, 출력은 밝기 값 하나다. 어느 입력을
+고정해도 남은 입력에 대해 선형이므로 이 규칙은 쌍선형형식이다.</p>
+<p>이제 처음의 비중을 고정하고, 같은 사진의 다른 픽셀
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>40</mn><mo>,</mo><mn>80</mn><mo>,</mo><mn>120</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(40,80,120)</annotation></semantics></math>에도
+적용해 보자.</p>
+<!-- shared-math: cifar10-second-pixel-reading -->
+<div id="eq-26-tex-086291e7e147" class="numbered-equation"
+data-reference-label="(26.34)">
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>40</mn><mo>⋅</mo><mi>r</mi><mi>a</mi><mi>c</mi><mn>12</mn><mo>+</mo><mn>80</mn><mo>⋅</mo><mi>r</mi><mi>a</mi><mi>c</mi><mn>14</mn><mo>+</mo><mn>120</mn><mo>⋅</mo><mi>r</mi><mi>a</mi><mi>c</mi><mn>14</mn><mo>=</mo><mn>20</mn><mo>+</mo><mn>20</mn><mo>+</mo><mn>30</mn><mo>=</mo><mn>70</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">40\cdot&#12;rac12+80\cdot&#12;rac14+120\cdot&#12;rac14=20+20+30=70.</annotation></semantics></math></p>
+<a href="#eq-26-tex-086291e7e147" class="equation-number">(26.34)</a>
+</div>
+<p>이렇게 모든 픽셀의 채널 세 칸을 읽어 밝기 한 칸으로 바꾸면, 사진 한
+장은 <code>(3,32,32)</code>에서 <code>(32,32)</code>로 바뀐다. 모든
+사진에 같은 비중을 적용하면 배열의 모양은 <code>(6,10000,32,32)</code>가
+된다. <strong>채널 축에서만 곱해 더했으므로</strong> 배치·사진·행·열은
+결과에서도 그대로 고를 수 있다.</p>
 <p><strong>선행:</strong> <a href="#xref-20">20장</a> 선형사상, <a
 href="#xref-22">22</a>·<a href="#xref-24">24장</a> 좌표와 쌍대공간</p>
 <p><strong>다시 만나는 곳:</strong> <a href="#xref-37">37장</a>의
