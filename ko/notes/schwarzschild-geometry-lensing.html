@@ -1544,20 +1544,217 @@ u&#39;&#39;+u&amp;=3mu^2.
 처음부터 원을 도는 빛도 가능하다. 이 불안정한 원 궤도들이 이루는 구면이
 <strong>광자구</strong>다.</li>
 </ul>
-<p>아래 그림에서는 임계값 양쪽에 있는 궤적을 비교한다. 임계값보다 아주
-조금 큰
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mn>5.199</mn><mi>m</mi></mrow><annotation encoding="application/x-tex">b=5.199m</annotation></semantics></math>에서는
-빛이 광자구 가까이에서 한 바퀴 이상 감긴 뒤 빠져나간다.</p>
-<figure id="fig-note-schwarzschild-geometry-lensing-photon-capture">
-<img src="../../assets/schwarzschild-photon-capture.svg"
-class="caption-below"
-alt="왼쪽에서 들어오는 세 광선을 충돌 매개변수로 구별한다. b/m이 4.5인 붉은 광선은 포획되고, 5.199인 갈색 광선은 광자구 근처를 감은 뒤 빠져나온다. 8인 파란 광선은 더 바깥에서 휜다." />
-<figcaption><a
+<p>아래 그림에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>를
+움직이거나 ‘임계값 바로 아래’와 ‘임계값 바로 위’를 차례로 골라 보자. 두
+빛 모두 광자구 가까이까지 오지만, 하나는 지평선에 닿고 다른 하나는
+광자구 바깥에서 돌아 나간다.</p>
+<figure id="fig-note-schwarzschild-geometry-lensing-photon-capture"
+class="numbered-figure caption-below">
+<div class="photon-orbit-fallback">
+<p><span class="photon-orbit-static"><img
+src="../../assets/schwarzschild-photon-capture.svg"
+alt="왼쪽에서 들어온 빛을 세 궤적으로 비교한다. b/m이 4.5인 광선은 포획되고 5.199와 8인 광선은 돌아 나간다." /></span></p>
+</div>
+<div class="book-animation" data-photon-capture hidden>
+  <svg viewBox="0 0 510 350" width="510" height="350" role="img" aria-labelledby="photon-orbit-title photon-orbit-description">
+    <title id="photon-orbit-title">충돌 매개변수에 따른 빛의 궤적</title>
+    <desc id="photon-orbit-description">빛은 왼쪽에서 들어옵니다. 안쪽 원은 사건지평선이고 바깥쪽 점선 원은 광자구입니다. 매개변수 조절부에서 포획과 탈출을 비교할 수 있습니다.</desc>
+    <rect x="27" y="38" width="456" height="272" rx="8" fill="#f4f7f6" stroke="#b8c7c1"/>
+    <path d="M27 174H483 M255 38V310" fill="none" stroke="#a9b9b4" stroke-dasharray="3 5"/>
+    <circle cx="255" cy="174" r="51" fill="none" stroke="#77887d" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <circle cx="255" cy="174" r="34" fill="#263b36"/>
+    <path data-photon-path fill="none" stroke-width="2.5" stroke-opacity="0.48"/>
+    <path data-photon-trail fill="none" stroke-width="3" stroke-linecap="round" visibility="hidden"/>
+    <circle data-photon-marker r="5.5" stroke="#fff" stroke-width="1.5" visibility="hidden"/>
+    <g font-family="'Noto Sans KR',sans-serif" font-size="17" fill="#283d34">
+      <text x="27" y="25" font-size="19" font-weight="600">빛은 왼쪽에서 들어온다</text>
+      <text x="482" y="25" text-anchor="end">길이 단위 m</text>
+      <circle cx="38" cy="328" r="5" fill="#263b36"/>
+      <text x="50" y="334">사건지평선 r = 2m</text>
+      <path d="M281 328h18" stroke="#77887d" stroke-width="2" stroke-dasharray="5 4"/>
+      <text x="307" y="334">광자구 r = 3m</text>
+    </g>
+  </svg>
+  <div class="animation-controls">
+    <div class="animation-buttons" aria-label="충돌 매개변수 예">
+      <button type="button" class="animation-secondary" data-photon-offset="-3" aria-pressed="true">임계값 바로 아래</button>
+      <button type="button" class="animation-secondary" data-photon-offset="3" aria-pressed="false">임계값 바로 위</button>
+      <button type="button" class="animation-secondary" data-photon-offset="0" aria-pressed="false">임계값</button>
+    </div>
+    <p class="animation-status">
+      <label for="photon-impact">충돌 매개변수 b</label>
+      <input id="photon-impact" type="range" min="-150" max="150" value="-3" style="display:block;width:100%;margin:0.35rem 0">
+      <output for="photon-impact" data-photon-status>b/m ≈ 5.1932 · 포획</output>
+    </p>
+    <div class="animation-buttons">
+      <button type="button" data-photon-play>재생</button>
+      <button type="button" class="animation-secondary" data-photon-reset>처음으로</button>
+    </div>
+    <p class="animation-status">
+      <label for="photon-progress">경로 진행</label>
+      <input id="photon-progress" type="range" min="0" max="1000" step="1" value="0" aria-valuetext="0%" style="display:block;width:100%;margin:0.35rem 0">
+    </p>
+  </div>
+</div>
+<script>
+(() => {
+  const demo = document.querySelector('[data-photon-capture]');
+  if (!demo) return;
+
+  const critical = 3 * Math.sqrt(3);
+  const thetaStep = 0.004;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const impact = demo.querySelector('#photon-impact');
+  const progress = demo.querySelector('#photon-progress');
+  const status = demo.querySelector('[data-photon-status]');
+  const presets = demo.querySelectorAll('[data-photon-offset]');
+  const play = demo.querySelector('[data-photon-play]');
+  const reset = demo.querySelector('[data-photon-reset]');
+  const path = demo.querySelector('[data-photon-path]');
+  const trail = demo.querySelector('[data-photon-trail]');
+  const marker = demo.querySelector('[data-photon-marker]');
+  let length = 0;
+  let fraction = 0;
+  let frame = null;
+
+  // U = m/r. At φ = 0 the incoming ray is at infinity, with U′ = m/b.
+  function trajectory(offset) {
+    const b = critical + offset / 1000;
+    const step = thetaStep;
+    const acceleration = u => 3 * u * u - u;
+    // The critical ray has a double root at U = 1/3. Integrate the
+    // factored first-order equation to keep it on the incoming branch.
+    const criticalSlope = u => (1 / 3 - u) * Math.sqrt(2 * u + 1 / 3);
+    const points = [];
+    let u = 0;
+    let v = 1 / b;
+    let phi = 0;
+
+    while (phi < 4 * Math.PI) {
+      let next;
+      if (offset === 0) {
+        const a = criticalSlope(u);
+        const b = criticalSlope(u + step * a / 2);
+        const c = criticalSlope(u + step * b / 2);
+        const d = criticalSlope(u + step * c);
+        next = u + step * (a + 2 * b + 2 * c + d) / 6;
+      } else {
+        const av = acceleration(u);
+        const bu = v + step * av / 2;
+        const bv = acceleration(u + step * v / 2);
+        const cu = v + step * bv / 2;
+        const cv = acceleration(u + step * bu / 2);
+        const du = v + step * cv;
+        const dv = acceleration(u + step * cu);
+        next = u + step * (v + 2 * bu + 2 * cu + du) / 6;
+        v += step * (av + 2 * bv + 2 * cv + dv) / 6;
+      }
+      if (next <= 0) break;
+
+      const captured = next >= 0.5;
+      phi += captured ? step * (0.5 - u) / (next - u) : step;
+      u = captured ? 0.5 : next;
+      const x = 255 - 17 * Math.cos(phi) / u;
+      const y = 174 - 17 * Math.sin(phi) / u;
+      if (x >= 28 && x <= 482 && y >= 39 && y <= 309) {
+        points.push([x, y]);
+      } else if (points.length) {
+        break;
+      }
+      if (captured) break;
+    }
+    return points;
+  }
+
+  function show(value) {
+    fraction = value;
+    progress.value = Math.round(1000 * value);
+    progress.setAttribute('aria-valuetext', Math.round(100 * value) + '%');
+    if (!length) return;
+    const distance = length * value;
+    trail.setAttribute('stroke-dashoffset', length - distance);
+    trail.setAttribute('visibility', value > 0 ? 'visible' : 'hidden');
+    const point = path.getPointAtLength(distance);
+    marker.setAttribute('cx', point.x);
+    marker.setAttribute('cy', point.y);
+    marker.setAttribute('visibility', 'visible');
+  }
+
+  function stop() {
+    if (frame !== null) window.cancelAnimationFrame(frame);
+    frame = null;
+    play.textContent = fraction === 0 ? '재생' : fraction === 1 ? '다시 재생' : '이어서 재생';
+  }
+
+  function selectRay(offset) {
+    const b = critical + offset / 1000;
+    const description = offset < 0 ? '포획 · 지평선에 도달' :
+      offset > 0 ? '탈출 · 광자구 바깥에서 돌아 나감' : '임계 궤도 · 광자구에 접근';
+    const color = offset < 0 ? '#973c43' : offset > 0 ? '#245d84' : '#795024';
+    const coordinates = trajectory(offset);
+    const command = 'M' + coordinates.map(point => point.map(n => n.toFixed(2)).join(',')).join('L');
+    path.setAttribute('d', command);
+    path.setAttribute('stroke', color);
+    trail.setAttribute('d', command);
+    trail.setAttribute('stroke', color);
+    length = path.getTotalLength();
+    trail.setAttribute('stroke-dasharray', length + ' ' + length);
+    marker.setAttribute('fill', color);
+    status.value = 'b/m ≈ ' + b.toFixed(4) + ' · ' + description;
+    impact.setAttribute('aria-valuetext', status.value);
+    for (const preset of presets) {
+      preset.setAttribute('aria-pressed', Number(preset.dataset.photonOffset) === offset);
+    }
+    show(0);
+    stop();
+  }
+
+  impact.addEventListener('input', () => selectRay(Number(impact.value)));
+  for (const preset of presets) {
+    preset.addEventListener('click', () => {
+      impact.value = preset.dataset.photonOffset;
+      selectRay(Number(impact.value));
+    });
+  }
+  progress.addEventListener('input', () => {
+    show(Number(progress.value) / 1000);
+    stop();
+  });
+  reset.addEventListener('click', () => { show(0); stop(); });
+  play.addEventListener('click', () => {
+    if (frame !== null) {
+      stop();
+      return;
+    }
+    if (reducedMotion.matches) {
+      show(1);
+      stop();
+      return;
+    }
+    if (fraction === 1) show(0);
+    const start = performance.now() - fraction * 4800;
+    play.textContent = '정지';
+    function advance(now) {
+      show(Math.min(1, (now - start) / 4800));
+      if (fraction < 1) frame = window.requestAnimationFrame(advance);
+      else stop();
+    }
+    frame = window.requestAnimationFrame(advance);
+  });
+
+  demo.hidden = false;
+  selectRay(Number(impact.value));
+  demo.previousElementSibling.hidden = true;
+})();
+</script>
+<figcaption><p><a
 href="#fig-note-schwarzschild-geometry-lensing-photon-capture"
-class="figure-number">그림 2</a> 왼쪽에서 들어오는 세 광선을 충돌
-매개변수로 구별한다. b/m이 4.5인 붉은 광선은 포획되고, 5.199인 갈색
-광선은 광자구 근처를 감은 뒤 빠져나온다. 8인 파란 광선은 더 바깥에서
-휜다.</figcaption>
+class="figure-number">그림 2</a> 두 버튼은 임계값에서 각각
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.003</mn><mi>m</mi></mrow><annotation encoding="application/x-tex">0.003m</annotation></semantics></math>만큼
+아래와 위를 고른다. 희미한 선은 선택한 광선의 궤적이고, 점을 재생하거나
+경로 진행 눈금을 움직이면 어느 쪽으로 가는지 볼 수 있다. 임계 궤도는
+광자구에 가까워지는 구간을 보여 준다.</p></figcaption>
 </figure>
 <p><strong>약한 장 근사는 얼마나 일찍 어긋날까?</strong> 위의 굴절각
 적분으로 값을 구해 보자. 평탄한 직선을 기준으로 편향각을 재므로,
@@ -1647,8 +1844,8 @@ class="related-reference" data-preview="none">Gourgoulhon의 블랙홀 강의,
 href="https://commons.wikimedia.org/wiki/File:K._Schwarzschild_-_%C3%9Cber_das_Gravitationsfeld_eines_Massenpunktes_nach_der_Einsteinschen_Theorie_%281916%29.pdf"
 class="related-reference" data-preview="none">슈바르츠실트 원문</a> · <a
 href="https://www.si.edu/object/determination-deflection-light-suns-gravitational-field-observations-made-total-eclipse-may-29-1919%3Asiris_sil_802719"
-class="related-reference" data-preview="none">1919년 일식 관측
-보고</a></p>
+class="related-reference" data-preview="none">1919년 일식 관측 보고 ·
+Smithsonian 소장 기록(외부 사이트)</a></p>
 <h2 id="같은-빛-굴절을-수많은-광경로의-문제로-바꾸면-중력렌즈">4. 같은
 빛 굴절을 수많은 광경로의 문제로 바꾸면 — 중력렌즈</h2>
 <p>실제 아인슈타인 십자가 G2237+0305는 가까운 은하의 중력 효과 때문에
