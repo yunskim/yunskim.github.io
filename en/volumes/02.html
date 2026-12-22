@@ -736,6 +736,27 @@
       }
     }
 
+    body > figure.caption-below.network-overview {
+      width: min(100%, 62rem);
+      max-width: 62rem;
+    }
+
+    .network-overview-scroll > p {
+      width: auto;
+      margin: 0;
+    }
+
+    .network-overview-scroll img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    @media screen {
+      .network-overview-scroll { overflow-x: auto; }
+      .network-overview-scroll img { min-width: 52rem; }
+    }
+
     .linear-algebra-link-map { position: relative; }
     .linear-algebra-link-map > p { width: 100%; margin: 0; padding: 0; }
     .linear-algebra-link-map img { display: block; width: 100%; height: auto; }
@@ -37071,17 +37092,22 @@ X_2=\begin{pmatrix}0&amp;1\\1&amp;1\end{pmatrix},\qquad
 w=\begin{pmatrix}1\\-1\end{pmatrix}.</annotation></semantics></math></p>
 <a href="#eq-40a-image-inputs" class="equation-number">(40A.4)</a>
 </div>
-<p>In the figure below, the middle arrows carry arrays between layers.
-The branches on the right read weights and biases or send gradients for
-their updates. The branch on the left saves the intermediate value
+<p>In the figure below, follow the middle arrows to the right for the
+forward pass and to the left for the backward pass. The upper branches
+read weights and biases or send gradients for their updates. The lower
+branches save the intermediate value
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>
-and reads it again when we apply the adjoint of the derivative of
+and read it again when we apply the adjoint of the derivative of
 squaring.</p>
-<figure id="fig-40a-network-overview">
-<img src="../../assets/array-backprop-network-overview-en.svg"
-class="caption-below"
-alt="Apply the channel weights w and bias \beta to the array of two images X to produce Z. Square to obtain H and average across pixels to get one value per image in M. The last layer reads v,d to predict \widehat y, then the loss calculation compares the predictions with the targets t." />
-<figcaption><a href="#fig-40a-network-overview"
+<figure id="fig-40a-network-overview"
+class="numbered-figure caption-below network-overview">
+<div class="network-overview-scroll" role="region" tabindex="0"
+aria-label="Neural network diagram. Scroll horizontally on a narrow screen.">
+<p><img src="../../assets/array-backprop-network-overview-en.svg"
+role="img"
+aria-label="The forward pass goes right from the images to the loss. The backward pass goes left from the residuals to the input gradient. Each layer reads weights and biases from above, then sends the gradients produced by its adjoint to the update branch above." /></p>
+</div>
+<figcaption><p><a href="#fig-40a-network-overview"
 class="figure-number">Figure 40A.1</a> Apply the channel weights
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>
 and bias
@@ -37099,7 +37125,7 @@ The last layer reads
 to predict
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>y</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\widehat y</annotation></semantics></math>,
 then the loss calculation compares the predictions with the targets
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>.</figcaption>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>.</p></figcaption>
 </figure>
 <p><strong>Forward pass.</strong> Compute
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mrow><mi>b</mi><mi>p</mi></mrow></msub><mo>=</mo><msub><mi>X</mi><mrow><mi>b</mi><mi>p</mi><mn>1</mn></mrow></msub><msub><mi>w</mi><mn>1</mn></msub><mo>+</mo><msub><mi>X</mi><mrow><mi>b</mi><mi>p</mi><mn>2</mn></mrow></msub><msub><mi>w</mi><mn>2</mn></msub><mo>+</mo><mi>β</mi></mrow><annotation encoding="application/x-tex">Z_{bp}=X_{bp1}w_1+X_{bp2}w_2+\beta</annotation></semantics></math>
