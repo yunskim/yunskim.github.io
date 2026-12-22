@@ -57188,6 +57188,12 @@ data-preview="none">28.3절</a>에서는 사진·픽셀·색 채널을 따로 �
 <strong>저장</strong>이다. 예를 들어 픽셀에 가중치를 곱해 얻은 배열은
 제곱 연산으로 흘러간다. 그 배열을 역전파에서 다시 쓸 수 있게 따로 남겨
 두면 저장도 한 것이다.</p>
+<p><strong>역전파의 각 단계에서 무엇을 거꾸로 옮길까?</strong> 입력을
+흔들어 생긴 출력의 변화를 재는 대신, 출력의 변화를 읽던 규칙을 입력
+쪽으로 옮겨 둘 수 있다. 어느 입력 방향을 시험해도 두 방법이 같은 값을
+주게 하는 것이 <strong>그 층의 미분에 대한 수반</strong>이다. 아래에서
+이 원리를 먼저 작은 배열에 적용하고, 두 사진이 공유하는 가중치 하나의
+변화율까지 구한다.</p>
 <h4
 id="a.1-복제한-곳에서는-더하고-평균-낸-곳에서는-펼친다"><span id="xref-40a-1" class="heading-anchor" aria-hidden="true"></span>40A.1 복제한
 곳에서는 더하고 평균 낸 곳에서는 펼친다</h4>
@@ -57431,6 +57437,39 @@ g_\beta&amp;=-2+4+2+0=4.
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mrow><mi>X</mi><mo>,</mo><mi>b</mi><mi>p</mi><mi>c</mi></mrow></msub><mo>=</mo><msub><mi>g</mi><mrow><mi>Z</mi><mo>,</mo><mi>b</mi><mi>p</mi></mrow></msub><msub><mi>w</mi><mi>c</mi></msub></mrow><annotation encoding="application/x-tex">g_{X,bpc}=g_{Z,bp}w_c</annotation></semantics></math>를
 구한다. 공유하는 파라미터를 바꿀 때와 특정 픽셀 한 칸을 바꿀 때 영향을
 받는 출력의 범위가 다르다.</p>
+<p><strong>같은 변화율
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>6</mn><annotation encoding="application/x-tex">6</annotation></semantics></math>을
+두 위치에서 읽어 보자.</strong> 사진과 편향을 고정하고, 가중치에서 첫
+채널 방향
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>e</mi><mn>1</mn></msub><annotation encoding="application/x-tex">e_1</annotation></semantics></math>로
+움직인다. 가중치 변화가 픽셀에 미치는 효과를 보내는 선형사상을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>w</mi></msub><mi>Z</mi></mrow><annotation encoding="application/x-tex">D_w Z</annotation></semantics></math>라
+하자. 첫 채널의 픽셀값
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">1,2,0,1</annotation></semantics></math>이
+이 방향에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>가
+변하는 비율이다. 순방향으로 그 변화를 보낸 뒤
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>Z</mi></msub><annotation encoding="application/x-tex">g_Z</annotation></semantics></math>로
+읽을 수도 있고,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>Z</mi></msub><annotation encoding="application/x-tex">g_Z</annotation></semantics></math>를
+수반으로 먼저 옮긴 뒤 첫 채널 방향에서 읽을 수도 있다.</p>
+<div id="eq-40a-array-adjoint-same-slope" class="numbered-equation"
+data-reference-label="(40A.9)">
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mo stretchy="false" form="prefix">⟨</mo><msub><mi>g</mi><mi>Z</mi></msub><mo>,</mo><msub><mi>D</mi><mi>w</mi></msub><mi>Z</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>e</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">]</mo><mo stretchy="false" form="postfix">⟩</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>⋅</mo><mn>1</mn><mo>+</mo><mn>4</mn><mo>⋅</mo><mn>2</mn><mo>+</mo><mn>2</mn><mo>⋅</mo><mn>0</mn><mo>+</mo><mn>0</mn><mo>⋅</mo><mn>1</mn><mo>=</mo><mn>6</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mo stretchy="false" form="prefix">⟨</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>D</mi><mi>w</mi></msub><mi>Z</mi><msup><mo stretchy="false" form="postfix">)</mo><mo>*</mo></msup><msub><mi>g</mi><mi>Z</mi></msub><mo>,</mo><msub><mi>e</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">⟩</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mo stretchy="false" form="prefix">⟨</mo><msub><mi>g</mi><mi>w</mi></msub><mo>,</mo><msub><mi>e</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">⟩</mo><mo>=</mo><mn>6</mn><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+\langle g_Z,D_w Z[e_1]\rangle
+&amp;=(-2)\cdot1+4\cdot2+2\cdot0+0\cdot1=6,\\
+\langle (D_w Z)^*g_Z,e_1\rangle
+&amp;=\langle g_w,e_1\rangle=6.
+\end{aligned}</annotation></semantics></math></p>
+<a href="#eq-40a-array-adjoint-same-slope"
+class="equation-number">(40A.9)</a>
+</div>
+<p>픽셀 네 칸에서 읽던 규칙을 가중치 두 칸에서 읽는 규칙으로 바꿨다.
+이제 둘째 채널을 시험하려면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>w</mi></msub><annotation encoding="application/x-tex">g_w</annotation></semantics></math>의
+둘째 성분을 읽으면 된다. <strong>층마다 이 일을 한 번씩 해 두면</strong>
+입력이나 가중치를 한 칸씩 흔들어 가며 네트워크 전체를 다시 계산할 필요가
+없다.</p>
 <h5 id="flow-storage-model">흐름과 저장으로 학습 한 번을 따라간다</h5>
 <p><strong>제곱 층에서는 역전파할 때 무엇을 다시 읽을까?</strong>
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>H</mi></msub><annotation encoding="application/x-tex">g_H</annotation></semantics></math>가
@@ -57516,13 +57555,13 @@ data-reference-label="표 40A.2">
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.01</mn><annotation encoding="application/x-tex">0.01</annotation></semantics></math>로
 한 번 갱신해 보자.</p>
 <div id="eq-40a-flow-storage-weight-update" class="numbered-equation"
-data-reference-label="(40A.9)">
+data-reference-label="(40A.10)">
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">w</mi></mrow></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mn>0.01</mn><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>6</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>2</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0.94</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>0.98</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">w_{\mathrm{new}}
 =\begin{pmatrix}1\\-1\end{pmatrix}
 -0.01\begin{pmatrix}6\\-2\end{pmatrix}
 =\begin{pmatrix}0.94\\-0.98\end{pmatrix}.</annotation></semantics></math></p>
 <a href="#eq-40a-flow-storage-weight-update"
-class="equation-number">(40A.9)</a>
+class="equation-number">(40A.10)</a>
 </div>
 <p>다음 순방향에서 이 새 가중치를 읽는다. 추론만 하는 경우에는 저장된
 가중치를 읽어 예측값까지 계산하면 된다. 학습에서는 같은 순방향 계산에
