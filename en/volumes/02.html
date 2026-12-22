@@ -726,14 +726,41 @@
       }
 
       body > p:has(> .figure-source) + figure:has(> figcaption),
-      body > figure:has(> img.caption-below) {
+      body > figure:is(.caption-below, :has(> img.caption-below)) {
         display: block;
         max-width: var(--reading-width);
       }
 
-      body > figure:has(> img.caption-below) > figcaption {
+      body > figure:is(.caption-below, :has(> img.caption-below)) > figcaption {
         margin-top: 0.6rem;
       }
+    }
+
+    .linear-algebra-link-map { position: relative; }
+    .linear-algebra-link-map > p { width: 100%; margin: 0; padding: 0; }
+    .linear-algebra-link-map img { display: block; width: 100%; height: auto; }
+
+    /* Match the card rectangles in both maps' 480 × 664 SVG viewBox. */
+    .linear-algebra-link-map .map-stop {
+      position: absolute;
+      top: calc(var(--map-y) * 100% / 664);
+      height: calc(68 * 100% / 664);
+      inset-inline: 2.5%;
+      border-radius: 0.5rem;
+    }
+
+    .map-stop .map-stop-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .linear-algebra-link-map .map-stop:is(:hover, :focus-visible) {
+      outline: 2px solid #315846;
+      outline-offset: 2px;
     }
 
     @media screen and (max-width: 48rem) {
@@ -36644,46 +36671,61 @@ discusses the connection with consimilarity.</p>
 <p>In Volume 2 we built tools for representing and reading vectors. In
 Volume 3 we use them on observations and decide <strong>what to fix and
 what to choose</strong>. Follow the arrows in the figure below to see
-how each calculation serves the next problem.</p>
-<figure id="fig-linear-algebra-data-map">
-<img src="../../assets/linear-algebra-data-map-en.svg"
-class="caption-below"
-alt="Three routes that reuse earlier tools. Orthogonal projection helps choose a least-squares fit and a PCA subspace. Low-rank approximation from the singular value decomposition leads to matrix completion. The Rayleigh quotient helps find a direction with small differences across graph edges." />
-<figcaption><a href="#fig-linear-algebra-data-map"
+how each calculation serves the next problem. Select a box to open the
+corresponding section in the Korean edition.</p>
+<figure id="fig-linear-algebra-data-map"
+class="numbered-figure caption-below">
+<div class="linear-algebra-link-map">
+<p><img src="../../assets/linear-algebra-data-map-en.svg" /> <a
+href="../../ko/volumes/02.html#xref-39-2"
+class="map-stop related-reference" data-preview="none"
+style="--map-y: 12"><span class="map-stop-label">Orthogonal projection
+and residuals (Korean)</span></a> <a
+href="../../ko/volumes/02.html#xref-43-3"
+class="map-stop related-reference" data-preview="none"
+style="--map-y: 108"><span class="map-stop-label">Least squares
+(Korean)</span></a> <a
+href="../../ko/volumes/linear-analysis.html#xref-43d"
+class="map-stop related-reference" data-preview="none"
+style="--map-y: 204"><span class="map-stop-label">PCA
+(Korean)</span></a> <a href="../../ko/volumes/02.html#xref-43-4"
+class="map-stop related-reference" data-preview="none"
+style="--map-y: 298"><span class="map-stop-label">SVD and low-rank
+approximation (Korean)</span></a> <a
+href="../../ko/volumes/linear-analysis.html#xref-43h"
+class="map-stop related-reference" data-preview="none"
+style="--map-y: 394"><span class="map-stop-label">Matrix completion
+(Korean)</span></a> <a href="../../ko/volumes/02.html#xref-42-5"
+class="map-stop related-reference" data-preview="none"
+style="--map-y: 488"><span class="map-stop-label">Rayleigh quotient
+(Korean)</span></a> <a
+href="../../ko/volumes/linear-analysis.html#xref-43g"
+class="map-stop related-reference" data-preview="none"
+style="--map-y: 584"><span class="map-stop-label">Spectral clustering
+(Korean)</span></a></p>
+</div>
+<figcaption><p><a href="#fig-linear-algebra-data-map"
 class="figure-number">Figure 1</a> Three routes that reuse earlier
 tools. Orthogonal projection helps choose a least-squares fit and a PCA
 subspace. Low-rank approximation from the singular value decomposition
 leads to matrix completion. The Rayleigh quotient helps find a direction
-with small differences across graph edges.</figcaption>
+with small differences across graph edges.</p></figcaption>
 </figure>
 <ul>
-<li><a href="../../ko/volumes/02.html#xref-39-2"
-class="related-reference" data-preview="none">Orthogonal projection and
-residuals (Korean)</a> → <a href="../../ko/volumes/02.html#xref-43-3"
-class="related-reference" data-preview="none">Least squares (Korean)</a>
-→ <a href="../../ko/volumes/linear-analysis.html#xref-43d"
-class="related-reference" data-preview="none">PCA (Korean)</a>. In least
-squares, fixing the predictors fixes the column space. We find the
-fitted value in that space closest to the observations. In PCA, we fix
-the dimension and choose the projection subspace that captures the most
-variation.</li>
-<li><a href="../../ko/volumes/02.html#xref-43-4"
-class="related-reference" data-preview="none">SVD and low-rank
-approximation (Korean)</a> → <a
-href="../../ko/volumes/linear-analysis.html#xref-43h"
-class="related-reference" data-preview="none">Matrix completion
-(Korean)</a>. With the whole matrix available, we approximate it by
-keeping the directions with the largest singular values. With only some
-entries observed, we look for a low-rank structure that fits the
-observations and use it to estimate the missing entries.</li>
-<li><a href="../../ko/volumes/02.html#xref-42-5"
-class="related-reference" data-preview="none">Rayleigh quotient
-(Korean)</a> → <a href="../../ko/volumes/linear-analysis.html#xref-43g"
-class="related-reference" data-preview="none">Spectral clustering
-(Korean)</a>. We add the squared differences across graph edges. After
-setting aside the direction that assigns the same value to every point,
-we look for a direction with small differences to find a way to split
-the points into groups.</li>
+<li><strong>Least squares and PCA.</strong> In least squares, fixing the
+predictors fixes the column space. We find the fitted value in that
+space closest to the observations. In PCA, we fix the dimension and
+choose the projection subspace that captures the most variation.</li>
+<li><strong>Low-rank approximation and matrix completion.</strong> With
+the whole matrix available, we approximate it by keeping the directions
+with the largest singular values. With only some entries observed, we
+look for a low-rank structure that fits the observations and use it to
+estimate the missing entries.</li>
+<li><strong>Rayleigh quotients and spectral clustering.</strong> We add
+the squared differences across graph edges. After setting aside the
+direction that assigns the same value to every point, we look for a
+direction with small differences to find a way to split the points into
+groups.</li>
 </ul>
 <p><a
 href="../../ko/volumes/linear-analysis.html#linear-algebra-analysis-start"
