@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="1140" viewBox="0 0 640 1140" role="img" aria-labelledby="title description">
+  <title id="title">두 사진을 받는 신경망의 순방향과 역방향</title>
+  <desc id="description">순방향에서는 입력 X에서 채널 결합, 제곱, 픽셀 평균, 예측, 손실 계산으로 이어진다. 채널층과 예측층은 저장된 자기 가중치와 편향을 읽는다. 역방향에서는 잔차로 시작한다. 예측층 미분의 수반이 평균값 쪽 기울기와 가중치 및 편향 쪽 기울기를 따로 내놓는다. 평균과 제곱의 수반을 차례대로 거친 뒤 채널층에서도 입력 쪽 기울기와 가중치 및 편향 쪽 기울기가 갈라진다.</desc>
+  <defs>
+    <marker id="forward" orient="auto" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6">
+      <path d="M0 0 10 5 0 10Z" fill="#2b6752"/>
+    </marker>
+    <marker id="backward" orient="auto" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6">
+      <path d="M0 0 10 5 0 10Z" fill="#355982"/>
+    </marker>
+    <marker id="update" orient="auto" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6">
+      <path d="M0 0 10 5 0 10Z" fill="#8a562e"/>
+    </marker>
+    <style>
+      text { font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif; }
+      .math { font-family: 'STIX Two Text', Georgia, serif; font-size: 23px; }
+      .heading { font-size: 25px; font-weight: 700; }
+      .label { font-size: 21px; font-weight: 600; }
+      .forward-text { fill: #214f3f; }
+      .backward-text { fill: #294b73; }
+      .update-text { fill: #70421d; }
+      .stage { stroke-width: 1; rx: 8px; }
+      .link { fill: none; stroke-width: 2.5; }
+      .forward { stroke: #2b6752; marker-end: url(#forward); }
+      .backward { stroke: #355982; marker-end: url(#backward); }
+      .update { stroke: #8a562e; marker-end: url(#update); }
+    </style>
+  </defs>
+
+  <!-- Center: values passed between layers. Sides: saved values and parameters. -->
+  <rect x="10" y="10" width="620" height="530" rx="16" fill="#f3f7f2" stroke="#a3b8a8"/>
+  <text x="32" y="49" class="heading forward-text">순방향 · 층마다 배열을 넘긴다</text>
+  <g fill="#e0eee3" stroke="#a3b8a8">
+    <rect class="stage" x="173" y="66" width="223" height="55"/>
+    <rect class="stage" x="173" y="145" width="223" height="55"/>
+    <rect class="stage" x="173" y="224" width="223" height="55"/>
+    <rect class="stage" x="173" y="303" width="223" height="55"/>
+    <rect class="stage" x="173" y="382" width="223" height="55"/>
+    <rect class="stage" x="173" y="461" width="223" height="55"/>
+  </g>
+  <g fill="#f7ede0" stroke="#d3bca6">
+    <rect class="stage" x="432" y="142" width="176" height="61"/>
+    <rect class="stage" x="432" y="379" width="176" height="61"/>
+    <rect class="stage" x="432" y="458" width="176" height="61"/>
+  </g>
+  <rect class="stage" x="23" y="147" width="118" height="51" fill="#f8faf7" stroke="#a3b8a8"/>
+  <path d="M171 173h-27" class="link forward" stroke-dasharray="4 3"/>
+  <g class="link forward">
+    <path d="M284.5 122v21"/><path d="M284.5 201v21"/><path d="M284.5 280v21"/><path d="M284.5 359v21"/><path d="M284.5 438v21"/>
+  </g>
+  <g class="link update">
+    <path d="M430 172h-31"/><path d="M430 409h-31"/><path d="M430 488h-31"/>
+  </g>
+  <text x="82" y="179" text-anchor="middle" class="label forward-text">Z 저장</text>
+  <g text-anchor="middle" class="forward-text">
+    <text x="284.5" y="89" class="label">사진 두 장</text>
+    <text x="284.5" y="111" class="math">X · (2, 2, 2)</text>
+    <text x="284.5" y="168" class="label">채널을 가중합한다</text>
+    <text x="284.5" y="190" class="math">Z · (2, 2)</text>
+    <text x="284.5" y="247" class="label">픽셀마다 제곱한다</text>
+    <text x="284.5" y="269" class="math">H · (2, 2)</text>
+    <text x="284.5" y="326" class="label">픽셀을 평균 낸다</text>
+    <text x="284.5" y="348" class="math">M · (2)</text>
+    <text x="284.5" y="405" class="label">사진마다 점수를 낸다</text>
+    <text x="284.5" y="427" class="math">ŷ · (2)</text>
+    <text x="284.5" y="485" class="label">목표와 비교해 손실 계산</text>
+    <text x="284.5" y="507" class="math">ℒ = 1</text>
+  </g>
+  <g text-anchor="middle" class="update-text">
+    <text x="520" y="168" class="label">채널 가중치·편향</text>
+    <text x="520" y="192" class="math">w, β</text>
+    <text x="520" y="405" class="label">점수 가중치·편향</text>
+    <text x="520" y="429" class="math">v, d</text>
+    <text x="520" y="484" class="label">목표 점수</text>
+    <text x="520" y="508" class="math">t</text>
+  </g>
+
+  <!-- Backward computation. Each parameter branch leaves the backward chain. -->
+  <rect x="10" y="558" width="620" height="572" rx="16" fill="#f1f5f9" stroke="#a4b7cc"/>
+  <text x="32" y="599" class="heading backward-text">역방향 · 각 층 미분의 수반을 쓴다</text>
+  <g class="label" text-anchor="middle">
+    <text x="284.5" y="641" class="backward-text">앞 층으로 보낼 기울기</text>
+    <text x="520" y="641" class="update-text">갱신에 쓸 기울기</text>
+  </g>
+  <g fill="#e0eaf5" stroke="#a4b7cc">
+    <rect class="stage" x="173" y="658" width="223" height="55"/>
+    <rect class="stage" x="173" y="736" width="223" height="55"/>
+    <rect class="stage" x="173" y="814" width="223" height="55"/>
+    <rect class="stage" x="173" y="892" width="223" height="55"/>
+    <rect class="stage" x="173" y="970" width="223" height="55"/>
+    <rect class="stage" x="173" y="1048" width="223" height="55"/>
+  </g>
+  <g fill="#f7ede0" stroke="#d3bca6">
+    <rect class="stage" x="432" y="733" width="176" height="61"/>
+    <rect class="stage" x="432" y="967" width="176" height="61"/>
+  </g>
+  <rect class="stage" x="23" y="894" width="118" height="51" fill="#f9fafc" stroke="#a4b7cc"/>
+  <path d="M142 919h28" class="link backward" stroke-dasharray="4 3"/>
+  <g class="link backward">
+    <path d="M284.5 714v20"/><path d="M284.5 792v20"/><path d="M284.5 870v20"/><path d="M284.5 948v20"/><path d="M284.5 1026v20"/>
+  </g>
+  <g class="link update">
+    <path d="M398 763h31"/><path d="M398 997h31"/>
+  </g>
+  <text x="82" y="926" text-anchor="middle" class="label backward-text">Z 다시 읽기</text>
+  <g text-anchor="middle" class="backward-text">
+    <text x="284.5" y="681" class="label">예측의 잔차에서 시작</text>
+    <text x="284.5" y="703" class="math">g<tspan baseline-shift="sub" font-size="15">ŷ</tspan></text>
+    <text x="284.5" y="759" class="label">점수 계산의 수반</text>
+    <text x="284.5" y="781" class="math">g<tspan baseline-shift="sub" font-size="15">M</tspan></text>
+    <text x="284.5" y="837" class="label">평균의 수반</text>
+    <text x="284.5" y="859" class="math">g<tspan baseline-shift="sub" font-size="15">H</tspan></text>
+    <text x="284.5" y="915" class="label">제곱 미분의 수반</text>
+    <text x="284.5" y="937" class="math">g<tspan baseline-shift="sub" font-size="15">Z</tspan></text>
+    <text x="284.5" y="993" class="label">채널 가중합의 수반</text>
+    <text x="284.5" y="1015" class="math">g<tspan baseline-shift="sub" font-size="15">X</tspan></text>
+    <text x="284.5" y="1072" class="label">입력 사진까지 도착</text>
+    <text x="284.5" y="1094" class="math">X</text>
+  </g>
+  <g text-anchor="middle" class="update-text">
+    <text x="520" y="759" class="label">v, d 갱신</text>
+    <text x="520" y="783" class="math">g<tspan baseline-shift="sub" font-size="15">v</tspan>, g<tspan baseline-shift="sub" font-size="15">d</tspan></text>
+    <text x="520" y="993" class="label">w, β 갱신</text>
+    <text x="520" y="1017" class="math">g<tspan baseline-shift="sub" font-size="15">w</tspan>, g<tspan baseline-shift="sub" font-size="15">β</tspan></text>
+  </g>
+</svg>

@@ -36897,14 +36897,11 @@ image, a pixel, and a colour channel separately. Now change one channel
 weight by a small amount. The output changes at every pixel that shares
 the weight. If we start at the loss and follow these changes backwards,
 we can see where to copy values and where to add them.</p>
-<p>We will trace this computation using the <strong>Flow–Storage
-Model</strong> from the JAXA design. <strong>Flow</strong> is the
-passage of an array value from the operation that produces it to the
-next operation that uses it. <strong>Storage</strong> keeps an array
-value in a named place so it can be read or updated later. For example,
-the array obtained by applying the pixel weights flows into the squaring
-operation. Keeping that array for the backward pass also puts it in
-storage.</p>
+<p>Some arrays pass straight to the next calculation. Others are kept
+for later use. For example, applying the pixel weights produces an array
+that we pass to the squaring operation. If we also need the array in the
+backward pass, we can save it during the forward pass and read it again
+later.</p>
 <p><strong>What moves backward at each step of backpropagation?</strong>
 We can perturb an input and measure the change at the output. We can
 also move the rule that reads output changes back to the input. The
@@ -37074,6 +37071,36 @@ X_2=\begin{pmatrix}0&amp;1\\1&amp;1\end{pmatrix},\qquad
 w=\begin{pmatrix}1\\-1\end{pmatrix}.</annotation></semantics></math></p>
 <a href="#eq-40a-image-inputs" class="equation-number">(40A.4)</a>
 </div>
+<p>In the figure below, the middle arrows carry arrays between layers.
+The branches on the right read weights and biases or send gradients for
+their updates. The branch on the left saves the intermediate value
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>
+and reads it again when we apply the adjoint of the derivative of
+squaring.</p>
+<figure id="fig-40a-network-overview">
+<img src="../../assets/array-backprop-network-overview-en.svg"
+class="caption-below"
+alt="Apply the channel weights w and bias \beta to the array of two images X to produce Z. Square to obtain H and average across pixels to get one value per image in M. The last layer reads v,d to predict \widehat y, then the loss calculation compares the predictions with the targets t." />
+<figcaption><a href="#fig-40a-network-overview"
+class="figure-number">Figure 40A.1</a> Apply the channel weights
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>
+and bias
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>β</mi><annotation encoding="application/x-tex">\beta</annotation></semantics></math>
+to the array of two images
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>
+to produce
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>.
+Square to obtain
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>
+and average across pixels to get one value per image in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>.
+The last layer reads
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>,</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">v,d</annotation></semantics></math>
+to predict
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>y</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\widehat y</annotation></semantics></math>,
+then the loss calculation compares the predictions with the targets
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>.</figcaption>
+</figure>
 <p><strong>Forward pass.</strong> Compute
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mrow><mi>b</mi><mi>p</mi></mrow></msub><mo>=</mo><msub><mi>X</mi><mrow><mi>b</mi><mi>p</mi><mn>1</mn></mrow></msub><msub><mi>w</mi><mn>1</mn></msub><mo>+</mo><msub><mi>X</mi><mrow><mi>b</mi><mi>p</mi><mn>2</mn></mrow></msub><msub><mi>w</mi><mn>2</mn></msub><mo>+</mo><mi>β</mi></mrow><annotation encoding="application/x-tex">Z_{bp}=X_{bp1}w_1+X_{bp2}w_2+\beta</annotation></semantics></math>
 at each pixel and record its square in
@@ -37104,6 +37131,22 @@ the residuals are
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">1,-1</annotation></semantics></math>.
 Use half the sum of the squared residuals as the loss, so
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">ℒ</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msup><mn>1</mn><mn>2</mn></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\mathcal L=(1^2+(-1)^2)/2=1</annotation></semantics></math>.</p>
+<p><strong>Where do the two outputs of the adjoint go?</strong> In the
+forward pass, a layer hands off the value it computes. For example, the
+averaging layer sends
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>
+to the score layer. In the backward pass, the adjoint of the score
+layer’s derivative sends
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>M</mi></msub><annotation encoding="application/x-tex">g_M</annotation></semantics></math>
+back to the averaging layer. The gradients
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>v</mi></msub><mo>,</mo><msub><mi>g</mi><mi>d</mi></msub></mrow><annotation encoding="application/x-tex">g_v,g_d</annotation></semantics></math>
+go to the update for the score layer’s weight and bias. At the channel
+layer,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>X</mi></msub><annotation encoding="application/x-tex">g_X</annotation></semantics></math>
+goes towards the input, while
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>w</mi></msub><mo>,</mo><msub><mi>g</mi><mi>β</mi></msub></mrow><annotation encoding="application/x-tex">g_w,g_\beta</annotation></semantics></math>
+go to the update for the channel weights and bias. We will read both
+branches in the calculation below.</p>
 <p><strong>Backward pass.</strong> A subscript such as the
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>
 in
@@ -37204,6 +37247,24 @@ data-reference-label="(40A.9)">
 <a href="#eq-40a-array-adjoint-same-slope"
 class="equation-number">(40A.9)</a>
 </div>
+<p>In the figure below, the top arrow sends the weight change to the
+pixels. The bottom arrow moves the pixel reading rule to the
+weights.</p>
+<figure id="fig-40a-adjoint-two-paths">
+<img src="../../assets/array-adjoint-two-paths-en.svg"
+class="caption-below"
+alt="The top path sends the first-channel direction (1,0) to four pixel rates, then uses the pixel reading rule to obtain 6. The bottom path uses the adjoint to move that rule to the weights, then reads the same 6 in its first channel." />
+<figcaption><a href="#fig-40a-adjoint-two-paths"
+class="figure-number">Figure 40A.2</a> The top path sends the
+first-channel direction
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,0)</annotation></semantics></math>
+to four pixel rates, then uses the pixel reading rule to obtain
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>6</mn><annotation encoding="application/x-tex">6</annotation></semantics></math>.
+The bottom path uses the adjoint to move that rule to the weights, then
+reads the same
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>6</mn><annotation encoding="application/x-tex">6</annotation></semantics></math>
+in its first channel.</figcaption>
+</figure>
 <p>We have turned a rule on four pixel entries into a rule on two weight
 entries. To test the second channel, read the second entry of
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>w</mi></msub><annotation encoding="application/x-tex">g_w</annotation></semantics></math>.
