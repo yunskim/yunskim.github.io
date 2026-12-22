@@ -16239,17 +16239,33 @@ data-preview="none">Riesz representation theorem in Section 39.6
 first slot makes the assignment
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>↦</mo><msub><mi>ℓ</mi><mi>u</mi></msub></mrow><annotation encoding="application/x-tex">u\mapsto\ell_u</annotation></semantics></math>
 conjugate-linear.</p>
-<h5 id="bilinear-cifar10-brightness">26.2.11 Read a pixel’s brightness
-from its colour and weights</h5>
-<p><strong>How do we read an array?</strong> In a table, choosing a row
-and a column picks out one entry. If we stack several tables, we also
-choose a table number. Each direction in which we choose a position is
-an <strong>axis</strong> of the array.</p>
+<h4 id="multidimensional-arrays">26.3 Multidimensional Arrays — What
+Counts as One Vector?</h4>
+<p>We can lay out a photo by colour channel or collect several photos
+into a batch. Even with the same numbers, reading the colour of one
+pixel and applying the same filter to many photos call for different
+selections. First decide what each array axis lets us select, then
+choose what to treat as one vector.</p>
+<h5 id="array-axes-and-indexing">26.3.1 Choose positions along the
+axes</h5>
+<p><strong>How do we read an array?</strong> In one table, a row number
+and a column number locate an entry. Stack several tables of the same
+size and we also need to choose a table number. Each direction in which
+we choose a position is an <strong>axis</strong>. Listing the lengths of
+the axes in order gives the array’s <strong>shape</strong>.</p>
 <p>CIFAR-10 groups its images in this way. Three colour channels make
 one image, and images are collected into batches. <a
 href="https://cave.cs.toronto.edu/kriz/cifar.html"
 class="related-reference" data-preview="none">CIFAR-10 sample images and
 data format</a></p>
+<p>Suppose we collect CIFAR-10 in six batches, as in the figure below.
+Each batch contains 10,000 images, and each image has three channels for
+red, green and blue. One channel is a table 32 rows high and 32 columns
+wide. If the axes of the array
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>
+are batch, image, channel, row and column, its shape is
+<code>(6, 10000, 3, 32, 32)</code>. Positions along each axis are
+numbered from 0.</p>
 <figure id="fig-part-04-cifar10-hierarchy">
 <img src="../../assets/cifar10-image-hierarchy.en.svg"
 alt="Three channel matrices make one image. Grouping images into batches and then collecting the batches gives the full CIFAR-10 dataset." />
@@ -16258,19 +16274,56 @@ class="figure-number">Figure 26.3</a> Three channel matrices make one
 image. Grouping images into batches and then collecting the batches
 gives the full CIFAR-10 dataset.</figcaption>
 </figure>
-<p><strong>Why keep the axes?</strong> To pick one image, choose a batch
-and an image within that batch, then take its colour channels, rows and
-columns together. To compare colours at the same location in two images,
-hold the position fixed and take one colour vector from each image. What
-we treat as one vector depends on the calculation.</p>
-<details>
-<summary>
-Further reading · splitting an array into a frame and a cell
-</summary>
+<table id="tbl-26-text-b96342623e86" class="numbered-table"
+data-reference-label="Table 26.E1">
+<caption><a href="#tbl-26-text-b96342623e86" class="table-number">Table
+26.E1</a></caption>
+<thead>
+<tr>
+<th>What we select</th>
+<th>Array indexing</th>
+<th>Result shape</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One channel value</td>
+<td><code>X[b,n,c,y,x]</code></td>
+<td>Scalar</td>
+</tr>
+<tr>
+<td>All three colours of one pixel</td>
+<td><code>X[b,n,:,y,x]</code></td>
+<td><code>(3,)</code></td>
+</tr>
+<tr>
+<td>One image</td>
+<td><code>X[b,n,:,:,:]</code></td>
+<td><code>(3,32,32)</code></td>
+</tr>
+<tr>
+<td>One batch</td>
+<td><code>X[b,:,:,:,:]</code></td>
+<td><code>(10000,3,32,32)</code></td>
+</tr>
+</tbody>
+</table>
+<p>For example, <code>X[0,0,:,5,9]</code> reads the pixel in the sixth
+row and tenth column of the first image in the first batch. The
+<code>:</code> keeps every position on that axis. To read only the green
+component of that pixel, fix the channel index at 1 and read
+<code>X[0,0,1,5,9]</code>.</p>
+<h5 id="array-frame-and-cell">26.3.2 Which axes select a unit, and which
+axes go into it?</h5>
+<p>To run the same calculation on each image, use the batch and image
+numbers to select it, then process its channels, rows and columns
+together. To work channel by channel, choose the channel number as well
+and take the rows and columns as a unit. The table below shows how the
+size of each unit depends on how many axes we use for selection.</p>
 <table id="tbl-part-04-cifar10-layout" class="numbered-table"
-data-reference-label="Table 26.1">
+data-reference-label="Table 26.2">
 <caption><a href="#tbl-part-04-cifar10-layout"
-class="table-number">Table 26.1</a>
+class="table-number">Table 26.2</a>
 <a id="fig-part-04-cifar10-layout"></a> What counts as one
 vector?</caption>
 <colgroup>
@@ -16314,14 +16367,25 @@ vector?</caption>
 </tr>
 </tbody>
 </table>
-<p>When we read one image, J calls the first two axes that pick it out
-the <strong>frame</strong>, and the channels, rows and columns we read
-together the <strong>cell</strong>. When we read the whole array at
-once, the frame is empty. <a
+<p>When the axes of the unit come last, as in this table, J calls the
+leading axes used to select a unit the <strong>frame</strong>, and the
+trailing unit a <strong>cell</strong>. In an image-by-image calculation
+the frame has shape <code>(6,10000)</code> and each cell has shape
+<code>(3,32,32)</code>. To process one pixel at a time in the same way,
+move the channel axis to the end. Batch, image, row and column then
+select a pixel whose cell contains the three channel values. <a
 href="https://docs.pytorch.org/docs/2.16/generated/torch.nn.Conv2d.html"
 class="related-reference" data-preview="none">PyTorch’s image input
 format</a></p>
-</details>
+<p>One image has three axes. Flatten its entries into one real vector
+and it has
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>⋅</mo><mn>32</mn><mo>⋅</mo><mn>32</mn><mo>=</mo><mn>3072</mn></mrow><annotation encoding="application/x-tex">3\cdot32\cdot32=3072</annotation></semantics></math>
+components. The array has <strong>three axes</strong>, and the real
+vector space that holds the image has <strong>dimension 3072</strong>.
+Writing the entries in one line keeps the values. Keeping the axes
+visible tells us which entries belong to a pixel or a channel.</p>
+<h5 id="bilinear-cifar10-brightness">26.3.3 Apply the same weights at
+each pixel</h5>
 <p><strong>When do we need two vectors?</strong> To read a pixel’s
 brightness, put its red, green and blue values in one vector and the
 weights for those colours in another. Multiply corresponding entries and
@@ -16347,8 +16411,18 @@ This gives the following brightness value.</p>
 read only the green component, giving
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>80</mn><annotation encoding="application/x-tex">80</annotation></semantics></math>
 for the same pixel. The inputs are a colour vector and a weight vector,
-and the output is one brightness value. This is an example of a bilinear
-form.</p>
+and the output is one brightness value. The rule is linear in either
+input when we fix the other, so it is a bilinear form.</p>
+<p>Now fix the original weights and apply them to another pixel,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>40</mn><mo>,</mo><mn>80</mn><mo>,</mo><mn>120</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(40,80,120)</annotation></semantics></math>,
+in the same image.</p>
+<!-- shared-math: cifar10-second-pixel-reading -->
+<p>Reading the three channels into one brightness value at each pixel
+changes the shape of one image from <code>(3,32,32)</code> to
+<code>(32,32)</code>. With the same weights applied to all the images,
+the array has shape <code>(6,10000,32,32)</code>. <strong>Only the
+channel axis was summed over</strong>, so the batch, image, row and
+column axes remain available for indexing the result.</p>
 <p><strong>Prerequisites.</strong> <a href="#xref-20"
 class="related-reference" data-preview="none">Chapter 20 on linear
 maps</a>, <a href="#xref-22" class="related-reference"
