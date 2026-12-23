@@ -57351,6 +57351,53 @@ data-preview="none">연쇄법칙</a>에 따라 순방향의 일차 변화는
 복제와 합 같은 규칙을 쓰면
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math>의
 모든 칸을 만들어 둘 필요가 없다.</p>
+<h5 id="reverse-mode-evaluation-pairing">역방향 자동미분은 평가쌍을 한
+연산씩 되감는다</h5>
+<p><strong>컴퓨터는 어디서 역전파를 시작할까?</strong> 최종 출력이
+스칼라 손실
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="script">ℒ</mi><annotation encoding="application/x-tex">\mathcal L</annotation></semantics></math>이면,
+마지막 규칙은 그 변화
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>를
+그대로 읽는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ℓ</mi><mi mathvariant="script">ℒ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>s</mi></mrow><annotation encoding="application/x-tex">\ell_{\mathcal L}(s)=s</annotation></semantics></math>다.
+프로그램은 이 규칙을 계수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>로
+기록하고, 순방향에서 실행한 연산을 뒤에서부터 방문한다. 각 연산에서
+당시의 입력으로 미분을 정하고, 도착한 읽는 규칙을 그 미분의 쌍대사상으로
+옮긴다. 규칙을 내적으로 나타낼 때 이 단계의 계산이 <strong>미분의 수반을
+적용하는 것</strong>이다.</p>
+<p>두 층의 미분을 순서대로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mn>1</mn></msub><mo>,</mo><msub><mi>T</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">T_1,T_2</annotation></semantics></math>라
+하고, 중간값 쪽 규칙을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ℓ</mi><mi>m</mi></msub><mo>=</mo><msubsup><mi>T</mi><mn>2</mn><mo>′</mo></msubsup><msub><mi>ℓ</mi><mi>y</mi></msub></mrow><annotation encoding="application/x-tex">\ell_m=T_2&#39;\ell_y</annotation></semantics></math>,
+입력 쪽 규칙을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ℓ</mi><mi>x</mi></msub><mo>=</mo><msubsup><mi>T</mi><mn>1</mn><mo>′</mo></msubsup><msub><mi>ℓ</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">\ell_x=T_1&#39;\ell_m</annotation></semantics></math>라
+하자. 평가쌍에서 오른쪽 자리의 연산을 왼쪽 자리로 한 번씩 옮겨 보면
+프로그램이 할 일이 보인다.</p>
+<div id="eq-40a-reverse-mode-two-pullbacks" class="numbered-equation"
+data-reference-label="(40A.5)">
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mo stretchy="false" form="prefix">(</mo><msub><mi>ℓ</mi><mi>y</mi></msub><mo>,</mo><msub><mi>T</mi><mn>2</mn></msub><msub><mi>T</mi><mn>1</mn></msub><mi>δ</mi><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msubsup><mi>T</mi><mn>2</mn><mo>′</mo></msubsup><msub><mi>ℓ</mi><mi>y</mi></msub><mo>,</mo><msub><mi>T</mi><mn>1</mn></msub><mi>δ</mi><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>ℓ</mi><mi>m</mi></msub><mo>,</mo><msub><mi>T</mi><mn>1</mn></msub><mi>δ</mi><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msubsup><mi>T</mi><mn>1</mn><mo>′</mo></msubsup><msub><mi>ℓ</mi><mi>m</mi></msub><mo>,</mo><mi>δ</mi><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>ℓ</mi><mi>x</mi></msub><mo>,</mo><mi>δ</mi><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+(\ell_y,T_2T_1\delta x)
+&amp;=(T_2&#39;\ell_y,T_1\delta x)\\
+&amp;=(\ell_m,T_1\delta x)\\
+&amp;=(T_1&#39;\ell_m,\delta x)
+=(\ell_x,\delta x).
+\end{aligned}</annotation></semantics></math></p>
+<a href="#eq-40a-reverse-mode-two-pullbacks"
+class="equation-number">(40A.5)</a>
+</div>
+<p><strong>같은 값이 두 갈래에서 쓰이면 무엇을 돌려받을까?</strong> 두
+갈래에서 같은 변화
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\delta x</annotation></semantics></math>를
+읽는 규칙이 각각
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ℓ</mi><mi>a</mi></msub><mo>,</mo><msub><mi>ℓ</mi><mi>b</mi></msub></mrow><annotation encoding="application/x-tex">\ell_a,\ell_b</annotation></semantics></math>라면,
+두 기여를 합쳐
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>ℓ</mi><mi>a</mi></msub><mo>,</mo><mi>δ</mi><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>ℓ</mi><mi>b</mi></msub><mo>,</mo><mi>δ</mi><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>ℓ</mi><mi>a</mi></msub><mo>+</mo><msub><mi>ℓ</mi><mi>b</mi></msub><mo>,</mo><mi>δ</mi><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(\ell_a,\delta x)+(\ell_b,\delta x)=(\ell_a+\ell_b,\delta x)</annotation></semantics></math>로
+읽는다. 프로그램은 이 합을 모아 앞 연산으로 보낸다. <strong>역방향
+자동미분(reverse-mode automatic differentiation)</strong>은 이렇게 각
+연산의 수반을 역순으로 적용하고, 같은 값으로 돌아오는 읽는 규칙을
+더한다. 아래의 두 사진 예에서 공유 가중치의 기울기를 더하는 일도 이
+단계다.</p>
 <h4
 id="a.3-두-이미지가-공유하는-가중치의-기울기를-구한다"><span id="xref-40a-3" class="heading-anchor" aria-hidden="true"></span>40A.3 두 이미지가
 공유하는 가중치의 기울기를 구한다</h4>
@@ -57362,11 +57409,11 @@ id="a.3-두-이미지가-공유하는-가중치의-기울기를-구한다"><span
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\beta=0</annotation></semantics></math>을
 더한다.</p>
 <div id="eq-40a-image-inputs" class="numbered-equation"
-data-reference-label="(40A.5)">
+data-reference-label="(40A.6)">
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mn>1</mn></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>X</mi><mn>2</mn></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>w</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">X_1=\begin{pmatrix}1&amp;2\\2&amp;0\end{pmatrix},\qquad
 X_2=\begin{pmatrix}0&amp;1\\1&amp;1\end{pmatrix},\qquad
 w=\begin{pmatrix}1\\-1\end{pmatrix}.</annotation></semantics></math></p>
-<a href="#eq-40a-image-inputs" class="equation-number">(40A.5)</a>
+<a href="#eq-40a-image-inputs" class="equation-number">(40A.6)</a>
 </div>
 <p>1층은 사진마다 특징값 하나를 계산하고, 2층은 그 값으로 점수를
 예측한다. 아래 그림의 위쪽은 순방향, 아래쪽은 역방향이다. 순방향에서 두
@@ -57404,13 +57451,13 @@ class="figure-number">그림 40A.1</a> 순방향에서는 1층에서 2층으로 
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>M</mi><mi>b</mi></msub><annotation encoding="application/x-tex">M_b</annotation></semantics></math>
 하나가 남는다.</p>
 <div id="eq-40a-forward-arrays" class="numbered-equation"
-data-reference-label="(40A.6)">
+data-reference-label="(40A.7)">
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>Z</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>H</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>M</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mfrac><mn>5</mn><mn>2</mn></mfrac></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mfrac><mn>1</mn><mn>2</mn></mfrac></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{gathered}
 Z=\begin{pmatrix}-1&amp;2\\-1&amp;0\end{pmatrix},\qquad
 H=\begin{pmatrix}1&amp;4\\1&amp;0\end{pmatrix},\\[3pt]
 M=\begin{pmatrix}\frac{5}{2}\\\frac{1}{2}\end{pmatrix}.
 \end{gathered}</annotation></semantics></math></p>
-<a href="#eq-40a-forward-arrays" class="equation-number">(40A.6)</a>
+<a href="#eq-40a-forward-arrays" class="equation-number">(40A.7)</a>
 </div>
 <p>1층이 2층에 건네는 값은
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>이다.
@@ -57443,13 +57490,13 @@ M=\begin{pmatrix}\frac{5}{2}\\\frac{1}{2}\end{pmatrix}.
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><msub><mover><mi>y</mi><mo accent="true">̂</mo></mover><mi>b</mi></msub><mo>=</mo><mi>v</mi><mspace width="0.167em"></mspace><mi>δ</mi><msub><mi>M</mi><mi>b</mi></msub><mo>+</mo><msub><mi>M</mi><mi>b</mi></msub><mspace width="0.167em"></mspace><mi>δ</mi><mi>v</mi><mo>+</mo><mi>δ</mi><mi>d</mi></mrow><annotation encoding="application/x-tex">\delta\widehat y_b=v\,\delta M_b+M_b\,\delta v+\delta d</annotation></semantics></math>이므로,
 사진별 잔차를 곱한 뒤 각 변화량의 계수를 읽는다.</p>
 <div id="eq-40a-score-gradients" class="numbered-equation"
-data-reference-label="(40A.7)">
+data-reference-label="(40A.8)">
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="center" style="text-align: center"><msub><mi>g</mi><mover><mi>y</mi><mo accent="true">̂</mo></mover></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>g</mi><mi>M</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>2</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><msub><mi>g</mi><mi>v</mi></msub><mo>=</mo><mfrac><mn>5</mn><mn>2</mn></mfrac><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>=</mo><mn>2</mn><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>g</mi><mi>d</mi></msub><mo>=</mo><mn>1</mn><mo>−</mo><mn>1</mn><mo>=</mo><mn>0</mn><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{gathered}
 g_{\widehat y}=\begin{pmatrix}1\\-1\end{pmatrix},\qquad
 g_M=\begin{pmatrix}2\\-2\end{pmatrix},\\[3pt]
 g_v=\frac{5}{2}-\frac{1}{2}=2,\qquad g_d=1-1=0.
 \end{gathered}</annotation></semantics></math></p>
-<a href="#eq-40a-score-gradients" class="equation-number">(40A.7)</a>
+<a href="#eq-40a-score-gradients" class="equation-number">(40A.8)</a>
 </div>
 <p>2층에서 1층으로 보내는 읽는 규칙은
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ℓ</mi><mi>M</mi></msub><annotation encoding="application/x-tex">\ell_M</annotation></semantics></math>이다.
@@ -57457,12 +57504,12 @@ g_v=\frac{5}{2}-\frac{1}{2}=2,\qquad g_d=1-1=0.
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>M</mi></msub><annotation encoding="application/x-tex">g_M</annotation></semantics></math>의
 두 성분을 계수로 쓰면 그 규칙이 어떤 값을 읽는지 바로 보인다.</p>
 <div id="eq-40a-middle-layer-pairing" class="numbered-equation"
-data-reference-label="(40A.8)">
+data-reference-label="(40A.9)">
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>ℓ</mi><mi>M</mi></msub><mo>,</mo><mi>δ</mi><mi>M</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>2</mn><mspace width="0.167em"></mspace><mi>δ</mi><msub><mi>M</mi><mn>1</mn></msub><mo>−</mo><mn>2</mn><mspace width="0.167em"></mspace><mi>δ</mi><msub><mi>M</mi><mn>2</mn></msub><mo>=</mo><mo stretchy="false" form="prefix">⟨</mo><msub><mi>g</mi><mi>M</mi></msub><mo>,</mo><mi>δ</mi><mi>M</mi><mo stretchy="false" form="postfix">⟩</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">(\ell_M,\delta M)
 =2\,\delta M_1-2\,\delta M_2
 =\langle g_M,\delta M\rangle.</annotation></semantics></math></p>
 <a href="#eq-40a-middle-layer-pairing"
-class="equation-number">(40A.8)</a>
+class="equation-number">(40A.9)</a>
 </div>
 <p>예를 들어 첫 사진의 특징값만 한 단위 바뀌는 방향에서는 손실의 일차
 변화율이
@@ -57481,10 +57528,10 @@ class="equation-number">(40A.8)</a>
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mi>Z</mi><mrow><mi>b</mi><mi>p</mi></mrow></msub></mrow><annotation encoding="application/x-tex">2Z_{bp}</annotation></semantics></math>를
 곱한다.</p>
 <div id="eq-40a-pixel-gradients" class="numbered-equation"
-data-reference-label="(40A.9)">
+data-reference-label="(40A.10)">
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>H</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>g</mi><mi>Z</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">g_H=\begin{pmatrix}1&amp;1\\-1&amp;-1\end{pmatrix},\qquad
 g_Z=\begin{pmatrix}-2&amp;4\\2&amp;0\end{pmatrix}.</annotation></semantics></math></p>
-<a href="#eq-40a-pixel-gradients" class="equation-number">(40A.9)</a>
+<a href="#eq-40a-pixel-gradients" class="equation-number">(40A.10)</a>
 </div>
 <p><strong>제곱을 거슬러 갈 때 무엇을 다시 읽을까?</strong> 첫 픽셀은
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mn>11</mn></msub><mo>=</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">Z_{11}=-1</annotation></semantics></math>이어서
@@ -57509,12 +57556,12 @@ g_Z=\begin{pmatrix}-2&amp;4\\2&amp;0\end{pmatrix}.</annotation></semantics></mat
 대각성분 하나가 같은 열의 곱을 모으므로, 대각합을 취하면 모든 칸이 한
 번씩 들어간다.</p>
 <div id="eq-40a-backprop-frobenius-pairing" class="numbered-equation"
-data-reference-label="(40A.10)">
+data-reference-label="(40A.11)">
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><mi>A</mi><mo>,</mo><mi>B</mi><msub><mo stretchy="false" form="postfix">⟩</mo><mi>F</mi></msub><mo>=</mo><munder><mo>∑</mo><mrow><mi>i</mi><mo>,</mo><mi>j</mi></mrow></munder><msub><mi>A</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>B</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mrow><mi mathvariant="normal">tr</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msup><mi>A</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>B</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\langle A,B\rangle_F
 =\sum_{i,j}A_{ij}B_{ij}
 =\operatorname{tr}(A^{\mathsf T}B).</annotation></semantics></math></p>
 <a href="#eq-40a-backprop-frobenius-pairing"
-class="equation-number">(40A.10)</a>
+class="equation-number">(40A.11)</a>
 </div>
 <p><strong>출력의 읽는 규칙을 입력과 가중치로 어떻게
 돌려보낼까?</strong> 픽셀을 행으로 펼친 입력
@@ -57544,18 +57591,22 @@ class="equation-number">(40A.10)</a>
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>W</mi></mrow><annotation encoding="application/x-tex">dW</annotation></semantics></math>에
 붙는 계수를 따로 읽는다.</p>
 <div id="eq-40a-backprop-trace-adjoints" class="numbered-equation"
-data-reference-label="(40A.11)">
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mo stretchy="false" form="prefix">⟨</mo><mi>G</mi><mo>,</mo><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mi>W</mi><msub><mo stretchy="false" form="postfix">⟩</mo><mi>F</mi></msub></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mrow><mi mathvariant="normal">tr</mi><mo>&#8289;</mo></mrow><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><msup><mi>G</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mi>W</mi><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mrow><mi mathvariant="normal">tr</mi><mo>&#8289;</mo></mrow><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><mi>W</mi><msup><mi>G</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mo stretchy="false" form="prefix">⟨</mo><mi>G</mi><msup><mi>W</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mo>,</mo><mi>d</mi><mi>X</mi><msub><mo stretchy="false" form="postfix">⟩</mo><mi>F</mi></msub><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mo stretchy="false" form="prefix">⟨</mo><mi>G</mi><mo>,</mo><mi>X</mi><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mi>W</mi><mo stretchy="false" form="postfix">)</mo><msub><mo stretchy="false" form="postfix">⟩</mo><mi>F</mi></msub></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mrow><mi mathvariant="normal">tr</mi><mo>&#8289;</mo></mrow><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><msup><mi>G</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>X</mi><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mi>W</mi><mo stretchy="false" form="postfix">)</mo><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mo stretchy="false" form="prefix">⟨</mo><msup><mi>X</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>G</mi><mo>,</mo><mi>d</mi><mi>W</mi><msub><mo stretchy="false" form="postfix">⟩</mo><mi>F</mi></msub><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
-\langle G,(dX)W\rangle_F
+data-reference-label="(40A.12)">
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mo stretchy="false" form="prefix">(</mo><msub><mi>ℓ</mi><mi>Y</mi></msub><mo>,</mo><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mi>W</mi><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mo stretchy="false" form="prefix">⟨</mo><mi>G</mi><mo>,</mo><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mi>W</mi><msub><mo stretchy="false" form="postfix">⟩</mo><mi>F</mi></msub></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mrow><mi mathvariant="normal">tr</mi><mo>&#8289;</mo></mrow><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><msup><mi>G</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mi>W</mi><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mrow><mi mathvariant="normal">tr</mi><mo>&#8289;</mo></mrow><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><mi>W</mi><msup><mi>G</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mo stretchy="false" form="prefix">⟨</mo><mi>G</mi><msup><mi>W</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mo>,</mo><mi>d</mi><mi>X</mi><msub><mo stretchy="false" form="postfix">⟩</mo><mi>F</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>ℓ</mi><mi>X</mi></msub><mo>,</mo><mi>d</mi><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mo stretchy="false" form="prefix">(</mo><msub><mi>ℓ</mi><mi>Y</mi></msub><mo>,</mo><mi>X</mi><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mi>W</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mo stretchy="false" form="prefix">⟨</mo><mi>G</mi><mo>,</mo><mi>X</mi><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mi>W</mi><mo stretchy="false" form="postfix">)</mo><msub><mo stretchy="false" form="postfix">⟩</mo><mi>F</mi></msub></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mrow><mi mathvariant="normal">tr</mi><mo>&#8289;</mo></mrow><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><msup><mi>G</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>X</mi><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mi>W</mi><mo stretchy="false" form="postfix">)</mo><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mo stretchy="false" form="prefix">⟨</mo><msup><mi>X</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>G</mi><mo>,</mo><mi>d</mi><mi>W</mi><msub><mo stretchy="false" form="postfix">⟩</mo><mi>F</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>ℓ</mi><mi>W</mi></msub><mo>,</mo><mi>d</mi><mi>W</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+(\ell_Y,(dX)W)
+&amp;=\langle G,(dX)W\rangle_F\\
 &amp;=\operatorname{tr}\bigl(G^{\mathsf T}(dX)W\bigr)\\
 &amp;=\operatorname{tr}\bigl(WG^{\mathsf T}(dX)\bigr)\\
-&amp;=\langle GW^{\mathsf T},dX\rangle_F,\\[3pt]
-\langle G,X(dW)\rangle_F
+&amp;=\langle GW^{\mathsf T},dX\rangle_F
+=(\ell_X,dX),\\[3pt]
+(\ell_Y,X(dW))
+&amp;=\langle G,X(dW)\rangle_F\\
 &amp;=\operatorname{tr}\bigl(G^{\mathsf T}X(dW)\bigr)\\
-&amp;=\langle X^{\mathsf T}G,dW\rangle_F.
+&amp;=\langle X^{\mathsf T}G,dW\rangle_F
+=(\ell_W,dW).
 \end{aligned}</annotation></semantics></math></p>
 <a href="#eq-40a-backprop-trace-adjoints"
-class="equation-number">(40A.11)</a>
+class="equation-number">(40A.12)</a>
 </div>
 <p>첫 계산에서는 맨 뒤의
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>를
@@ -57589,10 +57640,10 @@ data-preview="none">23A.2절의 대각합 순환성</a>에 따라
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>G</mi><msup><mi>W</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mo>,</mo><msup><mi>X</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>G</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(GW^{\mathsf T},X^{\mathsf T}G)</annotation></semantics></math>로
 보낸다.</p>
 <div id="eq-40a-backprop-matrix-evaluation" class="numbered-equation"
-data-reference-label="(40A.12)">
+data-reference-label="(40A.13)">
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>ℓ</mi><mi>Y</mi></msub><mo>,</mo><mi>d</mi><mi>Y</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>ℓ</mi><mi>X</mi></msub><mo>,</mo><mi>d</mi><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>ℓ</mi><mi>W</mi></msub><mo>,</mo><mi>d</mi><mi>W</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">(\ell_Y,dY)=(\ell_X,dX)+(\ell_W,dW).</annotation></semantics></math></p>
 <a href="#eq-40a-backprop-matrix-evaluation"
-class="equation-number">(40A.12)</a>
+class="equation-number">(40A.13)</a>
 </div>
 <p>이 예에서는 픽셀 네 개가 행 네 개를 이루고, 채널 가중치
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>가
@@ -57615,13 +57666,13 @@ class="equation-number">(40A.12)</a>
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><msub><mi>w</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">\delta w_1</annotation></semantics></math>에
 붙으므로 계수를 더한다. 둘째 채널에도 같은 계산을 한다.</p>
 <div id="eq-40a-weight-gradients" class="numbered-equation"
-data-reference-label="(40A.13)">
+data-reference-label="(40A.14)">
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><msub><mi>g</mi><msub><mi>w</mi><mn>1</mn></msub></msub></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>⋅</mo><mn>1</mn><mo>+</mo><mn>4</mn><mo>⋅</mo><mn>2</mn><mo>+</mo><mn>2</mn><mo>⋅</mo><mn>0</mn><mo>+</mo><mn>0</mn><mo>⋅</mo><mn>1</mn><mo>=</mo><mn>6</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><msub><mi>g</mi><msub><mi>w</mi><mn>2</mn></msub></msub></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>⋅</mo><mn>2</mn><mo>+</mo><mn>4</mn><mo>⋅</mo><mn>0</mn><mo>+</mo><mn>2</mn><mo>⋅</mo><mn>1</mn><mo>+</mo><mn>0</mn><mo>⋅</mo><mn>1</mn><mo>=</mo><mi>−</mi><mn>2</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><msub><mi>g</mi><mi>β</mi></msub></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>−</mi><mn>2</mn><mo>+</mo><mn>4</mn><mo>+</mo><mn>2</mn><mo>+</mo><mn>0</mn><mo>=</mo><mn>4</mn><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
 g_{w_1}&amp;=(-2)\cdot1+4\cdot2+2\cdot0+0\cdot1=6,\\
 g_{w_2}&amp;=(-2)\cdot2+4\cdot0+2\cdot1+0\cdot1=-2,\\
 g_\beta&amp;=-2+4+2+0=4.
 \end{aligned}</annotation></semantics></math></p>
-<a href="#eq-40a-weight-gradients" class="equation-number">(40A.13)</a>
+<a href="#eq-40a-weight-gradients" class="equation-number">(40A.14)</a>
 </div>
 <p>배열의 모양으로 보면
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>Z</mi></msub><annotation encoding="application/x-tex">g_Z</annotation></semantics></math>는
@@ -57661,7 +57712,7 @@ g_\beta&amp;=-2+4+2+0=4.
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ℓ</mi><mi>w</mi></msub><annotation encoding="application/x-tex">\ell_w</annotation></semantics></math>다.
 아래 식은 같은 두 평가를 기울기 배열로 적은 것이다.</p>
 <div id="eq-40a-array-adjoint-same-slope" class="numbered-equation"
-data-reference-label="(40A.14)">
+data-reference-label="(40A.15)">
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mo stretchy="false" form="prefix">⟨</mo><msub><mi>g</mi><mi>Z</mi></msub><mo>,</mo><msub><mi>D</mi><mi>w</mi></msub><mi>Z</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>e</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">]</mo><mo stretchy="false" form="postfix">⟩</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>⋅</mo><mn>1</mn><mo>+</mo><mn>4</mn><mo>⋅</mo><mn>2</mn><mo>+</mo><mn>2</mn><mo>⋅</mo><mn>0</mn><mo>+</mo><mn>0</mn><mo>⋅</mo><mn>1</mn><mo>=</mo><mn>6</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mo stretchy="false" form="prefix">⟨</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>D</mi><mi>w</mi></msub><mi>Z</mi><msup><mo stretchy="false" form="postfix">)</mo><mo>*</mo></msup><msub><mi>g</mi><mi>Z</mi></msub><mo>,</mo><msub><mi>e</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">⟩</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mo stretchy="false" form="prefix">⟨</mo><msub><mi>g</mi><mi>w</mi></msub><mo>,</mo><msub><mi>e</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">⟩</mo><mo>=</mo><mn>6</mn><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
 \langle g_Z,D_w Z[e_1]\rangle
 &amp;=(-2)\cdot1+4\cdot2+2\cdot0+0\cdot1=6,\\
@@ -57669,7 +57720,7 @@ data-reference-label="(40A.14)">
 &amp;=\langle g_w,e_1\rangle=6.
 \end{aligned}</annotation></semantics></math></p>
 <a href="#eq-40a-array-adjoint-same-slope"
-class="equation-number">(40A.14)</a>
+class="equation-number">(40A.15)</a>
 </div>
 <p>아래 그림에서 위쪽 화살표는 가중치의 변화를 픽셀로 보내고, 아래쪽
 화살표는 픽셀의 읽는 규칙을 가중치로 옮긴다.</p>
@@ -57707,13 +57758,13 @@ class="figure-number">그림 40A.2</a> 위에서는 첫 채널 방향
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.01</mn><annotation encoding="application/x-tex">0.01</annotation></semantics></math>로
 한 번 갱신해 보자.</p>
 <div id="eq-40a-flow-storage-weight-update" class="numbered-equation"
-data-reference-label="(40A.15)">
+data-reference-label="(40A.16)">
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">w</mi></mrow></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mn>0.01</mn><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>6</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>2</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0.94</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>0.98</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">w_{\mathrm{new}}
 =\begin{pmatrix}1\\-1\end{pmatrix}
 -0.01\begin{pmatrix}6\\-2\end{pmatrix}
 =\begin{pmatrix}0.94\\-0.98\end{pmatrix}.</annotation></semantics></math></p>
 <a href="#eq-40a-flow-storage-weight-update"
-class="equation-number">(40A.15)</a>
+class="equation-number">(40A.16)</a>
 </div>
 <p>다음 순방향에서 이 새 가중치를 읽는다. 추론만 하는 경우에는 저장된
 가중치를 읽어 예측값까지 계산하면 된다. 학습에서는 같은 순방향 계산에
