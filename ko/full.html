@@ -64895,6 +64895,115 @@ class="figure-number">그림 43G.1</a> 경로 그래프의 두 번째 고유벡�
 행을 새 좌표로 보고 K-means를 적용한다. 고립 노드는 따로 다루어야 하며
 이웃 수와 가중치가 결과를 바꾼다. 핵심은 원래 좌표가 아니라 연결 관계가
 만든 공간에서 군집을 읽는 것이다.</p>
+<h5
+id="g.2.1-두-집단-사이에-약한-연결을-하나-더한다"><span id="spectral-clustering-weak-link" class="heading-anchor" aria-hidden="true"></span>43G.2.1 두 집단 사이에
+약한 연결을 하나 더한다</h5>
+<p><strong>연결을 하나 더하면 어느 점의 좌표가 먼저 달라질까?</strong>
+네 점과 두 연결
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">1-2</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>−</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">3-4</annotation></semantics></math>를
+고정하고, 두 연결의 가중치는 모두
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>로
+둔다. 이제 가운데
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">2-3</annotation></semantics></math>의
+가중치
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math>만
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>1</mn><mn>4</mn></mfrac><annotation encoding="application/x-tex">\frac14</annotation></semantics></math>로
+바꿔 보자.</p>
+<p>연결하기 전에는 각 쌍에 같은 값을 주기만 하면 에너지가
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>이다.
+영공간이 2차원이므로, 그중 전체 상수벡터에 직교하는 단위벡터를 골라 두
+집단을 비교한다. 첫째 점의 좌표를 양수로 정하면 그 벡터는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\frac12\begin{pmatrix}1\\1\\-1\\-1\end{pmatrix}</annotation></semantics></math>다.</p>
+<p>연결한 뒤에는 반사 대칭인 방향과 반사하면 부호가 뒤집히는 방향을 따로
+계산할 수 있다. 전자의 벡터는 성분이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(a,b,b,a)</annotation></semantics></math>여서
+가운데 간선의 양 끝이 같다. 이 공간의 고유값은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">0,2</annotation></semantics></math>로
+그대로다. 후자의 벡터는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>−</mi><mi>b</mi><mo>,</mo><mi>−</mi><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(a,b,-b,-a)</annotation></semantics></math>다.
+첫째 점에서는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>−</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a-b</annotation></semantics></math>,
+둘째 점에서는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>−</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>ε</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(b-a)+\varepsilon(b-(-b))</annotation></semantics></math>가
+나오므로, 두 좌표의 계산은 아래 식이 된다.</p>
+<div id="eq-43g-weak-link-two-coordinates" class="numbered-equation"
+data-reference-label="(43G.2)">
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn><mo>+</mo><mn>2</mn><mi>ε</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>a</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>b</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>λ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>a</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>b</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>b</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>λ</mi><mo stretchy="false" form="postfix">)</mo><mi>a</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\begin{pmatrix}1&amp;-1\\-1&amp;1+2\varepsilon\end{pmatrix}
+\begin{pmatrix}a\\b\end{pmatrix}
+=\lambda\begin{pmatrix}a\\b\end{pmatrix},
+\qquad b=(1-\lambda)a.</annotation></semantics></math></p>
+<a href="#eq-43g-weak-link-two-coordinates"
+class="equation-number">(43G.2)</a>
+</div>
+<p>이 행렬의 특성다항식은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>λ</mi><mn>2</mn></msup><mo>−</mo><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>ε</mi><mo stretchy="false" form="postfix">)</mo><mi>λ</mi><mo>+</mo><mn>2</mn><mi>ε</mi></mrow><annotation encoding="application/x-tex">\lambda^2-2(1+\varepsilon)\lambda+2\varepsilon</annotation></semantics></math>이다.
+작은 근
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mi>ε</mi><mo>−</mo><msqrt><mrow><mn>1</mn><mo>+</mo><msup><mi>ε</mi><mn>2</mn></msup></mrow></msqrt></mrow><annotation encoding="application/x-tex">1+\varepsilon-\sqrt{1+\varepsilon^2}</annotation></semantics></math>가
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>=</mo><mfrac><mn>1</mn><mn>4</mn></mfrac></mrow><annotation encoding="application/x-tex">\varepsilon=\frac14</annotation></semantics></math>일
+때 약
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.2192</mn><annotation encoding="application/x-tex">0.2192</annotation></semantics></math>가
+된다. 큰 근은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>보다
+크므로, 작은 근이 전체 라플라시안의 두 번째 고유값이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a&gt;0</annotation></semantics></math>으로
+부호를 맞추고 길이를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>로
+정해 연결 전후를 비교하자.</p>
+<table id="tbl-43g-weak-link-coordinates" class="numbered-table"
+data-reference-label="표 43G.1">
+<caption><a href="#tbl-43g-weak-link-coordinates"
+class="table-number">표 43G.1</a></caption>
+<thead>
+<tr>
+<th style="text-align: right;">가운데 가중치</th>
+<th style="text-align: right;">두 번째 고유값</th>
+<th style="text-align: right;">점 1</th>
+<th style="text-align: right;">점 2</th>
+<th style="text-align: right;">점 3</th>
+<th style="text-align: right;">점 4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math></td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math></td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.5000</mn><annotation encoding="application/x-tex">0.5000</annotation></semantics></math></td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.5000</mn><annotation encoding="application/x-tex">0.5000</annotation></semantics></math></td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>0.5000</mn></mrow><annotation encoding="application/x-tex">-0.5000</annotation></semantics></math></td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>0.5000</mn></mrow><annotation encoding="application/x-tex">-0.5000</annotation></semantics></math></td>
+</tr>
+<tr>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>1</mn><mn>4</mn></mfrac><annotation encoding="application/x-tex">\frac14</annotation></semantics></math></td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.2192</mn><annotation encoding="application/x-tex">0.2192</annotation></semantics></math></td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.5573</mn><annotation encoding="application/x-tex">0.5573</annotation></semantics></math></td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.4352</mn><annotation encoding="application/x-tex">0.4352</annotation></semantics></math></td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>0.4352</mn></mrow><annotation encoding="application/x-tex">-0.4352</annotation></semantics></math></td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>0.5573</mn></mrow><annotation encoding="application/x-tex">-0.5573</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p>새 간선의 양 끝인 2, 3번의 좌표가 0에 가까워졌다. 바깥의 1, 4번은
+반대로 0에서 멀어졌고, 좌표의 부호로는 여전히
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{1,2\}</annotation></semantics></math>와
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{3,4\}</annotation></semantics></math>가
+갈린다. 일반 그래프에서 약한 연결이 고유공간을 얼마나 움직이는지는
+연결의 가중치와 고유값 사이의 간격을 함께 보아야 한다. <a
+href="https://arxiv.org/abs/0711.0189" class="related-reference"
+data-preview="none">von Luxburg의 섭동 설명 §7.1</a></p>
 <p><a href="../examples/data-analysis.py"
 download="data-analysis.py">Python 공통 계산 실습</a></p>
 <h3
