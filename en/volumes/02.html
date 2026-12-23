@@ -37156,16 +37156,19 @@ biases from the branch above it.</p>
 <figure id="fig-40a-network-overview">
 <img src="../../assets/array-backprop-network-overview-en.svg"
 class="caption-below"
-alt="Layer 1 sends the feature values M to Layer 2. In the backward pass, the reading rule \ell_M goes back to Layer 1, while the gradient entries g_v,g_d go to the update for Layer 2. At Layer 1, the paths split into the input reading rule \ell_X and the gradient entries g_w,g_\beta for the update." />
+alt="Layer 1 sends the feature values M to Layer 2. The dashed branch saves M in a checkpoint (cp) and reads it again to compute Layer 2’s weight gradient g_v. In the backward pass the reading rule \ell_M goes back to Layer 1. At Layer 1, the paths split into the input reading rule \ell_X and the gradient entries g_w,g_\beta for the update." />
 <figcaption><a href="#fig-40a-network-overview"
 class="figure-number">Figure 40A.1</a> Layer 1 sends the feature values
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>
-to Layer 2. In the backward pass, the reading rule
+to Layer 2. The dashed branch saves
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>
+in a checkpoint (cp) and reads it again to compute Layer 2’s weight
+gradient
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>v</mi></msub><annotation encoding="application/x-tex">g_v</annotation></semantics></math>.
+In the backward pass the reading rule
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ℓ</mi><mi>M</mi></msub><annotation encoding="application/x-tex">\ell_M</annotation></semantics></math>
-goes back to Layer 1, while the gradient entries
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>v</mi></msub><mo>,</mo><msub><mi>g</mi><mi>d</mi></msub></mrow><annotation encoding="application/x-tex">g_v,g_d</annotation></semantics></math>
-go to the update for Layer 2. At Layer 1, the paths split into the input
-reading rule
+goes back to Layer 1. At Layer 1, the paths split into the input reading
+rule
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ℓ</mi><mi>X</mi></msub><annotation encoding="application/x-tex">\ell_X</annotation></semantics></math>
 and the gradient entries
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>w</mi></msub><mo>,</mo><msub><mi>g</mi><mi>β</mi></msub></mrow><annotation encoding="application/x-tex">g_w,g_\beta</annotation></semantics></math>
@@ -37705,6 +37708,35 @@ Suppose
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>0</mn></msub><annotation encoding="application/x-tex">x_0</annotation></semantics></math>
 remains available. For this comparison, free each recomputed value as
 soon as the backward operation that needs it finishes.</p>
+<p>Follow the backward pass from Layer 4 to Layer 1 in the figure below
+with only
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>2</mn></msub><annotation encoding="application/x-tex">x_2</annotation></semantics></math>
+saved.</p>
+<figure id="fig-40a-checkpoint-x2">
+<img src="../../assets/backprop-checkpoint-x2-en.svg"
+class="caption-below"
+alt="Dashed blue arrows read saved x_2 or the original input x_0. Solid orange arrows rerun a layer. Layer 4’s backward pass needs x_3, obtained by rerunning Layer 3 from x_2. Layer 3 reads saved x_2 directly. Layer 2 needs x_1, obtained by rerunning Layer 1 from x_0. Layer 1 reads x_0 directly." />
+<figcaption><a href="#fig-40a-checkpoint-x2"
+class="figure-number">Figure 40A.3</a> Dashed blue arrows read saved
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>2</mn></msub><annotation encoding="application/x-tex">x_2</annotation></semantics></math>
+or the original input
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>0</mn></msub><annotation encoding="application/x-tex">x_0</annotation></semantics></math>.
+Solid orange arrows rerun a layer. Layer 4’s backward pass needs
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>3</mn></msub><annotation encoding="application/x-tex">x_3</annotation></semantics></math>,
+obtained by rerunning Layer 3 from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>2</mn></msub><annotation encoding="application/x-tex">x_2</annotation></semantics></math>.
+Layer 3 reads saved
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>2</mn></msub><annotation encoding="application/x-tex">x_2</annotation></semantics></math>
+directly. Layer 2 needs
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>1</mn></msub><annotation encoding="application/x-tex">x_1</annotation></semantics></math>,
+obtained by rerunning Layer 1 from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>0</mn></msub><annotation encoding="application/x-tex">x_0</annotation></semantics></math>.
+Layer 1 reads
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>0</mn></msub><annotation encoding="application/x-tex">x_0</annotation></semantics></math>
+directly.</figcaption>
+</figure>
+<p>Compare the extra layer executions for other checkpoint positions in
+the table below.</p>
 <table id="tbl-40a-text-06c319ae7e16" class="numbered-table"
 data-reference-label="Table 40A.3">
 <caption><a href="#tbl-40a-text-06c319ae7e16" class="table-number">Table

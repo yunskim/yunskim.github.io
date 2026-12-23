@@ -57430,15 +57430,17 @@ w=\begin{pmatrix}1\\-1\end{pmatrix}.</annotation></semantics></math></p>
 <figure id="fig-40a-network-overview">
 <img src="../assets/array-backprop-network-overview.svg"
 class="caption-below"
-alt="순방향에서는 1층에서 2층으로 특징값 M을 보낸다. 역방향에서는 특징값의 변화를 읽는 규칙 \ell_M이 1층으로 돌아가고, 기울기 배열 g_v,g_d는 2층의 갱신에 쓰인다. 1층에서도 입력 쪽 규칙 \ell_X와 갱신에 쓸 기울기 g_w,g_\beta가 갈라진다." />
+alt="순방향에서는 1층에서 2층으로 특징값 M을 보낸다. 가운데 점선 가지는 M을 체크포인트(cp)에 남겼다가 2층의 가중치 기울기 g_v를 구할 때 읽는 경로다. 역방향에서는 특징값의 변화를 읽는 규칙 \ell_M이 1층으로 돌아간다. 1층에서도 입력 쪽 규칙 \ell_X와 갱신에 쓸 기울기 g_w,g_\beta가 갈라진다." />
 <figcaption><a href="#fig-40a-network-overview"
 class="figure-number">그림 40A.1</a> 순방향에서는 1층에서 2층으로 특징값
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>을
-보낸다. 역방향에서는 특징값의 변화를 읽는 규칙
+보낸다. 가운데 점선 가지는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>을
+체크포인트(cp)에 남겼다가 2층의 가중치 기울기
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>v</mi></msub><annotation encoding="application/x-tex">g_v</annotation></semantics></math>를
+구할 때 읽는 경로다. 역방향에서는 특징값의 변화를 읽는 규칙
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ℓ</mi><mi>M</mi></msub><annotation encoding="application/x-tex">\ell_M</annotation></semantics></math>이
-1층으로 돌아가고, 기울기 배열
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>v</mi></msub><mo>,</mo><msub><mi>g</mi><mi>d</mi></msub></mrow><annotation encoding="application/x-tex">g_v,g_d</annotation></semantics></math>는
-2층의 갱신에 쓰인다. 1층에서도 입력 쪽 규칙
+1층으로 돌아간다. 1층에서도 입력 쪽 규칙
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ℓ</mi><mi>X</mi></msub><annotation encoding="application/x-tex">\ell_X</annotation></semantics></math>와
 갱신에 쓸 기울기
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>w</mi></msub><mo>,</mo><msub><mi>g</mi><mi>β</mi></msub></mrow><annotation encoding="application/x-tex">g_w,g_\beta</annotation></semantics></math>가
@@ -57923,6 +57925,31 @@ data-reference-label="표 40A.2">
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>0</mn></msub><annotation encoding="application/x-tex">x_0</annotation></semantics></math>는
 계속 읽을 수 있고, 재계산한 값은 필요한 역방향 계산을 마치면 바로 버리는
 방법으로 비교하자.</p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>2</mn></msub><annotation encoding="application/x-tex">x_2</annotation></semantics></math>만
+남기는 경우를 아래 그림에서 4층부터 1층까지 따라가 보자.</p>
+<figure id="fig-40a-checkpoint-x2">
+<img src="../assets/backprop-checkpoint-x2.svg" class="caption-below"
+alt="파란 점선은 저장한 x_2나 원래 입력 x_0를 읽는 경로다. 주황 실선은 층을 다시 실행하는 경로다. 4층 역방향에는 x_2에서 3층을 다시 실행해 만든 x_3이 필요하다. 3층은 저장한 x_2를 읽는다. 2층에는 x_0에서 1층을 다시 실행해 만든 x_1이 필요하다. 1층은 x_0를 바로 읽는다." />
+<figcaption><a href="#fig-40a-checkpoint-x2" class="figure-number">그림
+40A.3</a> 파란 점선은 저장한
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>2</mn></msub><annotation encoding="application/x-tex">x_2</annotation></semantics></math>나
+원래 입력
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>0</mn></msub><annotation encoding="application/x-tex">x_0</annotation></semantics></math>를
+읽는 경로다. 주황 실선은 층을 다시 실행하는 경로다. 4층 역방향에는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>2</mn></msub><annotation encoding="application/x-tex">x_2</annotation></semantics></math>에서
+3층을 다시 실행해 만든
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>3</mn></msub><annotation encoding="application/x-tex">x_3</annotation></semantics></math>이
+필요하다. 3층은 저장한
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>2</mn></msub><annotation encoding="application/x-tex">x_2</annotation></semantics></math>를
+읽는다. 2층에는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>0</mn></msub><annotation encoding="application/x-tex">x_0</annotation></semantics></math>에서
+1층을 다시 실행해 만든
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>1</mn></msub><annotation encoding="application/x-tex">x_1</annotation></semantics></math>이
+필요하다. 1층은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>0</mn></msub><annotation encoding="application/x-tex">x_0</annotation></semantics></math>를
+바로 읽는다.</figcaption>
+</figure>
+<p>아래 표에서 다른 위치에 저장할 때의 추가 실행 횟수와 비교한다.</p>
 <table id="tbl-40a-text-23fb28bb4925" class="numbered-table"
 data-reference-label="표 40A.3">
 <caption><a href="#tbl-40a-text-23fb28bb4925" class="table-number">표
