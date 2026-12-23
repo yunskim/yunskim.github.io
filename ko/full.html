@@ -58187,7 +58187,9 @@ style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/
 시간이 다르다. 메모리 한도 안에서 층 사이에 큰 배열을 저장하는 비용과,
 계산이 오래 걸리는 층을 몇 번 다시 실행할지를 함께 따진다. 역방향에
 들어온 읽는 규칙에는 같은 수반을 적용한다. 바뀌는 것은 그 수반에 필요한
-순방향 값을 어떻게 마련하느냐다.</p>
+순방향 값을 어떻게 마련하느냐다. <a
+href="https://epubs.siam.org/doi/10.1137/1.9780898717761.ch12">Griewank와
+Walther의 체크포인트 장</a></p>
 <h5 id="flow-storage-model">학습 한 번 — 1층의 가중치를 갱신한다</h5>
 <p><strong>두 사진의 기여를 모은 뒤 무엇을 저장할까?</strong> 두
 사진에서 나온 가중치 기여는 각각
@@ -58290,7 +58292,132 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb10-1"><a h
 <span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>np.testing.assert_allclose(g_X, (flat_G <span class="op">@</span> W.T).reshape(X.shape))</span>
 <span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>np.testing.assert_allclose(g_W, flat_X.T <span class="op">@</span> flat_G)</span>
 <span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>np.testing.assert_allclose(g_a, [<span class="dv">4</span>, <span class="dv">4</span>])</span></code></pre></div>
-<p><strong>다시 만나는 곳.</strong> <a href="#xref-74e"
+<h4 id="autodiff-reference-examples">40A.5 문헌에서 만나는 자동미분 —
+방향미분과 연립방정식</h4>
+<h5 id="방향-하나의-기울기-변화까지-읽는다">방향 하나의 기울기 변화까지
+읽는다</h5>
+<p><a
+href="https://jmlr.org/papers/volume18/17-468/17-468.pdf#page=10">Baydin·Pearlmutter·Radul·Siskind의
+개관 논문 3절</a>은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><msub><mi>x</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><msub><mi>x</mi><mn>1</mn></msub><msub><mi>x</mi><mn>2</mn></msub><mo>−</mo><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><msub><mi>x</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">f(x_1,x_2)=\log x_1+x_1x_2-\sin x_2</annotation></semantics></math>를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>5</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2,5)</annotation></semantics></math>에서
+미분한다. 순방향에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>1</mn></msub><annotation encoding="application/x-tex">x_1</annotation></semantics></math>만
+바꾸면 로그 항에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>1</mn><mn>2</mn></mfrac><annotation encoding="application/x-tex">\frac12</annotation></semantics></math>,
+곱에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>5</mn><annotation encoding="application/x-tex">5</annotation></semantics></math>가
+나와 방향미분은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>11</mn><mn>2</mn></mfrac><annotation encoding="application/x-tex">\frac{11}{2}</annotation></semantics></math>다.
+이번에는 같은 예에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>2</mn></msub><annotation encoding="application/x-tex">x_2</annotation></semantics></math>의
+방향미분을 먼저 구하고, 그 값 자체가 주변에서 어떻게 변하는지 읽어
+보자.</p>
+<div id="eq-40a-autodiff-hessian-direction" class="numbered-equation"
+data-reference-label="(40A.23)">
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">[</mo><msub><mi>e</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">]</mo><mo>=</mo><msub><mi>x</mi><mn>1</mn></msub><mo>−</mo><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><msub><mi>x</mi><mn>2</mn></msub><mo>,</mo><mspace width="2.0em"></mspace><mi>∇</mi><mspace width="-0.167em"></mspace><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><mi>D</mi><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">[</mo><msub><mi>e</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">]</mo><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><msub><mi>x</mi><mn>2</mn></msub></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">Df(x)[e_2]=x_1-\cos x_2,\qquad
+\nabla\!\bigl(Df(x)[e_2]\bigr)
+=\begin{pmatrix}1\\ \sin x_2\end{pmatrix}.</annotation></semantics></math></p>
+<a href="#eq-40a-autodiff-hessian-direction"
+class="equation-number">(40A.23)</a>
+</div>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>e</mi><mn>2</mn></msub><annotation encoding="application/x-tex">e_2</annotation></semantics></math>를
+고정한 채, 순방향에서 얻은 스칼라를 다시 역방향으로 미분했다. 그 결과는
+헤세 행렬
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>f</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">H_f(x)</annotation></semantics></math>가
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>e</mi><mn>2</mn></msub><annotation encoding="application/x-tex">e_2</annotation></semantics></math>를
+보내는 곳이며,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>5</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2,5)</annotation></semantics></math>에서는
+성분이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mn>5</mn></mrow><annotation encoding="application/x-tex">1,\sin 5</annotation></semantics></math>다.
+일반 방향
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>를
+고정하면 같은 방법으로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>f</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">H_f(x)v</annotation></semantics></math>를
+계산한다. <strong>한 방향으로 움직일 때 기울기가 어떻게
+달라지는지</strong> 알고 싶다면, 헤세 행렬의 모든 칸 대신 그 곱을 구하면
+된다. <a
+href="https://jmlr.org/papers/volume18/17-468/17-468.pdf#page=17">개관
+논문 4.1절</a></p>
+<h5 id="연립방정식을-푸는-연산도-수반으로-되감는다">연립방정식을 푸는
+연산도 수반으로 되감는다</h5>
+<p><a
+href="https://ocw.mit.edu/courses/18-s096-matrix-calculus-for-machine-learning-and-beyond-january-iap-2023/mit18_s096iap23_lec_full.pdf#page=42">Bright·Edelman·Johnson의
+MIT 행렬미분 강의노트 6.3절</a>은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>x</mi><mo>=</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">Ax=b</annotation></semantics></math>의
+해를 재료로 쓰는 목적함수를 미분한다. 이 계산을 따라 가역인 실수 행렬
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>와
+우변
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>를
+둘 다 바꿀 수 있게 하자. 순방향에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>x</mi><mo>=</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">Ax=b</annotation></semantics></math>를
+풀었다면, 식의 양쪽을 미분해
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mi>d</mi><mi>b</mi><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mi>A</mi><mo stretchy="false" form="postfix">)</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">A\,dx=db-(dA)x</annotation></semantics></math>를
+얻는다. 이 식을 한 번 더 풀면 지정한 방향
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mi>A</mi><mo>,</mo><mi>d</mi><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(dA,db)</annotation></semantics></math>의
+해 변화
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">dx</annotation></semantics></math>를
+구할 수 있다.</p>
+<p><strong>출력의 읽는 규칙을 어떻게 돌려보낼까?</strong> 해의 변화를
+읽는 규칙을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ℓ</mi><mi>x</mi></msub><annotation encoding="application/x-tex">\ell_x</annotation></semantics></math>라
+하고, 그 계수 열벡터를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>라
+하자. 전치한 연립방정식
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>λ</mi><mo>=</mo><mi>g</mi></mrow><annotation encoding="application/x-tex">A^{\mathsf T}\lambda=g</annotation></semantics></math>를
+풀면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>g</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>d</mi><mi>x</mi><mo>=</mo><msup><mi>λ</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>A</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">g^{\mathsf T}dx=\lambda^{\mathsf T}A\,dx</annotation></semantics></math>다.
+여기에 순방향 미분식을 넣어 세 자리를 연결한다.</p>
+<div id="eq-40a-autodiff-linear-solve-pairing" class="numbered-equation"
+data-reference-label="(40A.24)">
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mo stretchy="false" form="prefix">(</mo><msub><mi>ℓ</mi><mi>x</mi></msub><mo>,</mo><mi>d</mi><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><msup><mi>λ</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>d</mi><mi>b</mi><mo>−</mo><msup><mi>λ</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mi>A</mi><mo stretchy="false" form="postfix">)</mo><mi>x</mi></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>ℓ</mi><mi>b</mi></msub><mo>,</mo><mi>d</mi><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>ℓ</mi><mi>A</mi></msub><mo>,</mo><mi>d</mi><mi>A</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><msub><mi>g</mi><mi>b</mi></msub></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>λ</mi><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>g</mi><mi>A</mi></msub><mo>=</mo><mi>−</mi><mi>λ</mi><msup><mi>x</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+(\ell_x,dx)
+&amp;=\lambda^{\mathsf T}db-\lambda^{\mathsf T}(dA)x\\
+&amp;=(\ell_b,db)+(\ell_A,dA),\\
+g_b&amp;=\lambda,\qquad g_A=-\lambda x^{\mathsf T}.
+\end{aligned}</annotation></semantics></math></p>
+<a href="#eq-40a-autodiff-linear-solve-pairing"
+class="equation-number">(40A.24)</a>
+</div>
+<p>역방향에서 전치한 계를 한 번 풀면, 그
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>를
+재사용해
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>와
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>의
+어느 성분을 바꾸어도 그 영향을 읽을 수 있다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>A</mi></msub><annotation encoding="application/x-tex">g_A</annotation></semantics></math>의
+모양은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>와
+같다. 앞에서 행렬곱의 미분을 읽을 때처럼 같은 칸끼리 곱해서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>A</mi></mrow><annotation encoding="application/x-tex">dA</annotation></semantics></math>를
+평가한다.</p>
+<p><strong>두 미지수로 확인하자.</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">A=\begin{pmatrix}2&amp;1\\0&amp;3\end{pmatrix}</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>6</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">b=\begin{pmatrix}4\\6\end{pmatrix}</annotation></semantics></math>이면
+해는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">x=\begin{pmatrix}1\\2\end{pmatrix}</annotation></semantics></math>이다.
+첫 좌표
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>1</mn></msub><annotation encoding="application/x-tex">x_1</annotation></semantics></math>을
+읽으면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>=</mo><msub><mi>e</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">g=e_1</annotation></semantics></math>이므로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>λ</mi><mo>=</mo><msub><mi>e</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">A^{\mathsf T}\lambda=e_1</annotation></semantics></math>의
+해는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mfrac><mn>1</mn><mn>2</mn></mfrac></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mfrac><mn>1</mn><mn>6</mn></mfrac></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\lambda=\begin{pmatrix}\frac12\\-\frac16\end{pmatrix}</annotation></semantics></math>이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>의
+오른쪽 위 성분만 한 단위 바뀌는 방향에서는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mi>A</mi><mo stretchy="false" form="postfix">)</mo><mi>x</mi><mo>=</mo><mn>2</mn><msub><mi>e</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">(dA)x=2e_1</annotation></semantics></math>이므로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ℓ</mi><mi>A</mi></msub><annotation encoding="application/x-tex">\ell_A</annotation></semantics></math>가
+읽는 변화율은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math>이다.
+순방향으로도
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mi>−</mi><mn>2</mn><msub><mi>e</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">A\,dx=-2e_1</annotation></semantics></math>을
+풀면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>x</mi><mo>=</mo><mi>−</mi><msub><mi>e</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">dx=-e_1</annotation></semantics></math>이라
+같은 값이 나온다.</p>
+<p><strong>더 읽기.</strong> <a
+href="https://epubs.siam.org/doi/10.1137/1.9780898717761.ch3">Griewank와
+Walther의 《Evaluating Derivatives》 3장</a>은 출발 방향과 출력의 읽는
+규칙을 여러 개 묶어서 전달하는 방법까지 다룬다. <a href="#xref-74e"
 class="related-reference" data-preview="none">74E장</a>에서는 합성사상의
 수반을 신경망 학습과 검증에 쓰는 법을, <a href="#xref-129k"
 class="related-reference" data-preview="none">129K장</a>에서는 신경망의
