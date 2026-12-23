@@ -736,27 +736,6 @@
       }
     }
 
-    body > figure.caption-below.network-overview {
-      width: min(100%, 62rem);
-      max-width: 62rem;
-    }
-
-    .network-overview-scroll > p {
-      width: auto;
-      margin: 0;
-    }
-
-    .network-overview-scroll img {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-
-    @media screen {
-      .network-overview-scroll { overflow-x: auto; }
-      .network-overview-scroll img { min-width: 52rem; }
-    }
-
     .linear-algebra-link-map { position: relative; }
     .linear-algebra-link-map > p { width: 100%; margin: 0; padding: 0; }
     .linear-algebra-link-map img { display: block; width: 100%; height: auto; }
@@ -37092,95 +37071,85 @@ X_2=\begin{pmatrix}0&amp;1\\1&amp;1\end{pmatrix},\qquad
 w=\begin{pmatrix}1\\-1\end{pmatrix}.</annotation></semantics></math></p>
 <a href="#eq-40a-image-inputs" class="equation-number">(40A.4)</a>
 </div>
-<p>In the figure below, follow the middle arrows to the right for the
-forward pass and to the left for the backward pass. The upper branches
-read weights and biases or send gradients for their updates. The lower
-branches save the intermediate value
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>
-and read it again when we apply the adjoint of the derivative of
-squaring.</p>
-<figure id="fig-40a-network-overview"
-class="numbered-figure caption-below network-overview">
-<div class="network-overview-scroll" role="region" tabindex="0"
-aria-label="Neural network diagram. Scroll horizontally on a narrow screen.">
-<p><img src="../../assets/array-backprop-network-overview-en.svg"
-role="img"
-aria-label="The forward pass goes right from the images to the loss. The backward pass goes left from the residuals to the input gradient. Each layer reads weights and biases from above, then sends the gradients produced by its adjoint to the update branch above." /></p>
-</div>
-<figcaption><p><a href="#fig-40a-network-overview"
-class="figure-number">Figure 40A.1</a> Apply the channel weights
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>
-and bias
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>β</mi><annotation encoding="application/x-tex">\beta</annotation></semantics></math>
-to the array of two images
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>
-to produce
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>.
-Square to obtain
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>
-and average across pixels to get one value per image in
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>.
-The last layer reads
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>,</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">v,d</annotation></semantics></math>
-to predict
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>y</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\widehat y</annotation></semantics></math>,
-then the loss calculation compares the predictions with the targets
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>.</p></figcaption>
+<p>Layer 1 computes one feature value per image. Layer 2 uses it to
+predict a score. The top row of the figure below shows the forward pass,
+and the bottom row shows the backward pass. The value
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>
+passes between the layers in the forward pass. Its gradient
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>M</mi></msub><annotation encoding="application/x-tex">g_M</annotation></semantics></math>
+returns in the opposite direction.</p>
+<figure id="fig-40a-network-overview">
+<img src="../../assets/array-backprop-network-overview-en.svg"
+class="caption-below"
+alt="Layer 1 sends the feature values M to Layer 2. In the backward pass, the adjoint of Layer 2’s derivative sends g_M back to Layer 1 and sends g_v,g_d to the update for Layer 2. The adjoint of Layer 1’s derivative also sends gradients along two paths, g_X to the input and g_w,g_\beta to the update." />
+<figcaption><a href="#fig-40a-network-overview"
+class="figure-number">Figure 40A.1</a> Layer 1 sends the feature values
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>
+to Layer 2. In the backward pass, the adjoint of Layer 2’s derivative
+sends
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>M</mi></msub><annotation encoding="application/x-tex">g_M</annotation></semantics></math>
+back to Layer 1 and sends
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>v</mi></msub><mo>,</mo><msub><mi>g</mi><mi>d</mi></msub></mrow><annotation encoding="application/x-tex">g_v,g_d</annotation></semantics></math>
+to the update for Layer 2. The adjoint of Layer 1’s derivative also
+sends gradients along two paths,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>X</mi></msub><annotation encoding="application/x-tex">g_X</annotation></semantics></math>
+to the input and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>w</mi></msub><mo>,</mo><msub><mi>g</mi><mi>β</mi></msub></mrow><annotation encoding="application/x-tex">g_w,g_\beta</annotation></semantics></math>
+to the update.</figcaption>
 </figure>
-<p><strong>Forward pass.</strong> Compute
+<h5 id="layer-1-forward-pass-compute-features-from-the-images">Layer 1
+forward pass — compute features from the images</h5>
+<p>Compute
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mrow><mi>b</mi><mi>p</mi></mrow></msub><mo>=</mo><msub><mi>X</mi><mrow><mi>b</mi><mi>p</mi><mn>1</mn></mrow></msub><msub><mi>w</mi><mn>1</mn></msub><mo>+</mo><msub><mi>X</mi><mrow><mi>b</mi><mi>p</mi><mn>2</mn></mrow></msub><msub><mi>w</mi><mn>2</mn></msub><mo>+</mo><mi>β</mi></mrow><annotation encoding="application/x-tex">Z_{bp}=X_{bp1}w_1+X_{bp2}w_2+\beta</annotation></semantics></math>
 at each pixel and record its square in
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>H</mi><mrow><mi>b</mi><mi>p</mi></mrow></msub><annotation encoding="application/x-tex">H_{bp}</annotation></semantics></math>.
-Average the two pixels to obtain
+The rows of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>,</mo><mi>H</mi></mrow><annotation encoding="application/x-tex">Z,H</annotation></semantics></math>
+now index images, and the columns index pixels. Average the two pixels
+in each image to obtain one feature
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>M</mi><mi>b</mi></msub><annotation encoding="application/x-tex">M_b</annotation></semantics></math>
-for each image, then compute
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>y</mi><mo accent="true">̂</mo></mover><mi>b</mi></msub><mo>=</mo><mi>v</mi><msub><mi>M</mi><mi>b</mi></msub><mo>+</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">\widehat y_b=vM_b+d</annotation></semantics></math>.
-Start with
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">v=2</annotation></semantics></math>
-and
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">d=0</annotation></semantics></math>.</p>
+per image.</p>
 <div id="eq-40a-forward-arrays" class="numbered-equation"
 data-reference-label="(40A.5)">
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>Z</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>H</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>M</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mfrac><mn>5</mn><mn>2</mn></mfrac></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mfrac><mn>1</mn><mn>2</mn></mfrac></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mover><mi>y</mi><mo accent="true">̂</mo></mover><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>5</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{gathered}
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>Z</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>H</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>M</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mfrac><mn>5</mn><mn>2</mn></mfrac></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mfrac><mn>1</mn><mn>2</mn></mfrac></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{gathered}
 Z=\begin{pmatrix}-1&amp;2\\-1&amp;0\end{pmatrix},\qquad
 H=\begin{pmatrix}1&amp;4\\1&amp;0\end{pmatrix},\\[3pt]
-M=\begin{pmatrix}\frac{5}{2}\\\frac{1}{2}\end{pmatrix},\qquad
-\widehat y=\begin{pmatrix}5\\1\end{pmatrix}.
+M=\begin{pmatrix}\frac{5}{2}\\\frac{1}{2}\end{pmatrix}.
 \end{gathered}</annotation></semantics></math></p>
 <a href="#eq-40a-forward-arrays" class="equation-number">(40A.5)</a>
 </div>
-<p>The rows of
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>,</mo><mi>H</mi></mrow><annotation encoding="application/x-tex">Z,H</annotation></semantics></math>
-now index images and the columns index pixels. If the target scores are
+<p>Layer 1 passes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>
+to Layer 2. We can keep the intermediate value
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>
+for Layer 1’s backward pass.</p>
+<h5
+id="layer-2-predict-scores-and-compute-gradients-along-both-paths">Layer
+2 — predict scores and compute gradients along both paths</h5>
+<p><strong>Forward pass.</strong> Take
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>
+and compute
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>y</mi><mo accent="true">̂</mo></mover><mi>b</mi></msub><mo>=</mo><mi>v</mi><msub><mi>M</mi><mi>b</mi></msub><mo>+</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">\widehat y_b=vM_b+d</annotation></semantics></math>.
+With
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">v=2</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">d=0</annotation></semantics></math>,
+the predicted scores are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>,</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">5,1</annotation></semantics></math>.
+If the target scores are
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>,</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">4,2</annotation></semantics></math>,
 the residuals are
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">1,-1</annotation></semantics></math>.
 Use half the sum of the squared residuals as the loss, so
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">ℒ</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msup><mn>1</mn><mn>2</mn></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\mathcal L=(1^2+(-1)^2)/2=1</annotation></semantics></math>.</p>
-<p><strong>Where do the two outputs of the adjoint go?</strong> In the
-forward pass, a layer hands off the value it computes. For example, the
-averaging layer sends
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>
-to the score layer. In the backward pass, the adjoint of the score
-layer’s derivative sends
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>M</mi></msub><annotation encoding="application/x-tex">g_M</annotation></semantics></math>
-back to the averaging layer. The gradients
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>v</mi></msub><mo>,</mo><msub><mi>g</mi><mi>d</mi></msub></mrow><annotation encoding="application/x-tex">g_v,g_d</annotation></semantics></math>
-go to the update for the score layer’s weight and bias. At the channel
-layer,
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>X</mi></msub><annotation encoding="application/x-tex">g_X</annotation></semantics></math>
-goes towards the input, while
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>w</mi></msub><mo>,</mo><msub><mi>g</mi><mi>β</mi></msub></mrow><annotation encoding="application/x-tex">g_w,g_\beta</annotation></semantics></math>
-go to the update for the channel weights and bias. We will read both
-branches in the calculation below.</p>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">ℒ</mi><mo>=</mo><mfrac><mrow><msup><mn>1</mn><mn>2</mn></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><mn>2</mn></mfrac><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\mathcal L=\frac{1^2+(-1)^2}{2}=1</annotation></semantics></math>.</p>
 <p><strong>Backward pass.</strong> A subscript such as the
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>
 in
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>Z</mi></msub><annotation encoding="application/x-tex">g_Z</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>M</mi></msub><annotation encoding="application/x-tex">g_M</annotation></semantics></math>
 identifies the array whose entries we vary to measure sensitivity.
 Differentiating the squared loss gives the residuals as the gradient
-with respect to the two predicted scores. The derivative of the last
-layer gives
+with respect to the two predicted scores. The derivative of Layer 2
+gives
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><msub><mover><mi>y</mi><mo accent="true">̂</mo></mover><mi>b</mi></msub><mo>=</mo><mi>v</mi><mspace width="0.167em"></mspace><mi>δ</mi><msub><mi>M</mi><mi>b</mi></msub><mo>+</mo><msub><mi>M</mi><mi>b</mi></msub><mspace width="0.167em"></mspace><mi>δ</mi><mi>v</mi><mo>+</mo><mi>δ</mi><mi>d</mi></mrow><annotation encoding="application/x-tex">\delta\widehat y_b=v\,\delta M_b+M_b\,\delta v+\delta d</annotation></semantics></math>.
 Multiply by each image’s residual and read the coefficient of each
 change.</p>
@@ -37193,10 +37162,23 @@ g_v=\frac{5}{2}-\frac{1}{2}=2,\qquad g_d=1-1=0.
 \end{gathered}</annotation></semantics></math></p>
 <a href="#eq-40a-score-gradients" class="equation-number">(40A.6)</a>
 </div>
-<p>The adjoint of averaging sends half of each
+<p>The adjoint of Layer 2’s derivative returns
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>M</mi></msub><annotation encoding="application/x-tex">g_M</annotation></semantics></math>,
+<strong>the gradient to send to the previous layer</strong>. The
+gradients
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>v</mi></msub><mo>,</mo><msub><mi>g</mi><mi>d</mi></msub></mrow><annotation encoding="application/x-tex">g_v,g_d</annotation></semantics></math>
+<strong>go to the update for Layer 2’s weight and bias</strong>.</p>
+<h5
+id="layer-1-backward-pass-return-to-the-pixels-and-collect-the-shared-weight-gradients">Layer
+1 backward pass — return to the pixels and collect the shared weight
+gradients</h5>
+<p>Begin with
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>M</mi></msub><annotation encoding="application/x-tex">g_M</annotation></semantics></math>
-entry to each of the two pixels. Differentiating the square multiplies
-each entry by
+from Layer 2 and go through Layer 1’s computations in reverse. The
+adjoint of averaging sends half of each
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>M</mi></msub><annotation encoding="application/x-tex">g_M</annotation></semantics></math>
+entry to each of the two pixels. The adjoint of the derivative of
+squaring multiplies each entry by
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mi>Z</mi><mrow><mi>b</mi><mi>p</mi></mrow></msub></mrow><annotation encoding="application/x-tex">2Z_{bp}</annotation></semantics></math>.</p>
 <div id="eq-40a-pixel-gradients" class="numbered-equation"
 data-reference-label="(40A.7)">
@@ -37204,6 +37186,17 @@ data-reference-label="(40A.7)">
 g_Z=\begin{pmatrix}-2&amp;4\\2&amp;0\end{pmatrix}.</annotation></semantics></math></p>
 <a href="#eq-40a-pixel-gradients" class="equation-number">(40A.7)</a>
 </div>
+<p><strong>What do we need to read again when going back through the
+square?</strong> At the first pixel,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mn>11</mn></msub><mo>=</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">Z_{11}=-1</annotation></semantics></math>,
+so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mrow><mi>Z</mi><mo>,</mo><mn>11</mn></mrow></msub><mo>=</mo><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>⋅</mo><mn>1</mn><mo>=</mo><mi>−</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">g_{Z,11}=2(-1)\cdot 1=-2</annotation></semantics></math>.
+The squared value
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mn>11</mn></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">H_{11}=1</annotation></semantics></math>
+alone gives no way to read the original sign. We can save
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>
+during the forward pass and read it later, or recompute it from the same
+inputs and the weights before the update.</p>
 <p><strong>Why do we add across images to obtain the gradient of a
 weight?</strong> Change only the first channel weight by
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><msub><mi>w</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">\delta w_1</annotation></semantics></math>.
@@ -37297,80 +37290,8 @@ entries. To test the second channel, read the second entry of
 <strong>Do this once at each layer</strong>, and there is no need to
 rerun the whole network with each individual input or weight
 perturbed.</p>
-<h5 id="flow-storage-model">Follow one training step through flow and
-storage</h5>
-<p><strong>What does the squaring layer need to read again during the
-backward pass?</strong> When
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>H</mi></msub><annotation encoding="application/x-tex">g_H</annotation></semantics></math>
-arrives from the next layer, the adjoint for squaring multiplies each
-pixel’s value by
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mi>Z</mi><mrow><mi>b</mi><mi>p</mi></mrow></msub></mrow><annotation encoding="application/x-tex">2Z_{bp}</annotation></semantics></math>
-to produce
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>Z</mi></msub><annotation encoding="application/x-tex">g_Z</annotation></semantics></math>.
-This requires the
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>
-computed in the forward pass. At the first pixel,
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mn>11</mn></msub><mo>=</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">Z_{11}=-1</annotation></semantics></math>,
-so
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mrow><mi>Z</mi><mo>,</mo><mn>11</mn></mrow></msub><mo>=</mo><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>⋅</mo><mn>1</mn><mo>=</mo><mi>−</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">g_{Z,11}=2(-1)\cdot1=-2</annotation></semantics></math>.
-The squared value
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mn>11</mn></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">H_{11}=1</annotation></semantics></math>
-alone gives no way to read the original sign. We can save
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>
-during the forward pass or recompute it from the same inputs and the
-weights before the update. The adjoint performs the same calculation
-either way. The choice affects how much we store and how much work we
-repeat.</p>
-<table id="tbl-40a-text-0f2c648111ea" class="numbered-table"
-data-reference-label="Table 40A.2">
-<caption><a href="#tbl-40a-text-0f2c648111ea" class="table-number">Table
-40A.2</a></caption>
-<colgroup>
-<col style="width: 33%" />
-<col style="width: 33%" />
-<col style="width: 33%" />
-</colgroup>
-<thead>
-<tr>
-<th>Stage</th>
-<th>Arrays that flow to the next operation</th>
-<th>Values read again or updated</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Forward pass</td>
-<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>→</mo><mi>Z</mi><mo>→</mo><mi>H</mi><mo>→</mo><mi>M</mi><mo>→</mo><mover><mi>y</mi><mo accent="true">̂</mo></mover></mrow><annotation encoding="application/x-tex">X\to Z\to H\to M\to\widehat y</annotation></semantics></math></td>
-<td>Read the weights
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>
-and retain
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>
-if needed for the adjoint of squaring</td>
-</tr>
-<tr>
-<td>Backward pass</td>
-<td>Follow the residuals through
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>H</mi></msub><annotation encoding="application/x-tex">g_H</annotation></semantics></math>
-and
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>Z</mi></msub><annotation encoding="application/x-tex">g_Z</annotation></semantics></math>
-to collect
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>w</mi></msub><annotation encoding="application/x-tex">g_w</annotation></semantics></math></td>
-<td>Read the forward value
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>
-and the input
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math></td>
-</tr>
-<tr>
-<td>Update</td>
-<td>Pass the accumulated
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>w</mi></msub><annotation encoding="application/x-tex">g_w</annotation></semantics></math>
-to the weight update</td>
-<td>Replace the stored
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>.
-The next forward pass reads the new value</td>
-</tr>
-</tbody>
-</table>
+<h5 id="flow-storage-model">One training step — update the weights in
+Layer 1</h5>
 <p><strong>What do we store after collecting both images’
 contributions?</strong> The two images contribute
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>6</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>4</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\begin{pmatrix}6\\-4\end{pmatrix}</annotation></semantics></math>
