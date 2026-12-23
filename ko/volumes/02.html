@@ -735,27 +735,6 @@
       }
     }
 
-    body > figure.caption-below.network-overview {
-      width: min(100%, 62rem);
-      max-width: 62rem;
-    }
-
-    .network-overview-scroll > p {
-      width: auto;
-      margin: 0;
-    }
-
-    .network-overview-scroll img {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-
-    @media screen {
-      .network-overview-scroll { overflow-x: auto; }
-      .network-overview-scroll img { min-width: 52rem; }
-    }
-
     .linear-algebra-link-map { position: relative; }
     .linear-algebra-link-map > p { width: 100%; margin: 0; padding: 0; }
     .linear-algebra-link-map img { display: block; width: 100%; height: auto; }
@@ -46758,87 +46737,77 @@ X_2=\begin{pmatrix}0&amp;1\\1&amp;1\end{pmatrix},\qquad
 w=\begin{pmatrix}1\\-1\end{pmatrix}.</annotation></semantics></math></p>
 <a href="#eq-40a-image-inputs" class="equation-number">(40A.4)</a>
 </div>
-<p>아래 그림의 가운데 줄을 따라 순방향은 오른쪽으로, 역방향은 왼쪽으로
-읽는다. 위쪽 가지에서는 가중치와 편향을 읽거나 갱신에 쓸 기울기를
-내보낸다. 아래쪽 가지는 중간값
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>를
-남겨 두었다가 제곱의 미분에 수반을 적용할 때 다시 읽는 자리다.</p>
-<figure id="fig-40a-network-overview"
-class="numbered-figure caption-below network-overview">
-<div class="network-overview-scroll" role="region" tabindex="0"
-aria-label="신경망 계산 그림. 좁은 화면에서는 좌우로 움직여 읽으세요.">
-<p><img src="../../assets/array-backprop-network-overview.svg"
-role="img"
-aria-label="순방향은 사진에서 손실까지 오른쪽으로, 역방향은 잔차에서 입력 쪽으로 왼쪽으로 간다. 각 층은 가중치·편향을 위에서 읽고, 수반으로 구한 기울기를 위쪽 갱신 가지로 보낸다." /></p>
-</div>
-<figcaption><p><a href="#fig-40a-network-overview"
-class="figure-number">그림 40A.1</a> 두 사진을 담은 배열
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>에
-채널 가중치
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>와
-편향
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>β</mi><annotation encoding="application/x-tex">\beta</annotation></semantics></math>를
-적용해
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>를
-만든다. 제곱한
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>에서
-사진마다 두 픽셀을 평균 내어 사진당 값 하나인
+<p>1층은 사진마다 특징값 하나를 계산하고, 2층은 그 값으로 점수를
+예측한다. 아래 그림의 위쪽은 순방향, 아래쪽은 역방향이다. 순방향에서 두
+층을 잇는 값은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>이고,
+역방향에서는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>M</mi></msub><annotation encoding="application/x-tex">g_M</annotation></semantics></math>이
+반대쪽으로 건너간다.</p>
+<figure id="fig-40a-network-overview">
+<img src="../../assets/array-backprop-network-overview.svg"
+class="caption-below"
+alt="순방향에서는 1층에서 2층으로 특징값 M을 보낸다. 역방향에서 2층 미분의 수반은 g_M을 1층에 돌려주고, g_v,g_d는 2층의 갱신에 보낸다. 1층 미분의 수반도 입력 쪽 기울기 g_X와 갱신에 쓸 g_w,g_\beta를 따로 보낸다." />
+<figcaption><a href="#fig-40a-network-overview"
+class="figure-number">그림 40A.1</a> 순방향에서는 1층에서 2층으로 특징값
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>을
-얻는다. 마지막 층은
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>,</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">v,d</annotation></semantics></math>를
-읽어 예측값
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>y</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\widehat y</annotation></semantics></math>를
-만들고, 목표값
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>와
-비교해 손실 하나를 계산한다.</p></figcaption>
+보낸다. 역방향에서 2층 미분의 수반은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>M</mi></msub><annotation encoding="application/x-tex">g_M</annotation></semantics></math>을
+1층에 돌려주고,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>v</mi></msub><mo>,</mo><msub><mi>g</mi><mi>d</mi></msub></mrow><annotation encoding="application/x-tex">g_v,g_d</annotation></semantics></math>는
+2층의 갱신에 보낸다. 1층 미분의 수반도 입력 쪽 기울기
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>X</mi></msub><annotation encoding="application/x-tex">g_X</annotation></semantics></math>와
+갱신에 쓸
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>w</mi></msub><mo>,</mo><msub><mi>g</mi><mi>β</mi></msub></mrow><annotation encoding="application/x-tex">g_w,g_\beta</annotation></semantics></math>를
+따로 보낸다.</figcaption>
 </figure>
-<p><strong>순방향.</strong> 각 픽셀에서
+<h5 id="층-순방향-사진에서-특징값을-만든다">1층 순방향 — 사진에서
+특징값을 만든다</h5>
+<p>각 픽셀에서
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mrow><mi>b</mi><mi>p</mi></mrow></msub><mo>=</mo><msub><mi>X</mi><mrow><mi>b</mi><mi>p</mi><mn>1</mn></mrow></msub><msub><mi>w</mi><mn>1</mn></msub><mo>+</mo><msub><mi>X</mi><mrow><mi>b</mi><mi>p</mi><mn>2</mn></mrow></msub><msub><mi>w</mi><mn>2</mn></msub><mo>+</mo><mi>β</mi></mrow><annotation encoding="application/x-tex">Z_{bp}=X_{bp1}w_1+X_{bp2}w_2+\beta</annotation></semantics></math>를
 구하고 제곱해
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>H</mi><mrow><mi>b</mi><mi>p</mi></mrow></msub><annotation encoding="application/x-tex">H_{bp}</annotation></semantics></math>에
-적는다. 픽셀 두 개를 평균 내어 사진별 값
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>M</mi><mi>b</mi></msub><annotation encoding="application/x-tex">M_b</annotation></semantics></math>를
-얻고, 마지막으로
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>y</mi><mo accent="true">̂</mo></mover><mi>b</mi></msub><mo>=</mo><mi>v</mi><msub><mi>M</mi><mi>b</mi></msub><mo>+</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">\widehat y_b=vM_b+d</annotation></semantics></math>를
-계산한다.
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">v=2</annotation></semantics></math>,
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">d=0</annotation></semantics></math>으로
-시작한다.</p>
+적는다. 이제
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>,</mo><mi>H</mi></mrow><annotation encoding="application/x-tex">Z,H</annotation></semantics></math>의
+행은 사진이고, 열은 픽셀이다. 사진마다 두 픽셀을 평균 내면 특징값
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>M</mi><mi>b</mi></msub><annotation encoding="application/x-tex">M_b</annotation></semantics></math>
+하나가 남는다.</p>
 <div id="eq-40a-forward-arrays" class="numbered-equation"
 data-reference-label="(40A.5)">
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>Z</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>H</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>M</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mfrac><mn>5</mn><mn>2</mn></mfrac></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mfrac><mn>1</mn><mn>2</mn></mfrac></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mover><mi>y</mi><mo accent="true">̂</mo></mover><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>5</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{gathered}
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>Z</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>H</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>M</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mfrac><mn>5</mn><mn>2</mn></mfrac></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mfrac><mn>1</mn><mn>2</mn></mfrac></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{gathered}
 Z=\begin{pmatrix}-1&amp;2\\-1&amp;0\end{pmatrix},\qquad
 H=\begin{pmatrix}1&amp;4\\1&amp;0\end{pmatrix},\\[3pt]
-M=\begin{pmatrix}\frac{5}{2}\\\frac{1}{2}\end{pmatrix},\qquad
-\widehat y=\begin{pmatrix}5\\1\end{pmatrix}.
+M=\begin{pmatrix}\frac{5}{2}\\\frac{1}{2}\end{pmatrix}.
 \end{gathered}</annotation></semantics></math></p>
 <a href="#eq-40a-forward-arrays" class="equation-number">(40A.5)</a>
 </div>
-<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>,</mo><mi>H</mi></mrow><annotation encoding="application/x-tex">Z,H</annotation></semantics></math>의
-행은 이제 사진, 열은 픽셀이다. 목표 점수가 각각
+<p>1층이 2층에 건네는 값은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>이다.
+중간에 얻은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>는
+1층 역방향에서 다시 쓸 수 있게 남겨 둘 수 있다.</p>
+<h5 id="층-점수를-예측하고-두-갈래의-기울기를-구한다">2층 — 점수를
+예측하고 두 갈래의 기울기를 구한다</h5>
+<p><strong>순방향.</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>을
+받아
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>y</mi><mo accent="true">̂</mo></mover><mi>b</mi></msub><mo>=</mo><mi>v</mi><msub><mi>M</mi><mi>b</mi></msub><mo>+</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">\widehat y_b=vM_b+d</annotation></semantics></math>를
+계산한다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">v=2</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">d=0</annotation></semantics></math>이면
+두 예측 점수는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>,</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">5,1</annotation></semantics></math>이다.
+목표 점수가 각각
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>,</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">4,2</annotation></semantics></math>라면
 잔차는
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">1,-1</annotation></semantics></math>이다.
 잔차 제곱합의 절반을 손실로 쓰면
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">ℒ</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msup><mn>1</mn><mn>2</mn></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\mathcal L=(1^2+(-1)^2)/2=1</annotation></semantics></math>이다.</p>
-<p><strong>수반으로 얻은 두 값은 어디로 갈까?</strong> 순방향에서 층이
-건네는 것은 계산 결과다. 예를 들어 평균 층의
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>이
-점수 층으로 간다. 역방향에서 점수 층의 미분에 수반을 적용하면
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>M</mi></msub><annotation encoding="application/x-tex">g_M</annotation></semantics></math>은
-그 평균 층으로 돌아가고,
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>v</mi></msub><mo>,</mo><msub><mi>g</mi><mi>d</mi></msub></mrow><annotation encoding="application/x-tex">g_v,g_d</annotation></semantics></math>는
-점수 층의 가중치와 편향을 갱신할 때 쓴다. 채널 층에서도
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>X</mi></msub><annotation encoding="application/x-tex">g_X</annotation></semantics></math>는
-입력 쪽으로,
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>w</mi></msub><mo>,</mo><msub><mi>g</mi><mi>β</mi></msub></mrow><annotation encoding="application/x-tex">g_w,g_\beta</annotation></semantics></math>는
-채널 가중치와 편향의 갱신 쪽으로 간다. 두 갈래를 아래 계산에서 차례로
-읽어 보자.</p>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">ℒ</mi><mo>=</mo><mfrac><mrow><msup><mn>1</mn><mn>2</mn></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><mn>2</mn></mfrac><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\mathcal L=\frac{1^2+(-1)^2}{2}=1</annotation></semantics></math>이다.</p>
 <p><strong>역방향.</strong>
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>Z</mi></msub><annotation encoding="application/x-tex">g_Z</annotation></semantics></math>처럼
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>M</mi></msub><annotation encoding="application/x-tex">g_M</annotation></semantics></math>처럼
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>에
 붙인 아래첨자는 어느 배열을 조금 바꿨을 때의 민감도인지 나타낸다. 제곱
-오차를 미분하면 두 예측 점수에 대한 기울기는 잔차 그대로다. 마지막 층의
+오차를 미분하면 두 예측 점수에 대한 기울기는 잔차 그대로다. 2층의
 미분에서
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><msub><mover><mi>y</mi><mo accent="true">̂</mo></mover><mi>b</mi></msub><mo>=</mo><mi>v</mi><mspace width="0.167em"></mspace><mi>δ</mi><msub><mi>M</mi><mi>b</mi></msub><mo>+</mo><msub><mi>M</mi><mi>b</mi></msub><mspace width="0.167em"></mspace><mi>δ</mi><mi>v</mi><mo>+</mo><mi>δ</mi><mi>d</mi></mrow><annotation encoding="application/x-tex">\delta\widehat y_b=v\,\delta M_b+M_b\,\delta v+\delta d</annotation></semantics></math>이므로,
 사진별 잔차를 곱한 뒤 각 변화량의 계수를 읽는다.</p>
@@ -46851,9 +46820,18 @@ g_v=\frac{5}{2}-\frac{1}{2}=2,\qquad g_d=1-1=0.
 \end{gathered}</annotation></semantics></math></p>
 <a href="#eq-40a-score-gradients" class="equation-number">(40A.6)</a>
 </div>
-<p>평균의 수반은
+<p>2층 미분의 수반이 돌려준
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>M</mi></msub><annotation encoding="application/x-tex">g_M</annotation></semantics></math>은
+<strong>앞 층에 보내는 기울기</strong>다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>v</mi></msub><mo>,</mo><msub><mi>g</mi><mi>d</mi></msub></mrow><annotation encoding="application/x-tex">g_v,g_d</annotation></semantics></math>는
+<strong>2층의 가중치와 편향을 갱신할 때 쓰는 기울기</strong>다.</p>
+<h5 id="층-역방향-픽셀로-돌아가-공유-가중치의-기울기를-모은다">1층
+역방향 — 픽셀로 돌아가 공유 가중치의 기울기를 모은다</h5>
+<p>1층은 2층에서 받은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>M</mi></msub><annotation encoding="application/x-tex">g_M</annotation></semantics></math>으로
+시작해 내부 계산을 거꾸로 따라간다. 평균의 수반은
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>M</mi></msub><annotation encoding="application/x-tex">g_M</annotation></semantics></math>의
-각 값을 반씩 두 픽셀로 돌려준다. 제곱의 미분은 각 자리에서
+각 값을 반씩 두 픽셀로 돌려준다. 제곱의 미분에 대한 수반은 각 자리에서
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mi>Z</mi><mrow><mi>b</mi><mi>p</mi></mrow></msub></mrow><annotation encoding="application/x-tex">2Z_{bp}</annotation></semantics></math>를
 곱한다.</p>
 <div id="eq-40a-pixel-gradients" class="numbered-equation"
@@ -46862,6 +46840,16 @@ data-reference-label="(40A.7)">
 g_Z=\begin{pmatrix}-2&amp;4\\2&amp;0\end{pmatrix}.</annotation></semantics></math></p>
 <a href="#eq-40a-pixel-gradients" class="equation-number">(40A.7)</a>
 </div>
+<p><strong>제곱을 거슬러 갈 때 무엇을 다시 읽을까?</strong> 첫 픽셀은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mn>11</mn></msub><mo>=</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">Z_{11}=-1</annotation></semantics></math>이어서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mrow><mi>Z</mi><mo>,</mo><mn>11</mn></mrow></msub><mo>=</mo><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>⋅</mo><mn>1</mn><mo>=</mo><mi>−</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">g_{Z,11}=2(-1)\cdot 1=-2</annotation></semantics></math>다.
+제곱한 값
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mn>11</mn></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">H_{11}=1</annotation></semantics></math>만으로는
+원래 부호를 읽을 수 없다. 그래서 순방향에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>를
+남겨 두었다가 읽거나, 같은 입력과 갱신 전 가중치로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>를
+다시 계산한다.</p>
 <p><strong>왜 가중치의 기울기에서 사진을 모두 더할까?</strong> 첫 채널
 가중치만
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><msub><mi>w</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">\delta w_1</annotation></semantics></math>만큼
@@ -46943,77 +46931,7 @@ class="figure-number">그림 40A.2</a> 위에서는 첫 채널 방향
 둘째 성분을 읽으면 된다. <strong>층마다 이 일을 한 번씩 해 두면</strong>
 입력이나 가중치를 한 칸씩 흔들어 가며 네트워크 전체를 다시 계산할 필요가
 없다.</p>
-<h5 id="flow-storage-model">흐름과 저장으로 학습 한 번을 따라간다</h5>
-<p><strong>제곱 층에서는 역전파할 때 무엇을 다시 읽을까?</strong>
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>H</mi></msub><annotation encoding="application/x-tex">g_H</annotation></semantics></math>가
-뒤쪽에서 도착하면 제곱의 수반은 픽셀마다
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mi>Z</mi><mrow><mi>b</mi><mi>p</mi></mrow></msub></mrow><annotation encoding="application/x-tex">2Z_{bp}</annotation></semantics></math>를
-곱해
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>Z</mi></msub><annotation encoding="application/x-tex">g_Z</annotation></semantics></math>를
-만든다. 여기에는 순방향에서 계산한
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>가
-필요하다. 이 예의 첫 픽셀은
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mn>11</mn></msub><mo>=</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">Z_{11}=-1</annotation></semantics></math>이어서
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mrow><mi>Z</mi><mo>,</mo><mn>11</mn></mrow></msub><mo>=</mo><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>⋅</mo><mn>1</mn><mo>=</mo><mi>−</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">g_{Z,11}=2(-1)\cdot1=-2</annotation></semantics></math>다.
-제곱한 값
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mn>11</mn></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">H_{11}=1</annotation></semantics></math>만으로는
-원래 부호를 읽을 수 없다. 그래서 순방향에서
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>를
-저장해 두거나, 같은 입력과 갱신 전 가중치를 읽어
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>를
-다시 계산한다. 이 선택은 수반의 계산을 그대로 두면서 저장 공간과
-재계산량을 바꾼다.</p>
-<table id="tbl-40a-text-d30ed629da2b" class="numbered-table"
-data-reference-label="표 40A.2">
-<caption><a href="#tbl-40a-text-d30ed629da2b" class="table-number">표
-40A.2</a></caption>
-<colgroup>
-<col style="width: 33%" />
-<col style="width: 33%" />
-<col style="width: 33%" />
-</colgroup>
-<thead>
-<tr>
-<th>시점</th>
-<th>다음 연산으로 흐르는 배열</th>
-<th>다시 읽거나 갱신할 값</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>순방향</td>
-<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>→</mo><mi>Z</mi><mo>→</mo><mi>H</mi><mo>→</mo><mi>M</mi><mo>→</mo><mover><mi>y</mi><mo accent="true">̂</mo></mover></mrow><annotation encoding="application/x-tex">X\to Z\to H\to M\to\widehat y</annotation></semantics></math></td>
-<td>가중치
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>를
-읽고, 제곱의 수반에 쓸
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>를
-필요에 따라 남긴다</td>
-</tr>
-<tr>
-<td>역방향</td>
-<td>잔차에서 출발해
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>H</mi></msub><annotation encoding="application/x-tex">g_H</annotation></semantics></math>,
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>Z</mi></msub><annotation encoding="application/x-tex">g_Z</annotation></semantics></math>를
-거쳐
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>w</mi></msub><annotation encoding="application/x-tex">g_w</annotation></semantics></math>를
-모은다</td>
-<td>순방향의
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>와
-입력
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>를
-읽는다</td>
-</tr>
-<tr>
-<td>갱신</td>
-<td>모아 놓은
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>w</mi></msub><annotation encoding="application/x-tex">g_w</annotation></semantics></math>를
-가중치 갱신에 건넨다</td>
-<td>저장된
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>를
-새 값으로 바꾸고, 다음 순방향은 그 값을 읽는다</td>
-</tr>
-</tbody>
-</table>
+<h5 id="flow-storage-model">학습 한 번 — 1층의 가중치를 갱신한다</h5>
 <p><strong>두 사진의 기여를 모은 뒤 무엇을 저장할까?</strong> 두
 사진에서 나온 가중치 기여는 각각
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>6</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>4</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\begin{pmatrix}6\\-4\end{pmatrix}</annotation></semantics></math>,
