@@ -14302,13 +14302,18 @@ class="equation-number">(24.23)</a>
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo>,</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(s,t)</annotation></semantics></math>는
 두 성분에 각각
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>,</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">s,t</annotation></semantics></math>를
-곱해 더하라는 규칙이다. 가운데에서 멈춰 읽어도 같은 값이 나올까?</p>
+곱해 더하라는 규칙이다. 가운데에서 멈춰 읽어도 같은 값이 나올까? 마지막
+단계에서 두 사상과 규칙
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>은
+그대로 두고 입력 벡터의 두 성분을 바꿔 보자.</p>
 <figure id="fig-24-dual-map-reverse-order"
 class="numbered-figure caption-below">
 <!-- shared-html: dual-reading -->
 <div class="book-animation" data-dual-trip>
   <style>
     [data-dual-trip] { max-width:38rem; padding:0.55rem; }
+    [data-dual-trip] [data-coordinates]:not([hidden]) {display:flex;gap:.75rem;flex-wrap:wrap}
+    [data-dual-trip] [data-coordinates] label {flex:1;min-width:7rem;font:600 1rem var(--book-sans),sans-serif}
     [data-dual-trip] svg { font:600 21px var(--book-sans),sans-serif; text-anchor:middle; fill:#233a32 }
     [data-dual-trip] .dt-math { font:italic 26px Georgia,'Times New Roman',serif }
     [data-dual-trip] .dt-num { font:700 24px Georgia,serif }
@@ -14326,6 +14331,14 @@ class="numbered-figure caption-below">
     [data-dual-trip] [data-jump] {cursor:pointer}
     @media print { [data-dual-trip] .animation-controls {display:none} }
   </style>
+  <div class="animation-controls" hidden data-coordinates>
+    <label>첫째 성분 a = <output>2</output>
+      <input type="range" min="-5" max="5" step="1" value="2" data-coordinate>
+    </label>
+    <label>둘째 성분 b = <output>3</output>
+      <input type="range" min="-5" max="5" step="1" value="3" data-coordinate>
+    </label>
+  </div>
   <svg viewBox="0 0 600 374" width="600" height="374" role="img" aria-labelledby="dual-trip-heading dual-trip-desc">
     <title id="dual-trip-heading">세 열에서 같은 값을 읽는 두 경로</title>
     <desc id="dual-trip-desc">대상은 오른쪽으로, 규칙은 왼쪽으로 간다. 세 열에서 모두 21을 얻는다.</desc>
@@ -14436,19 +14449,42 @@ class="numbered-figure caption-below">
   const root = document.currentScript.closest('figure')?.querySelector('[data-dual-trip]') || document.querySelector('[data-dual-trip]');
   if (!root || root.dataset.ready) return;
   const find = selector => root.querySelector(selector);
-  const slider = find('input'), play = find('[data-play]');
+  const slider = find('input[type=range]:not([data-coordinate])'), play = find('[data-play]');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const messages = [
-    '왼쪽 위에 대상 (2, 3)을 놓고 오른쪽 아래에 읽는 규칙 m을 놓는다. (1, 2)는 첫 성분에 1, 둘째에 2를 곱해 더하라는 뜻이다.',
-    'T는 두 성분의 합을 첫 자리에 넣는다. T(2, 3) = (2 + 3, 3) = (5, 3).',
-    'R은 두 성분의 합을 둘째 자리에 넣는다. R(5, 3) = (5, 5 + 3) = (5, 8).',
-    '오른쪽에서 출력에 m을 적용한다. 1×5 + 2×8 = 21.',
-    'R을 읽는 규칙 안으로 옮기면 m(R(a, b)) = a + 2(a + b) = 3a + 2b다. 가운데에서 3×5 + 2×3 = 21.',
-    'T도 옮기면 3(a + b) + 2b = 3a + 5b다. 왼쪽에서 3×2 + 5×3 = 21. 세 열이 일치한다.'
-  ];
+  const coordinates = root.querySelectorAll('[data-coordinate]');
+  function updateVector() {
+    const [a,b] = Array.from(coordinates, control=>Number(control.value));
+    for(const control of coordinates) control.closest('label').querySelector('output').textContent=control.value;
+    const c=a+b, d=c+b;
+    const pair=(x,y)=>'('+x+', '+y+')';
+    const factor=x=>x<0?'(−'+Math.abs(x)+')':String(x);
+    const vectors=[[a,b],[c,b],[c,d]];
+    const objects=vectors.map(([x,y])=>pair(x,y));
+    objects.forEach((value,n)=>{find('[data-box="'+n+'"]').dataset.value=value;});
+    const coefficients=[[3,5],[3,2],[1,2]];
+    const readings=coefficients.map(([s,t],n)=>{
+      const [x,y]=vectors[n];
+      const value=s*x+t*y;
+      const column=find('[data-read="'+(5-n)+'"]');
+      const formula=(x<0?'−':'')+s+'×'+Math.abs(x)+(y<0?' − ':' + ')+t+'×'+Math.abs(y);
+      column.querySelector('.dt-dot').textContent=formula;
+      column.querySelector('.dt-num').textContent=value;
+      return formula+' = '+value;
+    });
+    complete='읽은 값  '+Array.from(root.querySelectorAll('[data-read] .dt-num'),el=>el.textContent).join(' = ');
+    messages=[
+      '입력 벡터는 '+objects[0]+'이다. 오른쪽의 규칙 m은 첫째 값에 둘째 값의 두 배를 더한다.',
+      '첫째 자리에 합을 쓴다. T'+objects[0]+' = ('+a+' + '+factor(b)+', '+b+') = '+objects[1]+'.',
+      '둘째 자리에 합을 쓴다. R'+objects[1]+' = ('+c+', '+c+' + '+factor(b)+') = '+objects[2]+'.',
+      '오른쪽에서 출력에 m을 적용한다. '+readings[2]+'.',
+      'R을 거쳐 읽으면 m(R(a, b)) = a + 2(a + b) = 3a + 2b다. 가운데에서 '+readings[1]+'.',
+      'T까지 거쳐 읽으면 3(a + b) + 2b = 3a + 5b다. 왼쪽에서 '+readings[0]+'. 세 열이 일치한다.'
+    ];
+    seek(index);
+  }
   const phase = ['대상과 규칙','T를 적용','R을 적용','출력에서 읽기','중간에서 읽기','입력에서 읽기'];
   const summary = find('[data-summary]');
-  const complete = summary.textContent;
+  let complete, messages;
   let index=0, timer=null;
   function pause() {
     clearInterval(timer);
@@ -14500,13 +14536,16 @@ class="numbered-figure caption-below">
   document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});
   window.addEventListener('beforeprint',()=>{pause();const old=index;draw(5);root.dataset.printBack=old;});
   window.addEventListener('afterprint',()=>draw(Number(root.dataset.printBack??index)));
-  draw(0);
+  for(const control of coordinates) control.oninput=updateVector;
+  updateVector();
   root.dataset.ready='yes';
   for(const controls of root.querySelectorAll('.animation-controls')) controls.hidden=false;
 })();
 </script>
 <figcaption><p><a href="#fig-24-dual-map-reverse-order"
-class="figure-number">그림 24.1</a> 오른쪽에서
+class="figure-number">그림 24.1</a> 기본 입력
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2,3)</annotation></semantics></math>일
+때 오른쪽에서
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>으로
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>5</mn><mo>,</mo><mn>8</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(5,8)</annotation></semantics></math>을
 읽으면
@@ -14521,7 +14560,10 @@ class="figure-number">그림 24.1</a> 오른쪽에서
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2,3)</annotation></semantics></math>을
 읽어
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>⋅</mo><mn>2</mn><mo>+</mo><mn>5</mn><mo>⋅</mo><mn>3</mn><mo>=</mo><mn>21</mn></mrow><annotation encoding="application/x-tex">3\cdot2+5\cdot3=21</annotation></semantics></math>을
-얻는다.</p></figcaption>
+얻는다. 입력이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(a,b)</annotation></semantics></math>이면
+세 열의 값은 언제나
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>a</mi><mo>+</mo><mn>5</mn><mi>b</mi></mrow><annotation encoding="application/x-tex">3a+5b</annotation></semantics></math>다.</p></figcaption>
 </figure>
 <p><strong>왜 역전파는 마지막 층부터 시작할까?</strong> 두 층의 미분을
 차례로
