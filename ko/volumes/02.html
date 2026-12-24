@@ -47023,11 +47023,15 @@ class="equation-number">(40A.5)</a>
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ℓ</mi><mi>y</mi></msub><annotation encoding="application/x-tex">\ell_y</annotation></semantics></math>의
 계수는
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>이다.</p>
-<p><strong>다음</strong>을 눌러 위쪽은 왼쪽의
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mi>x</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\delta x=(0,1)</annotation></semantics></math>에서,
+<p>입력
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,1)</annotation></semantics></math>은
+그대로 두고 변화 방향
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\delta x</annotation></semantics></math>를
+고르자. <strong>다음</strong>을 누르면 위쪽은 왼쪽의 입력 변화에서,
 아래쪽은 오른쪽의
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ℓ</mi><mi>y</mi></msub><annotation encoding="application/x-tex">\ell_y</annotation></semantics></math>에서
-시작하자. 첫 층은 선형이어서
+출발한다. 마지막 단계에서 방향을 바꾸면 세 열을 바로 비교할 수 있다. 첫
+층은 선형이어서
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mn>1</mn></msub><annotation encoding="application/x-tex">T_1</annotation></semantics></math>은
 첫 층과 같다. 둘째 층은
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(3,4)</annotation></semantics></math>에서
@@ -47056,11 +47060,20 @@ class="numbered-figure caption-below">
     @media(prefers-reduced-motion:reduce){[data-bp-pair] .now { animation:none!important } }
     [data-bp-pair] .animation-status { width:100%;min-height:5.2em; }
     [data-bp-pair] .animation-buttons button { padding:0.35rem 0.56rem }
+    [data-bp-pair] [data-direction] { font-size:.94rem; background:transparent; color:inherit; border:1px solid #719386 }
+    [data-bp-pair] [aria-pressed="true"] { background:#105e50;color:white }
     [data-bp-pair] button:disabled { opacity:.55; cursor:default }
     [data-bp-pair] input { width:100%;height:30px;display:block;margin:0;accent-color:#315846 }
     [data-bp-pair] [data-jump] {cursor:pointer}
     @media print { [data-bp-pair] .animation-controls {display:none} }
   </style>
+  <div class="animation-controls" data-directions hidden>
+    <div class="animation-buttons" role="group" aria-label="입력 방향">
+      <button type="button" data-direction="1,0" aria-pressed="false">첫째 성분</button>
+      <button type="button" data-direction="0,1" aria-pressed="true">둘째 성분</button>
+      <button type="button" data-direction="1,1" aria-pressed="false">두 성분 모두</button>
+    </div>
+  </div>
   <svg viewBox="0 0 600 374" width="600" height="374" role="img" aria-labelledby="bp-pair-heading bp-pair-desc">
     <title id="bp-pair-heading">두 층에서 같은 손실 변화를 읽는 세 자리</title>
     <desc id="bp-pair-desc">위쪽은 입력에서 출력으로, 아래쪽은 손실에서 입력으로 돌아온다. 세 열의 평가값은 모두 13이다.</desc>
@@ -47173,17 +47186,35 @@ class="numbered-figure caption-below">
   const find = selector => root.querySelector(selector);
   const slider = find('input'), play = find('[data-play]');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const messages = [
-    '둘째 입력만 바꾼다. 첫째 성분의 변화율은 0, 둘째는 1이다.',
-    '첫 층은 행렬 A의 둘째 열을 보낸다. 두 중간값의 변화율은 2와 1이다.',
-    '둘째 층에서 곱은 4×2 + 3×1 = 11을 보낸다. 여기에 첫 성분의 변화율 2를 더하면 13이다.',
-    '손실의 변화는 그대로 읽으므로 계수는 1이다. 오른쪽 열에서 1×13 = 13을 얻는다.',
-    '곱에서 돌아온 4와 덧셈에서 돌아온 1을 합치면 5다. 둘째 계수는 3이다. 가운데 열에서 5×2 + 3×1 = 13이다.',
-    '첫 층의 전치로 두 계수 5와 3을 옮기면 14와 13이다. 왼쪽에서 14×0 + 13×1 = 13이다. 세 열이 모두 일치한다.'
-  ];
+  const choices = root.querySelectorAll('[data-direction]');
+  function setDirection(choice) {
+    const [a,b] = choice.dataset.direction.split(',').map(Number);
+    const u = a+2*b, v = 3*a+b;
+    const product = 4*u+3*v, loss = product+u;
+    const values = ['('+a+', '+b+')','('+u+', '+v+')',String(loss)];
+    values.forEach((value,n)=>{ find('[data-box="'+n+'"]').dataset.value=value; });
+    const terms = ['14×'+a+' + 13×'+b, '5×'+u+' + 3×'+v, '1×'+loss];
+    const results = [14*a+13*b, 5*u+3*v, 1*loss];
+    terms.forEach((term,n)=>{
+      const column=find('[data-read="'+(5-n)+'"]');
+      column.querySelector('.bf-dot').textContent=term;
+      column.querySelector('.bf-num').textContent=results[n];
+    });
+    complete = '손실의 변화율  '+results.join(' = ');
+    messages = [
+      '입력은 (1, 1)에 두고 변화 방향을 '+values[0]+'로 정한다.',
+      '첫 층에서 '+a+'×(1, 3) + '+b+'×(2, 1) = '+values[1]+'을 얻는다.',
+      '곱의 변화율은 4×'+u+' + 3×'+v+' = '+product+'이다. 첫 성분의 변화율을 더하면 '+product+' + '+u+' = '+loss+'이다.',
+      '손실의 변화를 그대로 읽는다. 오른쪽 열에서 '+terms[2]+' = '+results[2]+'이다.',
+      '곱과 덧셈에서 돌아온 계수는 4 + 1 = 5와 3이다. 가운데 열에서 '+terms[1]+' = '+results[1]+'이다.',
+      '첫 층의 전치로 5와 3을 옮기면 14와 13이다. 왼쪽 열에서 '+terms[0]+' = '+results[0]+'이다. 세 열이 일치한다.'
+    ];
+    for(const button of choices) button.setAttribute('aria-pressed',String(button===choice));
+    seek(index);
+  }
   const phase = ['입력 방향','첫 층을 통과','손실에 도착','출력에서 읽기','중간에서 읽기','입력에서 읽기'];
   const summary = find('[data-summary]');
-  const complete = summary.textContent;
+  let complete, messages;
   let index=0, timer=null;
   function pause() {
     clearInterval(timer);
@@ -47235,22 +47266,24 @@ class="numbered-figure caption-below">
   document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});
   window.addEventListener('beforeprint',()=>{pause();const old=index;draw(5);root.dataset.printBack=old;});
   window.addEventListener('afterprint',()=>draw(Number(root.dataset.printBack??index)));
-  draw(0);
+  for(const button of choices) button.onclick=()=>setDirection(button);
+  setDirection(find('[aria-pressed="true"]'));
   root.dataset.ready='yes';
-  find('.animation-controls').hidden=false;
+  for(const controls of root.querySelectorAll('.animation-controls')) controls.hidden=false;
 })();
 </script>
 <figcaption><p><a href="#fig-40a-two-layer-reading"
-class="figure-number">그림 40A.1</a> 둘째 입력만 움직이는 방향에서
-손실의 변화율은
+class="figure-number">그림 40A.1</a> 첫째 성분만 한 단위씩 움직이면
+변화율은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>14</mn><annotation encoding="application/x-tex">14</annotation></semantics></math>,
+둘째만 움직이면
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>13</mn><annotation encoding="application/x-tex">13</annotation></semantics></math>이다.
-오른쪽에서는
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>⋅</mo><mn>13</mn></mrow><annotation encoding="application/x-tex">1\cdot13</annotation></semantics></math>,
-가운데에서는
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>⋅</mo><mn>2</mn><mo>+</mo><mn>3</mn><mo>⋅</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">5\cdot2+3\cdot1</annotation></semantics></math>,
-왼쪽에서는
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>14</mn><mo>⋅</mo><mn>0</mn><mo>+</mo><mn>13</mn><mo>⋅</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">14\cdot0+13\cdot1</annotation></semantics></math>로
-같은 값을 읽는다.</p></figcaption>
+두 성분을 함께 같은 속도로 움직이면 왜
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>27</mn><annotation encoding="application/x-tex">27</annotation></semantics></math>일까?
+입력을 고정했으므로 읽는 규칙은 그대로다. 이 규칙은 선형이어서 두 방향을
+더하면 변화율도
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>14</mn><mo>+</mo><mn>13</mn><mo>=</mo><mn>27</mn></mrow><annotation encoding="application/x-tex">14+13=27</annotation></semantics></math>로
+더해진다.</p></figcaption>
 </figure>
 <p><strong>같은 값이 두 갈래에서 쓰이면 무엇을 돌려받을까?</strong> 두
 갈래에서 같은 변화
