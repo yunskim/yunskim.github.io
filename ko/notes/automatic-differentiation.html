@@ -1357,6 +1357,273 @@ h=z\odot z&amp;=\begin{pmatrix}1^2\\2^2\end{pmatrix}
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>를
 미리 없애려고 절반을 취한다.</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mover><mi>y</mi><mo accent="true">̂</mo></mover><mo>−</mo><mi>y</mi><mo>=</mo><mn>1</mn><mo>,</mo><mspace width="2.0em"></mspace><mi>L</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>r</mi><mn>2</mn></msup><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">r=\widehat y-y=1,\qquad L=\frac12r^2=\frac12.</annotation></semantics></math></p>
+<p><strong>처음에
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>인
+연결도 학습에 참여할까?</strong> 아래 그림에서 둘째 입력
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>를
+첫 특징으로 보내는 점선
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>W</mi><mn>12</mn></msub><annotation encoding="application/x-tex">W_{12}</annotation></semantics></math>를
+따라가 보자. 순방향에서는 이 선으로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>이
+전달된다. 그런데 역방향에서 이 선의 가중치에는 얼마가 돌아올까? 재생을
+누르면 두 번 학습한다. 선이나 표의 행을 누르거나 ‘따라갈 연결’에서
+고르면 그 가중치의 기울기를 구하는 순간으로 간다.</p>
+<figure id="fig-note-automatic-differentiation-two-layers"
+class="numbered-figure caption-below">
+<div class="ad-flow-static">
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>계산</th>
+<th>첫 층</th>
+<th>둘째 층</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>순방향</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">z=(1,2)</annotation></semantics></math>에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">h=(1,4)</annotation></semantics></math></td>
+<td>예측
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>6</mn><annotation encoding="application/x-tex">6</annotation></semantics></math>,
+손실
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.5</mn><annotation encoding="application/x-tex">0.5</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>역방향</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>z</mi></msub><annotation encoding="application/x-tex">g_z</annotation></semantics></math>의
+두 값은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>,</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">4,4</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>h</mi></msub><annotation encoding="application/x-tex">g_h</annotation></semantics></math>의
+두 값은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>,</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2,1</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>함께 갱신</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mn>12</mn></msub><mo>:</mo><mn>0</mn><mo>→</mo><mi>−</mi><mn>0.08</mn></mrow><annotation encoding="application/x-tex">W_{12}:0\to-0.08</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>:</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>→</mo><mo stretchy="false" form="prefix">(</mo><mn>1.99</mn><mo>,</mo><mn>0.96</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">v:(2,1)\to(1.99,0.96)</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>다시 예측</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>의
+두 값은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.64</mn><mo>,</mo><mn>3.24</mn></mrow><annotation encoding="application/x-tex">0.64,3.24</annotation></semantics></math></td>
+<td>예측
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4.384</mn><annotation encoding="application/x-tex">4.384</annotation></semantics></math>,
+손실
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.189728</mn><annotation encoding="application/x-tex">0.189728</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="book-animation" data-ad-flow hidden>
+  <style>
+    [data-ad-flow] { max-width:36rem; }
+    [data-ad-flow] svg { font: 17px var(--book-sans),sans-serif; fill:#243931; font-variant-numeric:tabular-nums; }
+    [data-ad-flow] .ad-edge { stroke:#899b94; stroke-width:2; fill:none; }
+    [data-ad-flow] .ad-edge.active { stroke:var(--ink); stroke-width:3; }
+    [data-ad-flow] .ad-edge.zero { stroke-dasharray:5 4; }
+    [data-ad-flow] .ad-heading { font-size:18px; font-weight:700; }
+    [data-ad-flow] .ad-name { font-weight:600; paint-order:stroke; stroke:#fffff8; stroke-width:5px; }
+    [data-ad-flow] .ad-track { width:100%; margin:0; height:34px; accent-color:#315846; cursor:pointer; }
+    [data-ad-flow] .animation-status { width:100%; min-height:6.3em; }
+    [data-ad-flow] .animation-buttons button { padding:0.3rem 0.62rem; }
+    [data-ad-flow] button:disabled { opacity:.52; cursor:default; }
+    [data-ad-flow] .ad-pulse { fill:var(--ink); stroke:#fff; stroke-width:1.6; }
+    @media (prefers-reduced-motion: reduce) { [data-ad-flow] .ad-pulse { display:none } }
+    @media print { [data-ad-flow] {display:none} .ad-flow-static[hidden] {display:block!important} }
+  </style>
+  <svg viewBox="0 0 440 554" width="440" height="554" role="img" aria-labelledby="ad-net-title ad-net-desc">
+    <title id="ad-net-title">두 층 신경망의 순방향, 역방향과 가중치 갱신</title>
+    <desc id="ad-net-desc">두 입력에서 두 특징으로 네 선이, 두 특징에서 예측으로 두 선이 이어진다. 아래 표는 여섯 선의 가중치와 손실의 기울기를 보여 준다.</desc>
+    <g text-anchor="middle">
+      <text x="220" y="22" class="ad-heading" data-phase=""></text>
+      <text x="35" y="57">입력 x</text>
+      <text x="204" y="57">첫 층 · 제곱</text>
+      <text x="374" y="57">둘째 층</text>
+      <g data-links=""></g>
+      <g data-nodes=""></g>
+      <rect x="5" y="294" width="430" height="35" rx="7" fill="#f3efe3"/>
+      <text x="220" y="317" data-loss="" font-weight="600"></text>
+      <g data-rows=""></g>
+    </g>
+  </svg>
+  <div class="animation-controls">
+    <label class="animation-instructions" style="display:block">따라갈 연결
+      <select style="min-width:6rem;min-height:40px;font:inherit;color:inherit;background:#fffef8;border:1px solid #a3b5ad;border-radius:5px;padding:0.15rem 0.4rem">
+        <option>W₁₁</option><option selected>W₁₂</option><option>W₂₁</option><option>W₂₂</option><option>v₁</option><option>v₂</option>
+      </select>
+    </label>
+    <div class="animation-buttons">
+      <button type="button" data-run="">재생</button>
+      <button type="button" data-prev="" class="animation-secondary">이전</button>
+      <button type="button" data-next="" class="animation-secondary">다음</button>
+      <button type="button" data-home="" class="animation-secondary">처음</button>
+    </div>
+    <label class="animation-instructions" style="display:block">계산 순서
+      <input type="range" class="ad-track" min="0" max="16" step="1" value="0">
+    </label>
+    <p class="animation-status" role="status" aria-atomic="true"></p>
+  </div>
+</div>
+<script>
+(() => {
+  const root = document.querySelector('[data-ad-flow]');
+  if (!root) return;
+  const get = q => root.querySelector(q);
+  const slider = get('input'), run = get('[data-run]');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const x = [1,2], rate = 0.01;
+  function pass(w) {
+    const z = [w[0]+2*w[1], w[2]+2*w[3]];
+    const h = z.map(t=>t*t);
+    const score = w[4]*h[0]+w[5]*h[1], r = score-5;
+    const gh = [w[4]*r,w[5]*r], gz = gh.map((g,i)=>g*2*z[i]);
+    const grad = [gz[0],2*gz[0],gz[1],2*gz[1],r*h[0],r*h[1]];
+    const next = w.map((a,i)=>a-rate*grad[i]);
+    return {w,z,h,score,r,loss:r*r/2,gh,gz,grad,next};
+  }
+  const first = pass([1,0,0,1,2,1]), second = pass(first.next);
+  const final = pass(second.next);
+  const f = n => String(Number(n.toFixed(6))).replace('-', '−');
+  const names = ['W₁₁','W₁₂','W₂₁','W₂₂','v₁','v₂'];
+  const end = Number(slider.max);
+  const pick = get('select');
+  let at = 0, timer = null;
+  function choose(i) {
+    pick.selectedIndex = i;
+    seek((at < 8 ? 0 : 8) + (i<4?6:5));
+  }
+  function draw() {
+    const round = at<8 ? 0 : at<16 ? 1 : 2;
+    const a = [first,second,final][round], step = at%8;
+    const done = at===end, back = step>=4 && step<=6, update = step===7;
+    const ink = update ? '#674183' : back ? '#a44220' : '#075e75';
+    const phases = ['입력','첫 층의 가중합','제곱','예측과 손실','손실에서 예측으로','둘째 층에서 첫 층으로','제곱에서 가중치로','여섯 가중치 갱신'];
+    const k = pick.selectedIndex;
+    const phase = done ? '두 번 갱신한 뒤의 예측' : (round+1)+'회차 · '+(back?'← 역방향  ':update?'':'순방향 →  ')+phases[step];
+    root.style.setProperty('--ink',ink);
+    get('[data-phase]').textContent=phase;
+    const show = level => done || step>=level;
+    const showGrad = i => !done && step>=(i<4?6:5);
+    const edge = (i,x1,y1,x2,y2,tx,ty) => {
+      const active = !done && (update || (i<4?step===1 || step===6:step===3 || step===5));
+      const rev = back && active;
+      const xStart=rev?x2:x1, yStart=rev?y2:y1, xEnd=rev?x1:x2, yEnd=rev?y1:y2;
+      const zero=a.w[i]===0 && !back;
+      const arrow = active && !update ? 'url(#ad-point)' : 'url(#ad-faint)';
+      const pulse = active && !update && !reduced.matches && !zero ?
+        '<circle class="ad-pulse" r="5"><animateMotion dur="1.6s" repeatCount="indefinite" path="M'+xStart+' '+yStart+' L'+xEnd+' '+yEnd+'"/></circle>' : '';
+      return '<path data-pick="'+i+'" stroke="transparent" stroke-width="25" fill="none" style="cursor:pointer" d="M'+xStart+' '+yStart+' L'+xEnd+' '+yEnd+'"/><path pointer-events="none" class="ad-edge '+(active?'active ':'')+(zero?'zero':'')+'" marker-end="'+arrow+'" d="M'+xStart+' '+yStart+' L'+xEnd+' '+yEnd+'"/>'+pulse+
+        '<text style="cursor:pointer" data-pick="'+i+'" class="ad-name" x="'+tx+'" y="'+ty+'" fill="'+(active?ink:'#445b53')+'">'+names[i]+'</text>';
+    };
+    get('[data-links]').innerHTML =
+      '<defs><marker id="ad-point" orient="auto" markerWidth="5" markerHeight="5" refX="4.6" refY="2.5"><path d="M0 0 L5 2.5 0 5Z" fill="'+ink+'"/></marker><marker id="ad-faint" orient="auto" markerWidth="5" markerHeight="5" refX="4.6" refY="2.5"><path d="M0 0 L5 2.5 0 5Z" fill="#899b94"/></marker></defs>'+
+      edge(0,60,103,141,103,100,94)+edge(1,56,198,141,113,76,162)+
+      edge(2,56,113,141,198,124,162)+edge(3,60,210,141,210,100,235)+
+      edge(4,267,103,319,144,298,107)+edge(5,267,210,319,169,298,220);
+    function box(cx,cy,w,label,value,grad,lit) {
+      const color=lit?ink:'#28473c';
+      return '<g transform="translate('+cx+' '+cy+')"><rect x="'+(-w/2)+'" y="-32" width="'+w+'" height="64" rx="9" stroke="'+(lit?ink:'#b5c7bb')+'" stroke-width="'+(lit?2.2:1)+'" fill="'+(lit?(back?'#fff1e6':'#e6f4f5'):'#f4f7f2')+'"/><text y="-9" fill="'+color+'">'+label+'</text><text y="16" font-size="17" font-weight="700">'+value+'</text>'+(grad?'<text y="54" fill="#a44220">'+grad+'</text>':'')+'</g>';
+    }
+    const value = (v,level) => show(level)?f(v):'·';
+    const nodes = x.map((n,i)=>{
+      const y=i?210:103;
+      return box(33,y,49,'x'+(i?'₂':'₁'),n,'',step===0&&!done)+
+       box(204,y,124,'z = '+value(a.z[i],1),'h = '+value(a.h[i],2),'',step===1||step===2||step===5||step===6);
+    }).join('');
+    const gradients = (step===5||step===6) ? [0,1].map(i=>
+      '<text x="220" y="'+(i?282:259)+'" font-size="17" font-weight="600" fill="#a44220">특징 '+(i+1)+'　g<tspan baseline-shift="sub" font-size="13">z</tspan> = '+(step===6?f(a.gz[i]):'·')+' ← g<tspan baseline-shift="sub" font-size="13">h</tspan> = '+f(a.gh[i])+'</text>').join('') :
+      '<text x="220" y="269" font-weight="600" fill="'+ink+'">'+(update?'새 값 = 현재 값 − 0.01 × 기울기':done?'갱신 전 손실 0.5 → '+f(a.loss):'첫 층  z = Wx,  h = z²　　둘째 층  예측 = vh')+'</text>';
+    get('[data-nodes]').innerHTML=nodes+gradients+box(376,156,112,'예측',value(a.score,3),back?'기울기 '+f(a.r):'',step===3||step===4);
+    get('[data-loss]').textContent=show(3)?'목표 5    잔차 '+f(a.r)+'    손실 '+f(a.loss):'목표 5    잔차 ·    손실 ·';
+    const cols=[41,137,256,380];
+    let rows=['연결','현재 값','기울기',done?'':'갱신 후'].map((t,i)=>'<text x="'+cols[i]+'" y="354" font-weight="600">'+t+'</text>').join('');
+    names.forEach((name,i)=>{
+      const y=380+i*28+(i>=4?6:0);
+      const focus=update || (step===6&&i<4) || (step===5&&i>=4);
+      rows+='<g data-pick="'+i+'" style="cursor:pointer"><rect x="5" width="430" y="'+(y-20)+'" height="26" rx="4" fill="'+(focus?(update?'#f0eafa':'#fff1e6'):i===k?'#edf4ed':'transparent')+'"/>';
+      if(i===4)rows+='<path d="M5 '+(y-24)+'h430" stroke="#b1beb4"/>';
+      [name,f(a.w[i]),showGrad(i)?f(a.grad[i]):'·',update?f(a.next[i]):done?'':'·'].forEach((v,j)=>{
+        rows+='<text x="'+cols[j]+'" y="'+y+'" fill="'+(j===2?'#9c3619':j===3?'#633789':'#203e34')+'" font-weight="'+(i===k||j===3?700:400)+'">'+v+'</text>';
+      });
+      rows+='</g>';
+    });
+    get('[data-rows]').innerHTML=rows;
+    const row = Math.floor(k/2);
+    const calc = k<4 ? f(a.gz[row])+' × '+x[k%2] : f(a.r)+' × '+f(a.h[k-4]);
+    const notes=[
+      '입력 1과 2에서 출발한다. 첫 층의 네 선과 둘째 층의 두 선에 붙은 가중치를 표에서 찾아보자.',
+      '첫 행은 '+f(a.w[0])+' × 1 + ('+f(a.w[1])+') × 2 = '+f(a.z[0])+'이다. 두 행의 결과를 제곱하기 전에 남겨 둔다.',
+      '각 값을 제곱하면 '+f(a.h[0])+'과 '+f(a.h[1])+'이 된다. 이 두 값이 둘째 층의 입력이다.',
+      f(a.w[4])+' × '+f(a.h[0])+' + '+f(a.w[5])+' × '+f(a.h[1])+' = '+f(a.score)+'. 목표 5를 빼고 잔차를 제곱해 절반을 취한다.',
+      '예측에서 목표를 뺀 '+f(a.r)+'이 예측의 기울기다. 이 값이 둘째 층에 돌아간다.',
+      '잔차에 각 특징값을 곱해 두 가중치의 기울기를 남긴다. 첫 층에는 갱신 전 가중치에 잔차를 곱한 두 계수를 보낸다.'+(k>=4?' '+names[k]+': '+calc+' = '+f(a.grad[k]):''),
+      '제곱을 거슬러 오면 각 칸의 기울기는 2 × z × g_h다. 여기에 입력을 곱한다. '+(k<4?names[k]+': '+calc+' = '+f(a.grad[k]):'첫 행의 두 기울기는 '+f(a.gz[0])+', '+f(a.grad[1]))+'이다.',
+      '두 층을 함께 갱신한다. '+names[k]+': '+f(a.w[k])+' − 0.01 × ('+f(a.grad[k])+') = '+f(a.next[k])+'이 된다.'
+    ];
+    const message=done?'예측은 6 → 4.384 → '+f(a.score)+'로 바뀌었다. '+names[k]+'의 값은 '+f(first.w[k])+' → '+f(second.w[k])+' → '+f(final.w[k])+'이다.':notes[step];
+    get('.animation-status').textContent=message;
+    get('desc').textContent='두 입력에서 제곱한 특징 두 개를 거쳐 점수 하나를 낸다. '+phase+'. '+message;
+    slider.value=at;
+    slider.setAttribute('aria-valuetext',phase);
+    run.textContent=timer!==null?'정지':done?'다시 재생':'재생';
+    get('[data-prev]').disabled=at===0;
+    get('[data-next]').disabled=done;
+    if (!reduced.matches) get('svg').setCurrentTime?.(0);
+    get('svg').unpauseAnimations?.();
+    if(timer===null) get('svg').pauseAnimations?.();
+  }
+  function stop() {
+    clearInterval(timer);
+    timer=null;
+    get('svg').pauseAnimations?.();
+    run.textContent=at===end?'다시 재생':'재생';
+  }
+  function seek(i) {
+    stop();
+    at=Math.min(end,Math.max(0,i));
+    draw();
+  }
+  run.onclick=()=>{
+    if(timer!==null){stop();return;}
+    if(at===end) at=0;
+    timer=setInterval(()=>{if(++at===end) stop();draw();},reduced.matches?4800:3500);
+    draw();
+  };
+  get('svg').addEventListener('click',e=>{
+    const target=e.target.closest('[data-pick]');
+    if(target)choose(Number(target.dataset.pick));
+  });
+  pick.onchange=()=>choose(pick.selectedIndex);
+  slider.oninput=()=>seek(Number(slider.value));
+  get('[data-prev]').onclick=()=>seek(at-1);
+  get('[data-next]').onclick=()=>seek(at+1);
+  get('[data-home]').onclick=()=>{pick.selectedIndex=1;seek(0);};
+  reduced.addEventListener('change',draw);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
+  draw();
+  root.previousElementSibling.hidden=true;
+  root.hidden=false;
+})();
+</script>
+<figcaption><p><a href="#fig-note-automatic-differentiation-two-layers"
+class="figure-number">그림 1</a> 두 층의 순방향과 역방향을 한 걸음씩
+따라간다. 파란 화살표는 값이 가는 길이고 주황 화살표는 기울기가 돌아오는
+길이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>z</mi></msub><annotation encoding="application/x-tex">g_z</annotation></semantics></math>와
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>h</mi></msub><annotation encoding="application/x-tex">g_h</annotation></semantics></math>는
+각각 제곱 전과 제곱 후의 값에 대한 손실의 기울기다. 보라색 칸에서는
+학습률
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.01</mn><annotation encoding="application/x-tex">0.01</annotation></semantics></math>로
+여섯 가중치를 함께 바꾼다. 표는 소수 여섯 자리까지
+반올림한다.</p></figcaption>
+</figure>
 <p><strong>제곱을 지났는데 어디에 선형사상이 있을까?</strong> 둘째
 칸에서
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>를
@@ -2473,7 +2740,7 @@ class="related-reference" data-preview="none">합성곱과 어텐션
 <img src="../../assets/backprop-checkpoint-x2.svg" class="caption-below"
 alt="파란 점선은 저장한 x_2나 원래 입력 x_0를 읽는 경로다. 주황 실선은 층을 다시 실행하는 경로다. 4층 역방향에는 x_2에서 3층을 다시 실행해 만든 x_3이 필요하다. 3층은 저장한 x_2를 읽는다. 2층에는 x_0에서 1층을 다시 실행해 만든 x_1이 필요하다. 1층은 x_0를 바로 읽는다." />
 <figcaption><a href="#fig-ad-checkpoint" class="figure-number">그림
-1</a> 파란 점선은 저장한
+2</a> 파란 점선은 저장한
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>2</mn></msub><annotation encoding="application/x-tex">x_2</annotation></semantics></math>나
 원래 입력
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>0</mn></msub><annotation encoding="application/x-tex">x_0</annotation></semantics></math>를
@@ -2600,7 +2867,7 @@ style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/
 <figure id="fig-ad-reuse-x3">
 <img src="../../assets/backprop-reuse-x3.svg" class="caption-below"
 alt="4층에서 저장한 x_3을 읽고 버린다. 1층과 2층을 다시 실행해 x_1,x_2를 얻는다. 3층이 x_2를 읽는 동안 x_1을 보관해 두면 2층이 그 값을 바로 읽는다." />
-<figcaption><a href="#fig-ad-reuse-x3" class="figure-number">그림 2</a>
+<figcaption><a href="#fig-ad-reuse-x3" class="figure-number">그림 3</a>
 4층에서 저장한
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>3</mn></msub><annotation encoding="application/x-tex">x_3</annotation></semantics></math>을
 읽고 버린다. 1층과 2층을 다시 실행해
