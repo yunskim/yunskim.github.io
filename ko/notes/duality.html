@@ -1,0 +1,1774 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ko" xml:lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>쌍대성 — 읽는 규칙과 읽는 대상</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="preconnect" data-external="1" href="https://fonts.googleapis.com">
+  <link rel="preconnect" data-external="1" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" data-external="1" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400..700&amp;family=Noto+Serif+KR:wght@400..700&amp;display=swap">
+  <style>
+    /* Adapt the Tufte CSS layout to Pandoc's flat book markup. */
+    html {
+      --book-serif: "Noto Serif KR", "Noto Serif CJK KR", "AppleMyungjo", "Nanum Myeongjo", serif;
+      --book-sans: "Noto Sans KR", "Noto Sans CJK KR", "Apple SD Gothic Neo", sans-serif;
+      --book-mono: Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      --reading-width: 42rem;
+      color: #111;
+      background: #fffff8;
+      color-scheme: light;
+      font-family: var(--book-serif);
+    }
+
+    body {
+      box-sizing: border-box;
+      max-width: 88rem;
+      padding: 3rem clamp(1.25rem, 10vw, 9rem) 5rem;
+      font-size: 1.0625rem;
+      line-height: 1.75;
+      word-break: keep-all;
+    }
+
+    body > :is(header, nav, p, ul, ol, dl, blockquote, pre, div.sourceCode, hr, h1, h2, h3, h4, h5, h6) {
+      max-width: var(--reading-width);
+    }
+
+    body > :is(ul, ol) {
+      box-sizing: border-box;
+    }
+
+    .book-animation {
+      box-sizing: border-box;
+      width: 100%;
+      max-width: 31rem;
+      margin: 1rem 0;
+      padding: 0.75rem;
+      border: 1px solid #c6d0c8;
+      border-radius: 0.65rem;
+    }
+
+    .book-animation svg { display: block; width: 100%; height: auto; }
+    .book-animation svg + svg { margin-top: 0.75rem; }
+    .animation-controls { margin-top: 0.7rem; }
+
+    .animation-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .animation-buttons button {
+      min-height: 44px;
+      padding: 0.35rem 0.85rem;
+      border: 1px solid #315846;
+      border-radius: 0.5rem;
+      background: #315846;
+      color: #fff;
+      font: 600 0.9rem/1.4 var(--book-sans);
+      cursor: pointer;
+    }
+
+    .animation-buttons .animation-secondary { background: #f4f7f2; color: #315846; }
+    .animation-buttons button:hover { background: #244b3a; color: #fff; }
+    .animation-buttons button:focus-visible { outline: 2px solid #315846; outline-offset: 3px; }
+    .animation-track { touch-action: none; cursor: grab; }
+    .animation-track:active { cursor: grabbing; }
+    .animation-track:focus-visible { stroke: #126483; stroke-opacity: 0.22; outline: none; }
+
+    .animation-status,
+    .animation-instructions {
+      margin: 0.5rem 0 0;
+      font: 0.9rem/1.55 var(--book-sans);
+      color: #24362e;
+    }
+
+    .key-question,
+    .math-highlight,
+    .math-statement,
+    .math-proof {
+      box-sizing: border-box;
+      max-width: var(--reading-width);
+      margin-block: 1.25rem;
+      padding: 0.65rem clamp(0.75rem, 2.5vw, 1.25rem);
+    }
+
+    .math-statement {
+      border-inline-start: 0.25rem solid #416858;
+      background: #edf3ed;
+    }
+
+    .math-highlight {
+      border-inline-start: 0.125rem solid #416858;
+      background: #f3f6ef;
+    }
+
+    .math-proof {
+      border-inline-start: 0.125rem solid #a8b7af;
+    }
+
+    .key-question {
+      border-inline-start: 0.125rem solid #416858;
+      font-family: var(--book-serif);
+      font-size: 1.15em;
+      line-height: 1.55;
+    }
+
+    .key-question > :first-child {
+      margin-bottom: 0.32rem;
+      line-height: 1.4;
+    }
+
+    .key-question-label {
+      color: #416858;
+      font-family: var(--book-sans);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .key-question > :nth-child(2) {
+      margin-top: 0;
+    }
+
+    :is(.key-question, .math-highlight, .math-statement, .math-proof) > :first-child {
+      margin-top: 0;
+    }
+
+    :is(.key-question, .math-highlight, .math-statement, .math-proof) > :last-child {
+      margin-bottom: 0;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--book-serif);
+    }
+
+    table, figcaption {
+      font-family: var(--book-sans);
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      line-height: 1.35;
+    }
+
+    h6 {
+      font-weight: 600;
+      margin-bottom: 0.55rem;
+    }
+
+    :is(h2, h3, h4, h5, h6)[id],
+    .heading-anchor {
+      scroll-margin-top: 0.8rem;
+    }
+
+    .heading-anchor {
+      display: block;
+      height: 0;
+    }
+
+    h1 {
+      font-weight: 400;
+      margin-top: 4rem;
+      margin-bottom: 1.5rem;
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      font-style: italic;
+      font-weight: 400;
+      margin-top: 2.1rem;
+      margin-bottom: 1.4rem;
+    }
+
+    h3 {
+      font-size: 1.7rem;
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1;
+      margin-top: 2rem;
+      margin-bottom: 1.4rem;
+    }
+
+    h1[id="노트"] {
+      font-size: 1.9rem;
+    }
+
+    h2.note-group-heading {
+      font-size: 1.25rem;
+      font-style: normal;
+      font-weight: 600;
+      margin-top: 1.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    #title-block-header {
+      margin-bottom: 3.5rem;
+      text-align: left;
+    }
+
+    #title-block-header h1 {
+      font-size: clamp(2.3rem, 5vw, 3.7rem);
+      font-weight: 400;
+      letter-spacing: -0.035em;
+    }
+
+    a:any-link {
+      color: inherit;
+      font-style: italic;
+      text-decoration-line: underline;
+      text-decoration-skip-ink: auto;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.18em;
+    }
+
+    a:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 0.15em;
+    }
+
+    body > hr {
+      width: min(100%, var(--reading-width));
+      margin: 1em 0;
+      border: 0;
+      border-top: 1px solid #ccc;
+    }
+
+    body > table {
+      max-width: 100%;
+      font-size: 0.9em;
+      line-height: 1.5;
+    }
+
+    .department-block-matrix table {
+      border-collapse: collapse;
+      font-size: 0.9em;
+      line-height: 1.5;
+      margin-block: 1rem;
+    }
+
+    .department-block-matrix :is(th, td) {
+      padding: 0.3em 0.65em;
+    }
+
+    .department-block-matrix tr > :last-child {
+      border-inline-start: 1px solid #758b80;
+    }
+
+    .department-block-matrix tbody tr:last-child > td {
+      border-top: 1px solid #758b80;
+    }
+
+    .department-block-matrix tbody tr:not(:last-child) > td:nth-child(2),
+    .department-block-matrix tbody tr:not(:last-child) > td:nth-child(3),
+    .department-block-matrix tbody tr:last-child > td:last-child {
+      background: #eaf1ec;
+    }
+
+    body > figure {
+      max-width: var(--reading-width);
+      margin: 1.6rem 0;
+    }
+
+    figcaption {
+      margin-top: 0.6rem;
+      color: #555;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+
+    .figure-number, .figure-ref {
+      white-space: nowrap;
+    }
+
+    .figure-number {
+      font-weight: 650;
+    }
+
+    pre,
+    pre > code {
+      font-family: var(--book-mono);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      font-variant-ligatures: none;
+      tab-size: 4;
+    }
+
+    pre > code.sourceCode > span {
+      line-height: inherit;
+    }
+
+    @media screen {
+      div.sourceCode {
+        overflow: visible;
+      }
+
+      pre {
+        box-sizing: border-box;
+        max-width: 100%;
+        padding-inline: 0.75rem;
+        overflow-x: auto;
+        white-space: pre;
+        word-break: normal;
+        overflow-wrap: normal;
+      }
+
+      pre > code,
+      pre > code.sourceCode {
+        white-space: pre;
+        word-break: normal;
+        overflow-wrap: normal;
+      }
+    }
+
+    .fullwidth > figure {
+      max-width: 62rem;
+      margin: 1.6rem 0;
+    }
+
+    .fullwidth img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .margin-toggle {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+    }
+
+    .margin-toggle + label {
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 0.15em;
+    }
+
+    .margin-toggle:focus-visible + label {
+      outline: 2px solid currentColor;
+      outline-offset: 0.15em;
+    }
+
+    .sidenote-number,
+    .sidenote > sup {
+      font-size: 0.75em;
+      vertical-align: super;
+      line-height: 0;
+    }
+
+    .sidenote,
+    .marginnote {
+      display: none;
+      color: #555;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+
+    .sidenote-answer {
+      display: block;
+      transform: rotate(180deg);
+    }
+
+    .heading-with-sidenote > .sidenote {
+      font-weight: normal;
+      font-style: normal;
+    }
+
+    .margin-toggle:checked + label + :is(.sidenote, .marginnote) {
+      display: block;
+      margin: 0.5rem 0;
+    }
+
+    /* Leave room for the reading column, note gap, and outer gutter. */
+    @media screen and (min-width: 60rem) {
+      :is(p, li, .heading-with-sidenote) > :is(.sidenote, .marginnote),
+      :is(p, li, .heading-with-sidenote) > .margin-toggle:checked + label + :is(.sidenote, .marginnote) {
+        --note-width: min(14rem, calc(90vw - var(--reading-width) - 3rem));
+        display: block;
+        float: right;
+        clear: right;
+        width: var(--note-width);
+        margin: 0 calc(-1.75rem - var(--note-width)) 0.5rem 0;
+        overflow-wrap: anywhere;
+      }
+
+      .margin-toggle,
+      .margin-toggle + label:not(.sidenote-number) {
+        display: none;
+      }
+
+      .margin-toggle + .sidenote-number {
+        cursor: auto;
+        text-decoration: none;
+      }
+    }
+
+    math[display="block"] {
+      margin-block: 0.55rem;
+    }
+
+    p:has(> math[display="block"]) {
+      overflow-x: auto;
+    }
+
+    .numbered-equation {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: baseline;
+      gap: 0.65rem;
+      max-width: var(--reading-width);
+      margin-block: 1rem;
+    }
+
+    .numbered-equation > p {
+      width: auto;
+      margin: 0;
+    }
+
+    .equation-number,
+    .table-number {
+      color: inherit;
+      font-variant-numeric: tabular-nums;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .equation-number:hover,
+    .equation-number:focus-visible,
+    .table-number:hover,
+    .table-number:focus-visible {
+      text-decoration: underline;
+    }
+
+    .numbered-table caption {
+      margin-bottom: 0.35rem;
+      text-align: left;
+    }
+
+    @media screen and (max-width: 38rem) {
+      .numbered-equation {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+      }
+
+      .equation-number {
+        justify-self: end;
+      }
+    }
+
+    /* Draw the overline across its base, independent of the math font's accent glyph. */
+    math mover:has(> .math-overline) > :first-child {
+      border-top: max(1px, 0.075em) solid currentColor;
+      padding-top: 0.09em;
+    }
+
+    math mover:has(> .math-overline) > .math-overline {
+      position: absolute;
+      opacity: 0;
+    }
+
+    @media screen and (min-width: 68rem) {
+      body > figure:has(> figcaption) {
+        display: grid;
+        grid-template-columns: minmax(0, var(--reading-width)) minmax(8rem, 14rem);
+        gap: 1.75rem;
+        max-width: 57.75rem;
+        align-items: start;
+      }
+
+      body > figure > figcaption {
+        margin-top: 0.2rem;
+      }
+
+      body > p:has(> .figure-source) + figure:has(> figcaption),
+      body > figure:is(.caption-below, :has(> img.caption-below)) {
+        display: block;
+        max-width: var(--reading-width);
+      }
+
+      body > figure:is(.caption-below, :has(> img.caption-below)) > figcaption {
+        margin-top: 0.6rem;
+      }
+    }
+
+    .linear-algebra-link-map { position: relative; }
+    .linear-algebra-link-map > p { width: 100%; margin: 0; padding: 0; }
+    .linear-algebra-link-map img { display: block; width: 100%; height: auto; }
+
+    /* Match the card rectangles in both maps' 480 × 664 SVG viewBox. */
+    .linear-algebra-link-map .map-stop {
+      position: absolute;
+      top: calc(var(--map-y) * 100% / 664);
+      height: calc(68 * 100% / 664);
+      inset-inline: 2.5%;
+      border-radius: 0.5rem;
+    }
+
+    .map-stop .map-stop-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .linear-algebra-link-map .map-stop:is(:hover, :focus-visible) {
+      outline: 2px solid #315846;
+      outline-offset: 2px;
+    }
+
+    @media screen and (max-width: 48rem) {
+      body {
+        padding: 1.6rem 1.25rem 3rem;
+        font-size: 1rem;
+      }
+
+      html[lang|="en"] div.sourceCode {
+        overflow-x: auto;
+      }
+    }
+
+    .page-jump {
+      position: fixed;
+      right: max(0.75rem, env(safe-area-inset-right));
+      bottom: max(0.75rem, env(safe-area-inset-bottom));
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid #a8b7af;
+      border-radius: 0.65rem;
+      background: #fffff8;
+      box-shadow: 0 2px 8px #20393022;
+    }
+
+    .page-jump button {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 34px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: #294c3e;
+      cursor: pointer;
+    }
+
+    .page-jump-icon {
+      display: grid;
+      grid-auto-rows: 5px;
+      align-items: center;
+    }
+
+    .page-jump-icon span {
+      box-sizing: border-box;
+      width: 8px;
+      height: 8px;
+      border-top: 2px solid currentColor;
+      border-left: 2px solid currentColor;
+      transform: translateY(2px) rotate(45deg);
+    }
+
+    .page-jump-icon.is-down {
+      transform: rotate(180deg);
+    }
+
+    .page-jump button + button {
+      border-block-start: 1px solid #d8e0d8;
+    }
+
+    .page-jump button:disabled {
+      color: #687870;
+      opacity: 0.55;
+      cursor: default;
+    }
+
+    .page-jump button:enabled:hover {
+      background: #edf3ed;
+    }
+
+    .page-jump button:focus-visible {
+      outline: 2px solid #416858;
+      outline-offset: -3px;
+    }
+
+    @media print {
+      .page-jump {
+        display: none;
+      }
+
+      html {
+        background: #fff;
+      }
+
+      body {
+        max-width: none;
+        padding: 0;
+      }
+
+      body > :is(header, nav, p, ul, ol, dl, blockquote, pre, hr, figure, h1, h2, h3, h4, h5, h6) {
+        max-width: none;
+      }
+
+      .key-question,
+      .math-highlight,
+      .math-statement,
+      .math-proof {
+        max-width: none;
+      }
+
+      .margin-toggle,
+      .margin-toggle + label {
+        display: none;
+      }
+
+      .sidenote,
+      .marginnote {
+        display: block;
+      }
+
+      body > figure,
+      .fullwidth > figure {
+        break-inside: avoid;
+      }
+    }
+    .section-preview-toggle + label {
+      margin-inline-start: 0.25em;
+    }
+
+    .section-preview-note {
+      overflow-x: auto;
+    }
+
+    .section-preview-note math,
+    .section-preview-panel math {
+      margin: 0.35rem auto;
+    }
+
+    .section-preview-figure {
+      display: block;
+    }
+
+    .section-preview-figure img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 0.25rem auto;
+    }
+
+    .section-preview-caption {
+      display: block;
+      font-size: 0.85em;
+      line-height: 1.5;
+    }
+
+    :is(.section-preview-note, .section-preview-panel) table {
+      max-width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85em;
+    }
+
+    :is(.section-preview-note, .section-preview-panel) :is(th, td) {
+      padding: 0.25em 0.35em;
+      border-bottom: 1px solid #d9ddd3;
+    }
+
+    .section-preview-panel {
+      position: fixed;
+      inset: auto;
+      margin: 0;
+      box-sizing: border-box;
+      width: min(25rem, calc(100vw - 1rem));
+      max-height: calc(100vh - 1rem);
+      padding: 0.75rem 1rem;
+      overflow: auto;
+      border: 1px solid #acb8ae;
+      border-inline-start: 3px solid #3d6051;
+      border-radius: 0.3rem;
+      background: #fffff8;
+      color: #111;
+      box-shadow: 0 0.3rem 1.2rem #1112;
+    }
+
+    @media screen and (60rem <= width < 70rem) {
+      .section-preview-toggle,
+      .section-preview-toggle + label:not(.sidenote-number) {
+        display: inline;
+      }
+
+      p > .marginnote.section-preview-note,
+      p > .margin-toggle.section-preview-toggle:checked + label + .marginnote.section-preview-note {
+        float: none;
+        clear: none;
+        width: auto;
+        margin: 0.5rem 0;
+      }
+
+      p > .section-preview-toggle:not(:checked) + label + .section-preview-note {
+        display: none;
+      }
+    }
+
+    @media screen and (min-width: 70rem) {
+      p > .marginnote.section-preview-note,
+      p > .margin-toggle.section-preview-toggle:checked + label + .marginnote.section-preview-note {
+        --note-width: min(18rem, calc(90vw - var(--reading-width) - 3rem));
+      }
+
+      .section-preview-note math {
+        font-size: 0.85rem;
+      }
+    }
+
+    @media print {
+      .section-preview-panel {
+        display: none;
+      }
+    }
+  </style>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const marginFits = window.matchMedia("screen and (min-width: 70rem)");
+      const previewPages = new Map();
+      const englishPreview = document.documentElement.lang.startsWith("en");
+
+      function previewDocument(url) {
+        if (url.origin === location.origin && url.pathname === location.pathname) {
+          return Promise.resolve(document);
+        }
+        if (url.origin !== location.origin || !/^https?:$/.test(url.protocol)) {
+          return Promise.reject(new Error("Preview must be within the book site"));
+        }
+        const address = `${url.origin}${url.pathname}`;
+        if (!previewPages.has(address)) {
+          previewPages.set(address, fetch(address).then(response => {
+            if (!response.ok) throw new Error("Preview page unavailable");
+            return response.text();
+          }).then(html => new DOMParser().parseFromString(html, "text/html")));
+        }
+        return previewPages.get(address);
+      }
+
+      function clonePreviewContent(source, url) {
+        const clone = source.cloneNode(true);
+        clone.removeAttribute("id");
+        for (const node of clone.querySelectorAll("[id]")) node.removeAttribute("id");
+        for (const anchor of clone.querySelectorAll("a")) anchor.replaceWith(...anchor.childNodes);
+        for (const control of clone.querySelectorAll("script,button,input,iframe,select,textarea")) control.remove();
+        for (const image of clone.querySelectorAll("img[src]")) {
+          image.src = new URL(image.getAttribute("src"), url).href;
+        }
+        return clone;
+      }
+
+      function previewPieces(target, url) {
+        if (target.matches("figure")) {
+          const media = target.querySelector("img, svg");
+          if (!media) return [];
+          const figure = document.createElement("span");
+          figure.className = "section-preview-figure";
+          const picture = document.createElement("img");
+          picture.loading = "lazy";
+          if (media.tagName.toLowerCase() === "svg") {
+            // An SVG rendered as an image keeps its own marker IDs and has no live controls.
+            picture.src = "data:image/svg+xml," + encodeURIComponent(new XMLSerializer().serializeToString(media));
+            picture.alt = media.querySelector("title")?.textContent || "";
+          } else {
+            picture.src = new URL(media.getAttribute("src"), url).href;
+            picture.alt = media.alt;
+          }
+          figure.append(picture);
+          const caption = target.querySelector("figcaption");
+          if (caption) {
+            const line = document.createElement("span");
+            line.className = "section-preview-caption";
+            // Keep MathML markup so its TeX annotation stays hidden.
+            line.append(...clonePreviewContent(caption, url).childNodes);
+            figure.append(line);
+          }
+          return [figure];
+        }
+        const items = target.matches("math,table") ? [target] : [...target.querySelectorAll("math")];
+        return items.map(item => clonePreviewContent(item, url));
+      }
+
+      for (const [index, link] of [...document.querySelectorAll('a.reading-material[data-preview="ready"]')].entries()) {
+        const url = new URL(link.href);
+        const ids = link.dataset.previewSources?.trim().split(/\s+/)
+          ?? [decodeURIComponent(url.hash.slice(1))];
+        const previewLabel = link.dataset.previewLabel || (englishPreview ? "Preview" : "미리보기");
+        const toggle = document.createElement("input");
+        toggle.type = "checkbox";
+        toggle.id = `section-preview-toggle-${index + 1}`;
+        toggle.className = "margin-toggle section-preview-toggle";
+        toggle.setAttribute("aria-label", previewLabel);
+        const label = document.createElement("label");
+        label.htmlFor = toggle.id;
+        label.textContent = "⊕";
+        label.setAttribute("aria-label", previewLabel);
+        const note = document.createElement("span");
+        note.className = "marginnote section-preview-note";
+        note.id = `${toggle.id}-note`;
+        toggle.setAttribute("aria-controls", note.id);
+        let insertion = link;
+        while (insertion.parentElement?.matches("strong,em")) insertion = insertion.parentElement;
+        insertion.after(toggle, label, note);
+
+        let loaded;
+        function loadPreview() {
+          if (!loaded) loaded = previewDocument(url).then(doc => {
+            const targets = ids.map(id => doc.getElementById(id));
+            const pieces = targets.flatMap(target => target ? previewPieces(target, url) : []);
+            if (!pieces.length) throw new Error("Preview content unavailable");
+            note.replaceChildren(...pieces);
+            return pieces;
+          }).catch(() => {
+            note.textContent = englishPreview ? "Open the link to view the material." : "자료를 보려면 링크를 여세요.";
+            return [];
+          });
+          return loaded;
+        }
+        const loadWhenOpen = () => {
+          if (toggle.checked || marginFits.matches) loadPreview();
+        };
+        toggle.addEventListener("change", loadWhenOpen);
+        marginFits.addEventListener("change", loadWhenOpen);
+        loadWhenOpen();
+
+        if (!("showPopover" in HTMLElement.prototype)) continue;
+        const preview = document.createElement("div");
+        preview.className = "section-preview-panel";
+        preview.popover = "auto";
+        preview.setAttribute("aria-hidden", "true");
+        document.body.append(preview);
+
+        let closeTimer;
+        function closePreview() {
+          clearTimeout(closeTimer);
+          preview.hidePopover();
+        }
+        function scheduleClose() {
+          clearTimeout(closeTimer);
+          closeTimer = setTimeout(closePreview, 180);
+        }
+        function positionPreview() {
+          const anchor = link.getBoundingClientRect();
+          const x = Math.max(8, Math.min(anchor.left, document.documentElement.clientWidth - preview.offsetWidth - 8));
+          const y = preview.offsetHeight + 16 <= window.innerHeight - anchor.bottom
+            ? anchor.bottom + 8
+            : Math.max(8, anchor.top - preview.offsetHeight - 8);
+          preview.style.left = `${x}px`;
+          preview.style.top = `${y}px`;
+        }
+        link.addEventListener("pointerenter", async event => {
+          if (event.pointerType !== "mouse" || marginFits.matches || toggle.checked) return;
+          clearTimeout(closeTimer);
+          const pieces = await loadPreview();
+          if (!pieces.length || !link.matches(":hover") || marginFits.matches || toggle.checked) return;
+          preview.replaceChildren(...pieces.map(piece => piece.cloneNode(true)));
+          for (const image of preview.querySelectorAll("img")) image.loading = "eager";
+          preview.showPopover();
+          positionPreview();
+        });
+        preview.addEventListener("load", () => {
+          if (preview.matches(":popover-open")) positionPreview();
+        }, true);
+        link.addEventListener("pointerleave", scheduleClose);
+        link.addEventListener("click", closePreview);
+        preview.addEventListener("pointerenter", () => clearTimeout(closeTimer));
+        preview.addEventListener("pointerleave", scheduleClose);
+        toggle.addEventListener("change", closePreview);
+        window.addEventListener("scroll", closePreview, { passive: true });
+        marginFits.addEventListener("change", closePreview);
+      }
+
+      for (const link of document.querySelectorAll("[data-edition-anchors]")) {
+        const destination = new URL(link.href);
+        const sharedAnchors = link.dataset.editionAnchors.split(" ");
+        const updateEditionLink = () => {
+          const anchor = location.hash.slice(1);
+          destination.hash = sharedAnchors.includes(anchor) ? anchor : "";
+          link.href = destination.href;
+        };
+        updateEditionLink();
+        window.addEventListener("hashchange", updateEditionLink);
+      }
+
+      const english = document.documentElement.lang.startsWith("en");
+      const controls = document.createElement("nav");
+      controls.className = "page-jump";
+      controls.setAttribute("aria-label", english ? "Page navigation" : "페이지 이동");
+
+      const page = document.scrollingElement;
+      const chapters = [...document.querySelectorAll('h3[id^="xref-"], h3 > .heading-anchor[id^="xref-"]')]
+        .filter(anchor => /^xref-[0-9]+[a-z]*$/.test(anchor.id));
+      const neighbors = document.getElementById("page-chapter-neighbors")?.dataset;
+      const buttons = new Map();
+
+      function chapterReached(anchor) {
+        // Fragment navigation stops above the heading by its CSS scroll margin.
+        const margin = Number.parseFloat(getComputedStyle(anchor).scrollMarginTop) || 0;
+        return anchor.getBoundingClientRect().top <= margin + 1;
+      }
+
+      function currentChapter() {
+        let first = 0;
+        let last = chapters.length;
+        while (first < last) {
+          const middle = Math.floor((first + last) / 2);
+          if (chapterReached(chapters[middle])) first = middle + 1;
+          else last = middle;
+        }
+
+        const scrollLimit = page.scrollHeight - page.clientHeight;
+        if (first < chapters.length && scrollLimit > 0 && page.scrollTop >= scrollLimit - 1) {
+          // A short chapter at the end may never reach the usual reading line.
+          const targetHeading = document.querySelector(":target")?.closest("h3");
+          const targetIndex = chapters.findIndex(anchor => anchor.closest("h3") === targetHeading);
+          return targetIndex >= first ? targetIndex : chapters.length - 1;
+        }
+        return first - 1;
+      }
+
+      function chapterTarget(direction) {
+        if (!chapters.length) return null;
+        const current = currentChapter();
+        const index = direction === "previous" ? current - 1 : current + 1;
+        const chapter = chapters[index];
+        return chapter ? "#" + chapter.id : neighbors?.[direction] ?? null;
+      }
+
+      for (const [action, label, down, count] of [
+        ["top", english ? "Go to top" : "맨 위로", false, 2],
+        ["previous", english ? "Previous chapter" : "이전 장", false, 1],
+        ["next", english ? "Next chapter" : "다음 장", true, 1],
+        ["bottom", english ? "Go to bottom" : "맨 아래로", true, 2],
+      ]) {
+        const button = document.createElement("button");
+        button.type = "button";
+        const icon = document.createElement("span");
+        icon.className = down ? "page-jump-icon is-down" : "page-jump-icon";
+        icon.setAttribute("aria-hidden", "true");
+        for (let i = 0; i < count; i++) icon.append(document.createElement("span"));
+        button.append(icon);
+        button.title = label;
+        button.setAttribute("aria-label", label);
+        button.addEventListener("click", () => {
+          if (action === "previous" || action === "next") {
+            const target = chapterTarget(action);
+            if (target) window.location.assign(target);
+          } else {
+            window.scrollTo({ top: action === "bottom" ? page.scrollHeight : 0, behavior: "instant" });
+          }
+        });
+        buttons.set(action, button);
+        controls.append(button);
+      }
+
+      function updateChapterButtons() {
+        for (const direction of ["previous", "next"]) {
+          buttons.get(direction).disabled = !chapterTarget(direction);
+        }
+      }
+
+      document.body.append(controls);
+      updateChapterButtons();
+      window.addEventListener("hashchange", updateChapterButtons);
+      window.addEventListener("scroll", updateChapterButtons, { passive: true });
+      window.addEventListener("resize", updateChapterButtons);
+    });
+  </script>
+<meta name="description" content="《더하기와 곱하기》 — 쌍대성 — 읽는 규칙과 읽는 대상. 주요 내용: 읽는 수가 같으면 같은 벡터일까?, 기계를 통과시키기 전에 같은 값을 읽을 수 있을까?, 신경망은 왜 값을 저장하고 규칙을 돌려보낼까?, 테두리를 따라 읽는 일과 내부를 읽는 일은 어떻게 같을까?.">
+<link rel="canonical" href="https://yunskim.github.io/ko/notes/duality.html">
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">쌍대성 — 읽는 규칙과 읽는 대상</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#dual-sensor" id="toc-dual-sensor">1. 읽는 수가 같으면 같은
+벡터일까?</a></li>
+<li><a href="#dual-adjoint" id="toc-dual-adjoint">2. 기계를 통과시키기
+전에 같은 값을 읽을 수 있을까?</a></li>
+<li><a href="#dual-network" id="toc-dual-network">3. 신경망은 왜 값을
+저장하고 규칙을 돌려보낼까?</a></li>
+<li><a href="#dual-stokes" id="toc-dual-stokes">4. 테두리를 따라 읽는
+일과 내부를 읽는 일은 어떻게 같을까?</a></li>
+<li><a href="#dual-hole" id="toc-dual-hole">5. 미분하면 0인데 왜 한 바퀴
+돌면 값이 남을까?</a></li>
+<li><a href="#dual-recover" id="toc-dual-recover">6. 대상과 규칙의
+자리를 바꾸면 원래 대상으로 돌아올까?</a></li>
+<li><a href="#dual-price" id="toc-dual-price">7. 생산 계획에도 왜
+쌍대라는 이름을 쓸까?</a></li>
+<li><a href="#dual-limits" id="toc-dual-limits">8. 어디까지를
+쌍대성이라고 불러도 될까?</a></li>
+</ul>
+</nav>
+<p><a href="../index.html">전체 목차</a> · <a
+href="../index.html#%EC%88%98%EC%99%80-%ED%95%B4%EC%84%9D%ED%95%99"
+class="related-reference" data-preview="none">부록 목록으로</a></p>
+<span id="쌍대성-읽는-규칙과-읽는-대상"></span>
+<p><strong>계기판에
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>가
+찍혔다. 무엇을 알게 되었을까?</strong> 센서가 두 값
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a,b</annotation></semantics></math>를
+받아 첫째의 두 배에서 둘째를 뺀다고 하자. 센서가 멀쩡해도 화면에 찍힌 수
+하나로는 무엇을 넣었는지 알 수 없다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mn>2</mn><mo>⋅</mo><mn>3</mn><mo>−</mo><mn>4</mn></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>2</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mn>2</mn><mo>⋅</mo><mn>4</mn><mo>−</mo><mn>6</mn></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>2</mn><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+2\cdot3-4&amp;=2,\\
+2\cdot4-6&amp;=2.
+\end{aligned}</annotation></semantics></math></p>
+<p>두 입력을 구별하려면 무엇을 더 읽어야 할까? 반대로 이 센서를 기계의
+<strong>출력</strong>에 달았다면, 기계를 통과시키기
+<strong>전</strong>에 같은 값을 알아낼 수 있을까? 두 질문은 다르다. 첫
+질문에는 읽는 규칙이 얼마나 많은지가, 둘째 질문에는 규칙을 어떻게
+옮길지가 중요하다.</p>
+<p><strong>어디서부터 읽을까?</strong> 장 번호를 따라갈 필요는 없다.
+아래에서 지금 궁금한 질문 하나를 고르자.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>출발할 질문</th>
+<th>다음에 비교할 질문</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#dual-network">값이 0인 선의 기울기는 왜 8일까?</a></td>
+<td><a href="#dual-adjoint">수반은 왜 내적에 따라 달라질까?</a></td>
+</tr>
+<tr>
+<td><a href="#dual-stokes">왜 테두리에서 넓이를 읽을 수 있을까?</a></td>
+<td><a href="#dual-hole">가운데를 뚫으면 무엇이 남을까?</a></td>
+</tr>
+<tr>
+<td><a href="#dual-price">가격표로 최적값을 증명할 수 있을까?</a></td>
+<td><a href="#dual-adjoint">기계를 통과하기 전에 어떻게 읽을까?</a></td>
+</tr>
+<tr>
+<td><a href="#dual-sensor">두 규칙이면 충분할까?</a></td>
+<td><a href="#dual-recover">모든 좌표를 읽을 수 있으면 복원할 수
+있을까?</a></td>
+</tr>
+<tr>
+<td><a href="#dual-limits">숫자를 읽지 않아도 쌍대성이 있을까?</a></td>
+<td><a href="#dual-sensor">표에서 두 열을 구별하는 일은
+무엇일까?</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="dual-sensor">1. 읽는 수가 같으면 같은 벡터일까?</h2>
+<p>센서의 규칙을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>2</mn><mi>a</mi><mo>−</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">\ell(a,b)=2a-b</annotation></semantics></math>라
+하자.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(3,4)</annotation></semantics></math>에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mo>,</mo><mn>6</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(4,6)</annotation></semantics></math>으로
+옮기면 첫째 좌표는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>,
+둘째 좌표는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>
+늘어난다. 첫째 자리에서 얻은 증가분을 둘째 자리에서 고스란히 빼 버린다.
+이 방향으로는 얼마나 움직여도 눈금이 꼼짝하지 않는다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo>+</mo><mi>t</mi><mo>,</mo><mn>4</mn><mo>+</mo><mn>2</mn><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>6</mn><mo>+</mo><mn>2</mn><mi>t</mi><mo>−</mo><mn>4</mn><mo>−</mo><mn>2</mn><mi>t</mi><mo>=</mo><mn>2</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\ell(3+t,4+2t)=6+2t-4-2t=2.</annotation></semantics></math></p>
+<p><strong>센서를 하나 더 달면 충분할까?</strong> 둘째 센서를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>4</mn><mi>a</mi><mo>−</mo><mn>2</mn><mi>b</mi></mrow><annotation encoding="application/x-tex">m(a,b)=4a-2b</annotation></semantics></math>로
+고르면 항상 첫 눈금의 두 배다. 화면에는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>,</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">2,4</annotation></semantics></math>가
+찍히지만 여전히
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>를
+알아낼 수 없다. 이번에는 첫째 좌표를 그대로 읽는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">p(a,b)=a</annotation></semantics></math>를
+달자. 두 눈금이 각각
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>,</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">2,3</annotation></semantics></math>이라면</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>3</mn><mo>,</mo><mspace width="2.0em"></mspace><mi>b</mi><mo>=</mo><mn>2</mn><mi>a</mi><mo>−</mo><mn>2</mn><mo>=</mo><mn>4</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">a=3,\qquad b=2a-2=4.</annotation></semantics></math></p>
+<p>센서 개수는 두 번 모두 둘이다. 두 번째 시도에서는 첫 센서가 놓친 방향
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,2)</annotation></semantics></math>를
+새 센서가 읽었다. 이것이 <a href="../volumes/02.html#xref-24-5"
+class="related-reference" data-preview="none">소멸자와 관측의 한계</a>가
+실제 계산에서 나타나는 모습이다.</p>
+<p><strong>평가쌍과 쌍대쌍을 어떻게 구분할까?</strong> <a
+href="../volumes/02.html#xref-24-7" class="related-reference"
+data-preview="none">24.7절</a>에서 쓴 평가쌍은 범함수를 벡터에 적용하는
+연산이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>ℓ</mi><mo>,</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(\ell,x)</annotation></semantics></math>라고
+쓰면 이미 그 연산을 수행한 값이다. 반면 <strong>쌍대쌍(dual
+pair)</strong>을 말할 때는 어떤 규칙들을 쓸 수 있는지까지 묻는다.</p>
+<table>
+<thead>
+<tr>
+<th>무엇을 골랐는가?</th>
+<th>이 예에서는</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>읽는 대상</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">x=(3,4)</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>읽는 규칙</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>2</mn><mi>a</mi><mo>−</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">\ell(a,b)=2a-b</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>평가쌍이 하는 일</td>
+<td>두 입력
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℓ</mi><mo>,</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">\ell,x</annotation></semantics></math>를
+받아
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\ell(x)</annotation></semantics></math>를
+돌려준다</td>
+</tr>
+<tr>
+<td>평가값</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>두 공간과 짝짓기</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi mathvariant="double-struck">ℝ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\mathbb R^2</annotation></semantics></math>와
+그 쌍대공간을 평가로 짝짓는다</td>
+</tr>
+</tbody>
+</table>
+<p>일반적으로 같은 체 위의 두 공간
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>,</mo><mi>V</mi></mrow><annotation encoding="application/x-tex">E,V</annotation></semantics></math>
+사이에 양쪽 자리에서 각각 선형인 짝짓기가 있다고 하자. 서로 다른 두
+벡터를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>E</mi><annotation encoding="application/x-tex">E</annotation></semantics></math>의
+어떤 규칙으로 구별할 수 있고, 서로 다른 두 규칙을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>의
+어떤 벡터에 적용해 구별할 수 있으면 이 짝짓기는
+<strong>비퇴화</strong>다. 두 공간을 이 비퇴화 쌍선형 짝짓기와 함께
+부르는 이름이 쌍대쌍이다. 위에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ℓ</mi><annotation encoding="application/x-tex">\ell</annotation></semantics></math>의
+배수만 허용하면 첫 조건부터 깨진다.</p>
+<h2 id="dual-adjoint">2. 기계를 통과시키기 전에 같은 값을 읽을 수
+있을까?</h2>
+<p>이번에는 입력
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(3,4)</annotation></semantics></math>를
+먼저
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">T(a,b)=(a+b,b)</annotation></semantics></math>에
+넣고, 출력에 앞의 센서를 달자. 출력은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>7</mn><mo>,</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(7,4)</annotation></semantics></math>이고
+눈금은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>10</mn><annotation encoding="application/x-tex">10</annotation></semantics></math>이다.
+기계를 돌리기 전에 이 값을 예측하려면 센서를 어떻게 바꾸면 될까?</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>b</mi><mo>=</mo><mn>2</mn><mi>a</mi><mo>+</mo><mi>b</mi><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mo stretchy="false" form="prefix">(</mo><msup><mi>T</mi><mo>′</mo></msup><mi>ℓ</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>2</mn><mo>⋅</mo><mn>3</mn><mo>+</mo><mn>4</mn><mo>=</mo><mn>10</mn><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+\ell(T(a,b))&amp;=2(a+b)-b=2a+b,\\
+(T&#39;\ell)(3,4)&amp;=2\cdot3+4=10.
+\end{aligned}</annotation></semantics></math></p>
+<p>둘째 입력은 첫 출력에도 한 번, 둘째 출력에도 한 번 쓰였다. 첫
+갈래에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>,
+둘째 갈래에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math>이
+돌아와
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>이
+된다. 값을 보내는 쪽과 규칙을 옮기는 쪽을 나란히 적으면 다음과 같다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mtext mathvariant="normal">대상</mtext><mspace width="1.0em"></mspace></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo><mspace width="0.222em"></mspace><mo>↦</mo><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>7</mn><mo>,</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mtext mathvariant="normal">규칙</mtext><mspace width="1.0em"></mspace></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mn>2</mn><mi>a</mi><mo>+</mo><mi>b</mi><mspace width="0.222em"></mspace><mo>←</mo><mspace width="0.222em"></mspace><mn>2</mn><mi>a</mi><mo>−</mo><mi>b</mi><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+\text{대상}\quad &amp;(3,4)\ \longmapsto\ (7,4),\\
+\text{규칙}\quad &amp;2a+b\ \longleftarrow\ 2a-b.
+\end{aligned}</annotation></semantics></math></p>
+<p>두 경로는 어느 입력에서나 같은 수를 낸다. <a
+href="../volumes/02.html#xref-24-3" class="related-reference"
+data-preview="none">쌍대사상</a>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>T</mi><mo>′</mo></msup><annotation encoding="application/x-tex">T&#39;</annotation></semantics></math>는
+출력의 규칙에
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>를
+합성한다. 이 과정에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>를
+거꾸로 풀 필요가 없다. 예컨대
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">T(a,b)=a</annotation></semantics></math>로
+둘째 값을 버려도 출력 규칙
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>↦</mo><mn>3</mn><mi>s</mi></mrow><annotation encoding="application/x-tex">s\mapsto3s</annotation></semantics></math>를
+입력 쪽으로 당기면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>↦</mo><mn>3</mn><mi>a</mi></mrow><annotation encoding="application/x-tex">(a,b)\mapsto3a</annotation></semantics></math>다.</p>
+<p><strong>그런데 왜 수반에는 내적이 필요할까?</strong> 앞의 기계
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">T(a,b)=(a+b,b)</annotation></semantics></math>에서
+얻은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>a</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">2a+b</annotation></semantics></math>를
+벡터로 알려 달라는 요청을 받았다고 하자. 표준 내적을 쓰면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2,1)</annotation></semantics></math>이다.
+첫째 칸에 두 배의 무게를 주는 내적이라면 어떨까?</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mo stretchy="false" form="prefix">⟨</mo><mi>u</mi><mo>,</mo><mi>x</mi><msub><mo stretchy="false" form="postfix">⟩</mo><mi>G</mi></msub></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>2</mn><msub><mi>u</mi><mn>1</mn></msub><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><msub><mi>u</mi><mn>2</mn></msub><msub><mi>x</mi><mn>2</mn></msub><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mo stretchy="false" form="prefix">⟨</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><msub><mo stretchy="false" form="postfix">⟩</mo><mi>G</mi></msub></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>2</mn><mi>a</mi><mo>+</mo><mi>b</mi><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+\langle u,x\rangle_G&amp;=2u_1x_1+u_2x_2,\\
+\langle(1,1),(a,b)\rangle_G&amp;=2a+b.
+\end{aligned}</annotation></semantics></math></p>
+<p>출력 쪽은 표준 내적과 벡터
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mi>−</mi><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2,-1)</annotation></semantics></math>로
+고정했다. 입력의 내적을 바꾸자 같은 규칙을 나타내는 벡터가
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2,1)</annotation></semantics></math>에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,1)</annotation></semantics></math>로
+바뀌었다. <a href="../volumes/02.html#xref-40-0a"
+class="related-reference" data-preview="none">40.0A절의 내적 수반</a>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>T</mi><mo>*</mo></msup><annotation encoding="application/x-tex">T^*</annotation></semantics></math>는
+바로 이렇게 출력의 규칙을 입력으로 당긴 다음 그 규칙을 입력 공간의
+내적으로 나타내는 벡터를 돌려준다.</p>
+<h2 id="dual-network">3. 신경망은 왜 값을 저장하고 규칙을
+돌려보낼까?</h2>
+<p><a href="automatic-differentiation.html#ad-local"
+class="related-reference" data-preview="none">자동미분 부록의 두 층
+신경망</a>에서 둘째 입력
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>를
+첫 특징으로 보내는 가중치
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>W</mi><mn>12</mn></msub><annotation encoding="application/x-tex">W_{12}</annotation></semantics></math>는
+처음에
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>이다.
+이 선을 따라 전달한 값은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>이다.
+그렇다면 이 선의 기울기도
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>일까?</p>
+<p>그 가중치만
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>로
+바꾸자. 첫 층은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mn>2</mn><mi>t</mi></mrow><annotation encoding="application/x-tex">1+2t</annotation></semantics></math>를
+제곱한다. 둘째 층은 그 특징을 두 배 하고 다른 특징
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4</mn><annotation encoding="application/x-tex">4</annotation></semantics></math>를
+더한다. 목표
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>5</mn><annotation encoding="application/x-tex">5</annotation></semantics></math>와
+비교한 제곱 손실의 절반을 읽는다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mover><mi>y</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mn>2</mn><mi>t</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>+</mo><mn>4</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>L</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo stretchy="false" form="prefix">(</mo><mover><mi>y</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mn>5</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+\widehat y(t)&amp;=2(1+2t)^2+4,\\
+L(t)&amp;=\tfrac12(\widehat y(t)-5)^2.
+\end{aligned}</annotation></semantics></math></p>
+<p>입력에서 출발하면 가중치 한 칸의 변화율
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>이
+첫 층의 가중합에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>,
+제곱에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4</mn><annotation encoding="application/x-tex">4</annotation></semantics></math>,
+예측에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>8</mn><annotation encoding="application/x-tex">8</annotation></semantics></math>이
+된다. 예측
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>6</mn><annotation encoding="application/x-tex">6</annotation></semantics></math>에서
+잔차가
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>이므로
+손실의 변화율도
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>8</mn><annotation encoding="application/x-tex">8</annotation></semantics></math>이다.</p>
+<p>반대로 손실에서 출발하면 아래와 같다. 오른쪽에서 왼쪽으로 읽어
+보자.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><munder><mn>8</mn><mo accent="true">⏟</mo></munder><msub><mi>W</mi><mn>12</mn></msub></munder><mover><mo>←</mo><mrow><mi>×</mi><mn>2</mn></mrow></mover><munder><munder><mn>4</mn><mo accent="true">⏟</mo></munder><msub><mi>z</mi><mn>1</mn></msub></munder><mover><mo>←</mo><mrow><mi>×</mi><mn>2</mn></mrow></mover><munder><munder><mn>2</mn><mo accent="true">⏟</mo></munder><msub><mi>h</mi><mn>1</mn></msub></munder><mover><mo>←</mo><mrow><mi>×</mi><mn>2</mn></mrow></mover><munder><munder><mn>1</mn><mo accent="true">⏟</mo></munder><mover><mi>y</mi><mo accent="true">̂</mo></mover></munder><mi>.</mi></mrow><annotation encoding="application/x-tex">\underbrace{8}_{W_{12}}
+\xleftarrow{\times 2}
+\underbrace{4}_{z_1}
+\xleftarrow{\times 2}
+\underbrace{2}_{h_1}
+\xleftarrow{\times 2}
+\underbrace{1}_{\widehat y}.</annotation></semantics></math></p>
+<p>세 번 곱한
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>는
+각각 어디서 왔을까? 오른쪽부터 둘째 층의 가중치
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>,
+제곱하기 전의 값
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>을
+제곱의 미분에 넣은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>⋅</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2\cdot1</annotation></semantics></math>,
+사진의 둘째 입력
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>다.
+그래서 첫 층으로 돌아갈 때 제곱하기 전의 값을 다시 읽는다. <a
+href="automatic-differentiation.html#fig-note-automatic-differentiation-two-layers"
+class="related-reference" data-preview="none">그림에서 이 선을
+선택</a>하면 그 경로를 볼 수 있다.</p>
+<p>여기서 옮긴 것은 <a href="../volumes/02.html#xref-40a-2"
+class="related-reference" data-preview="none">40A.2절</a>의 읽는
+규칙이다. 신경망 전체가 비선형이어도 지금 점에서 변화를 보내는 미분은
+선형이다. 이 미분을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math>라
+쓰면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>ℓ</mi><mo>,</mo><mi>J</mi><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>J</mi><mo>′</mo></msup><mi>ℓ</mi><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(\ell,Jd)=(J&#39;\ell,d)</annotation></semantics></math>다.
+알고 싶은 것이 손실 하나의 변화라면 한 규칙을 뒤로 보내 여섯 가중치의
+계수를 모두 얻는다.</p>
+<h2 id="dual-stokes">4. 테두리를 따라 읽는 일과 내부를 읽는 일은 어떻게
+같을까?</h2>
+<p>길이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>인
+구간의 양 끝에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>t</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">f(t)=t^2</annotation></semantics></math>를
+읽자. 오른쪽 끝에서 읽은 값에서 왼쪽 끝에서 읽은 값을 뺀다. 같은 답을
+구간 전체에서도 얻을 수 있다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>4</mn><mo>−</mo><mn>0</mn><mo>=</mo><mn>4</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><msubsup><mo>∫</mo><mn>0</mn><mn>2</mn></msubsup><msup><mi>f</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mn>2</mn></msubsup><mn>2</mn><mi>t</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mo>=</mo><mn>4</mn><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+f(2)-f(0)&amp;=4-0=4,\\
+\int_0^2 f&#39;(t)\,dt&amp;=\int_0^2 2t\,dt=4.
+\end{aligned}</annotation></semantics></math></p>
+<p><strong>구간을 원판으로 바꾸면 무엇을 빼고 더할까?</strong> 반지름이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>인
+원판
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>의
+테두리를 반시계 방향으로 걷자. 오른쪽으로 얼마나 움직였는지에 그때의
+높이를 곱한 뒤 부호를 바꿔 더하는 규칙
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><mo>=</mo><mi>−</mi><mi>y</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\omega=-y\,dx</annotation></semantics></math>를
+쓰자. 위쪽에서는 왼쪽으로 가므로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>x</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">dx&lt;0</annotation></semantics></math>이고,
+아래쪽에서는 오른쪽으로 가므로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>x</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">dx&gt;0</annotation></semantics></math>이다.
+두 반원 모두 양의 기여를 준다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>x</mi></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mi>t</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>y</mi><mo>=</mo><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mi>t</mi><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>−</mi><mi>y</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><msup><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mn>2</mn></msup><mi>t</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><msub><mo>∫</mo><mrow><mi>∂</mi><mi>D</mi></mrow></msub><mi>ω</mi></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mrow><mn>2</mn><mi>π</mi></mrow></msubsup><msup><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mn>2</mn></msup><mi>t</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mo>=</mo><mi>π</mi><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+x&amp;=\cos t,\qquad y=\sin t,\\
+-y\,dx&amp;=\sin^2 t\,dt,\\
+\int_{\partial D}\omega
+&amp;=\int_0^{2\pi}\sin^2t\,dt=\pi.
+\end{aligned}</annotation></semantics></math></p>
+<p>원판 안에서 읽으려면 규칙에 외미분을 취한다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mi>y</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mi>d</mi><mi>y</mi><mo>∧</mo><mi>d</mi><mi>x</mi><mo>=</mo><mi>d</mi><mi>x</mi><mo>∧</mo><mi>d</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">d(-y\,dx)=-dy\wedge dx=dx\wedge dy</annotation></semantics></math>이므로
+단위 원판의 넓이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>π</mi><annotation encoding="application/x-tex">\pi</annotation></semantics></math>가
+나온다. 이 두 계산이 일치하는 것이 <a
+href="../volumes/08.html#glossary-stokes-theorem"
+class="related-reference" data-preview="none">스토크스 정리</a>다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∫</mo><mrow><mi>∂</mi><mi>D</mi></mrow></msub><mi>ω</mi><mo>=</mo><msub><mo>∫</mo><mi>D</mi></msub><mi>d</mi><mi>ω</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\int_{\partial D}\omega=\int_D d\omega.</annotation></semantics></math></p>
+<p><strong>왜 이 식을 쌍대성이라고 할까?</strong> 형식으로 사슬을 읽는
+값을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>ω</mi><mo>,</mo><mi>C</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mo>∫</mo><mi>C</mi></msub><mi>ω</mi></mrow><annotation encoding="application/x-tex">(\omega,C)=\int_C\omega</annotation></semantics></math>라
+적자. 삼각형이나 곡선을 방향까지 고려해 더한 것이 사슬이다. 사슬에 붙어
+있던 경계 연산이 반대편으로 옮겨 간다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>ω</mi><mo>,</mo><mi>∂</mi><mi>C</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mi>ω</mi><mo>,</mo><mi>C</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">(\omega,\partial C)=(d\omega,C).</annotation></semantics></math></p>
+<p>경계 쪽에서 읽는 규칙은 변을, 내부 쪽에서 읽는 규칙은 면을 읽는다. 두
+식의 값은 같다. 그렇다고 모든 사슬을 적분값만으로 구별할 수 있다는
+결론까지 나오지는 않는다. 예컨대 한 변을 갔다가 그대로 되짚는 길은 한
+번도 움직이지 않은 길과 다르지만, 두 길에서 어느 1-형식을 적분해도 값이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>이다.
+<strong>연산을 반대편으로 옮길 수 있는지</strong>와 <strong>대상을
+구별할 수 있는지</strong>는 따로 물어야 한다.</p>
+<h2 id="dual-hole">5. 미분하면 0인데 왜 한 바퀴 돌면 값이 남을까?</h2>
+<p>구멍을 뚫어 보자. 원점이 빠진 평면에서 다음 규칙을 사용한다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mfrac><mrow><mi>−</mi><mi>y</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>+</mo><mi>x</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>y</mi></mrow><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\alpha=\frac{-y\,dx+x\,dy}{x^2+y^2}.</annotation></semantics></math></p>
+<p>원점을 중심으로 한 반지름
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">R&gt;0</annotation></semantics></math>인
+원 위에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>R</mi><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">x=R\cos t</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>R</mi><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">y=R\sin t</annotation></semantics></math>를
+넣으면 분자와 분모의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>R</mi><mn>2</mn></msup><annotation encoding="application/x-tex">R^2</annotation></semantics></math>이
+약분되어
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">\alpha=dt</annotation></semantics></math>가
+된다. 반시계로 한 바퀴 돌면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>π</mi></mrow><annotation encoding="application/x-tex">2\pi</annotation></semantics></math>다.
+그런데 이 형식을 미분하면 어떻게 될까?</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>d</mi><mi>α</mi></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mi>∂</mi><mrow><mi>∂</mi><mi>x</mi></mrow></mfrac><mfrac><mi>x</mi><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup></mrow></mfrac><mo>+</mo><mfrac><mi>∂</mi><mrow><mi>∂</mi><mi>y</mi></mrow></mfrac><mfrac><mi>y</mi><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>d</mi><mi>x</mi><mo>∧</mo><mi>d</mi><mi>y</mi></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><msup><mi>y</mi><mn>2</mn></msup><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><msup><mi>y</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mo stretchy="false" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></mfrac><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>∧</mo><mi>d</mi><mi>y</mi><mo>=</mo><mn>0</mn><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+d\alpha
+&amp;=\left(\frac{\partial}{\partial x}\frac{x}{x^2+y^2}
++\frac{\partial}{\partial y}\frac{y}{x^2+y^2}\right)dx\wedge dy\\
+&amp;=\frac{(y^2-x^2)+(x^2-y^2)}{(x^2+y^2)^2}
+\,dx\wedge dy=0.
+\end{aligned}</annotation></semantics></math></p>
+<p><strong>스토크스 정리라면 적분도
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>이어야
+하지 않을까?</strong> 원을 메우는 원판 한가운데에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math>가
+정의되지 않는다. 원점을 피하려고 가운데를 도려내면 이제 바깥 원과 안쪽
+원이 모두 경계다. 안쪽 원은 시계 방향이므로 두 값
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>π</mi></mrow><annotation encoding="application/x-tex">2\pi</annotation></semantics></math>와
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>2</mn><mi>π</mi></mrow><annotation encoding="application/x-tex">-2\pi</annotation></semantics></math>가
+정확히 지워진다.</p>
+<p>만일
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mi>d</mi><mi>f</mi></mrow><annotation encoding="application/x-tex">\alpha=df</annotation></semantics></math>인
+한 값짜리 함수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>가
+평면의 원점 밖 전체에 있다면, 출발점으로 돌아오는 길에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>의
+변화는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>이어야
+한다. 방금 얻은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>π</mi></mrow><annotation encoding="application/x-tex">2\pi</annotation></semantics></math>가
+그 가능성을 배제한다. 미분해서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>이
+되는 1-형식들을 모으고, 두 형식의 차이가 어떤 함수의 미분이면 둘을 같은
+것으로 보자. 이때 어떤 차이가 남는지 묻는 것이 <strong>드람
+코호몰로지(de Rham cohomology)</strong>의 첫 질문이다.</p>
+<p>반대편에도 같은 구별이 있다. 끝점이 상쇄되는 닫힌 길이 모두 그 공간
+안의 면의 경계일까? 원점을 한 바퀴 도는 길은 그렇지 않다. 어떤 면의
+경계였다면 스토크스 정리로 적분이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>이어야
+했기 때문이다. 미분하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>인
+형식을 닫힌 형식이라 한다. 이처럼 닫힌 형식에 함수의 미분을 더해도, 닫힌
+길에 면의 경계를 더해도 적분값은 바뀌지 않는다. 그래서 적분은
+<strong>코호몰로지류와 호몰로지류</strong> 사이에서도 값을 읽는다.</p>
+<h2 id="dual-recover">6. 대상과 규칙의 자리를 바꾸면 원래 대상으로
+돌아올까?</h2>
+<p>이제 처음의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">x=(3,4)</annotation></semantics></math>를
+고정하고 규칙 쪽을 움직이자.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a,b</annotation></semantics></math>를
+고르는 사람에게
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>a</mi><mo>+</mo><mn>4</mn><mi>b</mi></mrow><annotation encoding="application/x-tex">3a+4b</annotation></semantics></math>를
+알려 주는 장치를 만들 수 있다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ℓ</mi><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>a</mi><mi>u</mi><mo>+</mo><mi>b</mi><mi>v</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>j</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>ℓ</mi><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>3</mn><mi>a</mi><mo>+</mo><mn>4</mn><mi>b</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\ell_{a,b}(u,v)=au+bv,\qquad j(x)(\ell_{a,b})=3a+4b.</annotation></semantics></math></p>
+<p>이 장치는 규칙을 받아 수를 주므로 이중쌍대의 원소다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>1</mn><mo>,</mo><mi>b</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a=1,b=0</annotation></semantics></math>과
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>0</mn><mo>,</mo><mi>b</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">a=0,b=1</annotation></semantics></math>을
+넣어 각각
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>,</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">3,4</annotation></semantics></math>를
+되찾는다. 유한차원에서는 이중쌍대의 모든 원소가 이렇게 벡터 하나에서
+나온다. <a href="../volumes/02.html#xref-24-4" class="related-reference"
+data-preview="none">24.4절</a></p>
+<p><strong>읽는 규칙을 일부만 골라도 대상을 구별할 수 있다면?</strong>
+제곱합이 유한한 실수 수열
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>에서
+처음 몇 칸만 골라 가중합을 읽도록 하자. 어느 한 좌표든 골라 읽을 수
+있으므로 서로 다른 두 수열을 구별한다. 반대로 규칙이 다르면 어느 칸의
+계수가 다르므로 그 칸에만
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>을
+넣어 두 규칙을 구별한다. 그러므로 이 두 공간은 쌍대쌍이다.</p>
+<p>그런데 이 유한 지지 계수 수열들의 공간 위에는 계수를 전부 더하는
+선형범함수도 있다. 각 규칙은 유한 개의 칸만 쓰므로 합은 언제나 정해진다.
+이를 벡터 하나로 나타내려면 각 좌표를 읽을 때마다
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>이
+나와야 한다. 수열
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,1,\ldots)</annotation></semantics></math>은
+제곱합이 무한대다. 따라서 모든 벡터를 구별하는 규칙을 갖추어도
+<strong>규칙 위의 모든 선형범함수를 원래 벡터로 표현할 수 있다는 보장은
+없다.</strong></p>
+<h2 id="dual-price">7. 생산 계획에도 왜 쌍대라는 이름을 쓸까?</h2>
+<p>두 제품을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>,</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x,y</annotation></semantics></math>개
+만들어 매출
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>x</mi><mo>+</mo><mn>2</mn><mi>y</mi></mrow><annotation encoding="application/x-tex">3x+2y</annotation></semantics></math>를
+가장 크게 하고 싶다. 첫 제품에만 쓰는 재료는 두 개, 두 제품에 함께 쓰는
+재료는 네 개가 있다. 첫 제품 한 개에는 전용 재료와 공용 재료가 하나씩,
+둘째 제품 한 개에는 공용 재료만 하나 필요하다. 생산량은 음이 아닌 실수로
+둔다. <a href="../volumes/calculus.html#xref-66a-9"
+class="related-reference" data-preview="none">66A.9절</a>과 이어지는
+문제다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>≤</mo><mn>2</mn><mo>,</mo><mspace width="2.0em"></mspace><mi>x</mi><mo>+</mo><mi>y</mi><mo>≤</mo><mn>4</mn><mo>,</mo><mspace width="2.0em"></mspace><mi>x</mi><mo>,</mo><mi>y</mi><mo>≥</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">x\le2,\qquad x+y\le4,\qquad x,y\ge0.</annotation></semantics></math></p>
+<p><strong>가능한 계획을 다 살피지 않고도 매출의 한계를 알 수
+있을까?</strong> 첫 제약에
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>,
+둘째 제약에
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>를
+곱해 더하면 된다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>x</mi><mo>+</mo><mn>2</mn><mi>y</mi><mo>=</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>+</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mn>2</mn><mo>+</mo><mn>2</mn><mo>⋅</mo><mn>4</mn><mo>=</mo><mn>10</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">3x+2y=x+2(x+y)\le 2+2\cdot4=10.</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>y</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">x=y=2</annotation></semantics></math>면
+실제로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>10</mn><annotation encoding="application/x-tex">10</annotation></semantics></math>을
+얻는다. 생산자는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>10</mn><annotation encoding="application/x-tex">10</annotation></semantics></math>을
+달성하는 계획을 내놓고, 재료에 단가를 붙인 사람은 더 벌 수 없다는 증거를
+내놓았다. 단가
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">1,2</annotation></semantics></math>를
+어떻게 골랐을까? 첫 제품에는 두 단가의 합이 적어도
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3</mn><annotation encoding="application/x-tex">3</annotation></semantics></math>,
+둘째 제품에는 공용 재료 단가만으로 적어도
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>가
+되어야 한다. 이 조건을 만족하는 음이 아닌 단가 가운데 재료 전체의 값을
+최소로 하는 것이 쌍대 문제다.</p>
+<p>행렬
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>가
+생산량
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>를
+재료 사용량으로 보내고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>가
+재료의 단가라면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>,</mo><mi>A</mi><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>A</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>p</mi><mo>,</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(p,Au)=(A^{\mathsf T}p,u)</annotation></semantics></math>다.
+이 단계는 앞의 센서와 정확히 같다. 여기에 재료 한도
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>u</mi><mo>≤</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">Au\le b</annotation></semantics></math>,
+제품 가격
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>≤</mo><msup><mi>A</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>p</mi></mrow><annotation encoding="application/x-tex">c\le A^{\mathsf T}p</annotation></semantics></math>와
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>,</mo><mi>u</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">p,u\ge0</annotation></semantics></math>을
+넣으면 아래 부등식이 된다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>c</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>u</mi><mo>≤</mo><msup><mi>p</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>A</mi><mi>u</mi><mo>≤</mo><msup><mi>p</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>b</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">c^{\mathsf T}u\le p^{\mathsf T}Au\le p^{\mathsf T}b.</annotation></semantics></math></p>
+<p>가운데 값은 실제로 쓴 재료의 가격이다. 쌍대 문제의 단가가 주는 상한과
+생산 계획의 매출이 같아졌으므로 양쪽이 모두 최적이다. 이 예에서 두
+최적값이 만나는 이유를 이해하려면 <strong>평가쌍의 등식과 부등식을
+보존하는 부호 조건</strong>을 함께 보아야 한다.</p>
+<h2 id="dual-limits">8. 어디까지를 쌍대성이라고 불러도 될까?</h2>
+<p><strong>숫자를 얻는다는 조건도 지울 수 있을까?</strong> 카메라 두
+대가 어떤 동물들을 알아보는지 기록하자. 읽는 규칙을 행에, 동물을 열에
+적고 알아보면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>,
+놓치면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>을
+쓴다. 같은 표를 거꾸로 읽으면 동물 하나가 어느 카메라에 잡히는지도 알 수
+있다. 여기서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0,1</annotation></semantics></math>은
+‘아니요, 예’라는 두 표지다. 더하거나 곱할 일이 없다.</p>
+<table>
+<thead>
+<tr>
+<th>읽는 규칙</th>
+<th style="text-align: right;">고양이</th>
+<th style="text-align: right;">개</th>
+<th style="text-align: right;">새</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>고양이인가?</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>포유류인가?</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>열과 행을 맞바꾸면 동물이 규칙을 읽는 쪽으로 간다. 표를 두 번
+전치하면 처음으로 돌아온다. 이런 표와 표 사이에서 대상은 앞으로, 규칙은
+뒤로 보내 같은 칸을 읽게 하는 것이 집합 위의 <strong>추 공간(Chu
+space)</strong> 사이의 사상이다.</p>
+<p>원래 대상의 집합을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>,
+규칙의 집합을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>,
+읽은 결과의 집합을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>라
+하자. 표 하나는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>:</mo><mi>A</mi><mo>×</mo><mi>X</mi><mo>→</mo><mi>K</mi></mrow><annotation encoding="application/x-tex">R:A\times X\to K</annotation></semantics></math>다.
+새 표
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>:</mo><mi>B</mi><mo>×</mo><mi>Y</mi><mo>→</mo><mi>K</mi></mrow><annotation encoding="application/x-tex">S:B\times Y\to K</annotation></semantics></math>로
+갈 때 대상은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>:</mo><mi>X</mi><mo>→</mo><mi>Y</mi></mrow><annotation encoding="application/x-tex">f:X\to Y</annotation></semantics></math>로,
+새 규칙은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>:</mo><mi>B</mi><mo>→</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">g:B\to A</annotation></semantics></math>로
+보낸다. 두 경로가 같은 칸을 읽는다는 조건은 아래 식이다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>,</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>R</mi><mo stretchy="false" form="prefix">(</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">S(b,f(x))=R(g(b),x).</annotation></semantics></math></p>
+<p>벡터공간의 짝짓기에서는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>=</mo><mi>T</mi></mrow><annotation encoding="application/x-tex">f=T</annotation></semantics></math>이고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>=</mo><msup><mi>T</mi><mo>′</mo></msup></mrow><annotation encoding="application/x-tex">g=T&#39;</annotation></semantics></math>였다.
+여기서는 행과 열을 더할 수 없어도 이 식을 물을 수 있다.</p>
+<p>원래 표에서 고양이와 개를 똑같이 ‘포유류’로 묶고 새를 ‘기타’로
+보내자. 새 표의 ‘포유류인가?’는 원래 표의 둘째 행으로 돌아온다. 새
+표에는 이제 열이 두 개뿐이다.</p>
+<table>
+<thead>
+<tr>
+<th>읽는 규칙</th>
+<th style="text-align: right;">포유류</th>
+<th style="text-align: right;">기타</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>포유류인가?</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>개를 먼저 포유류로 보내고 물으면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>이다.
+반대로 질문을 원래 표에 가져와 개에게 바로 물어도
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>이다.
+<a
+href="https://www.site.uottawa.ca/~phil/papers/Hamano_Scott_pol_MALL.pdf">Hamano와
+Scott의 추 공간 정의</a></p>
+<p>반면 ‘고양이인가?’를 묶인 두 종류만 보고는 읽을 수 없다. 이 차이가 왜
+규칙의 화살표가 반대로 가는지 보여 준다.</p>
+<p><strong>모든 쌍대성이 평가쌍일까?</strong> 순서집합에서 모든 부등호를
+뒤집으면 최소원소에 관한 문장이 최대원소에 관한 문장으로 바뀐다. 예를
+들어 두 부분집합을 모두 포함하는 가장 작은 집합은 합집합이고, 두
+부분집합 안에 함께 들어가는 가장 큰 집합은 교집합이다. 여기서 맞바뀌는
+것은 순서다. 굳이 숫자를 읽는 규칙을 만들지 않아도 된다.</p>
+<p>범주론에서는 사상의 방향을 모두 뒤집어 반대범주를 만든다. 한 범주와
+다른 범주의 반대범주 사이에 동치가 있으면 두 범주 사이의 쌍대성을
+얻는다. 그냥 규칙을 뒤로 옮길 수 있다는 것보다 더 강한 요구다. 예를 들어
+유한차원 벡터공간에서는 이중쌍대까지 가서 자연스럽게 원래 공간으로
+돌아올 수 있었다. 6절에서는 두 공간이 서로를 구별하면서도 한쪽에서 만든
+규칙을 상대편이 다 표현할 수 없는 예를 보았다.</p>
+<p>그러니 낯선 곳에서 쌍대성이라는 이름을 만나면 두 질문을 던져 보자.
+<strong>무엇과 무엇을 바꾸었을 때 어떤 계산이 보존되는가? 거꾸로 가는
+길은 어디까지 보장되는가?</strong> 처음의 센서로 돌아가면 답이 분명하다.
+센서의 규칙을 입력 쪽으로 옮기면 어느 입력에서도 기계 뒤의 눈금과 같은
+값을 얻는다. 그러나 첫 화면의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>에서
+출발해 원래 입력
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(3,4)</annotation></semantics></math>를
+되찾으려면 그 규칙이 놓치는 방향까지 읽어야 한다.</p>
+<div id="feedback-note" class="volume-feedback">
+<p><a
+href="mailto:addition.and.multiplication@gmail.com?subject=%E3%80%8A%EB%8D%94%ED%95%98%EA%B8%B0%EC%99%80%20%EA%B3%B1%ED%95%98%EA%B8%B0%E3%80%8B%20%EC%8C%8D%EB%8C%80%EC%84%B1%20%E2%80%94%20%EC%9D%BD%EB%8A%94%20%EA%B7%9C%EC%B9%99%EA%B3%BC%20%EC%9D%BD%EB%8A%94%20%EB%8C%80%EC%83%81%EC%97%90%20%EB%8C%80%ED%95%9C%20%EC%9D%98%EA%B2%AC">이
+부록에 의견 보내기</a></p>
+</div>
+<p><a
+href="../index.html#%EC%88%98%EC%99%80-%ED%95%B4%EC%84%9D%ED%95%99"
+class="related-reference" data-preview="none">부록 목록으로</a></p>
+<footer class="book-copyright"><p><small>© 2026 김연승</small></p></footer>
+</body>
+</html>
