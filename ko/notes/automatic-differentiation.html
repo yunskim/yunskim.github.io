@@ -1244,8 +1244,7 @@ id="toc-순방향-어느-입력을-움직일까">2.1 순방향 — 어느 입력
 <li><a href="#역방향-어느-출력을-읽을까"
 id="toc-역방향-어느-출력을-읽을까">2.2 역방향 — 어느 출력을
 읽을까?</a></li>
-<li><a href="#컴퓨터는-어떤-기록을-읽을까"
-id="toc-컴퓨터는-어떤-기록을-읽을까">2.3 컴퓨터는 어떤 기록을
+<li><a href="#ad-tape" id="toc-ad-tape">2.3 컴퓨터는 어떤 기록을
 읽을까?</a></li>
 </ul></li>
 <li><a href="#ad-batched" id="toc-ad-batched">3. 방향과 읽는 규칙을 여러
@@ -1302,6 +1301,13 @@ href="#ad-batched">여러 방향</a> · <a href="#ad-arrays">배열 연산</a> �
 href="#ad-checkpoints">체크포인트</a> · <a href="#ad-hessian">헤세
 행렬</a> · <a href="#ad-implicit">암시적 미분</a> · <a
 href="#ad-check">Python 검산</a></p>
+<p><a href="../volumes/02.html#xref-40a-2" class="related-reference"
+data-preview="none">40A.2절</a>에서 두 갈래의 기여를 더해
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>14</mn><mo>,</mo><mn>13</mn></mrow><annotation encoding="application/x-tex">14,13</annotation></semantics></math>을
+얻었다면, <a href="#ad-tape">2.3절</a>에서 프로그램이 그 두 수를 어떻게
+모으는지 확인해 보자. <a href="#ad-checkpoints">6절</a>에서는 중간값을
+언제 버릴지 코드로 시험한다. <a href="#ad-hessian">7절</a>부터는 기울기
+자체와 방정식의 해가 어떻게 변하는지 살펴본다.</p>
 <h2 id="ad-local">1. 프로그램에서 무엇을 미분할까?</h2>
 <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mi>u</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">p=uv</annotation></semantics></math>에서
 현재
@@ -1378,13 +1384,13 @@ href="#ad-check">Python 검산</a></p>
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mn>1</mn></msub><mo>=</mo><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><mn>2</mn><msub><mi>x</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">u_1=x_1+2x_2</annotation></semantics></math>,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mn>2</mn></msub><mo>=</mo><mn>3</mn><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><msub><mi>x</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">u_2=3x_1+x_2</annotation></semantics></math>를
 만들고,
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><msub><mi>u</mi><mn>1</mn></msub><msub><mi>u</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">p=u_1u_2</annotation></semantics></math>,
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mi>p</mi><mo>+</mo><msub><mi>u</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">L=p+u_1</annotation></semantics></math>을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><msub><mi>u</mi><mn>1</mn></msub><msub><mi>u</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">q=u_1u_2</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mi>q</mi><mo>+</mo><msub><mi>u</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">L=q+u_1</annotation></semantics></math>을
 계산하자. 입력이 두 성분 모두
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>이면
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mn>1</mn></msub><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">u_1=3</annotation></semantics></math>,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mn>2</mn></msub><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">u_2=4</annotation></semantics></math>,
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">p=12</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">q=12</annotation></semantics></math>,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mn>15</mn></mrow><annotation encoding="application/x-tex">L=15</annotation></semantics></math>다.
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>u</mi><mn>1</mn></msub><annotation encoding="application/x-tex">u_1</annotation></semantics></math>은
 곱셈과 마지막 덧셈에 한 번씩 들어간다.</p>
@@ -1401,7 +1407,7 @@ href="#ad-check">Python 검산</a></p>
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>이다.
 값과 변화량을 나란히 보낸다.</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>d</mi><msub><mi>u</mi><mn>1</mn></msub></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>2</mn><mo>,</mo><mspace width="1.0em"></mspace><mi>d</mi><msub><mi>u</mi><mn>2</mn></msub><mo>=</mo><mn>1</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>d</mi><mi>p</mi></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>4</mn><mo>⋅</mo><mn>2</mn><mo>+</mo><mn>3</mn><mo>⋅</mo><mn>1</mn><mo>=</mo><mn>11</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>d</mi><mi>L</mi></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>11</mn><mo>+</mo><mn>2</mn><mo>=</mo><mn>13</mn><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}du_1&amp;=2,\quad du_2=1,\\ dp&amp;=4\cdot2+3\cdot1=11,\\ dL&amp;=11+2=13.\end{aligned}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>d</mi><msub><mi>u</mi><mn>1</mn></msub></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>2</mn><mo>,</mo><mspace width="1.0em"></mspace><mi>d</mi><msub><mi>u</mi><mn>2</mn></msub><mo>=</mo><mn>1</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>d</mi><mi>q</mi></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>4</mn><mo>⋅</mo><mn>2</mn><mo>+</mo><mn>3</mn><mo>⋅</mo><mn>1</mn><mo>=</mo><mn>11</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>d</mi><mi>L</mi></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>11</mn><mo>+</mo><mn>2</mn><mo>=</mo><mn>13</mn><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}du_1&amp;=2,\quad du_2=1,\\ dq&amp;=4\cdot2+3\cdot1=11,\\ dL&amp;=11+2=13.\end{aligned}</annotation></semantics></math></p>
 <p>이 계산을 <strong>야코비–벡터 곱(Jacobian–vector product,
 JVP)</strong>이라 한다. 입력 방향
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
@@ -1426,25 +1432,31 @@ JVP)</strong>이라 한다. 입력 방향
 입력으로 옮기려면, 입력 방향 어느 것을 넣어도 다음 두 값이 같아야
 한다.</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>ℓ</mi><mi>y</mi></msub><mo>,</mo><mi>T</mi><mi>h</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>T</mi><mo>′</mo></msup><msub><mi>ℓ</mi><mi>y</mi></msub><mo>,</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><msup><mi>T</mi><mo>′</mo></msup><msub><mi>ℓ</mi><mi>y</mi></msub><mo>=</mo><msub><mi>ℓ</mi><mi>y</mi></msub><mo>∘</mo><mi>T</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">(\ell_y,Th)=(T&#39;\ell_y,h),\qquad T&#39;\ell_y=\ell_y\circ T.</annotation></semantics></math></p>
-<p>이것이 <strong>당김(pullback)</strong>이다. 실수 좌표에서 규칙을
-열벡터
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>y</mi></msub><annotation encoding="application/x-tex">g_y</annotation></semantics></math>로
-기록하면 오른쪽 규칙의 계수는
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>T</mi><mi mathvariant="sans-serif">𝖳</mi></msup><msub><mi>g</mi><mi>y</mi></msub></mrow><annotation encoding="application/x-tex">T^{\mathsf T}g_y</annotation></semantics></math>다.
-내적으로 범함수를 나타내면 이 전치가 미분의
-<strong>수반(adjoint)</strong>이다. VJP(vector–Jacobian product)는 같은
-계산을 행으로 쓴
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>g</mi><mi>y</mi><mi mathvariant="sans-serif">𝖳</mi></msubsup><mi>T</mi></mrow><annotation encoding="application/x-tex">g_y^{\mathsf T}T</annotation></semantics></math>다.</p>
+<p>이것이 <strong>당김(pullback)</strong>이다. 읽는 규칙을 입력 쪽으로
+옮기는 데는 합성만 있으면 된다. 이제 두 공간에 표준 유클리드 내적을 쓰고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>를
+표준기저에서 행렬
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math>로
+적자. 출력의 변화를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>g</mi><mi>y</mi><mi mathvariant="sans-serif">𝖳</mi></msubsup><annotation encoding="application/x-tex">g_y^{\mathsf T}</annotation></semantics></math>로
+읽으면 입력의 변화를 읽는 행은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>g</mi><mi>y</mi><mi mathvariant="sans-serif">𝖳</mi></msubsup><mi>J</mi></mrow><annotation encoding="application/x-tex">g_y^{\mathsf T}J</annotation></semantics></math>다.
+이 곱을 <strong>벡터–야코비 곱(vector–Jacobian product,
+VJP)</strong>이라 한다. 같은 계수를 열로 세우면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msubsup><mi>g</mi><mi>y</mi><mi mathvariant="sans-serif">𝖳</mi></msubsup><mi>J</mi><msup><mo stretchy="false" form="postfix">)</mo><mi mathvariant="sans-serif">𝖳</mi></msup><mo>=</mo><msup><mi>J</mi><mi mathvariant="sans-serif">𝖳</mi></msup><msub><mi>g</mi><mi>y</mi></msub></mrow><annotation encoding="application/x-tex">(g_y^{\mathsf T}J)^{\mathsf T}=J^{\mathsf T}g_y</annotation></semantics></math>다.
+이때
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>J</mi><mi mathvariant="sans-serif">𝖳</mi></msup><annotation encoding="application/x-tex">J^{\mathsf T}</annotation></semantics></math>가
+미분의 <strong>수반(adjoint)</strong>을 나타낸다.</p>
 <p>손실의 변화
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>L</mi></mrow><annotation encoding="application/x-tex">dL</annotation></semantics></math>
 자체를 읽으려면 출력에 계수
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>을
 놓는다. 덧셈은
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>와
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>와
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>u</mi><mn>1</mn></msub><annotation encoding="application/x-tex">u_1</annotation></semantics></math>에
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>씩
 돌려준다. 곱셈은
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>에
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>에
 도착한
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>을
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mn>1</mn></msub><mo>,</mo><msub><mi>u</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">u_1,u_2</annotation></semantics></math>에
@@ -1474,11 +1486,14 @@ JVP)</strong>이라 한다. 입력 방향
 순방향의 끝에서부터 돌아온다. <a
 href="https://epubs.siam.org/doi/10.1137/1.9780898717761.ch3">Griewank·Walther,
 《Evaluating Derivatives》 3장</a></p>
-<h3 id="컴퓨터는-어떤-기록을-읽을까">2.3 컴퓨터는 어떤 기록을
-읽을까?</h3>
-<p>아래 Python 코드는 위 그래프에 한해 각 연산의 결과 이름과 당김을
-기록한다. 뒤에서부터 꺼내어 입력별로 돌아온 기여를 모은다. 두 입력의
-계수를 얻는 동안 전체 야코비 행렬을 만들지 않는다.</p>
+<h3 id="ad-tape">2.3 컴퓨터는 어떤 기록을 읽을까?</h3>
+<p>40A.2절의 코드에서는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>를
+한 번에 계산했다. 여기서는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mn>1</mn></msub><mo>,</mo><msub><mi>u</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">u_1,u_2</annotation></semantics></math>를
+따로 계산하고 각 연산의 결과 이름과 당김을 <code>tape</code>에 실행
+순서대로 적어 두자. 뒤에서부터 꺼내어 입력별로 돌아온 기여를 모은다. 두
+입력의 계수를 얻는 동안 전체 야코비 행렬을 만들지 않는다.</p>
 <div class="sourceCode" id="cb1"><pre
 class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>x1, x2 <span class="op">=</span> <span class="fl">1.0</span>, <span class="fl">1.0</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>u1, u2 <span class="op">=</span> x1 <span class="op">+</span> <span class="dv">2</span> <span class="op">*</span> x2, <span class="dv">3</span> <span class="op">*</span> x1 <span class="op">+</span> x2</span>
@@ -1487,8 +1502,8 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a hr
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>tape <span class="op">=</span> [</span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    (<span class="st">&quot;u1&quot;</span>, <span class="kw">lambda</span> g: ((<span class="st">&quot;x1&quot;</span>, g), (<span class="st">&quot;x2&quot;</span>, <span class="dv">2</span> <span class="op">*</span> g))),</span>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    (<span class="st">&quot;u2&quot;</span>, <span class="kw">lambda</span> g: ((<span class="st">&quot;x1&quot;</span>, <span class="dv">3</span> <span class="op">*</span> g), (<span class="st">&quot;x2&quot;</span>, g))),</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    (<span class="st">&quot;p&quot;</span>, <span class="kw">lambda</span> g: ((<span class="st">&quot;u1&quot;</span>, u2 <span class="op">*</span> g), (<span class="st">&quot;u2&quot;</span>, u1 <span class="op">*</span> g))),</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    (<span class="st">&quot;L&quot;</span>, <span class="kw">lambda</span> g: ((<span class="st">&quot;p&quot;</span>, g), (<span class="st">&quot;u1&quot;</span>, g))),</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    (<span class="st">&quot;q&quot;</span>, <span class="kw">lambda</span> g: ((<span class="st">&quot;u1&quot;</span>, u2 <span class="op">*</span> g), (<span class="st">&quot;u2&quot;</span>, u1 <span class="op">*</span> g))),</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    (<span class="st">&quot;L&quot;</span>, <span class="kw">lambda</span> g: ((<span class="st">&quot;q&quot;</span>, g), (<span class="st">&quot;u1&quot;</span>, g))),</span>
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>]</span>
 <span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>reading <span class="op">=</span> {<span class="st">&quot;L&quot;</span>: <span class="fl">1.0</span>}</span>
 <span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> output, pull_back <span class="kw">in</span> <span class="bu">reversed</span>(tape):</span>
@@ -1498,6 +1513,21 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a hr
 <span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>forward <span class="op">=</span> u2 <span class="op">*</span> <span class="dv">2</span> <span class="op">+</span> u1 <span class="op">*</span> <span class="dv">1</span> <span class="op">+</span> <span class="dv">2</span></span>
 <span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> loss <span class="op">==</span> <span class="dv">15</span> <span class="kw">and</span> reading[<span class="st">&quot;x1&quot;</span>] <span class="op">==</span> <span class="dv">14</span></span>
 <span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> forward <span class="op">==</span> reading[<span class="st">&quot;x2&quot;</span>] <span class="op">==</span> <span class="dv">13</span></span></code></pre></div>
+<p><strong>왜 더하지 않고 덮어쓰면 안 될까?</strong> <code>L</code>에서
+돌아온
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>이
+먼저 <code>reading["u1"]</code>에 들어간다. 이어 <code>q</code>에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4</mn><annotation encoding="application/x-tex">4</annotation></semantics></math>가
+돌아온다. 여기서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4</mn><annotation encoding="application/x-tex">4</annotation></semantics></math>를
+덮어쓰면 마지막 덧셈이 보낸
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>을
+잃는다. <code>reading.get(parent, 0.0)</code>은 처음 온 기여에는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>을,
+두 번째 기여에는 앞서 모은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>을
+더한다. 그래서 <code>u1</code> 차례에 두 입력으로 보낼 계수는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>5</mn><annotation encoding="application/x-tex">5</annotation></semantics></math>다.</p>
 <p>실제 구현도 실행한 연산과 당김에 다시 필요한 값들을 추적한다.
 조건문에서는 선택된 경로를 미분한다. 예를 들어
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">ReLU</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">max</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\operatorname{ReLU}(z)=\max(0,z)</annotation></semantics></math>에서
@@ -1547,8 +1577,18 @@ href="https://docs.pytorch.org/docs/stable/notes/autograd.html#gradients-for-non
 JU=\begin{pmatrix}2&amp;3\\1&amp;4\end{pmatrix}.</annotation></semantics></math></p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>J</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">J^{\mathsf T}\begin{pmatrix}1&amp;1\\0&amp;-1\end{pmatrix}
 =\begin{pmatrix}1&amp;-2\\2&amp;1\end{pmatrix}.</annotation></semantics></math></p>
-<p>마지막 곱의 첫째 열은 출력 첫째 칸을 읽는 규칙이고, 둘째 열은 출력 두
-칸의 차이를 읽는 규칙이다. 이 예에서는 검산하려고
+<p>출력의 첫째 칸을 읽거나 첫째 칸에서 둘째 칸을 빼려면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>의
+두 열
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,0)</annotation></semantics></math>과
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mi>−</mi><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,-1)</annotation></semantics></math>을
+각각 쓴다. 두 규칙을 입력 쪽으로 당기면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>J</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>V</mi></mrow><annotation encoding="application/x-tex">J^{\mathsf T}V</annotation></semantics></math>의
+두 열을 얻는다. 예를 들어 입력 변화가
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>일
+때 출력 두 칸의 변화량 차이는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><msub><mi>h</mi><mn>1</mn></msub><mo>+</mo><msub><mi>h</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">(-2)h_1+h_2</annotation></semantics></math>다.
+이 예에서는 검산하려고
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math>를
 적었다. 큰 프로그램에서는 같은 계산을 연산마다 여러 방향으로 적용할 수
 있다. 방향을 묶으면 한꺼번에 처리하기 쉽고, 동시에 들고 있을 변화 배열도
@@ -1638,18 +1678,27 @@ href="https://docs.jax.dev/en/latest/301/cookbook.html">JAX의 JVP·VJP와
 </tr>
 </tbody>
 </table>
-<p>사진 두 장의 두 픽셀을 첫 채널만 뽑아 차례로 읽었더니
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">2,1,0,3</annotation></semantics></math>이고,
-그 네 출력의 규칙이
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mi>−</mi><mn>2</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">1,-2,4,2</annotation></semantics></math>라고
-하자. 첫 채널 가중치를 한 단위 움직이면 네 출력은 각각
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">2,1,0,3</annotation></semantics></math>만큼
-반응한다. 출력 규칙으로 읽으면 아래와 같다.</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>⋅</mo><mn>2</mn><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>⋅</mo><mn>1</mn><mo>+</mo><mn>4</mn><mo>⋅</mo><mn>0</mn><mo>+</mo><mn>2</mn><mo>⋅</mo><mn>3</mn><mo>=</mo><mn>6</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">1\cdot2+(-2)\cdot1+4\cdot0+2\cdot3=6.</annotation></semantics></math></p>
-<p>역방향에서는 이 네 기여를 가중치 자리 하나로 미리 모아 계수
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>6</mn><annotation encoding="application/x-tex">6</annotation></semantics></math>을
-만든다. 가중치의 값은 모델에 따로 보관한다. 순방향에서는 계산한 출력
-배열을 다음 층에 보내고, 역방향에서는 그때 쓴
+<p><a href="../volumes/02.html#xref-40a-3" class="related-reference"
+data-preview="none">40A.3절</a>의 사진 두 장을 다시 보자. 사진마다
+픽셀이 두 개다. 첫 채널을 차례로 읽으면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">1,2,0,1</annotation></semantics></math>이고
+둘째 채널을 읽으면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2,0,1,1</annotation></semantics></math>이다.
+첫 출력 특징 하나만 보자. 네 픽셀에서 돌아온 계수는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>2</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">-2,4,2,0</annotation></semantics></math>이다.
+가중치 하나를 한 단위 움직이는 방향에서 각 픽셀의 변화율은 그 채널의
+입력값이다. 같은 네 계수로 두 방향을 차례로 읽어 보자.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mo stretchy="false" form="prefix">(</mo><msub><mi>g</mi><mi>W</mi></msub><msub><mo stretchy="false" form="postfix">)</mo><mn>11</mn></msub></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>⋅</mo><mn>1</mn><mo>+</mo><mn>4</mn><mo>⋅</mo><mn>2</mn><mo>+</mo><mn>2</mn><mo>⋅</mo><mn>0</mn><mo>+</mo><mn>0</mn><mo>⋅</mo><mn>1</mn><mo>=</mo><mn>6</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mo stretchy="false" form="prefix">(</mo><msub><mi>g</mi><mi>W</mi></msub><msub><mo stretchy="false" form="postfix">)</mo><mn>21</mn></msub></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>⋅</mo><mn>2</mn><mo>+</mo><mn>4</mn><mo>⋅</mo><mn>0</mn><mo>+</mo><mn>2</mn><mo>⋅</mo><mn>1</mn><mo>+</mo><mn>0</mn><mo>⋅</mo><mn>1</mn><mo>=</mo><mi>−</mi><mn>2</mn><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+(g_W)_{11}&amp;=(-2)\cdot1+4\cdot2+2\cdot0+0\cdot1=6,\\
+(g_W)_{21}&amp;=(-2)\cdot2+4\cdot0+2\cdot1+0\cdot1=-2.
+\end{aligned}</annotation></semantics></math></p>
+<p>역방향에서는 사진과 픽셀에 걸쳐 기여를 더하고 채널마다 값 하나를
+남긴다. 이렇게 얻은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>W</mi></msub><annotation encoding="application/x-tex">g_W</annotation></semantics></math>의
+첫 열이 40A.3절의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>w</mi></msub><annotation encoding="application/x-tex">g_w</annotation></semantics></math>다.
+가중치의 값은 모델에 따로 보관한다. 순방향에서는 계산한 출력 배열을 다음
+층에 보내고, 역방향에서는 그때 쓴
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>로
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>X</mi></msub><annotation encoding="application/x-tex">g_X</annotation></semantics></math>를
 구한다.
@@ -1707,7 +1756,17 @@ href="https://docs.jax.dev/en/latest/301/cookbook.html">JAX의 JVP·VJP와
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>k</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mn>2</mn><mo>⋅</mo><mn>2</mn><mo>,</mo><mspace width="0.167em"></mspace><mn>2</mn><mo>+</mo><mn>2</mn><mo>⋅</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>5</mn><mo>,</mo><mn>8</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">g_k=(1+2\cdot2,\,2+2\cdot3)=(5,8)</annotation></semantics></math>이
 된다.</p>
 <h2 id="ad-training">5. 예측에서 한 번의 학습까지</h2>
-<p>출력이 어떻게 움직이는지 안 뒤에야 가중치를 움직일 차례다. 입력
+<p>출력이 어떻게 움직이는지 안 뒤에야 가중치를 움직일 차례다.</p>
+<p>4절에서는 관측 하나를 한 행에 놓았다. 이번에는 입력 하나를 열벡터
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>로
+세우자. 한 행으로 적은 식
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>z</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mo>=</mo><msup><mi>x</mi><mi mathvariant="sans-serif">𝖳</mi></msup><msup><mi>W</mi><mi mathvariant="sans-serif">𝖳</mi></msup></mrow><annotation encoding="application/x-tex">z^{\mathsf T}=x^{\mathsf T}W^{\mathsf T}</annotation></semantics></math>를
+전치하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mi>W</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">z=Wx</annotation></semantics></math>가
+된다. 따라서 이번에는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>의
+한 행이 출력 하나를 만든다.</p>
+<p>입력
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>,
 첫 층
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>,
@@ -1753,7 +1812,8 @@ g_W=\begin{pmatrix}4\\4\end{pmatrix}\begin{pmatrix}1&amp;2\end{pmatrix}
 얻는다. 이번 입력의 손실은 줄었다. 새 입력에서도 잘 맞는지는 따로
 확인해야 한다.</p>
 <h3 id="여러-관측과-미니배치">5.1 여러 관측과 미니배치</h3>
-<p>모형을 분류에 쓰면 배치의 은닉값을
+<p>여러 관측을 한꺼번에 계산하려고 다시 관측 하나를 한 행에 놓자. 모형을
+분류에 쓰면 배치의 은닉값을
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><mrow><mi mathvariant="normal">tanh</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>X</mi><msub><mi>W</mi><mn>1</mn></msub><mo>+</mo><mn mathvariant="bold">𝟏</mn><msubsup><mi>a</mi><mn>1</mn><mi mathvariant="sans-serif">𝖳</mi></msubsup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">H=\tanh(XW_1+\mathbf1a_1^{\mathsf T})</annotation></semantics></math>,
 점수를
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mi>H</mi><msub><mi>W</mi><mn>2</mn></msub><mo>+</mo><mn mathvariant="bold">𝟏</mn><msubsup><mi>a</mi><mn>2</mn><mi mathvariant="sans-serif">𝖳</mi></msubsup></mrow><annotation encoding="application/x-tex">s=HW_2+\mathbf1a_2^{\mathsf T}</annotation></semantics></math>라
@@ -1773,8 +1833,9 @@ g_W=\begin{pmatrix}4\\4\end{pmatrix}\begin{pmatrix}1&amp;2\end{pmatrix}
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><msub><mi>W</mi><mn>2</mn></msub></msub><mo>=</mo><msup><mi>H</mi><mi mathvariant="sans-serif">𝖳</mi></msup><msub><mi>g</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">g_{W_2}=H^{\mathsf T}g_s</annotation></semantics></math>와
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>H</mi></msub><mo>=</mo><msub><mi>g</mi><mi>s</mi></msub><msubsup><mi>W</mi><mn>2</mn><mi mathvariant="sans-serif">𝖳</mi></msubsup></mrow><annotation encoding="application/x-tex">g_H=g_sW_2^{\mathsf T}</annotation></semantics></math>를
 계산한다. 첫째 층으로 갈 때는
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><msup><mi>H</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">1-H^2</annotation></semantics></math>를
-각 칸에 곱한 뒤 아핀 층의 규칙을 한 번 더 쓴다.</p>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>g</mi><mi>H</mi></msub><msub><mo stretchy="false" form="postfix">)</mo><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">(g_H)_{ij}</annotation></semantics></math>에
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><msubsup><mi>H</mi><mrow><mi>i</mi><mi>j</mi></mrow><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">1-H_{ij}^2</annotation></semantics></math>를
+곱한 뒤 아핀 층의 규칙을 한 번 더 쓴다.</p>
 <p>현재 계수에서 관측별 기울기가
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>,</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">2,-1,5</annotation></semantics></math>인
 한 자리 예를 보자. 전부 읽은 평균은
@@ -2151,6 +2212,7 @@ href="https://jmlr.org/papers/volume18/17-468/17-468.pdf#page=10">Baydin·Pearlm
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>5</mn><annotation encoding="application/x-tex">5</annotation></semantics></math>를
 얻어 방향미분은
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>11</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">11/2</annotation></semantics></math>다.
+둘째 입력을 움직이면 곱과 사인 항의 기울기가 각각 어떻게 바뀔까?
 이번에는
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>e</mi><mn>2</mn></msub><annotation encoding="application/x-tex">e_2</annotation></semantics></math>를
 보낸다. 로그는 둘째 입력에 무관하고, 곱에서는
@@ -2283,9 +2345,20 @@ href="https://docs.jax.dev/en/latest/301/custom-jvp-vjp.html">JAX의
 두 코드를 똑같이 잘못 구현하면 이 검사를 통과할 수 있으므로, 원래
 프로그램을 근처에서 다시 실행하는 중앙차분도 대조한다. 차분 간격을
 바꾸어 보고 비매끄러운 경계를 가로지르지 않는 점을 고른다.</p>
+<p>4절에서 구한 첫 가중치의 기울기는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>6</mn><annotation encoding="application/x-tex">6</annotation></semantics></math>이었다.
+이번에는 사진과 출력 계수를 모두 바꿔 보자. 첫 가중치의 기울기는 우연히
+다시
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>6</mn><annotation encoding="application/x-tex">6</annotation></semantics></math>이지만
+둘째는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">-2</annotation></semantics></math>에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>9</mn><annotation encoding="application/x-tex">9</annotation></semantics></math>로
+달라진다. 두 성분을 모두 확인하고 임의의 방향에서도 순방향과 역방향의
+결과를 비교하자.</p>
 <p>아래 Python은 사진·픽셀 축이 있는 가중합의 당김, 한 번의 가중치 갱신,
 한 방향의 헤세 곱, 연립방정식의 당김을 확인한다. 각 유한차분은 미분
-대상이 되는 계산을 가까운 두 점에서 다시 실행한다.</p>
+대상이 되는 계산을 가까운 두 점에서 다시 실행한다. 이 코드가 아무 메시지
+없이 끝나면 모든 검사를 통과한 것이다.</p>
 <div class="sourceCode" id="cb3"><pre
 class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -2300,7 +2373,7 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a hr
 <span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>g_W <span class="op">=</span> np.einsum(<span class="st">&quot;bpc,bpj-&gt;cj&quot;</span>, X, G)</span>
 <span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>change <span class="op">=</span> np.<span class="bu">sum</span>(G <span class="op">*</span> (dX <span class="op">@</span> W <span class="op">+</span> X <span class="op">@</span> dW))</span>
 <span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>np.testing.assert_allclose(change, np.<span class="bu">sum</span>(g_X <span class="op">*</span> dX) <span class="op">+</span> np.<span class="bu">sum</span>(g_W <span class="op">*</span> dW))</span>
-<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> g_W[<span class="dv">0</span>, <span class="dv">0</span>] <span class="op">==</span> <span class="dv">6</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>np.testing.assert_allclose(g_W[:, <span class="dv">0</span>], [<span class="dv">6</span>, <span class="dv">9</span>])</span>
 <span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> array_loss(x, w):</span>
 <span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.<span class="bu">sum</span>(G <span class="op">*</span> (x <span class="op">@</span> w))</span>
