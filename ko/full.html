@@ -57361,8 +57361,10 @@ data-preview="none">연쇄법칙</a>에 따라 순방향의 일차 변화는
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math>라
 하면 이 계산은
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>g</mi><mi>z</mi><mi mathvariant="sans-serif">𝖳</mi></msubsup><mi>J</mi></mrow><annotation encoding="application/x-tex">g_z^{\mathsf T}J</annotation></semantics></math>를
-구하는 벡터–야코비 곱(vector–Jacobian product)이다. 각 층에서 위의
-복제와 합 같은 규칙을 쓰면
+구하는 벡터–야코비 곱(vector–Jacobian product)이다. 같은 계수를 열벡터로
+세우면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msubsup><mi>g</mi><mi>z</mi><mi mathvariant="sans-serif">𝖳</mi></msubsup><mi>J</mi><msup><mo stretchy="false" form="postfix">)</mo><mi mathvariant="sans-serif">𝖳</mi></msup><mo>=</mo><msup><mi>J</mi><mi mathvariant="sans-serif">𝖳</mi></msup><msub><mi>g</mi><mi>z</mi></msub></mrow><annotation encoding="application/x-tex">(g_z^{\mathsf T}J)^{\mathsf T}=J^{\mathsf T}g_z</annotation></semantics></math>다.
+각 층에서 위의 복제와 합 같은 규칙을 쓰면
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math>의
 모든 칸을 만들어 둘 필요가 없다.</p>
 <h5 id="reverse-mode-evaluation-pairing">역방향 자동미분은 평가쌍을 한
@@ -57525,15 +57527,33 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb8-1"><a hr
 <span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a>np.testing.assert_array_equal(gradients[<span class="st">&quot;x&quot;</span>], [<span class="dv">14</span>, <span class="dv">13</span>])</span>
 <span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> loss <span class="op">==</span> <span class="dv">15</span> <span class="kw">and</span> forward <span class="op">==</span> gradients[<span class="st">&quot;x&quot;</span>][<span class="dv">1</span>] <span class="op">==</span> <span class="dv">13</span></span></code></pre></div>
+<p><strong>왜 <code>tape</code>를 거꾸로 읽을까?</strong> 어떤 값을 쓰는
+연산은 그 값을 만든 연산보다 뒤에 기록한다. 그래서 거꾸로 읽으면 그 값을
+쓴 모든 연산이 먼저 기여를 돌려준다. <code>loss</code>에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>u</mi><mn>1</mn></msub><annotation encoding="application/x-tex">u_1</annotation></semantics></math>로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>이
+돌아오고, <code>q</code>에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4</mn><annotation encoding="application/x-tex">4</annotation></semantics></math>가
+더해진다. <code>u</code> 차례가 되면 <code>gradients["u"]</code>에는
+이미
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>,</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">5,3</annotation></semantics></math>이
+모여 있다. 이때
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mi mathvariant="sans-serif">𝖳</mi></msup><annotation encoding="application/x-tex">A^{\mathsf T}</annotation></semantics></math>를
+한 번 적용한다.</p>
 <h5 id="autodiff-forward-and-reverse">변화 벡터를 보낼까, 읽는 규칙을
 돌려보낼까?</h5>
 <p>방금 구한
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>13</mn><annotation encoding="application/x-tex">13</annotation></semantics></math>은
 입력의 둘째 방향으로 보낸 변화율이고,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>14</mn><mo>,</mo><mn>13</mn></mrow><annotation encoding="application/x-tex">14,13</annotation></semantics></math>은
-손실 하나에서 돌아온 두 계수다. 입력 성분이
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>개,
-출력 성분이
+손실 하나에서 돌아온 두 계수다. 이제 한 층에서 프로그램 전체로 시야를
+넓히자. 입력
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>의
+성분이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>개이고
+최종 출력
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>의
+성분이
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>개라면
 전체 미분의 행렬
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math>는
@@ -57671,10 +57691,11 @@ M=\begin{pmatrix}\frac{5}{2}\\\frac{1}{2}\end{pmatrix}.
 사진별 잔차를 곱한 뒤 각 변화량의 계수를 읽는다.</p>
 <div id="eq-40a-score-gradients" class="numbered-equation"
 data-reference-label="(40A.11)">
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="center" style="text-align: center"><msub><mi>g</mi><mover><mi>y</mi><mo accent="true">̂</mo></mover></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>g</mi><mi>M</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>2</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><msub><mi>g</mi><mi>v</mi></msub><mo>=</mo><mfrac><mn>5</mn><mn>2</mn></mfrac><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>=</mo><mn>2</mn><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>g</mi><mi>d</mi></msub><mo>=</mo><mn>1</mn><mo>−</mo><mn>1</mn><mo>=</mo><mn>0</mn><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{gathered}
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="center" style="text-align: center"><msub><mi>g</mi><mover><mi>y</mi><mo accent="true">̂</mo></mover></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>g</mi><mi>M</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>2</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><msub><mi>g</mi><mi>v</mi></msub><mo>=</mo><mn>1</mn><mo>⋅</mo><mfrac><mn>5</mn><mn>2</mn></mfrac><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>⋅</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>=</mo><mn>2</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><msub><mi>g</mi><mi>d</mi></msub><mo>=</mo><mn>1</mn><mo>⋅</mo><mn>1</mn><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>⋅</mo><mn>1</mn><mo>=</mo><mn>0</mn><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{gathered}
 g_{\widehat y}=\begin{pmatrix}1\\-1\end{pmatrix},\qquad
 g_M=\begin{pmatrix}2\\-2\end{pmatrix},\\[3pt]
-g_v=\frac{5}{2}-\frac{1}{2}=2,\qquad g_d=1-1=0.
+g_v=1\cdot\frac{5}{2}+(-1)\cdot\frac{1}{2}=2,\\
+g_d=1\cdot1+(-1)\cdot1=0.
 \end{gathered}</annotation></semantics></math></p>
 <a href="#eq-40a-score-gradients" class="equation-number">(40A.11)</a>
 </div>
@@ -57894,7 +57915,7 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb9-1"><a hr
 <span id="cb9-37"><a href="#cb9-37" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-38"><a href="#cb9-38" aria-hidden="true" tabindex="-1"></a>updated_w <span class="op">=</span> w <span class="op">-</span> <span class="fl">0.01</span> <span class="op">*</span> g_w</span>
 <span id="cb9-39"><a href="#cb9-39" aria-hidden="true" tabindex="-1"></a>np.testing.assert_allclose(updated_w, [<span class="fl">0.94</span>, <span class="op">-</span><span class="fl">0.98</span>])</span>
-<span id="cb9-40"><a href="#cb9-40" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> forward(updated_w)[<span class="dv">0</span>] <span class="op">&lt;</span> loss</span></code></pre></div>
+<span id="cb9-40"><a href="#cb9-40" aria-hidden="true" tabindex="-1"></a>np.testing.assert_allclose(forward(updated_w)[<span class="dv">0</span>], <span class="fl">0.70391952</span>)</span></code></pre></div>
 <p>기울기가 예측한 방향미분은
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>10</mn><annotation encoding="application/x-tex">10</annotation></semantics></math>이고,
 중앙차분도 소수 여섯 자리까지
@@ -58442,6 +58463,10 @@ Walther의 체크포인트 장</a> · <a
 href="https://docs.jax.dev/en/latest/notebooks/autodiff_remat.html"
 class="related-reference" data-preview="none">JAX의 저장과
 재계산</a></p>
+<p><a href="notes/automatic-differentiation.html#ad-checkpoints"
+class="related-reference" data-preview="none">자동미분 부록 6절의 Python
+코드</a>로 저장 위치와 재사용 여부를 바꾸어 추가 실행 횟수와 최대 배열
+수를 직접 확인해 보자.</p>
 <h4
 id="autodiff-reference-examples"><span id="xref-40a-6" class="heading-anchor" aria-hidden="true"></span>40A.6 연립방정식을 푸는 연산의
 수반</h4>
@@ -58475,9 +58500,39 @@ MIT 행렬미분 강의노트 6.3절</a>은
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>λ</mi><mo>=</mo><mi>g</mi></mrow><annotation encoding="application/x-tex">A^{\mathsf T}\lambda=g</annotation></semantics></math>를
 풀면
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>g</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>d</mi><mi>x</mi><mo>=</mo><msup><mi>λ</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>A</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">g^{\mathsf T}dx=\lambda^{\mathsf T}A\,dx</annotation></semantics></math>다.
-여기에 순방향 미분식을 넣어 세 자리를 연결한다.</p>
-<div id="eq-40a-autodiff-linear-solve-pairing" class="numbered-equation"
+여기에 순방향 미분식을 넣으면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>g</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>d</mi><mi>x</mi><mo>=</mo><msup><mi>λ</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>d</mi><mi>b</mi><mo>−</mo><msup><mi>λ</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mi>A</mi><mo stretchy="false" form="postfix">)</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">g^{\mathsf T}dx=\lambda^{\mathsf T}db-\lambda^{\mathsf T}(dA)x</annotation></semantics></math>다.</p>
+<p><strong>왜
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>가
+왼쪽에,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>가
+오른쪽에 놓일까?</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><msup><mi>λ</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mi>A</mi><mo stretchy="false" form="postfix">)</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">-\lambda^{\mathsf T}(dA)x</annotation></semantics></math>는
+수 하나이므로 대각합을 취해도 값이 같다. 40A.4절에서처럼 맨 뒤의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>를
+맨 앞으로 옮겨 보자.</p>
+<div id="eq-40a-solve-gradient-trace" class="numbered-equation"
 data-reference-label="(40A.24)">
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>−</mi><msup><mi>λ</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mi>A</mi><mo stretchy="false" form="postfix">)</mo><mi>x</mi></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>−</mi><mrow><mi mathvariant="normal">tr</mi><mo>&#8289;</mo></mrow><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><msup><mi>λ</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mi>A</mi><mo stretchy="false" form="postfix">)</mo><mi>x</mi><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mrow><mi mathvariant="normal">tr</mi><mo>&#8289;</mo></mrow><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mi>x</mi><msup><mi>λ</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mo stretchy="false" form="postfix">)</mo><mi>d</mi><mi>A</mi><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mrow><mi mathvariant="normal">tr</mi><mo>&#8289;</mo></mrow><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mi>λ</mi><msup><mi>x</mi><mi mathvariant="sans-serif">𝖳</mi></msup><msup><mo stretchy="false" form="postfix">)</mo><mi mathvariant="sans-serif">𝖳</mi></msup><mi>d</mi><mi>A</mi><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mo stretchy="false" form="prefix">⟨</mo><mi>−</mi><mi>λ</mi><msup><mi>x</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mo>,</mo><mi>d</mi><mi>A</mi><msub><mo stretchy="false" form="postfix">⟩</mo><mi>F</mi></msub><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+-\lambda^{\mathsf T}(dA)x
+&amp;=-\operatorname{tr}\bigl(\lambda^{\mathsf T}(dA)x\bigr)\\
+&amp;=\operatorname{tr}\bigl((-x\lambda^{\mathsf T})dA\bigr)\\
+&amp;=\operatorname{tr}\bigl((-\lambda x^{\mathsf T})^{\mathsf T}dA\bigr)\\
+&amp;=\langle-\lambda x^{\mathsf T},dA\rangle_F.
+\end{aligned}</annotation></semantics></math></p>
+<a href="#eq-40a-solve-gradient-trace"
+class="equation-number">(40A.24)</a>
+</div>
+<p>프로베니우스 내적에서는 첫 행렬을 전치해 대각합 안에 넣었다. 따라서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>A</mi></mrow><annotation encoding="application/x-tex">dA</annotation></semantics></math>와
+같은 칸끼리 곱할 기울기는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>λ</mi><msup><mi>x</mi><mi mathvariant="sans-serif">𝖳</mi></msup></mrow><annotation encoding="application/x-tex">-\lambda x^{\mathsf T}</annotation></semantics></math>다.
+이제
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>b</mi></mrow><annotation encoding="application/x-tex">db</annotation></semantics></math>와
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>A</mi></mrow><annotation encoding="application/x-tex">dA</annotation></semantics></math>의
+기여를 함께 적자.</p>
+<div id="eq-40a-autodiff-linear-solve-pairing" class="numbered-equation"
+data-reference-label="(40A.25)">
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mo stretchy="false" form="prefix">(</mo><msub><mi>ℓ</mi><mi>x</mi></msub><mo>,</mo><mi>d</mi><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><msup><mi>λ</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>d</mi><mi>b</mi><mo>−</mo><msup><mi>λ</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mi>A</mi><mo stretchy="false" form="postfix">)</mo><mi>x</mi></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>ℓ</mi><mi>b</mi></msub><mo>,</mo><mi>d</mi><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>ℓ</mi><mi>A</mi></msub><mo>,</mo><mi>d</mi><mi>A</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><msub><mi>g</mi><mi>b</mi></msub></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>λ</mi><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>g</mi><mi>A</mi></msub><mo>=</mo><mi>−</mi><mi>λ</mi><msup><mi>x</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
 (\ell_x,dx)
 &amp;=\lambda^{\mathsf T}db-\lambda^{\mathsf T}(dA)x\\
@@ -58485,7 +58540,7 @@ data-reference-label="(40A.24)">
 g_b&amp;=\lambda,\qquad g_A=-\lambda x^{\mathsf T}.
 \end{aligned}</annotation></semantics></math></p>
 <a href="#eq-40a-autodiff-linear-solve-pairing"
-class="equation-number">(40A.24)</a>
+class="equation-number">(40A.25)</a>
 </div>
 <p>역방향에서 전치한 계를 한 번 풀면, 그
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>를
