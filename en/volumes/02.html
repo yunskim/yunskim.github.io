@@ -37377,11 +37377,16 @@ itself, so the coefficient of
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ℓ</mi><mi>y</mi></msub><annotation encoding="application/x-tex">\ell_y</annotation></semantics></math>
 is
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>.</p>
-<p>Select <strong>Next</strong> to start at the left with
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mi>x</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\delta x=(0,1)</annotation></semantics></math>
-on the top row and at the right with
+<p>Keep the input at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,1)</annotation></semantics></math>
+and choose a direction
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\delta x</annotation></semantics></math>.
+Select <strong>Next</strong> to follow the input change from the left
+along the top row and the rule
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ℓ</mi><mi>y</mi></msub><annotation encoding="application/x-tex">\ell_y</annotation></semantics></math>
-on the bottom row. Layer 1 is linear, so its derivative
+from the right along the bottom row. At the last step, switch directions
+to compare all three columns immediately. Layer 1 is linear, so its
+derivative
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mn>1</mn></msub><annotation encoding="application/x-tex">T_1</annotation></semantics></math>
 is the layer itself. At
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(3,4)</annotation></semantics></math>
@@ -37410,11 +37415,20 @@ class="numbered-figure caption-below">
     @media(prefers-reduced-motion:reduce){[data-bp-pair] .now { animation:none!important } }
     [data-bp-pair] .animation-status { width:100%;min-height:5.2em; }
     [data-bp-pair] .animation-buttons button { padding:0.35rem 0.56rem }
+    [data-bp-pair] [data-direction] { font-size:.94rem; background:transparent; color:inherit; border:1px solid #719386 }
+    [data-bp-pair] [aria-pressed="true"] { background:#105e50;color:white }
     [data-bp-pair] button:disabled { opacity:.55; cursor:default }
     [data-bp-pair] input { width:100%;height:30px;display:block;margin:0;accent-color:#315846 }
     [data-bp-pair] [data-jump] {cursor:pointer}
     @media print { [data-bp-pair] .animation-controls {display:none} }
   </style>
+  <div class="animation-controls" data-directions hidden>
+    <div class="animation-buttons" role="group" aria-label="Input direction">
+      <button type="button" data-direction="1,0" aria-pressed="false">First</button>
+      <button type="button" data-direction="0,1" aria-pressed="true">Second</button>
+      <button type="button" data-direction="1,1" aria-pressed="false">Both</button>
+    </div>
+  </div>
   <svg viewBox="0 0 600 374" width="600" height="374" role="img" aria-labelledby="bp-pair-heading bp-pair-desc">
     <title id="bp-pair-heading">Three readings of the same loss change across two layers</title>
     <desc id="bp-pair-desc">Changes travel forward and the loss rule travels back. All three pairings give 13.</desc>
@@ -37527,17 +37541,35 @@ class="numbered-figure caption-below">
   const find = selector => root.querySelector(selector);
   const slider = find('input'), play = find('[data-play]');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const messages = [
-    'Change only the second input. The rates of change of the first and second coordinates are 0 and 1.',
-    'Layer 1 sends the second column of A forward. The rates of change are 2 and 1.',
-    'The product in Layer 2 contributes 4×2 + 3×1 = 11. Adding 2 from the first component gives 13.',
-    'Read the change in loss directly with coefficient 1. The right column gives 1×13 = 13.',
-    'The product contributes 4 and the sum contributes 1, giving 5. The second coefficient is 3. The middle column gives 5×2 + 3×1 = 13.',
-    'Pull 5 and 3 back through the transpose of the first layer to get 14 and 13. The left column gives 14×0 + 13×1 = 13. All three columns agree.'
-  ];
+  const choices = root.querySelectorAll('[data-direction]');
+  function setDirection(choice) {
+    const [a,b] = choice.dataset.direction.split(',').map(Number);
+    const u = a+2*b, v = 3*a+b;
+    const product = 4*u+3*v, loss = product+u;
+    const values = ['('+a+', '+b+')','('+u+', '+v+')',String(loss)];
+    values.forEach((value,n)=>{ find('[data-box="'+n+'"]').dataset.value=value; });
+    const terms = ['14×'+a+' + 13×'+b, '5×'+u+' + 3×'+v, '1×'+loss];
+    const results = [14*a+13*b, 5*u+3*v, 1*loss];
+    terms.forEach((term,n)=>{
+      const column=find('[data-read="'+(5-n)+'"]');
+      column.querySelector('.bf-dot').textContent=term;
+      column.querySelector('.bf-num').textContent=results[n];
+    });
+    complete = 'Loss derivative   '+results.join(' = ');
+    messages = [
+      'Keep the input at (1, 1) and choose the direction '+values[0]+'.',
+      'Layer 1 gives '+a+'×(1, 3) + '+b+'×(2, 1) = '+values[1]+'.',
+      'The product changes at rate 4×'+u+' + 3×'+v+' = '+product+'. Add the rate of the first component to get '+product+' + '+u+' = '+loss+'.',
+      'Read the change in loss directly. The right column gives '+terms[2]+' = '+results[2]+'.',
+      'The product and sum give coefficients 4 + 1 = 5 and 3. The middle column gives '+terms[1]+' = '+results[1]+'.',
+      'The transpose of Layer 1 takes 5 and 3 to 14 and 13. The left column gives '+terms[0]+' = '+results[0]+'. All three columns agree.'
+    ];
+    for(const button of choices) button.setAttribute('aria-pressed',String(button===choice));
+    seek(index);
+  }
   const phase = ['Input direction','Through Layer 1','Loss reached','Read the output','Read the middle','Read the input'];
   const summary = find('[data-summary]');
-  const complete = summary.textContent;
+  let complete, messages;
   let index=0, timer=null;
   function pause() {
     clearInterval(timer);
@@ -37589,21 +37621,24 @@ class="numbered-figure caption-below">
   document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});
   window.addEventListener('beforeprint',()=>{pause();const old=index;draw(5);root.dataset.printBack=old;});
   window.addEventListener('afterprint',()=>draw(Number(root.dataset.printBack??index)));
-  draw(0);
+  for(const button of choices) button.onclick=()=>setDirection(button);
+  setDirection(find('[aria-pressed="true"]'));
   root.dataset.ready='yes';
-  find('.animation-controls').hidden=false;
+  for(const controls of root.querySelectorAll('.animation-controls')) controls.hidden=false;
 })();
 </script>
 <figcaption><p><a href="#fig-40a-two-layer-reading"
-class="figure-number">Figure 40A.1</a> The directional derivative of the
-loss along the second input axis is
+class="figure-number">Figure 40A.1</a> Changing only the first component
+at unit speed gives a loss derivative of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>14</mn><annotation encoding="application/x-tex">14</annotation></semantics></math>,
+and changing only the second gives
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>13</mn><annotation encoding="application/x-tex">13</annotation></semantics></math>.
-The right column gives
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>⋅</mo><mn>13</mn></mrow><annotation encoding="application/x-tex">1\cdot13</annotation></semantics></math>,
-the middle gives
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>⋅</mo><mn>2</mn><mo>+</mo><mn>3</mn><mo>⋅</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">5\cdot2+3\cdot1</annotation></semantics></math>,
-and the left gives
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>14</mn><mo>⋅</mo><mn>0</mn><mo>+</mo><mn>13</mn><mo>⋅</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">14\cdot0+13\cdot1</annotation></semantics></math>.</p></figcaption>
+Why do we get
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>27</mn><annotation encoding="application/x-tex">27</annotation></semantics></math>
+when both change at unit speed? The input stays fixed, so the reading
+rule stays the same. By linearity, adding the directions adds the
+derivatives, giving
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>14</mn><mo>+</mo><mn>13</mn><mo>=</mo><mn>27</mn></mrow><annotation encoding="application/x-tex">14+13=27</annotation></semantics></math>.</p></figcaption>
 </figure>
 <p><strong>What comes back when two branches use the same
 value?</strong> If two branches read the same change
