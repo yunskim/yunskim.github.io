@@ -1224,7 +1224,7 @@
       window.addEventListener("resize", updateChapterButtons);
     });
   </script>
-<meta name="description" content="《더하기와 곱하기》 — 자동미분 — 값은 앞으로, 읽는 규칙은 뒤로. 주요 내용: 두 층을 거치면 어떻게 6이 나올까?, 같은 신경망을 두 방향으로 따라간다, 방향과 읽는 규칙을 여러 개 보낼 수 있을까?, 배열과 가중치는 어느 축으로 돌아올까?, 예측에서 한 번의 학습까지.">
+<meta name="description" content="《더하기와 곱하기》 — 자동미분 — 값은 앞으로, 읽는 규칙은 뒤로. 주요 내용: 두 층을 거치면 어떻게 6이 나올까?, 같은 신경망을 두 방향으로 따라간다, 방향과 읽는 규칙을 여러 개 보낼 수 있을까?, 배열과 가중치는 어느 축으로 돌아올까?.">
 <link rel="canonical" href="https://yunskim.github.io/ko/notes/automatic-differentiation.html">
 </head>
 <body>
@@ -1251,8 +1251,8 @@ id="toc-역방향-손실-하나에서-여섯-가중치로-어떻게-돌아갈까
 개 보낼 수 있을까?</a></li>
 <li><a href="#ad-arrays" id="toc-ad-arrays">4. 배열과 가중치는 어느
 축으로 돌아올까?</a></li>
-<li><a href="#ad-training" id="toc-ad-training">5. 예측에서 한 번의
-학습까지</a>
+<li><a href="#ad-training" id="toc-ad-training">5. 손실 함수와
+옵티마이저는 각각 무엇을 정할까?</a>
 <ul>
 <li><a href="#여러-관측과-미니배치" id="toc-여러-관측과-미니배치">5.1
 여러 관측과 미니배치</a></li>
@@ -1294,8 +1294,9 @@ class="related-reference" data-preview="none">부록 목록으로</a></p>
 <p>먼저 입력의 둘째 숫자를 조금 바꿔 보자. 그 변화가 두 층을 지나 예측에
 얼마나 남는지 따라간다. 이번에는 손실에서 출발해 각 가중치를 조금 바꿀
 때 손실이 얼마나 변할지 거꾸로 따라간다. 둘째 입력에 대해 두 계산이 같은
-변화율을 주는지 확인한 뒤, <a href="#ad-training">5절</a>에서 두 층을
-함께 갱신하고 같은 입력으로 다시 예측한다. 계산은 실수에서 진행한다.</p>
+변화율을 주는지 확인한 뒤, <a href="#ad-training">5절</a>에서 손실
+함수가 역방향에 어떤 수를 건네는지 확인하고, 최적화 알고리즘이 두 층을
+갱신한 뒤 같은 입력으로 다시 예측한다. 계산은 실수에서 진행한다.</p>
 <p><a href="#ad-two-modes">순방향과 역방향</a> · <a
 href="#ad-batched">여러 방향</a> · <a href="#ad-arrays">배열 연산</a> ·
 <a href="#ad-training">신경망 학습</a> · <a
@@ -1342,11 +1343,18 @@ h=z\odot z&amp;=\begin{pmatrix}1^2\\2^2\end{pmatrix}
 \widehat y=vh=2\cdot1+1\cdot4=6.</annotation></semantics></math></p>
 <p>목표
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">y=5</annotation></semantics></math>를
-한 단위 넘겼다. 잔차를
+한 단위 넘겼다. 예측과 목표의 차이를 잔차
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>이라
-하고, 그 제곱의 절반을 손실
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>로
-삼자.</p>
+하자. 잔차가
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math>이어도
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>이어도
+똑같이 벌점을 주고, 목표에 딱 맞으면 벌점을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>으로
+주고 싶다. 이렇게 예측과 목표를 받아 벌점 하나를 정하는 규칙이
+<strong>손실 함수(loss function)</strong>다. 여기서는 잔차를 제곱하고
+미분할 때 나올
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>를
+미리 없애려고 절반을 취한다.</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mover><mi>y</mi><mo accent="true">̂</mo></mover><mo>−</mo><mi>y</mi><mo>=</mo><mn>1</mn><mo>,</mo><mspace width="2.0em"></mspace><mi>L</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>r</mi><mn>2</mn></msup><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">r=\widehat y-y=1,\qquad L=\frac12r^2=\frac12.</annotation></semantics></math></p>
 <p><strong>제곱을 지났는데 어디에 선형사상이 있을까?</strong> 둘째
 칸에서
@@ -1833,14 +1841,138 @@ data-preview="none">40A.3절</a>의 사진 두 장을 다시 보자. 사진마�
 받는다. 같은 커널의 두 칸은 두 창에 모두 쓰여
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>k</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mn>2</mn><mo>⋅</mo><mn>2</mn><mo>,</mo><mspace width="0.167em"></mspace><mn>2</mn><mo>+</mo><mn>2</mn><mo>⋅</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>5</mn><mo>,</mo><mn>8</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">g_k=(1+2\cdot2,\,2+2\cdot3)=(5,8)</annotation></semantics></math>이
 된다.</p>
-<h2 id="ad-training">5. 예측에서 한 번의 학습까지</h2>
-<p><strong>예측을
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>6</mn><annotation encoding="application/x-tex">6</annotation></semantics></math>에서
+<h2 id="ad-training">5. 손실 함수와 옵티마이저는 각각 무엇을
+정할까?</h2>
+<p><strong>여섯 가중치의 기울기를 구하는 동안 어떤 값이 층을
+건넜을까?</strong> 목표를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>5</mn><annotation encoding="application/x-tex">5</annotation></semantics></math>로
+두고 앞의 계산을 한 줄씩 따라가 보자.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>단계</th>
+<th>받은 값</th>
+<th>계산해서 건네는 값</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>첫 층</td>
+<td>입력
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math></td>
+<td>제곱한 특징값
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">1,4</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>둘째 층</td>
+<td>특징값
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">1,4</annotation></semantics></math></td>
+<td>예측
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>6</mn><annotation encoding="application/x-tex">6</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>손실 함수</td>
+<td>예측
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>6</mn><annotation encoding="application/x-tex">6</annotation></semantics></math>과
 목표
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>5</mn><annotation encoding="application/x-tex">5</annotation></semantics></math>
-쪽으로 움직이려면 어느 가중치부터 바꿀까?</strong> 2절에서 두 층의
-기울기를 모두 구했다. 둘 다 같은 예측에서 얻었으므로 원래 가중치를
-기준으로 함께 갱신하자. 다시 한 입력을 열벡터로 쓰고 학습률은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>5</mn><annotation encoding="application/x-tex">5</annotation></semantics></math></td>
+<td>손실
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.5</mn><annotation encoding="application/x-tex">0.5</annotation></semantics></math>와
+예측을 읽는 계수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>둘째 층 역방향</td>
+<td>계수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math></td>
+<td>첫 층에
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>h</mi></msub><annotation encoding="application/x-tex">g_h</annotation></semantics></math>를
+보내고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>v</mi></msub><annotation encoding="application/x-tex">g_v</annotation></semantics></math>를
+남긴다</td>
+</tr>
+<tr>
+<td>첫 층 역방향</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>h</mi></msub><annotation encoding="application/x-tex">g_h</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>W</mi></msub><annotation encoding="application/x-tex">g_W</annotation></semantics></math>를
+남긴다</td>
+</tr>
+<tr>
+<td>옵티마이저</td>
+<td>현재
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>,</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">W,v</annotation></semantics></math>와
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>W</mi></msub><mo>,</mo><msub><mi>g</mi><mi>v</mi></msub></mrow><annotation encoding="application/x-tex">g_W,g_v</annotation></semantics></math></td>
+<td>다음 예측에 쓸 새 가중치 두 묶음</td>
+</tr>
+</tbody>
+</table>
+<p><strong>손실은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.5</mn><annotation encoding="application/x-tex">0.5</annotation></semantics></math>인데
+왜 예측에
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>이
+돌아갈까?</strong> 예측을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>6</mn><annotation encoding="application/x-tex">6</annotation></semantics></math>에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mo>+</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">6+t</annotation></semantics></math>로
+바꾸어 손실이 얼마나 달라지는지 보자.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><mo stretchy="false" form="prefix">(</mo><mn>6</mn><mo>+</mo><mi>t</mi><mo>−</mo><mn>5</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo stretchy="false" form="prefix">(</mo><mn>6</mn><mo>−</mo><mn>5</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>=</mo><mi>t</mi><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>t</mi><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac12(6+t-5)^2-\frac12(6-5)^2
+=t+\frac12t^2.</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>의
+계수가
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>이다.
+그래서 손실의 변화에 놓은 출발 계수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>L</mi></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">g_L=1</annotation></semantics></math>을
+손실 함수의 미분으로 당기면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mover><mi>y</mi><mo accent="true">̂</mo></mover></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">g_{\widehat y}=1</annotation></semantics></math>이
+된다. 목표를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>7</mn><annotation encoding="application/x-tex">7</annotation></semantics></math>로만
+바꾸면 손실은 똑같이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.5</mn><annotation encoding="application/x-tex">0.5</annotation></semantics></math>지만
+이번에는 일차항이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">-t</annotation></semantics></math>다.
+손실값만 보고는 예측을 어느 쪽으로 움직일지 알 수 없다.</p>
+<p><strong>기울기가
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>8</mn><annotation encoding="application/x-tex">8</annotation></semantics></math>이면
+가중치를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>8</mn><annotation encoding="application/x-tex">8</annotation></semantics></math>만큼
+줄일까?</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>W</mi><mn>12</mn></msub><annotation encoding="application/x-tex">W_{12}</annotation></semantics></math>의
+기울기
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>8</mn><annotation encoding="application/x-tex">8</annotation></semantics></math>은
+그 칸을 조금 늘릴 때 손실이 얼마나 빨리 커지는지를 말한다. 실제로 얼마나
+움직일지는 <strong>최적화 알고리즘(optimizer, 옵티마이저)</strong>이
+정한다. 가장 간단한 경사하강법에서는 기울기의 반대 방향으로 가고,
+<strong>학습률(learning rate)</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>η</mi><annotation encoding="application/x-tex">\eta</annotation></semantics></math>로
+보폭을 정한다. 가중치 한 칸을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math>라고
+쓰면 아래와 같다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">w</mi></mrow></msub><mo>=</mo><mi>θ</mi><mo>−</mo><mi>η</mi><mspace width="0.167em"></mspace><msub><mi>g</mi><mi>θ</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">\theta_{\mathrm{new}}=\theta-\eta\,g_\theta.</annotation></semantics></math></p>
+<p>왜 기울기를 뺄까?
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>W</mi><mn>12</mn></msub><annotation encoding="application/x-tex">W_{12}</annotation></semantics></math>
+하나만
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>0.01</mn><mo>⋅</mo><mn>8</mn><mo>=</mo><mi>−</mi><mn>0.08</mn></mrow><annotation encoding="application/x-tex">-0.01\cdot8=-0.08</annotation></semantics></math>만큼
+움직이면 손실의 일차 변화는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mo>⋅</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>0.08</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mn>0.64</mn></mrow><annotation encoding="application/x-tex">8\cdot(-0.08)=-0.64</annotation></semantics></math>다.
+그런데 원래 손실은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.5</mn><annotation encoding="application/x-tex">0.5</annotation></semantics></math>이고
+제곱 손실은 음수가 될 수 없다. 여기서 보폭이 왜 문제가 되는지 드러난다.
+출발점에서의 변화율로 멀리까지 예측하면 이렇게 오차가 커질 수 있다.
+움직인 뒤의 손실은 새 가중치로 다시 계산해야 한다.</p>
+<p><strong>두 층의 가중치를 함께 바꾸면 어떻게 될까?</strong> 2절에서
+구한
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>W</mi></msub><annotation encoding="application/x-tex">g_W</annotation></semantics></math>의
+두 행은 모두
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mo>,</mo><mn>8</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(4,8)</annotation></semantics></math>이고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>v</mi></msub><annotation encoding="application/x-tex">g_v</annotation></semantics></math>의
+한 행은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,4)</annotation></semantics></math>다.
+둘 다 같은 예측에서 얻었으므로 원래 가중치를 기준으로 함께 갱신하자.
+다시 한 입력을 열벡터로 쓰고 학습률은
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.01</mn><annotation encoding="application/x-tex">0.01</annotation></semantics></math>로
 정한다.</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><msub><mi>W</mi><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">w</mi></mrow></msub></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>W</mi><mo>−</mo><mn>0.01</mn><msub><mi>g</mi><mi>W</mi></msub></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0.96</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>0.08</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>0.04</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0.92</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><msub><mi>v</mi><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">w</mi></mrow></msub></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>v</mi><mo>−</mo><mn>0.01</mn><msub><mi>g</mi><mi>v</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1.99</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0.96</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
@@ -1887,9 +2019,82 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><a hr
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>np.testing.assert_allclose(new_z, [<span class="fl">0.8</span>, <span class="fl">1.8</span>])</span>
 <span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>np.testing.assert_allclose([new_prediction, new_loss], [<span class="fl">4.384</span>, <span class="fl">0.189728</span>])</span>
 <span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(loss, <span class="bu">round</span>(new_loss, <span class="dv">6</span>))  <span class="co"># 0.5 0.189728</span></span></code></pre></div>
+<p><strong>손실 함수를 바꾸면 무엇이 달라질까?</strong> 방금 얻은 예측
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4.384</mn><annotation encoding="application/x-tex">4.384</annotation></semantics></math>와
+목표
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>5</mn><annotation encoding="application/x-tex">5</annotation></semantics></math>를
+고정하자. 잔차는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>0.616</mn></mrow><annotation encoding="application/x-tex">-0.616</annotation></semantics></math>이다.
+두 손실 함수가 둘째 층으로 보내는 값을 비교해 보자.</p>
+<table>
+<thead>
+<tr>
+<th>손실 함수</th>
+<th style="text-align: right;">손실값</th>
+<th style="text-align: right;">예측에 돌아오는 계수</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>제곱 손실
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>r</mi><mn>2</mn></msup><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">r^2/2</annotation></semantics></math></td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.189728</mn><annotation encoding="application/x-tex">0.189728</annotation></semantics></math></td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>0.616</mn></mrow><annotation encoding="application/x-tex">-0.616</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>절대 오차
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>r</mi><mo stretchy="false" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">\lvert r\rvert</annotation></semantics></math></td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.616</mn><annotation encoding="application/x-tex">0.616</annotation></semantics></math></td>
+<td
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p>예측이 목표보다 낮으므로 두 규칙 모두 예측을 높이는 쪽으로 이끈다.
+제곱 손실은 목표에 다가갈수록 돌아오는 계수의 크기가 작아진다. 절대
+오차는 목표에 닿기 전까지 계수의 크기가
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>이고
+정확히 목표에 닿으면 미분할 수 없다.</p>
+<p><strong>손실 함수는 그대로 두고 학습률만 바꾸면 어떨까?</strong> 처음
+가중치로 돌아가자. 제곱 손실에서 얻은 같은 기울기로 한 번씩만 움직인다.
+학습률을 절반으로 줄이면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>W</mi><mn>12</mn></msub><annotation encoding="application/x-tex">W_{12}</annotation></semantics></math>는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>0.04</mn></mrow><annotation encoding="application/x-tex">-0.04</annotation></semantics></math>가
+되고, 제곱하기 전 두 값은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.9</mn><mo>,</mo><mn>1.9</mn></mrow><annotation encoding="application/x-tex">0.9,1.9</annotation></semantics></math>가
+된다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>y</mi><mo accent="true">̂</mo></mover><mo>=</mo><mn>1.995</mn><mo>⋅</mo><msup><mn>0.9</mn><mn>2</mn></msup><mo>+</mo><mn>0.98</mn><mo>⋅</mo><msup><mn>1.9</mn><mn>2</mn></msup><mo>=</mo><mn>5.15375</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\widehat y=1.995\cdot0.9^2+0.98\cdot1.9^2=5.15375.</annotation></semantics></math></p>
+<p>이번에는 목표보다
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.15375</mn><annotation encoding="application/x-tex">0.15375</annotation></semantics></math>만큼
+높다. 아래 코드에서 두 번 모두 갱신 전의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>,</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">W,v</annotation></semantics></math>에서
+출발하는지 확인하자.</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> trial(rate):</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    first <span class="op">=</span> W <span class="op">-</span> rate <span class="op">*</span> reading[<span class="st">&quot;W&quot;</span>]</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    second <span class="op">=</span> v <span class="op">-</span> rate <span class="op">*</span> reading[<span class="st">&quot;v&quot;</span>]</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    score <span class="op">=</span> second <span class="op">@</span> ((first <span class="op">@</span> x) <span class="op">**</span> <span class="dv">2</span>)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> score, (score <span class="op">-</span> <span class="dv">5</span>) <span class="op">**</span> <span class="dv">2</span> <span class="op">/</span> <span class="dv">2</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>np.testing.assert_allclose(trial(<span class="fl">0.01</span>), [<span class="fl">4.384</span>, <span class="fl">0.189728</span>])</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>np.testing.assert_allclose(trial(<span class="fl">0.005</span>), [<span class="fl">5.15375</span>, <span class="fl">0.15375</span> <span class="op">**</span> <span class="dv">2</span> <span class="op">/</span> <span class="dv">2</span>])</span></code></pre></div>
+<p>이 한 걸음에서는 학습률
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.005</mn><annotation encoding="application/x-tex">0.005</annotation></semantics></math>일
+때 손실이 약
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.0118</mn><annotation encoding="application/x-tex">0.0118</annotation></semantics></math>로
+더 작았다. 다음 걸음에는 출발점이 달라지므로 기울기도 새로 구한다.
+<strong>손실 함수가 예측의 변화를 읽고, 역전파가 그 규칙을 두 층의
+가중치로 옮기고, 옵티마이저가 그 기울기로 다음 가중치를
+정한다.</strong></p>
 <h3 id="여러-관측과-미니배치">5.1 여러 관측과 미니배치</h3>
-<p>여러 관측을 한꺼번에 계산하려고 다시 관측 하나를 한 행에 놓자. 모형을
-분류에 쓰면 배치의 은닉값을
+<p>지금까지는 관측 하나의 오차를 제곱했다. 사진 여러 장을 보고 각각
+고양이인지 판별하려면 무엇을 바꿔야 할까? 두 층을 쓰되 편향을 넣고 첫
+층의 제곱을 하이퍼볼릭 탄젠트로 바꾸자. 둘째 층의 점수를 확률로 바꾸고,
+사진마다 구한 손실을 평균한다. 이제 관측 하나를 다시 한 행에 놓자.
+모형을 분류에 쓰면 배치의 은닉값을
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><mrow><mi mathvariant="normal">tanh</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>X</mi><msub><mi>W</mi><mn>1</mn></msub><mo>+</mo><mn mathvariant="bold">𝟏</mn><msubsup><mi>a</mi><mn>1</mn><mi mathvariant="sans-serif">𝖳</mi></msubsup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">H=\tanh(XW_1+\mathbf1a_1^{\mathsf T})</annotation></semantics></math>,
 점수를
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mi>H</mi><msub><mi>W</mi><mn>2</mn></msub><mo>+</mo><mn mathvariant="bold">𝟏</mn><msubsup><mi>a</mi><mn>2</mn><mi mathvariant="sans-serif">𝖳</mi></msubsup></mrow><annotation encoding="application/x-tex">s=HW_2+\mathbf1a_2^{\mathsf T}</annotation></semantics></math>라
@@ -2257,25 +2462,25 @@ data-preview="none">메모리 이동과 함수 수준 프로그래밍</a></p>
 언제나 쓸 수 있으므로 별도로 취급한다. 배열을 만든 직후 최대 개수를 먼저
 기록하고, 그다음에 읽기를 마친 값을 지운다. <code>reuse</code>가 참이면
 도중에 만든 값도 해당 층의 역방향에서 읽을 때까지 남겨 둔다.</p>
-<div class="sourceCode" id="cb3"><pre
-class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> schedule(saved, reuse):</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    live <span class="op">=</span> <span class="bu">set</span>(saved)</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    extra, peak <span class="op">=</span> <span class="dv">0</span>, <span class="bu">len</span>(live)</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> needed <span class="kw">in</span> (<span class="dv">3</span>, <span class="dv">2</span>, <span class="dv">1</span>):</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>        start <span class="op">=</span> <span class="bu">max</span>([<span class="dv">0</span>] <span class="op">+</span> [i <span class="cf">for</span> i <span class="kw">in</span> live <span class="cf">if</span> i <span class="op">&lt;=</span> needed])</span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> layer <span class="kw">in</span> <span class="bu">range</span>(start <span class="op">+</span> <span class="dv">1</span>, needed <span class="op">+</span> <span class="dv">1</span>):</span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>            extra <span class="op">+=</span> <span class="dv">1</span></span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>            live.add(layer)</span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>            peak <span class="op">=</span> <span class="bu">max</span>(peak, <span class="bu">len</span>(live))</span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> <span class="kw">not</span> reuse <span class="kw">and</span> layer <span class="op">-</span> <span class="dv">1</span> <span class="kw">not</span> <span class="kw">in</span> saved:</span>
-<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>                live.discard(layer <span class="op">-</span> <span class="dv">1</span>)</span>
-<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>        live.remove(needed)</span>
-<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> extra, peak</span>
-<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> schedule([], <span class="va">False</span>)[<span class="dv">0</span>] <span class="op">==</span> <span class="dv">6</span></span>
-<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> schedule([<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>], <span class="va">False</span>)[<span class="dv">0</span>] <span class="op">==</span> <span class="dv">0</span></span>
-<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> [schedule([i], <span class="va">False</span>)[<span class="dv">0</span>] <span class="cf">for</span> i <span class="kw">in</span> (<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>)] <span class="op">==</span> [<span class="dv">3</span>, <span class="dv">2</span>, <span class="dv">3</span>]</span>
-<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> [schedule([i], <span class="va">True</span>) <span class="cf">for</span> i <span class="kw">in</span> (<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>)] <span class="op">==</span> [(<span class="dv">2</span>, <span class="dv">3</span>), (<span class="dv">2</span>, <span class="dv">2</span>), (<span class="dv">2</span>, <span class="dv">2</span>)]</span></code></pre></div>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> schedule(saved, reuse):</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    live <span class="op">=</span> <span class="bu">set</span>(saved)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    extra, peak <span class="op">=</span> <span class="dv">0</span>, <span class="bu">len</span>(live)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> needed <span class="kw">in</span> (<span class="dv">3</span>, <span class="dv">2</span>, <span class="dv">1</span>):</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>        start <span class="op">=</span> <span class="bu">max</span>([<span class="dv">0</span>] <span class="op">+</span> [i <span class="cf">for</span> i <span class="kw">in</span> live <span class="cf">if</span> i <span class="op">&lt;=</span> needed])</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> layer <span class="kw">in</span> <span class="bu">range</span>(start <span class="op">+</span> <span class="dv">1</span>, needed <span class="op">+</span> <span class="dv">1</span>):</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>            extra <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>            live.add(layer)</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>            peak <span class="op">=</span> <span class="bu">max</span>(peak, <span class="bu">len</span>(live))</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> <span class="kw">not</span> reuse <span class="kw">and</span> layer <span class="op">-</span> <span class="dv">1</span> <span class="kw">not</span> <span class="kw">in</span> saved:</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>                live.discard(layer <span class="op">-</span> <span class="dv">1</span>)</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>        live.remove(needed)</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> extra, peak</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> schedule([], <span class="va">False</span>)[<span class="dv">0</span>] <span class="op">==</span> <span class="dv">6</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> schedule([<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>], <span class="va">False</span>)[<span class="dv">0</span>] <span class="op">==</span> <span class="dv">0</span></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> [schedule([i], <span class="va">False</span>)[<span class="dv">0</span>] <span class="cf">for</span> i <span class="kw">in</span> (<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>)] <span class="op">==</span> [<span class="dv">3</span>, <span class="dv">2</span>, <span class="dv">3</span>]</span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> [schedule([i], <span class="va">True</span>) <span class="cf">for</span> i <span class="kw">in</span> (<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>)] <span class="op">==</span> [(<span class="dv">2</span>, <span class="dv">3</span>), (<span class="dv">2</span>, <span class="dv">2</span>), (<span class="dv">2</span>, <span class="dv">2</span>)]</span></code></pre></div>
 <h2 id="ad-hessian">7. 기울기도 미분할 수 있을까?</h2>
 <p>입력점에서 한 방향으로 조금 움직이면 기울기는 얼마나 달라질까? 실수
 스칼라 함수
@@ -2433,7 +2638,7 @@ href="https://docs.jax.dev/en/latest/301/custom-jvp-vjp.html">JAX의
 두 코드를 똑같이 잘못 구현하면 이 검사를 통과할 수 있으므로, 원래
 프로그램을 근처에서 다시 실행하는 중앙차분도 대조한다. 차분 간격을
 바꾸어 보고 비매끄러운 경계를 가로지르지 않는 점을 고른다.</p>
-<p>4절에서 구한 첫 가중치의 기울기는
+<p>4절의 사진 예제에서 구한 첫 가중치의 기울기는
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>6</mn><annotation encoding="application/x-tex">6</annotation></semantics></math>이었다.
 이번에는 사진과 출력 계수를 모두 바꿔 보자. 첫 가중치의 기울기는 우연히
 다시
@@ -2448,83 +2653,83 @@ href="https://docs.jax.dev/en/latest/301/custom-jvp-vjp.html">JAX의
 당김을 확인한다. 각 유한차분은 미분 대상이 되는 계산을 가까운 두 점에서
 다시 실행한다. 이 코드가 아무 메시지 없이 끝나면 모든 검사를 통과한
 것이다.</p>
-<div class="sourceCode" id="cb4"><pre
-class="sourceCode python"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>step <span class="op">=</span> <span class="fl">1e-5</span></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> np.array([[[<span class="fl">2.</span>, <span class="fl">1.</span>], [<span class="fl">1.</span>, <span class="fl">0.</span>]], [[<span class="fl">0.</span>, <span class="fl">1.</span>], [<span class="fl">3.</span>, <span class="fl">2.</span>]]])</span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>W <span class="op">=</span> np.array([[<span class="fl">1.</span>], [<span class="op">-</span><span class="fl">1.</span>]])</span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>G <span class="op">=</span> np.array([[[<span class="fl">1.</span>], [<span class="op">-</span><span class="fl">2.</span>]], [[<span class="fl">4.</span>], [<span class="fl">2.</span>]]])</span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>dX <span class="op">=</span> np.arange(X.size, dtype<span class="op">=</span><span class="bu">float</span>).reshape(X.shape) <span class="op">/</span> X.size</span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>dW <span class="op">=</span> np.array([[<span class="fl">1.</span>], [<span class="fl">0.</span>]])</span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>g_X <span class="op">=</span> G <span class="op">@</span> W.T</span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>g_W <span class="op">=</span> np.einsum(<span class="st">&quot;bpc,bpj-&gt;cj&quot;</span>, X, G)</span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>change <span class="op">=</span> np.<span class="bu">sum</span>(G <span class="op">*</span> (dX <span class="op">@</span> W <span class="op">+</span> X <span class="op">@</span> dW))</span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>np.testing.assert_allclose(change, np.<span class="bu">sum</span>(g_X <span class="op">*</span> dX) <span class="op">+</span> np.<span class="bu">sum</span>(g_W <span class="op">*</span> dW))</span>
-<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>np.testing.assert_allclose(g_W[:, <span class="dv">0</span>], [<span class="dv">6</span>, <span class="dv">9</span>])</span>
-<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> array_loss(x, w):</span>
-<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.<span class="bu">sum</span>(G <span class="op">*</span> (x <span class="op">@</span> w))</span>
-<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>high <span class="op">=</span> array_loss(X <span class="op">+</span> step <span class="op">*</span> dX, W <span class="op">+</span> step <span class="op">*</span> dW)</span>
-<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>low <span class="op">=</span> array_loss(X <span class="op">-</span> step <span class="op">*</span> dX, W <span class="op">-</span> step <span class="op">*</span> dW)</span>
-<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>np.testing.assert_allclose(change, (high <span class="op">-</span> low) <span class="op">/</span> (<span class="dv">2</span> <span class="op">*</span> step))</span>
-<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>features <span class="op">=</span> np.array([<span class="fl">1.</span>, <span class="fl">2.</span>])</span>
-<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>first_weight <span class="op">=</span> np.eye(<span class="dv">2</span>)</span>
-<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>second_weight <span class="op">=</span> np.array([<span class="fl">2.</span>, <span class="fl">1.</span>])</span>
-<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a>z <span class="op">=</span> first_weight <span class="op">@</span> features</span>
-<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>hidden <span class="op">=</span> z <span class="op">**</span> <span class="dv">2</span></span>
-<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a>residual <span class="op">=</span> second_weight <span class="op">@</span> hidden <span class="op">-</span> <span class="dv">5</span></span>
-<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>g_second <span class="op">=</span> residual <span class="op">*</span> hidden</span>
-<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a>g_first <span class="op">=</span> np.outer(residual <span class="op">*</span> second_weight <span class="op">*</span> <span class="dv">2</span> <span class="op">*</span> z, features)</span>
-<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a>new_first <span class="op">=</span> first_weight <span class="op">-</span> <span class="fl">0.01</span> <span class="op">*</span> g_first</span>
-<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a>new_second <span class="op">=</span> second_weight <span class="op">-</span> <span class="fl">0.01</span> <span class="op">*</span> g_second</span>
-<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a>new_prediction <span class="op">=</span> new_second <span class="op">@</span> ((new_first <span class="op">@</span> features) <span class="op">**</span> <span class="dv">2</span>)</span>
-<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a>np.testing.assert_allclose([new_prediction, (new_prediction <span class="op">-</span> <span class="dv">5</span>) <span class="op">**</span> <span class="dv">2</span> <span class="op">/</span> <span class="dv">2</span>],</span>
-<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a>                           [<span class="fl">4.384</span>, <span class="fl">0.189728</span>])</span>
-<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> network_loss(first, second):</span>
-<span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a>    error <span class="op">=</span> second <span class="op">@</span> ((first <span class="op">@</span> features) <span class="op">**</span> <span class="dv">2</span>) <span class="op">-</span> <span class="dv">5</span></span>
-<span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> error <span class="op">**</span> <span class="dv">2</span> <span class="op">/</span> <span class="dv">2</span></span>
-<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a><span class="co"># Perturb one weight at a time at the original point.</span></span>
-<span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> index <span class="kw">in</span> np.ndindex(first_weight.shape):</span>
-<span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a>    delta <span class="op">=</span> np.zeros_like(first_weight)</span>
-<span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a>    delta[index] <span class="op">=</span> step</span>
-<span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1"></a>    high <span class="op">=</span> network_loss(first_weight <span class="op">+</span> delta, second_weight)</span>
-<span id="cb4-46"><a href="#cb4-46" aria-hidden="true" tabindex="-1"></a>    low <span class="op">=</span> network_loss(first_weight <span class="op">-</span> delta, second_weight)</span>
-<span id="cb4-47"><a href="#cb4-47" aria-hidden="true" tabindex="-1"></a>    np.testing.assert_allclose((high <span class="op">-</span> low) <span class="op">/</span> (<span class="dv">2</span> <span class="op">*</span> step), g_first[index])</span>
-<span id="cb4-48"><a href="#cb4-48" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-49"><a href="#cb4-49" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> index <span class="kw">in</span> np.ndindex(second_weight.shape):</span>
-<span id="cb4-50"><a href="#cb4-50" aria-hidden="true" tabindex="-1"></a>    delta <span class="op">=</span> np.zeros_like(second_weight)</span>
-<span id="cb4-51"><a href="#cb4-51" aria-hidden="true" tabindex="-1"></a>    delta[index] <span class="op">=</span> step</span>
-<span id="cb4-52"><a href="#cb4-52" aria-hidden="true" tabindex="-1"></a>    high <span class="op">=</span> network_loss(first_weight, second_weight <span class="op">+</span> delta)</span>
-<span id="cb4-53"><a href="#cb4-53" aria-hidden="true" tabindex="-1"></a>    low <span class="op">=</span> network_loss(first_weight, second_weight <span class="op">-</span> delta)</span>
-<span id="cb4-54"><a href="#cb4-54" aria-hidden="true" tabindex="-1"></a>    np.testing.assert_allclose((high <span class="op">-</span> low) <span class="op">/</span> (<span class="dv">2</span> <span class="op">*</span> step), g_second[index])</span>
-<span id="cb4-55"><a href="#cb4-55" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-56"><a href="#cb4-56" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> gradient(x):</span>
-<span id="cb4-57"><a href="#cb4-57" aria-hidden="true" tabindex="-1"></a>    u, v <span class="op">=</span> x</span>
-<span id="cb4-58"><a href="#cb4-58" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.array([<span class="dv">1</span> <span class="op">/</span> u <span class="op">+</span> v, u <span class="op">-</span> np.cos(v)])</span>
-<span id="cb4-59"><a href="#cb4-59" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-60"><a href="#cb4-60" aria-hidden="true" tabindex="-1"></a>point <span class="op">=</span> np.array([<span class="fl">2.</span>, <span class="fl">5.</span>])</span>
-<span id="cb4-61"><a href="#cb4-61" aria-hidden="true" tabindex="-1"></a>e2 <span class="op">=</span> np.array([<span class="fl">0.</span>, <span class="fl">1.</span>])</span>
-<span id="cb4-62"><a href="#cb4-62" aria-hidden="true" tabindex="-1"></a>delta_gradient <span class="op">=</span> (gradient(point <span class="op">+</span> step <span class="op">*</span> e2) <span class="op">-</span> gradient(point <span class="op">-</span> step <span class="op">*</span> e2)) <span class="op">/</span> (<span class="dv">2</span> <span class="op">*</span> step)</span>
-<span id="cb4-63"><a href="#cb4-63" aria-hidden="true" tabindex="-1"></a>np.testing.assert_allclose(delta_gradient, [<span class="dv">1</span>, np.sin(<span class="dv">5</span>)])</span>
-<span id="cb4-64"><a href="#cb4-64" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-65"><a href="#cb4-65" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> np.array([[<span class="fl">2.</span>, <span class="fl">1.</span>], [<span class="fl">0.</span>, <span class="fl">3.</span>]])</span>
-<span id="cb4-66"><a href="#cb4-66" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> np.array([<span class="fl">4.</span>, <span class="fl">6.</span>])</span>
-<span id="cb4-67"><a href="#cb4-67" aria-hidden="true" tabindex="-1"></a>dA <span class="op">=</span> np.array([[<span class="fl">0.</span>, <span class="fl">1.</span>], [<span class="fl">0.</span>, <span class="fl">0.</span>]])</span>
-<span id="cb4-68"><a href="#cb4-68" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.linalg.solve(A, b)</span>
-<span id="cb4-69"><a href="#cb4-69" aria-hidden="true" tabindex="-1"></a>dx <span class="op">=</span> np.linalg.solve(A, <span class="op">-</span>dA <span class="op">@</span> x)</span>
-<span id="cb4-70"><a href="#cb4-70" aria-hidden="true" tabindex="-1"></a>reading <span class="op">=</span> np.array([<span class="fl">1.</span>, <span class="fl">0.</span>])</span>
-<span id="cb4-71"><a href="#cb4-71" aria-hidden="true" tabindex="-1"></a>adjoint_solution <span class="op">=</span> np.linalg.solve(A.T, reading)</span>
-<span id="cb4-72"><a href="#cb4-72" aria-hidden="true" tabindex="-1"></a>g_A <span class="op">=</span> <span class="op">-</span>np.outer(adjoint_solution, x)</span>
-<span id="cb4-73"><a href="#cb4-73" aria-hidden="true" tabindex="-1"></a>slope <span class="op">=</span> np.<span class="bu">sum</span>(g_A <span class="op">*</span> dA)</span>
-<span id="cb4-74"><a href="#cb4-74" aria-hidden="true" tabindex="-1"></a>high <span class="op">=</span> np.linalg.solve(A <span class="op">+</span> step <span class="op">*</span> dA, b)[<span class="dv">0</span>]</span>
-<span id="cb4-75"><a href="#cb4-75" aria-hidden="true" tabindex="-1"></a>low <span class="op">=</span> np.linalg.solve(A <span class="op">-</span> step <span class="op">*</span> dA, b)[<span class="dv">0</span>]</span>
-<span id="cb4-76"><a href="#cb4-76" aria-hidden="true" tabindex="-1"></a>np.testing.assert_allclose([reading <span class="op">@</span> dx, slope, (high <span class="op">-</span> low) <span class="op">/</span> (<span class="dv">2</span> <span class="op">*</span> step)], <span class="op">-</span><span class="dv">1</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>step <span class="op">=</span> <span class="fl">1e-5</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> np.array([[[<span class="fl">2.</span>, <span class="fl">1.</span>], [<span class="fl">1.</span>, <span class="fl">0.</span>]], [[<span class="fl">0.</span>, <span class="fl">1.</span>], [<span class="fl">3.</span>, <span class="fl">2.</span>]]])</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>channel_weights <span class="op">=</span> np.array([[<span class="fl">1.</span>], [<span class="op">-</span><span class="fl">1.</span>]])</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>G <span class="op">=</span> np.array([[[<span class="fl">1.</span>], [<span class="op">-</span><span class="fl">2.</span>]], [[<span class="fl">4.</span>], [<span class="fl">2.</span>]]])</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>dX <span class="op">=</span> np.arange(X.size, dtype<span class="op">=</span><span class="bu">float</span>).reshape(X.shape) <span class="op">/</span> X.size</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>dW <span class="op">=</span> np.array([[<span class="fl">1.</span>], [<span class="fl">0.</span>]])</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>g_X <span class="op">=</span> G <span class="op">@</span> channel_weights.T</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>g_W <span class="op">=</span> np.einsum(<span class="st">&quot;bpc,bpj-&gt;cj&quot;</span>, X, G)</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>change <span class="op">=</span> np.<span class="bu">sum</span>(G <span class="op">*</span> (dX <span class="op">@</span> channel_weights <span class="op">+</span> X <span class="op">@</span> dW))</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>np.testing.assert_allclose(change, np.<span class="bu">sum</span>(g_X <span class="op">*</span> dX) <span class="op">+</span> np.<span class="bu">sum</span>(g_W <span class="op">*</span> dW))</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>np.testing.assert_allclose(g_W[:, <span class="dv">0</span>], [<span class="dv">6</span>, <span class="dv">9</span>])</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> array_loss(x, w):</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.<span class="bu">sum</span>(G <span class="op">*</span> (x <span class="op">@</span> w))</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>high <span class="op">=</span> array_loss(X <span class="op">+</span> step <span class="op">*</span> dX, channel_weights <span class="op">+</span> step <span class="op">*</span> dW)</span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>low <span class="op">=</span> array_loss(X <span class="op">-</span> step <span class="op">*</span> dX, channel_weights <span class="op">-</span> step <span class="op">*</span> dW)</span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>np.testing.assert_allclose(change, (high <span class="op">-</span> low) <span class="op">/</span> (<span class="dv">2</span> <span class="op">*</span> step))</span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>features <span class="op">=</span> np.array([<span class="fl">1.</span>, <span class="fl">2.</span>])</span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>first_weight <span class="op">=</span> np.eye(<span class="dv">2</span>)</span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>second_weight <span class="op">=</span> np.array([<span class="fl">2.</span>, <span class="fl">1.</span>])</span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a>z <span class="op">=</span> first_weight <span class="op">@</span> features</span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a>hidden <span class="op">=</span> z <span class="op">**</span> <span class="dv">2</span></span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a>residual <span class="op">=</span> second_weight <span class="op">@</span> hidden <span class="op">-</span> <span class="dv">5</span></span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a>g_second <span class="op">=</span> residual <span class="op">*</span> hidden</span>
+<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a>g_first <span class="op">=</span> np.outer(residual <span class="op">*</span> second_weight <span class="op">*</span> <span class="dv">2</span> <span class="op">*</span> z, features)</span>
+<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a>new_first <span class="op">=</span> first_weight <span class="op">-</span> <span class="fl">0.01</span> <span class="op">*</span> g_first</span>
+<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a>new_second <span class="op">=</span> second_weight <span class="op">-</span> <span class="fl">0.01</span> <span class="op">*</span> g_second</span>
+<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a>new_prediction <span class="op">=</span> new_second <span class="op">@</span> ((new_first <span class="op">@</span> features) <span class="op">**</span> <span class="dv">2</span>)</span>
+<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a>np.testing.assert_allclose([new_prediction, (new_prediction <span class="op">-</span> <span class="dv">5</span>) <span class="op">**</span> <span class="dv">2</span> <span class="op">/</span> <span class="dv">2</span>],</span>
+<span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a>                           [<span class="fl">4.384</span>, <span class="fl">0.189728</span>])</span>
+<span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> network_loss(first, second):</span>
+<span id="cb5-38"><a href="#cb5-38" aria-hidden="true" tabindex="-1"></a>    error <span class="op">=</span> second <span class="op">@</span> ((first <span class="op">@</span> features) <span class="op">**</span> <span class="dv">2</span>) <span class="op">-</span> <span class="dv">5</span></span>
+<span id="cb5-39"><a href="#cb5-39" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> error <span class="op">**</span> <span class="dv">2</span> <span class="op">/</span> <span class="dv">2</span></span>
+<span id="cb5-40"><a href="#cb5-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-41"><a href="#cb5-41" aria-hidden="true" tabindex="-1"></a><span class="co"># Perturb one weight at a time at the original point.</span></span>
+<span id="cb5-42"><a href="#cb5-42" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> index <span class="kw">in</span> np.ndindex(first_weight.shape):</span>
+<span id="cb5-43"><a href="#cb5-43" aria-hidden="true" tabindex="-1"></a>    delta <span class="op">=</span> np.zeros_like(first_weight)</span>
+<span id="cb5-44"><a href="#cb5-44" aria-hidden="true" tabindex="-1"></a>    delta[index] <span class="op">=</span> step</span>
+<span id="cb5-45"><a href="#cb5-45" aria-hidden="true" tabindex="-1"></a>    high <span class="op">=</span> network_loss(first_weight <span class="op">+</span> delta, second_weight)</span>
+<span id="cb5-46"><a href="#cb5-46" aria-hidden="true" tabindex="-1"></a>    low <span class="op">=</span> network_loss(first_weight <span class="op">-</span> delta, second_weight)</span>
+<span id="cb5-47"><a href="#cb5-47" aria-hidden="true" tabindex="-1"></a>    np.testing.assert_allclose((high <span class="op">-</span> low) <span class="op">/</span> (<span class="dv">2</span> <span class="op">*</span> step), g_first[index])</span>
+<span id="cb5-48"><a href="#cb5-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-49"><a href="#cb5-49" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> index <span class="kw">in</span> np.ndindex(second_weight.shape):</span>
+<span id="cb5-50"><a href="#cb5-50" aria-hidden="true" tabindex="-1"></a>    delta <span class="op">=</span> np.zeros_like(second_weight)</span>
+<span id="cb5-51"><a href="#cb5-51" aria-hidden="true" tabindex="-1"></a>    delta[index] <span class="op">=</span> step</span>
+<span id="cb5-52"><a href="#cb5-52" aria-hidden="true" tabindex="-1"></a>    high <span class="op">=</span> network_loss(first_weight, second_weight <span class="op">+</span> delta)</span>
+<span id="cb5-53"><a href="#cb5-53" aria-hidden="true" tabindex="-1"></a>    low <span class="op">=</span> network_loss(first_weight, second_weight <span class="op">-</span> delta)</span>
+<span id="cb5-54"><a href="#cb5-54" aria-hidden="true" tabindex="-1"></a>    np.testing.assert_allclose((high <span class="op">-</span> low) <span class="op">/</span> (<span class="dv">2</span> <span class="op">*</span> step), g_second[index])</span>
+<span id="cb5-55"><a href="#cb5-55" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-56"><a href="#cb5-56" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> gradient(x):</span>
+<span id="cb5-57"><a href="#cb5-57" aria-hidden="true" tabindex="-1"></a>    u, v <span class="op">=</span> x</span>
+<span id="cb5-58"><a href="#cb5-58" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.array([<span class="dv">1</span> <span class="op">/</span> u <span class="op">+</span> v, u <span class="op">-</span> np.cos(v)])</span>
+<span id="cb5-59"><a href="#cb5-59" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-60"><a href="#cb5-60" aria-hidden="true" tabindex="-1"></a>point <span class="op">=</span> np.array([<span class="fl">2.</span>, <span class="fl">5.</span>])</span>
+<span id="cb5-61"><a href="#cb5-61" aria-hidden="true" tabindex="-1"></a>e2 <span class="op">=</span> np.array([<span class="fl">0.</span>, <span class="fl">1.</span>])</span>
+<span id="cb5-62"><a href="#cb5-62" aria-hidden="true" tabindex="-1"></a>delta_gradient <span class="op">=</span> (gradient(point <span class="op">+</span> step <span class="op">*</span> e2) <span class="op">-</span> gradient(point <span class="op">-</span> step <span class="op">*</span> e2)) <span class="op">/</span> (<span class="dv">2</span> <span class="op">*</span> step)</span>
+<span id="cb5-63"><a href="#cb5-63" aria-hidden="true" tabindex="-1"></a>np.testing.assert_allclose(delta_gradient, [<span class="dv">1</span>, np.sin(<span class="dv">5</span>)])</span>
+<span id="cb5-64"><a href="#cb5-64" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-65"><a href="#cb5-65" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> np.array([[<span class="fl">2.</span>, <span class="fl">1.</span>], [<span class="fl">0.</span>, <span class="fl">3.</span>]])</span>
+<span id="cb5-66"><a href="#cb5-66" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> np.array([<span class="fl">4.</span>, <span class="fl">6.</span>])</span>
+<span id="cb5-67"><a href="#cb5-67" aria-hidden="true" tabindex="-1"></a>dA <span class="op">=</span> np.array([[<span class="fl">0.</span>, <span class="fl">1.</span>], [<span class="fl">0.</span>, <span class="fl">0.</span>]])</span>
+<span id="cb5-68"><a href="#cb5-68" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.linalg.solve(A, b)</span>
+<span id="cb5-69"><a href="#cb5-69" aria-hidden="true" tabindex="-1"></a>dx <span class="op">=</span> np.linalg.solve(A, <span class="op">-</span>dA <span class="op">@</span> x)</span>
+<span id="cb5-70"><a href="#cb5-70" aria-hidden="true" tabindex="-1"></a>solution_reading <span class="op">=</span> np.array([<span class="fl">1.</span>, <span class="fl">0.</span>])</span>
+<span id="cb5-71"><a href="#cb5-71" aria-hidden="true" tabindex="-1"></a>adjoint_solution <span class="op">=</span> np.linalg.solve(A.T, solution_reading)</span>
+<span id="cb5-72"><a href="#cb5-72" aria-hidden="true" tabindex="-1"></a>g_A <span class="op">=</span> <span class="op">-</span>np.outer(adjoint_solution, x)</span>
+<span id="cb5-73"><a href="#cb5-73" aria-hidden="true" tabindex="-1"></a>slope <span class="op">=</span> np.<span class="bu">sum</span>(g_A <span class="op">*</span> dA)</span>
+<span id="cb5-74"><a href="#cb5-74" aria-hidden="true" tabindex="-1"></a>high <span class="op">=</span> np.linalg.solve(A <span class="op">+</span> step <span class="op">*</span> dA, b)[<span class="dv">0</span>]</span>
+<span id="cb5-75"><a href="#cb5-75" aria-hidden="true" tabindex="-1"></a>low <span class="op">=</span> np.linalg.solve(A <span class="op">-</span> step <span class="op">*</span> dA, b)[<span class="dv">0</span>]</span>
+<span id="cb5-76"><a href="#cb5-76" aria-hidden="true" tabindex="-1"></a>np.testing.assert_allclose([solution_reading <span class="op">@</span> dx, slope, (high <span class="op">-</span> low) <span class="op">/</span> (<span class="dv">2</span> <span class="op">*</span> step)], <span class="op">-</span><span class="dv">1</span>)</span></code></pre></div>
 <p>처음에 본 두 층 신경망에서는 둘째 입력을 움직여 예측의 변화율
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4</mn><annotation encoding="application/x-tex">4</annotation></semantics></math>를
 구했다. 손실에서 거꾸로 출발했을 때는 한 번에 가중치 여섯 개의 기울기를
