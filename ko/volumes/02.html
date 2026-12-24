@@ -46582,7 +46582,10 @@ data-preview="none">28.3절</a>에서는 사진·픽셀·색 채널을 따로 �
 쪽으로 옮겨 둘 수 있다. 어느 입력 방향을 시험해도 두 방법이 같은 값을
 주게 하는 것이 <strong>그 층의 미분에 대한 수반</strong>이다. 아래에서
 이 원리를 먼저 작은 배열에 적용하고, 두 사진이 공유하는 가중치 하나의
-변화율까지 구한다.</p>
+변화율까지 구한다. 이어 같은 계산을 행렬곱과 여러 축을 가진 배열로
+넓힌다. 역전파에 필요한 값을 저장할지 다시 계산할지 따져 보고,
+마지막으로 연립방정식의 해를 구할 때도 수반을 어떻게 쓰는지
+살펴본다.</p>
 <p><a href="../notes/automatic-differentiation.html"
 class="related-reference" data-preview="none">자동미분 부록</a>에서는
 작은 프로그램을 직접 실행해 순방향과 역방향의 결과를 대조한다.</p>
@@ -47171,11 +47174,13 @@ g_\beta&amp;=-2+4+2+0=4.
 아래 식은 같은 두 평가를 기울기 배열로 적은 것이다.</p>
 <div id="eq-40a-array-adjoint-same-slope" class="numbered-equation"
 data-reference-label="(40A.15)">
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mo stretchy="false" form="prefix">⟨</mo><msub><mi>g</mi><mi>Z</mi></msub><mo>,</mo><msub><mi>D</mi><mi>w</mi></msub><mi>Z</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>e</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">]</mo><mo stretchy="false" form="postfix">⟩</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><msub><mi>g</mi><msub><mi>w</mi><mn>1</mn></msub></msub><mo>=</mo><mn>6</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mo stretchy="false" form="prefix">⟨</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>D</mi><mi>w</mi></msub><mi>Z</mi><msup><mo stretchy="false" form="postfix">)</mo><mo>*</mo></msup><msub><mi>g</mi><mi>Z</mi></msub><mo>,</mo><msub><mi>e</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">⟩</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mo stretchy="false" form="prefix">⟨</mo><msub><mi>g</mi><mi>w</mi></msub><mo>,</mo><msub><mi>e</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">⟩</mo><mo>=</mo><mn>6</mn><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mo stretchy="false" form="prefix">⟨</mo><msub><mi>g</mi><mi>Z</mi></msub><mo>,</mo><msub><mi>D</mi><mi>w</mi></msub><mi>Z</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>e</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">]</mo><mo stretchy="false" form="postfix">⟩</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>⋅</mo><mn>1</mn><mo>+</mo><mn>4</mn><mo>⋅</mo><mn>2</mn><mo>+</mo><mn>2</mn><mo>⋅</mo><mn>0</mn><mo>+</mo><mn>0</mn><mo>⋅</mo><mn>1</mn></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>6</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mo stretchy="false" form="prefix">⟨</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>D</mi><mi>w</mi></msub><mi>Z</mi><msup><mo stretchy="false" form="postfix">)</mo><mo>*</mo></msup><msub><mi>g</mi><mi>Z</mi></msub><mo>,</mo><msub><mi>e</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">⟩</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mo stretchy="false" form="prefix">⟨</mo><msub><mi>g</mi><mi>w</mi></msub><mo>,</mo><msub><mi>e</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">⟩</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>6</mn><mo>⋅</mo><mn>1</mn><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>⋅</mo><mn>0</mn><mo>=</mo><mn>6</mn><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
 \langle g_Z,D_w Z[e_1]\rangle
-&amp;=g_{w_1}=6,\\
+&amp;=(-2)\cdot1+4\cdot2+2\cdot0+0\cdot1\\
+&amp;=6,\\[4pt]
 \langle (D_w Z)^*g_Z,e_1\rangle
-&amp;=\langle g_w,e_1\rangle=6.
+&amp;=\langle g_w,e_1\rangle\\
+&amp;=6\cdot1+(-2)\cdot0=6.
 \end{aligned}</annotation></semantics></math></p>
 <a href="#eq-40a-array-adjoint-same-slope"
 class="equation-number">(40A.15)</a>
@@ -47418,10 +47423,6 @@ data-reference-label="(40A.20)">
 <a href="#eq-40a-backprop-matrix-evaluation"
 class="equation-number">(40A.20)</a>
 </div>
-<p>앞 절의 네 픽셀을 행으로 쌓고
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>Z</mi></msub><annotation encoding="application/x-tex">g_Z</annotation></semantics></math>를
-열로 펼치면, 두 채널의 기여를 모았던 계산이 바로
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>X</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>G</mi></mrow><annotation encoding="application/x-tex">X^{\mathsf T}G</annotation></semantics></math>다.</p>
 <h5 id="backprop-array-axes-end-to-end">배열의 축을 살려 수축과 그
 수반을 읽는다</h5>
 <p><strong>사진과 픽셀을 한 행 번호로 합치기 전에 어떤 축이 움직이는지
@@ -47598,7 +47599,7 @@ id="backprop-activation-checkpoints"><span id="xref-40a-5" class="heading-anchor
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>가
 필요하다.</p>
 <p>여러 층에서 이런 입력을 모두 저장하면 역방향을 시작하기도 전에
-메모리가 찰 수 있다. 두 사진에서 이미 만난 값으로 보자.</p>
+메모리가 찰 수 있다.</p>
 <p>두 사진 예에서 2층은
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>v</mi></msub><annotation encoding="application/x-tex">g_v</annotation></semantics></math>를
 구할 때
@@ -47891,6 +47892,15 @@ class="equation-number">(40A.24)</a>
 같다. 앞에서 행렬곱의 미분을 읽을 때처럼 같은 칸끼리 곱해서
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>A</mi></mrow><annotation encoding="application/x-tex">dA</annotation></semantics></math>를
 평가한다.</p>
+<p>여기서도
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>A</mi></msub><annotation encoding="application/x-tex">g_A</annotation></semantics></math>를
+구하려면 순방향에서 구한 해
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>가
+필요하다. 앞 절에서 본 것처럼
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>를
+저장해 두거나, 필요할 때
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>x</mi><mo>=</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">Ax=b</annotation></semantics></math>를
+다시 풀어야 한다.</p>
 <p><strong>두 미지수로 확인하자.</strong>
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">A=\begin{pmatrix}2&amp;1\\0&amp;3\end{pmatrix}</annotation></semantics></math>,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>6</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">b=\begin{pmatrix}4\\6\end{pmatrix}</annotation></semantics></math>이면

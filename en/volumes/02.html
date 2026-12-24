@@ -36908,7 +36908,10 @@ also move the rule that reads output changes back to the input. The
 <strong>adjoint of the layer’s derivative</strong> makes the two
 readings agree for every input direction. We first apply this idea to
 small arrays, then compute a rate of change for a weight shared by two
-images.</p>
+images. We then extend the calculation to matrix products and arrays
+with several axes. We ask which values to save and which to recompute
+during the backward pass. Finally, we see how to use the adjoint when
+solving a linear system.</p>
 <p>The <a href="../../ko/notes/automatic-differentiation.html"
 class="related-reference" data-preview="none">automatic differentiation
 note (Korean)</a> runs a small program and compares the results of
@@ -37549,11 +37552,13 @@ back to the weight. The equation below writes the same two evaluations
 using gradient arrays.</p>
 <div id="eq-40a-array-adjoint-same-slope" class="numbered-equation"
 data-reference-label="(40A.15)">
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mo stretchy="false" form="prefix">⟨</mo><msub><mi>g</mi><mi>Z</mi></msub><mo>,</mo><msub><mi>D</mi><mi>w</mi></msub><mi>Z</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>e</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">]</mo><mo stretchy="false" form="postfix">⟩</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><msub><mi>g</mi><msub><mi>w</mi><mn>1</mn></msub></msub><mo>=</mo><mn>6</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mo stretchy="false" form="prefix">⟨</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>D</mi><mi>w</mi></msub><mi>Z</mi><msup><mo stretchy="false" form="postfix">)</mo><mo>*</mo></msup><msub><mi>g</mi><mi>Z</mi></msub><mo>,</mo><msub><mi>e</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">⟩</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mo stretchy="false" form="prefix">⟨</mo><msub><mi>g</mi><mi>w</mi></msub><mo>,</mo><msub><mi>e</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">⟩</mo><mo>=</mo><mn>6</mn><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mo stretchy="false" form="prefix">⟨</mo><msub><mi>g</mi><mi>Z</mi></msub><mo>,</mo><msub><mi>D</mi><mi>w</mi></msub><mi>Z</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>e</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">]</mo><mo stretchy="false" form="postfix">⟩</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>⋅</mo><mn>1</mn><mo>+</mo><mn>4</mn><mo>⋅</mo><mn>2</mn><mo>+</mo><mn>2</mn><mo>⋅</mo><mn>0</mn><mo>+</mo><mn>0</mn><mo>⋅</mo><mn>1</mn></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>6</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mo stretchy="false" form="prefix">⟨</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>D</mi><mi>w</mi></msub><mi>Z</mi><msup><mo stretchy="false" form="postfix">)</mo><mo>*</mo></msup><msub><mi>g</mi><mi>Z</mi></msub><mo>,</mo><msub><mi>e</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">⟩</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mo stretchy="false" form="prefix">⟨</mo><msub><mi>g</mi><mi>w</mi></msub><mo>,</mo><msub><mi>e</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">⟩</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>6</mn><mo>⋅</mo><mn>1</mn><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>⋅</mo><mn>0</mn><mo>=</mo><mn>6</mn><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
 \langle g_Z,D_w Z[e_1]\rangle
-&amp;=g_{w_1}=6,\\
+&amp;=(-2)\cdot1+4\cdot2+2\cdot0+0\cdot1\\
+&amp;=6,\\[4pt]
 \langle (D_w Z)^*g_Z,e_1\rangle
-&amp;=\langle g_w,e_1\rangle=6.
+&amp;=\langle g_w,e_1\rangle\\
+&amp;=6\cdot1+(-2)\cdot0=6.
 \end{aligned}</annotation></semantics></math></p>
 <a href="#eq-40a-array-adjoint-same-slope"
 class="equation-number">(40A.15)</a>
@@ -37812,10 +37817,6 @@ data-reference-label="(40A.20)">
 <a href="#eq-40a-backprop-matrix-evaluation"
 class="equation-number">(40A.20)</a>
 </div>
-<p>Stack the four pixels from the previous section as rows and flatten
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>Z</mi></msub><annotation encoding="application/x-tex">g_Z</annotation></semantics></math>
-into a column. The two channel sums we computed are precisely
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>X</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>G</mi></mrow><annotation encoding="application/x-tex">X^{\mathsf T}G</annotation></semantics></math>.</p>
 <h5 id="backprop-array-axes-end-to-end">Read the contraction and its
 adjoint with the axes intact</h5>
 <p><strong>Can we see what happens to the axes before combining image
@@ -38001,7 +38002,7 @@ too. Sending
 back to the input requires the original
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>.</p>
 <p>If we save every layer’s input, we may run out of memory before the
-backward pass starts. Consider two values from our example.</p>
+backward pass starts.</p>
 <p>In the two-image example, Layer 2 reads
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>
 to compute
@@ -38312,6 +38313,15 @@ Evaluate it on
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>A</mi></mrow><annotation encoding="application/x-tex">dA</annotation></semantics></math>
 by multiplying matching entries and adding, as we did for matrix
 multiplication.</p>
+<p>Here too, computing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>A</mi></msub><annotation encoding="application/x-tex">g_A</annotation></semantics></math>
+requires the solution
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+from the forward pass. As in the previous section, we can save
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+or solve
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>x</mi><mo>=</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">Ax=b</annotation></semantics></math>
+again when we need it.</p>
 <p><strong>Check this with two unknowns.</strong> With
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">A=\begin{pmatrix}2&amp;1\\0&amp;3\end{pmatrix}</annotation></semantics></math>
 and
