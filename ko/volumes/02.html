@@ -47003,25 +47003,254 @@ data-reference-label="(40A.5)">
 <a href="#eq-40a-reverse-mode-two-pullbacks"
 class="equation-number">(40A.5)</a>
 </div>
-<p><strong>가운데에서 두 계산은 어떻게 만날까?</strong> 아래 그림의
-위쪽은 왼쪽의 입력 변화
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\delta x</annotation></semantics></math>에서
-시작한다. 아래쪽은 오른쪽에서 손실의 변화를 읽는
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ℓ</mi><mi>y</mi></msub><annotation encoding="application/x-tex">\ell_y</annotation></semantics></math>로
-시작한다. 둘째 층이
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mn>1</mn></msub><mi>δ</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">T_1\delta x</annotation></semantics></math>를
-받아야 앞으로 갈 수 있듯이, 첫 층은 둘째 층에서 돌아온
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ℓ</mi><mi>m</mi></msub><annotation encoding="application/x-tex">\ell_m</annotation></semantics></math>을
-받아야 뒤로 갈 수 있다.</p>
-<figure id="fig-40a-two-layer-reading">
-<img src="../../assets/backprop-two-layer-reading.svg"
-class="caption-below"
-alt="입력 변화는 첫 층의 미분과 둘째 층의 미분을 차례로 거친다. 손실을 읽는 규칙은 둘째 층부터 첫 층으로 돌아온다. 각 열에서 아래 규칙으로 위 변화를 읽으면 손실의 일차 변화가 같다." />
-<figcaption><a href="#fig-40a-two-layer-reading"
-class="figure-number">그림 40A.1</a> 입력 변화는 첫 층의 미분과 둘째
-층의 미분을 차례로 거친다. 손실을 읽는 규칙은 둘째 층부터 첫 층으로
-돌아온다. 각 열에서 아래 규칙으로 위 변화를 읽으면 손실의 일차 변화가
-같다.</figcaption>
+<p><strong>세 열에서 정말 같은 수가 나올까?</strong> 아래 그림에서는
+다음 예제의 두 연산을 미리 써 보자. 첫 층은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(a,b)</annotation></semantics></math>를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>+</mo><mn>2</mn><mi>b</mi><mo>,</mo><mn>3</mn><mi>a</mi><mo>+</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(a+2b,3a+b)</annotation></semantics></math>로
+보낸다. 둘째 층은 두 중간값
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mn>1</mn></msub><mo>,</mo><msub><mi>u</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">u_1,u_2</annotation></semantics></math>로
+손실
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><msub><mi>u</mi><mn>1</mn></msub><msub><mi>u</mi><mn>2</mn></msub><mo>+</mo><msub><mi>u</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">L=u_1u_2+u_1</annotation></semantics></math>을
+계산한다. 입력
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,1)</annotation></semantics></math>에서
+중간값은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(3,4)</annotation></semantics></math>다.
+여기서는 출력
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>가
+손실
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>
+자체이므로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ℓ</mi><mi>y</mi></msub><annotation encoding="application/x-tex">\ell_y</annotation></semantics></math>의
+계수는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>이다.</p>
+<p><strong>다음</strong>을 눌러 위쪽은 왼쪽의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mi>x</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\delta x=(0,1)</annotation></semantics></math>에서,
+아래쪽은 오른쪽의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ℓ</mi><mi>y</mi></msub><annotation encoding="application/x-tex">\ell_y</annotation></semantics></math>에서
+시작하자. 첫 층은 선형이어서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mn>1</mn></msub><annotation encoding="application/x-tex">T_1</annotation></semantics></math>은
+첫 층과 같다. 둘째 층은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(3,4)</annotation></semantics></math>에서
+미분하므로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mn>2</mn></msub><annotation encoding="application/x-tex">T_2</annotation></semantics></math>는
+두 변화에 각각
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">4+1=5</annotation></semantics></math>와
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3</mn><annotation encoding="application/x-tex">3</annotation></semantics></math>을
+곱해 더한다. 각 열의 위아래가 채워질 때마다 아래 규칙으로 위 변화를 읽어
+보자.</p>
+<figure id="fig-40a-two-layer-reading"
+class="numbered-figure caption-below">
+<!-- shared-html: two-layer-reading -->
+<div class="book-animation" data-bp-pair>
+  <style>
+    [data-bp-pair] { max-width:38rem; padding:0.55rem; }
+    [data-bp-pair] svg { font:600 21px var(--book-sans),sans-serif; text-anchor:middle; fill:#233a32 }
+    [data-bp-pair] .bf-math { font:italic 26px Georgia,'Times New Roman',serif }
+    [data-bp-pair] .bf-num { font:700 24px Georgia,serif }
+    [data-bp-pair] .bf-dot { font:600 21px Georgia,serif }
+    [data-bp-pair] [data-box].now rect { stroke-width:3.5 }
+    [data-bp-pair] [data-hop].now { animation:bf-travel .75s ease-out }
+    [data-bp-pair] [data-read].now { animation:bf-reveal .55s ease-out }
+    @keyframes bf-travel { from { translate:var(--bf-from) 0;opacity:0 } to { translate:0 0;opacity:1 } }
+    @keyframes bf-reveal { from {opacity:.12} to {opacity:1} }
+    @media(prefers-reduced-motion:reduce){[data-bp-pair] .now { animation:none!important } }
+    [data-bp-pair] .animation-status { width:100%;min-height:5.2em; }
+    [data-bp-pair] .animation-buttons button { padding:0.35rem 0.56rem }
+    [data-bp-pair] button:disabled { opacity:.55; cursor:default }
+    [data-bp-pair] input { width:100%;height:30px;display:block;margin:0;accent-color:#315846 }
+    [data-bp-pair] [data-jump] {cursor:pointer}
+    @media print { [data-bp-pair] .animation-controls {display:none} }
+  </style>
+  <svg viewBox="0 0 600 374" width="600" height="374" role="img" aria-labelledby="bp-pair-heading bp-pair-desc">
+    <title id="bp-pair-heading">두 층에서 같은 손실 변화를 읽는 세 자리</title>
+    <desc id="bp-pair-desc">위쪽은 입력에서 출력으로, 아래쪽은 손실에서 입력으로 돌아온다. 세 열의 평가값은 모두 13이다.</desc>
+    <text x="9" y="27" text-anchor="start" fill="#105e50">변화 →</text>
+    <text x="591" y="27" text-anchor="end" fill="#105e50">첫 층 → 둘째 층</text>
+    <text x="188" y="165" fill="#804019">← 규칙</text>
+    <text x="412" y="165" fill="#804019">역방향</text>
+    <g data-box="0" transform="translate(6 42)">
+      <rect width="140" height="88" rx="10" fill="#e6f3ed" stroke="#105e50"/>
+      <text x="70" y="24" class="bf-label" fill="#105e50">입력</text>
+      <text x="70" y="51" class="bf-math">δx</text>
+      <text x="70" y="77" class="bf-num">(0, 1)</text>
+    </g>
+    <g data-hop="1" transform="translate(188 87)" fill="#136758">
+      <text y="-12" class="bf-math">T₁</text>
+      <g transform="scale(1 1)">
+        <path d="M-33 0H20" stroke="#136758" stroke-width="3"/>
+        <path d="M17 -8L33 0 17 8Z"/>
+      </g>
+    </g>
+    <g data-box="1" transform="translate(230 42)">
+      <rect width="140" height="88" rx="10" fill="#e6f3ed" stroke="#105e50"/>
+      <text x="70" y="24" class="bf-label" fill="#105e50">중간</text>
+      <text x="70" y="51" class="bf-math">T₁δx</text>
+      <text x="70" y="77" class="bf-num">(2, 1)</text>
+    </g>
+    <g data-hop="2" transform="translate(412 87)" fill="#136758">
+      <text y="-12" class="bf-math">T₂</text>
+      <g transform="scale(1 1)">
+        <path d="M-33 0H20" stroke="#136758" stroke-width="3"/>
+        <path d="M17 -8L33 0 17 8Z"/>
+      </g>
+    </g>
+    <g data-box="2" transform="translate(454 42)">
+      <rect width="140" height="88" rx="10" fill="#e6f3ed" stroke="#105e50"/>
+      <text x="70" y="24" class="bf-label" fill="#105e50">출력</text>
+      <text x="70" y="51" class="bf-math">T₂T₁δx</text>
+      <text x="70" y="77" class="bf-num">13</text>
+    </g>
+    <g data-box="3" transform="translate(454 183)">
+      <rect width="140" height="88" rx="10" fill="#fff0df" stroke="#804019"/>
+      <text x="70" y="24" class="bf-label" fill="#804019">손실 규칙</text>
+      <text x="70" y="50" style="font-size:23px" class="bf-math">ℓ<tspan dy="5" font-size="17">y</tspan><tspan dy="-5">&#8203;</tspan></text>
+      <text x="70" y="77" class="bf-num">1</text>
+    </g>
+    <g data-hop="4" transform="translate(412 229)" fill="#8a461d">
+      <text y="-12" class="bf-math">T₂′</text>
+      <g transform="scale(-1 1)">
+        <path d="M-33 0H20" stroke="#8a461d" stroke-width="3"/>
+        <path d="M17 -8L33 0 17 8Z"/>
+      </g>
+    </g>
+    <g data-box="4" transform="translate(230 183)">
+      <rect width="140" height="88" rx="10" fill="#fff0df" stroke="#804019"/>
+      <text x="70" y="24" class="bf-label" fill="#804019">중간 규칙</text>
+      <text x="70" y="50" style="font-size:23px" class="bf-math">ℓ<tspan dy="5" font-size="17">m</tspan><tspan dy="-5">&#8203;</tspan> = T₂′ℓ<tspan dy="5" font-size="17">y</tspan><tspan dy="-5">&#8203;</tspan></text>
+      <text x="70" y="77" class="bf-num">(5, 3)</text>
+    </g>
+    <g data-hop="5" transform="translate(188 229)" fill="#8a461d">
+      <text y="-12" class="bf-math">T₁′</text>
+      <g transform="scale(-1 1)">
+        <path d="M-33 0H20" stroke="#8a461d" stroke-width="3"/>
+        <path d="M17 -8L33 0 17 8Z"/>
+      </g>
+    </g>
+    <g data-box="5" transform="translate(6 183)">
+      <rect width="140" height="88" rx="10" fill="#fff0df" stroke="#804019"/>
+      <text x="70" y="24" class="bf-label" fill="#804019">입력 규칙</text>
+      <text x="70" y="50" style="font-size:23px" class="bf-math">ℓ<tspan dy="5" font-size="17">x</tspan><tspan dy="-5">&#8203;</tspan> = T₁′ℓ<tspan dy="5" font-size="17">m</tspan><tspan dy="-5">&#8203;</tspan></text>
+      <text x="70" y="77" class="bf-num">(14, 13)</text>
+    </g>
+    <g data-read="5" transform="translate(76 0)">
+      <path d="M0 130V183 M0 271V298" stroke="#526b60" stroke-dasharray="4 4" stroke-width="2"/>
+      <rect y="143" x="-24" width="48" height="27" rx="12" fill="#244b40"/>
+      <text y="164" fill="white" class="bf-num">13</text>
+      <text y="319" class="bf-dot">14×0 + 13×1</text>
+    </g>
+    <g data-read="4" transform="translate(300 0)">
+      <path d="M0 130V183 M0 271V298" stroke="#526b60" stroke-dasharray="4 4" stroke-width="2"/>
+      <rect y="143" x="-24" width="48" height="27" rx="12" fill="#244b40"/>
+      <text y="164" fill="white" class="bf-num">13</text>
+      <text y="319" class="bf-dot">5×2 + 3×1</text>
+    </g>
+    <g data-read="3" transform="translate(524 0)">
+      <path d="M0 130V183 M0 271V298" stroke="#526b60" stroke-dasharray="4 4" stroke-width="2"/>
+      <rect y="143" x="-24" width="48" height="27" rx="12" fill="#244b40"/>
+      <text y="164" fill="white" class="bf-num">13</text>
+      <text y="319" class="bf-dot">1×13</text>
+    </g>
+    <rect x="6" y="334" width="588" height="38" rx="9" fill="#e6f3ed"/>
+    <text x="300" y="360" data-summary>손실의 변화율  13 = 13 = 13</text>
+  </svg>
+  <div class="animation-controls" hidden>
+    <div class="animation-buttons">
+      <button type="button" data-play>재생</button>
+      <button type="button" data-prev class="animation-secondary">이전</button>
+      <button type="button" data-next class="animation-secondary">다음</button>
+      <button type="button" data-reset class="animation-secondary">처음</button>
+    </div>
+    <label class="animation-instructions" style="display:block">계산 순서
+      <input type="range" min="0" max="5" step="1" value="0">
+    </label>
+    <p class="animation-status" role="status" aria-atomic="true"></p>
+  </div>
+</div>
+<script>
+(() => {
+  const root = document.currentScript.closest('figure')?.querySelector('[data-bp-pair]') || document.querySelector('[data-bp-pair]');
+  if (!root || root.dataset.ready) return;
+  const find = selector => root.querySelector(selector);
+  const slider = find('input'), play = find('[data-play]');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const messages = [
+    '둘째 입력만 바꾼다. 첫째 성분의 변화율은 0, 둘째는 1이다.',
+    '첫 층은 행렬 A의 둘째 열을 보낸다. 두 중간값의 변화율은 2와 1이다.',
+    '둘째 층에서 곱은 4×2 + 3×1 = 11을 보낸다. 여기에 첫 성분의 변화율 2를 더하면 13이다.',
+    '손실의 변화는 그대로 읽으므로 계수는 1이다. 오른쪽 열에서 1×13 = 13을 얻는다.',
+    '곱에서 돌아온 4와 덧셈에서 돌아온 1을 합치면 5다. 둘째 계수는 3이다. 가운데 열에서 5×2 + 3×1 = 13이다.',
+    '첫 층의 전치로 두 계수 5와 3을 옮기면 14와 13이다. 왼쪽에서 14×0 + 13×1 = 13이다. 세 열이 모두 일치한다.'
+  ];
+  const phase = ['입력 방향','첫 층을 통과','손실에 도착','출력에서 읽기','중간에서 읽기','입력에서 읽기'];
+  const summary = find('[data-summary]');
+  const complete = summary.textContent;
+  let index=0, timer=null;
+  function pause() {
+    clearInterval(timer);
+    timer=null;
+    play.textContent = index===5 ? '다시 재생' : '재생';
+  }
+  function draw(i) {
+    index=i;
+    root.style.setProperty('--bf-from', i<3?'-14px':'14px');
+    for (const el of root.querySelectorAll('[data-box],[data-hop],[data-read]')) {
+      const n = Number(el.dataset.box ?? el.dataset.hop ?? el.dataset.read);
+      el.classList.toggle('now',n===i);
+      if(el.hasAttribute('data-box')){
+        el.querySelector('.bf-num').textContent=n<=i?el.dataset.value:'·';
+      }else{
+        el.style.opacity=n<=i?'1':el.hasAttribute('data-hop')?'0.38':'0';
+      }
+    }
+    summary.textContent = i===5 ? complete : (i+1)+' / 6   '+phase[i];
+    const status = (i+1)+' / 6   '+messages[i];
+    find('desc').textContent=status;
+    find('.animation-status').textContent=status;
+    slider.value=i;
+    slider.setAttribute('aria-valuetext',summary.textContent);
+    find('[data-prev]').disabled=i===0;
+    find('[data-next]').disabled=i===5;
+    if (i===5) pause();
+    else if (timer===null) play.textContent='재생';
+  }
+  function seek(i){pause();draw(i);}
+  for(const el of root.querySelectorAll('[data-box],[data-hop],[data-read]')){
+    el.dataset.jump=el.dataset.box ?? el.dataset.hop ?? el.dataset.read;
+    if(el.hasAttribute('data-box')) el.dataset.value=el.querySelector('.bf-num').textContent;
+  }
+  find('svg').addEventListener('click',event=>{
+    const item=event.target.closest('[data-jump]');
+    if(item)seek(Number(item.dataset.jump));
+  });
+  play.onclick=()=>{
+    if(timer!==null){pause();return;}
+    if(index===5) draw(0);
+    timer=setInterval(()=>draw(index+1),motion.matches?5600:4300);
+    play.textContent='정지';
+  };
+  find('[data-prev]').onclick=()=>seek(Math.max(0,index-1));
+  find('[data-next]').onclick=()=>seek(Math.min(5,index+1));
+  find('[data-reset]').onclick=()=>seek(0);
+  slider.oninput=()=>seek(Number(slider.value));
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});
+  window.addEventListener('beforeprint',()=>{pause();const old=index;draw(5);root.dataset.printBack=old;});
+  window.addEventListener('afterprint',()=>draw(Number(root.dataset.printBack??index)));
+  draw(0);
+  root.dataset.ready='yes';
+  find('.animation-controls').hidden=false;
+})();
+</script>
+<figcaption><p><a href="#fig-40a-two-layer-reading"
+class="figure-number">그림 40A.1</a> 둘째 입력만 움직이는 방향에서
+손실의 변화율은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>13</mn><annotation encoding="application/x-tex">13</annotation></semantics></math>이다.
+오른쪽에서는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>⋅</mo><mn>13</mn></mrow><annotation encoding="application/x-tex">1\cdot13</annotation></semantics></math>,
+가운데에서는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>⋅</mo><mn>2</mn><mo>+</mo><mn>3</mn><mo>⋅</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">5\cdot2+3\cdot1</annotation></semantics></math>,
+왼쪽에서는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>14</mn><mo>⋅</mo><mn>0</mn><mo>+</mo><mn>13</mn><mo>⋅</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">14\cdot0+13\cdot1</annotation></semantics></math>로
+같은 값을 읽는다.</p></figcaption>
 </figure>
 <p><strong>같은 값이 두 갈래에서 쓰이면 무엇을 돌려받을까?</strong> 두
 갈래에서 같은 변화
