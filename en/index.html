@@ -204,8 +204,10 @@
 
     body {
       box-sizing: border-box;
-      max-width: 88rem;
-      padding: 3rem clamp(1.25rem, 10vw, 9rem) 5rem;
+      --book-width: 88rem;
+      --book-gutter: clamp(1.25rem, 10vw, 9rem);
+      max-width: var(--book-width);
+      padding: 3rem var(--book-gutter) 5rem;
       font-size: 1.0625rem;
       line-height: 1.75;
       word-break: keep-all;
@@ -730,6 +732,14 @@
       border-radius: 0.65rem;
       background: #fffff8;
       box-shadow: 0 2px 8px #20393022;
+    }
+
+    /* Leave one rem beyond the outer edge of the margin notes. */
+    @media screen and (min-width: 76rem) {
+      .page-jump {
+        left: calc((100% + min(100%, var(--book-width))) / 2 - var(--book-gutter) + 1rem);
+        right: auto;
+      }
     }
 
     .page-jump button {
