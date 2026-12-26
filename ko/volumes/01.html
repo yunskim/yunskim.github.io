@@ -3650,9 +3650,9 @@ class="equation-number">(6.1)</a>
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>를
 하면 앞면의 맨 윗줄이 왼쪽 면으로 간다. 이어서 같은 동작을 하면 그 줄은
 뒷면, 오른쪽 면, 앞면 순으로 돌아온다. 전개도에는 큐브의 여섯 면이
-한눈에 보인다. 옆면의 색칠한 윗줄을 따라가고, 윗면에서는 별표가 어느
-칸으로 옮겨 가는지 보자. 아래 그림에서 전개도의 한 칸은 원 두 개가
-만나는 점 하나에 대응한다.
+한눈에 보인다. 처음에는 옆면의 윗줄에 있는 번호와 윗면의 별표를 따라가
+보자. 아래 그림에서 전개도의 한 칸은 원 두 개가 만나는 점 하나에
+대응한다.
 <input type="checkbox" id="sn-6-cube-turn" class="margin-toggle"><label for="sn-6-cube-turn" class="sidenote-number" aria-label="큐브 회전 출처 열기">2</label><span
 class="sidenote"><sup>2</sup> 면과 회전의 표기는 <a
 href="https://web.mit.edu/sp.268/www/2010/rubik.pdf#page=1">MIT의 루빅스
@@ -3663,6 +3663,13 @@ href="https://stockton.edu/dean-of-students/documents/RubiksCubesandGroupTheoryf
 <figure id="fig-6-cube-turn" class="numbered-figure">
 <!-- shared-html: cube-turn -->
 <div id="cube-turn-demo" class="book-animation">
+  <style>
+    #cube-turn-demo [data-face][aria-pressed="false"] {background:#f6f7f2;color:#263b35}
+    #cube-turn-demo [data-face][aria-pressed="true"] {background:#225848;color:white}
+    #cube-turn-demo [data-face="F"][aria-pressed="true"] {background:#406099}
+    #cube-turn-demo [data-face="R"][aria-pressed="true"] {background:#98603b}
+    #cube-turn-demo button {padding:.4rem .56rem;min-height:44px}
+  </style>
   <svg viewBox="0 0 360 286" width="360" height="286" role="img" aria-labelledby="cube-net-title cube-net-desc">
     <title id="cube-net-title">루빅스 큐브의 여섯 면을 펼친 그림</title>
     <desc id="cube-net-desc">가운데 줄에 왼쪽, 앞, 오른쪽, 뒤 면이 있고, 앞면 위와 아래에 윗면과 아랫면이 있다. 회전하면 옆면 네 곳의 색칠한 윗줄이 통째로 옮겨 가고, 윗면의 별도 자리를 바꾼다. 나머지 칸은 제자리에 있다.</desc>
@@ -3778,12 +3785,17 @@ href="https://stockton.edu/dean-of-students/documents/RubiksCubesandGroupTheoryf
     </g>
   </svg>
   <div class="animation-controls" data-cube-controls hidden>
-    <div class="animation-buttons">
+    <div class="animation-buttons" role="group" aria-label="돌릴 면">
+      <button type="button" data-face="U" aria-pressed="true">윗면 U</button>
+      <button type="button" data-face="F" aria-pressed="false">앞면 F</button>
+      <button type="button" data-face="R" aria-pressed="false">오른쪽 면 R</button>
+    </div>
+    <div class="animation-buttons" style="margin-top:.5rem">
       <button type="button" data-cube-turn="1">시계 방향 U</button>
       <button type="button" data-cube-turn="-1">반시계 방향 U⁻¹</button>
       <button type="button" data-cube-reset class="animation-secondary">초기화</button>
     </div>
-    <p data-cube-status role="status" class="animation-status">처음 배치입니다. 윗줄 번호는 앞 1, 왼쪽 2, 뒤 3, 오른쪽 4입니다.</p>
+    <p data-cube-status role="status" class="animation-status"></p>
   </div>
 </div>
 <script>
@@ -3791,93 +3803,140 @@ href="https://stockton.edu/dean-of-students/documents/RubiksCubesandGroupTheoryf
   const demo = document.getElementById("cube-turn-demo");
   const controls = demo.querySelector("[data-cube-controls]");
   const status = demo.querySelector("[data-cube-status]");
-  const slots = Array.from({length:21});
-  for(const dot of demo.querySelectorAll('[data-orbit]')) {
-    const {cx,cy,r}=dot;
-    slots[Number(dot.dataset.orbit)]={dot,x:cx.baseVal.value,y:cy.baseVal.value,r:r.baseVal.value};
+  const [net,graph]=demo.querySelectorAll("svg");
+  const rings=[...graph.querySelectorAll("circle[stroke]")];
+  const dots=[...graph.querySelectorAll("circle[fill]")];
+  const faces=["F","L","B","R","U","D"];
+  const axes={U:1,F:2,R:0};
+  const names={U:"윗면 · 위쪽 초록 원",F:"앞면 · 왼쪽 아래 파란 원",R:"오른쪽 면 · 오른쪽 아래 갈색 원"};
+  const colors=["#a34a21","#74478b","#1b6995","#44732c","#145946","#fafafa"];
+  const origins=[[101,106],[15,106],[273,106],[187,106],[101,18],[101,194]];
+  const marks=new Map([[1,"1"],[10,"2"],[19,"3"],[28,"4"],[37,"★"]]);
+  const selectors=controls.querySelectorAll("[data-face]");
+  const buttons=controls.querySelectorAll("[data-cube-turn]");
+  const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+  function svg(parent,tag,attrs){
+    const el=document.createElementNS("http://www.w3.org/2000/svg",tag);
+    for(const [key,value] of Object.entries(attrs)) el.setAttribute(key,value);
+    parent.append(el);
+    return el;
   }
-  const tokens = new Map([...demo.querySelectorAll('[data-token]')].map(el=>[Number(el.dataset.token),el]));
-  const netTop = demo.querySelector("[data-net-top]");
-  const netRows = [...demo.querySelectorAll("[data-net-side]")];
-  const faces = ["F", "L", "B", "R"];
-  const netSideX = [101, 15, 273, 187];
-  const netTopPositions = [[137, 30], [161, 54], [137, 78], [113, 54]];
-
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  let turns = 0;
-  let frame = null;
-
-  const wrap = (index) => (index % 4 + 4) % 4;
-  // A quarter turn sends (row, column) to (column, 2-row) on U.
-  function destination(id,step) {
-    if(id>=9) return 9+3*wrap(Math.floor((id-9)/3)+step)+id%3;
-    for(let n=0;n<wrap(step);n++) id=3*(id%3)+2-Math.floor(id/3);
-    return id;
-  }
-  function draw(step, direction = 0, progress = 0) {
-    slots.forEach(({dot},id)=>{
-      const from=slots[destination(id,step)];
-      const to=slots[destination(id,step+direction)];
-      const blend=key=>from[key]+progress*(to[key]-from[key]);
-      const x=blend('x'), y=blend('y'), radius=blend('r');
-      dot.setAttribute('cx',x);
-      dot.setAttribute('cy',y);
-      dot.setAttribute('r',radius);
-      const label=tokens.get(id);
-      if(label){
-        label.setAttribute('x',x);
-        label.setAttribute('y',y+radius*.36);
-        label.setAttribute('font-size',radius*1.16);
-      }
-    });
-  }
-
-  function settle(step) {
-    turns = wrap(step);
-    frame = null;
-    draw(turns);
-    const [x, y] = netTopPositions[turns];
-    netTop.setAttribute("transform", "translate(" + x + " " + y + ")");
-    netRows.forEach((row, index) => {
-      const slot = wrap(index + turns);
-      row.setAttribute("transform", "translate(" + netSideX[slot] + " 106)");
-      row.dataset.face = faces[slot];
-    });
-    const faceNames = ["앞", "왼쪽", "뒤", "오른쪽"];
-    const order = faceNames.map((face, slot) => face + " " + (wrap(slot - turns) + 1)).join(", ");
-    const summary = turns === 0 ? "처음 배치입니다." : "시계 방향 " + turns + "번과 같은 배치입니다.";
-    status.textContent = summary + " 윗줄 번호는 " + order + "입니다.";
-  }
-
-  function turn(direction) {
-    if (frame !== null) return;
-    if (reducedMotion.matches) {
-      settle(turns + direction);
-      return;
-    }
-    let start;
-    function animate(now) {
-      start ??= now;
-      const time = Math.min((now - start) / 420, 1);
-      if (time === 1) {
-        settle(turns + direction);
-        return;
-      }
-      draw(turns, direction, time * time * (3 - 2 * time));
-      frame = requestAnimationFrame(animate);
-    }
-    frame = requestAnimationFrame(animate);
-  }
-
-  for (const button of controls.querySelectorAll("[data-cube-turn]")) {
-    button.addEventListener("click", () => turn(Number(button.dataset.cubeTurn)));
-  }
-  controls.querySelector("[data-cube-reset]").addEventListener("click", () => {
-    if (frame !== null) cancelAnimationFrame(frame);
-    settle(0);
+  // Right, up, front coordinates. The coordinate ±2 identifies the sticker face.
+  const slots=dots.map((dot,id)=>{
+    const side=Math.floor(id/9), a=id%3-1, b=1-Math.floor(id%9/3);
+    const xyz=[[a,b,2],[-2,b,a],[-a,b,-2],[2,b,-a],[a,2,-b],[a,-2,b]][side];
+    const [left,top]=origins[side];
+    return {xyz,x:dot.cx.baseVal.value,y:dot.cy.baseVal.value,
+            u:left+24*(a+1)+12,v:top+24*(1-b)+12};
   });
-  settle(0);
-  controls.hidden = false;
+  const lookup=new Map(slots.map((slot,id)=>[slot.xyz.join(),id]));
+  function rotate(id,axis,sign){
+    const v=slots[id].xyz.slice();
+    if(v[axis]<=0) return id;
+    const j=(axis+1)%3, k=(axis+2)%3;
+    [v[j],v[k]]=[sign*v[k],-sign*v[j]];
+    return lookup.get(v.join());
+  }
+  net.querySelectorAll("use,g[font-family]").forEach(el=>el.remove());
+  graph.querySelectorAll("[data-token]").forEach(el=>el.remove());
+  const squares=slots.map(({u,v})=>svg(net,"rect",{x:u-11,y:v-11,width:22,height:22,rx:3}));
+  const labels=slots.map(({u,v})=>svg(net,"text",{x:u,y:v+5,"text-anchor":"middle","font-size":14,"font-weight":700}));
+  const tags=new Map();
+  for(const [id,mark] of marks){
+    const tag=svg(graph,"text",{"text-anchor":"middle",fill:"white","font-size":9,"font-weight":700});
+    tag.textContent=mark;
+    tags.set(id,tag);
+  }
+  let face="U", state=slots.map((_,id)=>id), frame=null;
+  function position(sticker,x,y){
+    dots[sticker].setAttribute("cx",x);
+    dots[sticker].setAttribute("cy",y);
+    const tag=tags.get(sticker);
+    if(tag){tag.setAttribute("x",x);tag.setAttribute("y",y+3.2);}
+  }
+  function show(){
+    const axis=axes[face];
+    rings.forEach((ring,n)=>{
+      const active=n===axis*3;
+      ring.setAttribute("stroke-width",active?3.5:1.1);
+      ring.setAttribute("opacity",active?1:.44);
+    });
+    slots.forEach(({xyz,x,y},id)=>{
+      const sticker=state[id], home=Math.floor(sticker/9);
+      const active=xyz[axis]>0 && id%9!==4;
+      squares[id].setAttribute("fill",colors[home]);
+      squares[id].setAttribute("stroke",active?"#142821":"#a6b1ab");
+      squares[id].setAttribute("stroke-width",active?1.6:.6);
+      labels[id].setAttribute("fill",home===5?"#243634":"white");
+      labels[id].textContent=id%9===4?faces[home]:marks.get(sticker)||"";
+      const dot=dots[sticker];
+      dot.setAttribute("fill",colors[home]);
+      dot.setAttribute("opacity",active?1:.32);
+      dot.setAttribute("stroke-width",active?1.4:.7);
+      position(sticker,x,y);
+    });
+    for(const button of selectors) button.setAttribute("aria-pressed",String(button.dataset.face===face));
+    buttons[0].textContent="시계 방향 "+face;
+    buttons[1].textContent="반시계 방향 "+face+"⁻¹";
+    status.textContent=names[face]+" · 원 위 12점과 안쪽 8점이 움직입니다.";
+  }
+  function turn(sign){
+    if(frame!==null) return;
+    const axis=axes[face], ring=rings[axis*3];
+    const next=state.slice(), paths=[];
+    slots.forEach((from,id)=>{
+      const target=rotate(id,axis,sign);
+      if(target===id) return;
+      next[target]=state[id];
+      // Twelve stickers follow the ring. Eight move around the face center.
+      const center=slots[faces.indexOf(face)*9+4];
+      const outer=from.xyz[axis]===1;
+      const cx=outer?ring.cx.baseVal.value:center.x;
+      const cy=outer?ring.cy.baseVal.value:center.y;
+      const to=slots[target];
+      const start=Math.atan2(from.y-cy,from.x-cx);
+      const delta=Math.atan2(to.y-cy,to.x-cx)-start;
+      const arc=Math.atan2(Math.sin(delta),Math.cos(delta));
+      const r0=Math.hypot(from.x-cx,from.y-cy), r1=Math.hypot(to.x-cx,to.y-cy);
+      paths.push(t=>{
+        const r=outer?ring.r.baseVal.value:r0+(r1-r0)*t;
+        position(state[id],cx+r*Math.cos(start+t*arc),cy+r*Math.sin(start+t*arc));
+      });
+    });
+    function finish(){
+      state=next;
+      frame=null;
+      show();
+    }
+    if(reduced.matches){finish();return;}
+    let start;
+    function animate(now){
+      start ??= now;
+      const t=Math.min((now-start)/750,1);
+      if(t===1){finish();return;}
+      for(const move of paths) move(t*t*(3-2*t));
+      frame=requestAnimationFrame(animate);
+    }
+    frame=requestAnimationFrame(animate);
+  }
+  function cancel(){
+    if(frame!==null) cancelAnimationFrame(frame);
+    frame=null;
+  }
+  for(const button of selectors) button.onclick=()=>{
+    cancel();
+    face=button.dataset.face;
+    show();
+  };
+  for(const button of buttons) button.onclick=()=>turn(Number(button.dataset.cubeTurn));
+  controls.querySelector("[data-cube-reset]").onclick=()=>{
+    cancel();
+    state=slots.map((_,id)=>id);
+    face="U";
+    show();
+  };
+  show();
+  controls.hidden=false;
 })();
 </script>
 <p>아홉 원을 세 개씩 세 묶음으로 나누자. 서로 다른 두 묶음을 고르는
@@ -3888,15 +3947,24 @@ href="https://stockton.edu/dean-of-students/documents/RubiksCubesandGroupTheoryf
 교점이 여섯 면의
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mo>×</mo><mn>9</mn><mo>=</mo><mn>54</mn></mrow><annotation encoding="application/x-tex">6\times9=54</annotation></semantics></math>칸과
 짝을 이룬다.</p>
+<p><strong>면을 바꾸면 어느 원을 따라 움직일까?</strong> 윗면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>를
+고르면 위쪽 초록 원이 굵어진다. 앞면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>를
+고르면 왼쪽 아래 파란 원이, 오른쪽 면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>을
+고르면 오른쪽 아래 갈색 원이 굵어진다. 시계 방향은 고른 면을 정면에서
+바라볼 때를 기준으로 한다.</p>
 <figcaption><p><a href="#fig-6-cube-turn" class="figure-number">그림
-6.3</a> <strong>굵은 초록 원을 따라가 보자.</strong> 이 원 위에는 옆면의
-윗줄 네 개가 있어
+6.3</a> 굵은 원 위에는 이웃한 네 면에서 세 칸씩 모인
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>×</mo><mn>3</mn><mo>=</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">4\times3=12</annotation></semantics></math>점이
-움직인다. 원 안에서는 윗면의 가운데 한 칸을 빼고 여덟 점이 움직인다. 한
-번 돌릴 때 자리를 바꾸는 칸은 모두
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>12</mn><mo>+</mo><mn>8</mn><mo>=</mo><mn>20</mn></mrow><annotation encoding="application/x-tex">12+8=20</annotation></semantics></math>개다.</p></figcaption>
+있다. 한 번 돌리면 각 점이 원을 따라 세 자리씩 옮겨 간다. 원 안에서는
+고른 면의 가운데를 둘러싼 여덟 점이 돈다. 그래서 어느 면을 골라도
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>12</mn><mo>+</mo><mn>8</mn><mo>=</mo><mn>20</mn></mrow><annotation encoding="application/x-tex">12+8=20</annotation></semantics></math>칸이
+자리를 바꾼다.</p></figcaption>
 </figure>
-<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>와
+<p>초기화한 뒤
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>와
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>U</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><annotation encoding="application/x-tex">U^{-1}</annotation></semantics></math>을
 차례로 눌러 보면 두 동작이 서로를 되돌린다.
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>만
@@ -3910,8 +3978,20 @@ href="https://stockton.edu/dean-of-students/documents/RubiksCubesandGroupTheoryf
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>U</mi><mn>2</mn></msup><annotation encoding="application/x-tex">U^2</annotation></semantics></math>를
 하면 총 다섯 번 돌아
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>와
-같다. 큐브의 다른 면도 돌릴 수 있게 하면 더 큰 군이 생긴다. 여러 동작을
-한꺼번에 되돌릴 때는 마지막 동작의 역부터 차례로 적용한다.</p>
+같다. 큐브의 다른 면도 돌릴 수 있게 하면 더 큰 군이 생긴다. 먼저
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>,
+이어서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>를
+해 보자. 앞면의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>은
+왼쪽 면의 윗줄 가운데로 가서 그대로 남는다. 초기화하고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>부터
+한 뒤
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>를
+하면 어떨까? 이번에는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>이
+앞면 오른쪽 열 가운데에 남는다. 여러 동작을 되돌릴 때는 마지막 동작의
+역부터 차례로 적용한다.</p>
 <h4
 id="두-연산-자연수의-반환과-정수의-환-natural-numbers-integers-semiring"><span id="xref-6-2" class="heading-anchor" aria-hidden="true"></span><span id="62-두-연산-자연수의-반환과-정수의-환" class="heading-anchor" aria-hidden="true"></span>6.2
 두 연산: 자연수의 반환과 정수의 환 (natural numbers; integers;

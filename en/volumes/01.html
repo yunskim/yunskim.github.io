@@ -3509,10 +3509,10 @@ clockwise and let
 turn it back. With
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>,
 the front top row moves to the left face, then to the back, right, and
-front on successive turns. The net shows all six faces. Follow the
-colored top rows on the side faces and the star on the top face. Each
-square of the net corresponds to one intersection of two circles in the
-figure below.
+front on successive turns. The net shows all six faces. Start by
+following the numbers in the top rows of the side faces and the star on
+the top face. Each square of the net corresponds to one intersection of
+two circles in the figure below.
 <input type="checkbox" id="sn-6-cube-turn" class="margin-toggle"><label for="sn-6-cube-turn" class="sidenote-number" aria-label="Show note">2</label><span
 class="sidenote"><sup>2</sup> The face and move notation follows the MIT
 Rubik’s Cube notes. The Stockton University notes also show how a turn
@@ -3523,6 +3523,13 @@ Rubik’s Cube notes</a> ·
 University, Rubik’s Cube and Group Theory</a></span></p>
 <figure id="fig-6-cube-turn" class="numbered-figure">
 <div id="cube-turn-demo" class="book-animation">
+  <style>
+    #cube-turn-demo [data-face][aria-pressed="false"] {background:#f6f7f2;color:#263b35}
+    #cube-turn-demo [data-face][aria-pressed="true"] {background:#225848;color:white}
+    #cube-turn-demo [data-face="F"][aria-pressed="true"] {background:#406099}
+    #cube-turn-demo [data-face="R"][aria-pressed="true"] {background:#98603b}
+    #cube-turn-demo button {padding:.4rem .56rem;min-height:44px}
+  </style>
   <svg viewBox="0 0 360 286" width="360" height="286" role="img" aria-labelledby="cube-net-title cube-net-desc">
     <title id="cube-net-title">Net showing all six faces of a Rubik’s Cube</title>
     <desc id="cube-net-desc">The four side faces form the middle row, with the top and bottom faces above and below the front. Turning the top layer shifts all four colored rows and moves the star.</desc>
@@ -3638,12 +3645,17 @@ University, Rubik’s Cube and Group Theory</a></span></p>
     </g>
   </svg>
   <div class="animation-controls" data-cube-controls hidden>
-    <div class="animation-buttons">
+    <div class="animation-buttons" role="group" aria-label="Face to turn">
+      <button type="button" data-face="U" aria-pressed="true">Top U</button>
+      <button type="button" data-face="F" aria-pressed="false">Front F</button>
+      <button type="button" data-face="R" aria-pressed="false">Right R</button>
+    </div>
+    <div class="animation-buttons" style="margin-top:.5rem">
       <button type="button" data-cube-turn="1">Clockwise U</button>
       <button type="button" data-cube-turn="-1">Counterclockwise U⁻¹</button>
       <button type="button" data-cube-reset class="animation-secondary">Reset</button>
     </div>
-    <p data-cube-status role="status" class="animation-status">Starting position. Top rows: front 1, left 2, back 3, right 4.</p>
+    <p data-cube-status role="status" class="animation-status"></p>
   </div>
 </div>
 <script>
@@ -3651,93 +3663,140 @@ University, Rubik’s Cube and Group Theory</a></span></p>
   const demo = document.getElementById("cube-turn-demo");
   const controls = demo.querySelector("[data-cube-controls]");
   const status = demo.querySelector("[data-cube-status]");
-  const slots = Array.from({length:21});
-  for(const dot of demo.querySelectorAll('[data-orbit]')) {
-    const {cx,cy,r}=dot;
-    slots[Number(dot.dataset.orbit)]={dot,x:cx.baseVal.value,y:cy.baseVal.value,r:r.baseVal.value};
+  const [net,graph]=demo.querySelectorAll("svg");
+  const rings=[...graph.querySelectorAll("circle[stroke]")];
+  const dots=[...graph.querySelectorAll("circle[fill]")];
+  const faces=["F","L","B","R","U","D"];
+  const axes={U:1,F:2,R:0};
+  const names={U:"Top · upper green circle",F:"Front · lower left blue circle",R:"Right · lower right brown circle"};
+  const colors=["#a34a21","#74478b","#1b6995","#44732c","#145946","#fafafa"];
+  const origins=[[101,106],[15,106],[273,106],[187,106],[101,18],[101,194]];
+  const marks=new Map([[1,"1"],[10,"2"],[19,"3"],[28,"4"],[37,"★"]]);
+  const selectors=controls.querySelectorAll("[data-face]");
+  const buttons=controls.querySelectorAll("[data-cube-turn]");
+  const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+  function svg(parent,tag,attrs){
+    const el=document.createElementNS("http://www.w3.org/2000/svg",tag);
+    for(const [key,value] of Object.entries(attrs)) el.setAttribute(key,value);
+    parent.append(el);
+    return el;
   }
-  const tokens = new Map([...demo.querySelectorAll('[data-token]')].map(el=>[Number(el.dataset.token),el]));
-  const netTop = demo.querySelector("[data-net-top]");
-  const netRows = [...demo.querySelectorAll("[data-net-side]")];
-  const faces = ["F", "L", "B", "R"];
-  const netSideX = [101, 15, 273, 187];
-  const netTopPositions = [[137, 30], [161, 54], [137, 78], [113, 54]];
-
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  let turns = 0;
-  let frame = null;
-
-  const wrap = (index) => (index % 4 + 4) % 4;
-  // A quarter turn sends (row, column) to (column, 2-row) on U.
-  function destination(id,step) {
-    if(id>=9) return 9+3*wrap(Math.floor((id-9)/3)+step)+id%3;
-    for(let n=0;n<wrap(step);n++) id=3*(id%3)+2-Math.floor(id/3);
-    return id;
-  }
-  function draw(step, direction = 0, progress = 0) {
-    slots.forEach(({dot},id)=>{
-      const from=slots[destination(id,step)];
-      const to=slots[destination(id,step+direction)];
-      const blend=key=>from[key]+progress*(to[key]-from[key]);
-      const x=blend('x'), y=blend('y'), radius=blend('r');
-      dot.setAttribute('cx',x);
-      dot.setAttribute('cy',y);
-      dot.setAttribute('r',radius);
-      const label=tokens.get(id);
-      if(label){
-        label.setAttribute('x',x);
-        label.setAttribute('y',y+radius*.36);
-        label.setAttribute('font-size',radius*1.16);
-      }
-    });
-  }
-
-  function settle(step) {
-    turns = wrap(step);
-    frame = null;
-    draw(turns);
-    const [x, y] = netTopPositions[turns];
-    netTop.setAttribute("transform", "translate(" + x + " " + y + ")");
-    netRows.forEach((row, index) => {
-      const slot = wrap(index + turns);
-      row.setAttribute("transform", "translate(" + netSideX[slot] + " 106)");
-      row.dataset.face = faces[slot];
-    });
-    const faceNames = ["Front", "Left", "Back", "Right"];
-    const order = faceNames.map((face, slot) => face + " " + (wrap(slot - turns) + 1)).join(", ");
-    const summary = turns === 0 ? "Starting position." : "Clockwise turns: " + turns + ".";
-    status.textContent = summary + " Top rows: " + order + ".";
-  }
-
-  function turn(direction) {
-    if (frame !== null) return;
-    if (reducedMotion.matches) {
-      settle(turns + direction);
-      return;
-    }
-    let start;
-    function animate(now) {
-      start ??= now;
-      const time = Math.min((now - start) / 420, 1);
-      if (time === 1) {
-        settle(turns + direction);
-        return;
-      }
-      draw(turns, direction, time * time * (3 - 2 * time));
-      frame = requestAnimationFrame(animate);
-    }
-    frame = requestAnimationFrame(animate);
-  }
-
-  for (const button of controls.querySelectorAll("[data-cube-turn]")) {
-    button.addEventListener("click", () => turn(Number(button.dataset.cubeTurn)));
-  }
-  controls.querySelector("[data-cube-reset]").addEventListener("click", () => {
-    if (frame !== null) cancelAnimationFrame(frame);
-    settle(0);
+  // Right, up, front coordinates. The coordinate ±2 identifies the sticker face.
+  const slots=dots.map((dot,id)=>{
+    const side=Math.floor(id/9), a=id%3-1, b=1-Math.floor(id%9/3);
+    const xyz=[[a,b,2],[-2,b,a],[-a,b,-2],[2,b,-a],[a,2,-b],[a,-2,b]][side];
+    const [left,top]=origins[side];
+    return {xyz,x:dot.cx.baseVal.value,y:dot.cy.baseVal.value,
+            u:left+24*(a+1)+12,v:top+24*(1-b)+12};
   });
-  settle(0);
-  controls.hidden = false;
+  const lookup=new Map(slots.map((slot,id)=>[slot.xyz.join(),id]));
+  function rotate(id,axis,sign){
+    const v=slots[id].xyz.slice();
+    if(v[axis]<=0) return id;
+    const j=(axis+1)%3, k=(axis+2)%3;
+    [v[j],v[k]]=[sign*v[k],-sign*v[j]];
+    return lookup.get(v.join());
+  }
+  net.querySelectorAll("use,g[font-family]").forEach(el=>el.remove());
+  graph.querySelectorAll("[data-token]").forEach(el=>el.remove());
+  const squares=slots.map(({u,v})=>svg(net,"rect",{x:u-11,y:v-11,width:22,height:22,rx:3}));
+  const labels=slots.map(({u,v})=>svg(net,"text",{x:u,y:v+5,"text-anchor":"middle","font-size":14,"font-weight":700}));
+  const tags=new Map();
+  for(const [id,mark] of marks){
+    const tag=svg(graph,"text",{"text-anchor":"middle",fill:"white","font-size":9,"font-weight":700});
+    tag.textContent=mark;
+    tags.set(id,tag);
+  }
+  let face="U", state=slots.map((_,id)=>id), frame=null;
+  function position(sticker,x,y){
+    dots[sticker].setAttribute("cx",x);
+    dots[sticker].setAttribute("cy",y);
+    const tag=tags.get(sticker);
+    if(tag){tag.setAttribute("x",x);tag.setAttribute("y",y+3.2);}
+  }
+  function show(){
+    const axis=axes[face];
+    rings.forEach((ring,n)=>{
+      const active=n===axis*3;
+      ring.setAttribute("stroke-width",active?3.5:1.1);
+      ring.setAttribute("opacity",active?1:.44);
+    });
+    slots.forEach(({xyz,x,y},id)=>{
+      const sticker=state[id], home=Math.floor(sticker/9);
+      const active=xyz[axis]>0 && id%9!==4;
+      squares[id].setAttribute("fill",colors[home]);
+      squares[id].setAttribute("stroke",active?"#142821":"#a6b1ab");
+      squares[id].setAttribute("stroke-width",active?1.6:.6);
+      labels[id].setAttribute("fill",home===5?"#243634":"white");
+      labels[id].textContent=id%9===4?faces[home]:marks.get(sticker)||"";
+      const dot=dots[sticker];
+      dot.setAttribute("fill",colors[home]);
+      dot.setAttribute("opacity",active?1:.32);
+      dot.setAttribute("stroke-width",active?1.4:.7);
+      position(sticker,x,y);
+    });
+    for(const button of selectors) button.setAttribute("aria-pressed",String(button.dataset.face===face));
+    buttons[0].textContent="Clockwise "+face;
+    buttons[1].textContent="Counterclockwise "+face+"⁻¹";
+    status.textContent=names[face]+" · 12 points move on the circle and 8 inside it.";
+  }
+  function turn(sign){
+    if(frame!==null) return;
+    const axis=axes[face], ring=rings[axis*3];
+    const next=state.slice(), paths=[];
+    slots.forEach((from,id)=>{
+      const target=rotate(id,axis,sign);
+      if(target===id) return;
+      next[target]=state[id];
+      // Twelve stickers follow the ring. Eight move around the face center.
+      const center=slots[faces.indexOf(face)*9+4];
+      const outer=from.xyz[axis]===1;
+      const cx=outer?ring.cx.baseVal.value:center.x;
+      const cy=outer?ring.cy.baseVal.value:center.y;
+      const to=slots[target];
+      const start=Math.atan2(from.y-cy,from.x-cx);
+      const delta=Math.atan2(to.y-cy,to.x-cx)-start;
+      const arc=Math.atan2(Math.sin(delta),Math.cos(delta));
+      const r0=Math.hypot(from.x-cx,from.y-cy), r1=Math.hypot(to.x-cx,to.y-cy);
+      paths.push(t=>{
+        const r=outer?ring.r.baseVal.value:r0+(r1-r0)*t;
+        position(state[id],cx+r*Math.cos(start+t*arc),cy+r*Math.sin(start+t*arc));
+      });
+    });
+    function finish(){
+      state=next;
+      frame=null;
+      show();
+    }
+    if(reduced.matches){finish();return;}
+    let start;
+    function animate(now){
+      start ??= now;
+      const t=Math.min((now-start)/750,1);
+      if(t===1){finish();return;}
+      for(const move of paths) move(t*t*(3-2*t));
+      frame=requestAnimationFrame(animate);
+    }
+    frame=requestAnimationFrame(animate);
+  }
+  function cancel(){
+    if(frame!==null) cancelAnimationFrame(frame);
+    frame=null;
+  }
+  for(const button of selectors) button.onclick=()=>{
+    cancel();
+    face=button.dataset.face;
+    show();
+  };
+  for(const button of buttons) button.onclick=()=>turn(Number(button.dataset.cubeTurn));
+  controls.querySelector("[data-cube-reset]").onclick=()=>{
+    cancel();
+    state=slots.map((_,id)=>id);
+    face="U";
+    show();
+  };
+  show();
+  controls.hidden=false;
 })();
 </script>
 <p>Group the nine circles into three families of three. There are three
@@ -3748,17 +3807,26 @@ pairs, and each pair meets twice. The
 intersections correspond to the
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mo>×</mo><mn>9</mn><mo>=</mo><mn>54</mn></mrow><annotation encoding="application/x-tex">6\times9=54</annotation></semantics></math>
 squares on the six faces.</p>
+<p><strong>Which circle do the points follow when you change
+faces?</strong> Select the top face
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>
+to highlight the green circle at the top, the front face
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>
+for the blue circle at lower left, or the right face
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>
+for the brown circle at lower right. Judge clockwise motion by looking
+straight at the selected face.</p>
 <figcaption><p><a href="#fig-6-cube-turn" class="figure-number">Figure
-6.3</a> <strong>Follow the thick green circle.</strong> The four top
-rows of the side faces give
+6.3</a> Each of the four neighboring faces contributes three stickers to
+the bold circle. Each of these
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>×</mo><mn>3</mn><mo>=</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">4\times3=12</annotation></semantics></math>
-moving points on this circle. Inside it, all eight squares around the
-fixed center of the top face move. A single turn changes the positions
-of
+points moves three places along the circle per turn. Inside it, eight
+points turn around the fixed center of the selected face. Thus every
+choice moves
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>12</mn><mo>+</mo><mn>8</mn><mo>=</mo><mn>20</mn></mrow><annotation encoding="application/x-tex">12+8=20</annotation></semantics></math>
 stickers.</p></figcaption>
 </figure>
-<p>Pressing
+<p>Reset the cube. Pressing
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>
 and then
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>U</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><annotation encoding="application/x-tex">U^{-1}</annotation></semantics></math>
@@ -3774,9 +3842,22 @@ followed by
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>U</mi><mn>2</mn></msup><annotation encoding="application/x-tex">U^2</annotation></semantics></math>
 makes five turns, the same as
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>.
-Allowing turns of other layers gives a larger group. To undo a sequence
-of moves, start with the inverse of its last move and continue in
-reverse order.</p>
+Allowing turns of other layers gives a larger group. Apply
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>
+and then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>.
+The sticker marked
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>
+moves to the middle of the top row on the left face and stays there.
+What happens if you reset and apply
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>
+before
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>?
+This time
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>
+stays in the middle of the right column on the front face. To undo a
+sequence of moves, start with the inverse of its last move and continue
+in reverse order.</p>
 <h4 id="xref-6-2">6.2 Two operations — The natural-number semiring and
 the integer ring</h4>
 <p><strong>If we already have groups, why do we need rings?</strong> For
