@@ -6,12 +6,15 @@
 a{color:#00625e;text-underline-offset:4px}h1,h2{font-family:serif;line-height:1.35;letter-spacing:-.04em}h1{font-size:clamp(1.95rem,6vw,3.1rem);margin:.5em 0}h2{font-size:1.5rem}section{margin-top:2rem;border-top:1px solid #b2bfba;padding-top:.5rem}
 video{width:100%;display:block;background:#132a32;border-radius:0 0 10px 10px}
 nav,.options,.keys,.links{display:flex;gap:.7rem;flex-wrap:wrap}nav{justify-content:space-between;font-size:.94rem}
-.options{margin:1rem 0}label{flex:1 1 7rem;font-size:.91rem}select{display:block;font:inherit;width:100%;min-height:45px;border:1px solid #829e98;border-radius:7px;background:white;color:inherit;padding:.4rem}
+.options{margin:1rem 0}label{flex:1 1 7rem;font-size:.91rem}select{height:45px;box-sizing:border-box;display:block;font:inherit;width:100%;min-height:45px;border:1px solid #829e98;border-radius:7px;background:white;color:inherit;padding:.4rem}
 .keys{background:#132a32;color:#fff;border-radius:10px 10px 0 0;padding:.6rem 0;gap:0;font-size:.92rem}.keys>*{flex:1;text-align:center}.keys b{color:#ffc195}
-.links{font-size:.93rem;margin:.8rem 0;gap:.5rem 1.1rem}#answer{padding:1rem;background:#e5eee8;border-left:4px solid #247566}summary{cursor:pointer}small{color:#496464}
+.links{font-size:.93rem;margin:.8rem 0;gap:.5rem 1.1rem}#answer,#plantAnswer{padding:1rem;background:#e5eee8;border-left:4px solid #247566}summary{cursor:pointer}small{color:#496464}
+#retry{font:inherit;color:inherit;background:transparent;border:1px solid;border-radius:7px;min-height:45px}
+#plant summary,#plant .links a{display:inline-flex;align-items:center;min-height:44px}
+#plant summary{display:list-item;line-height:2.6}
 </style></head>
 <body>
-<nav><a href="/ko/notes/video-motion-magnification.html">← 영상 확대 노트</a><a href="#pair">두 지점 비교 ↓</a></nav>
+<nav><a href="/ko/notes/video-motion-magnification.html">← 영상 확대 노트</a><a href="#plant">발전소 펌프 ↓</a><a href="#pair">두 지점 비교 ↓</a></nav>
 <main><h1>어느 진동이 커졌을까?</h1>
 <p>주황색 눈금 끝에서 밝은 줄이 얼마나 벗어나는지 보자. 두 화면은 같은 순간이다. 3.5 Hz를 먼저 보고, 배율을 그대로 둔 채 5 Hz로 바꾸면 어느 쪽이 더 멀리 움직일까?</p>
 <div class="options">
@@ -29,15 +32,36 @@ nav,.options,.keys,.links{display:flex;gap:.7rem;flex-wrap:wrap}nav{justify-cont
 <p>위상 방식은 줄무늬의 위치를 바꾼다. 밝기 방식은 각 화소의 밝기 변화를 더한다. 밝기가 표시 범위를 넘으면 잘리므로 밝은 줄의 모양도 비교해 보자.</p>
 <p>빈 폴더에 코드를 저장하고 NumPy와 libx264를 지원하는 FFmpeg를 설치한 뒤 <code>python3 make.py</code>를 실행한다. 원본과 여덟 결과가 생긴다. 계산에는 압축 전 배열을 쓴다.</p></details>
 <a href="/ko/notes/video-motion-magnification.html#시간-필터는-주파수-부분공간으로의-사영이다-이상적인-경우">7절에서 주파수 사영 계산 보기</a>
+<section id="plant">
+<h2>펌프와 배관 중 어디가 떨릴까?</h2>
+<p>먼저 원본을 재생하자. 왼쪽 전동기 A와 오른쪽 위의 토출 배관 B를 한 화면에 두고 10 Hz와 20 Hz를 번갈아 선택해 보자. 고정된 바닥과 격자가 기준이다.</p>
+<div class="options"><label>확대할 진동<select id="band">
+<option value="input">원본</option><option value="10">10 Hz만 · 20배</option>
+<option value="20">20 Hz만 · 20배</option><option value="both">두 주파수 모두 · 20배</option>
+</select></label></div>
+<div class="keys"><span>펌프 모형 P-01</span><b id="plantTitle">원본</b></div>
+<video id="machine" width="800" height="450" style="height:auto" controls playsinline muted loop preload="metadata" poster="plant.jpg" src="plant-input.mp4" aria-label="전동기와 토출 배관을 함께 보여 주는 합성 영상"></video>
+<small>합성한 1초를 8초로 늦춰 재생한다. 실제 설비에서 측정한 값은 없다.</small>
+<p id="plantAnswer" role="status">오른쪽 펌프 본체와 바닥은 고정했다. 두 곳의 작은 움직임이 눈에 보이는가?</p>
+<div id="failure" hidden role="alert">영상을 불러오지 못했습니다. 아래 MP4를 내려받거나 다시 시도해 주세요. <button type="button" id="retry">다시 불러오기</button></div>
+<div class="links"><a download href="plant-input.mp4">원본 MP4 ↓</a><a download id="plantSave" href="plant-both.mp4">두 주파수 MP4 ↓</a><a download href="plant.py">모형 생성 코드 ↓</a></div>
+<details><summary>진동과 배율 계산 방법</summary>
+<p>120 fps에서 전동기에 가로 0.60화소, 배관 굽힘부에 세로 0.48화소의 진폭을 주었다. 각 위치에 지정한 변위에서 선택한 주파수 성분을 찾아 19번 더한다. 각 부품의 최대 진폭은 각각 12화소와 9.6화소가 된다.</p>
+<p>설정한 움직임을 정확히 알 때의 예시다. 영상에서 움직임을 추정하는 알고리즘의 성능은 <a href="/ko/notes/video-motion-magnification.html#motion-test">20절의 별도 시험</a>에서 비교한다. 빈 폴더에 코드를 저장하고 NumPy, opencv-python, libx264를 지원하는 FFmpeg를 설치한 후 <code>python3 plant.py</code>를 실행하면 네 파일이 생긴다.</p></details>
+<div class="links"><a href="/ko/notes/video-motion-magnification.html#motion-field">8절에서 화면 전체의 진동 찾기</a><a href="/ko/notes/video-motion-magnification.html#motion-tower">14절에서 풍력 타워의 움직임 읽기</a></div>
+</section>
 <section id="pair"><h2>두 지점이 함께 움직일까?</h2>
 <p>가운데 두 무늬의 간격에 집중해 보자. 왼쪽 묶음은 입력, 가운데는 학습 모델이 추정한 이동을 10배로 키운 결과, 오른쪽은 정답이다.</p>
 <div class="options"><label>두 지점의 관계<select id="mode"><option value="opposed">반대 방향으로 움직일 때</option><option value="parallel">같은 방향으로 움직일 때</option></select></label></div>
 <video id="two" controls playsinline muted loop preload="metadata" src="opposed.mp4" aria-label="두 위치의 30 Hz 진동을 입력과 추정과 정답으로 비교"></video>
 <p id="phase" role="status"></p>
 <small>진폭 0.12화소, 초당 240장으로 합성한 48장을 12배 느리게 세 번 반복했다. 무늬는 난수로 만들었다.</small>
-<div class="links"><a href="opposed.mp4" download>역상 MP4 ↓</a><a href="parallel.mp4" download>동상 MP4 ↓</a><a href="/ko/notes/video-motion-magnification.html#motion-learn">15절 학습 과정</a></div></section>
-<section><h2>실제 장면과 비교하기</h2><p>아래 링크는 MIT 연구진이 공개한 자료로 이동한다. 이 실습실에 저장한 영상은 모두 자체 합성본이다.</p>
-<div class="links"><a href="https://people.csail.mit.edu/mrub/evm/">호흡과 얼굴색 변화 · 2012</a><a href="https://people.csail.mit.edu/nwadhwa/phase-video/">위상 기반 확대 · 2013</a><a href="https://people.csail.mit.edu/nwadhwa/riesz-pyramid/">Riesz 피라미드 · 2014</a></div></section>
+<div class="links"><a href="opposed.mp4" download>역상 MP4 ↓</a><a href="parallel.mp4" download>동상 MP4 ↓</a><a href="/ko/notes/video-motion-magnification.html#motion-learn">17절 학습 과정</a></div></section>
+<section><h2>실제 장면과 비교하기</h2><p>연구진이 공개한 영상과 논문, 구현을 따라가 보자. 이 실습실에 저장한 영상은 모두 자체 합성본이다.</p>
+<div class="links"><a href="https://people.csail.mit.edu/mrub/evm/">호흡과 얼굴색 변화 · 2012</a><a href="https://people.csail.mit.edu/nwadhwa/phase-video/">위상 기반 확대 · 2013</a><a href="https://people.csail.mit.edu/nwadhwa/riesz-pyramid/">Riesz 피라미드 · 2014</a><a href="https://www.cv-foundation.org/openaccess/content_cvpr_2015/html/Elgharib_Video_Magnification_in_2015_CVPR_paper.html">큰 움직임 분리 · 2015</a><a href="https://people.csail.mit.edu/tiam/deepmag/">학습 기반 확대 · 2018</a></div>
+<h2>2018년 이후의 여덟 연구</h2>
+<p>전동기와 배관을 한 대의 카메라로 촬영한다면 어떤 방법을 시험해 볼 수 있을까? <a href="/ko/notes/video-motion-magnification.html#motion-next">18절의 비교표</a>에서 입력 조건을 먼저 확인하자.</p>
+<div class="links"><a href="https://www.inf.ufrgs.br/~oliveira/pubs_files/MCM_Riesz/Fontanari_Oliveira_Simultaneous_Motion_and_Intensity_Magnification_low_res.pdf">동시 증폭 · 2021</a><a href="https://github.com/RLado/STB-VMM">STB-VMM · 2023</a><a href="https://github.com/jasdeep-singh-007/Multi-Domain-Learning-for-Motion-Magnification">Multi Domain · 2023</a><a href="https://3d-motion-magnification.github.io/">3D Motion Magnification · 2023</a><a href="https://github.com/ifei17-hfut/FD4MM">FD4MM · 2024</a><a href="https://github.com/OpenImagingLab/emm">이벤트 카메라 · 2024</a><a href="https://arxiv.org/abs/2512.08325">GeoDiffMM · 2025</a><a href="https://arxiv.org/abs/2605.29762">GeoMag · 2026</a></div></section>
 </main>
 <script>
 const el=id=>document.getElementById(id);
@@ -60,7 +84,25 @@ function pair(event){
  if(event)change(el('two'),s+'.mp4');
  el('phase').textContent=s==='parallel'?'간격이 거의 일정하다. 위상차는 정답 0°, 추정 0.24°다.':'간격이 넓어졌다 좁아진다. 위상차는 정답 180°, 추정 179.34°다.';
 }
-document.querySelectorAll('select').forEach(s=>s.onchange=s.id==='mode'?pair:render);
+document.querySelectorAll('select').forEach(s=>s.onchange=s.id==='mode'?pair:s.id==='band'?plant:render);
+function plant(){
+ const key=el('band').value, name='plant-'+key+'.mp4';
+ const label=el('band').selectedOptions[0].textContent;
+ el('plantTitle').textContent=label;
+ el('plantAnswer').textContent={
+ input:'오른쪽 펌프 본체와 바닥은 고정했다. 두 곳의 작은 움직임이 눈에 보이는가?',
+ '10':'A의 전동기가 좌우로 움직인다. 축을 감싼 주황색 덮개와의 간격을 보자.',
+ '20':'B의 굽은 배관이 위아래로 움직인다. 오른쪽 고정 플랜지에 가까울수록 움직임이 작다.',
+ both:'A와 B를 함께 보자. 전동기가 한 번 왕복하는 동안 배관은 두 번 왕복한다.'
+ }[key];
+ el('plantSave').href=key==='input'?'plant-both.mp4':name;
+ el('plantSave').textContent=(key==='input'?'두 주파수':label)+' MP4 ↓';
+ el('failure').hidden=true;
+ change(el('machine'),name);
+}
+el('machine').onerror=()=>{el('failure').hidden=false};
+if(el('machine').error)el('machine').onerror();
+el('retry').onclick=()=>{el('band').focus();plant()};
 render();pair();
 </script>
 <footer class="book-copyright"><p><small>© 2026 김연승</small></p></footer>
