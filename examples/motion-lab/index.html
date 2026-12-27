@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>영상 실습실 · 더하기와 곱하기</title>
+<style>
+*{box-sizing:border-box}body{background:#f8f6ee;color:#183638;font:17px/1.75 system-ui,sans-serif;word-break:keep-all;margin:0 auto;padding:1rem;max-width:850px}
+a{color:#00625e;text-underline-offset:4px}h1,h2{font-family:serif;line-height:1.35;letter-spacing:-.04em}h1{font-size:clamp(1.95rem,6vw,3.1rem);margin:.5em 0}h2{font-size:1.5rem}section{margin-top:2rem;border-top:1px solid #b2bfba;padding-top:.5rem}
+video{width:100%;display:block;background:#132a32;border-radius:0 0 10px 10px}
+nav,.options,.keys,.links{display:flex;gap:.7rem;flex-wrap:wrap}nav{justify-content:space-between;font-size:.94rem}
+.options{margin:1rem 0}label{flex:1 1 7rem;font-size:.91rem}select{display:block;font:inherit;width:100%;min-height:45px;border:1px solid #829e98;border-radius:7px;background:white;color:inherit;padding:.4rem}
+.keys{background:#132a32;color:#fff;border-radius:10px 10px 0 0;padding:.6rem 0;gap:0;font-size:.92rem}.keys>*{flex:1;text-align:center}.keys b{color:#ffc195}
+.links{font-size:.93rem;margin:.8rem 0;gap:.5rem 1.1rem}#answer{padding:1rem;background:#e5eee8;border-left:4px solid #247566}summary{cursor:pointer}small{color:#496464}
+</style></head>
+<body>
+<nav><a href="/ko/notes/video-motion-magnification.html">← 영상 확대 노트</a><a href="#pair">두 지점 비교 ↓</a></nav>
+<main><h1>어느 진동이 커졌을까?</h1>
+<p>주황색 눈금 끝에서 밝은 줄이 얼마나 벗어나는지 보자. 두 화면은 같은 순간이다. 3.5 Hz를 먼저 보고, 배율을 그대로 둔 채 5 Hz로 바꾸면 어느 쪽이 더 멀리 움직일까?</p>
+<div class="options">
+<label>주파수<select id="freq"><option value="35">3.5 Hz</option><option value="50">5 Hz</option></select></label>
+<label>목표 배율<select id="gain"><option>5</option><option selected>10</option></select></label>
+<label>계산 방식<select id="method"><option value="phase">위상 이동</option><option value="linear">밝기 변화</option></select></label>
+</div>
+<div class="keys"><span>원본</span><b id="result">3.5 Hz · 10배</b></div>
+<video id="wave" controls playsinline loop muted preload="metadata" poster="still.jpg" src="phase-35-10.mp4" aria-label="왼쪽 원본과 오른쪽 확대 결과의 동기 비교"></video>
+<small>60 fps로 만든 2초를 8초에 걸쳐 재생한다. 눈금 한 칸은 원본의 4화소다.</small>
+<p id="answer" role="status"></p>
+<div class="links"><a download href="input.mp4">원본 MP4 ↓</a><a download id="save" href="phase-35-10.mp4">현재 비교 MP4 ↓</a><a download href="make.py">파이썬 코드 ↓</a></div>
+<details><summary>직접 계산하고 영상 만들기</summary>
+<p>3.5 Hz의 진폭은 0.50화소, 5 Hz는 0.25화소다. 두 변위를 더한 줄무늬를 만든 뒤 시간축 푸리에 변환의 7번 또는 10번 성분을 고른다. 원본에 이미 한 번 들어 있으므로 10배를 만들려면 선택한 성분을 9번 더한다.</p>
+<p>위상 방식은 줄무늬의 위치를 바꾼다. 밝기 방식은 각 화소의 밝기 변화를 더한다. 밝기가 표시 범위를 넘으면 잘리므로 밝은 줄의 모양도 비교해 보자.</p>
+<p>빈 폴더에 코드를 저장하고 NumPy와 libx264를 지원하는 FFmpeg를 설치한 뒤 <code>python3 make.py</code>를 실행한다. 원본과 여덟 결과가 생긴다. 계산에는 압축 전 배열을 쓴다.</p></details>
+<a href="/ko/notes/video-motion-magnification.html#시간-필터는-주파수-부분공간으로의-사영이다-이상적인-경우">7절에서 주파수 사영 계산 보기</a>
+<section id="pair"><h2>두 지점이 함께 움직일까?</h2>
+<p>가운데 두 무늬의 간격에 집중해 보자. 왼쪽 묶음은 입력, 가운데는 학습 모델이 추정한 이동을 10배로 키운 결과, 오른쪽은 정답이다.</p>
+<div class="options"><label>두 지점의 관계<select id="mode"><option value="opposed">반대 방향으로 움직일 때</option><option value="parallel">같은 방향으로 움직일 때</option></select></label></div>
+<video id="two" controls playsinline muted loop preload="metadata" src="opposed.mp4" aria-label="두 위치의 30 Hz 진동을 입력과 추정과 정답으로 비교"></video>
+<p id="phase" role="status"></p>
+<small>진폭 0.12화소, 초당 240장으로 합성한 48장을 12배 느리게 세 번 반복했다. 무늬는 난수로 만들었다.</small>
+<div class="links"><a href="opposed.mp4" download>역상 MP4 ↓</a><a href="parallel.mp4" download>동상 MP4 ↓</a><a href="/ko/notes/video-motion-magnification.html#motion-learn">15절 학습 과정</a></div></section>
+<section><h2>실제 장면과 비교하기</h2><p>아래 링크는 MIT 연구진이 공개한 자료로 이동한다. 이 실습실에 저장한 영상은 모두 자체 합성본이다.</p>
+<div class="links"><a href="https://people.csail.mit.edu/mrub/evm/">호흡과 얼굴색 변화 · 2012</a><a href="https://people.csail.mit.edu/nwadhwa/phase-video/">위상 기반 확대 · 2013</a><a href="https://people.csail.mit.edu/nwadhwa/riesz-pyramid/">Riesz 피라미드 · 2014</a></div></section>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+function change(video,file){
+ const time=video.currentTime, playing=!video.paused;
+ video.onloadedmetadata=()=>{video.currentTime=time;if(playing)video.play().catch(()=>{})};
+ video.src=file;
+}
+function render(event){
+ const f=el('freq').value,g=+el('gain').value,m=el('method').value;
+ const file=m+'-'+f+'-'+g+'.mp4';
+ if(event)change(el('wave'),file);
+ el('save').href=file;
+ el('result').textContent=(f/10)+' Hz · '+g+'배';
+ const a=f==='35'?.5*g:.5,b=f==='50'?.25*g:.25;
+ el('answer').textContent='목표 진폭은 3.5 Hz에서 '+a.toFixed(2)+'화소, 5 Hz에서 '+b.toFixed(2)+'화소다. '+(m==='phase'?'두 파형이 겹치므로 줄의 전체 이동 거리는 시각마다 다르다.':'밝기를 키워 얻은 이동은 근삿값이다. 같은 배율에서 위상 방식으로 바꿔 보자.');
+}
+function pair(event){
+ const s=el('mode').value;
+ if(event)change(el('two'),s+'.mp4');
+ el('phase').textContent=s==='parallel'?'간격이 거의 일정하다. 위상차는 정답 0°, 추정 0.24°다.':'간격이 넓어졌다 좁아진다. 위상차는 정답 180°, 추정 179.34°다.';
+}
+document.querySelectorAll('select').forEach(s=>s.onchange=s.id==='mode'?pair:render);
+render();pair();
+</script>
+<footer class="book-copyright"><p><small>© 2026 김연승</small></p></footer>
+</body></html>
