@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc 3.14" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>Eulerian 영상 움직임 확대의 선형대수 부록</title>
+  <title>영상에서 작은 움직임을 찾아 확대하기</title>
   <style>
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -1243,206 +1243,533 @@
       window.addEventListener("resize", updateChapterButtons);
     });
   </script>
-<meta name="description" content="《더하기와 곱하기》 — Eulerian 영상 움직임 확대의 선형대수 부록. 주요 내용: 무엇을 관찰한다는 뜻인가 — Eulerian과 Lagrangian, 비디오는 벡터들의 열이다, 움직임이 왜 밝기의 선형 변화로 나타나는가, 시간 필터는 주파수 부분공간으로의 사영이다.">
+<meta name="description" content="《더하기와 곱하기》 — 영상에서 작은 움직임을 찾아 확대하기. 주요 내용: 어느 쪽이 움직이는지 모를 때, 한 화소보다 작은 이동은 어디에 기록될까?, 촬영할 때 어느 순간을 놓쳤을까?, 다리 위에 설까, 나뭇잎을 따라갈까?.">
 <link rel="canonical" href="https://yunskim.github.io/ko/notes/video-motion-magnification.html">
 </head>
 <body>
 <header id="title-block-header">
-<h1 class="title">Eulerian 영상 움직임 확대의 선형대수 부록</h1>
+<h1 class="title">영상에서 작은 움직임을 찾아 확대하기</h1>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
+<li><a href="#motion-first" id="toc-motion-first">1. 어느 쪽이
+움직이는지 모를 때</a></li>
+<li><a href="#motion-pixel" id="toc-motion-pixel">2. 한 화소보다 작은
+이동은 어디에 기록될까?</a></li>
+<li><a href="#motion-sampling" id="toc-motion-sampling">3. 촬영할 때
+어느 순간을 놓쳤을까?</a></li>
 <li><a href="#무엇을-관찰한다는-뜻인가-eulerian과-lagrangian"
-id="toc-무엇을-관찰한다는-뜻인가-eulerian과-lagrangian">1. 무엇을
-관찰한다는 뜻인가 — Eulerian과 Lagrangian</a></li>
+id="toc-무엇을-관찰한다는-뜻인가-eulerian과-lagrangian">4. 다리 위에
+설까, 나뭇잎을 따라갈까?</a></li>
 <li><a href="#비디오는-벡터들의-열이다"
-id="toc-비디오는-벡터들의-열이다">2. 비디오는 벡터들의 열이다</a>
+id="toc-비디오는-벡터들의-열이다">5. 한 화소의 시간 기록과 한 장의
+영상은 어느 방향으로 읽을까?</a>
 <ul>
 <li><a href="#연산자-대수의-출발점-공간과-시간의-분리"
-id="toc-연산자-대수의-출발점-공간과-시간의-분리">2.1 연산자 대수의
+id="toc-연산자-대수의-출발점-공간과-시간의-분리">5.1 연산자 대수의
 출발점 — 공간과 시간의 분리</a></li>
 </ul></li>
 <li><a href="#움직임이-왜-밝기의-선형-변화로-나타나는가"
-id="toc-움직임이-왜-밝기의-선형-변화로-나타나는가">3. 움직임이 왜 밝기의
-선형 변화로 나타나는가</a>
+id="toc-움직임이-왜-밝기의-선형-변화로-나타나는가">6. 움직임을 밝기
+변화로 바꾸는 미분</a>
 <ul>
 <li><a href="#무엇을-알-수-없는가-관측-사상의-핵"
-id="toc-무엇을-알-수-없는가-관측-사상의-핵">3.1 무엇을 알 수 없는가 —
+id="toc-무엇을-알-수-없는가-관측-사상의-핵">6.1 무엇을 알 수 없는가 —
 관측 사상의 핵</a></li>
 <li><a href="#랭크와-쌍대공간-관측-가능한-성분만-존재한다"
-id="toc-랭크와-쌍대공간-관측-가능한-성분만-존재한다">3.2 랭크와 쌍대공간
+id="toc-랭크와-쌍대공간-관측-가능한-성분만-존재한다">6.2 랭크와 쌍대공간
 — 관측 가능한 성분만 존재한다</a></li>
 </ul></li>
 <li><a href="#시간-필터는-주파수-부분공간으로의-사영이다-이상적인-경우"
-id="toc-시간-필터는-주파수-부분공간으로의-사영이다-이상적인-경우">4.
-시간 필터는 주파수 부분공간으로의 사영이다 (이상적인 경우)</a>
+id="toc-시간-필터는-주파수-부분공간으로의-사영이다-이상적인-경우">7.
+주파수 하나를 남기는 직교사영</a>
 <ul>
 <li><a href="#두-불변부분공간과-스펙트럼"
-id="toc-두-불변부분공간과-스펙트럼">4.1 두 불변부분공간과
+id="toc-두-불변부분공간과-스펙트럼">7.1 두 불변부분공간과
 스펙트럼</a></li>
 </ul></li>
 <li><a href="#공간-분해-왜-단순히-픽셀을-확대하지-않는가"
-id="toc-공간-분해-왜-단순히-픽셀을-확대하지-않는가">5. 공간 분해 — 왜
-단순히 픽셀을 확대하지 않는가</a>
+id="toc-공간-분해-왜-단순히-픽셀을-확대하지-않는가">8. 큰 무늬와 작은
+무늬를 다른 배율로 키우는 이유</a>
 <ul>
 <li><a href="#중심-명제-분석-대각-이득-합성-불변부분공간"
-id="toc-중심-명제-분석-대각-이득-합성-불변부분공간">5.1 중심 명제 —
+id="toc-중심-명제-분석-대각-이득-합성-불변부분공간">8.1 중심 명제 —
 분석, 대각 이득, 합성, 불변부분공간</a></li>
 <li><a href="#손으로-만드는-작은-피라미드-왼쪽-역과-고유값을-구별한다"
-id="toc-손으로-만드는-작은-피라미드-왼쪽-역과-고유값을-구별한다">5.2
+id="toc-손으로-만드는-작은-피라미드-왼쪽-역과-고유값을-구별한다">8.2
 손으로 만드는 작은 피라미드 — 왼쪽 역과 고유값을 구별한다</a></li>
 </ul></li>
 <li><a href="#선형-근사가-어디까지-성립하는가"
-id="toc-선형-근사가-어디까지-성립하는가">6. 선형 근사가 어디까지
-성립하는가</a>
+id="toc-선형-근사가-어디까지-성립하는가">9. 몇 배까지 선형 근사를 믿을
+수 있을까?</a>
 <ul>
 <li><a href="#근사-오차도-연산자의-차이로-읽는다"
-id="toc-근사-오차도-연산자의-차이로-읽는다">6.1 근사 오차도 연산자의
+id="toc-근사-오차도-연산자의-차이로-읽는다">9.1 근사 오차도 연산자의
 차이로 읽는다</a></li>
 </ul></li>
 <li><a href="#년-위상-기반-개선-복소-곱셈으로-위치를-변경하기"
-id="toc-년-위상-기반-개선-복소-곱셈으로-위치를-변경하기">7. 2013년 위상
-기반 개선 — 복소 곱셈으로 위치를 변경하기</a>
+id="toc-년-위상-기반-개선-복소-곱셈으로-위치를-변경하기">10. 무늬의
+위치를 복소수의 회전으로 바꾸기</a>
 <ul>
 <li><a href="#손으로-계산하는-순수-회전-예"
-id="toc-손으로-계산하는-순수-회전-예">7.1 손으로 계산하는 순수 회전
+id="toc-손으로-계산하는-순수-회전-예">10.1 손으로 계산하는 순수 회전
 예</a></li>
 </ul></li>
 <li><a href="#재현-실습-눈에-보이지-않는-작은-진동을-확대하기"
-id="toc-재현-실습-눈에-보이지-않는-작은-진동을-확대하기">8. 재현 실습 —
-눈에 보이지 않는 작은 진동을 확대하기</a>
+id="toc-재현-실습-눈에-보이지-않는-작은-진동을-확대하기">11. 파이썬으로
+밝은 띠를 옮기고 오차 재기</a>
 <ul>
 <li><a href="#영상-없이-검증하는-연산자-실습"
-id="toc-영상-없이-검증하는-연산자-실습">8.1 영상 없이 검증하는 연산자
+id="toc-영상-없이-검증하는-연산자-실습">11.1 영상 없이 검증하는 연산자
 실습</a></li>
 </ul></li>
 <li><a href="#svd-관측-자료에서-공간과-시간의-패턴을-분리한다"
-id="toc-svd-관측-자료에서-공간과-시간의-패턴을-분리한다">9. SVD — 관측
-자료에서 공간과 시간의 패턴을 분리한다</a>
+id="toc-svd-관측-자료에서-공간과-시간의-패턴을-분리한다">12. SVD로 공간
+무늬와 시간 파형 짝짓기</a>
 <ul>
 <li><a href="#svd로-영상의-공간-패턴과-시간-패턴-분리하기"
-id="toc-svd로-영상의-공간-패턴과-시간-패턴-분리하기">9.1 SVD로 영상의
+id="toc-svd로-영상의-공간-패턴과-시간-패턴-분리하기">12.1 SVD로 영상의
 공간 패턴과 시간 패턴 분리하기</a></li>
 <li><a href="#svd가-최적화하는-양-직교기저와-최적-저랭크-근사"
-id="toc-svd가-최적화하는-양-직교기저와-최적-저랭크-근사">9.2 SVD가
+id="toc-svd가-최적화하는-양-직교기저와-최적-저랭크-근사">12.2 SVD가
 최적화하는 양 — 직교기저와 최적 저랭크 근사</a></li>
 </ul></li>
-<li><a href="#실제-동영상-파일을-처리하는-실행-프로그램"
-id="toc-실제-동영상-파일을-처리하는-실행-프로그램">10. 실제 동영상
-파일을 처리하는 실행 프로그램</a>
-<ul>
-<li><a href="#소스-코드를-선형사상의-합성으로-읽기"
-id="toc-소스-코드를-선형사상의-합성으로-읽기">10.1 소스 코드를
-선형사상의 합성으로 읽기</a></li>
-<li><a href="#실제-파일-읽기쓰기-검증"
-id="toc-실제-파일-읽기쓰기-검증">10.2 실제 파일 읽기·쓰기 검증</a></li>
-</ul></li>
-<li><a href="#응용-및-구현-메모" id="toc-응용-및-구현-메모">11. 응용 및
-구현 메모</a></li>
 <li><a href="#소리와-영상의-결합-같은-주파수를-두-관측-공간에서-읽기"
-id="toc-소리와-영상의-결합-같은-주파수를-두-관측-공간에서-읽기">12.
-소리와 영상의 결합 — 같은 주파수를 두 관측 공간에서 읽기</a></li>
+id="toc-소리와-영상의-결합-같은-주파수를-두-관측-공간에서-읽기">13.
+소리와 영상에서 같은 주파수를 찾으면 무엇을 알 수 있을까?</a></li>
 <li><a href="#후속-연구-연산자-합성에서-무엇을-바꾸었는가"
-id="toc-후속-연구-연산자-합성에서-무엇을-바꾸었는가">13. 후속 연구 —
-연산자 합성에서 무엇을 바꾸었는가</a>
+id="toc-후속-연구-연산자-합성에서-무엇을-바꾸었는가">14. 2012년부터
+2018년까지, 어떤 연산을 바꾸었을까?</a>
 <ul>
 <li><a href="#기준-모형-앞방향-연산의-설계-2012"
-id="toc-기준-모형-앞방향-연산의-설계-2012">13.1 기준 모형 — 앞방향
+id="toc-기준-모형-앞방향-연산의-설계-2012">14.1 기준 모형 — 앞방향
 연산의 설계 (2012)</a></li>
 <li><a href="#바꾸기-전에-구별한다-시간-기저와-공간-기저"
-id="toc-바꾸기-전에-구별한다-시간-기저와-공간-기저">13.2 바꾸기 전에
+id="toc-바꾸기-전에-구별한다-시간-기저와-공간-기저">14.2 바꾸기 전에
 구별한다 — 시간 기저와 공간 기저</a></li>
 <li><a href="#분석-사상-s를-바꾼다-전역에서-국소-복소-표현으로-2013"
-id="toc-분석-사상-s를-바꾼다-전역에서-국소-복소-표현으로-2013">13.3 분석
+id="toc-분석-사상-s를-바꾼다-전역에서-국소-복소-표현으로-2013">14.3 분석
 사상
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>를
 바꾼다 — 전역에서 국소 복소 표현으로 (2013)</a></li>
 <li><a href="#계수에-대한-작용을-바꾼다-접선에서-회전으로-2013"
-id="toc-계수에-대한-작용을-바꾼다-접선에서-회전으로-2013">13.4 계수에
+id="toc-계수에-대한-작용을-바꾼다-접선에서-회전으로-2013">14.4 계수에
 대한 작용을 바꾼다 — 접선에서 회전으로 (2013)</a></li>
 <li><a href="#분석-사상-s를-더-간결하게-riesz-pyramid-2014"
-id="toc-분석-사상-s를-더-간결하게-riesz-pyramid-2014">13.5 분석 사상
+id="toc-분석-사상-s를-더-간결하게-riesz-pyramid-2014">14.5 분석 사상
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>를
 더 간결하게 — Riesz pyramid (2014)</a></li>
 <li><a href="#입력-좌표계를-바꾼다-큰-운동과-작은-운동-2015"
-id="toc-입력-좌표계를-바꾼다-큰-운동과-작은-운동-2015">13.6 입력
+id="toc-입력-좌표계를-바꾼다-큰-운동과-작은-운동-2015">14.6 입력
 좌표계를 바꾼다 — 큰 운동과 작은 운동 (2015)</a></li>
 <li><a href="#분석-표현-자체를-바꾼다-학습된-특징-2018"
-id="toc-분석-표현-자체를-바꾼다-학습된-특징-2018">13.7 분석 표현 자체를
+id="toc-분석-표현-자체를-바꾼다-학습된-특징-2018">14.7 분석 표현 자체를
 바꾼다 — 학습된 특징 (2018)</a></li>
 </ul></li>
+<li><a href="#motion-learn" id="toc-motion-learn">15. 딥러닝은 무엇을
+정답으로 배울까?</a>
+<ul>
+<li><a href="#정답을-알고-있는-영상-한-건-만들기"
+id="toc-정답을-알고-있는-영상-한-건-만들기">15.1 정답을 알고 있는 영상
+한 건 만들기</a></li>
+<li><a href="#고정된-자리-따라가는-점-두-결과의-결합"
+id="toc-고정된-자리-따라가는-점-두-결과의-결합">15.2 고정된 자리,
+따라가는 점, 두 결과의 결합</a></li>
+</ul></li>
+<li><a href="#motion-field" id="toc-motion-field">16. 어디가 흔들리는지
+모를 때 전체 영상을 만드는 법</a>
+<ul>
+<li><a href="#배경도-같은-주파수로-흔들리면"
+id="toc-배경도-같은-주파수로-흔들리면">16.1 배경도 같은 주파수로
+흔들리면</a></li>
+<li><a href="#영상-전체에서-한-주파수를-고른다"
+id="toc-영상-전체에서-한-주파수를-고른다">16.2 영상 전체에서 한 주파수를
+고른다</a></li>
+<li><a href="#어느-방향으로-얼마나-옮길까"
+id="toc-어느-방향으로-얼마나-옮길까">16.3 어느 방향으로 얼마나
+옮길까?</a></li>
+</ul></li>
+<li><a href="#실제-동영상-파일을-처리하는-실행-프로그램"
+id="toc-실제-동영상-파일을-처리하는-실행-프로그램">17. 컬러 동영상에
+같은 연산 적용하기</a>
+<ul>
+<li><a href="#소스-코드를-선형사상의-합성으로-읽기"
+id="toc-소스-코드를-선형사상의-합성으로-읽기">17.1 소스 코드를
+선형사상의 합성으로 읽기</a></li>
+<li><a href="#실제-파일-읽기쓰기-검증"
+id="toc-실제-파일-읽기쓰기-검증">17.2 실제 파일 읽기·쓰기 검증</a></li>
+</ul></li>
+<li><a href="#motion-test" id="toc-motion-test">18. 어느 결과가 더
+좋은가?</a></li>
+<li><a href="#motion-visit" id="toc-motion-visit">19. 현장 동료와 같은
+장면을 다시 보는 법</a></li>
 <li><a href="#기하학적-해석-접공간쌍대공간과-연산자-대수의-접점"
-id="toc-기하학적-해석-접공간쌍대공간과-연산자-대수의-접점">14. 기하학적
-해석 — 접공간·쌍대공간과 연산자 대수의 접점</a>
+id="toc-기하학적-해석-접공간쌍대공간과-연산자-대수의-접점">20. 운동을
+따라가는 미분과 고정된 자리에서의 미분</a>
 <ul>
 <li><a href="#밝기는-0-form-밝기의-미분은-1-form이다"
-id="toc-밝기는-0-form-밝기의-미분은-1-form이다">14.1 밝기는 0-form,
+id="toc-밝기는-0-form-밝기의-미분은-1-form이다">20.1 밝기는 0-form,
 밝기의 미분은 1-form이다</a></li>
 <li><a href="#pullback-움직이는-물질점과-고정된-관측점을-연결"
-id="toc-pullback-움직이는-물질점과-고정된-관측점을-연결">14.2 Pullback —
+id="toc-pullback-움직이는-물질점과-고정된-관측점을-연결">20.2 Pullback —
 움직이는 물질점과 고정된 관측점을 연결</a></li>
 <li><a href="#lie-미분과-cartan-공식-이동에-대한-미분"
-id="toc-lie-미분과-cartan-공식-이동에-대한-미분">14.3 Lie 미분과 Cartan
+id="toc-lie-미분과-cartan-공식-이동에-대한-미분">20.3 Lie 미분과 Cartan
 공식 — 이동에 대한 미분</a></li>
 <li><a href="#시공간-1-form-왜-밝기-보존은-소거-조건인가"
-id="toc-시공간-1-form-왜-밝기-보존은-소거-조건인가">14.4 시공간 1-form —
+id="toc-시공간-1-form-왜-밝기-보존은-소거-조건인가">20.4 시공간 1-form —
 왜 밝기 보존은 소거 조건인가?</a></li>
 <li><a href="#이동의-생성자를-기하학적으로-읽는다"
-id="toc-이동의-생성자를-기하학적으로-읽는다">14.5 이동의 생성자를
+id="toc-이동의-생성자를-기하학적으로-읽는다">20.5 이동의 생성자를
 기하학적으로 읽는다</a></li>
 <li><a href="#위상의-미분도-1-form이다"
-id="toc-위상의-미분도-1-form이다">14.6 위상의 미분도 1-form이다</a></li>
+id="toc-위상의-미분도-1-form이다">20.6 위상의 미분도 1-form이다</a></li>
 <li><a href="#년-riesz-변환-외미분과-laplacian의-연결"
-id="toc-년-riesz-변환-외미분과-laplacian의-연결">14.7 2014년 Riesz 변환
+id="toc-년-riesz-변환-외미분과-laplacian의-연결">20.7 2014년 Riesz 변환
 — 외미분과 Laplacian의 연결</a></li>
 <li><a
 href="#분석합성과-수반-푸리에와-피라미드는-같은-역행렬-문제가-아니다"
-id="toc-분석합성과-수반-푸리에와-피라미드는-같은-역행렬-문제가-아니다">14.8
+id="toc-분석합성과-수반-푸리에와-피라미드는-같은-역행렬-문제가-아니다">20.8
 분석·합성과 수반 — 푸리에와 피라미드는 같은 역행렬 문제가
 아니다</a></li>
 <li><a href="#년과-2018년-연구를-같은-언어로-읽기"
-id="toc-년과-2018년-연구를-같은-언어로-읽기">14.9 2015년과 2018년 연구를
+id="toc-년과-2018년-연구를-같은-언어로-읽기">20.9 2015년과 2018년 연구를
 같은 언어로 읽기</a></li>
 </ul></li>
 <li><a href="#통합-정리-연산자-합성-부분공간-스펙트럼과-기하학"
-id="toc-통합-정리-연산자-합성-부분공간-스펙트럼과-기하학">15. 통합 정리
-— 연산자 합성, 부분공간, 스펙트럼과 기하학</a></li>
+id="toc-통합-정리-연산자-합성-부분공간-스펙트럼과-기하학">21. 처음 세
+점으로 다시 읽는 선형대수와 기하학</a></li>
 <li><a href="#참고문헌" id="toc-참고문헌">참고문헌</a></li>
 </ul>
 </nav>
 <p><a href="../index.html">전체 목차</a> · <a
 href="../index.html#%EC%8B%A0%ED%98%B8%EC%98%81%EC%83%81%EA%B3%BC-%EA%B8%B0%EA%B3%84%ED%95%99%EC%8A%B5"
 class="related-reference" data-preview="none">부록 목록으로</a></p>
-<span id="eulerian-영상-움직임-확대의-선형대수-부록"></span>
-<p><a id="eulerian-video-magnification-미세한-움직임을-선형대수로-확대하기"></a></p>
+<span id="영상에서-작은-움직임을-찾아-확대하기"></span>
+<p><a id="eulerian-영상-움직임-확대의-선형대수-부록"></a>
+<a id="eulerian-video-magnification-미세한-움직임을-선형대수로-확대하기"></a></p>
 <div class="key-question">
 <p><span class="key-question-label">핵심 질문</span></p>
-<p>눈으로는 알아보기 어려운 움직임을 물체의 위치를 추적하지 않고 어떻게
-확대할 수 있는가?</p>
+<p>펌프의 어디가 떨리는지 아직 모른다. 어느 볼트를 따라갈지 먼저 정하지
+않고도, 설비 전체에서 특정 진동만 골라 크게 보여 줄 수 있을까?</p>
 </div>
-<p><strong>선행:</strong> <a href="../index.html">차례</a>의 24장
-쌍대공간, 전미분과 테일러 근사, 101장 직교사영, 105장 합성곱, 106장
-미분과 이동의 고유함수, 107장 순환행렬·DFT, 109.5절 다변수 푸리에 변환,
-110장 합성곱정리. 1–13절은 이 범위로 읽을 수 있다. 14절은 추가로 142장
-Hodge star, 144장 접공간과 여접공간, 145장 미분형식, 146장 pullback과
-외미분을 전제한다. <a href="convolution-attention.html">합성곱과
-Attention</a>, <a href="wavelet.html">웨이블릿</a>과 연결한다.</p>
-<p><strong>읽는 축 — 선형대수에서 알고리즘을 구성한다.</strong> 이
-노트의 중심 문제는 영상이라는 벡터공간에서 변화 성분을 어떻게 분리하고,
-어떤 연산자를 그 성분에 적용할 것인가이다. 출발점은 추적과의 대비다.
-추적은 변위를 미지수로 두는 역문제
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mi>u</mi><mo>=</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">Gu=b</annotation></semantics></math>를
-풀어야 하고
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>의
-랭크에 막히지만, Eulerian 확대는 역행렬 없이 관측값에 앞방향 연산자
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>+</mo><mi>α</mi><mi>B</mi></mrow><annotation encoding="application/x-tex">I+\alpha B</annotation></semantics></math>를
-적용한다(1절, 3.2절). 이어서 관측의 미분과 영공간(3절), 이동과 교환하는
-시간 필터가 순환행렬이어서 DFT 기저에서 함께 대각화된다는 사실과
-사영(4절), 공간 분석·합성과 연산자 대수(5절)를 연결한다. 복소 회전과
-후속 연구(6–7절, 13절)는 이 구조를 어떻게 바꾸는지 살핀다. 미분형식은 이
-계산이 어떤 기하학적 현상을 표현하는지 설명한다(14절).</p>
-<h2 id="무엇을-관찰한다는-뜻인가-eulerian과-lagrangian">1. 무엇을
-관찰한다는 뜻인가 — Eulerian과 Lagrangian</h2>
+<p>펌프를 찍은 영상을 손가락으로 벌려 보자. 볼트가 커지고, 볼트가 오가는
+거리도 커진다. 두 길이의 비는 그대로다. 이번에는 볼트의 지름과 화면에
+들어오는 설비의 범위를 그대로 두고 볼트가 오가는 거리만 다섯 배로 늘려
+보자. 어느 쪽이 받침대와 볼트의 관계를 보기 좋을까?</p>
+<p><strong>먼저 실험하려면</strong> 1–3절의 그림을 조작한 뒤 <a
+href="#motion-field" class="related-reference"
+data-preview="none">16절의 전체 영상</a>과 <a href="#motion-visit"
+class="related-reference" data-preview="none">19절의 현장 시연</a>으로
+가도 좋다. 매번 바꾸는 조건은 하나로 정하자. 결과를 먼저 예상하고,
+예상과 달랐던 한 장면을 남겨 둔다.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>읽을 곳</th>
+<th>풀어 볼 문제</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#motion-first" class="related-reference"
+data-preview="none">1–3절</a></td>
+<td>눈에 보이지 않는 이동이 화소에 어떻게 남을까?</td>
+</tr>
+<tr>
+<td><a href="#무엇을-관찰한다는-뜻인가-eulerian과-lagrangian"
+class="related-reference" data-preview="none">4–7절</a></td>
+<td>무엇을 따라가며, 어떤 시간 성분을 남길까?</td>
+</tr>
+<tr>
+<td><a href="#공간-분해-왜-단순히-픽셀을-확대하지-않는가"
+class="related-reference" data-preview="none">8–11절</a></td>
+<td>왜 밝기와 위상을 바꾸면 위치가 달라져 보일까?</td>
+</tr>
+<tr>
+<td><a href="#svd-관측-자료에서-공간과-시간의-패턴을-분리한다"
+class="related-reference" data-preview="none">12–15절</a></td>
+<td>기저를 고르는 일과 표현을 학습하는 일은 어떻게 다를까?</td>
+</tr>
+<tr>
+<td><a href="#motion-field" class="related-reference"
+data-preview="none">16–19절</a></td>
+<td>전체 영상을 만들고 어떤 오차를 검사할까?</td>
+</tr>
+<tr>
+<td><a href="#기하학적-해석-접공간쌍대공간과-연산자-대수의-접점"
+class="related-reference" data-preview="none">20–21절</a></td>
+<td>미분형식과 선형대수는 같은 운동을 어떻게 기술할까?</td>
+</tr>
+</tbody>
+</table>
+<p>4절부터는 <a href="../index.html" class="related-reference"
+data-preview="none">차례</a>의 24장 쌍대공간, 전미분과 테일러 근사,
+101장 직교사영, 105–110장 합성곱과 푸리에 변환을 차례로 사용한다.
+미분형식이 필요한 20절은 142장과 144–146장을 읽은 뒤 돌아와도 된다.</p>
+<h2 id="motion-first">1. 어느 쪽이 움직이는지 모를 때</h2>
+<p>펌프 양끝에 A와 B, 받침대 가운데에 C라는 표식을 붙인다. 위쪽을 양으로
+정한다. 어느 순간 세 표식의 변위가 차례로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>0.5</mn><mo>,</mo><mn>0</mn><mo>,</mo><mi>−</mi><mn>0.5</mn></mrow><annotation encoding="application/x-tex">+0.5,0,-0.5</annotation></semantics></math>화소라면
+평균은 0이다. 평균만 기록해 두었다면 양끝이 서로 반대로 흔들린 순간과 세
+곳이 모두 정지한 순간을 구별할 수 있을까?</p>
+<p>아래 그림에서 <strong>위치별로</strong>와 <strong>모두
+평균으로</strong>를 번갈아 고르자. 위아래 그림은 같은 시각을 보여 준다.
+이어서 ‘A를 전체에’를 누르면 가운데 C에 무슨 일이 생길지 예상해 보자.
+시간 막대를 움직여 한 주기의 다른 순간도 살핀다.</p>
+<figure id="fig-motion-beam" class="numbered-figure caption-below">
+<div class="book-animation" data-motion="beam">
+<style>
+body:has(#motion-first) div.sourceCode{overflow-x:auto}
+.book-animation[data-motion]{max-width:38rem}
+[data-motion] svg{font:16px var(--book-sans),sans-serif;fill:#203a34}
+[data-motion] svg text{font:inherit}
+[data-motion] .animation-controls label{display:block;font:1rem/1.55 var(--book-sans),sans-serif;margin:.4rem 0}
+[data-motion] input[type=range]{display:block;box-sizing:border-box;width:100%;height:44px;accent-color:#246454}
+[data-motion] select{color:#193d34;background:#fffef8;border:1px solid #638678;padding:4px 8px;border-radius:6px;font:inherit;min-height:44px;max-width:100%}
+[data-motion] [data-grip]{touch-action:none;cursor:ew-resize}
+[data-motion] [data-grip]:focus-visible{outline:2px solid #1b608a}
+</style>
+<svg viewBox="0 0 360 243" role="img" aria-label="펌프의 양끝과 중앙 세 표식을 원본과 처리 결과에서 비교하기">
+<text x="10" y="20">원본</text><text x="10" y="136">처리 결과</text>
+<g stroke="#96a89d" stroke-dasharray="4 4"><path d="M12 64H348M12 180H348"/></g>
+<g text-anchor="middle"><text x="60" y="110">A</text><text x="180" y="110">C</text><text x="300" y="110">B</text></g>
+<g data-row transform="translate(0 64)"><path d="M60 -6L180 0L300 6" stroke="#80988d" stroke-width="5" fill="none"/><circle cx="60" cy="-6" r="9" fill="#176687"/><rect x="172" y="-8" width="16" height="16" fill="#355849"/><circle cx="300" cy="6" r="9" fill="#ae511f"/></g>
+<g data-row transform="translate(0 180)"><path d="M60 -30L180 0L300 30" stroke="#80988d" stroke-width="5" fill="none"/><circle cx="60" cy="-30" r="9" fill="#176687"/><rect x="172" y="-8" width="16" height="16" fill="#355849"/><circle cx="300" cy="30" r="9" fill="#ae511f"/></g>
+<g text-anchor="middle"><text x="60" y="240">A</text><text x="180" y="240">C</text><text x="300" y="240">B</text></g>
+</svg>
+<div class="animation-controls">
+<label>다섯 배로 보여 줄 변위 <select><option>위치별로</option><option>모두 평균으로</option><option>A를 전체에</option></select></label>
+<label>한 주기에서의 위치 <input type="range" min="0" max="360" value="90"></label>
+<div class="animation-buttons"><button type="button">재생</button><button type="button" class="animation-secondary">처음으로</button></div>
+<p class="animation-status" role="status"></p></div></div>
+<script>
+(()=>{
+ const r=document.currentScript.previousElementSibling, rows=r.querySelectorAll('[data-row]'),s=r.querySelector('select'),t=r.querySelector('input'),[go,reset]=r.querySelectorAll('button'),msg=r.querySelector('.animation-status'),reduce=matchMedia('(prefers-reduced-motion: reduce)')
+ let id=0,last=0
+ function update(){
+   const a=.5*Math.sin(+t.value*Math.PI/180), u=[a,0,-a], v=[u.map(x=>5*x),[0,0,0],[5*a,5*a,5*a]][s.selectedIndex]
+   ;[u,v].forEach((d,i)=>{
+     const [p,l,m,b]=rows[i].children, [y,z,w]=d.map(x=>-12*x)
+     p.setAttribute('d','M60 '+y+'L180 '+z+'L300 '+w)
+     l.setAttribute('cy',y);m.setAttribute('y',z-8);b.setAttribute('cy',w)
+   })
+   if(!id)msg.textContent='A, C, B의 변위는 차례로 '+v.map(x=>(Math.abs(x)<.005?0:x).toFixed(2)).join(', ')+'화소다.'
+ }
+ function stop(){cancelAnimationFrame(id);id=0;go.textContent=reduce.matches?'45°씩 이동':'재생';update()}
+ function step(now){if(now-last>=33){t.value=(+t.value+3)%360;last=now;update()}id=requestAnimationFrame(step)}
+ go.onclick=()=>{if(id){stop();return}if(reduce.matches){t.value=(+t.value+45)%360;update();return}go.textContent='정지';msg.textContent='재생 중 · 정지하면 세 변위를 읽을 수 있다.';id=requestAnimationFrame(step)}
+ reset.onclick=()=>{s.selectedIndex=0;t.value=90;stop()}
+ s.onchange=t.oninput=stop
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
+ reduce.addEventListener('change',stop);stop()
+})()
+</script>
+<figcaption><p><a href="#fig-motion-beam" class="figure-number">그림
+1</a> 같은 시각의 세 변위를 어떤 규칙으로 표시할까? 점선은 정지 위치다.
+두 줄에 같은 축척을 썼다. 표식을 잇는 선은 위치를 비교하기 위한
+보조선이다.</p></figcaption>
+</figure>
+<p>세 점의 변위를 한 열에 모아
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>라
+쓰자. 세 위치가 함께 움직이는 부분만 남기는 행렬을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>라
+하자.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0.5</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>0.5</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>P</mi><mo>=</mo><mfrac><mn>1</mn><mn>3</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">u=\begin{pmatrix}0.5\\0\\-0.5\end{pmatrix},\qquad
+P=\frac{1}{3}\begin{pmatrix}1&amp;1&amp;1\\1&amp;1&amp;1\\1&amp;1&amp;1\end{pmatrix}.</annotation></semantics></math></p>
+<p>세 행이 같은 평균을 읽으므로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mi>u</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">Pu=0</annotation></semantics></math>이다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>P</mi><mn>2</mn></msup><mo>=</mo><mi>P</mi></mrow><annotation encoding="application/x-tex">P^2=P</annotation></semantics></math>이고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>P</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mo>=</mo><mi>P</mi></mrow><annotation encoding="application/x-tex">P^{\mathsf T}=P</annotation></semantics></math>이므로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>는
+세 성분이 같은 직선 위로 내리는 직교사영이다. 여기서 사라진
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>는
+그 직선에 수직인 평면에 놓여 있다. <strong>정작 보려던 운동이 평균을
+내는 연산의 핵에 들어갔다.</strong></p>
+<p>세 점을 각자 다섯 배로 움직이면 양끝은 각각
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>2.5</mn><mo>,</mo><mi>−</mi><mn>2.5</mn></mrow><annotation encoding="application/x-tex">+2.5,-2.5</annotation></semantics></math>화소
+이동하고 가운데는 제자리에 남는다. A의 결과를 세 곳에 복사하면 모두
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>2.5</mn></mrow><annotation encoding="application/x-tex">+2.5</annotation></semantics></math>화소가
+된다. 이번에는 움직이지 않던 C까지 흔들린다. 그럼 실제 영상에서 이 세
+수를 어떻게 얻을까? 우선 ‘반 화소’가 무엇을 뜻하는지부터 따져 보자.</p>
+<h2 id="motion-pixel">2. 한 화소보다 작은 이동은 어디에 기록될까?</h2>
+<p>흰 판의 오른쪽 경계가 검은 바탕 위에서 움직인다. 한 화소가 자기
+면적에 들어온 밝기를 평균한다고 가정하자. 흰색의 값은 255이고 검은색은
+0이다. 처음에는 흰 판이 한 화소의 40%를 덮고 있다.</p>
+<p>아래 그림의 경계를 오른쪽으로 0.2화소 옮겨 보자. 판 안에 완전히
+들어온 이웃 화소의 값도 바뀔까? 이어서 판을 움직이지 않은 채 조명만 낮춰
+보자.</p>
+<figure id="fig-motion-pixel" class="numbered-figure caption-below">
+<div class="book-animation" data-motion="pixel">
+<svg viewBox="0 0 360 154" aria-label="세 화소에 들어오는 빛과 가운데 화소의 평균 밝기">
+<rect x="30" y="20" width="300" height="80" fill="#111"/>
+<rect data-white x="30" y="20" width="140" height="80" fill="white"/>
+<path d="M30 20H330V100H30ZM130 20V100M230 20V100" fill="none" stroke="#81968b"/>
+<g data-grip transform="translate(170 0)" tabindex="0" role="slider" aria-label="흰 면적 비율" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40">
+<rect x="-22" y="4" width="44" height="108" fill="transparent"/><path d="M0 14V106" stroke="#ed8536" stroke-width="3"/><circle cy="60" r="12" fill="#c45c20"/><path d="M-8 60H8M-3 55L-8 60L-3 65M3 55L8 60L3 65" fill="none" stroke="white" stroke-width="2"/>
+</g>
+<g text-anchor="middle"><text x="80" y="131">255</text><text x="180" y="131">102</text><text x="280" y="131">0</text></g></svg>
+<div class="animation-controls">
+<label>가운데 화소에서 흰 판이 덮은 비율 <input type="range" min="0" max="100" value="40" step="1"></label>
+<label>흰 판의 밝기 <input type="range" min="0" max="255" value="255"></label>
+<div class="animation-buttons"><button type="button">60%로 이동</button><button type="button" class="animation-secondary">밝기 170</button><button type="button" class="animation-secondary">처음으로</button></div>
+<p class="animation-status" role="status"></p></div></div>
+<script>
+(()=>{
+ const r=document.currentScript.previousElementSibling,svg=r.querySelector('svg'),g=r.querySelector('[data-grip]'),[p,b]=r.querySelectorAll('input'),[a,c]=svg.querySelectorAll('text'),[move,dim,reset]=r.querySelectorAll('button')
+ function draw(){
+   const x=+p.value,I=+b.value,v=Number((x*I/100).toFixed(2)),white=r.querySelector('[data-white]')
+   white.setAttribute('width',100+x);white.setAttribute('fill','rgb('+[I,I,I].join(',')+')')
+   g.setAttribute('transform','translate('+(130+x)+' 0)');g.setAttribute('aria-valuenow',x)
+   a.textContent=I;c.textContent=v
+   r.querySelector('.animation-status').textContent='가운데 화소의 밝기  '+I+' × '+x+'% = '+v
+ }
+ function drag(e){p.value=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse()).x-130;draw()}
+ g.onpointerdown=e=>{g.setPointerCapture(e.pointerId);drag(e)}
+ g.onpointermove=e=>{if(g.hasPointerCapture(e.pointerId))drag(e)}
+ g.onkeydown=e=>{const v={ArrowLeft:-1,ArrowRight:1,ArrowUp:1,ArrowDown:-1,Home:-100,End:100}[e.key];if(v){e.preventDefault();p.value=+p.value+v;draw()}}
+ move.onclick=()=>{p.value=60;draw()};dim.onclick=()=>{b.value=170;draw()};reset.onclick=()=>{b.value=255;p.value=40;draw()}
+ p.oninput=b.oninput=draw;draw()
+})()
+</script>
+<figcaption><p><a href="#fig-motion-pixel" class="figure-number">그림
+2</a> 경계를 끌거나 방향키로 옮겨 본다. 세 수는 각 화소의 평균 밝기다.
+검은 바탕의 밝기는 0으로 고정했다.</p></figcaption>
+</figure>
+<p>흰 부분이 차지하는 비율을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>라
+하면 이 모형의 밝기는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>255</mn><mi>p</mi></mrow><annotation encoding="application/x-tex">255p</annotation></semantics></math>다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>가
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.4</mn><annotation encoding="application/x-tex">0.4</annotation></semantics></math>에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.6</mn><annotation encoding="application/x-tex">0.6</annotation></semantics></math>으로
+바뀌면 밝기는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>102</mn><annotation encoding="application/x-tex">102</annotation></semantics></math>에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>153</mn><annotation encoding="application/x-tex">153</annotation></semantics></math>으로
+변한다. 격자 자체를 더 잘게 나누지 않아도 경계의 이동이 밝기 차이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>51</mn><annotation encoding="application/x-tex">51</annotation></semantics></math>로
+기록된다.</p>
+<p>그런데 판이 60%를 덮은 상태에서 흰색의 밝기를 170으로 낮추면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>170</mn><mo>×</mo><mn>0.6</mn><mo>=</mo><mn>102</mn></mrow><annotation encoding="application/x-tex">170\times0.6=102</annotation></semantics></math>다.
+처음과 같은 값을 얻었다. 경계의 한 화소만 보았다면 서로 다른 두 장면을
+구별하지 못한다. 옆 화소가 흰 판 안에 계속 있었다면 그 값은 255에서
+170으로 떨어진다. <strong>이웃을 함께 본 덕분에 조명도 변했다는 단서를
+얻는다.</strong></p>
+<p>실제 영상에는 렌즈의 흐림, 노출 시간, 양자화가 더해진다. 이 예에서
+얻은 51이라는 수는 경계가 움직임을 기록하는 원리를 보여 주기 위한
+값이다.</p>
+<h2 id="motion-sampling">3. 촬영할 때 어느 순간을 놓쳤을까?</h2>
+<p>초당 60번 왕복하는 볼트가 있다고 하자. 한 주기의 길이는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>60</mn></mrow><annotation encoding="application/x-tex">1/60</annotation></semantics></math>초다.
+초당 120장을 찍으면 한 주기에 두 장을 얻는다. 첫 장에서 볼트가 중앙을
+통과했다면 다음 장에서 볼트는 어디에 있을까?</p>
+<p>아래 그림에서 곡선은 실제로 가정한 변위이고 점은 카메라가 얻는
+값이다. 먼저 120 fps를 그대로 두고 첫 촬영 시각을 바꾼다. 그다음 같은
+시작 위상에서 240 fps를 고른다.</p>
+<figure id="fig-motion-sampling" class="numbered-figure caption-below">
+<div class="book-animation" data-motion="samples">
+<svg viewBox="0 0 360 187" role="img" aria-label="60 Hz 진동 두 주기와 같은 시간에 촬영한 표본">
+<path d="M32 25V150M32 88H336M182 25V150" fill="none" stroke="#839e91" stroke-dasharray="4 4"/>
+<g text-anchor="end"><text x="25" y="36">1</text><text x="25" y="94">0</text><text x="25" y="148">−1</text></g>
+<path data-wave stroke="#176687" fill="none" stroke-width="2.4"/><g data-dots fill="#b14313" stroke="white" stroke-width="1.6"/>
+<text x="32" y="177">시작</text><text x="182" text-anchor="middle" y="177">한 주기</text><text x="332" y="177" text-anchor="end">두 주기</text></svg>
+<div class="animation-controls">
+<label>촬영 속도 <select><option>120 fps</option><option>240 fps</option></select></label>
+<label>시작 위상 <input type="range" min="0" max="360" value="0" step="15"></label>
+<div class="animation-buttons"><button type="button">꼭대기에서 시작</button><button type="button" class="animation-secondary">처음으로</button></div>
+<p class="animation-status" role="status"></p></div></div>
+<script>
+(()=>{
+ const r=document.currentScript.previousElementSibling,s=r.querySelector('select'),p=r.querySelector('input'),dots=r.querySelector('[data-dots]'),[top,reset]=r.querySelectorAll('button')
+ function draw(){
+   const n=s.selectedIndex?4:2, f=t=>Math.sin(2*Math.PI*t+p.value*Math.PI/180)
+   r.querySelector('[data-wave]').setAttribute('d',Array.from({length:301},(_,i)=>(i?'L':'M')+(32+i)+' '+(88-55*f(i/150))).join(''))
+   dots.replaceChildren()
+   for(let i=0;i<=2*n;i++){
+     const dot=document.createElementNS('http://www.w3.org/2000/svg','circle')
+     dot.setAttribute('r',6);dot.setAttribute('cx',32+i*150/n);dot.setAttribute('cy',88-55*f(i/n));dots.append(dot)
+   }
+   const values=Array.from({length:n},(_,i)=>Number(f(i/n).toFixed(2)))
+   r.querySelector('.animation-status').textContent='시작 위상 '+p.value+'° · 첫 주기에 기록한 값은 '+values.join(', ')+'화소다.'
+ }
+ top.onclick=()=>{p.value=90;draw()};reset.onclick=()=>{p.value=0;s.selectedIndex=0;draw()}
+ s.onchange=p.oninput=draw;draw()
+})()
+</script>
+<figcaption><p><a href="#fig-motion-sampling" class="figure-number">그림
+3</a> 두 주기 동안의 연속 운동과 촬영 순간을 겹쳐 그렸다. 맨 오른쪽 점은
+다음 주기의 첫 표본이다.</p></figcaption>
+</figure>
+<p>진폭을 1화소로 두고 초당
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mi>s</mi></msub><annotation encoding="application/x-tex">f_s</annotation></semantics></math>장을
+찍으면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>번째
+위치는 아래 식과 같다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ϕ</mi><annotation encoding="application/x-tex">\phi</annotation></semantics></math>는
+첫 장을 찍을 때의 위상이다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mi>n</mi></msub><mo>=</mo><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>π</mi><mspace width="0.167em"></mspace><mn>60</mn><mfrac><mi>n</mi><msub><mi>f</mi><mi>s</mi></msub></mfrac><mo>+</mo><mi>ϕ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">d_n=\sin\left(2\pi\,60\frac{n}{f_s}+\phi\right).</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>s</mi></msub><mo>=</mo><mn>120</mn></mrow><annotation encoding="application/x-tex">f_s=120</annotation></semantics></math>이면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mi>n</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>n</mi></msup><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mi>ϕ</mi></mrow><annotation encoding="application/x-tex">d_n=(-1)^n\sin\phi</annotation></semantics></math>다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\phi=0</annotation></semantics></math>이면
+모두 0이고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mo>=</mo><mi>π</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\phi=\pi/2</annotation></semantics></math>이면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mi>−</mi><mn>1</mn><mo>,</mo><mi>…</mi></mrow><annotation encoding="application/x-tex">1,-1,1,-1,\ldots</annotation></semantics></math>이다.
+같은 운동도 첫 장을 찍은 순간에 따라 보이는 진폭이 다르다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>s</mi></msub><mo>=</mo><mn>240</mn></mrow><annotation encoding="application/x-tex">f_s=240</annotation></semantics></math>이고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\phi=0</annotation></semantics></math>이면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">0,1,0,-1</annotation></semantics></math>이
+반복된다. 주파수가 표본화율의 절반에 <strong>딱 걸리는 경우</strong>를
+피하는 이유다.</p>
+<p><strong>96장만 저장할 수 있다면?</strong> 아래 표에서 한 주기를
+얼마나 자주 보는지와 서로 가까운 주파수를 얼마나 잘 나눌 수 있는지를
+구별하자.</p>
+<table>
+<thead>
+<tr>
+<th>촬영 속도</th>
+<th>60 Hz 한 주기</th>
+<th>DFT 구간 길이</th>
+<th>주파수 눈금</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>120 fps</td>
+<td>2장</td>
+<td>0.8초</td>
+<td>1.25 Hz</td>
+</tr>
+<tr>
+<td>240 fps</td>
+<td>4장</td>
+<td>0.4초</td>
+<td>2.5 Hz</td>
+</tr>
+</tbody>
+</table>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>장에
+걸친 이산 푸리에 변환의 구간 길이는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mi>/</mi><msub><mi>f</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">N/f_s</annotation></semantics></math>이고
+눈금 간격은 그 역수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>s</mi></msub><mi>/</mi><mi>N</mi></mrow><annotation encoding="application/x-tex">f_s/N</annotation></semantics></math>이다.
+240 fps로 눈금 간격 1.25 Hz를 유지하려면 192장을 모아야 한다. 첫 장과
+마지막 장 사이에는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">N-1</annotation></semantics></math>개의
+간격이 있다. 실제 수신 속도를 확인할 때는 95를 두 끝의 시간 차이로
+나눈다. 눈금 간격과 주파수 추정 오차도 서로 다른 양이다.</p>
+<p><strong>재생 속도를 바꾸면?</strong> 240 fps로 찍은 30 Hz 진동의 한
+주기는 여덟 장이다. 모든 장을 순서대로 초당 12장씩 보여 주면 초당 1.5회
+왕복하는 모습이 보인다. 분석할 때 시간축을 정하는 값은 촬영 속도다.</p>
+<h2 id="무엇을-관찰한다는-뜻인가-eulerian과-lagrangian">4. 다리 위에
+설까, 나뭇잎을 따라갈까?</h2>
+<p>볼트의 윤곽에서 밝기가 102에서 153으로 변했다. 관찰하는 자리를
+고정하면 이 두 밝기를 기록한다. 반대로 모서리를 따라가면 그 모서리가
+지나간 두 좌표를 기록한다. 같은 영상에서 얻은 두 기록으로 무엇을 구할 수
+있을까?</p>
 <p>MIT 연구진의 2012년 논문 <em>Eulerian Video Magnification for
 Revealing Subtle Changes in the World</em>는 영상의 미세한 밝기 변화와
 운동을 확대하는 방법을 소개했다. 공식 프로젝트에서 실제 입력 및 출력
@@ -1503,7 +1830,7 @@ href="https://people.csail.mit.edu/mrub/evm/">공식
 </table>
 <p>두 방식의 차이는 모든 역문제 풀이가 최소제곱이라는 뜻이 아니라,
 우리가 풀려는 문제가 실제 변위의 추정인지 관측 변화의 시각화인지를
-구분하는 데 있다. 3.2절에서 이 대비를 직접 계산한다.</p>
+구분하는 데 있다. 6.2절에서 이 대비를 직접 계산한다.</p>
 <p>Eulerian과 Lagrangian은 원래 연속체 역학의 두 관찰 방식이다.</p>
 <table>
 <colgroup>
@@ -1571,12 +1898,22 @@ href="https://people.csail.mit.edu/mrub/evm/">공식
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>를
 풀려고 하고, Eulerian 확대는 관측된
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∂</mi><mi>I</mi><mi>/</mi><mi>∂</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">\partial I/\partial t</annotation></semantics></math>
-쪽을 직접 다룬다. 이 식을 좌표에 독립적으로 쓴 것이 14.4절의
+쪽을 직접 다룬다. 이 식을 좌표에 독립적으로 쓴 것이 20.4절의
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>I</mi><mo stretchy="false" form="prefix">(</mo><mi>Y</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">dI(Y)=0</annotation></semantics></math>이다.</p>
 <p>이 용어가 해밀토니안과 대비되는 라그랑지안 에너지 함수
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mi>T</mi><mo>−</mo><mi>V</mi></mrow><annotation encoding="application/x-tex">L=T-V</annotation></semantics></math>를
 뜻하는 것은 아니다. 여기서는 관찰 좌표를 선택하는 문제다.</p>
-<h2 id="비디오는-벡터들의-열이다">2. 비디오는 벡터들의 열이다</h2>
+<h2 id="비디오는-벡터들의-열이다">5. 한 화소의 시간 기록과 한 장의
+영상은 어느 방향으로 읽을까?</h2>
+<p>먼저 두 위치에서 세 번 밝기를 읽었다고 하자. 첫 위치에서는 102, 153,
+102를 읽었고 둘째 위치에서는 계속 255를 읽었다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>102</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>153</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>102</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>255</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>255</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>255</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">V=\begin{pmatrix}102&amp;153&amp;102\\255&amp;255&amp;255\end{pmatrix}.</annotation></semantics></math></p>
+<p>첫째 행을 따라가면 한 자리에서 밝기가 변한 기록이 나온다. 둘째 열을
+위에서 아래로 읽으면 같은 순간에 두 위치에서 찍힌 밝기 153과 255가
+나온다. 첫째 행의 평균 119를 빼면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>17</mn><mo>,</mo><mn>34</mn><mo>,</mo><mi>−</mi><mn>17</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-17,34,-17)</annotation></semantics></math>이
+남는다. 둘째 행에서는 모두 0이 된다. 각 화소에 같은 시간 연산을 했는데도
+어느 곳이 변했는지 남아 있다.</p>
 <p><strong>하고 싶은 일:</strong> 영상에서 시간에 따라 변하는 성분만
 골라 확대하되, 공간적인 형상은 가능한 한 유지하고 싶다. 이를 위해서는
 픽셀을 하나씩 다루는 대신 공간과 시간이라는 두 축에 서로 다른 사상을
@@ -1610,7 +1947,7 @@ href="https://people.csail.mit.edu/mrub/evm/">공식
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">vec</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mi>V</mi><msup><mi>B</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>B</mi><mo>⊗</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo><mrow><mi mathvariant="normal">vec</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>V</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\operatorname{vec}(SVB^{\mathsf T})=(B\otimes S)\operatorname{vec}(V).</annotation></semantics></math></p>
 <p>두 연산을 하나의 거대한 행렬로 만들 필요는 없다. 축마다 수축하면
 된다.</p>
-<h3 id="연산자-대수의-출발점-공간과-시간의-분리">2.1 연산자 대수의
+<h3 id="연산자-대수의-출발점-공간과-시간의-분리">5.1 연산자 대수의
 출발점 — 공간과 시간의 분리</h3>
 <p><strong>왜 텐서곱인가?</strong> 한 프레임의 공간 필터를 모든 시점에
 반복 적용하고, 동일한 시간 필터를 모든 공간 성분에 반복 적용하려 한다.
@@ -1631,14 +1968,17 @@ href="https://people.csail.mit.edu/mrub/evm/">공식
 공간에서 적용 순서가 무관하다.</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>B</mi><mo>⊗</mo><msub><mi>I</mi><mi>m</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>I</mi><mi>T</mi></msub><mo>⊗</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>I</mi><mi>T</mi></msub><mo>⊗</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>B</mi><mo>⊗</mo><msub><mi>I</mi><mi>p</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>B</mi><mo>⊗</mo><mi>S</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">(B\otimes I_m)(I_T\otimes S)
 =(I_T\otimes S)(B\otimes I_p)=B\otimes S.</annotation></semantics></math></p>
-<p>5절에서 공간 분석·이득·합성을 하나의 연산자
+<p>8절에서 공간 분석·이득·합성을 하나의 연산자
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>:</mo><mi>E</mi><mo>→</mo><mi>E</mi></mrow><annotation encoding="application/x-tex">C:E\to E</annotation></semantics></math>로
 묶으면 전체 확대는
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒜</mi><mo stretchy="false" form="prefix">(</mo><mi>V</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>V</mi><mo>+</mo><mi>C</mi><mi>V</mi><msup><mi>B</mi><mi mathvariant="sans-serif">𝖳</mi></msup></mrow><annotation encoding="application/x-tex">\mathcal A(V)=V+CVB^{\mathsf T}</annotation></semantics></math>이다.
-5.1절에서는 이 식의 스펙트럼을, 10.1절에서는 RGB 입력을 포함한 동일한
+8.1절에서는 이 식의 스펙트럼을, 17.1절에서는 RGB 입력을 포함한 동일한
 식의 구현을 얻는다. 세 식은 별개의 알고리즘이 아니다.</p>
-<h2 id="움직임이-왜-밝기의-선형-변화로-나타나는가">3. 움직임이 왜 밝기의
-선형 변화로 나타나는가</h2>
+<h2 id="움직임이-왜-밝기의-선형-변화로-나타나는가">6. 움직임을 밝기
+변화로 바꾸는 미분</h2>
+<p>2절의 경계에서는 흰 판이 더 들어온 면적에 비례해 밝기가 증가했다.
+경계의 방향을 뒤집으면 같은 이동에도 밝기가 감소한다. 이 부호와 변화량을
+한꺼번에 알려 주는 수가 기울기다.</p>
 <p><strong>풀어야 할 문제:</strong> 우리가 실제로 원하는 것은 물체의
 위치 변화 확대지만 가지고 있는 자료는 밝기 배열뿐이다. 두 물리량은 서로
 다르다. 따라서 밝기 변화에 곱셈을 적용하면 왜 위치 변화처럼 보일 수
@@ -1686,15 +2026,16 @@ href="https://people.csail.mit.edu/mrub/evm/">공식
 <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><msub><mi>f</mi><mi>x</mi></msub></mrow><annotation encoding="application/x-tex">df_x</annotation></semantics></math>는
 1-form이고, 유클리드 내적으로 표현한 것이 gradient다. 밝기 변화는 변위
 벡터에 이 범함수를 적용한 값이다.</p>
-<h3 id="무엇을-알-수-없는가-관측-사상의-핵">3.1 무엇을 알 수 없는가 —
+<h3 id="무엇을-알-수-없는가-관측-사상의-핵">6.1 무엇을 알 수 없는가 —
 관측 사상의 핵</h3>
 <p><strong>왜 영공간을 조사하는가?</strong> 밝기가 변하지 않는다고
 물체가 정지했다고 결론 내릴 수 있는지 확인하기 위해서다. 어떤 변위가
 관측에서 사라지는지를 조사하면 이 방법이 본질적으로 잃는 정보를 구별할
 수 있다.</p>
-<p>한 픽셀에서
+<p>한 화소에서
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><msub><mi>f</mi><mi>x</mi></msub><mo>:</mo><msup><mi mathvariant="double-struck">ℝ</mi><mn>2</mn></msup><mo>→</mo><mi mathvariant="double-struck">ℝ</mi></mrow><annotation encoding="application/x-tex">df_x:\mathbb R^2\to\mathbb R</annotation></semantics></math>의
-랭크는 1이고, 밝기가 평탄한 곳에서만 0이다. 등밝기 곡선의 접선 방향은
+랭크는 기울기가 0이 아니면 1이고, 극값 등 기울기가 0인 지점에서는 0이다.
+등밝기 곡선의 접선 방향은
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">ker</mi><mo>&#8289;</mo></mrow><mi>d</mi><msub><mi>f</mi><mi>x</mi></msub></mrow><annotation encoding="application/x-tex">\ker df_x</annotation></semantics></math>에
 속한다. 그 방향의 움직임은 일차 근사에서 밝기 변화를 만들지 않는다.
 평탄한 영역이면
@@ -1704,7 +2045,7 @@ href="https://people.csail.mit.edu/mrub/evm/">공식
 추적하지 않고 관찰 가능한 밝기 변화로부터 움직임처럼 보이는 출력을
 만드는 기법이다. 조명 변화도 같은 관측에 나타날 수 있으므로 밝기 변화에
 운동이라는 해석을 자동으로 부여할 수 없다.</p>
-<h3 id="랭크와-쌍대공간-관측-가능한-성분만-존재한다">3.2 랭크와 쌍대공간
+<h3 id="랭크와-쌍대공간-관측-가능한-성분만-존재한다">6.2 랭크와 쌍대공간
 — 관측 가능한 성분만 존재한다</h3>
 <p><strong>왜 랭크인가?</strong> 관측값의 개수와 실제로 구별할 수 있는
 변위 방향의 수는 다르다. 선형범함수의 랭크는 일차 근사가 전달하는 독립
@@ -1717,7 +2058,7 @@ href="https://people.csail.mit.edu/mrub/evm/">공식
 행렬은
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>g</mi><mi>p</mi><mi mathvariant="sans-serif">𝖳</mi></msubsup><mo>:</mo><msup><mi mathvariant="double-struck">ℝ</mi><mn>2</mn></msup><mo>→</mo><mi mathvariant="double-struck">ℝ</mi></mrow><annotation encoding="application/x-tex">g_p^{\mathsf T}:\mathbb R^2\to\mathbb R</annotation></semantics></math>이다.
 관측의 일차식은
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>I</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>,</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>≈</mo><msubsup><mi>g</mi><mi>p</mi><mi mathvariant="sans-serif">𝖳</mi></msubsup><mi>u</mi></mrow><annotation encoding="application/x-tex">b=f(p)-I(p,t)\approx g_p^{\mathsf T}u</annotation></semantics></math>이다(14.7절의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>I</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>,</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>≈</mo><msubsup><mi>g</mi><mi>p</mi><mi mathvariant="sans-serif">𝖳</mi></msubsup><mi>u</mi></mrow><annotation encoding="application/x-tex">b=f(p)-I(p,t)\approx g_p^{\mathsf T}u</annotation></semantics></math>이다(20.7절의
 Laplacian
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Δ</mi><annotation encoding="application/x-tex">\Delta</annotation></semantics></math>와
 혼동하지 않도록 밝기 변화량을
@@ -1733,7 +2074,7 @@ Laplacian
 랭크 0이고 영공간은 전체 공간이다. 내적을 선택하면 관측 가능한 방향과
 영공간을 직교분해할 수 있다. 계량 없이도
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><msub><mi>f</mi><mi>p</mi></msub><mo>∈</mo><msubsup><mi>T</mi><mi>p</mi><mo>*</mo></msubsup><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">df_p\in T_p^*\Omega</annotation></semantics></math>라는
-쌍대공간의 해석은 가능하다(14.1절).</p>
+쌍대공간의 해석은 가능하다(20.1절).</p>
 <p>이 구조를 순수 선형대수의 예로 확장하자. 같은 변위
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>를
 가정한 가상 관측에서 각각의 범함수를 행으로 쌓으면
@@ -1775,8 +2116,104 @@ G_2=\begin{bmatrix}1&amp;0\\0&amp;1\end{bmatrix}.</annotation></semantics></math
 성분에만 이득을 적용한다. <strong>Eulerian 확대는 변위의 역문제를
 우회한다.</strong> 관측의 핵에 있는 운동까지 복원하거나 밝기 변화가 모두
 물리적 변위라고 판정하는 것은 아니다.</p>
-<h2 id="시간-필터는-주파수-부분공간으로의-사영이다-이상적인-경우">4.
-시간 필터는 주파수 부분공간으로의 사영이다 (이상적인 경우)</h2>
+<h2 id="시간-필터는-주파수-부분공간으로의-사영이다-이상적인-경우">7.
+주파수 하나를 남기는 직교사영</h2>
+<p><strong>두 진동이 한 점에 섞이면 어떻게 될까?</strong> 1절에서는
+양끝의 움직임을 따로 볼 수 있었다. 지금은 같은 표식에서 두 진동이 동시에
+일어난다. 3.5 Hz 성분을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>,
+5 Hz 성분을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>라
+하자. 변위의 단위는 화소이고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>는
+초다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>a</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>0.50</mn><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>π</mi><mo>⋅</mo><mn>3.5</mn><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>b</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>0.25</mn><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>π</mi><mo>⋅</mo><mn>5</mn><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>d</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>a</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>b</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+a(t)&amp;=0.50\sin(2\pi\cdot3.5t),\\
+b(t)&amp;=0.25\sin(2\pi\cdot5t),\\
+d(t)&amp;=a(t)+b(t).
+\end{aligned}</annotation></semantics></math></p>
+<p>아래 그림에서 3.5 Hz를 다섯 배로 만들자.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">t=0.5</annotation></semantics></math>초에는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>가
+0이다. 이 한 순간만 보고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mi>a</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">5a+b</annotation></semantics></math>와
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">5(a+b)</annotation></semantics></math>를
+구별할 수 있을까? 시간 막대를 0.25초로 옮기고 두 곡선을 다시 비교해
+보자.</p>
+<figure id="fig-motion-band" class="numbered-figure caption-below">
+<div class="book-animation" data-motion="band">
+<svg viewBox="0 0 360 248" role="img" aria-label="시간에 따른 원본과 선택 증폭, 두 주파수의 진폭 비교">
+<path d="M32 15V130M32 73H332M32 228H332" stroke="#839e91" fill="none"/>
+<path data-base fill="none" stroke="#176687" stroke-width="2"/>
+<path data-result fill="none" stroke="#ad511d" stroke-width="2.3"/>
+<path data-time stroke="#355849" stroke-dasharray="3 3" d="M0 15V131"/>
+<circle r="4.5" fill="#ad511d"/>
+<g text-anchor="middle"><text x="32" y="148">0</text><text x="182" y="148">0.5</text><text x="332" y="148">1초</text>
+<text x="96" y="245">3.5 Hz</text><text x="261" y="245">5 Hz</text></g>
+<g fill="#176687"><rect x="68" y="218" width="26" height="10"/><rect x="233" y="223" width="26" height="5"/></g>
+<g fill="#ad511d" text-anchor="middle"><rect x="98" width="26"/><rect x="263" width="26"/><text x="111"></text><text x="276"></text></g>
+</svg>
+<div class="animation-controls">
+<label>다섯 배로 키울 성분 <select><option>3.5 Hz만</option><option>5 Hz만</option><option>둘 다</option></select></label>
+<label>기록한 시각 <input type="range" min="0" max="60" value="30"></label>
+<div class="animation-buttons"><button type="button">0.25초</button><button type="button" class="animation-secondary">0.50초</button></div>
+<p class="animation-status" role="status"></p></div></div>
+<script>
+(()=>{
+ const r=document.currentScript.previousElementSibling,s=r.querySelector('select'),t=r.querySelector('input'),el=q=>r.querySelector(q),[a,b]=r.querySelectorAll('button')
+ function draw(){
+   const u=s.selectedIndex===1 ? .5 : 2.5,v=s.selectedIndex===0 ? .25 : 1.25
+   const value=(i,x,y)=>x*Math.sin(7*Math.PI*i/60)+y*Math.sin(10*Math.PI*i/60)
+   function line(x,y){return Array.from({length:61},(_,i)=>(i?'L':'M')+(32+5*i)+' '+(73-15*value(i,x,y))).join('')}
+   el('[data-base]').setAttribute('d',line(.5,.25));el('[data-result]').setAttribute('d',line(u,v))
+   const x=32+5*t.value,d=value(+t.value,u,v)
+   el('[data-time]').setAttribute('transform','translate('+x+' 0)')
+   el('circle').setAttribute('cx',x);el('circle').setAttribute('cy',73-15*d)
+   ;[u,v].forEach((q,i)=>{
+     const bar=r.querySelectorAll('rect')[2+i],label=r.querySelectorAll('text')[5+i]
+     bar.setAttribute('y',228-20*q);bar.setAttribute('height',20*q)
+     label.setAttribute('y',223-20*q);label.textContent=q
+   })
+   el('.animation-status').textContent=(t.value/60).toFixed(3)+'초 · 원본 '+value(+t.value,.5,.25).toFixed(3)+'화소 → 결과 '+d.toFixed(3)+'화소'
+ }
+ a.onclick=()=>{t.value=15;draw()};b.onclick=()=>{t.value=30;draw()}
+ s.onchange=t.oninput=draw;draw()
+})()
+</script>
+<figcaption><p><a href="#fig-motion-band" class="figure-number">그림
+4</a> 파란색은 원본, 주황색은 처리 결과다. 위쪽 선은 60 fps로 기록한
+표본을 첫 1초의 끝점까지 이어 그렸다. 아래쪽 막대는 이 신호를 만드는 두
+사인파 각각의 진폭이다.</p></figcaption>
+</figure>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.25</mn><annotation encoding="application/x-tex">0.25</annotation></semantics></math>초에는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mi>−</mi><msqrt><mn>2</mn></msqrt><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">a=-\sqrt{2}/4</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mn>0.25</mn></mrow><annotation encoding="application/x-tex">b=0.25</annotation></semantics></math>다.
+두 처리 결과의 차이는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mn>5</mn><mi>a</mi><mo>+</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>4</mn><mi>b</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">5(a+b)-(5a+b)=4b=1</annotation></semantics></math>화소다.
+이 차이는 5 Hz까지 확대했느냐에 달려 있다.</p>
+<p><strong>직접 계산하기.</strong> 이번에는 2초 동안 수집한 120개의 합성
+변위만 받았다고 하자. 주파수 눈금은 0.5 Hz이므로 3.5 Hz는 7번 칸, 5 Hz는
+10번 칸이다. 7번 칸만 남기고 복원한 성분을 원래 변위에 네 번 더한다.</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> np.arange(<span class="dv">120</span>) <span class="op">/</span> <span class="dv">60</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> <span class="fl">0.50</span> <span class="op">*</span> np.sin(<span class="dv">2</span> <span class="op">*</span> np.pi <span class="op">*</span> <span class="fl">3.5</span> <span class="op">*</span> t)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> <span class="fl">0.25</span> <span class="op">*</span> np.sin(<span class="dv">2</span> <span class="op">*</span> np.pi <span class="op">*</span> <span class="dv">5</span> <span class="op">*</span> t)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>d <span class="op">=</span> a <span class="op">+</span> b</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>coef <span class="op">=</span> np.fft.rfft(d)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>selected <span class="op">=</span> np.zeros_like(coef)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>selected[<span class="dv">7</span>] <span class="op">=</span> coef[<span class="dv">7</span>]</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>out <span class="op">=</span> d <span class="op">+</span> <span class="dv">4</span> <span class="op">*</span> np.fft.irfft(selected, n<span class="op">=</span><span class="bu">len</span>(t))</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>np.testing.assert_allclose(out, <span class="dv">5</span><span class="op">*</span>a <span class="op">+</span> b, atol<span class="op">=</span><span class="fl">1e-12</span>)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.<span class="bu">round</span>(<span class="dv">2</span> <span class="op">*</span> np.<span class="bu">abs</span>(np.fft.rfft(out)[[<span class="dv">7</span>, <span class="dv">10</span>]]) <span class="op">/</span> <span class="bu">len</span>(t), <span class="dv">2</span>))</span></code></pre></div>
+<p>출력은 두 진폭
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.50</mn><mo>,</mo><mn>0.25</mn></mrow><annotation encoding="application/x-tex">2.50,0.25</annotation></semantics></math>다.
+실수용 변환은 음의 주파수에 있는 켤레 짝을 복원할 때 함께 반영한다.
+여기서는 두 주파수가 눈금에 정확히 놓인다. 입력의 3.5를 3.6으로 바꾸고
+7번 칸만 그대로 남겨 보자. 두 주파수 눈금 사이에 놓인 파형은 여러 칸에
+걸치므로 마지막 일치 검사가 실패한다. 이제 어떤 조건에서 이 선택을
+사영이라고 부를 수 있는지 살펴보자.</p>
 <p><strong>무엇을 남기고 싶은가?</strong> 밝기 신호 전체를 곱하면 정적인
 배경까지 밝아지고 잡음도 함께 달라진다. 우리가 원하는 것은 평균 밝기와
 관심 밖의 변화를 유지하면서 선택한 시간 변화만 확대하는 것이다. 그러려면
@@ -1859,7 +2296,7 @@ B=\sum_{j=0}^{T-1}h_jP^j.</annotation></semantics></math></p>
 대역에 두고 배율을 적용하면 다른 주파수는 유지한 채 해당 밝기 변화를
 강화한다. 프레임률의 절반을 넘는 주파수는 이산 표본만으로 유일하게
 구별할 수 없다는 Nyquist 한계도 있다.</p>
-<h3 id="두-불변부분공간과-스펙트럼">4.1 두 불변부분공간과 스펙트럼</h3>
+<h3 id="두-불변부분공간과-스펙트럼">7.1 두 불변부분공간과 스펙트럼</h3>
 <p><strong>왜 원래 신호에 필터 결과를 더하는가?</strong>
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">Bs</annotation></semantics></math>만
 남기면 관심 밖의 신호가 소실된다. 원본에
@@ -1907,8 +2344,11 @@ B=\sum_{j=0}^{T-1}h_jP^j.</annotation></semantics></math></p>
 FFT가 없어도 행렬과 내적만으로 수행할 수 있다. FFT는 큰
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>에서
 같은 기저변환을 빠르게 수행한다.</p>
-<h2 id="공간-분해-왜-단순히-픽셀을-확대하지-않는가">5. 공간 분해 — 왜
-단순히 픽셀을 확대하지 않는가</h2>
+<h2 id="공간-분해-왜-단순히-픽셀을-확대하지-않는가">8. 큰 무늬와 작은
+무늬를 다른 배율로 키우는 이유</h2>
+<p>펌프 몸체의 넓은 그늘과 볼트의 가는 나사산이 한 화소씩 움직인다고
+하자. 그늘의 폭에 비하면 미세한 이동이 나사산의 간격에 비하면 클 수
+있다. 둘에 똑같이 열 배를 적용하기 전에 무늬를 크기별로 나누자.</p>
 <p><strong>시간 필터만으로 부족한 이유:</strong> 동일한 위치 변위라도
 매끄러운 밝기 분포와 촘촘한 줄무늬에는 서로 다른 밝기 변화가 발생한다.
 모든 공간 패턴에 동일한 확대를 적용하면 표현의 오차도 서로 달라질 수
@@ -1941,7 +2381,7 @@ FFT가 없어도 행렬과 내적만으로 수행할 수 있다. FFT는 큰
 따라 다른 처리를 할 수 있다는 것</strong>이다. <a
 href="convolution-attention.html">합성곱 노트</a>의 구조화된 공간 연산과
 같은 원리다.</p>
-<h3 id="중심-명제-분석-대각-이득-합성-불변부분공간">5.1 중심 명제 —
+<h3 id="중심-명제-분석-대각-이득-합성-불변부분공간">8.1 중심 명제 —
 분석, 대각 이득, 합성, 불변부분공간</h3>
 <p><strong>왜 분석한 뒤 반드시 합성하는가?</strong> 최종 출력이 원본과
 동일한 픽셀 공간에 있어야 하기 때문이다. 분석은 중간 좌표를 얻는
@@ -1975,7 +2415,7 @@ href="convolution-attention.html">합성곱 노트</a>의 구조화된 공간 �
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="script">𝒜</mi><annotation encoding="application/x-tex">\mathcal A</annotation></semantics></math>가
 다음 블록으로 분리된다.</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒜</mi><mo>=</mo><mi>Q</mi><mo>⊗</mo><msub><mi>I</mi><mi>p</mi></msub><mo>+</mo><mi>B</mi><mo>⊗</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>I</mi><mi>p</mi></msub><mo>+</mo><mi>C</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.222em"></mspace><mo>∼</mo><mspace width="0.222em"></mspace><msub><mi>I</mi><mrow><mrow><mi mathvariant="normal">dim</mi><mo>&#8289;</mo></mrow><mrow><mi mathvariant="normal">ker</mi><mo>&#8289;</mo></mrow><mi>B</mi></mrow></msub><mo>⊗</mo><msub><mi>I</mi><mi>p</mi></msub><mspace width="0.222em"></mspace><mo>⊕</mo><mspace width="0.222em"></mspace><msub><mi>I</mi><mrow><mrow><mi mathvariant="normal">rank</mi><mo>&#8289;</mo></mrow><mi>B</mi></mrow></msub><mo>⊗</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>I</mi><mi>p</mi></msub><mo>+</mo><mi>C</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathcal A=Q\otimes I_p+B\otimes(I_p+C)
-\ \sim\ 
+\ \sim\
 I_{\dim\ker B}\otimes I_p\ \oplus\ I_{\operatorname{rank}B}\otimes(I_p+C).</annotation></semantics></math></p>
 <p>따라서 보존 부분공간에서는 항등, 선택 부분공간에서는
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>+</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">I+C</annotation></semantics></math>가
@@ -1987,7 +2427,7 @@ I_{\dim\ker B}\otimes I_p\ \oplus\ I_{\operatorname{rank}B}\otimes(I_p+C).</anno
 비정규
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>의
 노름이나 과도 응답을 고유값 크기만으로 판단해서는 안 된다.</p>
-<h3 id="손으로-만드는-작은-피라미드-왼쪽-역과-고유값을-구별한다">5.2
+<h3 id="손으로-만드는-작은-피라미드-왼쪽-역과-고유값을-구별한다">8.2
 손으로 만드는 작은 피라미드 — 왼쪽 역과 고유값을 구별한다</h3>
 <p><strong>무엇을 확인하는가?</strong> 분석 계수의 배율과 원래
 화소공간의 고유값은 같을까? 화소 두 개를 평균과 잔차로 나누어 실제
@@ -2056,10 +2496,13 @@ U_4=\begin{bmatrix}1&amp;0\\1&amp;0\\0&amp;1\\0&amp;1\end{bmatrix}.</annotation>
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mo>,</mo><mn>6</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(4,6)</annotation></semantics></math>으로
 분해된다. 이 두 종류의 계수를 더하면 원본을 되찾는다. 같은 이득을 모든
 계수에 곱하면 원공간에서도 같은 이득을 얻는다. 스케일별 이득을 다르게
-하면 저주파 근사와 세부 잔차를 다르게 바꾼다. 8.1절에서 이 항등식과
-5.1절의 전체 영상 스펙트럼을 함께 검증한다.</p>
-<h2 id="선형-근사가-어디까지-성립하는가">6. 선형 근사가 어디까지
-성립하는가</h2>
+하면 저주파 근사와 세부 잔차를 다르게 바꾼다. 11.1절에서 이 항등식과
+8.1절의 전체 영상 스펙트럼을 함께 검증한다.</p>
+<h2 id="선형-근사가-어디까지-성립하는가">9. 몇 배까지 선형 근사를 믿을
+수 있을까?</h2>
+<p>앞 절에서 무늬의 크기에 따라 이득을 고를 수 있게 되었다. 이제 그
+선택을 어디까지 허용할지 정해야 한다. 같은 이동을 두 배, 열 배로 키울 때
+1차식이 버린 항은 얼마나 빨리 커질까?</p>
 <p><strong>왜 오차를 계산하는가?</strong> 밝기 성분을 확대하는 계산
 자체는 정확한 선형 연산이지만, 그 결과를 물체의 정확한 공간 이동이라고
 해석하는 과정은 근사다. 계산의 정확성과 물리적 해석의 정확성을
@@ -2092,7 +2535,7 @@ U_4=\begin{bmatrix}1&amp;0\\1&amp;0\\0&amp;1\\0&amp;1\end{bmatrix}.</annotation>
 Hessian이 큰 곳에서 근사 오차가 커지는 이유다. 카메라 자체의 이동, 가림,
 조명 변화, 압축 노이즈 및 관심 주파수의 중첩 또한 분리 성능을
 제한한다.</p>
-<h3 id="근사-오차도-연산자의-차이로-읽는다">6.1 근사 오차도 연산자의
+<h3 id="근사-오차도-연산자의-차이로-읽는다">9.1 근사 오차도 연산자의
 차이로 읽는다</h3>
 <p><strong>왜 회전행렬을 도입하는가?</strong> 정현파의 위치 이동은
 사인·코사인 계수의 회전이다. 따라서 함수의 그래프를 하나씩 비교하지 않고
@@ -2103,9 +2546,9 @@ Hessian이 큰 곳에서 근사 오차가 커지는 이유다. 카메라 자체�
 구별하여
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="sans-serif">𝖩</mi><annotation encoding="application/x-tex">\mathsf J</annotation></semantics></math>로
 표기한다. 같은 이유로 회전과 그 일차 근사도 시간 여사영
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><mi>I</mi><mo>−</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">Q=I-B</annotation></semantics></math>(4.1절),
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><mi>I</mi><mo>−</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">Q=I-B</annotation></semantics></math>(7.1절),
 밝기 사상
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>(10.1절)과
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>(17.1절)과
 구별하여
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="sans-serif">𝖰</mi><mo stretchy="false" form="prefix">(</mo><mi>η</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathsf Q(\eta)</annotation></semantics></math>,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="sans-serif">𝖫</mi><mo stretchy="false" form="prefix">(</mo><mi>η</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathsf L(\eta)</annotation></semantics></math>로
@@ -2130,7 +2573,7 @@ Hessian이 큰 곳에서 근사 오차가 커지는 이유다. 카메라 자체�
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi mathvariant="sans-serif">𝖰</mi><mo stretchy="false" form="prefix">(</mo><mi>η</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi mathvariant="sans-serif">𝖫</mi><mo stretchy="false" form="prefix">(</mo><mi>η</mi><mo stretchy="false" form="postfix">)</mo><msub><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msub><mo>=</mo><msqrt><mrow><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mi>η</mi><mo>−</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mi>η</mi><mo>−</mo><mi>η</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></msqrt><mo>=</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><msup><mi>η</mi><mn>2</mn></msup><mo>+</mo><mi>O</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>η</mi><mn>4</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\|\mathsf Q(\eta)-\mathsf L(\eta)\|_2=\sqrt{(\cos\eta-1)^2+(\sin\eta-\eta)^2}
 =\tfrac12\eta^2+O(\eta^4)</annotation></semantics></math></p>
 <p>이다(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>→</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\eta\to0</annotation></semantics></math>).
-7.1절의 수치로 확인하면
+10.1절의 수치로 확인하면
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>=</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">\eta=0.5</annotation></semantics></math>에서
 이 근사는
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.125</mn><annotation encoding="application/x-tex">0.125</annotation></semantics></math>,
@@ -2141,8 +2584,11 @@ Hessian이 큰 곳에서 근사 오차가 커지는 이유다. 카메라 자체�
 순수 Fourier 모드에서는 확대된 위상 변화량이 커질수록 접선 근사가 정확한
 회전에서 벗어나는 이유다. 실제 전체 영상의 오차는 공간 대역·시간 필터와
 관측 오차에도 의존하므로 이 단일 모드 모형의 오차와 동일하지 않다.</p>
-<h2 id="년-위상-기반-개선-복소-곱셈으로-위치를-변경하기">7. 2013년 위상
-기반 개선 — 복소 곱셈으로 위치를 변경하기</h2>
+<h2 id="년-위상-기반-개선-복소-곱셈으로-위치를-변경하기">10. 무늬의
+위치를 복소수의 회전으로 바꾸기</h2>
+<p>접선을 따라 멀리 갈수록 원에서 벗어난다. 같은 각도만큼 원 위를 돌면
+반지름은 그대로다. 밝은 줄무늬를 옮길 때 보존하고 싶은 반지름은
+무엇일까?</p>
 <p><strong>2012년 방식의 어떤 문제를 바꾸려는가?</strong> 접선을 따라
 이동하면 원래 원 위에 있어야 할 복소 계수의 노름도 달라진다. 위치만
 바꾸고 해당 주파수의 진폭은 유지하고 싶다면 밝기 자체의 선형 근사를
@@ -2175,7 +2621,7 @@ Video Motion Processing</a></span></p>
 분석 계수를 다시 합성한다. 위상 추출과 새로운 위상 적용은 비선형
 연산이다. 위상 방식도 위상 감김, 진폭이 거의 0인 위치, 큰 움직임, 여러
 운동의 중첩에 취약할 수 있다.</p>
-<h3 id="손으로-계산하는-순수-회전-예">7.1 손으로 계산하는 순수 회전
+<h3 id="손으로-계산하는-순수-회전-예">10.1 손으로 계산하는 순수 회전
 예</h3>
 <p>초기 복소 계수가
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">z=1</annotation></semantics></math>이고
@@ -2190,17 +2636,17 @@ rad라고 하자. 원 위의 정확한 회전은
 그 노름은 약 1.118이다. 각도를 바꾸려다가 진폭까지 바뀌었다. 확대량이
 증가하면 이 차이가 커진다. 다음 코드는 영상이나 실제 장비를 사용하지
 않고 이 기하학적 차이만 확인한다.</p>
-<div class="sourceCode" id="cb1"><pre
-class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>theta <span class="op">=</span> np.array([<span class="fl">.01</span>,<span class="fl">.1</span>,<span class="fl">.2</span>,<span class="fl">.4</span>])</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> beta <span class="kw">in</span> [<span class="dv">1</span>,<span class="dv">5</span>,<span class="dv">10</span>]:</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    exact <span class="op">=</span> np.exp(<span class="ot">1j</span><span class="op">*</span>beta<span class="op">*</span>theta)</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    tangent <span class="op">=</span> <span class="dv">1</span><span class="op">+</span><span class="ot">1j</span><span class="op">*</span>beta<span class="op">*</span>theta</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(beta, np.<span class="bu">abs</span>(tangent<span class="op">-</span>exact))</span></code></pre></div>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>theta <span class="op">=</span> np.array([<span class="fl">.01</span>,<span class="fl">.1</span>,<span class="fl">.2</span>,<span class="fl">.4</span>])</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> beta <span class="kw">in</span> [<span class="dv">1</span>,<span class="dv">5</span>,<span class="dv">10</span>]:</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    exact <span class="op">=</span> np.exp(<span class="ot">1j</span><span class="op">*</span>beta<span class="op">*</span>theta)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    tangent <span class="op">=</span> <span class="dv">1</span><span class="op">+</span><span class="ot">1j</span><span class="op">*</span>beta<span class="op">*</span>theta</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(beta, np.<span class="bu">abs</span>(tangent<span class="op">-</span>exact))</span></code></pre></div>
 <p>이것은 단일 성분의 Taylor 근사와 회전 비교이며 2012년·2013년 논문의
 전체 영상처리 구현 또는 성능 비교를 뜻하지 않는다.</p>
-<h2 id="재현-실습-눈에-보이지-않는-작은-진동을-확대하기">8. 재현 실습 —
-눈에 보이지 않는 작은 진동을 확대하기</h2>
+<h2 id="재현-실습-눈에-보이지-않는-작은-진동을-확대하기">11. 파이썬으로
+밝은 띠를 옮기고 오차 재기</h2>
 <p><strong>무엇을 검증하는 실험인가?</strong> 실제 이동량을 알고 있는
 가상 영상에서 변화 성분을 확대했을 때 정확한 이동 결과와 얼마나
 유사해지는지 확인한다. 원본과 결과가 시각적으로 달라졌다는 것만으로는
@@ -2214,28 +2660,27 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a hr
 <img src="../../assets/notes/video-motion-demo/motion.svg"
 alt="시간-위치 단면: 원 영상, 선형 확대, 정확한 10배 이동" />
 <figcaption><a href="#fig-note-video-motion-magnification-motion"
-class="figure-number">그림 1</a> 시간-위치 단면: 원 영상, 선형 확대,
+class="figure-number">그림 5</a> 시간-위치 단면: 원 영상, 선형 확대,
 정확한 10배 이동</figcaption>
 </figure>
-<p><a href="#fig-note-video-motion-magnification-motion"
-class="figure-ref">그림 1</a>의 세 패널에서 가로는 공간, 세로는
-시간이다. 밝은 띠가 이동하면 그 중심이 좌우로 흔들리는 곡선을 만든다. 원
-영상의 작은 흔들림은 거의 보이지 않지만 가운데 그림에서는 명확해진다.
-오른쪽은 원래 변위를 직접 열 배로 만든 정확한 비교 영상이다.</p>
-<div class="sourceCode" id="cb2"><pre
-class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>fps, T <span class="op">=</span> <span class="dv">30</span>, <span class="dv">120</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> np.arange(T)<span class="op">/</span>fps</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.arange(<span class="dv">128</span>)</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>delta <span class="op">=</span> <span class="fl">.2</span><span class="op">*</span>np.sin(<span class="dv">2</span><span class="op">*</span>np.pi<span class="op">*</span><span class="fl">1.25</span><span class="op">*</span>t)</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> image(d):</span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.exp(<span class="op">-</span><span class="fl">.5</span><span class="op">*</span>((x[<span class="va">None</span>,:]<span class="op">-</span><span class="dv">64</span><span class="op">-</span>d[:,<span class="va">None</span>])<span class="op">/</span><span class="dv">6</span>)<span class="op">**</span><span class="dv">2</span>)</span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>V <span class="op">=</span> image(delta)   <span class="co"># 시간 × 공간 (본문 V의 전치)</span></span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>freq <span class="op">=</span> np.fft.fftfreq(T, <span class="dv">1</span><span class="op">/</span>fps)</span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>mask <span class="op">=</span> (np.<span class="bu">abs</span>(freq)<span class="op">&gt;=</span><span class="fl">1.</span>) <span class="op">&amp;</span> (np.<span class="bu">abs</span>(freq)<span class="op">&lt;=</span><span class="fl">1.5</span>)</span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>B <span class="op">=</span> np.fft.ifft(np.fft.fft(V,axis<span class="op">=</span><span class="dv">0</span>)<span class="op">*</span>mask[:,<span class="va">None</span>],axis<span class="op">=</span><span class="dv">0</span>).real</span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>Y <span class="op">=</span> V <span class="op">+</span> <span class="dv">9</span><span class="op">*</span>B</span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>truth <span class="op">=</span> image(<span class="dv">10</span><span class="op">*</span>delta)</span></code></pre></div>
+<p>위 그림의 세 패널에서 가로는 공간, 세로는 시간이다. 밝은 띠가
+이동하면 그 중심이 좌우로 흔들리는 곡선을 만든다. 원 영상의 작은
+흔들림은 거의 보이지 않지만 가운데 그림에서는 명확해진다. 오른쪽은 원래
+변위를 직접 열 배로 만든 정확한 비교 영상이다.</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>fps, T <span class="op">=</span> <span class="dv">30</span>, <span class="dv">120</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> np.arange(T)<span class="op">/</span>fps</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.arange(<span class="dv">128</span>)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>delta <span class="op">=</span> <span class="fl">.2</span><span class="op">*</span>np.sin(<span class="dv">2</span><span class="op">*</span>np.pi<span class="op">*</span><span class="fl">1.25</span><span class="op">*</span>t)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> image(d):</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.exp(<span class="op">-</span><span class="fl">.5</span><span class="op">*</span>((x[<span class="va">None</span>,:]<span class="op">-</span><span class="dv">64</span><span class="op">-</span>d[:,<span class="va">None</span>])<span class="op">/</span><span class="dv">6</span>)<span class="op">**</span><span class="dv">2</span>)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>V <span class="op">=</span> image(delta)   <span class="co"># 시간 × 공간 (본문 V의 전치)</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>freq <span class="op">=</span> np.fft.fftfreq(T, <span class="dv">1</span><span class="op">/</span>fps)</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>mask <span class="op">=</span> (np.<span class="bu">abs</span>(freq)<span class="op">&gt;=</span><span class="fl">1.</span>) <span class="op">&amp;</span> (np.<span class="bu">abs</span>(freq)<span class="op">&lt;=</span><span class="fl">1.5</span>)</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>B <span class="op">=</span> np.fft.ifft(np.fft.fft(V,axis<span class="op">=</span><span class="dv">0</span>)<span class="op">*</span>mask[:,<span class="va">None</span>],axis<span class="op">=</span><span class="dv">0</span>).real</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>Y <span class="op">=</span> V <span class="op">+</span> <span class="dv">9</span><span class="op">*</span>B</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>truth <span class="op">=</span> image(<span class="dv">10</span><span class="op">*</span>delta)</span></code></pre></div>
 <p>실제로 실행한 결과:</p>
 <table>
 <thead>
@@ -2282,52 +2727,50 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><a hr
 요약값은 선형 처리의 배율을 정확히 따른다. 반면 영상 전체가 정확히
 이동했는지는 모든 픽셀의 값을 비교해야 알 수 있다. RMSE가 0이 아닌
 이유가 Taylor 근사의 한계다.</p>
-<p><span>Python 전체 코드</span>는 <a
-href="#fig-note-video-motion-magnification-motion"
-class="figure-ref">그림 1</a>과 애니메이션 motion.gif를 생성한다. numpy,
-matplotlib, Pillow가 필요하다. 코드를 실행해 원 영상과 확대한 영상의
-움직임을 직접 비교한다. 진폭을 크게 하거나 띠의 폭을 줄여 오차가 어떻게
-바뀌는지도 실험한다. 실제 원 연구의 영상 결과는 2012년과 2013년의 공식
-프로젝트 페이지에서 확인한다.</p>
-<h3 id="영상-없이-검증하는-연산자-실습">8.1 영상 없이 검증하는 연산자
+<p><span>Python 전체 코드</span>는 시간과 위치의 단면 그림과 애니메이션
+motion.gif를 생성한다. numpy, matplotlib, Pillow가 필요하다. 코드를
+실행해 원 영상과 확대한 영상의 움직임을 직접 비교한다. 진폭을 크게
+하거나 띠의 폭을 줄여 오차가 어떻게 바뀌는지도 실험한다. 실제 원 연구의
+영상 결과는 2012년과 2013년의 공식 프로젝트 페이지에서 확인한다.</p>
+<h3 id="영상-없이-검증하는-연산자-실습">11.1 영상 없이 검증하는 연산자
 실습</h3>
 <p><strong>실험의 목적:</strong> 영상의 시각적인 인상과 별개로
-4.1·5.1·5.2절의 행렬 항등식과 스펙트럼을 확인한다. 먼저 시간 사영의
+7.1·8.1·8.2절의 행렬 항등식과 스펙트럼을 확인한다. 먼저 시간 사영의
 고유값이 0, 1인지 보고, 균일 이득을 적용한 전체 연산자에서 선택한 방향만
 10배가 되는지 확인한다. 다음으로 비균일한 공간 이득은 어떤 고유값을
 만드는지 비교한다.</p>
-<div class="sourceCode" id="cb3"><pre
-class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>q <span class="op">=</span> np.array([<span class="dv">1</span>, <span class="dv">0</span>, <span class="op">-</span><span class="dv">1</span>, <span class="fl">0.</span>])</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>r <span class="op">=</span> np.array([<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="op">-</span><span class="fl">1.</span>])</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>B <span class="op">=</span> (np.outer(q, q) <span class="op">+</span> np.outer(r, r)) <span class="op">/</span> <span class="dv">2</span></span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>np.testing.assert_allclose(B <span class="op">@</span> B, B)</span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>np.testing.assert_allclose(B.T, B)</span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>np.testing.assert_allclose(np.linalg.eigvalsh(B), [<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>])</span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>np.testing.assert_allclose(</span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    np.linalg.eigvalsh(np.eye(<span class="dv">4</span>) <span class="op">+</span> <span class="dv">9</span><span class="op">*</span>B), [<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">10</span>, <span class="dv">10</span>])</span>
-<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>G <span class="op">=</span> np.array([[<span class="fl">.5</span>, <span class="fl">.5</span>, <span class="dv">0</span>, <span class="dv">0</span>], [<span class="dv">0</span>, <span class="dv">0</span>, <span class="fl">.5</span>, <span class="fl">.5</span>]])</span>
-<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>U <span class="op">=</span> np.array([[<span class="dv">1</span>, <span class="dv">0</span>], [<span class="dv">1</span>, <span class="dv">0</span>], [<span class="dv">0</span>, <span class="dv">1</span>], [<span class="dv">0</span>, <span class="fl">1.</span>]])</span>
-<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>S <span class="op">=</span> np.vstack([np.eye(<span class="dv">4</span>) <span class="op">-</span> U <span class="op">@</span> G, G])</span>
-<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>R <span class="op">=</span> np.hstack([np.eye(<span class="dv">4</span>), U])</span>
-<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>np.testing.assert_allclose(R <span class="op">@</span> S, np.eye(<span class="dv">4</span>))</span>
-<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>np.testing.assert_allclose((S <span class="op">@</span> R) <span class="op">@</span> (S <span class="op">@</span> R), S <span class="op">@</span> R)</span>
-<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> np.linalg.matrix_rank(S <span class="op">@</span> R) <span class="op">==</span> <span class="dv">4</span></span>
-<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="kw">not</span> np.allclose(S <span class="op">@</span> R, np.eye(<span class="dv">6</span>))</span>
-<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>C <span class="op">=</span> R <span class="op">@</span> (<span class="dv">9</span><span class="op">*</span>np.eye(<span class="dv">6</span>)) <span class="op">@</span> S</span>
-<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> np.eye(<span class="dv">16</span>) <span class="op">+</span> np.kron(B, C)</span>
-<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>np.testing.assert_allclose(np.linalg.eigvalsh(A),</span>
-<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>                           [<span class="dv">1</span>]<span class="op">*</span><span class="dv">8</span> <span class="op">+</span> [<span class="dv">10</span>]<span class="op">*</span><span class="dv">8</span>)</span>
-<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>C <span class="op">=</span> R <span class="op">@</span> np.diag([<span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">8</span>, <span class="dv">8</span>]) <span class="op">@</span> S</span>
-<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>np.testing.assert_allclose(np.sort(np.linalg.eigvals(C)),</span>
-<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>                           [<span class="dv">3</span>, <span class="dv">3</span>, <span class="dv">8</span>, <span class="dv">8</span>])</span>
-<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> np.eye(<span class="dv">16</span>) <span class="op">+</span> np.kron(B, C)</span>
-<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>np.testing.assert_allclose(np.sort(np.linalg.eigvals(A)),</span>
-<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>                           [<span class="dv">1</span>]<span class="op">*</span><span class="dv">8</span> <span class="op">+</span> [<span class="dv">4</span>]<span class="op">*</span><span class="dv">4</span> <span class="op">+</span> [<span class="dv">9</span>]<span class="op">*</span><span class="dv">4</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>q <span class="op">=</span> np.array([<span class="dv">1</span>, <span class="dv">0</span>, <span class="op">-</span><span class="dv">1</span>, <span class="fl">0.</span>])</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>r <span class="op">=</span> np.array([<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="op">-</span><span class="fl">1.</span>])</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>B <span class="op">=</span> (np.outer(q, q) <span class="op">+</span> np.outer(r, r)) <span class="op">/</span> <span class="dv">2</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>np.testing.assert_allclose(B <span class="op">@</span> B, B)</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>np.testing.assert_allclose(B.T, B)</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>np.testing.assert_allclose(np.linalg.eigvalsh(B), [<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>])</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>np.testing.assert_allclose(</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    np.linalg.eigvalsh(np.eye(<span class="dv">4</span>) <span class="op">+</span> <span class="dv">9</span><span class="op">*</span>B), [<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">10</span>, <span class="dv">10</span>])</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>G <span class="op">=</span> np.array([[<span class="fl">.5</span>, <span class="fl">.5</span>, <span class="dv">0</span>, <span class="dv">0</span>], [<span class="dv">0</span>, <span class="dv">0</span>, <span class="fl">.5</span>, <span class="fl">.5</span>]])</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>U <span class="op">=</span> np.array([[<span class="dv">1</span>, <span class="dv">0</span>], [<span class="dv">1</span>, <span class="dv">0</span>], [<span class="dv">0</span>, <span class="dv">1</span>], [<span class="dv">0</span>, <span class="fl">1.</span>]])</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>S <span class="op">=</span> np.vstack([np.eye(<span class="dv">4</span>) <span class="op">-</span> U <span class="op">@</span> G, G])</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>R <span class="op">=</span> np.hstack([np.eye(<span class="dv">4</span>), U])</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>np.testing.assert_allclose(R <span class="op">@</span> S, np.eye(<span class="dv">4</span>))</span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>np.testing.assert_allclose((S <span class="op">@</span> R) <span class="op">@</span> (S <span class="op">@</span> R), S <span class="op">@</span> R)</span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> np.linalg.matrix_rank(S <span class="op">@</span> R) <span class="op">==</span> <span class="dv">4</span></span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="kw">not</span> np.allclose(S <span class="op">@</span> R, np.eye(<span class="dv">6</span>))</span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>C <span class="op">=</span> R <span class="op">@</span> (<span class="dv">9</span><span class="op">*</span>np.eye(<span class="dv">6</span>)) <span class="op">@</span> S</span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> np.eye(<span class="dv">16</span>) <span class="op">+</span> np.kron(B, C)</span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>np.testing.assert_allclose(np.linalg.eigvalsh(A),</span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>                           [<span class="dv">1</span>]<span class="op">*</span><span class="dv">8</span> <span class="op">+</span> [<span class="dv">10</span>]<span class="op">*</span><span class="dv">8</span>)</span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a>C <span class="op">=</span> R <span class="op">@</span> np.diag([<span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">8</span>, <span class="dv">8</span>]) <span class="op">@</span> S</span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>np.testing.assert_allclose(np.sort(np.linalg.eigvals(C)),</span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a>                           [<span class="dv">3</span>, <span class="dv">3</span>, <span class="dv">8</span>, <span class="dv">8</span>])</span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> np.eye(<span class="dv">16</span>) <span class="op">+</span> np.kron(B, C)</span>
+<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a>np.testing.assert_allclose(np.sort(np.linalg.eigvals(A)),</span>
+<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a>                           [<span class="dv">1</span>]<span class="op">*</span><span class="dv">8</span> <span class="op">+</span> [<span class="dv">4</span>]<span class="op">*</span><span class="dv">4</span> <span class="op">+</span> [<span class="dv">9</span>]<span class="op">*</span><span class="dv">4</span>)</span></code></pre></div>
 <p>마지막 예에서 시간의 보존 부분공간은 8차원이고, 선택된 시간
 부분공간에는
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mn>4</mn></msub><mo>+</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">I_4+C</annotation></semantics></math>의
@@ -2336,9 +2779,16 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a hr
 비대칭이므로 마지막 두 계산에서 대칭행렬 전용인 eigvalsh 대신 eigvals를
 사용한다. 여기서는 고유값을 확인했을 뿐 일반 비정규 연산자의 노름을
 고유값만으로 판단하지 않는다.</p>
-<h2 id="svd-관측-자료에서-공간과-시간의-패턴을-분리한다">9. SVD — 관측
-자료에서 공간과 시간의 패턴을 분리한다</h2>
-<h3 id="svd로-영상의-공간-패턴과-시간-패턴-분리하기">9.1 SVD로 영상의
+<h2 id="svd-관측-자료에서-공간과-시간의-패턴을-분리한다">12. SVD로 공간
+무늬와 시간 파형 짝짓기</h2>
+<p>1절의 세 점이 매 순간
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mn>0</mn><mo>,</mo><mi>−</mi><mi>a</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(a(t),0,-a(t))</annotation></semantics></math>만큼
+움직이면 변위 행렬의 모든 열은 첫째와 셋째 성분의 부호가 반대인 한
+방향에 놓인다. 평균은 0이지만 행렬의 랭크는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>가
+항등적으로 0이 아닌 한 1이다. 어느 방향을 보아야 하는지 모를 때 이
+방향을 자료에서 찾을 수 있을까?</p>
+<h3 id="svd로-영상의-공간-패턴과-시간-패턴-분리하기">12.1 SVD로 영상의
 공간 패턴과 시간 패턴 분리하기</h3>
 <p><strong>어떤 문제가 남았는가?</strong> 시간축 Fourier 분석은 어떤
 주파수 성분이 존재하는지를 설명하지만 자료에서 나타나는 공간 변화 패턴의
@@ -2379,7 +2829,7 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a hr
 <p>라는 일반화 고유값 문제로 표현된다. 이는 왜 고유벡터와 주파수가 함께
 등장하는지 보여 준다. 영상의 SVD와 실제 구조 모드 해석을 구별하고, 두
 결과가 일치하는지는 독립된 계측과 물리 모형으로 검증해야 한다.</p>
-<h3 id="svd가-최적화하는-양-직교기저와-최적-저랭크-근사">9.2 SVD가
+<h3 id="svd가-최적화하는-양-직교기저와-최적-저랭크-근사">12.2 SVD가
 최적화하는 양 — 직교기저와 최적 저랭크 근사</h3>
 <p><strong>왜 최적성 정리가 필요한가?</strong> 작은 특이값을 버리는 일이
 단순한 경험적 규칙인지, 어떤 오차 기준에서 정당화되는지를 밝히기
@@ -2407,18 +2857,562 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a hr
 변위나 구조 모드의 오차를 최소화한다고 보장하지 않는다. 주파수 사영은
 미리 정한 부분공간, SVD는 자료에서 정해지는 부분공간이라는 차이도
 기억한다.</p>
-<h2 id="실제-동영상-파일을-처리하는-실행-프로그램">10. 실제 동영상
-파일을 처리하는 실행 프로그램</h2>
+<h2 id="소리와-영상의-결합-같은-주파수를-두-관측-공간에서-읽기">13.
+소리와 영상에서 같은 주파수를 찾으면 무엇을 알 수 있을까?</h2>
+<p>볼트의 변위와 마이크의 음압을 그대로 더해도 될까? 단위는 다르지만
+반복하는 데 걸린 시간은 비교할 수 있다. 두 계기에 공통으로 보이는 것부터
+정하자.</p>
+<p><strong>왜 공통 기저가 필요한가?</strong> 두 센서의 원래 좌표와
+단위는 다르므로 값을 직접 비교하는 것은 의미가 없다. 공통된 시간
+좌표에서 주기적인 성분의 존재 여부를 비교한다는 제한된 목표를 먼저
+정한다. 동일한 Fourier 부분공간은 그 목적의 공통 표현을 제공한다.</p>
+<p>소음의 주파수를 마이크로 먼저 읽고, 그 대역에서 영상의 미세 움직임을
+확대하여 관찰한다고 하자. 소리가 시간 대역
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>를
+고르는 단서가 되고, 영상은 그 대역 안의 공간적 움직임을 보여 준다.</p>
+<p>이 아이디어의 수학적 핵심은 서로 다른 두 센서의 관측을 공통 시간축과
+주파수 좌표에서 비교한다는 것이다. 마이크가 측정한 공기 중 압력 변화와
+카메라가 측정한 밝기 변화는 단위도 물리적 발생 과정도 다르지만, 같은
+주기적인 현상과 상관된 시간 성분을 포함할 수 있다.</p>
+<p>공통 시간 격자에 놓인 두 관측 신호를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>v</mi><mo>∈</mo><msup><mi mathvariant="double-struck">ℝ</mi><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">a,v\in\mathbb R^T</annotation></semantics></math>라고
+가정한다. 관심 대역에 대한 직교사영은 두 관측 공간에서 공통으로 정의할
+수 있다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mi>a</mi><mo>=</mo><msup><mi>F</mi><mo>*</mo></msup><mi>M</mi><mi>F</mi><mi>a</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>B</mi><mi>v</mi><mo>=</mo><msup><mi>F</mi><mo>*</mo></msup><mi>M</mi><mi>F</mi><mi>v</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">Ba=F^*MFa,\qquad Bv=F^*MFv.</annotation></semantics></math></p>
+<p>여기서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>은
+선택할 Fourier 좌표의 마스크다. 동일한 주파수 부분공간에 두 신호를
+투영한다는 뜻이지 두 센서가 같은 물리량을 측정한다는 뜻이 아니다.</p>
+<p><strong>교육용 예제.</strong> 실제 설비나 사람을 녹화하지 않고, 두
+합성 정현파의 공통 성분을 비교해 보자.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>,</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">q,r</annotation></semantics></math>가
+서로 직교하는 단위 노름의 Fourier 기저 방향이고</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>2</mn><mi>q</mi><mo>+</mo><mi>r</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>v</mi><mo>=</mo><mn>0.1</mn><mi>q</mi><mo>+</mo><mn>0.4</mn><mi>r</mi></mrow><annotation encoding="application/x-tex">a=2q+r,\qquad v=0.1q+0.4r</annotation></semantics></math></p>
+<p>라면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mi>q</mi><msup><mi>q</mi><mi mathvariant="sans-serif">𝖳</mi></msup></mrow><annotation encoding="application/x-tex">B=qq^{\mathsf T}</annotation></semantics></math>로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
+방향을 선택했을 때
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mi>a</mi><mo>=</mo><mn>2</mn><mi>q</mi></mrow><annotation encoding="application/x-tex">Ba=2q</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mi>v</mi><mo>=</mo><mn>0.1</mn><mi>q</mi></mrow><annotation encoding="application/x-tex">Bv=0.1q</annotation></semantics></math>이다.
+영상 성분만 추가로 확대하면</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>+</mo><mn>9</mn><mi>B</mi><mi>v</mi><mo>=</mo><mi>q</mi><mo>+</mo><mn>0.4</mn><mi>r</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">v+9Bv=q+0.4r.</annotation></semantics></math></p>
+<p>두 관측의 공통 주파수에 주목하면서 나머지 성분을 유지하는 것이다.
+실제 소음과 영상의 관계를 논할 때에는 시간 동기화, 프레임률의 Nyquist
+한계, 센서별 전달 특성, 반사, 공통 외부 원인 등을 고려해야 한다.</p>
+<p>특히 <strong>주파수가 일치한다는 사실은 소음 발생원의 위치 또는
+인과관계가 확인됐다는 뜻이 아니다.</strong> 다른 물체가 같은 주파수로
+진동하거나 소리를 받아 진동할 수도 있다. 안전에 중요한 산업 점검에서는
+승인된 계측 및 전문가의 진단과 함께 보조적으로 해석한다. 이 절은 공통
+주파수 부분공간과 다중 센서 관측이라는 수학적 관점을 설명하기 위한
+것이며 실제 설비에 대한 자동 진단 절차는 제공하지 않는다.</p>
+<p>이 기술의 응용 범위가 넓은 이유는 영상 확대라는 하나의 특수 기능에
+있지 않다. 관측 공간을 분리하고, 기저를 바꾸어 관심 성분을 선택하고,
+선형사상으로 해당 성분을 조절하고, 물리적 해석의 한계를 확인하는 일련의
+방법이 다양한 측정 문제에 공통으로 등장하기 때문이다.</p>
+<h2 id="후속-연구-연산자-합성에서-무엇을-바꾸었는가">14. 2012년부터
+2018년까지, 어떤 연산을 바꾸었을까?</h2>
+<p><strong>비교의 기준:</strong> 8.1절의 중심 명제
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒜</mi><mo>=</mo><mi>I</mi><mo>+</mo><mi>B</mi><mo>⊗</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">\mathcal A=I+B\otimes C</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mi>R</mi><msub><mi>D</mi><mi>α</mi></msub><mi>S</mi></mrow><annotation encoding="application/x-tex">C=RD_\alpha S</annotation></semantics></math>에서
+어떤 요소가 달라지는지를 먼저 읽는다. 다음 표의 연구들은 하나의 선형
+공식으로 모두 표현된다는 뜻이 아니다. 특히 위상 처리와 학습된 특징은
+일반적으로 비선형이므로, 아래 구분은 각 연구의 분석·계수 처리·합성·좌표
+선택을 비교하는 틀이다. 연도는 그 선택의 역사적 맥락을 제공한다.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>바꾼 요소</th>
+<th>연구</th>
+<th>왜 바꾸는가</th>
+<th>선형대수·기하학</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>기준 모형</td>
+<td>Wu et al. (2012)</td>
+<td>변위 복원 없이 밝기 변화 확대</td>
+<td>전미분, 사영, 분석·합성</td>
+</tr>
+<tr>
+<td>분석 사상
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math></td>
+<td>Wadhwa et al. (2013)</td>
+<td>위치·방향별 위상을 관측</td>
+<td>국소 복소 필터, 과완비 분석</td>
+</tr>
+<tr>
+<td>계수에 대한 작용</td>
+<td>Wadhwa et al. (2013)</td>
+<td>접선 근사의 진폭 왜곡 감소</td>
+<td>회전행렬, 입력 의존 비선형 작용</td>
+</tr>
+<tr>
+<td>분석 사상
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+(간결화)</td>
+<td>Wadhwa et al. (2014)</td>
+<td>방향별 중복과 계산 비용 감소</td>
+<td>Riesz Fourier 승수, 등거리 매장</td>
+</tr>
+<tr>
+<td>입력 좌표계</td>
+<td>Elgharib et al. (2015)</td>
+<td>큰 운동과 작은 운동 분리</td>
+<td>좌표 사상, pullback</td>
+</tr>
+<tr>
+<td>분석 표현의 설계 방법</td>
+<td>Oh et al. (2018)</td>
+<td>고정 필터 대신 자료에서 특징 학습</td>
+<td>구조화된 행렬, 비선형 합성</td>
+</tr>
+</tbody>
+</table>
+<p><strong>직접 계산해 보기.</strong> 한 물체가 3.5 Hz와 5 Hz로 동시에
+움직일 때 앞의 진동만 다섯 배로 키울 수 있을까? <a
+href="video-motion-applications.html#motion-lab"
+class="related-reference" data-preview="none">응용 및 구현 메모
+5절</a>에서 표식의 위치와 줄무늬의 위상을 나란히 읽고, 아래 다섯
+연구에서 바뀐 연산을 Python으로 비교한다. <a
+href="video-motion-applications.html#motion-lab-model"
+class="related-reference" data-preview="none">6절의 모형 실험</a>에서는
+두 관찰이 어긋날 때 무엇을 확인할지 살핀다.</p>
+<h3 id="기준-모형-앞방향-연산의-설계-2012">14.1 기준 모형 — 앞방향
+연산의 설계 (2012)</h3>
+<p>원논문 PDF, SIGGRAPH 2012.
+<input type="checkbox" id="sn-notes-video-motion-magnification-ref-3" class="margin-toggle"><label for="sn-notes-video-motion-magnification-ref-3" class="sidenote-number" aria-label="출처 3 열기">3</label><span
+class="sidenote"><sup>3</sup> <a
+href="https://people.csail.mit.edu/mrub/papers/vidmag.pdf">원논문
+PDF</a></span></p>
+<p>6–9절이 2012년 방식의 핵심 대수적 해석이다. 이 구조에서 공간 대역을
+분리하는 이유는 공간 파장에 따라 접선 근사의 허용 범위가 다르기
+때문이며, 원 연구는 목적에 따라 공간 저역통과 처리 또는 Laplacian
+pyramid를 사용한다. 9절에서 원논문의 파장 기준도 비교한다. 색 변화
+확대와 운동 확대는 같은 신호 처리 구조를 활용할 수 있지만 그 물리적
+해석은 다르다.</p>
+<h3 id="바꾸기-전에-구별한다-시간-기저와-공간-기저">14.2 바꾸기 전에
+구별한다 — 시간 기저와 공간 기저</h3>
+<p>시간 Fourier 기저
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ϕ</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">[</mo><mi>n</mi><mo stretchy="false" form="postfix">]</mo><mo>=</mo><msup><mi>T</mi><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msup><msup><mi>e</mi><mrow><mn>2</mn><mi>π</mi><mi>i</mi><mi>k</mi><mi>n</mi><mi>/</mi><mi>T</mi></mrow></msup></mrow><annotation encoding="application/x-tex">\phi_k[n]=T^{-1/2}e^{2\pi i kn/T}</annotation></semantics></math>는
+관심 변화의 속도를 선택한다(7절). 표본 간격
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">\Delta t</annotation></semantics></math>에서
+주파수는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mi mathvariant="normal">Δ</mi><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">k/(T\Delta t)</annotation></semantics></math>이다.
+공간 Fourier 기저는 폭
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>,
+높이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>에
+대해</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ψ</mi><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow></msub><mo stretchy="false" form="prefix">[</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>W</mi><mi>H</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msup><msup><mi>e</mi><mrow><mn>2</mn><mi>π</mi><mi>i</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mi>x</mi><mi>/</mi><mi>W</mi><mo>+</mo><mi>b</mi><mi>y</mi><mi>/</mi><mi>H</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">\psi_{a,b}[x,y]=(WH)^{-1/2}e^{2\pi i(ax/W+by/H)}.</annotation></semantics></math></p>
+<p>이는 두 일차원 기저의 텐서곱이다. <a
+href="../volumes/05.html#1095-%EB%8B%A4%EB%B3%80%EC%88%98-%ED%91%B8%EB%A6%AC%EC%97%90-%EB%B3%80%ED%99%98--%EA%B3%B5%EA%B0%84%EC%9D%98-%EC%9D%B4%EB%8F%99%EC%9D%84-%EB%8C%80%EA%B0%81%ED%99%94%ED%95%9C%EB%8B%A4">본편
+109.5절</a>에서 본 공간 파수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold-italic">𝒌</mi><mo>=</mo><mn>2</mn><mi>π</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mi>/</mi><mi>W</mi><mo>,</mo><mi>b</mi><mi>/</mi><mi>H</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathbf k=2\pi(a/W,b/H)</annotation></semantics></math>는
+등위상선의 법선 방향이다. 시간 주파수와 공간 파수는 단위부터 다르다.
+시공간 전체의 기저는 5절의 열 우선 표현에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ϕ</mi><mi>k</mi></msub><mo>⊗</mo><msub><mi>ψ</mi><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\phi_k\otimes\psi_{a,b}</annotation></semantics></math>가
+되지만, 다음 연구는 전역 공간 기저 대신 국소 방향별 좌표를 택한다.</p>
+<h3 id="분석-사상-s를-바꾼다-전역에서-국소-복소-표현으로-2013">14.3 분석
+사상
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>를
+바꾼다 — 전역에서 국소 복소 표현으로 (2013)</h3>
+<p>논문과 실험 영상, SIGGRAPH 2013.
+<input type="checkbox" id="sn-notes-video-motion-magnification-ref-4" class="margin-toggle"><label for="sn-notes-video-motion-magnification-ref-4" class="sidenote-number" aria-label="출처 4 열기">4</label><span
+class="sidenote"><sup>4</sup> <a
+href="https://people.csail.mit.edu/nwadhwa/phase-video/">논문과 실험
+영상</a></span></p>
+<p>전역 Fourier 계수 하나는 전체 영상의 위치 정보를 섞어 담는다. 서로
+다른 물체가 서로 다른 방향으로 움직이는 상황에서는 어느 위치, 어느 방향,
+어느 스케일인지 구분하는 분석 사상이 필요하다. 순수 평면파에서는 위치
+이동에 따른 위상 변화가
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><msup><mi mathvariant="bold-italic">𝒌</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi mathvariant="bold-italic">𝜹</mi></mrow><annotation encoding="application/x-tex">-\mathbf k^{\mathsf T}\boldsymbol\delta</annotation></semantics></math>이고
+이 범함수의 핵에 있는 변위는 해당 방향의 위상으로 관측되지 않는다. 국소
+필터 여러 개는 이 제한된 관측을 서로 다른 위치와 방향에서 수행한다.</p>
+<p><strong>Complex Steerable Pyramid의 의미.</strong> 서로 다른 공간
+파장과 방향 및 위치에 대응하는 복소 필터
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ψ</mi><mrow><mi>s</mi><mo>,</mo><mi>o</mi><mo>,</mo><mi>p</mi></mrow></msub><annotation encoding="application/x-tex">\psi_{s,o,p}</annotation></semantics></math>와의
+내적을 분석 연산자
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>의
+좌표로 생각한다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mrow><mi>s</mi><mo>,</mo><mi>o</mi><mo>,</mo><mi>p</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">⟨</mo><msub><mi>v</mi><mi>t</mi></msub><mo>,</mo><msub><mi>ψ</mi><mrow><mi>s</mi><mo>,</mo><mi>o</mi><mo>,</mo><mi>p</mi></mrow></msub><mo stretchy="false" form="postfix">⟩</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">c_{s,o,p}(t)=\langle v_t,\psi_{s,o,p}\rangle.</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>는
+스케일,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>o</mi><annotation encoding="application/x-tex">o</annotation></semantics></math>는
+방향,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>는
+위치다. 국소 필터가 서로 겹치므로 이 계수들은 일반적으로 정규직교 기저의
+독립 좌표가 아니다. 과완비 분석 표현이며 이에 대응하는 합성 연산자
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>로
+영상을 복원한다. 따라서 역행렬 대신 분석·합성 사상의 관계를 따져야 한다.
+대역폭을 좁히면 특정 공간 주파수를 더 잘 분리할 수 있지만 공간적으로 더
+넓은 지원 영역과 더 많은 계수가 필요해진다.</p>
+<h3 id="계수에-대한-작용을-바꾼다-접선에서-회전으로-2013">14.4 계수에
+대한 작용을 바꾼다 — 접선에서 회전으로 (2013)</h3>
+<p>분석 계수에 선형 대각 이득을 주던 기준 모형에서, 10절의 위상 확대는
+복소 계수의 각도에 시간 필터를 적용하고 새로운 위상으로 합성한다.
+개념적으로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>와
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>
+사이에 놓인 계수 처리 함수를 바꾸는 것이다. 고정 각도의 회전은 등거리
+선형사상이지만 각도를 입력으로부터 추출하고 결정하는 과정은 비선형이다.
+9.1·10.1절의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>+</mo><mi>η</mi><mi mathvariant="sans-serif">𝖩</mi></mrow><annotation encoding="application/x-tex">I+\eta\mathsf J</annotation></semantics></math>와
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mi>η</mi><mi mathvariant="sans-serif">𝖩</mi></mrow></msup><annotation encoding="application/x-tex">e^{\eta\mathsf J}</annotation></semantics></math>
+비교가 이 차이를 이미 수치로 보여 주었다.</p>
+<p>원논문은 시간 대역을 분리한 국소 위상을 변경하고 공간 합성을
+수행한다. 원래 진폭을 유지하는 것은 밝기 변화와 함께 진폭 잡음까지 직접
+확대했던 첫 방식과의 중요한 차이다. 다만 위상 자체도 잡음에 영향을
+받는다. 특히
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>≈</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">A\approx0</annotation></semantics></math>이면
+위상을 신뢰하기 어렵다. 논문은 진폭을 신뢰도 가중치로 사용하는 공간
+평활화를 제안하고, 방향 및 대역폭 분해의 차이를 실험한다. 단순한 강체
+이동이라도 큰 변위에서는 서로 다른 물체나 패턴이 같은 국소 필터 영역으로
+들어오고 위상 감김이 발생할 수 있으므로 제약이 없어지는 것은 아니다.</p>
+<h3 id="분석-사상-s를-더-간결하게-riesz-pyramid-2014">14.5 분석 사상
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>를
+더 간결하게 — Riesz pyramid (2014)</h3>
+<p><strong>왜 또 다른 변환을 찾는가?</strong> 2013년 방식이 위상을
+이용하는 데 성공했어도 방향별로 겹치는 중간 표현을 저장하고 처리하는
+비용이 남는다. 동일한 공간 패턴의 방향 정보를 더 적은 좌표로 표현할 수
+있는지를 묻는 것이 다음 연구의 동기다.</p>
+<p>원논문과 프로젝트, ICCP 2014, DOI.
+<input type="checkbox" id="sn-notes-video-motion-magnification-ref-5" class="margin-toggle"><label for="sn-notes-video-motion-magnification-ref-5" class="sidenote-number" aria-label="출처 5 열기">5</label><span
+class="sidenote"><sup>5</sup> <a
+href="https://people.csail.mit.edu/nwadhwa/riesz-pyramid/">원논문과
+프로젝트</a> · <a
+href="https://doi.org/10.1109/ICCPHOT.2014.6831820">DOI</a></span></p>
+<p>2013년 표현에서는 여러 방향의 복소 필터를 사용한다. 동일한 국소
+구조를 여러 방향에서 표현하므로 중복 계수와 계산 비용이 증가한다. 2014년
+연구는 방향별 중복을 줄이기 위해 비방향성 공간 대역을 만들고 그 안에서
+Riesz transform을 사용한다.</p>
+<p>Riesz transform을 수학적으로 이해하려면 1차원의 Hilbert transform이
+Fourier 성분을 위상 이동시키는 연산임을 떠올리면 된다. 2차원 Riesz
+transform은 두 개의 성분으로 확장되고 Fourier 승수는 (영주파수를
+제외하면)</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mi mathvariant="bold-italic">𝒌</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mi>i</mi><mfrac><msub><mi>k</mi><mi>j</mi></msub><mrow><mo stretchy="false" form="postfix">∥</mo><mi mathvariant="bold-italic">𝒌</mi><mo stretchy="false" form="postfix">∥</mo></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi>j</mi><mo>=</mo><mn>1</mn><mo>,</mo><mn>2</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">m_j(\mathbf k)=-i\frac{k_j}{\|\mathbf k\|},\qquad j=1,2.</annotation></semantics></math></p>
+<p>이는 Fourier 기저에서 대각화된 선형사상 두 개다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>j</mi></msub><mo stretchy="false" form="prefix">|</mo><msub><mi>m</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mi mathvariant="bold-italic">𝒌</mi><mo stretchy="false" form="postfix">)</mo><msup><mo stretchy="false" form="prefix">|</mo><mn>2</mn></msup><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\sum_j |m_j(\mathbf k)|^2=1</annotation></semantics></math>이므로
+각 방향 성분을 합친 에너지가 원래 성분의 에너지와 연결된다. 국소적인
+방향을 요약하는 표현을 얻을 수 있다는 것이 핵심이다. 논문은 공간에서
+계산하기 효율적인 근사 필터와 더 간결한 피라미드 표현을 연구한다.</p>
+<p><strong>무엇이 달라졌는가?</strong> 복소수 위상을 이용한 운동 해석을
+버린 것이 아니라, 그 위상을 읽는 공간 표현을 변경한 것이다. 2013년의
+여러 방향 계수를 모두 유지하기보다는 주된 국소 방향에 집중하여 중복을
+줄인다. 영상에 여러 방향의 패턴이 섞인 경우에는 단일 주방향이라는 표현의
+한계도 고려해야 한다.</p>
+<p>공간의 정규화된 DFT 행렬을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>라
+하고, 비영주파수 부분공간에서 각 성분 연산자를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="script">ℛ</mi><mi>j</mi></msub><mo>=</mo><msup><mi>F</mi><mo>*</mo></msup><mrow><mi mathvariant="normal">diag</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>m</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>F</mi></mrow><annotation encoding="application/x-tex">\mathcal R_j=F^*\operatorname{diag}(m_j)F</annotation></semantics></math>라
+쓰면</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>∑</mo><mi>j</mi></munder><msubsup><mi mathvariant="script">ℛ</mi><mi>j</mi><mo>*</mo></msubsup><msub><mi mathvariant="script">ℛ</mi><mi>j</mi></msub><mo>=</mo><msup><mi>F</mi><mo>*</mo></msup><mrow><mi mathvariant="normal">diag</mi><mo>&#8289;</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><munder><mo>∑</mo><mi>j</mi></munder><mo stretchy="false" form="prefix">|</mo><msub><mi>m</mi><mi>j</mi></msub><msup><mo stretchy="false" form="prefix">|</mo><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>F</mi><mo>=</mo><mi>I</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\sum_j\mathcal R_j^*\mathcal R_j
+=F^*\operatorname{diag}\left(\sum_j|m_j|^2\right)F
+=I.</annotation></semantics></math></p>
+<p>영주파수 승수를 0으로 정하면 전체 공간에서는 우변이 상수 방향의
+직교여공간 사영이 된다. 따라서 두 성분을 쌓은 분석 사상
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="script">ℛ</mi><annotation encoding="application/x-tex">\mathcal R</annotation></semantics></math>은
+평균 0 부분공간에서 등거리 매장이고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi mathvariant="script">ℛ</mi><mo>*</mo></msup><annotation encoding="application/x-tex">\mathcal R^*</annotation></semantics></math>는
+그 공간에서 왼쪽 역이다. 20.7–20.8절의 미분형식과 프레임 해석으로
+이어진다.</p>
+<h3 id="입력-좌표계를-바꾼다-큰-운동과-작은-운동-2015">14.6 입력
+좌표계를 바꾼다 — 큰 운동과 작은 운동 (2015)</h3>
+<p>Video Magnification in Presence of Large Motions, CVPR 2015.
+<input type="checkbox" id="sn-notes-video-motion-magnification-ref-6" class="margin-toggle"><label for="sn-notes-video-motion-magnification-ref-6" class="sidenote-number" aria-label="출처 6 열기">6</label><span
+class="sidenote"><sup>6</sup> <a
+href="https://www.cv-foundation.org/openaccess/content_cvpr_2015/html/Elgharib_Video_Magnification_in_2015_CVPR_paper.html">Video
+Magnification in Presence of Large Motions</a></span></p>
+<p>이전 방식은 고정된 관측 위치 부근의 작은 운동을 가정한다. 큰 운동이
+함께 존재하면 같은 위치에서 관찰되는 패턴 자체가 계속 달라져 국소 위상
+변화만으로 작은 움직임을 읽기 어렵다. 이 연구는 큰 움직임을 고려하는
+표현과 기존의 작은 움직임 확대를 결합하는 방향을 탐구한다.</p>
+<p>수학적으로는 관측 좌표계를 고정하는 것과 좌표계를 변화시키는 것을
+구별한다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><msubsup><mi mathvariant="normal">Φ</mi><mi>t</mi><mrow><mi>−</mi><mn>1</mn></mrow></msubsup><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f(\Phi_t^{-1}(x))</annotation></semantics></math>라는
+pullback 표현에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="normal">Φ</mi><mi>t</mi></msub><annotation encoding="application/x-tex">\Phi_t</annotation></semantics></math>가
+달라지면 무엇을 같은 공간 위치의 시간 변화로 간주하는지도 달라진다.
+Eulerian 방식과 Lagrangian 방식이 서로 배타적일 필요는 없음을 보여 주는
+사례다. 좌표 변경 및 보간은 영상 값에 대한 고정 선형사상으로 표현될 수
+있지만, 입력으로부터 운동을 추정하고 좌표계를 결정하는 전체 과정은
+일반적으로 비선형이다.</p>
+<h3 id="분석-표현-자체를-바꾼다-학습된-특징-2018">14.7 분석 표현 자체를
+바꾼다 — 학습된 특징 (2018)</h3>
+<p>Learning-based Video Motion Magnification, ECCV 2018.
+<input type="checkbox" id="sn-notes-video-motion-magnification-ref-7" class="margin-toggle"><label for="sn-notes-video-motion-magnification-ref-7" class="sidenote-number" aria-label="출처 7 열기">7</label><span
+class="sidenote"><sup>7</sup> <a
+href="https://www.ecva.net/papers/eccv_2018/papers_ECCV/html/Tae-Hyun_Oh_Learning-based_Video_Motion_ECCV_2018_paper.php">Learning-based
+Video Motion Magnification</a> · <a
+href="https://people.csail.mit.edu/tiam/deepmag/">MIT
+프로젝트</a></span></p>
+<p>앞선 연구들은 미분이나 위상에 적합한 필터를 설계하였다. 2018년 연구는
+합성 학습 자료와 두 프레임 입력을 사용해 convolutional neural network의
+표현을 학습한다. 연구진은 학습된 필터가 이전 연구의 미분형 필터와
+유사하게 동작하는 측면을 관찰했고, 학습 과정에서 시간 필터를 직접
+사용하지 않았는데도 추출 표현에 시간 필터를 적용할 수 있음을
+보고했다.</p>
+<p><a href="convolution-attention.html">합성곱과 Attention 노트</a>와
+연결해 보자. 합성곱 필터는 여러 공간 위치에서 반복 사용하는
+선형범함수다. CNN에서는 여러 범함수와 비선형 함수를 합성한다. 이 연구
+흐름은 영상의 표현을 고정된 수학적 기저로 선택하는 대신, 문제에 적합한
+표현을 자료에서 학습하려는 것이다. 그러나 학습된 특징이 자동으로 물리적
+변위의 정량 계측을 보장하는 것은 아니다. 학습 자료와 다른 환경, 움직임의
+크기, 잡음 등에서 별도 검증이 필요하다.</p>
+<h2 id="motion-learn">15. 딥러닝은 무엇을 정답으로 배울까?</h2>
+<p>볼트가 오른쪽으로 0.10화소 움직였다. 같은 순간 카메라 때문에 영상
+전체가 오른쪽으로 0.03화소 움직인 것처럼 보였다. 정답을 0.10으로 적을까,
+0.13으로 적을까?</p>
+<p>관측된 이동을 추정하려면 0.13이다. 설비의 상대 이동을 원하면
+0.10이다. 볼트의 작은 영상 하나만으로는 두 값을 가르기 어렵다. 카메라가
+고정된 상태에서 볼트만 0.13화소 옮겨도 같은 그림을 만들 수 있기
+때문이다. 어떤 정답을 주는가와 그 정답을 결정할 정보가 입력에 있는가는
+서로 다른 질문이다.</p>
+<h3 id="정답을-알고-있는-영상-한-건-만들기">15.1 정답을 알고 있는 영상
+한 건 만들기</h3>
+<p>실제 설비에서 매 순간의 변위를 알아내려면 별도 계측이 필요하다. 먼저
+정지 영상을 조금씩 옮겨 우리가 준 값을 그대로 정답으로 쓸 수 있는 실험을
+만들자. 기준 영상을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>,
+설비에 준 이동을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>d</mi><mi>n</mi></msub><annotation encoding="application/x-tex">d_n</annotation></semantics></math>,
+카메라가 더한 겉보기 이동을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>c</mi><mi>n</mi></msub><annotation encoding="application/x-tex">c_n</annotation></semantics></math>이라
+쓰자. 가로 방향만 생각하면 아래 세 줄로 한 쌍을 만든다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><msub><mi>u</mi><mi>n</mi></msub></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><msub><mi>d</mi><mi>n</mi></msub><mo>+</mo><msub><mi>c</mi><mi>n</mi></msub><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><msub><mi>X</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><msub><mi>u</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mi>ϵ</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><msub><mi>Y</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><mi>G</mi><msub><mi>u</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+u_n&amp;=d_n+c_n,\\
+X_n(x)&amp;=F(x-u_n)+\epsilon_n(x),\\
+Y_n(x)&amp;=F(x-Gu_n).
+\end{aligned}</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mi>n</mi></msub><annotation encoding="application/x-tex">X_n</annotation></semantics></math>은
+잡음이 있는 입력이고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Y</mi><mi>n</mi></msub><annotation encoding="application/x-tex">Y_n</annotation></semantics></math>은
+관측된 운동 전체를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>배로
+키운 비교 영상이다. 만약 설비 운동만 키우고 원래 배경의 움직임을
+유지하려면 마지막 줄의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><msub><mi>u</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">Gu_n</annotation></semantics></math>을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><msub><mi>d</mi><mi>n</mi></msub><mo>+</mo><msub><mi>c</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">Gd_n+c_n</annotation></semantics></math>으로
+바꾼다. 화면을 안정화한 뒤 설비 운동만 보려면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><msub><mi>d</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">Gd_n</annotation></semantics></math>으로
+바꾼다. 같은 입력에 서로 다른 정답 세 가지가 생긴다.</p>
+<p><strong>한 번 계산해 보자.</strong> 앞의 두 수와
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">G=10</annotation></semantics></math>을
+넣으면 차례로 1.30, 1.03, 1.00화소다. 영상끼리 오차를 비교하기 전에 어느
+영상을 정답으로 정했는지 먼저 밝혀야 한다.</p>
+<h3 id="고정된-자리-따라가는-점-두-결과의-결합">15.2 고정된 자리,
+따라가는 점, 두 결과의 결합</h3>
+<p>다음은 이 노트와 함께 진행한 작은 변위 추정 실험이다. 2018년 논문의
+모양 특징을 직접 확대하는 네트워크와 구별하자. 이 실험에서 신경망이
+출력하는 것은 가로와 세로 두 이동량이다. 확대 영상을 그리는 일은 별도의
+계산으로 남겼다.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>단계</th>
+<th>무엇을 했는가</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>자료 생성</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>48</mn><mo>×</mo><mn>48</mn></mrow><annotation encoding="application/x-tex">48\times48</annotation></semantics></math>화소
+정지 무늬와 사진 조각을 초당 240장으로 48장씩 이동했다.</td>
+</tr>
+<tr>
+<td>입력</td>
+<td>진폭 0.06–0.20화소인 단일파와 복합파를 만들고 일부에 카메라 이동,
+밝기 변화, 잡음을 더했다.</td>
+</tr>
+<tr>
+<td>학습</td>
+<td>512개 클립에서 관측 변위
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>u</mi><mi>n</mi></msub><annotation encoding="application/x-tex">u_n</annotation></semantics></math>과
+예측값의 제곱 오차를 줄였다.</td>
+</tr>
+<tr>
+<td>모델 선택</td>
+<td>별도 64개 클립의 오차로 가중치를 고른 뒤, 남겨 둔 96개 클립에서
+평가했다.</td>
+</tr>
+</tbody>
+</table>
+<p>고정 위치 모델은 기준 영상의 공간 미분과 밝기 차이로 만든 14개 수를
+받아 두 이동량을 출력한다. 6절의 밝기 식을 떠올리면 기울기와 변화량을
+함께 넣는 이유가 보인다. 추적 모델은 모서리를 따라가서 얻은 이동과 추적
+품질을 바탕으로 <strong>얼마나 보정할지</strong> 학습한다. 고정된
+자리에서 출발해도 변위를 출력할 수 있다. 어디서 관찰하느냐와 무엇을
+출력하느냐를 구별하자.</p>
+<p>두 추정값이 다르면 어느 쪽을 더 믿어야 할까? 고정 위치의 결과를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>u</mi><mi>E</mi></msub><annotation encoding="application/x-tex">u_E</annotation></semantics></math>,
+추적을 보정한 결과를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>u</mi><mi>L</mi></msub><annotation encoding="application/x-tex">u_L</annotation></semantics></math>이라
+하자. 결합 모델은 자료에서 가중치
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>를
+정한다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>u</mi><mo accent="true">̂</mo></mover><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>w</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>u</mi><mi>E</mi></msub><mo>+</mo><mi>w</mi><msub><mi>u</mi><mi>L</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><mn>0</mn><mo>≤</mo><mi>w</mi><mo>≤</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\widehat u=(1-w)u_E+w u_L,\qquad 0\le w\le 1.</annotation></semantics></math></p>
+<p>추적이 끊기면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">w=0</annotation></semantics></math>으로
+둔다. 한 방향의 두 값이 0.1과 0.3이고 정답이 0.1이라면 반씩 섞은 결과는
+0.2다. 두 모델을 썼는데도 오차가 0에서 0.1로 커질 수 있다. 18절에서 이
+예측을 시험 결과와 비교한다.</p>
+<h2 id="motion-field">16. 어디가 흔들리는지 모를 때 전체 영상을 만드는
+법</h2>
+<p>처음의 세 표식으로 돌아가자. 실제로는 A와 B가 어디에 있는지도, 어디가
+고정되어 있는지도 미리 알지 못한다. 영상을 여러 작은 이웃으로 나누고 각
+이웃에서 같은 주파수의 변화를 찾으면 어떨까?</p>
+<h3 id="배경도-같은-주파수로-흔들리면">16.1 배경도 같은 주파수로
+흔들리면</h3>
+<p>측정한 한 방향의 변위를 아래 표에 적었다. C는 이번에는 펌프에서
+떨어진 고정 배경에 놓았다. 단위는 화소다. 모든 위치에 같은 카메라 평행
+이동이 더해진다고 가정한다.</p>
+<table>
+<thead>
+<tr>
+<th>장면</th>
+<th style="text-align: right;">볼트 A</th>
+<th style="text-align: right;">받침대 B</th>
+<th style="text-align: right;">배경 C</th>
+<th style="text-align: right;">A−C</th>
+<th style="text-align: right;">B−C</th>
+<th style="text-align: right;">A−B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>①</td>
+<td style="text-align: right;">1.2</td>
+<td style="text-align: right;">1.2</td>
+<td style="text-align: right;">1.2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>②</td>
+<td style="text-align: right;">1.5</td>
+<td style="text-align: right;">1.2</td>
+<td style="text-align: right;">1.2</td>
+<td style="text-align: right;">0.3</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.3</td>
+</tr>
+<tr>
+<td>③</td>
+<td style="text-align: right;">1.5</td>
+<td style="text-align: right;">1.5</td>
+<td style="text-align: right;">1.2</td>
+<td style="text-align: right;">0.3</td>
+<td style="text-align: right;">0.3</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>①과 ③은 A와 B의 차이가 똑같이 0이다. ③에서는 두 곳이 배경에 대해 함께
+움직였다. 기준점 하나를 더 두어야 이 차이가 보인다. 카메라와 물체가 같은
+주파수로 움직이면 시간 필터는 둘을 함께 통과시킨다. <a
+href="video-motion-applications.html#motion-lab-align"
+class="related-reference" data-preview="none">같은 주파수로 흔들리는
+카메라 실험</a>에서 뺄셈의 효과를 확인할 수 있다. 배경 자체가 움직이거나
+원근과 회전의 영향이 크면 이 뺄셈만으로는 부족하다.</p>
+<h3 id="영상-전체에서-한-주파수를-고른다">16.2 영상 전체에서 한 주파수를
+고른다</h3>
+<p>배경을 맞춘 뒤 각 위치
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>에서
+기준 밝기를 뺀 시간 신호를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>s</mi><mi>p</mi></msub><annotation encoding="application/x-tex">s_p</annotation></semantics></math>라고
+하자. 전체에서 가장 두드러진 주파수를 찾기 위해 신호를 먼저 평균 내도
+될까? 1절에서 양끝의 신호가 반대였다. 매 순간 더하면 0이므로 그 뒤에는
+어느 주파수를 찾아도 소용없다.</p>
+<p>대신 먼저 위치별 푸리에 계수
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mi>p</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">z_p(k)</annotation></semantics></math>를
+구하고 그 크기의 제곱을 더하자. 예를 들어 세 위치의 계수가
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>,</mo><mn>0</mn><mo>,</mo><mi>−</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">z,0,-z</annotation></semantics></math>라면</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>z</mi><mo>+</mo><mn>0</mn><mo>−</mo><mi>z</mi><msup><mo stretchy="false" form="prefix">|</mo><mn>2</mn></msup><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">|</mo><mi>z</mi><msup><mo stretchy="false" form="prefix">|</mo><mn>2</mn></msup><mo>+</mo><mn>0</mn><mo>+</mo><mo stretchy="false" form="prefix">|</mo><mi>−</mi><mi>z</mi><msup><mo stretchy="false" form="prefix">|</mo><mn>2</mn></msup><mo>=</mo><mn>2</mn><mo stretchy="false" form="prefix">|</mo><mi>z</mi><msup><mo stretchy="false" form="prefix">|</mo><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">|z+0-z|^2=0,\qquad
+|z|^2+0+|-z|^2=2|z|^2.</annotation></semantics></math></p>
+<div class="math-highlight">
+<p><strong>주파수를 고를 때는 크기를 모으고, 영상을 다시 그릴 때는 각
+위치의 위상을 되살린다.</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mo>∑</mo><mi>p</mi></munder><mo stretchy="false" form="prefix">|</mo><msub><mi>z</mi><mi>p</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo><msup><mo stretchy="false" form="prefix">|</mo><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">E(k)=\sum_p |z_p(k)|^2.</annotation></semantics></math></p>
+</div>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">E(k)</annotation></semantics></math>가
+큰 주파수에서 각 위치의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><msub><mi>z</mi><mi>p</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">|z_p(k)|</annotation></semantics></math>를
+색으로 표시하면 관찰 후보를 찾을 수 있다. 이 값에는 영상의 대비와 조명도
+영향을 준다. 같은 거리만큼 움직여도 경계가 선명한 곳이 더 밝게 표시될 수
+있다. 색만으로 실제 진폭 순위를 매길 수 없는 이유다.</p>
+<h3 id="어느-방향으로-얼마나-옮길까">16.3 어느 방향으로 얼마나
+옮길까?</h3>
+<p>단순한 선형 오일러 확대에서는 각 화소의 밝기 변화에 선택한 이득을 줄
+수 있다. 방향과 이동량을 표시하고 싶다면 한 단계 더 나아가자. 하나의
+작은 이웃에서 기울기를 모은 행렬을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mi>p</mi></msub><annotation encoding="application/x-tex">G_p</annotation></semantics></math>라
+하고, 고른 주파수의 밝기 변화에 음의 부호를 붙여 모은 열을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mi>p</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">b_p(t)</annotation></semantics></math>라
+하자. 밝기 기울기를 양의 부호로 행에 넣었으므로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mi>p</mi></msub><msub><mi>u</mi><mi>p</mi></msub><mo>≃</mo><msub><mi>b</mi><mi>p</mi></msub></mrow><annotation encoding="application/x-tex">G_p u_p\simeq b_p</annotation></semantics></math>다.</p>
+<p>한 방향의 경계만 보이는 이웃에서는 해가 불안정하다. 이동량 자체에도
+작은 비용을 주어 다음 문제를 푼다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mi mathvariant="normal">min</mi><mi>u</mi></munder><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><mo stretchy="false" form="postfix">∥</mo><msub><mi>G</mi><mi>p</mi></msub><mi>u</mi><mo>−</mo><msub><mi>b</mi><mi>p</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mo>+</mo><mi>λ</mi><mo stretchy="false" form="postfix">∥</mo><mi>u</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><mi>λ</mi><mo>&gt;</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\min_u\bigl(\|G_pu-b_p(t)\|^2+\lambda\|u\|^2\bigr),
+\qquad\lambda&gt;0.</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>로
+미분하고 2로 나누면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>G</mi><mi>p</mi><mi mathvariant="sans-serif">𝖳</mi></msubsup><mo stretchy="false" form="prefix">(</mo><msub><mi>G</mi><mi>p</mi></msub><mi>u</mi><mo>−</mo><msub><mi>b</mi><mi>p</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>λ</mi><mi>u</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">G_p^{\mathsf T}(G_pu-b_p)+\lambda u=0</annotation></semantics></math>이다.
+모든
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">v\ne0</annotation></semantics></math>에
+대해
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><msub><mi>G</mi><mi>p</mi></msub><mi>v</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mo>+</mo><mi>λ</mi><mo stretchy="false" form="postfix">∥</mo><mi>v</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\|G_pv\|^2+\lambda\|v\|^2&gt;0</annotation></semantics></math>이므로
+아래 식의 왼쪽 행렬은 가역이다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msubsup><mi>G</mi><mi>p</mi><mi mathvariant="sans-serif">𝖳</mi></msubsup><msub><mi>G</mi><mi>p</mi></msub><mo>+</mo><mi>λ</mi><mi>I</mi><mo stretchy="false" form="postfix">)</mo><msub><mover><mi>u</mi><mo accent="true">̂</mo></mover><mi>p</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msubsup><mi>G</mi><mi>p</mi><mi mathvariant="sans-serif">𝖳</mi></msubsup><msub><mi>b</mi><mi>p</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">(G_p^{\mathsf T}G_p+\lambda I)\widehat u_p(t)
+=G_p^{\mathsf T}b_p(t).</annotation></semantics></math></p>
+<p>정규화가 해를 하나로 정해 주어도 보이지 않던 방향의 정보가 생기지는
+않는다. 예를 들어
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mi>p</mi></msub><annotation encoding="application/x-tex">G_p</annotation></semantics></math>의
+두 번째 열이 0이면 이 해의 두 번째 성분은 0이다. 실제로 세로 운동이
+없었다고 결론지을 수 있을까?</p>
+<p>각 이웃에서 따로 구한 이동을 이웃 사이에서 보간해 변위장을 만든다.
+원본에 이미 한 번 들어간 선택 성분을 총
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>배로
+보이게 하려면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><msub><mover><mi>u</mi><mo accent="true">̂</mo></mover><mi>p</mi></msub></mrow><annotation encoding="application/x-tex">(m-1)\widehat u_p</annotation></semantics></math>만큼
+더 움직인다. 이동이 작고 주변에서 천천히 달라질 때, 출력 위치
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>에
+쓸 색은 원본의
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><msub><mover><mi>u</mi><mo accent="true">̂</mo></mover><mi>p</mi></msub></mrow><annotation encoding="application/x-tex">p-(m-1)\widehat u_p</annotation></semantics></math>
+근처에서 읽는다. 오른쪽으로 옮기려면 왼쪽에서 값을 가져와야 하므로 빼기
+부호가 붙는다.</p>
+<p><strong>이제 처음 그림을 시험 조건으로 쓰자.</strong> 양끝의 방향은
+반대이고, 가운데는 고정되어야 하며, 세 곳 모두 화면에 남아야 한다. 보간
+범위를 지나치게 넓히면 서로 따로 움직이는 두 부품의 경계를 넘어 옆
+부품이 따라 움직일 수 있다. 범위를 너무 줄이면 하나의 경계만 남아 방향을
+결정하기 어려워진다. 전체 보기에서 후보를 먼저 찾고, 그 뒤에 원본의 해당
+위치와 주변을 함께 확인하는 까닭이다.</p>
+<h2 id="실제-동영상-파일을-처리하는-실행-프로그램">17. 컬러 동영상에
+같은 연산 적용하기</h2>
+<p>16절에서 서로 다른 움직임을 화면 전체에 남겨야 하는 이유를 살폈다.
+여기서는 6–8절의 선형 오일러 방식을 실제 파일에 적용한다. 각 위치에서
+밝기 변화를 처리하므로 이 프로그램은 앞에서 유도한 변위장 추정 단계를
+거치지 않는다.</p>
 <p><span>실행 프로그램 magnify.py</span>는 카메라로 촬영한 MP4 등
 FFmpeg가 읽을 수 있는 동영상을 받아 확대된 MP4를 출력한다. Python 3,
 NumPy, SciPy, FFmpeg(ffmpeg 및 ffprobe 명령)가 필요하다.</p>
-<div class="sourceCode" id="cb4"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pip install numpy scipy</span></code></pre></div>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pip install numpy scipy</span></code></pre></div>
 <p>macOS의 Homebrew를 사용한다면 FFmpeg는 brew install ffmpeg,
 Debian/Ubuntu에서는 sudo apt install ffmpeg로 설치할 수 있다. 저장소
 루트에서 다음 명령을 실행한다.</p>
-<div class="sourceCode" id="cb5"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> notes/video-motion-demo/magnify.py input.mp4 output.mp4 <span class="at">--low</span> 1 <span class="at">--high</span> 1.5 <span class="at">--alpha</span> 9 <span class="at">--levels</span> 2</span></code></pre></div>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> notes/video-motion-demo/magnify.py input.mp4 output.mp4 <span class="at">--low</span> 1 <span class="at">--high</span> 1.5 <span class="at">--alpha</span> 9 <span class="at">--levels</span> 2</span></code></pre></div>
 <table>
 <colgroup>
 <col style="width: 50%" />
@@ -2465,13 +3459,13 @@ class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="
 구현이므로 긴 고해상도 영상에 적합하지 않다. 고정 카메라로 촬영한 작은
 진동을 대상으로 먼저 작은 배율부터 비교한다. 2012년 논문을 그대로 재현한
 것이 아니라, 앞에서 유도한 선형 연산자들을 명시적으로 구현한 단순화된
-프로그램이다. 미세 스케일의 이득을 줄이는 것은 6절의 근사 조건
+프로그램이다. 미세 스케일의 이득을 줄이는 것은 9절의 근사 조건
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>k</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>α</mi><mo stretchy="false" form="postfix">)</mo><mi>δ</mi><mo stretchy="false" form="prefix">|</mo><mo>≪</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">|k(1+\alpha)\delta|\ll1</annotation></semantics></math>을
 고려한 보수적 선택이다. 따라서 –levels가 1 이상이면 날카로운 경계에서는
 운동 배율이
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">1+\alpha</annotation></semantics></math>보다
 작다. 모든 스케일에 같은 배율을 쓰려면 –levels 0을 사용한다.</p>
-<h3 id="소스-코드를-선형사상의-합성으로-읽기">10.1 소스 코드를
+<h3 id="소스-코드를-선형사상의-합성으로-읽기">17.1 소스 코드를
 선형사상의 합성으로 읽기</h3>
 <p><strong>왜 구현과 수식을 대응시키는가?</strong> 코드의 각 연산이 어떤
 공간에서 어떤 성분을 변경하는지 확인하지 않으면 결과가 달라졌을 때 그
@@ -2575,7 +3569,7 @@ RGB를 밝기로 변환하는 연산자는
 <p>유한 정밀도, 영상 디코딩·압축 및 마지막 클리핑까지 포함한 전체 파일
 변환은 엄밀히 선형이라고 할 수 없다. 선형대수 분석의 대상은 디코딩된
 실수 배열 위의 클리핑 전 연산이다.</p>
-<p>앞의 5.1절과 동일한 연산자 대수에서 공간 연산자를
+<p>앞의 8.1절과 동일한 연산자 대수에서 공간 연산자를
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">G</mi><mi mathvariant="normal">B</mi></mrow></msub><mo>=</mo><mi>J</mi><mi>C</mi><mi>L</mi></mrow><annotation encoding="application/x-tex">C_{\mathrm{RGB}}=JCL</annotation></semantics></math>로
 바꾼 것뿐이다.
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mi>J</mi><mo>=</mo><mi>I</mi></mrow><annotation encoding="application/x-tex">LJ=I</annotation></semantics></math>이므로
@@ -2593,12 +3587,12 @@ RGB를 밝기로 변환하는 연산자는
 돌아온다(두 부분공간이 모두 존재하는 경우). 공간 스케일별 이득에서는
 일반적으로 이 단순한 구조가 성립하지 않는다. 이 관계를 이용해 구현의
 의미와 모델의 선형성을 확인할 수 있다.</p>
-<h3 id="실제-파일-읽기쓰기-검증">10.2 실제 파일 읽기·쓰기 검증</h3>
+<h3 id="실제-파일-읽기쓰기-검증">17.2 실제 파일 읽기·쓰기 검증</h3>
 <p><span>재현 테스트 test_video.py</span>는 알려진 진폭의 가로 진동을
 실제 MP4로 인코딩하고, 파일에서 다시 읽고, 확대하고, 결과를 MP4로 저장한
 뒤 다시 디코딩한다.</p>
-<div class="sourceCode" id="cb6"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> notes/video-motion-demo/test_video.py</span></code></pre></div>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> notes/video-motion-demo/test_video.py</span></code></pre></div>
 <p>입력과 출력 모두 128×64 픽셀, 120프레임, 30fps임을 확인했다. 두
 환경에서 실행한 결과:</p>
 <table>
@@ -2640,318 +3634,141 @@ class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="
 스케일의 이득을 줄여도 –levels 2의 결과가 –levels 0과 거의 같다. 이
 검증은 파일 입출력과 수치 확대를 확인한 것이지 임의의 현실 영상에서
 정확한 운동 추정이 된다는 보장은 아니다.</p>
-<h2 id="응용-및-구현-메모">11. 응용 및 구현 메모</h2>
-<p>모바일 구현, 특허 조사, 육아 영상과 산업 설비의 시각화 사례는
-<span>별도 응용 메모</span>에서 읽는다. 수학적 본문은 9절의 SVD와 12절의
-공통 주파수 부분공간 분석으로 이어진다. 응용 시각화가 물리적 진단이나
-안전 판단을 대신하지 않는다는 제한도 별도 메모에 보존했다.</p>
-<h2 id="소리와-영상의-결합-같은-주파수를-두-관측-공간에서-읽기">12.
-소리와 영상의 결합 — 같은 주파수를 두 관측 공간에서 읽기</h2>
-<p><strong>왜 공통 기저가 필요한가?</strong> 두 센서의 원래 좌표와
-단위는 다르므로 값을 직접 비교하는 것은 의미가 없다. 공통된 시간
-좌표에서 주기적인 성분의 존재 여부를 비교한다는 제한된 목표를 먼저
-정한다. 동일한 Fourier 부분공간은 그 목적의 공통 표현을 제공한다.</p>
-<p>소음의 주파수를 마이크로 먼저 읽고, 그 대역에서 영상의 미세 움직임을
-확대하여 관찰한다고 하자. 소리가 시간 대역
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>를
-고르는 단서가 되고, 영상은 그 대역 안의 공간적 움직임을 보여 준다.</p>
-<p>이 아이디어의 수학적 핵심은 서로 다른 두 센서의 관측을 공통 시간축과
-주파수 좌표에서 비교한다는 것이다. 마이크가 측정한 공기 중 압력 변화와
-카메라가 측정한 밝기 변화는 단위도 물리적 발생 과정도 다르지만, 같은
-주기적인 현상과 상관된 시간 성분을 포함할 수 있다.</p>
-<p>공통 시간 격자에 놓인 두 관측 신호를
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>v</mi><mo>∈</mo><msup><mi mathvariant="double-struck">ℝ</mi><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">a,v\in\mathbb R^T</annotation></semantics></math>라고
-가정한다. 관심 대역에 대한 직교사영은 두 관측 공간에서 공통으로 정의할
-수 있다.</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mi>a</mi><mo>=</mo><msup><mi>F</mi><mo>*</mo></msup><mi>M</mi><mi>F</mi><mi>a</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>B</mi><mi>v</mi><mo>=</mo><msup><mi>F</mi><mo>*</mo></msup><mi>M</mi><mi>F</mi><mi>v</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">Ba=F^*MFa,\qquad Bv=F^*MFv.</annotation></semantics></math></p>
-<p>여기서
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>은
-선택할 Fourier 좌표의 마스크다. 동일한 주파수 부분공간에 두 신호를
-투영한다는 뜻이지 두 센서가 같은 물리량을 측정한다는 뜻이 아니다.</p>
-<p><strong>교육용 예제.</strong> 실제 설비나 사람을 녹화하지 않고, 두
-합성 정현파의 공통 성분을 비교해 보자.
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>,</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">q,r</annotation></semantics></math>가
-서로 직교하는 단위 노름의 Fourier 기저 방향이고</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>2</mn><mi>q</mi><mo>+</mo><mi>r</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>v</mi><mo>=</mo><mn>0.1</mn><mi>q</mi><mo>+</mo><mn>0.4</mn><mi>r</mi></mrow><annotation encoding="application/x-tex">a=2q+r,\qquad v=0.1q+0.4r</annotation></semantics></math></p>
-<p>라면
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mi>q</mi><msup><mi>q</mi><mi mathvariant="sans-serif">𝖳</mi></msup></mrow><annotation encoding="application/x-tex">B=qq^{\mathsf T}</annotation></semantics></math>로
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
-방향을 선택했을 때
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mi>a</mi><mo>=</mo><mn>2</mn><mi>q</mi></mrow><annotation encoding="application/x-tex">Ba=2q</annotation></semantics></math>,
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mi>v</mi><mo>=</mo><mn>0.1</mn><mi>q</mi></mrow><annotation encoding="application/x-tex">Bv=0.1q</annotation></semantics></math>이다.
-영상 성분만 추가로 확대하면</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>+</mo><mn>9</mn><mi>B</mi><mi>v</mi><mo>=</mo><mi>q</mi><mo>+</mo><mn>0.4</mn><mi>r</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">v+9Bv=q+0.4r.</annotation></semantics></math></p>
-<p>두 관측의 공통 주파수에 주목하면서 나머지 성분을 유지하는 것이다.
-실제 소음과 영상의 관계를 논할 때에는 시간 동기화, 프레임률의 Nyquist
-한계, 센서별 전달 특성, 반사, 공통 외부 원인 등을 고려해야 한다.</p>
-<p>특히 <strong>주파수가 일치한다는 사실은 소음 발생원의 위치 또는
-인과관계가 확인됐다는 뜻이 아니다.</strong> 다른 물체가 같은 주파수로
-진동하거나 소리를 받아 진동할 수도 있다. 안전에 중요한 산업 점검에서는
-승인된 계측 및 전문가의 진단과 함께 보조적으로 해석한다. 이 절은 공통
-주파수 부분공간과 다중 센서 관측이라는 수학적 관점을 설명하기 위한
-것이며 실제 설비에 대한 자동 진단 절차는 제공하지 않는다.</p>
-<p>이 기술의 응용 범위가 넓은 이유는 영상 확대라는 하나의 특수 기능에
-있지 않다. 관측 공간을 분리하고, 기저를 바꾸어 관심 성분을 선택하고,
-선형사상으로 해당 성분을 조절하고, 물리적 해석의 한계를 확인하는 일련의
-방법이 다양한 측정 문제에 공통으로 등장하기 때문이다.</p>
-<h2 id="후속-연구-연산자-합성에서-무엇을-바꾸었는가">13. 후속 연구 —
-연산자 합성에서 무엇을 바꾸었는가</h2>
-<p><strong>비교의 기준:</strong> 5.1절의 중심 명제
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒜</mi><mo>=</mo><mi>I</mi><mo>+</mo><mi>B</mi><mo>⊗</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">\mathcal A=I+B\otimes C</annotation></semantics></math>,
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mi>R</mi><msub><mi>D</mi><mi>α</mi></msub><mi>S</mi></mrow><annotation encoding="application/x-tex">C=RD_\alpha S</annotation></semantics></math>에서
-어떤 요소가 달라지는지를 먼저 읽는다. 다음 표의 연구들은 하나의 선형
-공식으로 모두 표현된다는 뜻이 아니다. 특히 위상 처리와 학습된 특징은
-일반적으로 비선형이므로, 아래 구분은 각 연구의 분석·계수 처리·합성·좌표
-선택을 비교하는 틀이다. 연도는 그 선택의 역사적 맥락을 제공한다.</p>
+<h2 id="motion-test">18. 어느 결과가 더 좋은가?</h2>
+<p><strong>주파수를 맞히면 배율도 맞을까?</strong> 가로로 0.1화소씩
+진동하는 합성 무늬를 30 fps로 90장씩 만들었다. 주파수는 3, 5, 7 Hz이고
+목표 배율은 8배다. 다음 수치는 이 조건에서 실행한 교육용 구현의
+평균이다. 원논문이 보고한 성능과 구별한다.</p>
 <table>
-<colgroup>
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-</colgroup>
 <thead>
 <tr>
-<th>바꾼 요소</th>
-<th>연구</th>
-<th>왜 바꾸는가</th>
-<th>선형대수·기하학</th>
+<th>방식</th>
+<th style="text-align: right;">주파수 오차</th>
+<th style="text-align: right;">관측한 배율</th>
+<th style="text-align: right;">배율 오차 평균</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>기준 모형</td>
-<td>Wu et al. (2012)</td>
-<td>변위 복원 없이 밝기 변화 확대</td>
-<td>전미분, 사영, 분석·합성</td>
+<td>선형</td>
+<td style="text-align: right;">0 Hz</td>
+<td style="text-align: right;">5.50배</td>
+<td style="text-align: right;">31.26%</td>
 </tr>
 <tr>
-<td>분석 사상
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math></td>
-<td>Wadhwa et al. (2013)</td>
-<td>위치·방향별 위상을 관측</td>
-<td>국소 복소 필터, 과완비 분석</td>
+<td>위상</td>
+<td style="text-align: right;">0 Hz</td>
+<td style="text-align: right;">7.74배</td>
+<td style="text-align: right;">3.23%</td>
 </tr>
 <tr>
-<td>계수에 대한 작용</td>
-<td>Wadhwa et al. (2013)</td>
-<td>접선 근사의 진폭 왜곡 감소</td>
-<td>회전행렬, 입력 의존 비선형 작용</td>
-</tr>
-<tr>
-<td>분석 사상
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
-(간결화)</td>
-<td>Wadhwa et al. (2014)</td>
-<td>방향별 중복과 계산 비용 감소</td>
-<td>Riesz Fourier 승수, 등거리 매장</td>
-</tr>
-<tr>
-<td>입력 좌표계</td>
-<td>Elgharib et al. (2015)</td>
-<td>큰 운동과 작은 운동 분리</td>
-<td>좌표 사상, pullback</td>
-</tr>
-<tr>
-<td>분석 표현의 설계 방법</td>
-<td>Oh et al. (2018)</td>
-<td>고정 필터 대신 자료에서 특징 학습</td>
-<td>구조화된 행렬, 비선형 합성</td>
+<td>Riesz</td>
+<td style="text-align: right;">0 Hz</td>
+<td style="text-align: right;">6.20배</td>
+<td style="text-align: right;">22.48%</td>
 </tr>
 </tbody>
 </table>
-<p><strong>직접 계산해 보기.</strong> 한 물체가 3.5 Hz와 5 Hz로 동시에
-움직일 때 앞의 진동만 다섯 배로 키울 수 있을까? <span>응용 및 구현 메모
-5절</span>에서 표식의 위치와 줄무늬의 위상을 나란히 읽고, 아래 다섯
-연구에서 바뀐 연산을 Python으로 비교한다. <span>6절의 모형
-실험</span>에서는 두 관찰이 어긋날 때 무엇을 확인할지 살핀다.</p>
-<h3 id="기준-모형-앞방향-연산의-설계-2012">13.1 기준 모형 — 앞방향
-연산의 설계 (2012)</h3>
-<p>원논문 PDF, SIGGRAPH 2012.
-<input type="checkbox" id="sn-notes-video-motion-magnification-ref-3" class="margin-toggle"><label for="sn-notes-video-motion-magnification-ref-3" class="sidenote-number" aria-label="출처 3 열기">3</label><span
-class="sidenote"><sup>3</sup> <a
-href="https://people.csail.mit.edu/mrub/papers/vidmag.pdf">원논문
-PDF</a></span></p>
-<p>3–6절이 2012년 방식의 핵심 대수적 해석이다. 이 구조에서 공간 대역을
-분리하는 이유는 공간 파장에 따라 접선 근사의 허용 범위가 다르기
-때문이며, 원 연구는 목적에 따라 공간 저역통과 처리 또는 Laplacian
-pyramid를 사용한다. 6절에서 원논문의 파장 기준도 비교한다. 색 변화
-확대와 운동 확대는 같은 신호 처리 구조를 활용할 수 있지만 그 물리적
-해석은 다르다.</p>
-<h3 id="바꾸기-전에-구별한다-시간-기저와-공간-기저">13.2 바꾸기 전에
-구별한다 — 시간 기저와 공간 기저</h3>
-<p>시간 Fourier 기저
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ϕ</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">[</mo><mi>n</mi><mo stretchy="false" form="postfix">]</mo><mo>=</mo><msup><mi>T</mi><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msup><msup><mi>e</mi><mrow><mn>2</mn><mi>π</mi><mi>i</mi><mi>k</mi><mi>n</mi><mi>/</mi><mi>T</mi></mrow></msup></mrow><annotation encoding="application/x-tex">\phi_k[n]=T^{-1/2}e^{2\pi i kn/T}</annotation></semantics></math>는
-관심 변화의 속도를 선택한다(4절). 표본 간격
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">\Delta t</annotation></semantics></math>에서
-주파수는
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mi mathvariant="normal">Δ</mi><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">k/(T\Delta t)</annotation></semantics></math>이다.
-공간 Fourier 기저는 폭
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>,
-높이
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>에
-대해</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ψ</mi><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow></msub><mo stretchy="false" form="prefix">[</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>W</mi><mi>H</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msup><msup><mi>e</mi><mrow><mn>2</mn><mi>π</mi><mi>i</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mi>x</mi><mi>/</mi><mi>W</mi><mo>+</mo><mi>b</mi><mi>y</mi><mi>/</mi><mi>H</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">\psi_{a,b}[x,y]=(WH)^{-1/2}e^{2\pi i(ax/W+by/H)}.</annotation></semantics></math></p>
-<p>이는 두 일차원 기저의 텐서곱이다. <a
-href="../volumes/05.html#1095-%EB%8B%A4%EB%B3%80%EC%88%98-%ED%91%B8%EB%A6%AC%EC%97%90-%EB%B3%80%ED%99%98--%EA%B3%B5%EA%B0%84%EC%9D%98-%EC%9D%B4%EB%8F%99%EC%9D%84-%EB%8C%80%EA%B0%81%ED%99%94%ED%95%9C%EB%8B%A4">본편
-109.5절</a>에서 본 공간 파수
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold-italic">𝒌</mi><mo>=</mo><mn>2</mn><mi>π</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mi>/</mi><mi>W</mi><mo>,</mo><mi>b</mi><mi>/</mi><mi>H</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathbf k=2\pi(a/W,b/H)</annotation></semantics></math>는
-등위상선의 법선 방향이다. 시간 주파수와 공간 파수는 단위부터 다르다.
-시공간 전체의 기저는 2절의 열 우선 표현에서
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ϕ</mi><mi>k</mi></msub><mo>⊗</mo><msub><mi>ψ</mi><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\phi_k\otimes\psi_{a,b}</annotation></semantics></math>가
-되지만, 다음 연구는 전역 공간 기저 대신 국소 방향별 좌표를 택한다.</p>
-<h3 id="분석-사상-s를-바꾼다-전역에서-국소-복소-표현으로-2013">13.3 분석
-사상
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>를
-바꾼다 — 전역에서 국소 복소 표현으로 (2013)</h3>
-<p>논문과 실험 영상, SIGGRAPH 2013.
-<input type="checkbox" id="sn-notes-video-motion-magnification-ref-4" class="margin-toggle"><label for="sn-notes-video-motion-magnification-ref-4" class="sidenote-number" aria-label="출처 4 열기">4</label><span
-class="sidenote"><sup>4</sup> <a
-href="https://people.csail.mit.edu/nwadhwa/phase-video/">논문과 실험
-영상</a></span></p>
-<p>전역 Fourier 계수 하나는 전체 영상의 위치 정보를 섞어 담는다. 서로
-다른 물체가 서로 다른 방향으로 움직이는 상황에서는 어느 위치, 어느 방향,
-어느 스케일인지 구분하는 분석 사상이 필요하다. 순수 평면파에서는 위치
-이동에 따른 위상 변화가
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><msup><mi mathvariant="bold-italic">𝒌</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi mathvariant="bold-italic">𝜹</mi></mrow><annotation encoding="application/x-tex">-\mathbf k^{\mathsf T}\boldsymbol\delta</annotation></semantics></math>이고
-이 범함수의 핵에 있는 변위는 해당 방향의 위상으로 관측되지 않는다. 국소
-필터 여러 개는 이 제한된 관측을 서로 다른 위치와 방향에서 수행한다.</p>
-<p><strong>Complex Steerable Pyramid의 의미.</strong> 서로 다른 공간
-파장과 방향 및 위치에 대응하는 복소 필터
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ψ</mi><mrow><mi>s</mi><mo>,</mo><mi>o</mi><mo>,</mo><mi>p</mi></mrow></msub><annotation encoding="application/x-tex">\psi_{s,o,p}</annotation></semantics></math>와의
-내적을 분석 연산자
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>의
-좌표로 생각한다.</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mrow><mi>s</mi><mo>,</mo><mi>o</mi><mo>,</mo><mi>p</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">⟨</mo><msub><mi>v</mi><mi>t</mi></msub><mo>,</mo><msub><mi>ψ</mi><mrow><mi>s</mi><mo>,</mo><mi>o</mi><mo>,</mo><mi>p</mi></mrow></msub><mo stretchy="false" form="postfix">⟩</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">c_{s,o,p}(t)=\langle v_t,\psi_{s,o,p}\rangle.</annotation></semantics></math></p>
-<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>는
-스케일,
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>o</mi><annotation encoding="application/x-tex">o</annotation></semantics></math>는
-방향,
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>는
-위치다. 국소 필터가 서로 겹치므로 이 계수들은 일반적으로 정규직교 기저의
-독립 좌표가 아니다. 과완비 분석 표현이며 이에 대응하는 합성 연산자
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>로
-영상을 복원한다. 따라서 역행렬 대신 분석·합성 사상의 관계를 따져야 한다.
-대역폭을 좁히면 특정 공간 주파수를 더 잘 분리할 수 있지만 공간적으로 더
-넓은 지원 영역과 더 많은 계수가 필요해진다.</p>
-<h3 id="계수에-대한-작용을-바꾼다-접선에서-회전으로-2013">13.4 계수에
-대한 작용을 바꾼다 — 접선에서 회전으로 (2013)</h3>
-<p>분석 계수에 선형 대각 이득을 주던 기준 모형에서, 7절의 위상 확대는
-복소 계수의 각도에 시간 필터를 적용하고 새로운 위상으로 합성한다.
-개념적으로
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>와
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>
-사이에 놓인 계수 처리 함수를 바꾸는 것이다. 고정 각도의 회전은 등거리
-선형사상이지만 각도를 입력으로부터 추출하고 결정하는 과정은 비선형이다.
-6.1·7.1절의
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>+</mo><mi>η</mi><mi mathvariant="sans-serif">𝖩</mi></mrow><annotation encoding="application/x-tex">I+\eta\mathsf J</annotation></semantics></math>와
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mi>η</mi><mi mathvariant="sans-serif">𝖩</mi></mrow></msup><annotation encoding="application/x-tex">e^{\eta\mathsf J}</annotation></semantics></math>
-비교가 이 차이를 이미 수치로 보여 주었다.</p>
-<p>원논문은 시간 대역을 분리한 국소 위상을 변경하고 공간 합성을
-수행한다. 원래 진폭을 유지하는 것은 밝기 변화와 함께 진폭 잡음까지 직접
-확대했던 첫 방식과의 중요한 차이다. 다만 위상 자체도 잡음에 영향을
-받는다. 특히
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>≈</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">A\approx0</annotation></semantics></math>이면
-위상을 신뢰하기 어렵다. 논문은 진폭을 신뢰도 가중치로 사용하는 공간
-평활화를 제안하고, 방향 및 대역폭 분해의 차이를 실험한다. 단순한 강체
-이동이라도 큰 변위에서는 서로 다른 물체나 패턴이 같은 국소 필터 영역으로
-들어오고 위상 감김이 발생할 수 있으므로 제약이 없어지는 것은 아니다.</p>
-<h3 id="분석-사상-s를-더-간결하게-riesz-pyramid-2014">13.5 분석 사상
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>를
-더 간결하게 — Riesz pyramid (2014)</h3>
-<p><strong>왜 또 다른 변환을 찾는가?</strong> 2013년 방식이 위상을
-이용하는 데 성공했어도 방향별로 겹치는 중간 표현을 저장하고 처리하는
-비용이 남는다. 동일한 공간 패턴의 방향 정보를 더 적은 좌표로 표현할 수
-있는지를 묻는 것이 다음 연구의 동기다.</p>
-<p>원논문과 프로젝트, ICCP 2014, DOI.
-<input type="checkbox" id="sn-notes-video-motion-magnification-ref-5" class="margin-toggle"><label for="sn-notes-video-motion-magnification-ref-5" class="sidenote-number" aria-label="출처 5 열기">5</label><span
-class="sidenote"><sup>5</sup> <a
-href="https://people.csail.mit.edu/nwadhwa/riesz-pyramid/">원논문과
-프로젝트</a> · <a
-href="https://doi.org/10.1109/ICCPHOT.2014.6831820">DOI</a></span></p>
-<p>2013년 표현에서는 여러 방향의 복소 필터를 사용한다. 동일한 국소
-구조를 여러 방향에서 표현하므로 중복 계수와 계산 비용이 증가한다. 2014년
-연구는 방향별 중복을 줄이기 위해 비방향성 공간 대역을 만들고 그 안에서
-Riesz transform을 사용한다.</p>
-<p>Riesz transform을 수학적으로 이해하려면 1차원의 Hilbert transform이
-Fourier 성분을 위상 이동시키는 연산임을 떠올리면 된다. 2차원 Riesz
-transform은 두 개의 성분으로 확장되고 Fourier 승수는 (영주파수를
-제외하면)</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mi mathvariant="bold-italic">𝒌</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mi>i</mi><mfrac><msub><mi>k</mi><mi>j</mi></msub><mrow><mo stretchy="false" form="postfix">∥</mo><mi mathvariant="bold-italic">𝒌</mi><mo stretchy="false" form="postfix">∥</mo></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi>j</mi><mo>=</mo><mn>1</mn><mo>,</mo><mn>2</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">m_j(\mathbf k)=-i\frac{k_j}{\|\mathbf k\|},\qquad j=1,2.</annotation></semantics></math></p>
-<p>이는 Fourier 기저에서 대각화된 선형사상 두 개다.
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>j</mi></msub><mo stretchy="false" form="prefix">|</mo><msub><mi>m</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mi mathvariant="bold-italic">𝒌</mi><mo stretchy="false" form="postfix">)</mo><msup><mo stretchy="false" form="prefix">|</mo><mn>2</mn></msup><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\sum_j |m_j(\mathbf k)|^2=1</annotation></semantics></math>이므로
-각 방향 성분을 합친 에너지가 원래 성분의 에너지와 연결된다. 국소적인
-방향을 요약하는 표현을 얻을 수 있다는 것이 핵심이다. 논문은 공간에서
-계산하기 효율적인 근사 필터와 더 간결한 피라미드 표현을 연구한다.</p>
-<p><strong>무엇이 달라졌는가?</strong> 복소수 위상을 이용한 운동 해석을
-버린 것이 아니라, 그 위상을 읽는 공간 표현을 변경한 것이다. 2013년의
-여러 방향 계수를 모두 유지하기보다는 주된 국소 방향에 집중하여 중복을
-줄인다. 영상에 여러 방향의 패턴이 섞인 경우에는 단일 주방향이라는 표현의
-한계도 고려해야 한다.</p>
-<p>공간의 정규화된 DFT 행렬을
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>라
-하고, 비영주파수 부분공간에서 각 성분 연산자를
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="script">ℛ</mi><mi>j</mi></msub><mo>=</mo><msup><mi>F</mi><mo>*</mo></msup><mrow><mi mathvariant="normal">diag</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>m</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>F</mi></mrow><annotation encoding="application/x-tex">\mathcal R_j=F^*\operatorname{diag}(m_j)F</annotation></semantics></math>라
-쓰면</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>∑</mo><mi>j</mi></munder><msubsup><mi mathvariant="script">ℛ</mi><mi>j</mi><mo>*</mo></msubsup><msub><mi mathvariant="script">ℛ</mi><mi>j</mi></msub><mo>=</mo><msup><mi>F</mi><mo>*</mo></msup><mrow><mi mathvariant="normal">diag</mi><mo>&#8289;</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><munder><mo>∑</mo><mi>j</mi></munder><mo stretchy="false" form="prefix">|</mo><msub><mi>m</mi><mi>j</mi></msub><msup><mo stretchy="false" form="prefix">|</mo><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>F</mi><mo>=</mo><mi>I</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\sum_j\mathcal R_j^*\mathcal R_j
-=F^*\operatorname{diag}\left(\sum_j|m_j|^2\right)F
-=I.</annotation></semantics></math></p>
-<p>영주파수 승수를 0으로 정하면 전체 공간에서는 우변이 상수 방향의
-직교여공간 사영이 된다. 따라서 두 성분을 쌓은 분석 사상
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="script">ℛ</mi><annotation encoding="application/x-tex">\mathcal R</annotation></semantics></math>은
-평균 0 부분공간에서 등거리 매장이고
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi mathvariant="script">ℛ</mi><mo>*</mo></msup><annotation encoding="application/x-tex">\mathcal R^*</annotation></semantics></math>는
-그 공간에서 왼쪽 역이다. 14.7–14.8절의 미분형식과 프레임 해석으로
-이어진다.</p>
-<h3 id="입력-좌표계를-바꾼다-큰-운동과-작은-운동-2015">13.6 입력
-좌표계를 바꾼다 — 큰 운동과 작은 운동 (2015)</h3>
-<p>Video Magnification in Presence of Large Motions, CVPR 2015.
-<input type="checkbox" id="sn-notes-video-motion-magnification-ref-6" class="margin-toggle"><label for="sn-notes-video-motion-magnification-ref-6" class="sidenote-number" aria-label="출처 6 열기">6</label><span
-class="sidenote"><sup>6</sup> <a
-href="https://www.cv-foundation.org/openaccess/content_cvpr_2015/html/Elgharib_Video_Magnification_in_2015_CVPR_paper.html">Video
-Magnification in Presence of Large Motions</a></span></p>
-<p>이전 방식은 고정된 관측 위치 부근의 작은 운동을 가정한다. 큰 운동이
-함께 존재하면 같은 위치에서 관찰되는 패턴 자체가 계속 달라져 국소 위상
-변화만으로 작은 움직임을 읽기 어렵다. 이 연구는 큰 움직임을 고려하는
-표현과 기존의 작은 움직임 확대를 결합하는 방향을 탐구한다.</p>
-<p>수학적으로는 관측 좌표계를 고정하는 것과 좌표계를 변화시키는 것을
-구별한다.
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><msubsup><mi mathvariant="normal">Φ</mi><mi>t</mi><mrow><mi>−</mi><mn>1</mn></mrow></msubsup><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f(\Phi_t^{-1}(x))</annotation></semantics></math>라는
-pullback 표현에서
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="normal">Φ</mi><mi>t</mi></msub><annotation encoding="application/x-tex">\Phi_t</annotation></semantics></math>가
-달라지면 무엇을 같은 공간 위치의 시간 변화로 간주하는지도 달라진다.
-Eulerian 방식과 Lagrangian 방식이 서로 배타적일 필요는 없음을 보여 주는
-사례다. 좌표 변경 및 보간은 영상 값에 대한 고정 선형사상으로 표현될 수
-있지만, 입력으로부터 운동을 추정하고 좌표계를 결정하는 전체 과정은
-일반적으로 비선형이다.</p>
-<h3 id="분석-표현-자체를-바꾼다-학습된-특징-2018">13.7 분석 표현 자체를
-바꾼다 — 학습된 특징 (2018)</h3>
-<p>Learning-based Video Motion Magnification, ECCV 2018.
-<input type="checkbox" id="sn-notes-video-motion-magnification-ref-7" class="margin-toggle"><label for="sn-notes-video-motion-magnification-ref-7" class="sidenote-number" aria-label="출처 7 열기">7</label><span
-class="sidenote"><sup>7</sup> <a
-href="https://www.ecva.net/papers/eccv_2018/papers_ECCV/html/Tae-Hyun_Oh_Learning-based_Video_Motion_ECCV_2018_paper.php">Learning-based
-Video Motion Magnification</a> · <a
-href="https://people.csail.mit.edu/tiam/deepmag/">MIT
-프로젝트</a></span></p>
-<p>앞선 연구들은 미분이나 위상에 적합한 필터를 설계하였다. 2018년 연구는
-합성 학습 자료와 두 프레임 입력을 사용해 convolutional neural network의
-표현을 학습한다. 연구진은 학습된 필터가 이전 연구의 미분형 필터와
-유사하게 동작하는 측면을 관찰했고, 학습 과정에서 시간 필터를 직접
-사용하지 않았는데도 추출 표현에 시간 필터를 적용할 수 있음을
-보고했다.</p>
-<p><a href="convolution-attention.html">합성곱과 Attention 노트</a>와
-연결해 보자. 합성곱 필터는 여러 공간 위치에서 반복 사용하는
-선형범함수다. CNN에서는 여러 범함수와 비선형 함수를 합성한다. 이 연구
-흐름은 영상의 표현을 고정된 수학적 기저로 선택하는 대신, 문제에 적합한
-표현을 자료에서 학습하려는 것이다. 그러나 학습된 특징이 자동으로 물리적
-변위의 정량 계측을 보장하는 것은 아니다. 학습 자료와 다른 환경, 움직임의
-크기, 잡음 등에서 별도 검증이 필요하다.</p>
-<h2 id="기하학적-해석-접공간쌍대공간과-연산자-대수의-접점">14. 기하학적
-해석 — 접공간·쌍대공간과 연산자 대수의 접점</h2>
+<p>눈금 간격이
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>30</mn><mi>/</mi><mn>90</mn><mo>=</mo><mn>1</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">30/90=1/3</annotation></semantics></math>
+Hz라서 세 입력 주파수는 모두 눈금에 놓인다. 이 조건에서는 봉우리의
+위치를 맞히고도 높이가 틀렸다. 각 영상에서 측정한 배율을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>라
+하면 오차는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn><mo stretchy="false" form="prefix">|</mo><mi>g</mi><mo>−</mo><mn>8</mn><mo stretchy="false" form="prefix">|</mo><mi>/</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">100|g-8|/8</annotation></semantics></math>
+퍼센트다. 각 오차를 먼저 구하고 평균했다. 입력 진폭을 모르는 공개
+영상에서는 이 계산을 그대로 할 수 없다.</p>
+<p><strong>학습한 보정을 더하면 무조건 좋아질까?</strong> 이번에는
+15절에서 남겨 둔 96개 합성 클립으로 각 추정기를 시험했다. 앞 표와 입력
+조건과 목표 배율이 다르므로 표 안에서만 비교한다. 정지 잡음은 움직임이
+없는 시험 입력을 처리했을 때 밝기가 시간에 따라 흔들리는 정도다. DN은
+기록된 밝기 값의 단위다.</p>
+<table>
+<thead>
+<tr>
+<th>방식</th>
+<th style="text-align: right;">배율 오차 평균</th>
+<th style="text-align: right;">정지 잡음 (DN)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>고정 위치 학습</td>
+<td style="text-align: right;">11.92%</td>
+<td style="text-align: right;">0.215</td>
+</tr>
+<tr>
+<td>특징점 추적만 사용</td>
+<td style="text-align: right;">5.03%</td>
+<td style="text-align: right;">0.369</td>
+</tr>
+<tr>
+<td>추적에 학습한 보정 추가</td>
+<td style="text-align: right;">5.33%</td>
+<td style="text-align: right;">0.328</td>
+</tr>
+<tr>
+<td>두 학습 결과의 단순 평균</td>
+<td style="text-align: right;">8.17%</td>
+<td style="text-align: right;">0.249</td>
+</tr>
+<tr>
+<td>가중치를 학습한 결합</td>
+<td style="text-align: right;">8.26%</td>
+<td style="text-align: right;">0.238</td>
+</tr>
+</tbody>
+</table>
+<p>추적에 보정을 더하면 정지 잡음은 0.041 DN 줄고 평균 배율 오차는
+0.30%포인트 늘었다. 같은 표에서 조용한 배경을 우선할 때와 배율을 우선할
+때 고르는 방법이 달라진다. 움직임 자체를 지워도 정지 잡음은 작아질 수
+있으므로 두 열을 함께 읽어야 한다.</p>
+<p>시험 영상 절반은 인공 무늬, 나머지 절반은 한 장의 금속 브래킷
+사진에서 잘라낸 조각이다. 고정 위치 모델의 배율 오차는 각각 1.92%와
+21.92%였다. 같은 사진에서 얻은 48개 조각을 설비 48대로 셀 수는 없다. 새
+설비의 질감, 반사, 가림에 대한 검증이 남는다.</p>
+<p><strong>속도도 같은 기준으로 비교할 수 있을까?</strong> 초당 처리한
+작은 조각 수와 휴대전화에서 촬영을 끝낸 뒤 첫 결과가 나타날 때까지의
+시간은 다른 양이다. 입력 해상도와 장수를 고정하고 영상 읽기, 분석, 다시
+그리기, 저장을 따로 시간 재어 보자. 어떤 단계가 가장 오래 걸릴지는
+기기와 파일에 따라 달라진다.</p>
+<h2 id="motion-visit"><span id="응용-및-구현-메모" class="heading-anchor" aria-hidden="true"></span>19. 현장
+동료와 같은 장면을 다시 보는 법</h2>
+<p><strong>첫 1분에는 원본을 보여 준다.</strong> “어디가 가장 많이
+움직이는 것 같습니까?” 각자 짚은 곳을 먼저 남긴다. 영상에서 고정되어
+있다고 판단한 배경도 한 곳 고른다.</p>
+<p><strong>다음 1분에는 같은 구도에서 한 조건만 바꾼다.</strong> 선택한
+주파수 이외의 조건을 고정한다. 양끝이 함께 움직이는지, 반대로
+움직이는지, 바닥까지 같은 방향으로 움직이는지 본다. 색 표시를 끄고도
+같은 운동이 보이는가? 그 뒤에 해당 부위를 크게 보며 원본과 번갈아
+비교한다.</p>
+<p><strong>마지막 1분에는 관찰과 추론을 나눈다.</strong> 예를 들어 “이
+영상에서 30 Hz를 선택하니 오른쪽 볼트가 받침대에 대해 위아래로 움직이는
+것처럼 보입니다. 배경의 같은 주파수도 확인하고, 같은 위치와 방향에서
+센서 기록을 대조해 보겠습니다.” 이 문장에 고장의 원인을 덧붙이기 전에
+어떤 증거가 더 필요한가?</p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>A</mi><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>π</mi><mi>f</mi><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">x(t)=A\sin(2\pi f t)</annotation></semantics></math>라면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mo>″</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>π</mi><mi>f</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mi>x</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">x&#39;&#39;(t)=-(2\pi f)^2x(t)</annotation></semantics></math>다.
+변위와 가속도는 진폭의 단위도, 위상도 다르다. 영상의 화소를 길이로 바꿀
+축척, 두 기록의 공통 시간 구간, 관측 방향을 알아야 한다. 여기서 살펴본
+합성 시험은 실제 설비와 동기화한 센서 시험을 대신할 수 없다.</p>
+<p>직접 만든 모형으로 확인하려면 <a
+href="video-motion-applications.html#motion-lab-model"
+class="related-reference" data-preview="none">두 관찰을 합치는
+실습</a>을 따라가자. 모바일 구현과 응용 사례는 <a
+href="video-motion-applications.html" class="related-reference"
+data-preview="none">응용 메모</a>에 있다.</p>
+<p><strong>마지막으로 그림을 덮고 설명해 보자.</strong> 1절에서 양끝의
+평균이 0인데도 16절에서 주파수를 찾아낼 수 있었던 이유는 무엇인가? 같은
+원리로 두 위치가 반대로 움직인다는 사실까지 알아내려면 어떤 값을 버리지
+말아야 하는가?</p>
+<h2
+id="기하학적-해석-접공간쌍대공간과-연산자-대수의-접점"><span id="14-기하학적-해석--접공간쌍대공간과-연산자-대수의-접점" class="heading-anchor" aria-hidden="true"></span>20. 운동을
+따라가는 미분과 고정된 자리에서의 미분</h2>
 <p><strong>이 절의 선행:</strong> 144장 접공간과 여접공간, 145장
-벡터장·계량·미분형식, 146장 pullback과 외미분, 142장 Hodge star(14.7절).
-110장에서 이 노트로 왔다면 1–13절까지 읽고, 이 절은 146장을 마친 뒤
-돌아와 읽는다. 14.5절의 평행이동 고유함수는 106장의 내용을 다시 쓴
+벡터장·계량·미분형식, 146장 pullback과 외미분, 142장 Hodge star(20.7절).
+110장에서 이 노트로 왔다면 4–19절까지 읽고, 이 절은 146장을 마친 뒤
+돌아와 읽는다. 20.5절의 평행이동 고유함수는 106장의 내용을 다시 쓴
 것이다.</p>
 <p>이 절은 논문 자체가 외미분·Lie 미분을 사용해 서술되었다는 주장이
 아니다. 앞 절의 알고리즘을 《더하기와 곱하기》에서 사용해 온 수학적
@@ -2964,13 +3781,12 @@ href="https://people.csail.mit.edu/tiam/deepmag/">MIT
 구별), 영상 밝기를 충분히 매끄러운 실함수
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>:</mo><mi mathvariant="normal">Ω</mi><mo>×</mo><mi mathvariant="script">𝒯</mi><mo>→</mo><mi mathvariant="double-struck">ℝ</mi></mrow><annotation encoding="application/x-tex">I:\Omega\times\mathcal T\to\mathbb R</annotation></semantics></math>로
 이상화한다.</p>
-<p>앞의 2–7절에서 계산의 대수적 뼈대를 먼저 세웠다. 이 절의 미분형식은
+<p>앞의 5–10절에서 계산의 대수적 뼈대를 먼저 세웠다. 이 절의 미분형식은
 그 관측 행렬이 어디에서 나왔는지 설명하는 심화다. 접공간의 선형사상
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mi mathvariant="normal">Φ</mi></mrow><annotation encoding="application/x-tex">D\Phi</annotation></semantics></math>와
 그 쌍대 사상, Lie 미분의 생성자, Fourier 대각화, Riesz 변환의 수반,
-프레임의 왼쪽 역을 같은 원리로 연결한다. 기하학적 내용은 삭제하지 않되
-공간·시간의 연산자 분해를 중심으로 읽는다.</p>
-<h3 id="밝기는-0-form-밝기의-미분은-1-form이다">14.1 밝기는 0-form,
+프레임의 왼쪽 역을 같은 원리로 연결한다.</p>
+<h3 id="밝기는-0-form-밝기의-미분은-1-form이다">20.1 밝기는 0-form,
 밝기의 미분은 1-form이다</h3>
 <p><strong>왜 벡터와 1-form을 구별하는가?</strong> 움직임은 접공간의
 벡터지만 밝기 미분은 그 벡터를 평가하는 함수다. 입력과 이를 평가하는
@@ -3005,7 +3821,7 @@ href="https://people.csail.mit.edu/tiam/deepmag/">MIT
 밝기만 보면 이 방향의 변위는 일차적으로 관측되지 않는다. 영상으로
 움직임을 관찰한다는 것은 이 선형범함수의 값을 읽는 것이지 반드시 변위
 벡터를 복원하는 것이 아니다.</p>
-<h3 id="pullback-움직이는-물질점과-고정된-관측점을-연결">14.2 Pullback —
+<h3 id="pullback-움직이는-물질점과-고정된-관측점을-연결">20.2 Pullback —
 움직이는 물질점과 고정된 관측점을 연결</h3>
 <p><strong>왜 역운동 사상을 사용해야 하는가?</strong> 현재 공간점에서
 관측하는 밝기는 그곳에 도착한 물질점의 초기 밝기다. 현재 위치로부터 초기
@@ -3033,7 +3849,7 @@ href="https://people.csail.mit.edu/tiam/deepmag/">MIT
 <p>좌표 사상의 미분은 접벡터를 보내고, pullback은 여기에 1-form을
 합성하여 쌍대 공간의 값을 되돌린다. 이것은 연쇄법칙의 좌표 독립적
 표현이다.</p>
-<h3 id="lie-미분과-cartan-공식-이동에-대한-미분">14.3 Lie 미분과 Cartan
+<h3 id="lie-미분과-cartan-공식-이동에-대한-미분">20.3 Lie 미분과 Cartan
 공식 — 이동에 대한 미분</h3>
 <p><strong>왜 보통 미분 외에 Lie 미분을 소개하는가?</strong> 하나의
 점에서의 변화율만 아니라 흐름이 함수 전체에 가하는 사상의 무한소 변화를
@@ -3059,7 +3875,7 @@ href="https://people.csail.mit.edu/tiam/deepmag/">MIT
 버전이다. 시간에 따라 변하는 일반 운동에서는 초기점에서의 속도장에 대해
 국소적으로 같은 일차식이 성립한다. 유한 시간에 대해 자율 흐름의 지수
 연산을 임의의 시간 의존 운동에 그대로 적용할 수는 없다.</p>
-<h3 id="시공간-1-form-왜-밝기-보존은-소거-조건인가">14.4 시공간 1-form —
+<h3 id="시공간-1-form-왜-밝기-보존은-소거-조건인가">20.4 시공간 1-form —
 왜 밝기 보존은 소거 조건인가?</h3>
 <p><strong>무엇을 판별하려는가?</strong> 물질점을 따라 읽은 밝기가
 일정하다는 물리적 가정을 좌표에 독립적인 방정식으로 나타내고 싶다.
@@ -3073,7 +3889,7 @@ href="https://people.csail.mit.edu/tiam/deepmag/">MIT
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><mi>d</mi><mi>I</mi><mo stretchy="false" form="prefix">(</mo><mi>Y</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow></menclose><annotation encoding="application/x-tex">\boxed{dI(Y)=0}</annotation></semantics></math></p>
 <p>이다. 풀어 쓰면
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>t</mi></msub><mo>+</mo><msub><mi>I</mi><mi>x</mi></msub><msub><mi>u</mi><mi>x</mi></msub><mo>+</mo><msub><mi>I</mi><mi>y</mi></msub><msub><mi>u</mi><mi>y</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">I_t+I_xu_x+I_yu_y=0</annotation></semantics></math>.
-이는 optical-flow의 밝기 보존 제약과 같고, 1절의 물질미분
+이는 optical-flow의 밝기 보존 제약과 같고, 4절의 물질미분
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mi>I</mi><mi>/</mi><mi>D</mi><mi>t</mi><mo>=</mo><msub><mi>I</mi><mi>t</mi></msub><mo>+</mo><mi>u</mi><mo>⋅</mo><mi>∇</mi><mi>I</mi></mrow><annotation encoding="application/x-tex">DI/Dt=I_t+u\cdot\nabla I</annotation></semantics></math>를
 0으로 둔 식이다. <strong>시공간의 밝기 1-form이 물질점의 운동 접벡터를
 소거한다.</strong> 일반적인 영상에는 조명 변화나 가림 등이 있으므로 이
@@ -3084,9 +3900,9 @@ href="https://people.csail.mit.edu/tiam/deepmag/">MIT
 0이라는 성질은 매끄러운 스칼라 함수의 미분이 닫힌 1-form이라는 뜻이고,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>I</mi><mo stretchy="false" form="prefix">(</mo><mi>Y</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">dI(Y)=0</annotation></semantics></math>은
 특정 방향으로 밝기가 보존된다는 별도의 가정이다.</p>
-<h3 id="이동의-생성자를-기하학적으로-읽는다">14.5 이동의 생성자를
+<h3 id="이동의-생성자를-기하학적으로-읽는다">20.5 이동의 생성자를
 기하학적으로 읽는다</h3>
-<p>4절에서 시간 필터가 순환이동과 함께 대각화되는 이유를, 본편
+<p>7절에서 시간 필터가 순환이동과 함께 대각화되는 이유를, 본편
 106.2·109.5절에서 미분과 다변수 평행이동의 생성자 관계를 확인했다.
 여기서는 그 관계에 기하학적 의미를 부여한다. 일정한 공간 벡터
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>의
@@ -3099,11 +3915,11 @@ href="https://people.csail.mit.edu/tiam/deepmag/">MIT
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>e</mi><mrow><mi>i</mi><msup><mi>k</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>p</mi></mrow></msup></mrow><annotation encoding="application/x-tex">e_k(p)=e^{ik^{\mathsf T}p}</annotation></semantics></math>에서
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="script">ℒ</mi><mi>a</mi></msub><msub><mi>e</mi><mi>k</mi></msub><mo>=</mo><mi>i</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>k</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>a</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>e</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">\mathcal L_a e_k=i(k^{\mathsf T}a)e_k</annotation></semantics></math>이므로</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>a</mi></msub><msub><mi>e</mi><mi>k</mi></msub><mo>=</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>i</mi><msup><mi>k</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>a</mi></mrow></msup><msub><mi>e</mi><mi>k</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">T_a e_k=e^{-ik^{\mathsf T}a}e_k.</annotation></semantics></math></p>
-<p>위상 차이는 파수에 대응하는 1-form이 변위를 평가한 값이다. 3절의 밝기
-미분과 7절의 위상 이동은 이 같은 범함수 구조를 서로 다른 관측량에 적용한
-것이다. 실제 국소 운동은 전역 평행이동과 같지 않으므로 이 고유값 관계는
-국소적으로 근사할 때의 기준이다.</p>
-<h3 id="위상의-미분도-1-form이다">14.6 위상의 미분도 1-form이다</h3>
+<p>위상 차이는 파수에 대응하는 1-form이 변위를 평가한 값이다. 6절의 밝기
+미분과 10절의 위상 이동은 이 같은 범함수 구조를 서로 다른 관측량에
+적용한 것이다. 실제 국소 운동은 전역 평행이동과 같지 않으므로 이 고유값
+관계는 국소적으로 근사할 때의 기준이다.</p>
+<h3 id="위상의-미분도-1-form이다">20.6 위상의 미분도 1-form이다</h3>
 <p><strong>왜 위상에 미분을 적용하는가?</strong> 복소 계수의 변화를 진폭
 변화와 회전각 변화로 구별하고 싶다. 특히 어떤 입력 변화가 각도를 얼마나
 바꾸는지 이해하려면 각도 함수의 미분을 계산해야 한다. 원점에서 각도를
@@ -3140,7 +3956,7 @@ href="https://people.csail.mit.edu/tiam/deepmag/">MIT
 감김은 단순한 숫자 표기 오류가 아니라 원형 좌표의 성질이다. 국소
 위상에서는 외미분을 사용할 수 있지만 위상 특이점을 지나면 그 표현을
 그대로 연장할 수 없다.</p>
-<h3 id="년-riesz-변환-외미분과-laplacian의-연결">14.7 2014년 Riesz 변환
+<h3 id="년-riesz-변환-외미분과-laplacian의-연결">20.7 2014년 Riesz 변환
 — 외미분과 Laplacian의 연결</h3>
 <p><strong>왜 미분을 정규화하는가?</strong> 방향미분은 방향 정보뿐
 아니라 파수의 크기에도 비례한다. 방향 성분의 상대적인 구조를 읽으려면
@@ -3155,7 +3971,7 @@ href="https://people.csail.mit.edu/tiam/deepmag/">MIT
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mi mathvariant="normal">Δ</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">(-\Delta)^{-1/2}</annotation></semantics></math>를
 정의하면 그 Fourier 승수는
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mo stretchy="false" form="postfix">∥</mo><mi>k</mi><mo stretchy="false" form="postfix">∥</mo></mrow><annotation encoding="application/x-tex">1/\|k\|</annotation></semantics></math>이다.</p>
-<p>Riesz 변환을 1-form의 값으로 묶으면, 13.5절의 부호 선택에서</p>
+<p>Riesz 변환을 1-form의 값으로 묶으면, 14.5절의 부호 선택에서</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">ℛ</mi><mi>f</mi><mo>=</mo><mi>−</mi><mi>d</mi><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mi mathvariant="normal">Δ</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msup><mi>f</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathcal R f=-d(-\Delta)^{-1/2}f.</annotation></semantics></math></p>
 <p>좌표별 Fourier 승수는
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>i</mi><msub><mi>k</mi><mi>j</mi></msub><mi>/</mi><mo stretchy="false" form="postfix">∥</mo><mi>k</mi><mo stretchy="false" form="postfix">∥</mo></mrow><annotation encoding="application/x-tex">-ik_j/\|k\|</annotation></semantics></math>이다.
@@ -3177,10 +3993,10 @@ Hodge 관점에서는 양의 Hodge Laplacian이 0-form 위에서
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi mathvariant="script">ℛ</mi><mo>*</mo></msup><mi mathvariant="script">ℛ</mi><mo>=</mo><msup><mi>A</mi><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msup><msup><mi>d</mi><mo>*</mo></msup><mi>d</mi><msup><mi>A</mi><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msup><mo>=</mo><mi>I</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathcal R^*\mathcal R=A^{-1/2}d^*dA^{-1/2}=I.</annotation></semantics></math></p>
 <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="script">ℛ</mi><annotation encoding="application/x-tex">\mathcal R</annotation></semantics></math>은
 스칼라 함수 공간에서 1-form 공간으로 가는 등거리 사상이지 두 공간의
-전단사라는 뜻은 아니다. 이는 13.5절의 Fourier 승수 항등식과 동일한
+전단사라는 뜻은 아니다. 이는 14.5절의 Fourier 승수 항등식과 동일한
 대수적 내용이다.</p>
 <h3
-id="분석합성과-수반-푸리에와-피라미드는-같은-역행렬-문제가-아니다">14.8
+id="분석합성과-수반-푸리에와-피라미드는-같은-역행렬-문제가-아니다">20.8
 분석·합성과 수반 — 푸리에와 피라미드는 같은 역행렬 문제가 아니다</h3>
 <p><strong>왜 복원 사상과 수반을 구별하는가?</strong> 중간 좌표를 여러
 개 사용하는 표현에서 정보를 원래 공간으로 되돌려야 하기 때문이다. 전단사
@@ -3214,7 +4030,7 @@ Parseval frame처럼
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>S</mi><mo>*</mo></msup><annotation encoding="application/x-tex">S^*</annotation></semantics></math>
 자체가 복원 사상이 된다. 2013년 및 2014년 피라미드의 해석에서 분석과
 합성 및 수반을 서로 구별하는 것이 중요하다.</p>
-<p>5.2절의 두 픽셀 피라미드에서 이미
+<p>8.2절의 두 픽셀 피라미드에서 이미
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mi>S</mi><mo>=</mo><mi>I</mi></mrow><annotation encoding="application/x-tex">RS=I</annotation></semantics></math>,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>R</mi><mo>≠</mo><mi>I</mi></mrow><annotation encoding="application/x-tex">SR\ne I</annotation></semantics></math>,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>≠</mo><msup><mi>S</mi><mo>*</mo></msup></mrow><annotation encoding="application/x-tex">R\ne S^*</annotation></semantics></math>를
@@ -3222,7 +4038,7 @@ Parseval frame처럼
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>R</mi></mrow><annotation encoding="application/x-tex">SR</annotation></semantics></math>은
 실제 분석 계수의 상공간으로 보내는 사영이다. 기하학적으로 내적이 정해
 주는 수반과 역문제를 위한 왼쪽 역을 구별하는 것이 핵심이다.</p>
-<h3 id="년과-2018년-연구를-같은-언어로-읽기">14.9 2015년과 2018년 연구를
+<h3 id="년과-2018년-연구를-같은-언어로-읽기">20.9 2015년과 2018년 연구를
 같은 언어로 읽기</h3>
 <p>2015년 후속 연구에서 공간 좌표계를 바꾸어 큰 운동을 고려한다는 것은
 0-form에 대한 pullback의 관점으로 볼 수 있다. 미분은 pullback과
@@ -3241,8 +4057,21 @@ Parseval frame처럼
 공간의 함수나 1-form이
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>E</mi><mi>θ</mi><mo>*</mo></msubsup><annotation encoding="application/x-tex">E_\theta^*</annotation></semantics></math>에
 의해 입력 공간으로 당겨진다.</p>
-<h2 id="통합-정리-연산자-합성-부분공간-스펙트럼과-기하학">15. 통합 정리
-— 연산자 합성, 부분공간, 스펙트럼과 기하학</h2>
+<h2 id="통합-정리-연산자-합성-부분공간-스펙트럼과-기하학">21. 처음 세
+점으로 다시 읽는 선형대수와 기하학</h2>
+<p>첫 장면에서 세 점이 정지한 경우와 양끝이 반대로 움직인 경우는 평균이
+같았다. 어떤 연산이 그 차이를 버렸는가? 공간 평균
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>가
+반대 방향의 무늬를 없앴다. 반면 각 위치의 시간 기록에 같은 사영
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>를
+적용하면 그 무늬를 보존하면서 원하는 주파수를 고를 수 있다. 주파수를
+찾을 때는 각 위치의 푸리에 계수의 절댓값을 제곱해서 더했다. 그러나
+양끝이 서로 반대로 움직이는지 알아보려면 원래의 복소 계수로 돌아가야
+한다.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>와
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">-z</annotation></semantics></math>는
+크기가 같고 위상은 반 주기만큼 다르다. 이 차이를 기준으로 앞의 계산을
+다시 모아 보자.</p>
 <table>
 <colgroup>
 <col style="width: 50%" />
@@ -3408,7 +4237,7 @@ href="https://www.ecva.net/papers/eccv_2018/papers_ECCV/html/Tae-Hyun_Oh_Learnin
 </ul>
 <div id="feedback-note" class="volume-feedback">
 <p><a
-href="mailto:addition.and.multiplication@gmail.com?subject=%E3%80%8A%EB%8D%94%ED%95%98%EA%B8%B0%EC%99%80%20%EA%B3%B1%ED%95%98%EA%B8%B0%E3%80%8B%20Eulerian%20%EC%98%81%EC%83%81%20%EC%9B%80%EC%A7%81%EC%9E%84%20%ED%99%95%EB%8C%80%EC%9D%98%20%EC%84%A0%ED%98%95%EB%8C%80%EC%88%98%20%EB%B6%80%EB%A1%9D%EC%97%90%20%EB%8C%80%ED%95%9C%20%EC%9D%98%EA%B2%AC">이
+href="mailto:addition.and.multiplication@gmail.com?subject=%E3%80%8A%EB%8D%94%ED%95%98%EA%B8%B0%EC%99%80%20%EA%B3%B1%ED%95%98%EA%B8%B0%E3%80%8B%20%EC%98%81%EC%83%81%EC%97%90%EC%84%9C%20%EC%9E%91%EC%9D%80%20%EC%9B%80%EC%A7%81%EC%9E%84%EC%9D%84%20%EC%B0%BE%EC%95%84%20%ED%99%95%EB%8C%80%ED%95%98%EA%B8%B0%EC%97%90%20%EB%8C%80%ED%95%9C%20%EC%9D%98%EA%B2%AC">이
 부록에 의견 보내기</a></p>
 </div>
 <p><a
