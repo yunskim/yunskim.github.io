@@ -1,0 +1,2159 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ko" xml:lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>잔액에서 가속도까지 — 차분행렬로 읽는 모멘텀 회계 부록</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="preconnect" data-external="1" href="https://fonts.googleapis.com">
+  <link rel="preconnect" data-external="1" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" data-external="1" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400..700&amp;family=Noto+Serif+KR:wght@400..700&amp;display=swap">
+  <style>
+    /* Adapt the Tufte CSS layout to Pandoc's flat book markup. */
+    html {
+      --book-serif: "Noto Serif KR", "Noto Serif CJK KR", "AppleMyungjo", "Nanum Myeongjo", serif;
+      --book-sans: "Noto Sans KR", "Noto Sans CJK KR", "Apple SD Gothic Neo", sans-serif;
+      --book-mono: Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      --reading-width: 42rem;
+      color: #111;
+      background: #fffff8;
+      color-scheme: light;
+      font-family: var(--book-serif);
+    }
+
+    body {
+      box-sizing: border-box;
+      --book-width: 88rem;
+      --book-gutter: clamp(1.25rem, 10vw, 9rem);
+      max-width: var(--book-width);
+      padding: 3rem var(--book-gutter) 5rem;
+      font-size: 1.0625rem;
+      line-height: 1.75;
+      word-break: keep-all;
+    }
+
+    body > :is(header, nav, p, ul, ol, dl, blockquote, pre, div.sourceCode, hr, h1, h2, h3, h4, h5, h6) {
+      max-width: var(--reading-width);
+    }
+
+    body > :is(ul, ol) {
+      box-sizing: border-box;
+    }
+
+    .book-animation {
+      box-sizing: border-box;
+      width: 100%;
+      max-width: 31rem;
+      margin: 1rem 0;
+      padding: 0.75rem;
+      border: 1px solid #c6d0c8;
+      border-radius: 0.65rem;
+    }
+
+    .book-animation svg { display: block; width: 100%; height: auto; }
+    .book-animation svg + svg { margin-top: 0.75rem; }
+    .animation-controls { margin-top: 0.7rem; }
+
+    .animation-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .animation-buttons button {
+      min-height: 44px;
+      padding: 0.35rem 0.85rem;
+      border: 1px solid #315846;
+      border-radius: 0.5rem;
+      background: #315846;
+      color: #fff;
+      font: 600 0.9rem/1.4 var(--book-sans);
+      cursor: pointer;
+    }
+
+    .animation-buttons .animation-secondary { background: #f4f7f2; color: #315846; }
+    .animation-buttons button:hover { background: #244b3a; color: #fff; }
+    .animation-buttons button:focus-visible { outline: 2px solid #315846; outline-offset: 3px; }
+    .animation-track { touch-action: none; cursor: grab; }
+    .animation-track:active { cursor: grabbing; }
+    .animation-track:focus-visible { stroke: #126483; stroke-opacity: 0.22; outline: none; }
+
+    .animation-status,
+    .animation-instructions {
+      margin: 0.5rem 0 0;
+      font: 0.9rem/1.55 var(--book-sans);
+      color: #24362e;
+    }
+
+    .key-question,
+    .math-highlight,
+    .math-statement,
+    .math-proof {
+      box-sizing: border-box;
+      max-width: var(--reading-width);
+      margin-block: 1.25rem;
+      padding: 0.65rem clamp(0.75rem, 2.5vw, 1.25rem);
+    }
+
+    .math-statement {
+      border-inline-start: 0.25rem solid #416858;
+      background: #edf3ed;
+    }
+
+    .math-highlight {
+      border-inline-start: 0.125rem solid #416858;
+      background: #f3f6ef;
+    }
+
+    .math-proof {
+      border-inline-start: 0.125rem solid #a8b7af;
+    }
+
+    .key-question {
+      border-inline-start: 0.125rem solid #416858;
+      font-family: var(--book-serif);
+      font-size: 1.15em;
+      line-height: 1.55;
+    }
+
+    .key-question > :first-child {
+      margin-bottom: 0.32rem;
+      line-height: 1.4;
+    }
+
+    .key-question-label {
+      color: #416858;
+      font-family: var(--book-sans);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .key-question > :nth-child(2) {
+      margin-top: 0;
+    }
+
+    :is(.key-question, .math-highlight, .math-statement, .math-proof) > :first-child {
+      margin-top: 0;
+    }
+
+    :is(.key-question, .math-highlight, .math-statement, .math-proof) > :last-child {
+      margin-bottom: 0;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--book-serif);
+    }
+
+    table, figcaption {
+      font-family: var(--book-sans);
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      line-height: 1.35;
+    }
+
+    h6 {
+      font-weight: 600;
+      margin-bottom: 0.55rem;
+    }
+
+    :is(h2, h3, h4, h5, h6)[id],
+    .heading-anchor {
+      scroll-margin-top: 0.8rem;
+    }
+
+    .heading-anchor {
+      display: block;
+      height: 0;
+    }
+
+    h1 {
+      font-weight: 400;
+      margin-top: 4rem;
+      margin-bottom: 1.5rem;
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      font-style: italic;
+      font-weight: 400;
+      margin-top: 2.1rem;
+      margin-bottom: 1.4rem;
+    }
+
+    h3 {
+      font-size: 1.7rem;
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1;
+      margin-top: 2rem;
+      margin-bottom: 1.4rem;
+    }
+
+    h1[id="노트"] {
+      font-size: 1.9rem;
+    }
+
+    /* The appendix directory wraps each link in a paragraph. */
+    .note-group-heading + ul > li > p:only-child {
+      margin-block: 0;
+    }
+
+    .note-group-heading + ul > li + li {
+      margin-top: 0.3rem;
+    }
+
+    h2.note-group-heading {
+      font-size: 1.25rem;
+      font-style: normal;
+      font-weight: 600;
+      margin-top: 1.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    #title-block-header {
+      margin-bottom: 3.5rem;
+      text-align: left;
+    }
+
+    #title-block-header h1 {
+      font-size: clamp(2.3rem, 5vw, 3.7rem);
+      font-weight: 400;
+      letter-spacing: -0.035em;
+    }
+
+    a:any-link {
+      color: inherit;
+      font-style: italic;
+      text-decoration-line: underline;
+      text-decoration-skip-ink: auto;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.18em;
+    }
+
+    a:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 0.15em;
+    }
+
+    body > hr {
+      width: min(100%, var(--reading-width));
+      margin: 1em 0;
+      border: 0;
+      border-top: 1px solid #ccc;
+    }
+
+    body > table {
+      max-width: 100%;
+      font-size: 0.9em;
+      line-height: 1.5;
+    }
+
+    .department-block-matrix table {
+      border-collapse: collapse;
+      font-size: 0.9em;
+      line-height: 1.5;
+      margin-block: 1rem;
+    }
+
+    .department-block-matrix :is(th, td) {
+      padding: 0.3em 0.65em;
+    }
+
+    .department-block-matrix tr > :last-child {
+      border-inline-start: 1px solid #758b80;
+    }
+
+    .department-block-matrix tbody tr:last-child > td {
+      border-top: 1px solid #758b80;
+    }
+
+    .department-block-matrix tbody tr:not(:last-child) > td:nth-child(2),
+    .department-block-matrix tbody tr:not(:last-child) > td:nth-child(3),
+    .department-block-matrix tbody tr:last-child > td:last-child {
+      background: #eaf1ec;
+    }
+
+    body > figure {
+      max-width: var(--reading-width);
+      margin: 1.6rem 0;
+    }
+
+    figcaption {
+      margin-top: 0.6rem;
+      color: #555;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+
+    .figure-number, .figure-ref {
+      white-space: nowrap;
+    }
+
+    .figure-number {
+      font-weight: 650;
+    }
+
+    pre,
+    pre > code {
+      font-family: var(--book-mono);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      font-variant-ligatures: none;
+      tab-size: 4;
+    }
+
+    pre > code.sourceCode > span {
+      line-height: inherit;
+    }
+
+    @media screen {
+      div.sourceCode {
+        overflow: visible;
+      }
+
+      pre {
+        box-sizing: border-box;
+        max-width: 100%;
+        padding-inline: 0.75rem;
+        overflow-x: auto;
+        white-space: pre;
+        word-break: normal;
+        overflow-wrap: normal;
+      }
+
+      pre > code,
+      pre > code.sourceCode {
+        white-space: pre;
+        word-break: normal;
+        overflow-wrap: normal;
+      }
+    }
+
+    .fullwidth > figure {
+      max-width: 62rem;
+      margin: 1.6rem 0;
+    }
+
+    .fullwidth img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .margin-toggle {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+    }
+
+    .margin-toggle + label {
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 0.15em;
+    }
+
+    .margin-toggle:focus-visible + label {
+      outline: 2px solid currentColor;
+      outline-offset: 0.15em;
+    }
+
+    .sidenote-number,
+    .sidenote > sup {
+      font-size: 0.75em;
+      vertical-align: super;
+      line-height: 0;
+    }
+
+    .sidenote,
+    .marginnote {
+      display: none;
+      color: #555;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+
+    .sidenote-answer {
+      display: block;
+      transform: rotate(180deg);
+    }
+
+    .heading-with-sidenote > .sidenote {
+      font-weight: normal;
+      font-style: normal;
+    }
+
+    .margin-toggle:checked + label + :is(.sidenote, .marginnote) {
+      display: block;
+      margin: 0.5rem 0;
+    }
+
+    /* Leave room for the reading column, note gap, and outer gutter. */
+    @media screen and (min-width: 60rem) {
+      :is(p, li, .heading-with-sidenote) > :is(.sidenote, .marginnote),
+      :is(p, li, .heading-with-sidenote) > .margin-toggle:checked + label + :is(.sidenote, .marginnote) {
+        --note-width: min(14rem, calc(90vw - var(--reading-width) - 3rem));
+        display: block;
+        float: right;
+        clear: right;
+        width: var(--note-width);
+        margin: 0 calc(-1.75rem - var(--note-width)) 0.5rem 0;
+        overflow-wrap: anywhere;
+      }
+
+      .margin-toggle,
+      .margin-toggle + label:not(.sidenote-number) {
+        display: none;
+      }
+
+      .margin-toggle + .sidenote-number {
+        cursor: auto;
+        text-decoration: none;
+      }
+    }
+
+    math[display="block"] {
+      margin-block: 0.55rem;
+    }
+
+    p:has(> math[display="block"]) {
+      overflow-x: auto;
+    }
+
+    .numbered-equation {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: baseline;
+      gap: 0.65rem;
+      max-width: var(--reading-width);
+      margin-block: 1rem;
+    }
+
+    .numbered-equation > p {
+      width: auto;
+      margin: 0;
+    }
+
+    .equation-number,
+    .table-number {
+      color: inherit;
+      font-variant-numeric: tabular-nums;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .equation-number:hover,
+    .equation-number:focus-visible,
+    .table-number:hover,
+    .table-number:focus-visible {
+      text-decoration: underline;
+    }
+
+    .numbered-table caption {
+      margin-bottom: 0.35rem;
+      text-align: left;
+    }
+
+    @media screen and (max-width: 38rem) {
+      .numbered-equation {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+      }
+
+      .equation-number {
+        justify-self: end;
+      }
+    }
+
+    /* Draw the overline across its base, independent of the math font's accent glyph. */
+    math mover:has(> .math-overline) > :first-child {
+      border-top: max(1px, 0.075em) solid currentColor;
+      padding-top: 0.09em;
+    }
+
+    math mover:has(> .math-overline) > .math-overline {
+      position: absolute;
+      opacity: 0;
+    }
+
+    @media screen and (min-width: 68rem) {
+      body > figure:has(> figcaption) {
+        display: grid;
+        grid-template-columns: minmax(0, var(--reading-width)) minmax(8rem, 14rem);
+        gap: 1.75rem;
+        max-width: 57.75rem;
+        align-items: start;
+      }
+
+      body > figure > figcaption {
+        margin-top: 0.2rem;
+      }
+
+      body > p:has(> .figure-source) + figure:has(> figcaption),
+      body > figure:is(.caption-below, :has(> img.caption-below)) {
+        display: block;
+        max-width: var(--reading-width);
+      }
+
+      body > figure:is(.caption-below, :has(> img.caption-below)) > figcaption {
+        margin-top: 0.6rem;
+      }
+    }
+
+    .linear-algebra-link-map { position: relative; }
+    .linear-algebra-link-map > p { width: 100%; margin: 0; padding: 0; }
+    .linear-algebra-link-map img { display: block; width: 100%; height: auto; }
+
+    /* Match the card rectangles in both maps' 480 × 664 SVG viewBox. */
+    .linear-algebra-link-map .map-stop {
+      position: absolute;
+      top: calc(var(--map-y) * 100% / 664);
+      height: calc(68 * 100% / 664);
+      inset-inline: 2.5%;
+      border-radius: 0.5rem;
+    }
+
+    .map-stop .map-stop-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .linear-algebra-link-map .map-stop:is(:hover, :focus-visible) {
+      outline: 2px solid #315846;
+      outline-offset: 2px;
+    }
+
+    @media screen and (max-width: 48rem) {
+      body {
+        padding: 1.6rem 1.25rem 3rem;
+        font-size: 1rem;
+      }
+
+      html[lang|="en"] div.sourceCode {
+        overflow-x: auto;
+      }
+    }
+
+    .page-jump {
+      position: fixed;
+      right: max(0.75rem, env(safe-area-inset-right));
+      bottom: max(0.75rem, env(safe-area-inset-bottom));
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid #a8b7af;
+      border-radius: 0.65rem;
+      background: #fffff8;
+      box-shadow: 0 2px 8px #20393022;
+    }
+
+    /* Leave one rem beyond the outer edge of the margin notes. */
+    @media screen and (min-width: 76rem) {
+      .page-jump {
+        left: calc((100% + min(100%, var(--book-width))) / 2 - var(--book-gutter) + 1rem);
+        right: auto;
+      }
+    }
+
+    .page-jump button {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 34px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: #294c3e;
+      cursor: pointer;
+    }
+
+    .page-jump-icon {
+      display: grid;
+      grid-auto-rows: 5px;
+      align-items: center;
+    }
+
+    .page-jump-icon span {
+      box-sizing: border-box;
+      width: 8px;
+      height: 8px;
+      border-top: 2px solid currentColor;
+      border-left: 2px solid currentColor;
+      transform: translateY(2px) rotate(45deg);
+    }
+
+    .page-jump-icon.is-down {
+      transform: rotate(180deg);
+    }
+
+    .page-jump button + button {
+      border-block-start: 1px solid #d8e0d8;
+    }
+
+    .page-jump button:disabled {
+      color: #687870;
+      opacity: 0.55;
+      cursor: default;
+    }
+
+    .page-jump button:enabled:hover {
+      background: #edf3ed;
+    }
+
+    .page-jump button:focus-visible {
+      outline: 2px solid #416858;
+      outline-offset: -3px;
+    }
+
+    @media print {
+      .page-jump {
+        display: none;
+      }
+
+      html {
+        background: #fff;
+      }
+
+      body {
+        max-width: none;
+        padding: 0;
+      }
+
+      body > :is(header, nav, p, ul, ol, dl, blockquote, pre, hr, figure, h1, h2, h3, h4, h5, h6) {
+        max-width: none;
+      }
+
+      .key-question,
+      .math-highlight,
+      .math-statement,
+      .math-proof {
+        max-width: none;
+      }
+
+      .margin-toggle,
+      .margin-toggle + label {
+        display: none;
+      }
+
+      .sidenote,
+      .marginnote {
+        display: block;
+      }
+
+      body > figure,
+      .fullwidth > figure {
+        break-inside: avoid;
+      }
+    }
+    .section-preview-toggle + label {
+      margin-inline-start: 0.25em;
+    }
+
+    .section-preview-note {
+      overflow-x: auto;
+    }
+
+    .section-preview-note math,
+    .section-preview-panel math {
+      margin: 0.35rem auto;
+    }
+
+    .section-preview-figure {
+      display: block;
+    }
+
+    .section-preview-figure img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 0.25rem auto;
+    }
+
+    .section-preview-caption {
+      display: block;
+      font-size: 0.85em;
+      line-height: 1.5;
+    }
+
+    :is(.section-preview-note, .section-preview-panel) table {
+      max-width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85em;
+    }
+
+    :is(.section-preview-note, .section-preview-panel) :is(th, td) {
+      padding: 0.25em 0.35em;
+      border-bottom: 1px solid #d9ddd3;
+    }
+
+    .section-preview-panel {
+      position: fixed;
+      inset: auto;
+      margin: 0;
+      box-sizing: border-box;
+      width: min(25rem, calc(100vw - 1rem));
+      max-height: calc(100vh - 1rem);
+      padding: 0.75rem 1rem;
+      overflow: auto;
+      border: 1px solid #acb8ae;
+      border-inline-start: 3px solid #3d6051;
+      border-radius: 0.3rem;
+      background: #fffff8;
+      color: #111;
+      box-shadow: 0 0.3rem 1.2rem #1112;
+    }
+
+    @media screen and (60rem <= width < 70rem) {
+      .section-preview-toggle,
+      .section-preview-toggle + label:not(.sidenote-number) {
+        display: inline;
+      }
+
+      p > .marginnote.section-preview-note,
+      p > .margin-toggle.section-preview-toggle:checked + label + .marginnote.section-preview-note {
+        float: none;
+        clear: none;
+        width: auto;
+        margin: 0.5rem 0;
+      }
+
+      p > .section-preview-toggle:not(:checked) + label + .section-preview-note {
+        display: none;
+      }
+    }
+
+    @media screen and (min-width: 70rem) {
+      p > .marginnote.section-preview-note,
+      p > .margin-toggle.section-preview-toggle:checked + label + .marginnote.section-preview-note {
+        --note-width: min(18rem, calc(90vw - var(--reading-width) - 3rem));
+      }
+
+      .section-preview-note math {
+        font-size: 0.85rem;
+      }
+    }
+
+    @media print {
+      .section-preview-panel {
+        display: none;
+      }
+    }
+  </style>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const marginFits = window.matchMedia("screen and (min-width: 70rem)");
+      const previewPages = new Map();
+      const englishPreview = document.documentElement.lang.startsWith("en");
+
+      function previewDocument(url) {
+        if (url.origin === location.origin && url.pathname === location.pathname) {
+          return Promise.resolve(document);
+        }
+        if (url.origin !== location.origin || !/^https?:$/.test(url.protocol)) {
+          return Promise.reject(new Error("Preview must be within the book site"));
+        }
+        const address = `${url.origin}${url.pathname}`;
+        if (!previewPages.has(address)) {
+          previewPages.set(address, fetch(address).then(response => {
+            if (!response.ok) throw new Error("Preview page unavailable");
+            return response.text();
+          }).then(html => new DOMParser().parseFromString(html, "text/html")));
+        }
+        return previewPages.get(address);
+      }
+
+      function clonePreviewContent(source, url) {
+        const clone = source.cloneNode(true);
+        clone.removeAttribute("id");
+        for (const node of clone.querySelectorAll("[id]")) node.removeAttribute("id");
+        for (const anchor of clone.querySelectorAll("a")) anchor.replaceWith(...anchor.childNodes);
+        for (const control of clone.querySelectorAll("script,button,input,iframe,select,textarea")) control.remove();
+        for (const image of clone.querySelectorAll("img[src]")) {
+          image.src = new URL(image.getAttribute("src"), url).href;
+        }
+        return clone;
+      }
+
+      function previewPieces(target, url) {
+        if (target.matches("figure")) {
+          const media = target.querySelector("img, svg");
+          if (!media) return [];
+          const figure = document.createElement("span");
+          figure.className = "section-preview-figure";
+          const picture = document.createElement("img");
+          picture.loading = "lazy";
+          if (media.tagName.toLowerCase() === "svg") {
+            // An SVG rendered as an image keeps its own marker IDs and has no live controls.
+            picture.src = "data:image/svg+xml," + encodeURIComponent(new XMLSerializer().serializeToString(media));
+            picture.alt = media.querySelector("title")?.textContent || "";
+          } else {
+            picture.src = new URL(media.getAttribute("src"), url).href;
+            picture.alt = media.alt;
+          }
+          figure.append(picture);
+          const caption = target.querySelector("figcaption");
+          if (caption) {
+            const line = document.createElement("span");
+            line.className = "section-preview-caption";
+            // Keep MathML markup so its TeX annotation stays hidden.
+            line.append(...clonePreviewContent(caption, url).childNodes);
+            figure.append(line);
+          }
+          return [figure];
+        }
+        const items = target.matches("math,table") ? [target] : [...target.querySelectorAll("math")];
+        return items.map(item => clonePreviewContent(item, url));
+      }
+
+      for (const [index, link] of [...document.querySelectorAll('a.reading-material[data-preview="ready"]')].entries()) {
+        const url = new URL(link.href);
+        const ids = link.dataset.previewSources?.trim().split(/\s+/)
+          ?? [decodeURIComponent(url.hash.slice(1))];
+        const previewLabel = link.dataset.previewLabel || (englishPreview ? "Preview" : "미리보기");
+        const toggle = document.createElement("input");
+        toggle.type = "checkbox";
+        toggle.id = `section-preview-toggle-${index + 1}`;
+        toggle.className = "margin-toggle section-preview-toggle";
+        toggle.setAttribute("aria-label", previewLabel);
+        const label = document.createElement("label");
+        label.htmlFor = toggle.id;
+        label.textContent = "⊕";
+        label.setAttribute("aria-label", previewLabel);
+        const note = document.createElement("span");
+        note.className = "marginnote section-preview-note";
+        note.id = `${toggle.id}-note`;
+        toggle.setAttribute("aria-controls", note.id);
+        let insertion = link;
+        while (insertion.parentElement?.matches("strong,em")) insertion = insertion.parentElement;
+        insertion.after(toggle, label, note);
+
+        let loaded;
+        function loadPreview() {
+          if (!loaded) loaded = previewDocument(url).then(doc => {
+            const targets = ids.map(id => doc.getElementById(id));
+            const pieces = targets.flatMap(target => target ? previewPieces(target, url) : []);
+            if (!pieces.length) throw new Error("Preview content unavailable");
+            note.replaceChildren(...pieces);
+            return pieces;
+          }).catch(() => {
+            note.textContent = englishPreview ? "Open the link to view the material." : "자료를 보려면 링크를 여세요.";
+            return [];
+          });
+          return loaded;
+        }
+        const loadWhenOpen = () => {
+          if (toggle.checked || marginFits.matches) loadPreview();
+        };
+        toggle.addEventListener("change", loadWhenOpen);
+        marginFits.addEventListener("change", loadWhenOpen);
+        loadWhenOpen();
+
+        if (!("showPopover" in HTMLElement.prototype)) continue;
+        const preview = document.createElement("div");
+        preview.className = "section-preview-panel";
+        preview.popover = "auto";
+        preview.setAttribute("aria-hidden", "true");
+        document.body.append(preview);
+
+        let closeTimer;
+        function closePreview() {
+          clearTimeout(closeTimer);
+          preview.hidePopover();
+        }
+        function scheduleClose() {
+          clearTimeout(closeTimer);
+          closeTimer = setTimeout(closePreview, 180);
+        }
+        function positionPreview() {
+          const anchor = link.getBoundingClientRect();
+          const x = Math.max(8, Math.min(anchor.left, document.documentElement.clientWidth - preview.offsetWidth - 8));
+          const y = preview.offsetHeight + 16 <= window.innerHeight - anchor.bottom
+            ? anchor.bottom + 8
+            : Math.max(8, anchor.top - preview.offsetHeight - 8);
+          preview.style.left = `${x}px`;
+          preview.style.top = `${y}px`;
+        }
+        link.addEventListener("pointerenter", async event => {
+          if (event.pointerType !== "mouse" || marginFits.matches || toggle.checked) return;
+          clearTimeout(closeTimer);
+          const pieces = await loadPreview();
+          if (!pieces.length || !link.matches(":hover") || marginFits.matches || toggle.checked) return;
+          preview.replaceChildren(...pieces.map(piece => piece.cloneNode(true)));
+          for (const image of preview.querySelectorAll("img")) image.loading = "eager";
+          preview.showPopover();
+          positionPreview();
+        });
+        preview.addEventListener("load", () => {
+          if (preview.matches(":popover-open")) positionPreview();
+        }, true);
+        link.addEventListener("pointerleave", scheduleClose);
+        link.addEventListener("click", closePreview);
+        preview.addEventListener("pointerenter", () => clearTimeout(closeTimer));
+        preview.addEventListener("pointerleave", scheduleClose);
+        toggle.addEventListener("change", closePreview);
+        window.addEventListener("scroll", closePreview, { passive: true });
+        marginFits.addEventListener("change", closePreview);
+      }
+
+      for (const link of document.querySelectorAll("[data-edition-anchors]")) {
+        const destination = new URL(link.href);
+        const sharedAnchors = link.dataset.editionAnchors.split(" ");
+        const updateEditionLink = () => {
+          const anchor = location.hash.slice(1);
+          destination.hash = sharedAnchors.includes(anchor) ? anchor : "";
+          link.href = destination.href;
+        };
+        updateEditionLink();
+        window.addEventListener("hashchange", updateEditionLink);
+      }
+
+      const english = document.documentElement.lang.startsWith("en");
+      const controls = document.createElement("nav");
+      controls.className = "page-jump";
+      controls.setAttribute("aria-label", english ? "Page navigation" : "페이지 이동");
+
+      const page = document.scrollingElement;
+      const chapters = [...document.querySelectorAll('h3[id^="xref-"], h3 > .heading-anchor[id^="xref-"]')]
+        .filter(anchor => /^xref-[0-9]+[a-z]*$/.test(anchor.id));
+      const neighbors = document.getElementById("page-chapter-neighbors")?.dataset;
+      const buttons = new Map();
+
+      function chapterReached(anchor) {
+        // Fragment navigation stops above the heading by its CSS scroll margin.
+        const margin = Number.parseFloat(getComputedStyle(anchor).scrollMarginTop) || 0;
+        return anchor.getBoundingClientRect().top <= margin + 1;
+      }
+
+      function currentChapter() {
+        let first = 0;
+        let last = chapters.length;
+        while (first < last) {
+          const middle = Math.floor((first + last) / 2);
+          if (chapterReached(chapters[middle])) first = middle + 1;
+          else last = middle;
+        }
+
+        const scrollLimit = page.scrollHeight - page.clientHeight;
+        if (first < chapters.length && scrollLimit > 0 && page.scrollTop >= scrollLimit - 1) {
+          // A short chapter at the end may never reach the usual reading line.
+          const targetHeading = document.querySelector(":target")?.closest("h3");
+          const targetIndex = chapters.findIndex(anchor => anchor.closest("h3") === targetHeading);
+          return targetIndex >= first ? targetIndex : chapters.length - 1;
+        }
+        return first - 1;
+      }
+
+      function chapterTarget(direction) {
+        if (!chapters.length) return null;
+        const current = currentChapter();
+        const index = direction === "previous" ? current - 1 : current + 1;
+        const chapter = chapters[index];
+        return chapter ? "#" + chapter.id : neighbors?.[direction] ?? null;
+      }
+
+      for (const [action, label, down, count] of [
+        ["top", english ? "Go to top" : "맨 위로", false, 2],
+        ["previous", english ? "Previous chapter" : "이전 장", false, 1],
+        ["next", english ? "Next chapter" : "다음 장", true, 1],
+        ["bottom", english ? "Go to bottom" : "맨 아래로", true, 2],
+      ]) {
+        const button = document.createElement("button");
+        button.type = "button";
+        const icon = document.createElement("span");
+        icon.className = down ? "page-jump-icon is-down" : "page-jump-icon";
+        icon.setAttribute("aria-hidden", "true");
+        for (let i = 0; i < count; i++) icon.append(document.createElement("span"));
+        button.append(icon);
+        button.title = label;
+        button.setAttribute("aria-label", label);
+        button.addEventListener("click", () => {
+          if (action === "previous" || action === "next") {
+            const target = chapterTarget(action);
+            if (target) window.location.assign(target);
+          } else {
+            window.scrollTo({ top: action === "bottom" ? page.scrollHeight : 0, behavior: "instant" });
+          }
+        });
+        buttons.set(action, button);
+        controls.append(button);
+      }
+
+      function updateChapterButtons() {
+        for (const direction of ["previous", "next"]) {
+          buttons.get(direction).disabled = !chapterTarget(direction);
+        }
+      }
+
+      document.body.append(controls);
+      updateChapterButtons();
+      window.addEventListener("hashchange", updateChapterButtons);
+      window.addEventListener("scroll", updateChapterButtons, { passive: true });
+      window.addEventListener("resize", updateChapterButtons);
+    });
+  </script>
+<meta name="description" content="《더하기와 곱하기》 — 잔액에서 가속도까지 — 차분행렬로 읽는 모멘텀 회계 부록. 주요 내용: 똑같이 30만 원이 남은 두 사람, 복식부기는 이미 무엇을 알고 있을까?, 달리는 차에서 가계부까지, 공학에서 익숙한 가속도가 장부에서는 왜 낯설까?, 개인 재정에서 무엇이 달라질까?.">
+<link rel="canonical" href="https://yunskim.github.io/ko/notes/momentum-accounting.html">
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">잔액에서 가속도까지 — 차분행렬로 읽는 모멘텀 회계
+부록</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#똑같이-30만-원이-남은-두-사람"
+id="toc-똑같이-30만-원이-남은-두-사람">1. 똑같이 30만 원이 남은 두
+사람</a></li>
+<li><a href="#복식부기는-이미-무엇을-알고-있을까"
+id="toc-복식부기는-이미-무엇을-알고-있을까">2. 복식부기는 이미 무엇을
+알고 있을까?</a></li>
+<li><a href="#달리는-차에서-가계부까지"
+id="toc-달리는-차에서-가계부까지">3. 달리는 차에서 가계부까지</a></li>
+<li><a href="#공학에서-익숙한-가속도가-장부에서는-왜-낯설까"
+id="toc-공학에서-익숙한-가속도가-장부에서는-왜-낯설까">4. 공학에서
+익숙한 가속도가 장부에서는 왜 낯설까?</a></li>
+<li><a href="#개인-재정에서-무엇이-달라질까"
+id="toc-개인-재정에서-무엇이-달라질까">5. 개인 재정에서 무엇이
+달라질까?</a>
+<ul>
+<li><a href="#도입해서-얻는-것과-치르는-비용"
+id="toc-도입해서-얻는-것과-치르는-비용">5.1 도입해서 얻는 것과 치르는
+비용</a></li>
+</ul></li>
+<li><a href="#잔액-다섯-개가-가속도-세-개로-줄어드는-까닭"
+id="toc-잔액-다섯-개가-가속도-세-개로-줄어드는-까닭">6. 잔액 다섯 개가
+가속도 세 개로 줄어드는 까닭</a>
+<ul>
+<li><a href="#빼기를-행렬로-적는-이유"
+id="toc-빼기를-행렬로-적는-이유">6.1 빼기를 행렬로 적는 이유</a></li>
+<li><a href="#역으로-가속도만-주면-잔액을-찾을-수-있을까"
+id="toc-역으로-가속도만-주면-잔액을-찾을-수-있을까">6.2 역으로 가속도만
+주면 잔액을 찾을 수 있을까?</a></li>
+<li><a href="#가속도만으로는-포상금인지-월세-인하인지-알-수-없다"
+id="toc-가속도만으로는-포상금인지-월세-인하인지-알-수-없다">6.3
+가속도만으로는 포상금인지 월세 인하인지 알 수 없다</a></li>
+</ul></li>
+<li><a href="#항목을-먼저-더할까-차분을-먼저-구할까"
+id="toc-항목을-먼저-더할까-차분을-먼저-구할까">7. 항목을 먼저 더할까,
+차분을 먼저 구할까?</a></li>
+<li><a href="#정부-재정-추계에서-가져올-두-가지-질문"
+id="toc-정부-재정-추계에서-가져올-두-가지-질문">8. 정부 재정 추계에서
+가져올 두 가지 질문</a>
+<ul>
+<li><a href="#정비기관은-다음-해의-수지를-어떻게-추계했을까"
+id="toc-정비기관은-다음-해의-수지를-어떻게-추계했을까">8.1 정비기관은
+다음 해의 수지를 어떻게 추계했을까?</a></li>
+<li><a href="#수입을-보수적으로-잡았는데도-왜-수지는-나빠졌을까"
+id="toc-수입을-보수적으로-잡았는데도-왜-수지는-나빠졌을까">8.2 수입을
+보수적으로 잡았는데도 왜 수지는 나빠졌을까?</a></li>
+<li><a href="#현행-정책-유지와-금액-고정은-어떻게-다를까"
+id="toc-현행-정책-유지와-금액-고정은-어떻게-다를까">8.3 현행 정책 유지와
+금액 고정은 어떻게 다를까?</a></li>
+</ul></li>
+<li><a href="#앞으로-석-달의-예산을-행렬로-읽기"
+id="toc-앞으로-석-달의-예산을-행렬로-읽기">9. 앞으로 석 달의 예산을
+행렬로 읽기</a>
+<ul>
+<li><a href="#다음-달에도-이어지는-변화는-몇-번-셀까"
+id="toc-다음-달에도-이어지는-변화는-몇-번-셀까">9.1 다음 달에도 이어지는
+변화는 몇 번 셀까?</a></li>
+<li><a href="#관성으로-놓은-값과-계획을-구별한다"
+id="toc-관성으로-놓은-값과-계획을-구별한다">9.2 관성으로 놓은 값과
+계획을 구별한다</a></li>
+<li><a href="#예상과-실제를-비교할-때"
+id="toc-예상과-실제를-비교할-때">9.3 예상과 실제를 비교할 때</a></li>
+<li><a href="#처음-질문으로-돌아가기"
+id="toc-처음-질문으로-돌아가기">9.4 처음 질문으로 돌아가기</a></li>
+</ul></li>
+<li><a href="#원문과-참고-자료" id="toc-원문과-참고-자료">10. 원문과
+참고 자료</a></li>
+</ul>
+</nav>
+<p><a href="../index.html">전체 목차</a> · <a
+href="../index.html#%EA%B8%88%EC%9C%B5%EA%B3%BC-%EC%9D%98%EC%A1%B4%EA%B4%80%EA%B3%84"
+class="related-reference" data-preview="none">부록 목록으로</a></p>
+<span id="잔액에서-가속도까지-차분행렬로-읽는-모멘텀-회계-부록"></span>
+<div class="key-question">
+<p><span class="key-question-label">핵심 질문</span></p>
+<p>두 통장의 잔액이 같고 이번 달에 늘어난 금액도 같다. 다음 달에도 같은
+속도로 돈이 쌓일까? 잔액에서 차분을 두 번 구하면 무엇을 알 수 있고,
+무엇을 잃을까?</p>
+</div>
+<h2 id="똑같이-30만-원이-남은-두-사람">1. 똑같이 30만 원이 남은 두
+사람</h2>
+<p>두 사람 모두 매달 월급에서 생활비를 빼면 10만 원이 남았다. 4월에는 둘
+다 30만 원이 남았다. 민수는 한 번만 받는 포상금 20만 원을 받았다. 지수는
+월세가 20만 원 싼 집으로 옮겼다. 이사 비용은 없다고 하자.</p>
+<p>4월 말 통장만 보고 두 사람이 5월부터 같은 금액을 저축해도 된다고 말할
+수 있을까?</p>
+<figure id="fig-note-momentum-accounting-fig-1">
+<img src="../../assets/notes/momentum-accounting/fig-1.svg"
+alt="한 번 받은 돈과 매달 아끼는 돈. 4월에는 두 선이 만난다. 차이는 5월부터 드러난다. 단위는 만 원/월이다. 실선은 포상금, 점선은 월세 인하의 값이다." />
+<figcaption><a href="#fig-note-momentum-accounting-fig-1"
+class="figure-number">그림 1</a> 한 번 받은 돈과 매달 아끼는 돈. 4월에는
+두 선이 만난다. 차이는 5월부터 드러난다. 단위는 만 원/월이다. 실선은
+포상금, 점선은 월세 인하의 값이다.</figcaption>
+</figure>
+<figure id="fig-note-momentum-accounting-fig-2">
+<img src="../../assets/notes/momentum-accounting/fig-2.svg"
+alt="같은 출발점에서 달라진 잔액. 3월 말 잔액을 0으로 놓았다. 7월 말에는 두 사람의 잔액이 60만 원 벌어진다. 단위는 만 원이다. 실선은 민수, 점선은 지수의 값이다." />
+<figcaption><a href="#fig-note-momentum-accounting-fig-2"
+class="figure-number">그림 2</a> 같은 출발점에서 달라진 잔액. 3월 말
+잔액을 0으로 놓았다. 7월 말에는 두 사람의 잔액이 60만 원 벌어진다.
+단위는 만 원이다. 실선은 민수, 점선은 지수의 값이다.</figcaption>
+</figure>
+<p>회계학자 유지 이지리(Yuji Ijiri)는 특정 시점에 소득이 생기는 속도를
+<strong>소득 모멘텀</strong>이라 불렀다. 지수에게 생긴 변화는 한 번의
+계약으로 이후에도 매달 20만 원이 더 남게 된 것이다. 4월 한 달의 결과와
+4월 말에 자리 잡은 속도를 따로 기록하면 이 차이를 그때 바로 설명할 수
+있다.</p>
+<p>민수도 포상금으로 대출을 갚으면 다음 달부터 이자가 줄 수 있다. 그때
+계속 남는 효과는 포상금 20만 원 전액일까? 대출 금리가 연 6%이고 월 단위
+단리로 계산하면 20만 원 × 6% ÷ 12 = 월 1,000원이다. 한 사건에 일회성
+효과와 지속 효과가 함께 있다.</p>
+<h2 id="복식부기는-이미-무엇을-알고-있을까">2. 복식부기는 이미 무엇을
+알고 있을까?</h2>
+<p>내가 가진 것이 현금 100만 원이고 갚을 돈이 300만 원이면 순자산은
+−200만 원이다. 복식부기는 거래를 서로 대응하는 차변과 대변에 같은 합계로
+적는다. 돈이 어디서 왔고 어디로 갔는지 추적하는 데 유용하다. 다음 네
+거래를 차례로 기록해 보자. 단위는 만 원이다.</p>
+<table>
+<thead>
+<tr>
+<th>거래</th>
+<th>차변</th>
+<th>대변</th>
+<th>순자산</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>출발</td>
+<td>현금 100</td>
+<td>부채 300</td>
+<td>−200</td>
+</tr>
+<tr>
+<td>급여 250 입금</td>
+<td>현금 250</td>
+<td>급여 수익 250</td>
+<td>50</td>
+</tr>
+<tr>
+<td>식비 30 결제</td>
+<td>식비 30</td>
+<td>현금 30</td>
+<td>20</td>
+</tr>
+<tr>
+<td>대출 원금 80 상환</td>
+<td>대출 부채 80</td>
+<td>현금 80</td>
+<td>20</td>
+</tr>
+<tr>
+<td>이자 5 납부</td>
+<td>이자 비용 5</td>
+<td>현금 5</td>
+<td>15</td>
+</tr>
+</tbody>
+</table>
+<p>마지막 현금은 235만 원, 남은 대출은 220만 원이다. 현금은 135만 원
+늘었고 순자산은 215만 원 늘었다. 차이 80만 원은 원금 상환이다. 첫 행은
+출발 잔액을 요약한 것이며 실제 개시 분개에는 순자산도 들어간다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>320</mn><mo>−</mo><mn>300</mn><mo>=</mo><mn>20</mn><mo>,</mo><mspace width="2.0em"></mspace><mn>240</mn><mo>−</mo><mn>220</mn><mo>=</mo><mn>20</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">320-300=20,\qquad 240-220=20.</annotation></semantics></math></p>
+<p>현금과 부채가 함께 줄었다. 이후 이자가 줄어드는 효과는 이후 기간에
+나타난다.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>보고서</th>
+<th>읽는 질문</th>
+<th>예에서 찾을 값</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>재무상태표</td>
+<td>말일에 얼마를 가졌나?</td>
+<td>순자산 15만 원</td>
+</tr>
+<tr>
+<td>손익계산서</td>
+<td>기간에 얼마를 벌고 썼나?</td>
+<td>순이익 215만 원</td>
+</tr>
+<tr>
+<td>현금흐름표</td>
+<td>현금은 얼마나 움직였나?</td>
+<td>순유입 135만 원</td>
+</tr>
+<tr>
+<td>모멘텀 변화표</td>
+<td>다음 달에도 어떤 속도가 이어지나?</td>
+<td>급여 계약과 반복 비용을 더 확인해야 한다</td>
+</tr>
+</tbody>
+</table>
+<p>같은 거래를 현금흐름표에서는 현금의 움직임으로, 손익계산서에서는 그
+기간에 귀속되는 성과로 읽는다. 예컨대 1년치 이용료 12만 원을 선납하면
+현금은 오늘 12만 원 줄지만, 매달 같은 서비스를 받는 발생주의 예에서는 한
+달 비용이 1만 원이다. 개인 장부가 결제일에 비용 전액을 잡아도 예산을
+분석할 때 두 관점을 함께 쓸 수 있다.</p>
+<p>이지리의 삼식부기는 여기서 한 걸음 더 간다. 재산이 변한 이유를
+수익·비용 계정에서 찾듯, <strong>소득의 속도가 변한 이유에도 계정을
+부여</strong>하자는 제안이다. 전통적인 차변과 대변에 금액 칸 하나를
+보태면 원인까지 알 수 있을까? 임대차계약, 급여 인상 통지처럼 거래
+금액만으로 복원할 수 없는 정보도 필요하다. [1, 3~4장]</p>
+<h2 id="달리는-차에서-가계부까지">3. 달리는 차에서 가계부까지</h2>
+<p>도로 위 위치를 1초마다 표시하자. 점 사이가 일정하면 같은 속도로 가고,
+간격이 점점 벌어지면 빨라진다. 위치가 계속 증가하더라도 속도는 줄 수
+있다. 빚이 계속 줄면서도 줄어드는 속도가 느려지는 상황과 같다.</p>
+<figure id="fig-note-momentum-accounting-fig-4">
+<img src="../../assets/notes/momentum-accounting/fig-4.svg"
+alt="같은 시간마다 위치를 찍어 보면. 첫 차는 매초 3m씩 이동한다. 두 번째 차는 1m, 3m, 5m, 7m를 차례로 이동한다. 단위는 m이다. 실선은 일정한 속도, 점선은 가속하는 차의 값이다." />
+<figcaption><a href="#fig-note-momentum-accounting-fig-4"
+class="figure-number">그림 3</a> 같은 시간마다 위치를 찍어 보면. 첫 차는
+매초 3m씩 이동한다. 두 번째 차는 1m, 3m, 5m, 7m를 차례로 이동한다.
+단위는 m이다. 실선은 일정한 속도, 점선은 가속하는 차의
+값이다.</figcaption>
+</figure>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>물리에서</th>
+<th>회계에서</th>
+<th>단위</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>위치 x</td>
+<td>시점의 순자산 W</td>
+<td>원</td>
+</tr>
+<tr>
+<td>속도
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mrow><mi>d</mi><mi>x</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><annotation encoding="application/x-tex">\frac{dx}{dt}</annotation></semantics></math></td>
+<td>소득 모멘텀
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><mfrac><mrow><mi>d</mi><mi>W</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">M=\frac{dW}{dt}</annotation></semantics></math></td>
+<td>원/월</td>
+</tr>
+<tr>
+<td>가속도
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mrow><msup><mi>d</mi><mn>2</mn></msup><mi>x</mi></mrow><mrow><mi>d</mi><msup><mi>t</mi><mn>2</mn></msup></mrow></mfrac><annotation encoding="application/x-tex">\frac{d^2x}{dt^2}</annotation></semantics></math></td>
+<td>속도의 변화율
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mfrac><mrow><mi>d</mi><mi>M</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">a=\frac{dM}{dt}</annotation></semantics></math></td>
+<td>원/월²</td>
+</tr>
+<tr>
+<td>속도가 바뀐 양</td>
+<td>기간의 모멘텀 변화 ΔM</td>
+<td>원/월</td>
+</tr>
+</tbody>
+</table>
+<p>여기서는 출자·인출이나 자산 재평가가 없는 단순한 경우를 가정했다.
+주가 변동이나 증여가 있다면 무엇을 소득에 넣었는지 밝혀야 한다. 물리학의
+운동량은 질량×속도이고 힘은 운동량의 변화율이다. 이지리의 비유에서는
+따로 질량을 추정하지 않는다. 1982년의 힘(force) 계정과 1988년의
+충격량(impulse) 설명을 연결하면, 기간 중 여러 원인이 만들어 낸 속도
+변화의 합이 기말과 기초 모멘텀의 차이다. [1, 20~28쪽][2]</p>
+<p><strong>세 숫자를 구분하는 요령</strong></p>
+<p>잔액　→　한 달에 얼마씩　→　그 속도가 매달 얼마나씩 바뀌나</p>
+<p>물통에 물이 100L 있다. 수도꼭지에서 분당 5L가 나온다. 손잡이를 더
+돌려 분당 7L로 고정했다. 속도는 분당 2L 늘었다. 손을 뗀 뒤에도 분당 2L씩
+더 빨라지지는 않는다. 월별 장부에서는 매 순간의 기울기를 알 수 없다.
+월말 잔액끼리 빼고 한 달로 나누면 그 달의 평균 속도를 얻는다. 이웃한 두
+달의 평균 속도를 빼고 다시 한 달로 나누면 가속도의 근삿값이 된다. 달력의
+한 달을 같은 길이의 예산 단위로 보는 계산이다. 일수에 비례하는 항목을
+정밀하게 비교할 때는 일평균도 확인한다.</p>
+<figure id="fig-note-momentum-accounting-fig-5">
+<img src="../../assets/notes/momentum-accounting/fig-5.svg"
+alt="월말 잔액 W. 시작 잔액은 0만 원이다. 네 달 뒤 100만 원이 된다. 단위는 만 원이다." />
+<figcaption><a href="#fig-note-momentum-accounting-fig-5"
+class="figure-number">그림 4</a> 월말 잔액 W. 시작 잔액은 0만 원이다. 네
+달 뒤 100만 원이 된다. 단위는 만 원이다.</figcaption>
+</figure>
+<figure id="fig-note-momentum-accounting-fig-6">
+<img src="../../assets/notes/momentum-accounting/fig-6.svg"
+alt="한 달씩 잘라 본 속도 M. 첫 달에 10만 원, 둘째 달에 20만 원이 늘었다. 막대는 그 달에 늘어난 금액을 한 달로 나눈 값이다. 단위는 만 원/월이다." />
+<figcaption><a href="#fig-note-momentum-accounting-fig-6"
+class="figure-number">그림 5</a> 한 달씩 잘라 본 속도 M. 첫 달에 10만
+원, 둘째 달에 20만 원이 늘었다. 막대는 그 달에 늘어난 금액을 한 달로
+나눈 값이다. 단위는 만 원/월이다.</figcaption>
+</figure>
+<figure id="fig-note-momentum-accounting-fig-7">
+<img src="../../assets/notes/momentum-accounting/fig-7.svg"
+alt="속도를 한 번 더 빼면. 20−10, 30−20, 40−30이 모두 10이다. 1월 이전의 속도는 모르므로 첫 가속도는 2월부터 표시한다. 단위는 만 원/월²이다." />
+<figcaption><a href="#fig-note-momentum-accounting-fig-7"
+class="figure-number">그림 6</a> 속도를 한 번 더 빼면. 20−10, 30−20,
+40−30이 모두 10이다. 1월 이전의 속도는 모르므로 첫 가속도는 2월부터
+표시한다. 단위는 만 원/월²이다.</figcaption>
+</figure>
+<p>반대로 4월의 평균 속도 40만 원/월을 알고 가속도가 계속 10만
+원/월²이라 가정하면 5월은 50만 원, 6월은 60만 원이 더 쌓인다. 6월 말
+잔액은 210만 원이다. 가속도가 0으로 돌아가면 180만 원이다. 두 달 만에
+30만 원 차이가 난다. 연장할 근거가 있는지가 중요하다.</p>
+<figure id="fig-note-momentum-accounting-fig-8">
+<img src="../../assets/notes/momentum-accounting/fig-8.svg"
+alt="한 번 바뀐 수준과 매달 바뀌는 속도. 4월 인상 직후에는 둘 다 30이다. 왼쪽부터 월별로 읽으면 한 번의 인상과 계속되는 인상의 차이가 보인다. 단위는 만 원/월이다. 실선은 한 번 인상, 점선은 매달 인상의 값이다." />
+<figcaption><a href="#fig-note-momentum-accounting-fig-8"
+class="figure-number">그림 7</a> 한 번 바뀐 수준과 매달 바뀌는 속도. 4월
+인상 직후에는 둘 다 30이다. 왼쪽부터 월별로 읽으면 한 번의 인상과
+계속되는 인상의 차이가 보인다. 단위는 만 원/월이다. 실선은 한 번 인상,
+점선은 매달 인상의 값이다.</figcaption>
+</figure>
+<p>한 번 인상한 경우 4월의 ΔM은 +10만 원/월이고 이후에는 0이다. 인상액은
+계속 남는다. 매달 인상한 경우는 매번 +10만 원/월이다. 이지리가 구분한
+일회적 힘과 반복되는 힘의 차이다. 반면 한 번 받은 포상금은 받은 달의
+실적을 올리고 다음 달에는 그 효과가 사라진다. [1, 4.3절]</p>
+<h2 id="공학에서-익숙한-가속도가-장부에서는-왜-낯설까">4. 공학에서
+익숙한 가속도가 장부에서는 왜 낯설까?</h2>
+<p>엘리베이터가 일정한 속도로 올라가면 층수는 계속 바뀌지만 몸으로
+느끼는 가속도는 거의 없다. 출발하고 멈출 때는 다르다. 승차감을
+설계하려면 어느 층에 도착하는지와 함께 속도가 어떻게 바뀌는지도 알아야
+한다. 공학에서도 목적에 따라 필요한 차수가 달라진다.</p>
+<p>회계에서도 매출 성장률, 전년 대비 이익 증감, 예산 차이 분석을 흔히
+쓴다. 가령 월 이익이 100만 원에서 120만 원으로 늘었다면 20% 성장이다.
+월평균 이익의 수준은 20만 원/월 높아졌다. 10만 원에서 30만 원으로 늘면
+같은 금액만큼 빨라져도 성장률은 200%다. 두 지표는 서로 다른 질문에
+답한다.</p>
+<p>외부 재무보고에서는 모든 속도 변화를 원인별로 배분해 독립된 하나의
+표로 제출하는 관행이 일반적이지 않다. 왜 그럴까? 다음은 재무보고
+개념체계의 비교 가능성·검증 가능성·비용 제약과 이지리의 책임 설명을 이
+사례에 적용한 해석이다. 회계기준이 가속도의 사용을 금지한다는 뜻은 없다.
+[1, 6장][3, 2장][4]</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>실무의 어려움</th>
+<th>실제로 부딪히는 질문</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>인식 시점</td>
+<td>승진 통보가 3월, 발령이 4월, 소급 입금이 5월이면 언제 월급이 오른
+것일까?</td>
+</tr>
+<tr>
+<td>원인의 검증</td>
+<td>매출이 늘 때 가격 인상과 손님 수 증가 중 어느 쪽의 공인가?</td>
+</tr>
+<tr>
+<td>비교 가능성</td>
+<td>한 회사는 성과급을 12개월로 나누고 다른 회사는 지급월에만 잡으면
+같은 직장 조건이 다르게 보인다.</td>
+</tr>
+<tr>
+<td>추정의 비용</td>
+<td>2천 원 절약이 매달 지속될지 확인하느라 모든 영수증을 다시 읽을
+가치가 있을까?</td>
+</tr>
+</tbody>
+</table>
+<p>커피 한 잔이 4천 원에서 5천 원으로 오르고 판매량이 100잔에서
+120잔으로 늘었다. 월매출은 40만 원에서 60만 원으로 늘었다. 가격을 먼저
+바꾸면 가격 효과 10만 원과 수량 효과 10만 원이다. 수량을 먼저 바꾸면
+수량 효과 8만 원과 가격 효과 12만 원이다. 합계는 맞는데 원인의 몫은
+달라진다.</p>
+<figure id="fig-note-momentum-accounting-fig-9">
+<img src="../../assets/notes/momentum-accounting/fig-9.svg"
+alt="서로 얽힌 두 원인. 오른쪽 위 2만 원은 늘어난 20잔에도 가격이 1천 원 올랐기 때문에 생긴다. 이 부분을 따로 기록하면 원인 배분의 약속을 분명히 할 수 있다." />
+<figcaption><a href="#fig-note-momentum-accounting-fig-9"
+class="figure-number">그림 8</a> 서로 얽힌 두 원인. 오른쪽 위 2만 원은
+늘어난 20잔에도 가격이 1천 원 올랐기 때문에 생긴다. 이 부분을 따로
+기록하면 원인 배분의 약속을 분명히 할 수 있다.</figcaption>
+</figure>
+<p>또 하나는 측정 오차다. 한 달치 급여가 하루 빨리 입금되면 통장에는 한
+달에 두 번, 다음 달에는 한 번도 들어오지 않는다. 잔액을 한 번 더 빼면 이
+흔들림이 커진다.</p>
+<figure id="fig-note-momentum-accounting-fig-10">
+<img src="../../assets/notes/momentum-accounting/fig-10.svg"
+alt="매달 300만 원을 버는데도. 매달 일한 만큼은 같다. 3월분이 2월 말에 들어온 통장의 입금 기록이다. 단위는 만 원이다." />
+<figcaption><a href="#fig-note-momentum-accounting-fig-10"
+class="figure-number">그림 9</a> 매달 300만 원을 버는데도. 매달 일한
+만큼은 같다. 3월분이 2월 말에 들어온 통장의 입금 기록이다. 단위는 만
+원이다.</figcaption>
+</figure>
+<figure id="fig-note-momentum-accounting-fig-11">
+<img src="../../assets/notes/momentum-accounting/fig-11.svg"
+alt="입금액만 보고 가속도를 계산한 결과. 가운데 −600만 원/월²은 해고나 감봉의 증거일까? 근로계약과 급여 귀속월을 확인하면 추세가 그대로였음을 알 수 있다. 단위는 만 원/월²이다." />
+<figcaption><a href="#fig-note-momentum-accounting-fig-11"
+class="figure-number">그림 10</a> 입금액만 보고 가속도를 계산한 결과.
+가운데 −600만 원/월²은 해고나 감봉의 증거일까? 근로계약과 급여 귀속월을
+확인하면 추세가 그대로였음을 알 수 있다. 단위는 만
+원/월²이다.</figcaption>
+</figure>
+<p>잔액을 W라고 놓으면 두 번째 차분은 W(t) − 2W(t−1) + W(t−2)다. 가운데
+잔액에 섞인 오차가 두 배로 작용한다. 계측에서도 센서 잡음을 경계하듯
+회계에서는 거래의 귀속월과 반복 여부를 검토해야 한다. 그래서 예산표은
+일별 가속도를 계산하지 않는다.</p>
+<h2 id="개인-재정에서-무엇이-달라질까">5. 개인 재정에서 무엇이
+달라질까?</h2>
+<p>월급날에는 통장 잔액이 크게 늘고 그다음 날 점심을 사 먹으면 줄어든다.
+매일의 잔액 차이만 점수로 삼으면 예산을 지킨 날에도 번번이 실패한 느낌이
+들 수 있다. 각 시간을 따로 읽어 보자. 오늘은 계획 안에서 생활했는가?
+이번 달에는 얼마를 갚았는가? 다음 달부터는 매달 얼마를 더 돌릴 수
+있는가?</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>사건</th>
+<th>기존 장부에서 읽는 것</th>
+<th>변화까지 읽으면</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>구독료 월 4,000원 해지</td>
+<td>다음 청구가 사라진다.</td>
+<td>다음 결제분부터 월 +4,000원. 12개월 유지하면 48,000원.</td>
+</tr>
+<tr>
+<td>주스 2,000원 구입</td>
+<td>오늘 식비가 2,000원 늘었다.</td>
+<td>딱 한 번 산 것으로 내년 식비를 올리지 않는다. 월 20회 반복하면 월
+−40,000원이다.</td>
+</tr>
+<tr>
+<td>비상금 이체 20만 원</td>
+<td>월급통장 −20만, 비상금 +20만.</td>
+<td>순자산은 같다. 매달 적립하면 다른 목표에 쓸 여력은 월 20만 원 줄고
+안전자금은 쌓인다.</td>
+</tr>
+<tr>
+<td>이사로 교통비 감소</td>
+<td>그달 교통비가 줄었다.</td>
+<td>매월 30만 원에서 10만 원으로 바뀌면 월 +20만 원. 일시 휴가라면 지속
+효과를 잡지 않는다.</td>
+</tr>
+<tr>
+<td>카드 할부 종료</td>
+<td>마지막 원금이 출금된다.</td>
+<td>다음 결제일의 은행 유동성이 좋아진다. 이미 비용 처리한 구입액을 다시
+수익으로 올리지 않는다.</td>
+</tr>
+</tbody>
+</table>
+<figure id="fig-note-momentum-accounting-fig-12">
+<img src="../../assets/notes/momentum-accounting/fig-12.svg"
+alt="더 나빠지는 중일까, 좋아지는 중일까? 매달 적자가 줄지만 3월까지 잔액은 계속 줄어든다. 플러스 가속도와 당장 쓸 수 있는 현금은 별개다. 단위는 만 원/월이다." />
+<figcaption><a href="#fig-note-momentum-accounting-fig-12"
+class="figure-number">그림 11</a> 더 나빠지는 중일까, 좋아지는 중일까?
+매달 적자가 줄지만 3월까지 잔액은 계속 줄어든다. 플러스 가속도와 당장 쓸
+수 있는 현금은 별개다. 단위는 만 원/월이다.</figcaption>
+</figure>
+<p>위 가계가 1월 초에 50만 원을 가지고 있었다면 1월 말 20만 원, 2월 말
+0원, 3월 말 −10만 원이다. 4월에 균형을 되찾아도 3월을 넘길 현금이
+필요하다. 반대로 매달 100만 원씩 꾸준히 저축하면 가속도는 0이고 1년 뒤
+1,200만 원이 쌓인다. 가속도 0을 실패로 칠 이유가 없다.</p>
+<h3 id="도입해서-얻는-것과-치르는-비용">5.1 도입해서 얻는 것과 치르는
+비용</h3>
+<p><strong>결정의 시점이 빨라진다.</strong> 연봉 인상과 이사비를 따로
+놓으면 다음 달에 저축 자동이체를 늘려도 될지 판단하기 쉽다. 그러나
+확정되지 않은 인상까지 포함하면 아직 받지 않은 돈을 미리 쓰게 된다.
+예정과 실적의 표시가 필요하다.</p>
+<p><strong>큰 숫자보다 오래 남는 효과를 눈여겨보게 된다.</strong> 한
+번의 50만 원 할인과 월 5만 원 절약은 10개월이면 같아진다. 다만 6개월 뒤
+계약을 끝내면 두 번째 절약은 30만 원이다. 지속 기간이 빠진 속도만으로는
+선택할 수 없다.</p>
+<p><strong>계획의 원인을 점검할 수 있다.</strong> 이자가 왜 줄었는지
+따져 보면 추가 상환과 금리 인하를 구분할 수 있다. 반면 기록이 많아지고
+추정에 오차가 생긴다. 확인되지 않은 원인은 ‘기타’로 남겨 두고,
+공과금·의료비 증가를 생활 태도에 대한 평가로 바꾸지 않는다.</p>
+<h2 id="잔액-다섯-개가-가속도-세-개로-줄어드는-까닭">6. 잔액 다섯 개가
+가속도 세 개로 줄어드는 까닭</h2>
+<h3 id="빼기를-행렬로-적는-이유">6.1 빼기를 행렬로 적는 이유</h3>
+<p>앞에서 본 월말 잔액을 시간순으로 다시 적자. 시작 잔액이 0이고 네 달이
+지난 뒤 100만 원이 되었다. 지금부터 금액의 단위는 만 원, 관측 간격은 한
+달이다. 처음 두 달에는 각각 얼마가 늘었는가?</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mo>−</mo><mn>0</mn><mo>=</mo><mn>10</mn><mo>,</mo><mspace width="2.0em"></mspace><mn>30</mn><mo>−</mo><mn>10</mn><mo>=</mo><mn>20</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">10-0=10,\qquad 30-10=20.</annotation></semantics></math></p>
+<p>첫 계산에는 처음 두 성분에 각각
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math>과
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>을
+곱해서 더했다. 나머지 세 성분은 쓰지 않았으므로 계수가 0이다. 둘째
+계산에는 두 계수를 한 칸 옮긴다. 이 규칙을 네 줄 적으면
+<strong>차분행렬</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mn>4</mn></msub><annotation encoding="application/x-tex">D_4</annotation></semantics></math>가
+된다. 아래첨자는 결과의 성분 수다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mn>4</mn></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">D_4=
+\begin{pmatrix}
+-1&amp;1&amp;0&amp;0&amp;0\\
+0&amp;-1&amp;1&amp;0&amp;0\\
+0&amp;0&amp;-1&amp;1&amp;0\\
+0&amp;0&amp;0&amp;-1&amp;1
+\end{pmatrix}.</annotation></semantics></math></p>
+<p>잔액 벡터를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>라
+하자. 한 번 차분하면 각 달에 늘어난 금액을 얻는다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mn>4</mn></msub><mi>w</mi><mo>=</mo><msub><mi>D</mi><mn>4</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>10</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>30</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>60</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>100</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>10</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>20</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>30</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>40</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">D_4 w
+=D_4\begin{pmatrix}0\\10\\30\\60\\100\end{pmatrix}
+=\begin{pmatrix}10\\20\\30\\40\end{pmatrix}.</annotation></semantics></math></p>
+<p>이제 비교할 수 있는 값이 네 개다. 따라서 두 번째로 곱할 행렬은 열이
+네 개여야 한다. 같은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mn>4</mn></msub><annotation encoding="application/x-tex">D_4</annotation></semantics></math>를
+한 번 더 곱할 수는 없다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mn>3</mn></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">D_3=
+\begin{pmatrix}
+-1&amp;1&amp;0&amp;0\\
+0&amp;-1&amp;1&amp;0\\
+0&amp;0&amp;-1&amp;1
+\end{pmatrix}.</annotation></semantics></math></p>
+<p>두 연산을 합성해 보자. 새 행렬의 첫 행은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mn>4</mn></msub><annotation encoding="application/x-tex">D_4</annotation></semantics></math>의
+둘째 행에서 첫째 행을 뺀 것이다. 가운데 월말 잔액이 두 번 쓰이므로
+계수가
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">-2</annotation></semantics></math>다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><msub><mi>D</mi><mn>3</mn></msub><msub><mi>D</mi><mn>4</mn></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">A=D_3D_4=
+\begin{pmatrix}
+1&amp;-2&amp;1&amp;0&amp;0\\
+0&amp;1&amp;-2&amp;1&amp;0\\
+0&amp;0&amp;1&amp;-2&amp;1
+\end{pmatrix}.</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>w</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>10</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>10</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>10</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">Aw=\begin{pmatrix}10\\10\\10\end{pmatrix}.</annotation></semantics></math></p>
+<figure id="fig-note-momentum-accounting-differences">
+<img src="../../assets/notes/momentum-accounting/differences.svg"
+alt="앞줄의 오른쪽 값에서 왼쪽 값을 빼면 바로 아래 칸이 된다. 첫 번째 차분은 네 개, 두 번째 차분은 세 개다." />
+<figcaption><a href="#fig-note-momentum-accounting-differences"
+class="figure-number">그림 12</a> 앞줄의 오른쪽 값에서 왼쪽 값을 빼면
+바로 아래 칸이 된다. 첫 번째 차분은 네 개, 두 번째 차분은 세
+개다.</figcaption>
+</figure>
+<p>공학에서 위치를
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>초마다
+관측한다면 첫 차분을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>로,
+둘째 차분을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>h</mi><mn>2</mn></msup><annotation encoding="application/x-tex">h^2</annotation></semantics></math>으로
+나눈다. 다음 식에서 가운데 시각
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>를
+기준으로 좌우에 놓인 두 구간의 평균 속도를 뺀 뒤, 두 구간의 중심 사이
+거리
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>로
+나눈 것이다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mi>h</mi></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><mi>x</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>+</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>x</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><mi>h</mi></mfrac><mo>−</mo><mfrac><mrow><mi>x</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>x</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>−</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo></mrow><mi>h</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{1}{h}\left(
+\frac{x(t+h)-x(t)}{h}
+-\frac{x(t)-x(t-h)}{h}
+\right).</annotation></semantics></math></p>
+<p>정리하면 가운데 시각의 가속도를 근사하는 식이 된다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>x</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>+</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mn>2</mn><mi>x</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>x</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>−</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo></mrow><msup><mi>h</mi><mn>2</mn></msup></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{x(t+h)-2x(t)+x(t-h)}{h^2}.</annotation></semantics></math></p>
+<p>예컨대 같은 잔액 다섯 개를 두 달 간격으로 관측했다면 첫째 구간의 평균
+속도는 월 5만 원이고 둘째 구간은 월 10만 원이다. 그 차이 5만 원/월을 두
+달로 나눈 가속도는 2.5만 원/월²이다. 단위를 생략하고 10이라고 읽으면 네
+배가 된다. 월별 표에서 2월에야 알게 된 첫 가속도 값은 시간축 위에서는
+1월 말에 중심을 둔다. 보고할 수 있는 때와 측정 구간의 중심도 구별해야
+한다.</p>
+<h3 id="역으로-가속도만-주면-잔액을-찾을-수-있을까">6.2 역으로 가속도만
+주면 잔액을 찾을 수 있을까?</h3>
+<p>모든 잔액에 50을 더해도 인접한 차이는 그대로다. 또 매달 5만 원씩 더
+쌓이는 통장이라면 첫 차분은 모두 5씩 커지지만 둘째 차분은 그대로다.</p>
+<table>
+<thead>
+<tr>
+<th>시점</th>
+<th style="text-align: right;">처음</th>
+<th style="text-align: right;">1월</th>
+<th style="text-align: right;">2월</th>
+<th style="text-align: right;">3월</th>
+<th style="text-align: right;">4월</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>원래 잔액</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">100</td>
+</tr>
+<tr>
+<td>처음에 50을 더 예치</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">110</td>
+<td style="text-align: right;">150</td>
+</tr>
+<tr>
+<td>매달 5를 더 예치</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">75</td>
+<td style="text-align: right;">120</td>
+</tr>
+</tbody>
+</table>
+<p>세 줄에 모두
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>를
+작용시키면 같은 결과가 나온다. 차분을 두 번 했을 때 사라지는 입력 전체가
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>의
+<strong>영공간</strong>이다. 그 안에 다음 두 벡터가 있다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn mathvariant="bold">𝟏</mn><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>t</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathbf 1=\begin{pmatrix}1\\1\\1\\1\\1\end{pmatrix},
+\qquad
+t=\begin{pmatrix}0\\1\\2\\3\\4\end{pmatrix}.</annotation></semantics></math></p>
+<p>다른 종류의 입력도 사라질까?
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>u</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">Au=0</annotation></semantics></math>이면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mn>4</mn></msub><mi>u</mi></mrow><annotation encoding="application/x-tex">D_4u</annotation></semantics></math>의
+이웃한 성분이 모두 같다. 이 공통값을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>,
+처음 성분을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>라
+두면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>의
+성분은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>,</mo><mi>c</mi><mo>+</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo>+</mo><mn>2</mn><mi>b</mi><mo>,</mo><mi>c</mi><mo>+</mo><mn>3</mn><mi>b</mi><mo>,</mo><mi>c</mi><mo>+</mo><mn>4</mn><mi>b</mi></mrow><annotation encoding="application/x-tex">c,c+b,c+2b,c+3b,c+4b</annotation></semantics></math>로
+결정된다. 따라서</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">ker</mi><mo>&#8289;</mo></mrow><mi>A</mi><mo>=</mo><mrow><mi mathvariant="normal">span</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">{</mo><mn mathvariant="bold">𝟏</mn><mo>,</mo><mi>t</mi><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\ker A=\operatorname{span}\{\mathbf 1,t\}.</annotation></semantics></math></p>
+<p>두 벡터는 선형독립이므로 영공간의 차원은 2다. 입력 차원 5에서 2를
+빼면 계수는 3이다. 가속도 세 개가 알려 주지 않는 두 숫자가 바로 처음
+잔액과 첫 구간의 증감액이다. 이 둘을 알면 첫 차분에 매번 10을 더해 다음
+차분을 구하고, 그 차분을 잔액에 더해 원래 표를 복원할 수 있다.</p>
+<h3 id="가속도만으로는-포상금인지-월세-인하인지-알-수-없다">6.3
+가속도만으로는 포상금인지 월세 인하인지 알 수 없다</h3>
+<p>1절에서 두 사람 모두 3월에 10만 원, 4월에 30만 원을 남겼다. 4월까지의
+잔액에 어떤 행렬을 곱해도 두 사람에게서 다른 답을 얻을 수 없다. 입력이
+같기 때문이다. 임대차 계약의 변경일과 포상금의 지급 조건은 행렬 바깥에서
+가져와야 하는 정보다. 이지리의 힘 계정이 답하려는 질문은 여기서
+시작한다.</p>
+<h2 id="항목을-먼저-더할까-차분을-먼저-구할까">7. 항목을 먼저 더할까,
+차분을 먼저 구할까?</h2>
+<p>가계의 수입과 생활비와 이자를 각각 한 열에 놓자. 각 행은 한 달이다.
+첫 달에는 300만 원을 벌어 생활비 180만 원, 이자 20만 원을 냈다. 다음
+달부터 수입은 10만 원 늘고, 이자는 매달 1만 원씩 줄었다. 셋째 달에는
+생활비가 5만 원 늘었다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>300</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>180</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>20</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>310</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>180</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>19</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>310</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>185</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>18</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>s</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">X=\begin{pmatrix}
+300&amp;180&amp;20\\
+310&amp;180&amp;19\\
+310&amp;185&amp;18
+\end{pmatrix},
+\qquad
+s=\begin{pmatrix}1\\-1\\-1\end{pmatrix}.</annotation></semantics></math></p>
+<p>수입은 더하고 생활비와 이자는 뺀다. 이 부호를 정하는 벡터가
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>다.
+오른쪽에서
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>를
+곱하면 각 달의 잉여액이 나온다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mi>s</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>100</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>111</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>107</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>D</mi><mn>2</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>11</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>4</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">Xs=\begin{pmatrix}100\\111\\107\end{pmatrix},
+\qquad
+D_2(Xs)=\begin{pmatrix}11\\-4\end{pmatrix}.</annotation></semantics></math></p>
+<p>둘째 달에 왜 11만 원 더 남았을까? 이번에는 왼쪽에서 차분행렬을 먼저
+곱한다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mn>2</mn></msub><mi>X</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>10</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>5</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">D_2X=
+\begin{pmatrix}
+10&amp;0&amp;-1\\
+0&amp;5&amp;-1
+\end{pmatrix}.</annotation></semantics></math></p>
+<p>첫 행의 마지막 값
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math>은
+이자 부담이 1만 원 줄었다는 뜻이다. 이자 열의 부호가 음수이므로 여력에
+기여한 금액은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">+1</annotation></semantics></math>이다.
+첫 행은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mo>−</mo><mn>0</mn><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>11</mn></mrow><annotation encoding="application/x-tex">10-0-(-1)=11</annotation></semantics></math>,
+둘째 행은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>−</mo><mn>5</mn><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">0-5-(-1)=-4</annotation></semantics></math>가
+된다. 결과가 같으리라고 계산 전에 말할 수 있었을까?</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msub><mi>D</mi><mn>2</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>D</mi><mn>2</mn></msub><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mi>s</mi></mrow></menclose><annotation encoding="application/x-tex">\boxed{D_2(Xs)=(D_2X)s}</annotation></semantics></math></p>
+<p>행렬곱의 결합법칙이다. 왼쪽은 총액의 변화를 보여 주고 오른쪽은 항목별
+설명을 더하면 그 총액에 도달하는지 검산하게 해 준다.</p>
+<figure id="fig-note-momentum-accounting-commute">
+<img src="../../assets/notes/momentum-accounting/commute.svg"
+alt="오른쪽으로 가면 항목을 합치고 아래로 가면 시간을 따라 차분한다. 어느 경로로 가도 같은 두 값에 도착한다." />
+<figcaption><a href="#fig-note-momentum-accounting-commute"
+class="figure-number">그림 13</a> 오른쪽으로 가면 항목을 합치고 아래로
+가면 시간을 따라 차분한다. 어느 경로로 가도 같은 두 값에
+도착한다.</figcaption>
+</figure>
+<p>가격과 수량이 함께 움직이는 4절의 예에서는 두 효과가 곱해지는
+교차항이 있었다. 여기서는 이미 금액으로 평가한 각 열을 고정된 부호로
+더한다. 이자 감소가 금리 인하에서 왔는지 원금 감소에서 왔는지는 이
+행렬만으로 분리되지 않는다. 산술적으로 맞는 분해와 원인에 대한 설명
+사이의 간격이다.</p>
+<p><a id="s8"></a></p>
+<h2 id="정부-재정-추계에서-가져올-두-가지-질문">8. 정부 재정 추계에서
+가져올 두 가지 질문</h2>
+<p>이번 달에 79만 원이 남았다. 다음 세 달에도 같은 속도라면 237만 원이
+쌓인다. 이미 결정된 납부 종료와 이자 변동을 넣으면 얼마나 달라질까? 석
+달 뒤에는 어느 쪽이 실제에 더 가까웠는지 어떻게 알 수 있을까?</p>
+<p>두 질문에 서로 다른 자료가 도움을 준다. Leal과 Ferreira의 2013년
+논문은 Ijiri를 직접 인용해 브라질 해군 정비기관 한 곳에 적용했다. IMF의
+2022년 실무 지침은 정부의 다년도 지출 추계 방법을 설명한다. 후자는
+별도의 재정 분석 자료로 읽었다. 두 연구가 같은 모형을 사용했다는 근거는
+확인되지 않았다. [5][6]</p>
+<h3 id="정비기관은-다음-해의-수지를-어떻게-추계했을까">8.1 정비기관은
+다음 해의 수지를 어떻게 추계했을까?</h3>
+<p>한 해의 수입과 원가 총액을 아는 것만으로는 어떤 부서에서 변화가
+시작됐는지 알기 어렵다. 연구진은 부서별로 수입·원가·관리비·손실을
+살폈다. 지금까지 이어진 흐름을 ‘관성’으로 보고, 앞으로 그 흐름을 바꿀 수
+있는 외부 요인과 내부 요인을 구별했다. 표 IV는 예산 배정과 물가를
+외부에, 계획과 임금을 내부에 놓는다. 표 VI는 부서별로 관성과 변화 요인의
+방향을 나란히 보여 준다. [5]</p>
+<figure id="fig-note-momentum-accounting-fig-16">
+<img src="../../assets/notes/momentum-accounting/fig-16.svg"
+alt="물가가 올라가면 원가 전체가 오를까? 표 IV에서 두 요인만 떼어 보자. 원가 100만 원에 각각 한 달만 적용하면 15만 원 × 0.4% = 600원, 85만 원 × 0.3% = 2,550원이다. 합계는 3,150원이다. 설명용 원화 예시이며 다른 가계의 물가·임금 가정으로 쓰지 않는다." />
+<figcaption><a href="#fig-note-momentum-accounting-fig-16"
+class="figure-number">그림 14</a> 물가가 올라가면 원가 전체가 오를까? 표
+IV에서 두 요인만 떼어 보자. 원가 100만 원에 각각 한 달만 적용하면 15만
+원 × 0.4% = 600원, 85만 원 × 0.3% = 2,550원이다. 합계는 3,150원이다.
+설명용 원화 예시이며 다른 가계의 물가·임금 가정으로 쓰지
+않는다.</figcaption>
+</figure>
+<p>같은 원리로 내 대출금리가 바뀌면 적용할 대상은 금리 변화가 반영되는
+대출 잔액이다. 주유비가 올랐다고 보험료까지 똑같은 비율로 올리면 비용을
+과장할 수 있다. 반대로 일부 지출에만 작용하는 변화를 생활비 합계 속에
+묻어 버리면 원인이 보이지 않는다.</p>
+<h3 id="수입을-보수적으로-잡았는데도-왜-수지는-나빠졌을까">8.2 수입을
+보수적으로 잡았는데도 왜 수지는 나빠졌을까?</h3>
+<p>연구진은 2009년 추계와 같은 해 실적을 대조했다. 아래는 논문 표 V에서
+네 항목을 골라 옮긴 값이다. 단위는 브라질 헤알(R$)이다. [5]</p>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>추계</th>
+<th>실적</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>수입</td>
+<td>15,493,766</td>
+<td>17,188,161</td>
+</tr>
+<tr>
+<td>원가</td>
+<td>13,635,652</td>
+<td>16,011,732</td>
+</tr>
+<tr>
+<td>관리비</td>
+<td>980,159</td>
+<td>904,709</td>
+</tr>
+<tr>
+<td>순결과</td>
+<td>788,387</td>
+<td>170,809</td>
+</tr>
+</tbody>
+</table>
+<p>수입은 예상을 1,694,395헤알 웃돌았다. 그런데 원가가 예상보다
+2,376,080헤알 더 들었다. 관리비 절감까지 고려해도 손실 항목을 포함한
+최종 순결과는 추계보다 617,578헤알 낮았다. 순결과 차이는 원표의 합계끼리
+뺐다. 원표에 표시된 정수 항목별 차이를 합하면 1헤알 차이가 난다.</p>
+<figure id="fig-note-momentum-accounting-fig-17">
+<img src="../../assets/notes/momentum-accounting/fig-17.svg"
+alt="예상한 흑자와 실제 흑자. 흑자라는 방향은 맞혔지만 실제 규모는 추계의 약 22%였다. 한 기관의 한 해 비교로 예측력이 일반적으로 더 높다고 결론 내릴 수 없다." />
+<figcaption><a href="#fig-note-momentum-accounting-fig-17"
+class="figure-number">그림 15</a> 예상한 흑자와 실제 흑자. 흑자라는
+방향은 맞혔지만 실제 규모는 추계의 약 22%였다. 한 기관의 한 해 비교로
+예측력이 일반적으로 더 높다고 결론 내릴 수 없다.</figcaption>
+</figure>
+<p>이 사례에서 가장 유용한 점은 빗나간 부분을 추적할 수 있다는 것이다.
+예컨대 월 수입이 계획보다 20만 원 늘고 생활비가 25만 원 늘었다면 여력은
+5만 원 줄어든다. 수입 증가만 보면 사정을 잘못 판단한다. 항목을 나누면
+어느 가정을 다시 확인할지 알 수 있다.</p>
+<h3 id="현행-정책-유지와-금액-고정은-어떻게-다를까">8.3 현행 정책 유지와
+금액 고정은 어떻게 다를까?</h3>
+<p>IMF의 지출 기준선은 현행 정책을 유지할 경우의 지출 경로다. 기존
+정책에 이미 들어 있는 지급 종료일이나 산정 방식에 따라 금액은 달라진다.
+새 정책 제안의 비용을 비교할 때 이 경로를 기준으로 쓴다. [6]</p>
+<p>가령 3월까지 매달 10만 원씩 납부하는 계약이 있고 4월부터 월 4만
+원짜리 새 구독을 검토한다. 3월 금액을 고정하면 4~6월 지출은 30만 원이다.
+기존 계약만 지키면 납부가 끝나므로 0원이다. 새 구독을 시작하면 12만
+원이다. 3월과 비교하면 18만 원 절약이지만, 아무것도 새로 신청하지 않을
+때와 비교하면 12만 원의 추가 비용이다. <strong>무엇과 비교했는가에 따라
+같은 선택의 부호가 바뀐다.</strong></p>
+<figure id="fig-note-momentum-accounting-fig-18">
+<img src="../../assets/notes/momentum-accounting/fig-18.svg"
+alt="4~6월에 내는 총액. 다른 비용은 모두 같다고 놓았다. 구독 결정을 평가하는 기준은 ‘기존 계약만’이다." />
+<figcaption><a href="#fig-note-momentum-accounting-fig-18"
+class="figure-number">그림 16</a> 4~6월에 내는 총액. 다른 비용은 모두
+같다고 놓았다. 구독 결정을 평가하는 기준은 ‘기존
+계약만’이다.</figcaption>
+</figure>
+<h2 id="앞으로-석-달의-예산을-행렬로-읽기">9. 앞으로 석 달의 예산을
+행렬로 읽기</h2>
+<h3 id="다음-달에도-이어지는-변화는-몇-번-셀까">9.1 다음 달에도 이어지는
+변화는 몇 번 셀까?</h3>
+<p>이번 달에 80만 원을 목표에 배정할 수 있다고 하자. 이 금액을 석 달
+동안 유지하면 240만 원이다. 이 값을 비교의 출발점으로 삼자. 실제
+계획에는 두 가지 변화가 있다. 다음 달부터 구독료가 매달 2만 원 줄고,
+그다음 달부터 교통비가 매달 3만 원 늘어난다.</p>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th style="text-align: right;">다음 달</th>
+<th style="text-align: right;">두 달 뒤</th>
+<th style="text-align: right;">세 달 뒤</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>이번 달 수준</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">80</td>
+</tr>
+<tr>
+<td>구독료 절감</td>
+<td style="text-align: right;">+2</td>
+<td style="text-align: right;">+2</td>
+<td style="text-align: right;">+2</td>
+</tr>
+<tr>
+<td>교통비 증가</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">−3</td>
+<td style="text-align: right;">−3</td>
+</tr>
+<tr>
+<td>계획상 여력</td>
+<td style="text-align: right;">82</td>
+<td style="text-align: right;">79</td>
+<td style="text-align: right;">79</td>
+</tr>
+<tr>
+<td>직전 달과의 차이</td>
+<td style="text-align: right;">+2</td>
+<td style="text-align: right;">−3</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>석 달의 여력은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>82</mn><mo>+</mo><mn>79</mn><mo>+</mo><mn>79</mn><mo>=</mo><mn>240</mn></mrow><annotation encoding="application/x-tex">82+79+79=240</annotation></semantics></math>만
+원이다. 총액은 원래와 같다. 그런데 첫 달의 여력은 늘고 마지막 두 달은
+줄었다. 초반의 2만 원을 다 써 버리면 뒤의 두 달에 각각 1만 원씩
+부족하다.</p>
+<p>전월에 비해 새로 달라진 금액을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>라
+하자. 첫 달의 변화는 세 달에 모두 남는다. 둘째 달의 변화는 두 달, 마지막
+달의 변화는 한 달에 남는다. 누적을 나타내는 하삼각행렬
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>을
+쓰면 다음과 같다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>d</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>3</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">L=\begin{pmatrix}
+1&amp;0&amp;0\\
+1&amp;1&amp;0\\
+1&amp;1&amp;1
+\end{pmatrix},
+\qquad
+d=\begin{pmatrix}2\\-3\\0\end{pmatrix}.</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mi>d</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">Ld=\begin{pmatrix}2\\-1\\-1\end{pmatrix}.</annotation></semantics></math></p>
+<p>각 행은 이번 달과 비교한 차이다. 세 행을 더하는 일은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>의
+각 열에서 1의 개수를 먼저 세어도 된다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>L</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\begin{pmatrix}1&amp;1&amp;1\end{pmatrix}L
+=\begin{pmatrix}3&amp;2&amp;1\end{pmatrix}.</annotation></semantics></math></p>
+<p>따라서 석 달의 차이는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>⋅</mo><mn>2</mn><mo>+</mo><mn>2</mn><mo>⋅</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>3</mn><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>1</mn><mo>⋅</mo><mn>0</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">3\cdot 2+2\cdot(-3)+1\cdot0=0</annotation></semantics></math>만
+원이다. 이번에는 첫 달에만 2만 원을 돌려받는다고 해 보자. 둘째 달에 환급
+효과가 사라지므로 환급에 해당하는 전월 차이는 차례로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>,</mo><mi>−</mi><mn>2</mn><mo>,</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">2,-2,0</annotation></semantics></math>이다.
+같은 가중치를 곱하면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mo>−</mo><mn>4</mn><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">6-4=2</annotation></semantics></math>만
+원만 남는다. 일회성 사건을 반복 수입으로 잡지 않는 계산이다.</p>
+<figure id="fig-note-momentum-accounting-weights">
+<img src="../../assets/notes/momentum-accounting/weights.svg"
+alt="변화가 처음 나타난 달부터 각 열을 아래로 읽는다. 색칠한 칸의 수가 가중치 3, 2, 1이다." />
+<figcaption><a href="#fig-note-momentum-accounting-weights"
+class="figure-number">그림 17</a> 변화가 처음 나타난 달부터 각 열을
+아래로 읽는다. 색칠한 칸의 수가 가중치 3, 2, 1이다.</figcaption>
+</figure>
+<h3 id="관성으로-놓은-값과-계획을-구별한다">9.2 관성으로 놓은 값과
+계획을 구별한다</h3>
+<p>앞의 240만 원은 한 달의 금액을 고정한 단순 비교값이다. 기존 계약의
+종료일이 들어간 현행 정책 기준선과는 가정이 다르다. 석 달은 이 예제에서
+정한 비교 기간이다. 브라질 연구의 계수나 IMF의 공식 추계 기간을 가정하지
+않았다.</p>
+<p>가계에서 부채 상환과 적립을 함께 계획할 때는 수입에서 생활비, 비상금
+배정액, 이자, 별도로 지출할 차량 할부금을 빼서 목표에 쓸 월 여력을 정할
+수 있다. 이때 비상금은 계속 내 자산이다. 목표에 쓸 여력이 10만 원
+줄었다고 가계 순자산까지 10만 원 줄었다고 해석하면 안 된다.</p>
+<p>가령 석 달의 여력이 합계 240만 원이고 둘째 달에 정기 수입과 분리해 둔
+포상금 50만 원을 받아 모두 대출에 넣었다. 이자 변동이 없고 다른 거래도
+없다면 목표에 들어간 총액은 290만 원이다. 원금 상환을 다시 비용으로 빼면
+같은 돈을 두 번 센다. 대출 상환으로 이자가 줄어든다면 그 차이는 다음 달
+이자 열에 들어간다.</p>
+<h3 id="예상과-실제를-비교할-때">9.3 예상과 실제를 비교할 때</h3>
+<p>지금 작성한 석 달 계획을 보관해 두자. 두 달 뒤 교통비가 예상보다 1만
+원 더 늘었다면 그 달의 여력은 79만 원에서 78만 원으로 내려간다. 직전 달
+82만 원과 비교하면 4만 원 감소이고, 당시 계획과 비교하면 1만 원
+부족이다. 비교의 기준이 되는 달과 예산을 작성한 날짜를 함께 기록해야 두
+질문이 섞이지 않는다.</p>
+<h3 id="처음-질문으로-돌아가기">9.4 처음 질문으로 돌아가기</h3>
+<p>포상금을 받은 민수와 월세를 줄인 지수는 4월 말까지 잔액과 증감액이
+같았다. 5월부터 7월까지 매달 4월만큼 남는다고 가정하면 둘 다 90만 원을
+모은다. 두 계약의 조건을 반영하면 민수는 30만 원, 지수는 90만 원이다.
+차분은 어느 달에 얼마가 달라졌는지 복원한다. 그 변화가 앞으로 얼마나
+이어질지는 포상금 지급 조건과 임대차계약이 알려 준다.</p>
+<p><strong>다시 풀어 보기.</strong> 첫 달에 한 번만 12만 원을 받는
+경우와 둘째 달부터 매달 6만 원을 더 받는 경우를 비교하자. 석 달 동안
+추가로 받은 합계는 같다. 넷째 달의 수입도 같을까?</p>
+<p>첫 경우의 전월 차이는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>12</mn><mo>,</mo><mi>−</mi><mn>12</mn><mo>,</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">12,-12,0</annotation></semantics></math>이고
+둘째 경우는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>6</mn><mo>,</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">0,6,0</annotation></semantics></math>이다.
+석 달 동안의 합계는 둘 다 12만 원이지만 같은 조건이 이어지면 넷째 달에는
+두 번째 사람이 6만 원을 더 받는다.</p>
+<h2 id="원문과-참고-자료">10. 원문과 참고 자료</h2>
+<p>[1] Yuji Ijiri, <a
+href="https://gwern.net/doc/bitcoin/1982-ijiri-tripleentrybookkeepingandincomemomentum.pdf"
+class="related-reference" data-preview="none">Triple-Entry Bookkeeping
+and Income Momentum</a>, American Accounting Association, 1982. 인쇄
+쪽수 기준. 3장 미분적 삼식부기, 4장 힘의 보고서, 5장 효과의 지속과 감쇠,
+6장 설명 책임과 비용.</p>
+<p>[2] Yuji Ijiri, <a href="https://doi.org/10.1287/mnsc.34.2.160"
+class="related-reference" data-preview="none">Momentum Accounting and
+Managerial Goals on Impulses</a>, Management Science 34(2), 1988,
+160–166. 시점의 소득 속도와 기간 중 변화의 구분.</p>
+<p>[3] IFRS Foundation, <a
+href="https://www.ifrs.org/content/dam/ifrs/publications/pdf-standards/english/2021/issued/part-a/conceptual-framework-for-financial-reporting.pdf"
+class="related-reference" data-preview="none">Conceptual Framework for
+Financial Reporting</a>, 1~2장. 발생주의, 현금흐름, 유용한 정보의 특성과
+비용 제약.</p>
+<p>[4] IFRS Foundation, <a
+href="https://www.ifrs.org/issued-standards/list-of-standards/ias-7-statement-of-cash-flows.html/"
+class="related-reference" data-preview="none">IAS 7 Statement of Cash
+Flows</a>. 영업·투자·재무활동별 현금흐름 구분.</p>
+<p>[5] Rodrigo Barreiros Leal &amp; Aracéli Cristina de Sousa Ferreira
+(2013), <a
+href="https://publications.waset.org/2561/momentum-accounting-in-public-management-a-case-study-in-a-brazilian-navy-s-services-provider-military-organization"
+class="related-reference" data-preview="none">Momentum Accounting in
+Public Management: A Case Study in a Brazilian Navy’s Services Provider
+Military Organization</a>, 7(6). <a
+href="https://scholarly.org/pdf/display/momentum-accounting-in-public-management-a-case-study-in-a-brazilian-navy-s-services-provider-military-organization"
+class="related-reference" data-preview="none">원문 표 IV~VI와 결론</a> ·
+<a href="https://doi.org/10.5281/zenodo.1057463"
+class="related-reference" data-preview="none">보관본 DOI</a>. 참고문헌
+5~7번에 Ijiri의 1982·1986·1989년 저작이 있다.</p>
+<p>[6] IMF Fiscal Affairs Department (2022), <a
+href="https://www.elibrary.imf.org/view/journals/061/2022/002/article-A001-en.xml"
+class="related-reference" data-preview="none">How to Prepare Expenditure
+Baselines</a>, How To Notes 2022/002. <a
+href="https://doi.org/10.5089/9798400210129.061"
+class="related-reference" data-preview="none">DOI</a>. 현행 정책 가정과
+지출 기준선의 용도를 참고했다.</p>
+<div id="feedback-note" class="volume-feedback">
+<p><a
+href="mailto:addition.and.multiplication@gmail.com?subject=%E3%80%8A%EB%8D%94%ED%95%98%EA%B8%B0%EC%99%80%20%EA%B3%B1%ED%95%98%EA%B8%B0%E3%80%8B%20%EC%9E%94%EC%95%A1%EC%97%90%EC%84%9C%20%EA%B0%80%EC%86%8D%EB%8F%84%EA%B9%8C%EC%A7%80%20%E2%80%94%20%EC%B0%A8%EB%B6%84%ED%96%89%EB%A0%AC%EB%A1%9C%20%EC%9D%BD%EB%8A%94%20%EB%AA%A8%EB%A9%98%ED%85%80%20%ED%9A%8C%EA%B3%84%20%EB%B6%80%EB%A1%9D%EC%97%90%20%EB%8C%80%ED%95%9C%20%EC%9D%98%EA%B2%AC">이
+부록에 의견 보내기</a></p>
+</div>
+<p><a
+href="../index.html#%EA%B8%88%EC%9C%B5%EA%B3%BC-%EC%9D%98%EC%A1%B4%EA%B4%80%EA%B3%84"
+class="related-reference" data-preview="none">부록 목록으로</a></p>
+<footer class="book-copyright"><p><small>© 2026 김연승</small></p></footer>
+</body>
+</html>
