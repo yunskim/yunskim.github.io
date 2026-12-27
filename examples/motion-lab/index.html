@@ -14,24 +14,8 @@ nav,.options,.keys,.links{display:flex;gap:.7rem;flex-wrap:wrap}nav{justify-cont
 #plant summary{display:list-item;line-height:2.6}
 </style></head>
 <body>
-<nav><a href="/ko/notes/video-motion-magnification.html">← 영상 확대 노트</a><a href="#plant">발전소 펌프 ↓</a><a href="#pair">두 지점 비교 ↓</a></nav>
+<nav><a href="/ko/notes/video-motion-magnification.html">← 영상 확대 노트</a><a href="#pair">두 지점 비교 ↓</a><a href="#stripe">줄무늬 ↓</a></nav>
 <main><h1>어느 진동이 커졌을까?</h1>
-<p>주황색 눈금 끝에서 밝은 줄이 얼마나 벗어나는지 보자. 두 화면은 같은 순간이다. 3.5 Hz를 먼저 보고, 배율을 그대로 둔 채 5 Hz로 바꾸면 어느 쪽이 더 멀리 움직일까?</p>
-<div class="options">
-<label>주파수<select id="freq"><option value="35">3.5 Hz</option><option value="50">5 Hz</option></select></label>
-<label>목표 배율<select id="gain"><option>5</option><option selected>10</option></select></label>
-<label>계산 방식<select id="method"><option value="phase">위상 이동</option><option value="linear">밝기 변화</option></select></label>
-</div>
-<div class="keys"><span>원본</span><b id="result">3.5 Hz · 10배</b></div>
-<video id="wave" controls playsinline loop muted preload="metadata" poster="still.jpg" src="phase-35-10.mp4" aria-label="왼쪽 원본과 오른쪽 확대 결과의 동기 비교"></video>
-<small>60 fps로 만든 2초를 8초에 걸쳐 재생한다. 눈금 한 칸은 원본의 4화소다.</small>
-<p id="answer" role="status"></p>
-<div class="links"><a download href="input.mp4">원본 MP4 ↓</a><a download id="save" href="phase-35-10.mp4">현재 비교 MP4 ↓</a><a download href="make.py">파이썬 코드 ↓</a></div>
-<details><summary>직접 계산하고 영상 만들기</summary>
-<p>3.5 Hz의 진폭은 0.50화소, 5 Hz는 0.25화소다. 두 변위를 더한 줄무늬를 만든 뒤 시간축 푸리에 변환의 7번 또는 10번 성분을 고른다. 원본에 이미 한 번 들어 있으므로 10배를 만들려면 선택한 성분을 9번 더한다.</p>
-<p>위상 방식은 줄무늬의 위치를 바꾼다. 밝기 방식은 각 화소의 밝기 변화를 더한다. 밝기가 표시 범위를 넘으면 잘리므로 밝은 줄의 모양도 비교해 보자.</p>
-<p>빈 폴더에 코드를 저장하고 NumPy와 libx264를 지원하는 FFmpeg를 설치한 뒤 <code>python3 make.py</code>를 실행한다. 원본과 여덟 결과가 생긴다. 계산에는 압축 전 배열을 쓴다.</p></details>
-<a href="/ko/notes/video-motion-magnification.html#시간-필터는-주파수-부분공간으로의-사영이다-이상적인-경우">7절에서 주파수 사영 계산 보기</a>
 <section id="plant">
 <h2>펌프와 배관 중 어디가 떨릴까?</h2>
 <p>먼저 원본을 재생하자. 왼쪽 전동기 A와 오른쪽 위의 토출 배관 B를 한 화면에 두고 10 Hz와 20 Hz를 번갈아 선택해 보자. 고정된 바닥과 격자가 기준이다.</p>
@@ -48,7 +32,7 @@ nav,.options,.keys,.links{display:flex;gap:.7rem;flex-wrap:wrap}nav{justify-cont
 <details><summary>진동과 배율 계산 방법</summary>
 <p>120 fps에서 전동기에 가로 0.60화소, 배관 굽힘부에 세로 0.48화소의 진폭을 주었다. 각 위치에 지정한 변위에서 선택한 주파수 성분을 찾아 19번 더한다. 각 부품의 최대 진폭은 각각 12화소와 9.6화소가 된다.</p>
 <p>설정한 움직임을 정확히 알 때의 예시다. 영상에서 움직임을 추정하는 알고리즘의 성능은 <a href="/ko/notes/video-motion-magnification.html#motion-test">20절의 별도 시험</a>에서 비교한다. 빈 폴더에 코드를 저장하고 NumPy, opencv-python, libx264를 지원하는 FFmpeg를 설치한 후 <code>python3 plant.py</code>를 실행하면 네 파일이 생긴다.</p></details>
-<div class="links"><a href="/ko/notes/video-motion-magnification.html#motion-field">8절에서 화면 전체의 진동 찾기</a><a href="/ko/notes/video-motion-magnification.html#motion-tower">14절에서 풍력 타워의 움직임 읽기</a></div>
+<div class="links"><a href="/ko/notes/video-motion-magnification.html#motion-field">9절에서 화면 전체의 진동 찾기</a><a href="/ko/notes/video-motion-magnification.html#motion-tower">5절에서 풍력 타워의 움직임 읽기</a></div>
 </section>
 <section id="pair"><h2>두 지점이 함께 움직일까?</h2>
 <p>가운데 두 무늬의 간격에 집중해 보자. 왼쪽 묶음은 입력, 가운데는 학습 모델이 추정한 이동을 10배로 키운 결과, 오른쪽은 정답이다.</p>
@@ -56,11 +40,29 @@ nav,.options,.keys,.links{display:flex;gap:.7rem;flex-wrap:wrap}nav{justify-cont
 <video id="two" controls playsinline muted loop preload="metadata" src="opposed.mp4" aria-label="두 위치의 30 Hz 진동을 입력과 추정과 정답으로 비교"></video>
 <p id="phase" role="status"></p>
 <small>진폭 0.12화소, 초당 240장으로 합성한 48장을 12배 느리게 세 번 반복했다. 무늬는 난수로 만들었다.</small>
-<div class="links"><a href="opposed.mp4" download>역상 MP4 ↓</a><a href="parallel.mp4" download>동상 MP4 ↓</a><a href="/ko/notes/video-motion-magnification.html#motion-learn">17절 학습 과정</a></div></section>
+<div class="links"><a href="opposed.mp4" download>역상 MP4 ↓</a><a href="parallel.mp4" download>동상 MP4 ↓</a><a href="/ko/notes/video-motion-magnification.html#motion-learn">18절 학습 과정</a></div></section>
+<section id="stripe"><h2>같은 줄무늬에서 한 주파수만 키울 수 있을까?</h2>
+<p>주황색 눈금 끝에서 밝은 줄이 얼마나 벗어나는지 보자. 두 화면은 같은 순간이다. 3.5 Hz를 먼저 보고, 배율을 그대로 둔 채 5 Hz로 바꾸면 어느 쪽이 더 멀리 움직일까?</p>
+<div class="options">
+<label>주파수<select id="freq"><option value="35">3.5 Hz</option><option value="50">5 Hz</option></select></label>
+<label>목표 배율<select id="gain"><option>5</option><option selected>10</option></select></label>
+<label>계산 방식<select id="method"><option value="phase">위상 이동</option><option value="linear">밝기 변화</option></select></label>
+</div>
+<div class="keys"><span>원본</span><b id="result">3.5 Hz · 10배</b></div>
+<video id="wave" controls playsinline loop muted preload="metadata" poster="still.jpg" src="phase-35-10.mp4" aria-label="왼쪽 원본과 오른쪽 확대 결과의 동기 비교"></video>
+<small>60 fps로 만든 2초를 8초에 걸쳐 재생한다. 눈금 한 칸은 원본의 4화소다.</small>
+<p id="answer" role="status"></p>
+<div class="links"><a download href="input.mp4">원본 MP4 ↓</a><a download id="save" href="phase-35-10.mp4">현재 비교 MP4 ↓</a><a download href="make.py">파이썬 코드 ↓</a></div>
+<details><summary>직접 계산하고 영상 만들기</summary>
+<p>3.5 Hz의 진폭은 0.50화소, 5 Hz는 0.25화소다. 두 변위를 더한 줄무늬를 만든 뒤 시간축 푸리에 변환의 7번 또는 10번 성분을 고른다. 원본에 이미 한 번 들어 있으므로 10배를 만들려면 선택한 성분을 9번 더한다.</p>
+<p>위상 방식은 줄무늬의 위치를 바꾼다. 밝기 방식은 각 화소의 밝기 변화를 더한다. 밝기가 표시 범위를 넘으면 잘리므로 밝은 줄의 모양도 비교해 보자.</p>
+<p>빈 폴더에 코드를 저장하고 NumPy와 libx264를 지원하는 FFmpeg를 설치한 뒤 <code>python3 make.py</code>를 실행한다. 원본과 여덟 결과가 생긴다. 계산에는 압축 전 배열을 쓴다.</p></details>
+<a href="/ko/notes/video-motion-magnification.html#시간-필터는-주파수-부분공간으로의-사영이다-이상적인-경우">8절에서 주파수 사영 계산 보기</a>
+</section>
 <section><h2>실제 장면과 비교하기</h2><p>연구진이 공개한 영상과 논문, 구현을 따라가 보자. 이 실습실에 저장한 영상은 모두 자체 합성본이다.</p>
 <div class="links"><a href="https://people.csail.mit.edu/mrub/evm/">호흡과 얼굴색 변화 · 2012</a><a href="https://people.csail.mit.edu/nwadhwa/phase-video/">위상 기반 확대 · 2013</a><a href="https://people.csail.mit.edu/nwadhwa/riesz-pyramid/">Riesz 피라미드 · 2014</a><a href="https://www.cv-foundation.org/openaccess/content_cvpr_2015/html/Elgharib_Video_Magnification_in_2015_CVPR_paper.html">큰 움직임 분리 · 2015</a><a href="https://people.csail.mit.edu/tiam/deepmag/">학습 기반 확대 · 2018</a></div>
 <h2>2018년 이후의 여덟 연구</h2>
-<p>전동기와 배관을 한 대의 카메라로 촬영한다면 어떤 방법을 시험해 볼 수 있을까? <a href="/ko/notes/video-motion-magnification.html#motion-next">18절의 비교표</a>에서 입력 조건을 먼저 확인하자.</p>
+<p>전동기와 배관을 한 대의 카메라로 촬영한다면 어떤 방법을 시험해 볼 수 있을까? <a href="/ko/notes/video-motion-magnification.html#motion-next">19절의 비교표</a>에서 입력 조건을 먼저 확인하자.</p>
 <div class="links"><a href="https://www.inf.ufrgs.br/~oliveira/pubs_files/MCM_Riesz/Fontanari_Oliveira_Simultaneous_Motion_and_Intensity_Magnification_low_res.pdf">동시 증폭 · 2021</a><a href="https://github.com/RLado/STB-VMM">STB-VMM · 2023</a><a href="https://github.com/jasdeep-singh-007/Multi-Domain-Learning-for-Motion-Magnification">Multi Domain · 2023</a><a href="https://3d-motion-magnification.github.io/">3D Motion Magnification · 2023</a><a href="https://github.com/ifei17-hfut/FD4MM">FD4MM · 2024</a><a href="https://github.com/OpenImagingLab/emm">이벤트 카메라 · 2024</a><a href="https://arxiv.org/abs/2512.08325">GeoDiffMM · 2025</a><a href="https://arxiv.org/abs/2605.29762">GeoMag · 2026</a></div></section>
 </main>
 <script>
