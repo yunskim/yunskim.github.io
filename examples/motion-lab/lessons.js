@@ -65,7 +65,7 @@ lessons.map=({root,s,hit})=>{
    video.preload='metadata';
    video.load();
    label.textContent=(magnify?hz+' Hz · 20배':'원본')+' · 실제 1초를 8초로 재생';
-   btn.textContent=magnify?'원본 보기':'선택한 진동 20배 보기';
+   btn.textContent=magnify?'원본 보기':'모형 정답 20배 보기';
    root.expanded=magnify;
  }
  btn.disabled=!hz;
@@ -292,6 +292,74 @@ lessons.pipe=()=>{
  return [g+line(210,28,210,136,green,2),''];
 };
 
+// Show synchronized frames from a 4 by 3 sheet without a video seek.
+function still(key,t,y=28){
+ return '<svg x="0" y="'+y+'" width="360" height="202.5" overflow="hidden" viewBox="'+(400*(t%4))+' '+(225*Math.floor(t/4))+' 400 225"><image width="1600" height="675" href="'+lab+'lab-'+key+'.jpg"/></svg>';
+}
+function pair(a,b,t,title,other){
+ return text(180,20,title)+still(a,t)+text(180,254,other)+still(b,t,260);
+}
+lessons.field=({s,t,root})=>{
+ const d=window.motionField,k=s[0],h=s[1]?20:10;
+ if(!d)return ['', '자료를 불러오지 못했습니다. 새로고침해 주세요.'];
+ const key=['input','diff','gx','gy','input','input','input','out'+h][k];
+ let g=pair(key,k===7?'target'+h:'input',t,root.querySelector('select').selectedOptions[0].text,k===7?'합성 정답 · 20배':'같은 시각의 원본');
+ const grid=d['grid'+(k===4?'raw':h)][t];
+ if(k>=4&&k<=6)g+=sum(grid.length/2,i=>{
+   const x=9+i%20*18,y=37+Math.floor(i/20)*18,m=k===6?19*.45:22;
+   const u=grid[2*i]*m/100,v=grid[2*i+1]*m/100;
+   if(Math.hypot(u,v)<1)return '';
+   return '<g transform="translate('+x+' '+y+') rotate('+Math.atan2(v,u)*180/PI+')">'+line(0,0,Math.hypot(u,v),0,'#ffcf64',2)+path('M-3 -3L0 0L-3 3','#ffcf64',1.6).replace('<path','<path transform="translate('+Math.hypot(u,v)+' 0)"')+'</g>';
+ });
+ const [x,y]=d[k===4?'raw':h][t],m=k===6?19:1;
+ return [g,t+'번 · '+(k<4?['첫 장과 비교','밝기 차이 ×6','오른쪽 기울기','아래쪽 기울기'][k]:(k===4?'전체':h+' Hz')+(k===6?' 추가 이동':' 추정')+' · A 가로 '+fmt(x*m,3)+' / B 세로 '+fmt(y*m,3)+'화소'+(k===4||k===5?' (화살표 길이 약 49배)':''))];
+};
+
+lessons.spill=({t,hit})=>{
+ const d=.4+.2*t,v=round(102+51*t);
+ hit(x=>[clip(((x-130)/100-.4)*5,1,5)]);
+ const g=sum(3,i=>{
+   const y=i*92;
+   const vals=[255,i===0?153:Math.min(v,255),i===2?Math.max(0,v-255):0];
+   return text(180,y+18,['입력 · 1배','밝기 덧셈 · '+fmt(t)+'배','실제 이동 · '+fmt(t)+'배'][i])
+    +sum(3,j=>rect(30+100*j,y+26,99,36,'rgb('+Array(3).fill(vals[j]).join(',')+')')+text(80+j*100,y+81,vals[j]))
+    +line(30,y+63,330,y+63)+line(30,y+25,330,y+25)
+    +(i===1?'':line(i?130+d*100:190,y+22,i?130+d*100:190,y+66,rust,3));
+ });
+ return [g,'가운데 계산값 '+v+' · '+(v>255?'255에서 잘림 · 오른쪽 정답 '+(v-255):'두 결과가 같다.')];
+};
+
+lessons.spectrum=({s,t})=>{
+ const j=s[0];
+ return [text(180,20,'선택한 무늬')+still('part'+j,t)+text(180,254,s[1]?'원본':'원본 − 이전 무늬 + 옮긴 무늬')+still(s[1]?'input':'mix'+j,s[1]?0:t,260),
+ (j%2?'아래':'오른쪽')+' '+t+'화소 · '+(s[1]?'아래는 원본':t?'선택한 무늬만 이동':'원본과 일치')];
+};
+
+lessons.temporal=({t,s})=>{
+ const h=s[0]?20:10;
+ const g=sum(3,i=>text(180,i*90+17,['원본','큰 무늬','가는 무늬'][i])+sum(3,j=>'<g transform="translate('+j*121+' '+(23+i*90)+') scale(.323)">'+still(['input','low','high'][i],(t+11+j)%12,0)+'</g>'));
+ return [g+text(180,288,t+'번 · '+h+' Hz')+still(s[1]===3?'input':['coarse','fine','all'][s[1]]+h,t,293),
+ t+'번 · '+['큰 무늬만','가는 무늬만','두 층 모두','원래대로'][s[1]]+(s[1]===3?' 합성':' · 선택한 변화량 ×5')];
+};
+
+lessons.predict=({t,s})=>{
+ const data=window.pumpEpochs;
+ if(!data)return ['', '학습 기록을 읽지 못했습니다. 새로고침해 주세요.'];
+ const i=s[0],a=data.xy[i][t],b=data.xy[3][t];
+ function arrow([u,v],y){
+   const n=Math.hypot(u,v)*108;
+   return '<g transform="translate(180 '+y+') rotate('+Math.atan2(v,u)*180/PI+')">'+dot(0,0,'white',3)+line(0,0,n,0,'#ffcf64',3)+(n>4?path('M'+(n-6)+' -5L'+n+' 0L'+(n-6)+' 5','#ffcf64',3):'')+'</g>';
+ }
+ return [pair('predict'+i,'predict3',t,'예측 · '+data.epochs[i]+'회 학습','정답 · 같은 시각')+arrow(a,194)+arrow(b,426),
+ t+'번 · 가로·세로 예측 '+a.map(v=>fmt(v,3)).join(', ')+'화소 · 정답 '+fmt(b[0],3)+', 0화소'];
+};
+
+lessons.methods=({s,t})=>{
+ const files=['source','coord','brightness','angle'],names=['원본','좌표','밝기','위상'];
+ const a=s[0]+1,b=s[1];
+ return [pair(files[a],files[b],t,names[a],names[b])+line(155,28,155,230,'#ffcf64',1,'4 4')+line(155,260,155,462,'#ffcf64',1,'4 4'),t+'번 · '+names[a]+' / '+names[b]+' · 10 Hz 목표 5배'];
+};
+
 for(const root of document.querySelectorAll('[data-lesson]')){
  const q=tag=>root.querySelector(tag),svg=q('svg'),range=q('input'),selects=[...root.querySelectorAll('select')];
   root.refresh=draw; const play=q('[data-play]'),reset=q('[data-reset]'),status=q('.animation-status');
@@ -306,12 +374,18 @@ for(const root of document.querySelectorAll('[data-lesson]')){
  function draw(){
    const [image,msg]=lessons[root.dataset.motion]({root,t:range?Number(range.value):0,s:selects.map(s=>s.selectedIndex),hit:f=>{pick=f}});
    svg.innerHTML=image;status.textContent=msg;
+   for(const picture of svg.querySelectorAll('image[href*="lab-"]')){
+     picture.onerror=()=>{
+       if(!picture.isConnected)return;
+       stop();status.textContent='그림을 불러오지 못했습니다. 연결을 확인하고 처음으로를 눌러 주세요.';
+     };
+   }
    if(pick){svg.style.touchAction='pan-y';svg.style.cursor='pointer'}
  }
  function change(){stop();draw()}
  function tick(now){
-   if(now-last>=(reduce.matches?240:50)){
-     range.value=+range.value>=+range.max?range.min:Math.min(+range.max,+range.value+(+range.max- +range.min)/(reduce.matches?12:80));
+   if(now-last>=(reduce.matches?260:range.max==="11"?145:50)){
+     range.value=+range.value>=+range.max?range.min:Math.min(+range.max,+range.value+Math.max(+range.step||0,(+range.max- +range.min)/(reduce.matches?12:80)));
      draw();last=now;
    }
    frame=requestAnimationFrame(tick);
@@ -343,3 +417,25 @@ for(const root of document.querySelectorAll('[data-lesson]')){
  change();
 }
 })();
+
+// Use the published plot itself, including its ticks, for a closer reading.
+for(const [file,labels,bounds] of [
+ ['motion.svg',['원본','밝기 확대','정답'],[0,248,484,720]],
+ ['motion-compare.svg',['입력','밝기','위상','정답'],[0,214,381,549,720]]
+]){
+ const img=document.querySelector('img[src$="/'+file+'"]');
+ if(!img)continue;
+ const group=document.createElement('details');
+ group.className='book-animation';group.dataset.motion='detail';
+ group.innerHTML='<summary>그래프 하나씩 크게 보기</summary><div class="animation-controls"><label>그래프 <select>'+labels.map(x=>'<option>'+x+'</option>').join('')+'</select></label></div><div class="motion-detail"></div><p class="animation-status">가로는 위치(화소), 아래로 갈수록 나중 시각(초)이다.</p>';
+ const select=group.querySelector('select'),large=img.cloneNode();
+ large.removeAttribute('id');large.removeAttribute('width');large.removeAttribute('height');
+ group.querySelector('.motion-detail').append(large);
+ function show(){
+  const i=select.selectedIndex,w=bounds[i+1]-bounds[i];
+  large.style.width=72000/w+'%';large.style.marginLeft=-100*bounds[i]/w+'%';
+  large.alt=labels[i]+' 시간과 위치 단면';
+ }
+ select.onchange=show;show();
+ (img.closest('figure')||img.parentElement).after(group);
+}
