@@ -22,7 +22,13 @@ nav,.options,.keys,.links{display:flex;gap:.7rem;flex-wrap:wrap}nav{justify-cont
 #boltLab #next:not(:disabled),#boltLab #playBolt[aria-pressed=true]{background:#00625e;color:#fff}
 #boltLab summary{min-height:44px;padding:.45rem 0}
 #explain{padding:1rem;background:#e5eee8;border-left:4px solid #247566}
-</style></head>
+html.inline body{background:transparent;margin:0;padding:0;max-width:none}
+html.inline footer,html.inline nav,html.inline main>:not(#rebuild),html.inline #rebuild>:not(#boltLab){display:none}
+html.inline #rebuild,html.inline #boltLab{margin:0;padding:0;border:none}
+html.inline #boltLab{display:flow-root;padding-inline:3px}html.inline #boltLab input{margin-inline:0}
+html.inline #boltLab label{min-width:0}
+html.inline #boltLab select{max-width:100%}
+</style><script>if(location.search==='?bolt')document.documentElement.classList.add('inline')</script></head>
 <body>
 <nav><a href="/ko/notes/video-motion-magnification.html">← 영상 확대 노트</a><a href="#rebuild">볼트 재구성 ↓</a><a href="#pair">두 지점 비교 ↓</a><a href="#stripe">줄무늬 ↓</a></nav>
 <main><h1>어느 진동이 커졌을까?</h1>
@@ -119,6 +125,7 @@ nav,.options,.keys,.links{display:flex;gap:.7rem;flex-wrap:wrap}nav{justify-cont
 <div class="links"><a href="https://www.inf.ufrgs.br/~oliveira/pubs_files/MCM_Riesz/Fontanari_Oliveira_Simultaneous_Motion_and_Intensity_Magnification_low_res.pdf">동시 증폭 · 2021</a><a href="https://github.com/RLado/STB-VMM">STB-VMM · 2023</a><a href="https://github.com/jasdeep-singh-007/Multi-Domain-Learning-for-Motion-Magnification">Multi Domain · 2023</a><a href="https://3d-motion-magnification.github.io/">3D Motion Magnification · 2023</a><a href="https://github.com/ifei17-hfut/FD4MM">FD4MM · 2024</a><a href="https://github.com/OpenImagingLab/emm">이벤트 카메라 · 2024</a><a href="https://arxiv.org/abs/2512.08325">GeoDiffMM · 2025</a><a href="https://arxiv.org/abs/2605.29762">GeoMag · 2026</a></div></section>
 </main>
 <script>
+if(!document.documentElement.classList.contains('inline')){
 const el=id=>document.getElementById(id);
 function change(video,file){
  const time=video.currentTime, playing=!video.paused;
@@ -166,6 +173,7 @@ function matchExercise(){
 }
 matchExercise();
 window.addEventListener('hashchange',matchExercise);
+}
 </script><script>
 // One cell is a source pixel. Keep foreground colour premultiplied by coverage.
 (()=>{
@@ -300,6 +308,11 @@ window.addEventListener('hashchange',matchExercise);
    }else if(location.hash==='#rebuild'){
      step.value='1';update();
    }
+ }
+ if(document.documentElement.classList.contains('inline') && window.frameElement){
+   const frame=window.frameElement;
+   new ResizeObserver(()=>{frame.style.height=Math.ceil(get('boltLab').getBoundingClientRect().height+4)+'px'}).observe(get('boltLab'));
+   new IntersectionObserver(entries=>{if(!entries[0].isIntersecting)stop()}).observe(frame);
  }
  window.addEventListener('hashchange',openStage);
  update();
