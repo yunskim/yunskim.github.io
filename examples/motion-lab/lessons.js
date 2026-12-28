@@ -302,8 +302,12 @@ function pair(a,b,t,title,other){
 lessons.field=({s,t,root})=>{
  const d=window.motionField,k=s[0],h=s[1]?20:10;
  if(!d)return ['', '자료를 불러오지 못했습니다. 새로고침해 주세요.'];
- const key=['input','diff','gx','gy','input','input','input','out'+h][k];
- let g=pair(key,k===7?'target'+h:'input',t,root.querySelector('select').selectedOptions[0].text,k===7?'합성 정답 · 20배':'같은 시각의 원본');
+ if(k===7){
+  const values=h===10?'A 가로 14.029 · 정답 11.983':'B 세로 10.879 · 정답 9.265';
+  return [pair('out'+h,'target'+h,t,'⑧ 재구성 · '+h+' Hz','합성 정답 · 20배'),t+'번 화면 · 120장에서 다시 잰 진폭 · '+values+'화소'];
+ }
+ const key=['input','diff','gx','gy','input','input','input'][k];
+ let g=pair(key,'input',t,root.querySelector('select').selectedOptions[0].text,'같은 시각의 원본');
  const grid=d['grid'+(k===4?'raw':h)][t];
  if(k>=4&&k<=6)g+=sum(grid.length/2,i=>{
    const x=9+i%20*18,y=37+Math.floor(i/20)*18,m=k===6?19*.45:22;
@@ -312,7 +316,7 @@ lessons.field=({s,t,root})=>{
    return '<g transform="translate('+x+' '+y+') rotate('+Math.atan2(v,u)*180/PI+')">'+line(0,0,Math.hypot(u,v),0,'#ffcf64',2)+path('M-3 -3L0 0L-3 3','#ffcf64',1.6).replace('<path','<path transform="translate('+Math.hypot(u,v)+' 0)"')+'</g>';
  });
  const [x,y]=d[k===4?'raw':h][t],m=k===6?19:1;
- return [g,t+'번 · '+(k<4?['첫 장과 비교','밝기 차이 ×6','오른쪽 기울기','아래쪽 기울기'][k]:(k===4?'전체':h+' Hz')+(k===6?' 추가 이동':' 추정')+' · A 가로 '+fmt(x*m,3)+' / B 세로 '+fmt(y*m,3)+'화소'+(k===4||k===5?' (화살표 길이 약 49배)':''))];
+ return [g,t+'번 · '+(k<4?['첫 장과 비교','밝기 차이 ×6','오른쪽 기울기','아래쪽 기울기'][k]:(k===4?'전체':h+' Hz')+(k===6?' 추가 이동':' 추정')+' · 영역 중앙값 A 가로 '+fmt(x*m,3)+' / B 세로 '+fmt(y*m,3)+'화소'+(k===4||k===5?' (화살표 길이 약 49배)':''))];
 };
 
 lessons.spill=({t,hit})=>{
@@ -368,6 +372,98 @@ lessons.gaussian=({s,t,hit})=>{
  return ['<svg width="432" height="540" overflow="hidden">'+frame+'</svg>',t+'번 · '+hz+' Hz · 진폭(화소) '+values];
 };
 
+const pump = window.pumpTrace;
+const noPump = ['', '펌프 자료를 읽지 못했습니다. 연결을 확인하고 새로고침해 주세요.'];
+function vector(x,y,u,v,c=rust){
+ const r=Math.hypot(u,v);
+ if(r<.5)return dot(x,y,c,2);
+ const a=Math.min(r*.5,5);
+ return '<g transform="translate('+x+' '+y+') rotate('+Math.atan2(v,u)*180/PI+')">'+line(0,0,r,0,c,2)+path('M'+(r-a)+' -'+a+'L'+r+' 0L'+(r-a)+' '+a,c,2)+'</g>';
+}
+lessons.trace=({t,hit})=>{
+ if(!pump)return noPump;
+ hit(x=>[round(11*clip(x/360))]);
+ const [u,v]=pump.raw[t],a=pump.patch[0][2][2],b=pump.patch[t][2][2];
+ const g=sum(2,j=>text(90+j*180,19,j?t+'번':'첫 장')+sum(25,i=>{
+  const x=5+180*j+i%5*34,y=30+Math.floor(i/5)*34,n=pump.patch[j?t:0][Math.floor(i/5)][i%5];
+  return rect(x,y,34,34,'rgb('+[n,n,n]+')')+text(x+17,y+22,n,n<125?'white':'black');
+ })+'<rect x="'+(73+j*180)+'" y="98" width="34" height="34" fill="none" stroke="#ed802a" stroke-width="3"/>');
+ return [g+text(180,226,'가로 기울기 '+pump.gx+' · 세로 기울기 '+pump.gy)+line(94,261,266,261,muted,1,'4 3')+dot(180,261,blue,3)+vector(180,261,80*u,80*v),
+ t+'번 · 밝기 '+a+' → '+b+' · 한 칸만 보면 가로 '+fmt((a-b)/pump.gx,3)+'화소 · 이웃을 모으면 가로 '+fmt(u,3)+', 세로 '+fmt(v,3)+'화소'];
+};
+
+lessons.atlas=({s,t,hit})=>{
+ if(!pump)return noPump;
+ hit(x=>[round(11*clip(x/360))]);
+ const h=s[0]?20:10,d=pump[h],grid=d.grid[t];
+ const titles=['밝기 진폭 · DN','순간 변위 · 방향과 거리','순간 변위 · 길이만'];
+ let peak=0;
+ const g=sum(3,j=>{
+  const top=j*170+23;
+  return text(180,top-5,titles[j])+'<image x="52" y="'+top+'" width="256" height="144" opacity=".55" href="'+lab+'plant.jpg"/>'+
+  sum(220,i=>{
+   const a=i%20,b=Math.floor(i/20),x=52+(a+.5)*12.8,y=top+(b+.5)*12.8;
+   const [u,v]=grid[b][a],m=Math.hypot(u,v);
+   peak=Math.max(peak,m);
+   if(j===1)return m<.045?'':vector(x,y,12.8*u,12.8*v,'#602400');
+   const radius=clip(j?m:d.light[b][a]/25)*6;
+   return radius<.38?'':dot(x,y,j?blue:rust,radius);
+  });
+ });
+ return [g,h+' Hz · '+t+'번 · 격자에서 가장 긴 변위 '+fmt(peak,3)+'화소'];
+};
+
+lessons.signals=({s,t,hit})=>{
+ if(!pump)return noPump;
+ const j=s[0],h=s[1]?20:10,a=pump.records[j],b=pump[h].signal[j],z=pump.spectrum[j];
+ hit(x=>[round(11*clip((x-26)/308))]);
+ function wave(series,y,title,c){
+  return text(180,y-37,title,c)+line(26,y,334,y)+line(26+28*t,y-30,26+28*t,y+30,muted)+
+   path(sum(12,i=>(i?'L':'M')+(26+28*i)+' '+(y-series[i]*40)),c)+dot(26+28*t,y-series[t]*40,c,4)+
+   text(26,y+38,'0')+text(330,y+38,'11');
+ }
+ const u=b[t];
+ const g=wave(a,56,'검출한 변위 · 화소',blue)+text(180,119,'주파수별 진폭 · 화소')+
+ sum(30,i=>rect(28+i*10,173-68*z[i],8,68*z[i],i+1===h?rust:blue))+
+ line(26,173,330,173)+sum(3,i=>text(122+i*100,193,(i+1)*10+' Hz'))+
+ wave(b,260,h+' Hz만 남긴 변위 · 화소',rust)+text(90,349,j?'B 세로':'A 가로')+
+ line(190,346,300,346,muted)+line(245,308,245,398,muted)+vector(245,346,j?0:u*68,j?u*68:0);
+ return [g,t+'번 · 검출 '+fmt(a[t],3)+' → '+h+' Hz 선택 '+fmt(u,3)+'화소 · 이 주파수의 진폭 '+fmt(z[h-1],3)+'화소'];
+};
+
+lessons.paint=({s,t,hit})=>{
+ if(!pump)return noPump;
+ hit(x=>[round(11*clip(x/360))]);
+ const {rows,delta,pos,base,window:patch,rgb}=pump.render[t],k=s[0]-1;
+ const color=v=>'rgb('+v.join(',')+')';
+ const x=26+(pos[0]-200)*7;
+ let g=text(180,19,'원본 · 228행')+sum(2,j=>sum(45,i=>rect(22.5+i*7,29+j*64,7.1,24,color(rows[j][i]))));
+ g+=vector(180,92,x-180,-38)+text(180,137,'출력 · 222열 228행')+text(180,164,'원본 '+fmt(pos[0],3)+'열 '+fmt(pos[1],3)+'행');
+ const X=31+42*(pos[0]-base[0]),Y=199+42*(pos[1]-base[1]);
+ g+=sum(16,i=>{
+   const a=i%4,b=Math.floor(i/4),v=patch[b][a],n=v[k];
+   return rect(10+42*a,178+42*b,42,42,k<0?color(v):'rgb('+[n,n,n]+')')+
+    (k<0?'':text(31+42*a,205+42*b,n,n<125?'white':'black'));
+ });
+ g+=line(X-10,Y,X+10,Y,'#ff8020',3)+line(X,Y-10,X,Y+10,'#ff8020',3)+
+ text(268,211,'보간한 한 칸')+rect(236,229,64,64,color(rgb))+text(268,320,k<0?rgb.join(' · '):['빨강 ','초록 ','파랑 '][k]+rgb[k]);
+ return [g,t+'번 · 추가 이동 가로 '+fmt(delta[0],3)+', 세로 '+fmt(delta[1],3)+'화소 · 출력 RGB '+rgb.join(', ')];
+};
+
+lessons.audit=({s,hit})=>{
+ const k=s[0],v=[k ? .595 : .735, k ? 12.054 : 14.029],ref=[.6,11.983];
+ hit(()=>[null,1-k]);
+ const g=sum(2,i=>{
+   const y=12+i*158,w=245/(i?15:.85),end=86+w*ref[i];
+   return text(180,y+12,i?'⑨ 출력 · 정답 영상과 비교':'③ 검출 · 모형과 비교')+
+    sum(2,j=>{
+      const n=j?v[i]:ref[i],top=y+30+j*43;
+      return text(42,top+19,j?'측정':'기준')+rect(86,top,n*w,26,j?rust:green)+text(94,top+19,n.toFixed(3),'white','start');
+    })+line(end,y+25,end,y+106,ink,2,'4 3')+text(180,y+132,'절대 오차 '+abs(v[i]-ref[i]).toFixed(3)+'화소');
+ });
+ return [g,(k?'적용 후':'적용 전')+' · 검출 '+v[0]+' / 기준 0.600 · 출력 '+v[1]+' / 기준 11.983화소'];
+};
+
 for(const root of document.querySelectorAll('[data-lesson]')){
  const q=tag=>root.querySelector(tag),svg=q('svg'),range=q('input'),selects=[...root.querySelectorAll('select')];
   root.refresh=draw; const play=q('[data-play]'),reset=q('[data-reset]'),status=q('.animation-status');
@@ -417,8 +513,14 @@ for(const root of document.querySelectorAll('[data-lesson]')){
    change();
  }
  svg.onpointerdown=e=>{if(pick){svg.setPointerCapture(e.pointerId);point(e)}};
- svg.onpointermove=e=>{if(svg.hasPointerCapture(e.pointerId))point(e)};
+ svg.onpointermove=e=>{if(root.dataset.motion!=='audit'&&svg.hasPointerCapture(e.pointerId))point(e)};
  for(const s of selects)s.onchange=change;
+ if(root.dataset.motion==='field'){
+   range.defaultValue='3';range.value=3;
+   const labels=['① 원본','② 밝기 차이','③ 가로 기울기','③ 세로 기울기','③ 두 방향 추정','④·⑤ 주파수 선택','⑥ 추가 이동','⑦·⑧ 재구성·정답'];
+   labels.forEach((v,i)=>selects[0].options[i].text=v);
+   selects[1].onchange=()=>{range.value=selects[1].selectedIndex?2:3;change()};
+ }
  for(const r of root.querySelectorAll('input[type=range]'))r.oninput=change;
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
  if(play)new IntersectionObserver(entries=>{if(!entries[0].isIntersecting)stop()}).observe(root);
