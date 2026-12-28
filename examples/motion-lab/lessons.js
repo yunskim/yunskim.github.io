@@ -360,6 +360,14 @@ lessons.methods=({s,t})=>{
  return [pair(files[a],files[b],t,names[a],names[b])+line(155,28,155,230,'#ffcf64',1,'4 4')+line(155,260,155,462,'#ffcf64',1,'4 4'),t+'번 · '+names[a]+' / '+names[b]+' · 10 Hz 목표 5배'];
 };
 
+lessons.gaussian=({s,t,hit})=>{
+ const hz=s[0]?20:10;
+ const values=s[0]?'9.265 / 10.879 / 9.401':'11.983 / 14.029 / 12.054';
+ hit(x=>[round(11*clip(x/432))]);
+ const frame='<image x="'+(-432*(t%4))+'" y="'+(-540*Math.floor(t/4))+'" width="1728" height="1620" href="'+lab+'lab-three'+hz+'.jpg"/>';
+ return ['<svg width="432" height="540" overflow="hidden">'+frame+'</svg>',t+'번 · '+hz+' Hz · 진폭(화소) '+values];
+};
+
 for(const root of document.querySelectorAll('[data-lesson]')){
  const q=tag=>root.querySelector(tag),svg=q('svg'),range=q('input'),selects=[...root.querySelectorAll('select')];
   root.refresh=draw; const play=q('[data-play]'),reset=q('[data-reset]'),status=q('.animation-status');
