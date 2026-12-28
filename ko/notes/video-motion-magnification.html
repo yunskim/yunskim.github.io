@@ -1491,6 +1491,7 @@ body:has(#motion-first) div.sourceCode{overflow-x:auto}
 [data-lesson] input[type=file]{display:block;width:100%;max-width:100%;font:inherit}
 .motion-code{max-width:var(--reading-width);margin:1rem 0}
 .motion-code summary,[data-lesson] summary{color:#246454;cursor:pointer;min-height:44px;line-height:1.6;padding:.45rem 0;box-sizing:border-box}
+[data-motion=gaussian] > svg{overflow:hidden;max-height:52vh;width:100%}
 [data-motion=map] .animation-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 .4rem}
 [data-motion=map] .animation-controls>:not(label){grid-column:1/-1}
 [data-motion=map] select{display:block;width:100%}
@@ -2703,6 +2704,96 @@ NumPy, OpenCV와 FFmpeg를 준비한다.</p>
 href="../../examples/motion-lab/lab-track.py" class="related-reference"
 data-preview="none" download="lab-track.py">위치 추적 코드</a>로 다섯
 영상을 같은 조건에서 다시 확인할 수 있다.</p>
+<h4 id="motion-gaussian">9.4 20배로 설정했는데 왜 더 멀리 갔을까?</h4>
+<p><strong>화살표가 길었을까, 그리는 과정에서 더 밀렸을까?</strong> 한
+가지씩 바꿔 보자. 이번에는 모형을 만들 때 정해 둔 정확한 변위를 화살표
+자리에 넣었다. 현재 프레임에서 19배만큼 더 옮기는 계산, 파일 저장과 위치
+추적은 그대로 두었다. 아래 표의 숫자는 완성한 영상에서 다시 읽은
+진폭이다. 단위는 화소다.</p>
+<table>
+<thead>
+<tr>
+<th>위치</th>
+<th style="text-align: right;">정답 영상</th>
+<th style="text-align: right;">추정한 화살표</th>
+<th style="text-align: right;">정확한 화살표</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>전동기</td>
+<td style="text-align: right;">11.983</td>
+<td style="text-align: right;">14.029</td>
+<td style="text-align: right;">11.966</td>
+</tr>
+<tr>
+<td>배관</td>
+<td style="text-align: right;">9.265</td>
+<td style="text-align: right;">10.879</td>
+<td style="text-align: right;">9.250</td>
+</tr>
+</tbody>
+</table>
+<p>전동기에서 2화소 넘게 벌어졌던 차이가 약 0.016화소로 줄었다. 배관도
+차이가 약 0.015화소만 남았다. 두 장면에서 먼저 손볼 곳은 검출이다. 남은
+차이에는 이미 한 번 그린 원본을 다시 읽는 과정과 압축, 위치 추적의
+영향이 함께 들어 있다.</p>
+<p><strong>왜 선명한 모서리에서 더 크게 읽었을까?</strong> 7절에서는 첫
+장의 밝기 곡선에 접선을 그어 이동을 추정했다. 곡선이 급하게 휘면 반
+화소만 가도 실제 밝기와 접선이 예측한 밝기가 다를 수 있다. 예컨대 한
+화소에 50씩 밝아지는 것으로 읽었는데 0.6화소 이동으로 밝기가 36
+줄었다면, 접선으로 거꾸로 계산한 거리는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>36</mn><mi>/</mi><mn>50</mn><mo>=</mo><mn>0.72</mn></mrow><annotation encoding="application/x-tex">36/50=0.72</annotation></semantics></math>화소다.</p>
+<p>실제로 전동기에서 같은 거리만큼 움직이는 부분 중 가로로 읽을 때
+밝기가 급하게 바뀌는 곳을 골랐다. 10 Hz로 움직인 크기의 중앙값은
+0.735화소였다. 모형의 0.600보다 컸다. 앞서 본 0.652는 전동기 안쪽의 넓은
+영역을 한 순간에 읽은 값이다. 어느 화소를 뽑았는지에 따라 대표값이
+달라진다.</p>
+<p><strong>화면을 흐리게 만들지 않고도 경사를 완만하게 할 수
+있을까?</strong> 검출용 사본에서만 가까운 화소에 더 큰 가중치를 주어
+평균했다. 이것이 가우시안 필터다. 가로세로 9칸, 표준편차 1.5화소로
+정했다. 이 사본에서 구한 화살표로 선명한 원본의 색을 읽었다.</p>
+<p>아래 그림에서 3번 프레임에 멈춰 노란 점선과 M의 왼쪽 획 사이를 보자.
+어느 쪽이 정답과 가까운가? 배관으로 바꾸고 2번에서 십자 표시의 높이를
+비교하자.</p>
+<figure id="fig-motion-gaussian" class="numbered-figure caption-below">
+<div class="book-animation" data-motion="gaussian" data-lesson>
+<svg viewBox="0 0 432 540" role="img" aria-label="위에서부터 합성 정답, 필터 적용 전, 검출에만 필터를 적용한 뒤의 같은 시각"><text x="12" y="32">아래의 비교 영상도 볼 수 있다.</text></svg>
+<div class="animation-controls">
+<label>관찰 위치 <select><option selected>전동기 · 10 Hz</option><option>배관 · 20 Hz</option></select></label>
+<label>프레임 번호 <input type="range" min="0" max="11" step="1" value="3"></label>
+<div class="animation-buttons"><button type="button" data-play>재생</button><button type="button" class="animation-secondary" data-reset>처음으로</button></div>
+<p class="animation-status" role="status"></p>
+</div></div>
+<figcaption><p><a href="#fig-motion-gaussian" class="figure-number">그림
+10</a> 같은 위치를 같은 크기로 잘라 첫 12장을 맞췄다. 위에서부터 정답,
+적용 전, 적용 후다. 점선은 움직이지 않는다. 조작부에 표시한 수치는
+120장을 모두 추적한 진폭이다.</p></figcaption>
+</figure>
+<p>전동기의 추정 진폭은 같은 경계에서 0.735에서 0.595화소로 바뀌었다.
+20배로 그린 뒤 정답 영상과의 차이는 2.046에서 0.071화소로 줄었다.
+배관에서도 1.614에서 0.135화소로 줄었다. 이 차이는 반올림 전의 수로
+계산했다.</p>
+<p>120장을 한 화면에서 이어 보려면 <a
+href="../../examples/motion-lab/lab-three10.mp4"
+class="related-reference" data-preview="none"
+download="lab-three10.mp4">전동기 세 장면</a>과 <a
+href="../../examples/motion-lab/lab-three20.mp4"
+class="related-reference" data-preview="none"
+download="lab-three20.mp4">배관 세 장면</a>을 열자. 전체 구도는 <a
+href="../../examples/motion-lab/lab-soft10.mp4"
+class="related-reference" data-preview="none"
+download="lab-soft10.mp4">적용 후 전동기</a>와 <a
+href="../../examples/motion-lab/lab-soft20.mp4"
+class="related-reference" data-preview="none"
+download="lab-soft20.mp4">적용 후 배관</a>에서 볼 수 있다. <a
+href="../../examples/motion-lab/lab-gaussian.py"
+class="related-reference" data-preview="none"
+download="lab-gaussian.py">비교 영상 생성 코드</a>도 내려받을 수
+있다.</p>
+<p>그러면 처음부터 모든 영상을 흐리게 하면 될까? 작은 나사산이 사라지면
+경사를 읽을 단서도 사라진다. <span>24절의 추가 실험</span>에서 무늬를
+바꾸어 이 예상을 시험한다.</p>
 <p><strong>이제 처음 그림을 시험 조건으로 쓰자.</strong> 양끝의 방향은
 반대이고, 가운데는 고정되어야 하며, 세 곳 모두 화면에 남아야 한다. 보간
 범위를 지나치게 넓히면 서로 따로 움직이는 두 부품의 경계를 넘어 옆
@@ -2820,7 +2911,7 @@ X_k=\sum_{j=1}^k\sigma_j u_j w_j^*,\\
 <div class="animation-controls">
 <p class="animation-status" role="status"></p></div></div>
 <figcaption><p><a href="#fig-motion-quarter" class="figure-number">그림
-10</a> 두 파형을 각각 자기 진폭으로 나누어 그렸다. 주기가 같아도 가장 큰
+11</a> 두 파형을 각각 자기 진폭으로 나누어 그렸다. 주기가 같아도 가장 큰
 시각은 한 주기의 ¼만큼 다르다.</p></figcaption>
 </figure>
 <p>그렇다면 소리를 어디에 쓸 수 있을까? 마이크에서 두드러진 주파수를
@@ -3045,7 +3136,7 @@ class="related-reference" data-preview="none">볼트 실습 5단계</a>를 열�
 <div class="animation-controls">
 <p class="animation-status" role="status"></p></div></div>
 <figcaption><p><a href="#fig-motion-readback" class="figure-number">그림
-11</a> 거리를 비교해 더 가까운 12열의 밝기에 0.8을, 13열에는 0.2를
+12</a> 거리를 비교해 더 가까운 12열의 밝기에 0.8을, 13열에는 0.2를
 곱한다.</p></figcaption>
 </figure>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo stretchy="false" form="prefix">(</mo><mn>12.2</mn><mo stretchy="false" form="postfix">)</mo><mo>≃</mo><mn>0.8</mn><mo>×</mo><mn>100</mn><mo>+</mo><mn>0.2</mn><mo>×</mo><mn>150</mn><mo>=</mo><mn>110</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">I(12.2)\simeq0.8\times100+0.2\times150=110.</annotation></semantics></math></p>
@@ -3232,7 +3323,7 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb4-1"><a hr
 <div class="animation-controls"><label>가로·세로 축소 비율 <select><option>½</option><option selected>¼</option><option>⅛</option><option>1/16</option></select></label><label>다시 더할 잔차 (%) <input type="range" min="0" max="100" step="1" value="100"></label><div class="animation-buttons"><button type="button" class="animation-secondary" data-reset>처음으로</button></div>
 <p class="animation-status" role="status"></p></div><details><summary>내 사진으로 계산하기</summary><label>사진 선택 <input type="file" accept="image/*"></label><p>이 페이지 안에서만 계산한다. 가운데를 16 대 9로 잘라 320×180화소로 읽는다. ‘처음으로’를 누르면 펌프 모형으로 돌아간다.</p><p data-photo role="status"></p></details></div>
 <figcaption><p><a href="#fig-motion-pyramid" class="figure-number">그림
-12</a> 저해상도 영상을 원래 크기로 늘린 뒤 차이를 구했다. 잔차가 0이면
+13</a> 저해상도 영상을 원래 크기로 늘린 뒤 차이를 구했다. 잔차가 0이면
 중간 회색, 양수면 밝게, 음수면 어둡게 표시한다. 복원할 때는 표시용
 회색을 더하지 않는다.</p></figcaption>
 </figure>
@@ -3269,7 +3360,7 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb4-1"><a hr
 <div class="animation-controls"><label>시간 필터 <select><option selected>10 Hz</option><option>20 Hz</option></select></label><label>변화를 더할 층 <select><option>큰 무늬만</option><option>가는 무늬만</option><option selected>두 층 모두</option><option>더하지 않음</option></select></label><label>프레임 번호 <input type="range" min="0" max="11" step="1" value="2"></label><div class="animation-buttons"><button type="button" data-play>재생</button><button type="button" class="animation-secondary" data-reset>처음으로</button></div>
 <p class="animation-status" role="status"></p></div></div>
 <figcaption><p><a href="#fig-motion-temporal" class="figure-number">그림
-13</a> 세 열 가운데 시각을 아래에 크게 그렸다. 끝에서는 처음으로
+14</a> 세 열 가운데 시각을 아래에 크게 그렸다. 끝에서는 처음으로
 돌아간다. 잔차는 보이도록 대비를 여덟 배 높여 회색 위에
 그렸다.</p></figcaption>
 </figure>
@@ -3513,7 +3604,7 @@ Hessian이 큰 곳에서 근사 오차가 커지는 이유다. 카메라 자체�
 <div class="animation-controls"><label>오른쪽으로 옮길 거리 (화소) <input type="range" min="0" max="2" step="0.01" value="1"></label><div class="animation-buttons"><button type="button" data-play>재생</button><button type="button" class="animation-secondary" data-reset>처음으로</button></div>
 <p class="animation-status" role="status"></p></div></div>
 <figcaption><p><a href="#fig-motion-phase" class="figure-number">그림
-14</a> 파란 점은 반지름 1인 원을 따라 돌고, 주황 점은 오른쪽 접선을 따라
+15</a> 파란 점은 반지름 1인 원을 따라 돌고, 주황 점은 오른쪽 접선을 따라
 움직인다. 아래 두 줄의 밝기는 같은 눈금으로 표시했다.</p></figcaption>
 </figure>
 <p>아래쪽 줄무늬에서 가장 밝은 곳을 비교해 보자. 처음에는 두 꼭대기가
@@ -3657,7 +3748,7 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a hr
 <div class="animation-controls"><label>무늬 <select><option>굵은 세로</option><option>굵은 가로</option><option selected>가는 세로</option><option>가는 가로</option></select></label><label>아래 장면 <select><option selected>재합성</option><option>원본</option></select></label><label>이동 거리 <input type="range" min="0" max="11" step="1" value="4"></label><div class="animation-buttons"><button type="button" data-play>재생</button><button type="button" class="animation-secondary" data-reset>처음으로</button></div>
 <p class="animation-status" role="status"></p></div></div>
 <figcaption><p><a href="#fig-motion-spectrum" class="figure-number">그림
-15</a> 위는 선택한 성분에 표시용 회색을 더하고 대비를 두 배로 높였다.
+16</a> 위는 선택한 성분에 표시용 회색을 더하고 대비를 두 배로 높였다.
 아래는 원래 대비로 합친다. 이동 거리는 원본 화소
 단위다.</p></figcaption>
 </figure>
@@ -3738,7 +3829,7 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a hr
 <div class="animation-controls"><label>왕복 횟수 <input type="range" min="0" max="8" step="1" value="2"></label><div class="animation-buttons"><button type="button" class="animation-secondary" data-reset>처음으로</button></div>
 <p class="animation-status" role="status"></p></div></div>
 <figcaption><p><a href="#fig-motion-blur" class="figure-number">그림
-16</a> 위는 원본을 다시 읽은 결과다. 아래는 이동할 때마다 직전 결과에서
+17</a> 위는 원본을 다시 읽은 결과다. 아래는 이동할 때마다 직전 결과에서
 이웃 둘을 반씩 섞었다. 첫 왕복 뒤 밝기 1은 ¼, ½, ¼로
 나뉜다.</p></figcaption>
 </figure>
@@ -3775,7 +3866,7 @@ class="related-reference" data-preview="none">볼트 실습 7단계</a>에서 �
 <div class="animation-controls"><label>위 <select><option>좌표</option><option selected>밝기</option><option>위상</option></select></label><label>아래 <select><option selected>원본</option><option>좌표</option><option>밝기</option><option>위상</option></select></label><label>프레임 번호 <input type="range" min="0" max="11" step="1" value="3"></label><div class="animation-buttons"><button type="button" data-play>재생</button><button type="button" class="animation-secondary" data-reset>처음으로</button></div>
 <p class="animation-status" role="status"></p></div></div>
 <figcaption><p><a href="#fig-motion-methods" class="figure-number">그림
-17</a> 같은 120장에서 전동기 일부를 잘라 10 Hz만 다섯 배로 설정했다.
+18</a> 같은 120장에서 전동기 일부를 잘라 10 Hz만 다섯 배로 설정했다.
 고정된 세로선은 위치를 비교하는 눈금이다.</p></figcaption>
 </figure>
 <p>세 계산에서 바뀐 양을 짚어 보자. 좌표 방식은 잘라낸 영역이 함께
@@ -3865,7 +3956,7 @@ class="related-reference" data-preview="none">볼트 실습 7단계</a>에서 �
 <div class="animation-controls"><label>연구 <select><option selected>2012 · 선형</option><option>2013 · 위상</option><option>2014 · Riesz</option><option>2015 · 큰 운동</option><option>2018 · 학습</option></select></label><div class="animation-buttons"><button type="button" class="animation-secondary" data-reset>처음으로</button></div>
 <p class="animation-status" role="status"></p></div></div>
 <figcaption><p><a href="#fig-motion-route" class="figure-number">그림
-18</a> 연도를 바꾸면 각 연구에서 주목할 단계가 주황색으로 표시된다. 네
+19</a> 연도를 바꾸면 각 연구에서 주목할 단계가 주황색으로 표시된다. 네
 칸은 비교를 위한 요약이다.</p></figcaption>
 </figure>
 <p><strong>비교의 기준:</strong> 15.2절의 중심 명제
@@ -4239,7 +4330,7 @@ Y_n(x)&amp;=F(x-Gu_n).
 <div class="animation-controls"><label>학습 자료를 읽은 횟수 <input type="range" min="0" max="50" step="1" value="9"></label><div class="animation-buttons"><button type="button" data-play>재생</button><button type="button" class="animation-secondary" data-reset>처음으로</button></div>
 <p class="animation-status" role="status"></p></div></div>
 <figcaption><p><a href="#fig-motion-learn" class="figure-number">그림
-19</a> 고정 위치 모델의 실제 학습 기록이다. 세로축은 두 방향의 오차를
+20</a> 고정 위치 모델의 실제 학습 기록이다. 세로축은 두 방향의 오차를
 제곱해 평균한 뒤 제곱근을 취한 값(RMSE)이다. 0회는 학습
 전이다.</p></figcaption>
 </figure>
@@ -4257,7 +4348,7 @@ class="related-reference" data-preview="none">볼트를 옮긴 과정</a>처럼
 <div class="animation-controls"><label>학습 단계 <select><option>학습 전</option><option>1회</option><option selected>9회 · 검증 최저</option></select></label><label>프레임 번호 <input type="range" min="0" max="11" step="1" value="3"></label><div class="animation-buttons"><button type="button" data-play>재생</button><button type="button" class="animation-secondary" data-reset>처음으로</button></div>
 <p class="animation-status" role="status"></p></div></div>
 <figcaption><p><a href="#fig-motion-predict" class="figure-number">그림
-20</a> 같은 초기값과 자료로 50회 다시 학습했다. 검증 오차가 가장 작은
+21</a> 같은 초기값과 자료로 50회 다시 학습했다. 검증 오차가 가장 작은
 9회를 선택한 뒤 펌프에 적용했다. 화살표는 화면에서 보이는 거리의 세
 배다.</p></figcaption>
 </figure>
@@ -4416,7 +4507,7 @@ Hz를 선택하는 조작과 구분하자.</p>
 <img src="../../assets/notes/video-motion-demo/motion.svg"
 alt="시간-위치 단면: 원 영상, 선형 확대, 정확한 10배 이동" />
 <figcaption><a href="#fig-note-video-motion-magnification-motion"
-class="figure-number">그림 21</a> 시간-위치 단면: 원 영상, 선형 확대,
+class="figure-number">그림 22</a> 시간-위치 단면: 원 영상, 선형 확대,
 정확한 10배 이동</figcaption>
 </figure>
 <p>위 그림의 세 패널에서 가로는 공간, 세로는 시간이다. 밝은 띠가
@@ -4577,7 +4668,7 @@ class="related-reference" data-preview="none">19절</a>의 연구를 순서대�
 alt="같은 두 진동을 넣은 줄무늬의 시간과 위치 비교" />
 <figcaption><a
 href="#fig-note-video-motion-magnification-motion-compare"
-class="figure-number">그림 22</a> 같은 두 진동을 넣은 줄무늬의 시간과
+class="figure-number">그림 23</a> 같은 두 진동을 넣은 줄무늬의 시간과
 위치 비교</figcaption>
 </figure>
 <p>Python에서 NumPy, SciPy, Matplotlib을 준비하고 아래 코드 블록을
@@ -5271,7 +5362,7 @@ href="https://developer.apple.com/documentation/avfoundation/avassetwriter">AVAs
 <div class="animation-controls"><label>구현 <select><option>2012 Linear</option><option>2013 Phase</option><option>2014 Riesz</option><option>2015 Layers</option><option>2018 Learned</option><option>2021 Joint</option><option>2023 STB-VMM</option><option selected>2023 Multi D1</option><option>2024 FD4MM</option><option>2025 GeoDiffMM</option><option>2026 GeoMag</option></select></label><label>주파수 <select><option selected>3 Hz</option><option>5 Hz</option><option>7 Hz</option></select></label><div class="animation-buttons"><button type="button" class="animation-secondary" data-reset>처음으로</button></div>
 <p class="animation-status" role="status"></p></div></div>
 <figcaption><p><a href="#fig-motion-bench" class="figure-number">그림
-23</a> 측정한 주파수와 배율로 그린 비교용 정현파다. 위상은 맞추고 시간은
+24</a> 측정한 주파수와 배율로 그린 비교용 정현파다. 위상은 맞추고 시간은
 1초로 고정했다. 아래 막대는 다른 실험에서 얻은 정지 잡음이다. 표는 세
 주파수의 평균이다.</p></figcaption>
 </figure>
@@ -5443,6 +5534,90 @@ Hz라서 세 입력 주파수는 모두 눈금에 놓인다. 이 조건에서는
 시간은 다른 양이다. 입력 해상도와 장수를 고정하고 영상 읽기, 분석, 다시
 그리기, 저장을 따로 시간 재어 보자. 어떤 단계가 가장 오래 걸릴지는
 기기와 파일에 따라 달라진다.</p>
+<p><span id="motion-gaussian-test"><strong>가우시안 필터는 다른
+무늬에서도 도움이 될까?</strong></span></p>
+<p>9절의 펌프와 같은 필터를 방금 본 96편에 적용했다. 이번에는 동영상마다
+정해 둔 주파수와 목표 배율을 그대로 썼다. 정답 영상과 결과 영상에서 같은
+방향의 진폭을 읽고 두 값의 차이에 절댓값을 취했다. 두 진동이 섞인 영상은
+두 오차의 평균을 한 편의 오차로 삼았다. 아래 표의 단위는 화소다.</p>
+<table>
+<thead>
+<tr>
+<th>무늬</th>
+<th style="text-align: right;">오차가 줄어든 수</th>
+<th style="text-align: right;">적용 전</th>
+<th style="text-align: right;">적용 후</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>합성 무늬</td>
+<td style="text-align: right;">14/47</td>
+<td style="text-align: right;">0.045</td>
+<td style="text-align: right;">0.084</td>
+</tr>
+<tr>
+<td>금속 부품 사진</td>
+<td style="text-align: right;">1/47</td>
+<td style="text-align: right;">0.297</td>
+<td style="text-align: right;">0.680</td>
+</tr>
+<tr>
+<td>합계</td>
+<td style="text-align: right;">15/94</td>
+<td style="text-align: right;">0.171</td>
+<td style="text-align: right;">0.382</td>
+</tr>
+</tbody>
+</table>
+<p>각 무리에서 한 편씩은 필터 적용 후 가장 닮은 위치가 검색 창 끝에
+걸렸다. 그 너머로 얼마나 움직였는지 확인할 수 없어 두 편은 표의 양쪽
+평균에서 함께 뺐다. 화면을 그리기 전의 검출값도 따로 확인했다. 가운데
+영역의 대표 변위로 읽은 진폭을 모형에 넣은 값과 비교하면 96편 중
+7편에서만 오차가 줄었다.</p>
+<p><strong>펌프와 다른 이유가 영상을 만든 방법에도 있을까?</strong>
+자동차 엔진, 크레인, 금속 연결구의 정지 사진에 알려진 진동을 넣었다. 각
+사진에 10·20 Hz, 가로·세로, 진폭 0.20·0.48·0.60화소를 조합하면 열두
+조건이 된다. 120 fps로 1초씩 만들고 목표를 20배로 고정했다. 두 화소
+사이를 읽을 때 가까운 두 값을 직선으로 잇는 경우와 주변 네 값을 이용해
+곡선으로 잇는 경우를 각 축에서 비교했다.</p>
+<table>
+<thead>
+<tr>
+<th>합성할 때 쓴 보간</th>
+<th style="text-align: right;">개선 조건</th>
+<th style="text-align: right;">적용 전</th>
+<th style="text-align: right;">적용 후</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>쌍선형</td>
+<td style="text-align: right;">12/36</td>
+<td style="text-align: right;">0.672</td>
+<td style="text-align: right;">1.731</td>
+</tr>
+<tr>
+<td>쌍삼차</td>
+<td style="text-align: right;">30/36</td>
+<td style="text-align: right;">1.892</td>
+<td style="text-align: right;">1.654</td>
+</tr>
+</tbody>
+</table>
+<p>왜 30번이나 좋아졌는데 평균은 조금만 줄었을까? 쌍삼차 조건에서 엔진과
+크레인은 각각 열두 번 모두 좋아졌다. 금속 연결구는 여섯 번 좋아졌지만 이
+사진의 평균 오차는 0.800에서 3.446화소로 커졌다. 몇 번 나아졌는지와 한
+번 틀릴 때 얼마나 크게 틀리는지를 함께 봐야 한다.</p>
+<p>이 72개는 같은 세 사진에 다른 운동과 보간을 적용한 조건이다. 실제
+현장에서 촬영한 72대의 설비로 해석하면 안 된다. 필터를 고를 때는
+확인하려는 무늬가 남는지 살피고 정답을 아는 짧은 구간에서 적용 전후의
+진폭을 먼저 비교하자. <a
+href="../../examples/motion-lab/lab-gaussian.csv"
+class="related-reference" data-preview="none"
+download="lab-gaussian.csv">표본별 오차 자료</a>에서 before와 after는
+출력 오차, detection으로 시작하는 두 열은 검출 오차다. nan은 추적에
+실패한 값이다.</p>
 <p>합성 시험에서는 우리가 정한 진폭과 비교할 수 있었다. 손으로 흔든
 물체처럼 정답을 모를 때는 서로 다른 두 관찰이 어디까지 일치하는지 확인해
 보자.</p>
@@ -5661,7 +5836,7 @@ href="https://tlo.mit.edu/industry-entrepreneurs/available-technologies/complex-
 <div class="animation-controls">
 <p class="animation-status" role="status"></p></div></div>
 <figcaption><p><a href="#fig-motion-pipe" class="figure-number">그림
-24</a> 배관을 옆에서 본 모형이다. 확대 영상의 중심에서 한쪽 끝까지는
+25</a> 배관을 옆에서 본 모형이다. 확대 영상의 중심에서 한쪽 끝까지는
 9.6화소, 두 끝 사이는 19.2화소다.</p></figcaption>
 </figure>
 <p>모형을 만든 우리는 배율을 알고 있었다. 현장에서는 24절에서 보았듯이
@@ -5683,7 +5858,7 @@ href="https://tlo.mit.edu/industry-entrepreneurs/available-technologies/complex-
 <div class="animation-controls"><label>시각 (초) <input type="range" min="0" max="1" step="0.01" value="0.65"></label><div class="animation-buttons"><button type="button" data-play>재생</button><button type="button" class="animation-secondary" data-reset>처음으로</button></div>
 <p class="animation-status" role="status"></p></div></div>
 <figcaption><p><a href="#fig-motion-paths" class="figure-number">그림
-25</a> 밝은 띠가 오른쪽으로 일정하게 움직이는 모형이다. 점선으로 표시한
+26</a> 밝은 띠가 오른쪽으로 일정하게 움직이는 모형이다. 점선으로 표시한
 한 시각을 따라가면 그때의 한 줄 영상이 나온다.</p></figcaption>
 </figure>
 <p>처음 밝기가
