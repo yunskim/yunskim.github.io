@@ -1824,7 +1824,8 @@ function courseMap(){
   const names=['수와 연산','선형대수','데이터 분석','극한과 연속','함수','미적분','미적분 응용','특수함수','함수공간','확률과 통계','경계값 문제','미분형식','대칭과 표현','장과 시공간']
   const groups=volumes.map((_,v)=>ids.filter(id=>book.get(id)[2]===v+1))
   const cells=new Map(), bands=[], tiles=new Map()
-  let picked='', opened=-1
+  const arrows=get('arrows'), board=get('map'), layer=get('lines')
+  let picked='', opened=-1, shown=[]
   for(const [key,label] of courses){
     for(const menu of [first,second])menu.append(element('option',{value:key},label))
   }
@@ -1838,7 +1839,7 @@ function courseMap(){
     const btn=element('button',{type:'button',class:'cm-tile','data-ch':id,tabindex:n?-1:0,title:title(id)},id)
     btn.onclick=()=>{
       focusChapter(btn)
-      picked=id
+      picked=picked===id?'':id
       paint()
       if(panel.contains(btn))detail.scrollIntoView({block:'nearest'})
     }
@@ -1881,7 +1882,7 @@ function courseMap(){
     label.append(element('b',{},(v+1)+'편'),element('span',{},names[v]))
     const grid=element('div',{class:'cm-grid'})
     const ns='http://www.w3.org/2000/svg', svg=document.createElementNS(ns,'svg')
-    const height=Math.ceil(group.length/19)*12
+    const height=Math.ceil(group.length/19)*22
     svg.setAttribute('class','cm-mini')
     svg.setAttribute('aria-hidden','true')
     svg.setAttribute('viewBox','0 0 304 '+height)
@@ -1892,7 +1893,7 @@ function courseMap(){
       tiles.set(id,btn)
       grid.append(btn)
       const box=document.createElementNS(ns,'rect')
-      for(const [key,val] of Object.entries({x:n%19*16+1,y:Math.floor(n/19)*12+1,width:14,height:10,rx:1.6}))box.setAttribute(key,val)
+      for(const [key,val] of Object.entries({x:n%19*16+2.5,y:Math.floor(n/19)*22+6,width:11,height:10,rx:1.6}))box.setAttribute(key,val)
       cells.set(id,box)
       svg.append(box)
     })
@@ -1902,9 +1903,121 @@ function courseMap(){
     row.append(label,grid,svg,toggle)
     get('map').append(row)
   })
+  function relations(id,edges){
+    const parts=[]
+    for(const solid of [true,false]){
+      const links=edges.filter(e=>e.solid===solid)
+      const before=links.filter(e=>e.to===id).map(e=>e.from)
+      const after=links.filter(e=>e.from===id).map(e=>e.to)
+      if(before.length)parts.push((solid?'선행 ':'추천 선행 ')+before.join(', ')+'장')
+      if(after.length)parts.push((solid?'후속 ':'추천 후속 ')+after.join(', ')+'장')
+    }
+    return parts.join(' · ')||'이 과정 안에서 직접 이어지는 장이 없다.'
+  }
+  // Keep an explicit prerequisite unless an entirely solid path replaces it.
+  function overview(edges){
+    return edges.filter(edge=>{
+      const seen=new Set([edge.from])
+      for(const id of seen)for(const e of edges){
+        if(e!==edge&&e.from===id&&(!edge.solid||e.solid))seen.add(e.to)
+      }
+      return !seen.has(edge.to)
+    })
+  }
+  function drawArrows(){
+    layer.replaceChildren()
+    if(!shown.length||!board.clientWidth)return
+    const mini=!tiles.get(ids[0]).offsetWidth
+    const nodes=mini?cells:tiles
+    const origin=board.getBoundingClientRect()
+    function pos(id){
+      const r=nodes.get(id).getBoundingClientRect()
+      return {x:r.left-origin.left+r.width/2,y:r.top-origin.top+r.height/2,w:r.width/2,h:r.height/2}
+    }
+    const start=pos(ids[0]).x, pitch=pos(ids[1]).x-start
+    const size=mini?3.6:5.5
+    const lanes=[],columns=[]
+    const routes=shown.map(e=>{
+      const a=pos(e.from),b=pos(e.to)
+      const dy=Math.sign(b.y-a.y)
+      const near=!dy&&Math.abs(a.x-b.x)<1.1*pitch
+      return {...e,a,b,dy,near}
+    })
+    // Separate the tips where several arrows enter the same chapter.
+    for(const key of ['a','b'])for(const r of routes){
+      if(r.near)continue
+      const other=key==='a'?'b':'a'
+      const peers=routes.filter(t=>!t.near&&t[key].x===r[key].x&&t[key].y===r[key].y)
+        .sort((t,u)=>t[other].x-u[other].x)
+      r[key].offset=r[key].w*1.65*((peers.indexOf(r)+.5)/peers.length-.5)
+    }
+    function lane(y,side,x1,x2){
+      const l=Math.min(x1,x2),r=Math.max(x1,x2)
+      const options=[6,10,14,18].map(d=>y+side*d*(mini ? .66 : 1))
+      const used=options.find(y=>!lanes.some(v=>Math.abs(v.y-y)<3&&l<v.r&&r>v.l))||options[0]
+      lanes.push({l,r,y:used})
+      return used
+    }
+    // Travel between columns when crossing a row, never through a chapter.
+    function gutter(a,b){
+      const choices=Array.from({length:18},(_,i)=>start+(i+.5)*pitch)
+      const score=x=>Math.abs(a.x-x)+Math.abs(b.x-x)*1.1+
+        (routes.some(r=>r.near&&Math.abs((r.a.x+r.b.x)/2-x)<1&&
+          (r.a.y-a.y)*(r.a.y-b.y)<0)?pitch*3:0)+
+        (columns.includes(x)?pitch*4:0)
+      const x=choices.sort((l,r)=>score(l)-score(r))[0]
+      columns.push(x)
+      return x
+    }
+    function route({from,to,solid,a,b,dy,near}){
+      const dx=Math.sign(b.x-a.x)
+      let d,angle,x=b.x,y=b.y
+      if(near){
+        x-=dx*b.w
+        d='M'+(a.x+dx*a.w)+' '+a.y+' H'+(x-dx*(size-1))
+        angle=dx>0?0:180
+      }else{
+        const side=dy||-1, end=dy||1
+        const sy=a.y+side*a.h
+        y-=end*b.h
+        angle=end*90
+        const sx=a.x+a.offset
+        x+=b.offset
+        const across=dy&&Math.abs(sy-y)>32
+        const col=across?gutter(a,b):x
+        const y1=lane(sy,side,sx,col)
+        d='M'+sx+' '+sy+' V'+y1+' H'+col
+        if(across)d+=' V'+lane(y,-end,col,x)+' H'+x
+        d+=' V'+(y-end*(size-1))
+      }
+      const color=solid?'#276254':'#995522'
+      const path=document.createElementNS(layer.namespaceURI,'path')
+      path.setAttribute('d',d)
+      path.setAttribute('data-from',from)
+      path.setAttribute('data-to',to)
+      path.setAttribute('fill','none')
+      path.setAttribute('stroke',color)
+      path.setAttribute('stroke-width',mini?1.25:1.65)
+      path.setAttribute('stroke-linejoin','round')
+      if(!solid)path.setAttribute('stroke-dasharray','4 3')
+      const tip=document.createElementNS(layer.namespaceURI,'polygon')
+      tip.setAttribute('transform','translate('+x+' '+y+') rotate('+angle+')')
+      tip.setAttribute('points','0,0 -'+size+','+size*.65+' -'+size+','+-size*.65)
+      tip.setAttribute('fill',color)
+      layer.append(path,tip)
+    }
+    routes.forEach(route)
+  }
   function paint(){
     const route=courses.find(c=>c[0]===first.value)
     const a=words(route[2]), b=words(courses.find(c=>c[0]===second.value)?.[2]||'')
+    arrows.querySelector('[value=second]').disabled=!b.length
+    if(!b.length&&arrows.value==='second')arrows.value='first'
+    const active=arrows.value==='second'?b:arrows.value==='first'?a:[]
+    const edges=active.flatMap(to=>deps.get(to).filter(from=>active.includes(from))
+      .map(from=>({from,to,solid:book.get(to)[4].includes(from)})))
+    const focus=active.includes(picked)
+    shown=focus?edges.filter(e=>e.from===picked||e.to===picked):overview(edges)
     const together=a.filter(id=>b.includes(id))
     const kind=id=>a.includes(id)?b.includes(id)?'both':'first':b.includes(id)?'second':''
     const palette={first:'#205e50',second:'#fae4bd',both:'#183c35','':'#dfe6df'}
@@ -1926,6 +2039,7 @@ function courseMap(){
       btn.className='cm-tile'+(k?' cm-'+k:'')
       btn.setAttribute('aria-label',title(id)+' · '+labels[k])
       btn.setAttribute('aria-pressed',picked===id)
+      if(active.includes(id))btn.setAttribute('aria-label',title(id)+' · '+labels[k]+' · '+relations(id,edges))
     }
     for(const id of ids){
       color(tiles.get(id),id)
@@ -1941,12 +2055,16 @@ function courseMap(){
     })
     get('order').href='#'+route[0]
     detail.replaceChildren()
+    drawArrows()
+    get('reset').hidden=!focus
     if(picked){
       detail.append(title(picked)+' · '+labels[kind(picked)],element('a',{href:link(picked),class:'related-reference','data-preview':'none'},'본문 열기 ↗'))
+      if(focus)detail.append(element('div',{},relations(picked,edges)))
     }else detail.textContent=b.length?(together.length?'함께 읽는 장  '+together.join(' · '):'두 과정에서 함께 읽는 장이 없다.'):'전체 '+ids.length+'개 장 중 '+a.length+'개 장을 읽는다.'
   }
   function changeCourse(key){
     first.value=key
+    if(arrows.value==='second')arrows.value='first'
     if(second.value===key)second.value=''
     for(const opt of second.options)opt.disabled=opt.value===key
     picked=''
@@ -1954,7 +2072,10 @@ function courseMap(){
   }
   first.onchange=()=>changeCourse(first.value)
   second.onchange=()=>{picked='';paint()}
+  arrows.onchange=()=>{picked='';paint()}
+  get('reset').onclick=()=>{picked='';paint();arrows.focus({preventScroll:true})}
   changeCourse('course-linear')
+  new ResizeObserver(drawArrows).observe(board)
   for(const a of [$('compare'),...document.querySelectorAll('a[data-map-course]')]){
     a.onclick=e=>{
       if(e.button||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return
@@ -2089,11 +2210,21 @@ data-preview="none">문제별 지도로 돌아가기</a></p>
 #cm .cm-legend{margin:10px 0;font-size:14px;font-variant-numeric:tabular-nums}
 #cm .cm-legend span{white-space:nowrap}
 #cm .cm-key{display:inline-block;vertical-align:-2px;width:16px;height:14px;border-radius:3px;margin-right:5px}
-#cm .cm-row{display:grid;grid-template-columns:9.3em minmax(0,1fr);align-items:center;gap:7px;border-top:1px solid #e0e6df;padding:3px 0;position:relative}
+#cm .cm-row{display:grid;grid-template-columns:9.3em minmax(0,1fr);align-items:center;gap:7px;border-top:1px solid #e0e6df;padding:12px 0;position:relative}
 #cm .cm-label{font-size:13px;font-weight:600;display:flex;gap:9px;align-items:center}
 #cm .cm-label b{font-variant-numeric:tabular-nums;width:2.6em;text-align:right}
 #cm .cm-grid{display:grid;grid-template-columns:repeat(19,minmax(0,1fr));gap:3px}
+#cm .cm-row .cm-grid{gap:24px 8px}
+#cm-map{position:relative}
+#cm #cm-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+#cm .cm-links{display:flex;align-items:center;flex-wrap:wrap;gap:5px 14px;font-size:14px;margin:0 0 8px}
+#cm .cm-links label{display:flex;align-items:center;gap:9px;font-weight:700}
+#cm .cm-links select{width:auto}
+#cm .cm-links span{white-space:nowrap}
+#cm .cm-links i{font:700 19px/1 sans-serif;color:var(--green)}
+#cm .cm-links .cm-optional{color:var(--gold)}
 #cm .cm-tile{font:500 13px/1.15 var(--book-sans,sans-serif);font-variant-numeric:tabular-nums;min-height:26px;border:1px solid transparent;border-radius:3px;padding:0;letter-spacing:-.02em;background:#eef1ec;color:#52635a;position:relative}
+#cm .cm-row .cm-tile{white-space:nowrap;font-size:clamp(11px,1.29cqw,13px)}
 #cm .cm-first{background:var(--green);color:white;font-weight:750}
 #cm .cm-second{background:#fdf1da;border:1px dashed var(--gold);color:#743c14;font-weight:750}
 #cm .cm-both{background:var(--ink);color:white;box-shadow:inset 0 -4px #efb85c;font-weight:750}
@@ -2112,11 +2243,14 @@ data-preview="none">문제별 지도로 돌아가기</a></p>
  #cm .cm-row{grid-template-columns:40px minmax(0,1fr)}
  #cm .cm-label span{display:none}
  #cm .cm-tile{font-size:12px}
+ #cm .cm-row .cm-tile{font-size:clamp(10px,1.38cqw,12px)}
 }
 @container (max-width:732px){
  #cm .cm-row{grid-template-columns:32px minmax(0,1fr);padding:0;min-height:29px;gap:5px}
  #cm .cm-label{font-size:12px}
  #cm .cm-mini{display:block}
+ #cm .cm-links{font-size:13px;column-gap:10px}
+ #cm .cm-links label{flex-basis:100%}
  #cm .cm-foot{position:static}
  #cm .cm-row .cm-grid{display:none}
  #cm .cm-open{display:block;position:absolute;inset:0;min-height:0;border:0;background:transparent;width:100%}
@@ -2135,20 +2269,34 @@ data-preview="none">문제별 지도로 돌아가기</a></p>
 <label>비교 <select id="cm-second"><option value="">한 과정만 보기</option></select></label>
 </div>
 <div class="cm-legend" id="cm-legend" aria-live="polite"></div>
-<div id="cm-map" aria-label="편과 장을 목차 순서로 배치한 지도" role="group"></div>
+<div class="cm-links">
+<label>화살표 <select id="cm-arrows"><option value="first">첫 과정</option><option value="second">비교 과정</option><option value="off">숨기기</option></select></label>
+<span><i aria-hidden="true">⟶</i> 원고의 선행</span>
+<span><i class="cm-optional" aria-hidden="true">⇢</i> 추천 연결</span>
+</div>
+<div id="cm-map" aria-label="편과 장을 목차 순서로 배치한 지도" role="group">
+<svg id="cm-lines" aria-hidden="true"></svg>
+</div>
 <div class="cm-panel" id="cm-panel" hidden></div>
 <div class="cm-foot">
 <div class="cm-detail" id="cm-detail" aria-live="polite"></div>
+<button id="cm-reset" type="button" hidden>과정 전체 보기</button>
 <a id="cm-order" href="#course-linear">추천 순서 보기 ↓</a>
 </div>
 <noscript>아래의 과정별 목록에서 장 번호를 눌러 본문으로 갈 수 있다.</noscript>
 </div>
 <figcaption><p><a href="#fig-course-chapters" class="figure-number">그림
-2</a> 각 칸은 한 장이다. 같은 편에서는 왼쪽에서 오른쪽으로 읽고 다음
-줄로 내려간다. 작은 화면에서는 편을 눌러 장 번호를 펼친다. 번호를 고르면
-장 제목과 본문 링크가 보인다.</p></figcaption>
+2</a> 각 칸은 한 장이다. 화살표는 먼저 읽을 장에서 그 내용을 쓰는 장으로
+향한다. 실선은 원고에 적힌 선행 관계, 점선은 이 노트에서 추천하는
+연결이다. 두 과정을 비교할 때도 화살표는 한 과정씩 본다. 작은 화면에서는
+편을 눌러 장 번호를 펼친다.</p></figcaption>
 </figure>
 </div>
+<p><strong>19장에서 21장으로 바로 가는 화살표는 어디에 있을까?</strong>
+‘선형대수와 데이터’에서 19장 → 20장 → 21장을 따라가 보자. 같은 곳에
+이르는 길이 두 개라서 전체 지도에서는 중간 장을 거치는 길만 그렸다.
+21장을 누르면 그 장과 직접 연결된 화살표가 모두 나타난다. 19장도 20장도
+21장의 선행 장이다. 21장을 다시 누르면 과정 전체가 보인다.</p>
 <p>두 과정은 <a href="../volumes/02.html#xref-39"
 class="related-reference" data-preview="none">39장 직교사영</a>과 <a
 href="../volumes/02.html#xref-43" class="related-reference"
