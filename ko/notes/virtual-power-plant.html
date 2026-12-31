@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ko" xml:lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>가상발전소(VPP) — 풍력과 배터리를 묶으면 얼마를 약속할 수 있을까?</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="preconnect" data-external="1" href="https://fonts.googleapis.com">
+  <link rel="preconnect" data-external="1" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" data-external="1" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400..700&amp;family=Noto+Serif+KR:wght@400..700&amp;display=swap">
+  <style>
+    /* Adapt the Tufte CSS layout to Pandoc's flat book markup. */
+    html {
+      --book-serif: "Noto Serif KR", "Noto Serif CJK KR", "AppleMyungjo", "Nanum Myeongjo", serif;
+      --book-sans: "Noto Sans KR", "Noto Sans CJK KR", "Apple SD Gothic Neo", sans-serif;
+      --book-mono: Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      --reading-width: 42rem;
+      color: #111;
+      background: #fffff8;
+      color-scheme: light;
+      font-family: var(--book-serif);
+    }
+
+    body {
+      box-sizing: border-box;
+      --book-width: 88rem;
+      --book-gutter: clamp(1.25rem, 10vw, 9rem);
+      max-width: var(--book-width);
+      padding: 3rem var(--book-gutter) 5rem;
+      font-size: 1.0625rem;
+      line-height: 1.75;
+      word-break: keep-all;
+    }
+
+    body > :is(header, nav, p, ul, ol, dl, blockquote, pre, div.sourceCode, hr, h1, h2, h3, h4, h5, h6) {
+      max-width: var(--reading-width);
+    }
+
+    body > :is(ul, ol) {
+      box-sizing: border-box;
+    }
+
+    .book-animation {
+      box-sizing: border-box;
+      width: 100%;
+      max-width: 31rem;
+      margin: 1rem 0;
+      padding: 0.75rem;
+      border: 1px solid #c6d0c8;
+      border-radius: 0.65rem;
+    }
+
+    .book-animation svg { display: block; width: 100%; height: auto; }
+    .book-animation svg + svg { margin-top: 0.75rem; }
+    .animation-controls { margin-top: 0.7rem; }
+
+    .animation-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .animation-buttons button {
+      min-height: 44px;
+      padding: 0.35rem 0.85rem;
+      border: 1px solid #315846;
+      border-radius: 0.5rem;
+      background: #315846;
+      color: #fff;
+      font: 600 0.9rem/1.4 var(--book-sans);
+      cursor: pointer;
+    }
+
+    .animation-buttons .animation-secondary { background: #f4f7f2; color: #315846; }
+    .animation-buttons button:hover { background: #244b3a; color: #fff; }
+    .animation-buttons button:focus-visible { outline: 2px solid #315846; outline-offset: 3px; }
+    .animation-track { touch-action: none; cursor: grab; }
+    .animation-track:active { cursor: grabbing; }
+    .animation-track:focus-visible { stroke: #126483; stroke-opacity: 0.22; outline: none; }
+
+    .animation-status,
+    .animation-instructions {
+      margin: 0.5rem 0 0;
+      font: 0.9rem/1.55 var(--book-sans);
+      color: #24362e;
+    }
+
+    .key-question,
+    .math-highlight,
+    .math-statement,
+    .math-proof {
+      box-sizing: border-box;
+      max-width: var(--reading-width);
+      margin-block: 1.25rem;
+      padding: 0.65rem clamp(0.75rem, 2.5vw, 1.25rem);
+    }
+
+    .math-statement {
+      border-inline-start: 0.25rem solid #416858;
+      background: #edf3ed;
+    }
+
+    .math-highlight {
+      border-inline-start: 0.125rem solid #416858;
+      background: #f3f6ef;
+    }
+
+    .math-proof {
+      border-inline-start: 0.125rem solid #a8b7af;
+    }
+
+    .key-question {
+      border-inline-start: 0.125rem solid #416858;
+      font-family: var(--book-serif);
+      font-size: 1.15em;
+      line-height: 1.55;
+    }
+
+    .key-question > :first-child {
+      margin-bottom: 0.32rem;
+      line-height: 1.4;
+    }
+
+    .key-question-label {
+      color: #416858;
+      font-family: var(--book-sans);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .key-question > :nth-child(2) {
+      margin-top: 0;
+    }
+
+    :is(.key-question, .math-highlight, .math-statement, .math-proof) > :first-child {
+      margin-top: 0;
+    }
+
+    :is(.key-question, .math-highlight, .math-statement, .math-proof) > :last-child {
+      margin-bottom: 0;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--book-serif);
+    }
+
+    table, figcaption {
+      font-family: var(--book-sans);
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      line-height: 1.35;
+    }
+
+    h6 {
+      font-weight: 600;
+      margin-bottom: 0.55rem;
+    }
+
+    :is(h2, h3, h4, h5, h6)[id],
+    .heading-anchor {
+      scroll-margin-top: 0.8rem;
+    }
+
+    .heading-anchor {
+      display: block;
+      height: 0;
+    }
+
+    h1 {
+      font-weight: 400;
+      margin-top: 4rem;
+      margin-bottom: 1.5rem;
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      font-style: italic;
+      font-weight: 400;
+      margin-top: 2.1rem;
+      margin-bottom: 1.4rem;
+    }
+
+    h3 {
+      font-size: 1.7rem;
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1;
+      margin-top: 2rem;
+      margin-bottom: 1.4rem;
+    }
+
+    h1[id="노트"] {
+      font-size: 1.9rem;
+    }
+
+    /* The appendix directory wraps each link in a paragraph. */
+    .note-group-heading + ul > li > p:only-child {
+      margin-block: 0;
+    }
+
+    .note-group-heading + ul > li + li {
+      margin-top: 0.3rem;
+    }
+
+    h2.note-group-heading {
+      font-size: 1.25rem;
+      font-style: normal;
+      font-weight: 600;
+      margin-top: 1.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    #title-block-header {
+      margin-bottom: 3.5rem;
+      text-align: left;
+    }
+
+    #title-block-header h1 {
+      font-size: clamp(2.3rem, 5vw, 3.7rem);
+      font-weight: 400;
+      letter-spacing: -0.035em;
+    }
+
+    a:any-link {
+      color: inherit;
+      font-style: italic;
+      text-decoration-line: underline;
+      text-decoration-skip-ink: auto;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.18em;
+    }
+
+    a:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 0.15em;
+    }
+
+    body > hr {
+      width: min(100%, var(--reading-width));
+      margin: 1em 0;
+      border: 0;
+      border-top: 1px solid #ccc;
+    }
+
+    body > table {
+      max-width: 100%;
+      font-size: 0.9em;
+      line-height: 1.5;
+    }
+
+    .department-block-matrix table {
+      border-collapse: collapse;
+      font-size: 0.9em;
+      line-height: 1.5;
+      margin-block: 1rem;
+    }
+
+    .department-block-matrix :is(th, td) {
+      padding: 0.3em 0.65em;
+    }
+
+    .department-block-matrix tr > :last-child {
+      border-inline-start: 1px solid #758b80;
+    }
+
+    .department-block-matrix tbody tr:last-child > td {
+      border-top: 1px solid #758b80;
+    }
+
+    .department-block-matrix tbody tr:not(:last-child) > td:nth-child(2),
+    .department-block-matrix tbody tr:not(:last-child) > td:nth-child(3),
+    .department-block-matrix tbody tr:last-child > td:last-child {
+      background: #eaf1ec;
+    }
+
+    body > figure {
+      max-width: var(--reading-width);
+      margin: 1.6rem 0;
+    }
+
+    figcaption {
+      margin-top: 0.6rem;
+      color: #555;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+
+    .figure-number, .figure-ref {
+      white-space: nowrap;
+    }
+
+    .figure-number {
+      font-weight: 650;
+    }
+
+    pre,
+    pre > code {
+      font-family: var(--book-mono);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      font-variant-ligatures: none;
+      tab-size: 4;
+    }
+
+    pre > code.sourceCode > span {
+      line-height: inherit;
+    }
+
+    @media screen {
+      div.sourceCode {
+        overflow: visible;
+      }
+
+      pre {
+        box-sizing: border-box;
+        max-width: 100%;
+        padding-inline: 0.75rem;
+        overflow-x: auto;
+        white-space: pre;
+        word-break: normal;
+        overflow-wrap: normal;
+      }
+
+      pre > code,
+      pre > code.sourceCode {
+        white-space: pre;
+        word-break: normal;
+        overflow-wrap: normal;
+      }
+    }
+
+    .fullwidth > figure {
+      max-width: 62rem;
+      margin: 1.6rem 0;
+    }
+
+    .fullwidth img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .margin-toggle {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+    }
+
+    .margin-toggle + label {
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 0.15em;
+    }
+
+    .margin-toggle:focus-visible + label {
+      outline: 2px solid currentColor;
+      outline-offset: 0.15em;
+    }
+
+    .sidenote-number,
+    .sidenote > sup {
+      font-size: 0.75em;
+      vertical-align: super;
+      line-height: 0;
+    }
+
+    .sidenote,
+    .marginnote {
+      display: none;
+      color: #555;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+
+    .sidenote-answer {
+      display: block;
+      transform: rotate(180deg);
+    }
+
+    .heading-with-sidenote > .sidenote {
+      font-weight: normal;
+      font-style: normal;
+    }
+
+    .margin-toggle:checked + label + :is(.sidenote, .marginnote) {
+      display: block;
+      margin: 0.5rem 0;
+    }
+
+    /* Leave room for the reading column, note gap, and outer gutter. */
+    @media screen and (min-width: 60rem) {
+      :is(p, li, .heading-with-sidenote) > :is(.sidenote, .marginnote),
+      :is(p, li, .heading-with-sidenote) > .margin-toggle:checked + label + :is(.sidenote, .marginnote) {
+        --note-width: min(14rem, calc(90vw - var(--reading-width) - 3rem));
+        display: block;
+        float: right;
+        clear: right;
+        width: var(--note-width);
+        margin: 0 calc(-1.75rem - var(--note-width)) 0.5rem 0;
+        overflow-wrap: anywhere;
+      }
+
+      .margin-toggle,
+      .margin-toggle + label:not(.sidenote-number) {
+        display: none;
+      }
+
+      .margin-toggle + .sidenote-number {
+        cursor: auto;
+        text-decoration: none;
+      }
+    }
+
+    math[display="block"] {
+      margin-block: 0.55rem;
+    }
+
+    p:has(> math[display="block"]) {
+      overflow-x: auto;
+    }
+
+    .numbered-equation {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: baseline;
+      gap: 0.65rem;
+      max-width: var(--reading-width);
+      margin-block: 1rem;
+    }
+
+    .numbered-equation > p {
+      width: auto;
+      margin: 0;
+    }
+
+    .equation-number,
+    .table-number {
+      color: inherit;
+      font-variant-numeric: tabular-nums;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .equation-number:hover,
+    .equation-number:focus-visible,
+    .table-number:hover,
+    .table-number:focus-visible {
+      text-decoration: underline;
+    }
+
+    .numbered-table caption {
+      margin-bottom: 0.35rem;
+      text-align: left;
+    }
+
+    @media screen and (max-width: 38rem) {
+      .numbered-equation {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+      }
+
+      .equation-number {
+        justify-self: end;
+      }
+    }
+
+    /* Draw the overline across its base, independent of the math font's accent glyph. */
+    math mover:has(> .math-overline) > :first-child {
+      border-top: max(1px, 0.075em) solid currentColor;
+      padding-top: 0.09em;
+    }
+
+    math mover:has(> .math-overline) > .math-overline {
+      position: absolute;
+      opacity: 0;
+    }
+
+    @media screen and (min-width: 68rem) {
+      body > figure:has(> figcaption) {
+        display: grid;
+        grid-template-columns: minmax(0, var(--reading-width)) minmax(8rem, 14rem);
+        gap: 1.75rem;
+        max-width: 57.75rem;
+        align-items: start;
+      }
+
+      body > figure > figcaption {
+        margin-top: 0.2rem;
+      }
+
+      body > p:has(> .figure-source) + figure:has(> figcaption),
+      body > figure:is(.caption-below, :has(> img.caption-below)) {
+        display: block;
+        max-width: var(--reading-width);
+      }
+
+      body > figure:is(.caption-below, :has(> img.caption-below)) > figcaption {
+        margin-top: 0.6rem;
+      }
+    }
+
+    .linear-algebra-link-map { position: relative; }
+    .linear-algebra-link-map > p { width: 100%; margin: 0; padding: 0; }
+    .linear-algebra-link-map img { display: block; width: 100%; height: auto; }
+
+    /* Match the card rectangles in both maps' 480 × 664 SVG viewBox. */
+    .linear-algebra-link-map .map-stop {
+      position: absolute;
+      top: calc(var(--map-y) * 100% / 664);
+      height: calc(68 * 100% / 664);
+      inset-inline: 2.5%;
+      border-radius: 0.5rem;
+    }
+
+    .map-stop .map-stop-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .linear-algebra-link-map .map-stop:is(:hover, :focus-visible) {
+      outline: 2px solid #315846;
+      outline-offset: 2px;
+    }
+
+    @media screen and (max-width: 48rem) {
+      body {
+        padding: 1.6rem 1.25rem 3rem;
+        font-size: 1rem;
+      }
+
+      html[lang|="en"] div.sourceCode {
+        overflow-x: auto;
+      }
+    }
+
+    .page-jump {
+      position: fixed;
+      right: max(0.75rem, env(safe-area-inset-right));
+      bottom: max(0.75rem, env(safe-area-inset-bottom));
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid #a8b7af;
+      border-radius: 0.65rem;
+      background: #fffff8;
+      box-shadow: 0 2px 8px #20393022;
+    }
+
+    /* Leave one rem beyond the outer edge of the margin notes. */
+    @media screen and (min-width: 76rem) {
+      .page-jump {
+        left: calc((100% + min(100%, var(--book-width))) / 2 - var(--book-gutter) + 1rem);
+        right: auto;
+      }
+    }
+
+    .page-jump button {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 34px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: #294c3e;
+      cursor: pointer;
+    }
+
+    .page-jump-icon {
+      display: grid;
+      grid-auto-rows: 5px;
+      align-items: center;
+    }
+
+    .page-jump-icon span {
+      box-sizing: border-box;
+      width: 8px;
+      height: 8px;
+      border-top: 2px solid currentColor;
+      border-left: 2px solid currentColor;
+      transform: translateY(2px) rotate(45deg);
+    }
+
+    .page-jump-icon.is-down {
+      transform: rotate(180deg);
+    }
+
+    .page-jump button + button {
+      border-block-start: 1px solid #d8e0d8;
+    }
+
+    .page-jump button:disabled {
+      color: #687870;
+      opacity: 0.55;
+      cursor: default;
+    }
+
+    .page-jump button:enabled:hover {
+      background: #edf3ed;
+    }
+
+    .page-jump button:focus-visible {
+      outline: 2px solid #416858;
+      outline-offset: -3px;
+    }
+
+    @media print {
+      .page-jump {
+        display: none;
+      }
+
+      html {
+        background: #fff;
+      }
+
+      body {
+        max-width: none;
+        padding: 0;
+      }
+
+      body > :is(header, nav, p, ul, ol, dl, blockquote, pre, hr, figure, h1, h2, h3, h4, h5, h6) {
+        max-width: none;
+      }
+
+      .key-question,
+      .math-highlight,
+      .math-statement,
+      .math-proof {
+        max-width: none;
+      }
+
+      .margin-toggle,
+      .margin-toggle + label {
+        display: none;
+      }
+
+      .sidenote,
+      .marginnote {
+        display: block;
+      }
+
+      body > figure,
+      .fullwidth > figure {
+        break-inside: avoid;
+      }
+    }
+    .section-preview-toggle + label {
+      margin-inline-start: 0.25em;
+    }
+
+    .section-preview-note {
+      overflow-x: auto;
+    }
+
+    .section-preview-note math,
+    .section-preview-panel math {
+      margin: 0.35rem auto;
+    }
+
+    .section-preview-figure {
+      display: block;
+    }
+
+    .section-preview-figure img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 0.25rem auto;
+    }
+
+    .section-preview-caption {
+      display: block;
+      font-size: 0.85em;
+      line-height: 1.5;
+    }
+
+    :is(.section-preview-note, .section-preview-panel) table {
+      max-width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85em;
+    }
+
+    :is(.section-preview-note, .section-preview-panel) :is(th, td) {
+      padding: 0.25em 0.35em;
+      border-bottom: 1px solid #d9ddd3;
+    }
+
+    .section-preview-panel {
+      position: fixed;
+      inset: auto;
+      margin: 0;
+      box-sizing: border-box;
+      width: min(25rem, calc(100vw - 1rem));
+      max-height: calc(100vh - 1rem);
+      padding: 0.75rem 1rem;
+      overflow: auto;
+      border: 1px solid #acb8ae;
+      border-inline-start: 3px solid #3d6051;
+      border-radius: 0.3rem;
+      background: #fffff8;
+      color: #111;
+      box-shadow: 0 0.3rem 1.2rem #1112;
+    }
+
+    @media screen and (60rem <= width < 70rem) {
+      .section-preview-toggle,
+      .section-preview-toggle + label:not(.sidenote-number) {
+        display: inline;
+      }
+
+      p > .marginnote.section-preview-note,
+      p > .margin-toggle.section-preview-toggle:checked + label + .marginnote.section-preview-note {
+        float: none;
+        clear: none;
+        width: auto;
+        margin: 0.5rem 0;
+      }
+
+      p > .section-preview-toggle:not(:checked) + label + .section-preview-note {
+        display: none;
+      }
+    }
+
+    @media screen and (min-width: 70rem) {
+      p > .marginnote.section-preview-note,
+      p > .margin-toggle.section-preview-toggle:checked + label + .marginnote.section-preview-note {
+        --note-width: min(18rem, calc(90vw - var(--reading-width) - 3rem));
+      }
+
+      .section-preview-note math {
+        font-size: 0.85rem;
+      }
+    }
+
+    @media print {
+      .section-preview-panel {
+        display: none;
+      }
+    }
+  </style>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const marginFits = window.matchMedia("screen and (min-width: 70rem)");
+      const previewPages = new Map();
+      const englishPreview = document.documentElement.lang.startsWith("en");
+
+      function previewDocument(url) {
+        if (url.origin === location.origin && url.pathname === location.pathname) {
+          return Promise.resolve(document);
+        }
+        if (url.origin !== location.origin || !/^https?:$/.test(url.protocol)) {
+          return Promise.reject(new Error("Preview must be within the book site"));
+        }
+        const address = `${url.origin}${url.pathname}`;
+        if (!previewPages.has(address)) {
+          previewPages.set(address, fetch(address).then(response => {
+            if (!response.ok) throw new Error("Preview page unavailable");
+            return response.text();
+          }).then(html => new DOMParser().parseFromString(html, "text/html")));
+        }
+        return previewPages.get(address);
+      }
+
+      function clonePreviewContent(source, url) {
+        const clone = source.cloneNode(true);
+        clone.removeAttribute("id");
+        for (const node of clone.querySelectorAll("[id]")) node.removeAttribute("id");
+        for (const anchor of clone.querySelectorAll("a")) anchor.replaceWith(...anchor.childNodes);
+        for (const control of clone.querySelectorAll("script,button,input,iframe,select,textarea")) control.remove();
+        for (const image of clone.querySelectorAll("img[src]")) {
+          image.src = new URL(image.getAttribute("src"), url).href;
+        }
+        return clone;
+      }
+
+      function previewPieces(target, url) {
+        if (target.matches("figure")) {
+          const media = target.querySelector("img, svg");
+          if (!media) return [];
+          const figure = document.createElement("span");
+          figure.className = "section-preview-figure";
+          const picture = document.createElement("img");
+          picture.loading = "lazy";
+          if (media.tagName.toLowerCase() === "svg") {
+            // An SVG rendered as an image keeps its own marker IDs and has no live controls.
+            picture.src = "data:image/svg+xml," + encodeURIComponent(new XMLSerializer().serializeToString(media));
+            picture.alt = media.querySelector("title")?.textContent || "";
+          } else {
+            picture.src = new URL(media.getAttribute("src"), url).href;
+            picture.alt = media.alt;
+          }
+          figure.append(picture);
+          const caption = target.querySelector("figcaption");
+          if (caption) {
+            const line = document.createElement("span");
+            line.className = "section-preview-caption";
+            // Keep MathML markup so its TeX annotation stays hidden.
+            line.append(...clonePreviewContent(caption, url).childNodes);
+            figure.append(line);
+          }
+          return [figure];
+        }
+        const items = target.matches("math,table") ? [target] : [...target.querySelectorAll("math")];
+        return items.map(item => clonePreviewContent(item, url));
+      }
+
+      for (const [index, link] of [...document.querySelectorAll('a.reading-material[data-preview="ready"]')].entries()) {
+        const url = new URL(link.href);
+        const ids = link.dataset.previewSources?.trim().split(/\s+/)
+          ?? [decodeURIComponent(url.hash.slice(1))];
+        const previewLabel = link.dataset.previewLabel || (englishPreview ? "Preview" : "미리보기");
+        const toggle = document.createElement("input");
+        toggle.type = "checkbox";
+        toggle.id = `section-preview-toggle-${index + 1}`;
+        toggle.className = "margin-toggle section-preview-toggle";
+        toggle.setAttribute("aria-label", previewLabel);
+        const label = document.createElement("label");
+        label.htmlFor = toggle.id;
+        label.textContent = "⊕";
+        label.setAttribute("aria-label", previewLabel);
+        const note = document.createElement("span");
+        note.className = "marginnote section-preview-note";
+        note.id = `${toggle.id}-note`;
+        toggle.setAttribute("aria-controls", note.id);
+        let insertion = link;
+        while (insertion.parentElement?.matches("strong,em")) insertion = insertion.parentElement;
+        insertion.after(toggle, label, note);
+
+        let loaded;
+        function loadPreview() {
+          if (!loaded) loaded = previewDocument(url).then(doc => {
+            const targets = ids.map(id => doc.getElementById(id));
+            const pieces = targets.flatMap(target => target ? previewPieces(target, url) : []);
+            if (!pieces.length) throw new Error("Preview content unavailable");
+            note.replaceChildren(...pieces);
+            return pieces;
+          }).catch(() => {
+            note.textContent = englishPreview ? "Open the link to view the material." : "자료를 보려면 링크를 여세요.";
+            return [];
+          });
+          return loaded;
+        }
+        const loadWhenOpen = () => {
+          if (toggle.checked || marginFits.matches) loadPreview();
+        };
+        toggle.addEventListener("change", loadWhenOpen);
+        marginFits.addEventListener("change", loadWhenOpen);
+        loadWhenOpen();
+
+        if (!("showPopover" in HTMLElement.prototype)) continue;
+        const preview = document.createElement("div");
+        preview.className = "section-preview-panel";
+        preview.popover = "auto";
+        preview.setAttribute("aria-hidden", "true");
+        document.body.append(preview);
+
+        let closeTimer;
+        function closePreview() {
+          clearTimeout(closeTimer);
+          preview.hidePopover();
+        }
+        function scheduleClose() {
+          clearTimeout(closeTimer);
+          closeTimer = setTimeout(closePreview, 180);
+        }
+        function positionPreview() {
+          const anchor = link.getBoundingClientRect();
+          const x = Math.max(8, Math.min(anchor.left, document.documentElement.clientWidth - preview.offsetWidth - 8));
+          const y = preview.offsetHeight + 16 <= window.innerHeight - anchor.bottom
+            ? anchor.bottom + 8
+            : Math.max(8, anchor.top - preview.offsetHeight - 8);
+          preview.style.left = `${x}px`;
+          preview.style.top = `${y}px`;
+        }
+        link.addEventListener("pointerenter", async event => {
+          if (event.pointerType !== "mouse" || marginFits.matches || toggle.checked) return;
+          clearTimeout(closeTimer);
+          const pieces = await loadPreview();
+          if (!pieces.length || !link.matches(":hover") || marginFits.matches || toggle.checked) return;
+          preview.replaceChildren(...pieces.map(piece => piece.cloneNode(true)));
+          for (const image of preview.querySelectorAll("img")) image.loading = "eager";
+          preview.showPopover();
+          positionPreview();
+        });
+        preview.addEventListener("load", () => {
+          if (preview.matches(":popover-open")) positionPreview();
+        }, true);
+        link.addEventListener("pointerleave", scheduleClose);
+        link.addEventListener("click", closePreview);
+        preview.addEventListener("pointerenter", () => clearTimeout(closeTimer));
+        preview.addEventListener("pointerleave", scheduleClose);
+        toggle.addEventListener("change", closePreview);
+        window.addEventListener("scroll", closePreview, { passive: true });
+        marginFits.addEventListener("change", closePreview);
+      }
+
+      for (const link of document.querySelectorAll("[data-edition-anchors]")) {
+        const destination = new URL(link.href);
+        const sharedAnchors = link.dataset.editionAnchors.split(" ");
+        const updateEditionLink = () => {
+          const anchor = location.hash.slice(1);
+          destination.hash = sharedAnchors.includes(anchor) ? anchor : "";
+          link.href = destination.href;
+        };
+        updateEditionLink();
+        window.addEventListener("hashchange", updateEditionLink);
+      }
+
+      const english = document.documentElement.lang.startsWith("en");
+      const controls = document.createElement("nav");
+      controls.className = "page-jump";
+      controls.setAttribute("aria-label", english ? "Page navigation" : "페이지 이동");
+
+      const page = document.scrollingElement;
+      const chapters = [...document.querySelectorAll('h3[id^="xref-"], h3 > .heading-anchor[id^="xref-"]')]
+        .filter(anchor => /^xref-[0-9]+[a-z]*$/.test(anchor.id));
+      const neighbors = document.getElementById("page-chapter-neighbors")?.dataset;
+      const buttons = new Map();
+
+      function chapterReached(anchor) {
+        // Fragment navigation stops above the heading by its CSS scroll margin.
+        const margin = Number.parseFloat(getComputedStyle(anchor).scrollMarginTop) || 0;
+        return anchor.getBoundingClientRect().top <= margin + 1;
+      }
+
+      function currentChapter() {
+        let first = 0;
+        let last = chapters.length;
+        while (first < last) {
+          const middle = Math.floor((first + last) / 2);
+          if (chapterReached(chapters[middle])) first = middle + 1;
+          else last = middle;
+        }
+
+        const scrollLimit = page.scrollHeight - page.clientHeight;
+        if (first < chapters.length && scrollLimit > 0 && page.scrollTop >= scrollLimit - 1) {
+          // A short chapter at the end may never reach the usual reading line.
+          const targetHeading = document.querySelector(":target")?.closest("h3");
+          const targetIndex = chapters.findIndex(anchor => anchor.closest("h3") === targetHeading);
+          return targetIndex >= first ? targetIndex : chapters.length - 1;
+        }
+        return first - 1;
+      }
+
+      function chapterTarget(direction) {
+        if (!chapters.length) return null;
+        const current = currentChapter();
+        const index = direction === "previous" ? current - 1 : current + 1;
+        const chapter = chapters[index];
+        return chapter ? "#" + chapter.id : neighbors?.[direction] ?? null;
+      }
+
+      for (const [action, label, down, count] of [
+        ["top", english ? "Go to top" : "맨 위로", false, 2],
+        ["previous", english ? "Previous chapter" : "이전 장", false, 1],
+        ["next", english ? "Next chapter" : "다음 장", true, 1],
+        ["bottom", english ? "Go to bottom" : "맨 아래로", true, 2],
+      ]) {
+        const button = document.createElement("button");
+        button.type = "button";
+        const icon = document.createElement("span");
+        icon.className = down ? "page-jump-icon is-down" : "page-jump-icon";
+        icon.setAttribute("aria-hidden", "true");
+        for (let i = 0; i < count; i++) icon.append(document.createElement("span"));
+        button.append(icon);
+        button.title = label;
+        button.setAttribute("aria-label", label);
+        button.addEventListener("click", () => {
+          if (action === "previous" || action === "next") {
+            const target = chapterTarget(action);
+            if (target) window.location.assign(target);
+          } else {
+            window.scrollTo({ top: action === "bottom" ? page.scrollHeight : 0, behavior: "instant" });
+          }
+        });
+        buttons.set(action, button);
+        controls.append(button);
+      }
+
+      function updateChapterButtons() {
+        for (const direction of ["previous", "next"]) {
+          buttons.get(direction).disabled = !chapterTarget(direction);
+        }
+      }
+
+      document.body.append(controls);
+      updateChapterButtons();
+      window.addEventListener("hashchange", updateChapterButtons);
+      window.addEventListener("scroll", updateChapterButtons, { passive: true });
+      window.addEventListener("resize", updateChapterButtons);
+    });
+  </script>
+<meta name="description" content="《더하기와 곱하기》 — 가상발전소(VPP) — 풍력과 배터리를 묶으면 얼마를 약속할 수 있을까?. 주요 내용: 어느 경우에도 지킬 수 있는 약속, 한 행을 고른 뒤에 날씨를 안다, 어느 확률에서 선택이 바뀔까?, 두 시간에 같은 배터리를 쓴다면, 전기를 덜 썼다면 무엇과 비교할까?.">
+<link rel="canonical" href="https://yunskim.github.io/ko/notes/virtual-power-plant.html">
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">가상발전소(VPP) — 풍력과 배터리를 묶으면 얼마를 약속할
+수 있을까?</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#firm" id="toc-firm">1. 어느 경우에도 지킬 수 있는
+약속</a></li>
+<li><a href="#cost" id="toc-cost">2. 한 행을 고른 뒤에 날씨를
+안다</a></li>
+<li><a href="#threshold" id="toc-threshold">3. 어느 확률에서 선택이
+바뀔까?</a></li>
+<li><a href="#battery" id="toc-battery">4. 두 시간에 같은 배터리를
+쓴다면</a></li>
+<li><a href="#baseline" id="toc-baseline">5. 전기를 덜 썼다면 무엇과
+비교할까?</a></li>
+<li><a href="#이어서-읽기" id="toc-이어서-읽기">6. 이어서 읽기</a></li>
+<li><a href="#참고-자료" id="toc-참고-자료">참고 자료</a></li>
+</ul>
+</nav>
+<p><a href="../index.html">전체 목차</a> · <a
+href="../index.html#%EB%B0%9C%EC%A0%84%EA%B3%BC-%EC%A0%84%EB%A0%A5"
+class="related-reference" data-preview="none">부록 목록으로</a></p>
+<span id="가상발전소vpp-풍력과-배터리를-묶으면-얼마를-약속할-수-있을까"></span>
+<p>내일 오후 6시부터 한 시간 동안 풍력발전기가 2 MW 또는 6 MW를 낸다고
+하자. 두 경우의 확률은 같다. 평균은 4 MW다. 배터리에는 1 MWh가 들어
+있다. 그렇다면 4 MW를 약속해도 될까?</p>
+<p>여러 곳에 흩어진 발전기와 저장장치, 사용 시간을 조절할 수 있는 부하를
+묶어 하나의 전력 자원처럼 운영하는 방식을 가상발전소(Virtual Power
+Plant, VPP)라고 한다. 여기서는 풍력발전기 한 대와 배터리 한 대만 묶어
+보자. 이 작은 예에서도 <strong>오늘 무엇을 약속하고 내일 무엇을
+조절할지</strong> 구별해야 한다.</p>
+<h2 id="firm">1. 어느 경우에도 지킬 수 있는 약속</h2>
+<p>배터리는 최대 1 MW로 방전한다. 충전과 손실은 무시한다. 내일 바람이
+약하면 풍력 2 MW에 배터리 1 MW를 보태서 한 시간 동안 3 MW를 공급할 수
+있다. 4 MW를 약속했다면 1 MWh가 모자란다.</p>
+<p>여기서 MW는 전력을, MWh는 그 전력을 일정 시간 동안 보냈을 때의
+에너지를 나타낸다. 같은 1 MW로 두 시간을 버티려면 2 MWh가 필요하다.
+배터리의 출력 한도만 보고 지속 시간을 정할 수 없는 이유다.</p>
+<p>약속을 지킨다는 말을 ‘부족분이 없다’는 뜻으로 쓰면 두 경우 모두 지킬
+수 있는 최대 약정은 3 MW다. 그런데 바람이 강할 때 남는 전력에도 비용을
+매기면 어떤 약정이 유리할까?</p>
+<h2 id="cost">2. 한 행을 고른 뒤에 날씨를 안다</h2>
+<p>약정 후보를 3 MW, 4 MW, 5 MW로 좁히자. 바람이 약할 때는 1 MWh를
+방전하고 강할 때는 방전하지 않는다. 풍력 출력은 줄이지 않고 남은 배터리
+에너지에는 값을 매기지 않는다. 부족분에는 MWh당 3점, 초과분에는 MWh당
+1점을 부과한다. 아래 표는 실제 시장 가격 대신 비교를 위해 정한 점수를
+쓴다.</p>
+<!-- table: virtual-power-plant-cost -->
+<table>
+<thead>
+<tr>
+<th>약정</th>
+<th>약한 바람</th>
+<th>강한 바람</th>
+<th>기대비용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3 MW</td>
+<td>부족 없음</td>
+<td>3 MWh 초과</td>
+<td>1.5점</td>
+</tr>
+<tr>
+<td>4 MW</td>
+<td>1 MWh 부족</td>
+<td>2 MWh 초과</td>
+<td>2.5점</td>
+</tr>
+<tr>
+<td>5 MW</td>
+<td>2 MWh 부족</td>
+<td>1 MWh 초과</td>
+<td>3.5점</td>
+</tr>
+</tbody>
+</table>
+<p>가운데 행을 직접 계산해 보자. 약한 바람에서는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>×</mo><mn>3</mn><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">1 \times 3 = 3</annotation></semantics></math>점,
+강한 바람에서는
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><mn>1</mn><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">2 \times 1 = 2</annotation></semantics></math>점이다.
+확률이 반반이므로 기대비용은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo>+</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn><mo>=</mo><mn>2.5</mn></mrow><annotation encoding="application/x-tex">(3+2)/2=2.5</annotation></semantics></math>점이다.</p>
+<p>오늘 약정을 1 MW 늘리면 내일 바람이 약한 경우에는 3점이 더 들고, 강한
+경우에는 1점을 아낀다. 평균적으로 1점씩 늘어난다. 그래서 세 후보
+중에서는 3 MW가 가장 싸다. 약한 날에는 첫 행을, 강한 날에는 마지막 행을
+고르면 더 싸 보인다. 하지만 그 계산에는 오늘 알 수 없는 내일의 날씨가
+들어갔다.</p>
+<h2 id="threshold">3. 어느 확률에서 선택이 바뀔까?</h2>
+<p>이번에는 두 단가를 그대로 두고 약한 바람이 불 확률
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>만
+바꿔 보자. 약정을 1 MW 늘릴 때 기대비용의 변화는 아래 식과 같다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>p</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>4</mn><mi>p</mi><mo>−</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">3p - 1(1-p) = 4p-1.</annotation></semantics></math></p>
+<p>약한 바람의 확률이 4분의 1보다 작으면 약정을 늘릴수록 기대비용이
+줄어든다. 세 후보 중 5 MW가 유리하다. 4분의 1보다 크면 3 MW가 유리하다.
+정확히 4분의 1이면 세 후보의 기대비용은 모두 2.25점이다.</p>
+<p>처음 질문으로 돌아가자. 평균 풍력 4 MW를 그대로 약속하면 약한 날에
+부족분이 남는다. 그 위험을 감수할지 결정하려면 바람의 확률과 부족·초과의
+대가를 함께 알아야 한다.</p>
+<h2 id="battery">4. 두 시간에 같은 배터리를 쓴다면</h2>
+<p>두 시간 내내 바람이 약하다고 하자. 첫 시간과 둘째 시간에 각각 3 MW를
+약속하면 1 MWh씩 두 번 꺼내야 한다. 첫 시간에 배터리를 비우면 둘째
+시간에는 풍력 2 MW만 남는다. 두 시간에 같은 전력을 보장하려면 어떻게
+나눠야 할까?</p>
+<p>1 MWh를 두 시간에 나누면 시간마다 0.5 MW씩 보탤 수 있다. 따라서
+매시간 2.5 MW를 공급할 수 있다. 풍력에서 얻는 4 MWh에 배터리의 1 MWh를
+합쳐도 5 MWh이므로 이보다 큰 전력을 두 시간 내내 유지할 수는 없다.</p>
+<h2 id="baseline">5. 전기를 덜 썼다면 무엇과 비교할까?</h2>
+<p>배터리 대신 냉방 부하를 줄여 같은 효과를 낼 수도 있다. 그런데
+계량기에 한 시간 사용량이 7 MWh라고 찍혔다. 이 기록만으로 1 MWh를
+줄였다고 말할 수 있을까?</p>
+<p>감축 요청이 없었다면 썼을 양을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">Y(0)</annotation></semantics></math>,
+요청을 받고 쓴 양을
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">Y(1)</annotation></semantics></math>이라
+하자. 알고 싶은 감축량은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>Y</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">Y(0)-Y(1)</annotation></semantics></math>이다.
+같은 건물의 같은 시간에 두 경우를 모두 관측할 수 없다. 관측하지 못한
+쪽이 <strong>반사실</strong>이다.</p>
+<p>비슷한 평일 네 번의 같은 시간에 8, 9, 7, 8 MWh를 썼다면 평균은 8
+MWh다. 이 평균을 고객기준부하(Customer Baseline Load, CBL)의 한 시간
+에너지로 쓰면 추정 감축량은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mo>−</mo><mn>7</mn><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">8-7=1</annotation></semantics></math>
+MWh다. 그런데 오늘은 원래 휴업할 예정이어서 요청이 없어도 7 MWh만 썼다면
+실제 감축량은 0이다. 계량기가 정확해도 기준선이 1 MWh 높으면 감축량도
+그만큼 부풀려진다.</p>
+<p>검증할 때는 요청이 없던 날 하나를 골라 그날 사용량을 가려 보자. 그
+전날까지의 기록으로 기준선을 만든 다음 가린 값을 열어 비교한다. 이
+과정을 여러 날 반복하면 어떤 날에 기준선이 높거나 낮게 잡히는지 확인할
+수 있다.</p>
+<h2 id="이어서-읽기">6. 이어서 읽기</h2>
+<ul>
+<li><a href="reading-map.html#vpp" class="related-reference"
+data-preview="none">읽기 안내의 풍력·배터리 문제</a>에서 부족과 초과의
+단가를 맞바꿔 보자.</li>
+<li><a
+href="power-grid.html#%ED%92%8D%EB%A0%A5%EC%9D%80-%ED%95%98%EB%A3%A8-%EC%A0%84%EC%97%90-%EB%AA%87-mw%EB%A5%BC-%EC%95%BD%EC%A0%95%ED%95%A0%EA%B9%8C"
+class="related-reference" data-preview="none">전력계통의 풍력
+약정</a>에서 가능한 풍력 출력이 더 많아지면 어떤 값을 고르는지
+살펴보자.</li>
+<li><a href="../volumes/calculus.html#xref-66a-16"
+class="related-reference" data-preview="none">66A.16절 확률적
+의사결정</a>에서 오늘의 결정과 내일의 결정을 식으로 나눠 보자.</li>
+<li><a href="../volumes/06.html#xref-129e-6" class="related-reference"
+data-preview="none">129E.6절 시간 순서에 맞춘 검증</a>에서 미래 자료가
+예측에 섞이는 경우를 살펴보자.</li>
+</ul>
+<h2 id="참고-자료">참고 자료</h2>
+<p><a
+href="https://marketrule.kpx.or.kr/lmxdata/attach/2025/5/upload_5127126665285383397_p158.pdf"
+class="related-reference" data-preview="none">전력거래소의 고객기준부하
+산정 기준</a>에는 실제 비교일을 선정하는 방식이 나온다. 위의 네 날
+평균은 계산 원리를 보이기 위한 예다. 두 잠재결과 중 하나만 관측하는
+문제는 Scott Cunningham의 <a
+href="https://mixtape.scunning.com/03-potential_outcomes_and_randomization"
+class="related-reference" data-preview="none">인과추론 교재 3장</a>에서
+더 자세히 다룬다.</p>
+<div id="feedback-note" class="volume-feedback">
+<p><a
+href="mailto:addition.and.multiplication@gmail.com?subject=%E3%80%8A%EB%8D%94%ED%95%98%EA%B8%B0%EC%99%80%20%EA%B3%B1%ED%95%98%EA%B8%B0%E3%80%8B%20%EA%B0%80%EC%83%81%EB%B0%9C%EC%A0%84%EC%86%8C%28VPP%29%20%E2%80%94%20%ED%92%8D%EB%A0%A5%EA%B3%BC%20%EB%B0%B0%ED%84%B0%EB%A6%AC%EB%A5%BC%20%EB%AC%B6%EC%9C%BC%EB%A9%B4%20%EC%96%BC%EB%A7%88%EB%A5%BC%20%EC%95%BD%EC%86%8D%ED%95%A0%20%EC%88%98%20%EC%9E%88%EC%9D%84%EA%B9%8C%3F%EC%97%90%20%EB%8C%80%ED%95%9C%20%EC%9D%98%EA%B2%AC">이
+부록에 의견 보내기</a></p>
+</div>
+<p><a
+href="../index.html#%EB%B0%9C%EC%A0%84%EA%B3%BC-%EC%A0%84%EB%A0%A5"
+class="related-reference" data-preview="none">부록 목록으로</a></p>
+<footer class="book-copyright"><p><small>© 2026 김연승</small></p></footer>
+</body>
+</html>
