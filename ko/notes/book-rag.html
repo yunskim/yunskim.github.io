@@ -1,0 +1,1550 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ko" xml:lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>교재에서 근거를 찾고 답하기 — 검색 증강 생성(RAG) 부록</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="preconnect" data-external="1" href="https://fonts.googleapis.com">
+  <link rel="preconnect" data-external="1" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" data-external="1" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400..700&amp;family=Noto+Serif+KR:wght@400..700&amp;display=swap">
+  <style>
+    /* Adapt the Tufte CSS layout to Pandoc's flat book markup. */
+    html {
+      --book-serif: "Noto Serif KR", "Noto Serif CJK KR", "AppleMyungjo", "Nanum Myeongjo", serif;
+      --book-sans: "Noto Sans KR", "Noto Sans CJK KR", "Apple SD Gothic Neo", sans-serif;
+      --book-mono: Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      --reading-width: 42rem;
+      color: #111;
+      background: #fffff8;
+      color-scheme: light;
+      font-family: var(--book-serif);
+    }
+
+    body {
+      box-sizing: border-box;
+      --book-width: 88rem;
+      --book-gutter: clamp(1.25rem, 10vw, 9rem);
+      max-width: var(--book-width);
+      padding: 3rem var(--book-gutter) 5rem;
+      font-size: 1.0625rem;
+      line-height: 1.75;
+      word-break: keep-all;
+    }
+
+    body > :is(header, nav, p, ul, ol, dl, blockquote, pre, div.sourceCode, hr, h1, h2, h3, h4, h5, h6) {
+      max-width: var(--reading-width);
+    }
+
+    body > :is(ul, ol) {
+      box-sizing: border-box;
+    }
+
+    .book-animation {
+      box-sizing: border-box;
+      width: 100%;
+      max-width: 31rem;
+      margin: 1rem 0;
+      padding: 0.75rem;
+      border: 1px solid #c6d0c8;
+      border-radius: 0.65rem;
+    }
+
+    .book-animation svg { display: block; width: 100%; height: auto; }
+    .book-animation svg + svg { margin-top: 0.75rem; }
+    .animation-controls { margin-top: 0.7rem; }
+
+    .animation-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .animation-buttons button {
+      min-height: 44px;
+      padding: 0.35rem 0.85rem;
+      border: 1px solid #315846;
+      border-radius: 0.5rem;
+      background: #315846;
+      color: #fff;
+      font: 600 0.9rem/1.4 var(--book-sans);
+      cursor: pointer;
+    }
+
+    .animation-buttons .animation-secondary { background: #f4f7f2; color: #315846; }
+    .animation-buttons button:hover { background: #244b3a; color: #fff; }
+    .animation-buttons button:focus-visible { outline: 2px solid #315846; outline-offset: 3px; }
+    .animation-track { touch-action: none; cursor: grab; }
+    .animation-track:active { cursor: grabbing; }
+    .animation-track:focus-visible { stroke: #126483; stroke-opacity: 0.22; outline: none; }
+
+    .animation-status,
+    .animation-instructions {
+      margin: 0.5rem 0 0;
+      font: 0.9rem/1.55 var(--book-sans);
+      color: #24362e;
+    }
+
+    .key-question,
+    .math-highlight,
+    .math-statement,
+    .math-proof {
+      box-sizing: border-box;
+      max-width: var(--reading-width);
+      margin-block: 1.25rem;
+      padding: 0.65rem clamp(0.75rem, 2.5vw, 1.25rem);
+    }
+
+    .math-statement {
+      border-inline-start: 0.25rem solid #416858;
+      background: #edf3ed;
+    }
+
+    .math-highlight {
+      border-inline-start: 0.125rem solid #416858;
+      background: #f3f6ef;
+    }
+
+    .math-proof {
+      border-inline-start: 0.125rem solid #a8b7af;
+    }
+
+    .key-question {
+      border-inline-start: 0.125rem solid #416858;
+      font-family: var(--book-serif);
+      font-size: 1.15em;
+      line-height: 1.55;
+    }
+
+    .key-question > :first-child {
+      margin-bottom: 0.32rem;
+      line-height: 1.4;
+    }
+
+    .key-question-label {
+      color: #416858;
+      font-family: var(--book-sans);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .key-question > :nth-child(2) {
+      margin-top: 0;
+    }
+
+    :is(.key-question, .math-highlight, .math-statement, .math-proof) > :first-child {
+      margin-top: 0;
+    }
+
+    :is(.key-question, .math-highlight, .math-statement, .math-proof) > :last-child {
+      margin-bottom: 0;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--book-serif);
+    }
+
+    table, figcaption {
+      font-family: var(--book-sans);
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      line-height: 1.35;
+    }
+
+    h6 {
+      font-weight: 600;
+      margin-bottom: 0.55rem;
+    }
+
+    :is(h2, h3, h4, h5, h6)[id],
+    .heading-anchor {
+      scroll-margin-top: 0.8rem;
+    }
+
+    .heading-anchor {
+      display: block;
+      height: 0;
+    }
+
+    h1 {
+      font-weight: 400;
+      margin-top: 4rem;
+      margin-bottom: 1.5rem;
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      font-style: italic;
+      font-weight: 400;
+      margin-top: 2.1rem;
+      margin-bottom: 1.4rem;
+    }
+
+    h3 {
+      font-size: 1.7rem;
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1;
+      margin-top: 2rem;
+      margin-bottom: 1.4rem;
+    }
+
+    h1[id="노트"] {
+      font-size: 1.9rem;
+    }
+
+    /* The appendix directory wraps each link in a paragraph. */
+    .note-group-heading + ul > li > p:only-child {
+      margin-block: 0;
+    }
+
+    .note-group-heading + ul > li + li {
+      margin-top: 0.3rem;
+    }
+
+    h2.note-group-heading {
+      font-size: 1.25rem;
+      font-style: normal;
+      font-weight: 600;
+      margin-top: 1.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    #title-block-header {
+      margin-bottom: 3.5rem;
+      text-align: left;
+    }
+
+    #title-block-header h1 {
+      font-size: clamp(2.3rem, 5vw, 3.7rem);
+      font-weight: 400;
+      letter-spacing: -0.035em;
+    }
+
+    a:any-link {
+      color: inherit;
+      font-style: italic;
+      text-decoration-line: underline;
+      text-decoration-skip-ink: auto;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.18em;
+    }
+
+    a:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 0.15em;
+    }
+
+    body > hr {
+      width: min(100%, var(--reading-width));
+      margin: 1em 0;
+      border: 0;
+      border-top: 1px solid #ccc;
+    }
+
+    body > table {
+      max-width: 100%;
+      font-size: 0.9em;
+      line-height: 1.5;
+    }
+
+    .department-block-matrix table {
+      border-collapse: collapse;
+      font-size: 0.9em;
+      line-height: 1.5;
+      margin-block: 1rem;
+    }
+
+    .department-block-matrix :is(th, td) {
+      padding: 0.3em 0.65em;
+    }
+
+    .department-block-matrix tr > :last-child {
+      border-inline-start: 1px solid #758b80;
+    }
+
+    .department-block-matrix tbody tr:last-child > td {
+      border-top: 1px solid #758b80;
+    }
+
+    .department-block-matrix tbody tr:not(:last-child) > td:nth-child(2),
+    .department-block-matrix tbody tr:not(:last-child) > td:nth-child(3),
+    .department-block-matrix tbody tr:last-child > td:last-child {
+      background: #eaf1ec;
+    }
+
+    body > figure {
+      max-width: var(--reading-width);
+      margin: 1.6rem 0;
+    }
+
+    figcaption {
+      margin-top: 0.6rem;
+      color: #555;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+
+    .figure-number, .figure-ref {
+      white-space: nowrap;
+    }
+
+    .figure-number {
+      font-weight: 650;
+    }
+
+    pre,
+    pre > code {
+      font-family: var(--book-mono);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      font-variant-ligatures: none;
+      tab-size: 4;
+    }
+
+    pre > code.sourceCode > span {
+      line-height: inherit;
+    }
+
+    @media screen {
+      div.sourceCode {
+        overflow: visible;
+      }
+
+      pre {
+        box-sizing: border-box;
+        max-width: 100%;
+        padding-inline: 0.75rem;
+        overflow-x: auto;
+        white-space: pre;
+        word-break: normal;
+        overflow-wrap: normal;
+      }
+
+      pre > code,
+      pre > code.sourceCode {
+        white-space: pre;
+        word-break: normal;
+        overflow-wrap: normal;
+      }
+    }
+
+    .fullwidth > figure {
+      max-width: 62rem;
+      margin: 1.6rem 0;
+    }
+
+    .fullwidth img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .margin-toggle {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+    }
+
+    .margin-toggle + label {
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 0.15em;
+    }
+
+    .margin-toggle:focus-visible + label {
+      outline: 2px solid currentColor;
+      outline-offset: 0.15em;
+    }
+
+    .sidenote-number,
+    .sidenote > sup {
+      font-size: 0.75em;
+      vertical-align: super;
+      line-height: 0;
+    }
+
+    .sidenote,
+    .marginnote {
+      display: none;
+      color: #555;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+
+    .sidenote-answer {
+      display: block;
+      transform: rotate(180deg);
+    }
+
+    .heading-with-sidenote > .sidenote {
+      font-weight: normal;
+      font-style: normal;
+    }
+
+    .margin-toggle:checked + label + :is(.sidenote, .marginnote) {
+      display: block;
+      margin: 0.5rem 0;
+    }
+
+    /* Leave room for the reading column, note gap, and outer gutter. */
+    @media screen and (min-width: 60rem) {
+      :is(p, li, .heading-with-sidenote) > :is(.sidenote, .marginnote),
+      :is(p, li, .heading-with-sidenote) > .margin-toggle:checked + label + :is(.sidenote, .marginnote) {
+        --note-width: min(14rem, calc(90vw - var(--reading-width) - 3rem));
+        display: block;
+        float: right;
+        clear: right;
+        width: var(--note-width);
+        margin: 0 calc(-1.75rem - var(--note-width)) 0.5rem 0;
+        overflow-wrap: anywhere;
+      }
+
+      .margin-toggle,
+      .margin-toggle + label:not(.sidenote-number) {
+        display: none;
+      }
+
+      .margin-toggle + .sidenote-number {
+        cursor: auto;
+        text-decoration: none;
+      }
+    }
+
+    math[display="block"] {
+      margin-block: 0.55rem;
+    }
+
+    p:has(> math[display="block"]) {
+      overflow-x: auto;
+    }
+
+    .numbered-equation {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: baseline;
+      gap: 0.65rem;
+      max-width: var(--reading-width);
+      margin-block: 1rem;
+    }
+
+    .numbered-equation > p {
+      width: auto;
+      margin: 0;
+    }
+
+    .equation-number,
+    .table-number {
+      color: inherit;
+      font-variant-numeric: tabular-nums;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .equation-number:hover,
+    .equation-number:focus-visible,
+    .table-number:hover,
+    .table-number:focus-visible {
+      text-decoration: underline;
+    }
+
+    .numbered-table caption {
+      margin-bottom: 0.35rem;
+      text-align: left;
+    }
+
+    @media screen and (max-width: 38rem) {
+      .numbered-equation {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+      }
+
+      .equation-number {
+        justify-self: end;
+      }
+    }
+
+    /* Draw the overline across its base, independent of the math font's accent glyph. */
+    math mover:has(> .math-overline) > :first-child {
+      border-top: max(1px, 0.075em) solid currentColor;
+      padding-top: 0.09em;
+    }
+
+    math mover:has(> .math-overline) > .math-overline {
+      position: absolute;
+      opacity: 0;
+    }
+
+    @media screen and (min-width: 68rem) {
+      body > figure:has(> figcaption) {
+        display: grid;
+        grid-template-columns: minmax(0, var(--reading-width)) minmax(8rem, 14rem);
+        gap: 1.75rem;
+        max-width: 57.75rem;
+        align-items: start;
+      }
+
+      body > figure > figcaption {
+        margin-top: 0.2rem;
+      }
+
+      body > p:has(> .figure-source) + figure:has(> figcaption),
+      body > figure:is(.caption-below, :has(> img.caption-below)) {
+        display: block;
+        max-width: var(--reading-width);
+      }
+
+      body > figure:is(.caption-below, :has(> img.caption-below)) > figcaption {
+        margin-top: 0.6rem;
+      }
+    }
+
+    .linear-algebra-link-map { position: relative; }
+    .linear-algebra-link-map > p { width: 100%; margin: 0; padding: 0; }
+    .linear-algebra-link-map img { display: block; width: 100%; height: auto; }
+
+    /* Match the card rectangles in both maps' 480 × 664 SVG viewBox. */
+    .linear-algebra-link-map .map-stop {
+      position: absolute;
+      top: calc(var(--map-y) * 100% / 664);
+      height: calc(68 * 100% / 664);
+      inset-inline: 2.5%;
+      border-radius: 0.5rem;
+    }
+
+    .map-stop .map-stop-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .linear-algebra-link-map .map-stop:is(:hover, :focus-visible) {
+      outline: 2px solid #315846;
+      outline-offset: 2px;
+    }
+
+    @media screen and (max-width: 48rem) {
+      body {
+        padding: 1.6rem 1.25rem 3rem;
+        font-size: 1rem;
+      }
+
+      html[lang|="en"] div.sourceCode {
+        overflow-x: auto;
+      }
+    }
+
+    .page-jump {
+      position: fixed;
+      right: max(0.75rem, env(safe-area-inset-right));
+      bottom: max(0.75rem, env(safe-area-inset-bottom));
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid #a8b7af;
+      border-radius: 0.65rem;
+      background: #fffff8;
+      box-shadow: 0 2px 8px #20393022;
+    }
+
+    /* Leave one rem beyond the outer edge of the margin notes. */
+    @media screen and (min-width: 76rem) {
+      .page-jump {
+        left: calc((100% + min(100%, var(--book-width))) / 2 - var(--book-gutter) + 1rem);
+        right: auto;
+      }
+    }
+
+    .page-jump button {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 34px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: #294c3e;
+      cursor: pointer;
+    }
+
+    .page-jump-icon {
+      display: grid;
+      grid-auto-rows: 5px;
+      align-items: center;
+    }
+
+    .page-jump-icon span {
+      box-sizing: border-box;
+      width: 8px;
+      height: 8px;
+      border-top: 2px solid currentColor;
+      border-left: 2px solid currentColor;
+      transform: translateY(2px) rotate(45deg);
+    }
+
+    .page-jump-icon.is-down {
+      transform: rotate(180deg);
+    }
+
+    .page-jump button + button {
+      border-block-start: 1px solid #d8e0d8;
+    }
+
+    .page-jump button:disabled {
+      color: #687870;
+      opacity: 0.55;
+      cursor: default;
+    }
+
+    .page-jump button:enabled:hover {
+      background: #edf3ed;
+    }
+
+    .page-jump button:focus-visible {
+      outline: 2px solid #416858;
+      outline-offset: -3px;
+    }
+
+    @media print {
+      .page-jump {
+        display: none;
+      }
+
+      html {
+        background: #fff;
+      }
+
+      body {
+        max-width: none;
+        padding: 0;
+      }
+
+      body > :is(header, nav, p, ul, ol, dl, blockquote, pre, hr, figure, h1, h2, h3, h4, h5, h6) {
+        max-width: none;
+      }
+
+      .key-question,
+      .math-highlight,
+      .math-statement,
+      .math-proof {
+        max-width: none;
+      }
+
+      .margin-toggle,
+      .margin-toggle + label {
+        display: none;
+      }
+
+      .sidenote,
+      .marginnote {
+        display: block;
+      }
+
+      body > figure,
+      .fullwidth > figure {
+        break-inside: avoid;
+      }
+    }
+    .section-preview-toggle + label {
+      margin-inline-start: 0.25em;
+    }
+
+    .section-preview-note {
+      overflow-x: auto;
+    }
+
+    .section-preview-note math,
+    .section-preview-panel math {
+      margin: 0.35rem auto;
+    }
+
+    .section-preview-figure {
+      display: block;
+    }
+
+    .section-preview-figure img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 0.25rem auto;
+    }
+
+    .section-preview-caption {
+      display: block;
+      font-size: 0.85em;
+      line-height: 1.5;
+    }
+
+    :is(.section-preview-note, .section-preview-panel) table {
+      max-width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85em;
+    }
+
+    :is(.section-preview-note, .section-preview-panel) :is(th, td) {
+      padding: 0.25em 0.35em;
+      border-bottom: 1px solid #d9ddd3;
+    }
+
+    .section-preview-panel {
+      position: fixed;
+      inset: auto;
+      margin: 0;
+      box-sizing: border-box;
+      width: min(25rem, calc(100vw - 1rem));
+      max-height: calc(100vh - 1rem);
+      padding: 0.75rem 1rem;
+      overflow: auto;
+      border: 1px solid #acb8ae;
+      border-inline-start: 3px solid #3d6051;
+      border-radius: 0.3rem;
+      background: #fffff8;
+      color: #111;
+      box-shadow: 0 0.3rem 1.2rem #1112;
+    }
+
+    @media screen and (60rem <= width < 70rem) {
+      .section-preview-toggle,
+      .section-preview-toggle + label:not(.sidenote-number) {
+        display: inline;
+      }
+
+      p > .marginnote.section-preview-note,
+      p > .margin-toggle.section-preview-toggle:checked + label + .marginnote.section-preview-note {
+        float: none;
+        clear: none;
+        width: auto;
+        margin: 0.5rem 0;
+      }
+
+      p > .section-preview-toggle:not(:checked) + label + .section-preview-note {
+        display: none;
+      }
+    }
+
+    @media screen and (min-width: 70rem) {
+      p > .marginnote.section-preview-note,
+      p > .margin-toggle.section-preview-toggle:checked + label + .marginnote.section-preview-note {
+        --note-width: min(18rem, calc(90vw - var(--reading-width) - 3rem));
+      }
+
+      .section-preview-note math {
+        font-size: 0.85rem;
+      }
+    }
+
+    @media print {
+      .section-preview-panel {
+        display: none;
+      }
+    }
+  </style>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const marginFits = window.matchMedia("screen and (min-width: 70rem)");
+      const previewPages = new Map();
+      const englishPreview = document.documentElement.lang.startsWith("en");
+
+      function previewDocument(url) {
+        if (url.origin === location.origin && url.pathname === location.pathname) {
+          return Promise.resolve(document);
+        }
+        if (url.origin !== location.origin || !/^https?:$/.test(url.protocol)) {
+          return Promise.reject(new Error("Preview must be within the book site"));
+        }
+        const address = `${url.origin}${url.pathname}`;
+        if (!previewPages.has(address)) {
+          previewPages.set(address, fetch(address).then(response => {
+            if (!response.ok) throw new Error("Preview page unavailable");
+            return response.text();
+          }).then(html => new DOMParser().parseFromString(html, "text/html")));
+        }
+        return previewPages.get(address);
+      }
+
+      function clonePreviewContent(source, url) {
+        const clone = source.cloneNode(true);
+        clone.removeAttribute("id");
+        for (const node of clone.querySelectorAll("[id]")) node.removeAttribute("id");
+        for (const anchor of clone.querySelectorAll("a")) anchor.replaceWith(...anchor.childNodes);
+        for (const control of clone.querySelectorAll("script,button,input,iframe,select,textarea")) control.remove();
+        for (const image of clone.querySelectorAll("img[src]")) {
+          image.src = new URL(image.getAttribute("src"), url).href;
+        }
+        return clone;
+      }
+
+      function previewPieces(target, url) {
+        if (target.matches("figure")) {
+          const media = target.querySelector("img, svg");
+          if (!media) return [];
+          const figure = document.createElement("span");
+          figure.className = "section-preview-figure";
+          const picture = document.createElement("img");
+          picture.loading = "lazy";
+          if (media.tagName.toLowerCase() === "svg") {
+            // An SVG rendered as an image keeps its own marker IDs and has no live controls.
+            picture.src = "data:image/svg+xml," + encodeURIComponent(new XMLSerializer().serializeToString(media));
+            picture.alt = media.querySelector("title")?.textContent || "";
+          } else {
+            picture.src = new URL(media.getAttribute("src"), url).href;
+            picture.alt = media.alt;
+          }
+          figure.append(picture);
+          const caption = target.querySelector("figcaption");
+          if (caption) {
+            const line = document.createElement("span");
+            line.className = "section-preview-caption";
+            // Keep MathML markup so its TeX annotation stays hidden.
+            line.append(...clonePreviewContent(caption, url).childNodes);
+            figure.append(line);
+          }
+          return [figure];
+        }
+        const items = target.matches("math,table") ? [target] : [...target.querySelectorAll("math")];
+        return items.map(item => clonePreviewContent(item, url));
+      }
+
+      for (const [index, link] of [...document.querySelectorAll('a.reading-material[data-preview="ready"]')].entries()) {
+        const url = new URL(link.href);
+        const ids = link.dataset.previewSources?.trim().split(/\s+/)
+          ?? [decodeURIComponent(url.hash.slice(1))];
+        const previewLabel = link.dataset.previewLabel || (englishPreview ? "Preview" : "미리보기");
+        const toggle = document.createElement("input");
+        toggle.type = "checkbox";
+        toggle.id = `section-preview-toggle-${index + 1}`;
+        toggle.className = "margin-toggle section-preview-toggle";
+        toggle.setAttribute("aria-label", previewLabel);
+        const label = document.createElement("label");
+        label.htmlFor = toggle.id;
+        label.textContent = "⊕";
+        label.setAttribute("aria-label", previewLabel);
+        const note = document.createElement("span");
+        note.className = "marginnote section-preview-note";
+        note.id = `${toggle.id}-note`;
+        toggle.setAttribute("aria-controls", note.id);
+        let insertion = link;
+        while (insertion.parentElement?.matches("strong,em")) insertion = insertion.parentElement;
+        insertion.after(toggle, label, note);
+
+        let loaded;
+        function loadPreview() {
+          if (!loaded) loaded = previewDocument(url).then(doc => {
+            const targets = ids.map(id => doc.getElementById(id));
+            const pieces = targets.flatMap(target => target ? previewPieces(target, url) : []);
+            if (!pieces.length) throw new Error("Preview content unavailable");
+            note.replaceChildren(...pieces);
+            return pieces;
+          }).catch(() => {
+            note.textContent = englishPreview ? "Open the link to view the material." : "자료를 보려면 링크를 여세요.";
+            return [];
+          });
+          return loaded;
+        }
+        const loadWhenOpen = () => {
+          if (toggle.checked || marginFits.matches) loadPreview();
+        };
+        toggle.addEventListener("change", loadWhenOpen);
+        marginFits.addEventListener("change", loadWhenOpen);
+        loadWhenOpen();
+
+        if (!("showPopover" in HTMLElement.prototype)) continue;
+        const preview = document.createElement("div");
+        preview.className = "section-preview-panel";
+        preview.popover = "auto";
+        preview.setAttribute("aria-hidden", "true");
+        document.body.append(preview);
+
+        let closeTimer;
+        function closePreview() {
+          clearTimeout(closeTimer);
+          preview.hidePopover();
+        }
+        function scheduleClose() {
+          clearTimeout(closeTimer);
+          closeTimer = setTimeout(closePreview, 180);
+        }
+        function positionPreview() {
+          const anchor = link.getBoundingClientRect();
+          const x = Math.max(8, Math.min(anchor.left, document.documentElement.clientWidth - preview.offsetWidth - 8));
+          const y = preview.offsetHeight + 16 <= window.innerHeight - anchor.bottom
+            ? anchor.bottom + 8
+            : Math.max(8, anchor.top - preview.offsetHeight - 8);
+          preview.style.left = `${x}px`;
+          preview.style.top = `${y}px`;
+        }
+        link.addEventListener("pointerenter", async event => {
+          if (event.pointerType !== "mouse" || marginFits.matches || toggle.checked) return;
+          clearTimeout(closeTimer);
+          const pieces = await loadPreview();
+          if (!pieces.length || !link.matches(":hover") || marginFits.matches || toggle.checked) return;
+          preview.replaceChildren(...pieces.map(piece => piece.cloneNode(true)));
+          for (const image of preview.querySelectorAll("img")) image.loading = "eager";
+          preview.showPopover();
+          positionPreview();
+        });
+        preview.addEventListener("load", () => {
+          if (preview.matches(":popover-open")) positionPreview();
+        }, true);
+        link.addEventListener("pointerleave", scheduleClose);
+        link.addEventListener("click", closePreview);
+        preview.addEventListener("pointerenter", () => clearTimeout(closeTimer));
+        preview.addEventListener("pointerleave", scheduleClose);
+        toggle.addEventListener("change", closePreview);
+        window.addEventListener("scroll", closePreview, { passive: true });
+        marginFits.addEventListener("change", closePreview);
+      }
+
+      for (const link of document.querySelectorAll("[data-edition-anchors]")) {
+        const destination = new URL(link.href);
+        const sharedAnchors = link.dataset.editionAnchors.split(" ");
+        const updateEditionLink = () => {
+          const anchor = location.hash.slice(1);
+          destination.hash = sharedAnchors.includes(anchor) ? anchor : "";
+          link.href = destination.href;
+        };
+        updateEditionLink();
+        window.addEventListener("hashchange", updateEditionLink);
+      }
+
+      const english = document.documentElement.lang.startsWith("en");
+      const controls = document.createElement("nav");
+      controls.className = "page-jump";
+      controls.setAttribute("aria-label", english ? "Page navigation" : "페이지 이동");
+
+      const page = document.scrollingElement;
+      const chapters = [...document.querySelectorAll('h3[id^="xref-"], h3 > .heading-anchor[id^="xref-"]')]
+        .filter(anchor => /^xref-[0-9]+[a-z]*$/.test(anchor.id));
+      const neighbors = document.getElementById("page-chapter-neighbors")?.dataset;
+      const buttons = new Map();
+
+      function chapterReached(anchor) {
+        // Fragment navigation stops above the heading by its CSS scroll margin.
+        const margin = Number.parseFloat(getComputedStyle(anchor).scrollMarginTop) || 0;
+        return anchor.getBoundingClientRect().top <= margin + 1;
+      }
+
+      function currentChapter() {
+        let first = 0;
+        let last = chapters.length;
+        while (first < last) {
+          const middle = Math.floor((first + last) / 2);
+          if (chapterReached(chapters[middle])) first = middle + 1;
+          else last = middle;
+        }
+
+        const scrollLimit = page.scrollHeight - page.clientHeight;
+        if (first < chapters.length && scrollLimit > 0 && page.scrollTop >= scrollLimit - 1) {
+          // A short chapter at the end may never reach the usual reading line.
+          const targetHeading = document.querySelector(":target")?.closest("h3");
+          const targetIndex = chapters.findIndex(anchor => anchor.closest("h3") === targetHeading);
+          return targetIndex >= first ? targetIndex : chapters.length - 1;
+        }
+        return first - 1;
+      }
+
+      function chapterTarget(direction) {
+        if (!chapters.length) return null;
+        const current = currentChapter();
+        const index = direction === "previous" ? current - 1 : current + 1;
+        const chapter = chapters[index];
+        return chapter ? "#" + chapter.id : neighbors?.[direction] ?? null;
+      }
+
+      for (const [action, label, down, count] of [
+        ["top", english ? "Go to top" : "맨 위로", false, 2],
+        ["previous", english ? "Previous chapter" : "이전 장", false, 1],
+        ["next", english ? "Next chapter" : "다음 장", true, 1],
+        ["bottom", english ? "Go to bottom" : "맨 아래로", true, 2],
+      ]) {
+        const button = document.createElement("button");
+        button.type = "button";
+        const icon = document.createElement("span");
+        icon.className = down ? "page-jump-icon is-down" : "page-jump-icon";
+        icon.setAttribute("aria-hidden", "true");
+        for (let i = 0; i < count; i++) icon.append(document.createElement("span"));
+        button.append(icon);
+        button.title = label;
+        button.setAttribute("aria-label", label);
+        button.addEventListener("click", () => {
+          if (action === "previous" || action === "next") {
+            const target = chapterTarget(action);
+            if (target) window.location.assign(target);
+          } else {
+            window.scrollTo({ top: action === "bottom" ? page.scrollHeight : 0, behavior: "instant" });
+          }
+        });
+        buttons.set(action, button);
+        controls.append(button);
+      }
+
+      function updateChapterButtons() {
+        for (const direction of ["previous", "next"]) {
+          buttons.get(direction).disabled = !chapterTarget(direction);
+        }
+      }
+
+      document.body.append(controls);
+      updateChapterButtons();
+      window.addEventListener("hashchange", updateChapterButtons);
+      window.addEventListener("scroll", updateChapterButtons, { passive: true });
+      window.addEventListener("resize", updateChapterButtons);
+    });
+  </script>
+<meta name="description" content="《더하기와 곱하기》 — 교재에서 근거를 찾고 답하기 — 검색 증강 생성(RAG) 부록. 주요 내용: 먼저 손으로 답을 확인하자, 한 권을 어디서 끊을까?, 질문을 벡터로 만들어 어느 문단과 가까운지 재자, 찾은 문단을 주면 답이 맞을까?, 내 컴퓨터에서 실행하기.">
+<link rel="canonical" href="https://yunskim.github.io/ko/notes/book-rag.html">
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">교재에서 근거를 찾고 답하기 — 검색 증강 생성(RAG)
+부록</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#rag-check" id="toc-rag-check">1. 먼저 손으로 답을
+확인하자</a></li>
+<li><a href="#rag-chunks" id="toc-rag-chunks">2. 한 권을 어디서
+끊을까?</a></li>
+<li><a href="#rag-search" id="toc-rag-search">3. 질문을 벡터로 만들어
+어느 문단과 가까운지 재자</a></li>
+<li><a href="#rag-generate" id="toc-rag-generate">4. 찾은 문단을 주면
+답이 맞을까?</a></li>
+<li><a href="#rag-run" id="toc-rag-run">5. 내 컴퓨터에서
+실행하기</a></li>
+<li><a href="#rag-index" id="toc-rag-index">6. 교재가 바뀌거나 커지면
+무엇을 다시 해야 할까?</a></li>
+<li><a href="#rag-eval" id="toc-rag-eval">7. 검색과 답변을 따로
+채점하기</a></li>
+</ul>
+</nav>
+<p><a href="../index.html">전체 목차</a> · <a
+href="../index.html#%EC%8B%A0%ED%98%B8%EC%98%81%EC%83%81%EA%B3%BC-%EA%B8%B0%EA%B3%84%ED%95%99%EC%8A%B5"
+class="related-reference" data-preview="none">부록 목록으로</a></p>
+<span id="교재에서-근거를-찾고-답하기-검색-증강-생성rag-부록"></span>
+<div class="key-question">
+<p><span class="key-question-label">핵심 질문</span></p>
+<p>“주성분 예에서 전체 제곱 길이의 몇 퍼센트를 남기나?” 이 질문에
+90%라고 답한 사람이 있다. 책의 어느 문단을 읽었을까? 그 수가 다른 예에도
+맞을까?</p>
+</div>
+<p>우리 교재에는 주성분이 여러 번 나온다. <a
+href="../volumes/linear-analysis.html#xref-43d"
+class="related-reference" data-preview="none">43D장</a>에서는 네 점을
+직선에 내린다. <a href="../volumes/linear-analysis.html#xref-43m"
+class="related-reference" data-preview="none">43M장</a>에서는 손글씨
+1,797장을 평면에 옮긴다. ‘주성분’이라는 단어를 찾는 일과 <strong>어느
+계산의 결과를 묻는지 알아내는 일</strong> 사이에 차이가 있다.</p>
+<p>이 부록에서는 먼저 범위를 제3편 43C–43H장의 열두 절로 한정한다.
+질문에 가까운 문단을 찾고, 그 문단을 질문과 함께 언어 모델에 건네 답을
+쓰게 한다. 이처럼 외부 자료를 찾아 답을 만드는 방법을 <strong>검색 증강
+생성(retrieval-augmented generation, RAG)</strong> 이라 한다. 검색이
+맞아도 답이 틀릴 수 있다. 그래서 두 단계를 따로 검사한다.</p>
+<h2 id="rag-check">1. 먼저 손으로 답을 확인하자</h2>
+<p><a
+href="../volumes/linear-analysis.html#d.1-%EC%82%AC%EC%98%81%EC%9D%84-%EA%B3%A0%EC%9C%A0%EA%B0%92-%EB%AC%B8%EC%A0%9C%EB%A1%9C-%EB%B0%94%EA%BE%B8%EA%B8%B0"
+class="related-reference" data-preview="none">43D.1절</a>의 네 점은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>2</mn><mo>,</mo><mi>−</mi><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo>,</mo><mi>−</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2,1),(-2,-1),(1,2),(-1,-2)</annotation></semantics></math>다.
+각 점의 제곱 길이는 5다. 모두 더하면 20이다. 첫 주성분 방향을 따라 읽을
+때는 각 점의 두 좌표를 더하고
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mn>2</mn></msqrt><annotation encoding="application/x-tex">\sqrt{2}</annotation></semantics></math>로
+나눈다. 따라서 네 점의 좌표는 부호만 다르고 제곱하면 모두 같은 수가
+된다.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mn>3</mn><msqrt><mn>2</mn></msqrt></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>=</mo><mfrac><mn>9</mn><mn>2</mn></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mn>4</mn><mo>⋅</mo><mfrac><mn>9</mn><mn>2</mn></mfrac><mo>=</mo><mn>18</mn><mo>,</mo><mspace width="2.0em"></mspace><mfrac><mn>18</mn><mn>20</mn></mfrac><mo>=</mo><mn>0.9</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\left(\frac{3}{\sqrt{2}}\right)^2=\frac{9}{2},
+\qquad 4\cdot\frac{9}{2}=18,
+\qquad \frac{18}{20}=0.9.</annotation></semantics></math></p>
+<p><strong>네 점을 첫 주성분에 사영하면 전체 제곱 길이의 90%가
+남는다.</strong> 나머지 10%는 버린 성분의 몫이다. 답을 검토할 때는 수와
+함께 ‘네 점’, ‘첫 주성분’, ‘남는다’도 확인해야 한다.</p>
+<h2 id="rag-chunks">2. 한 권을 어디서 끊을까?</h2>
+<p>검색 결과로 제3편 전체를 돌려주면 책을 다시 읽어야 한다. 반대로
+“90%를 남긴다”에서 잘라 버리면 무엇의 90%인지 모른다. 함께 읽혀야 할
+내용을 한 덩어리로 자르는 일을 <strong>청킹(chunking)</strong> 이라고
+한다.</p>
+<p><a href="../../examples/book-rag.py" class="related-reference"
+data-preview="none" download="book-rag.py">Python 실습</a>은 <a
+href="https://yunskim.github.io/ko/volumes/linear-analysis.html">제3편
+공개 HTML</a>에서 다음 순서로 자료를 준비한다.</p>
+<ol type="1">
+<li>차례와 그림 설명, 사이드노트를 걷어 낸다. 수식에서 화면 표시와 원래
+수식이 중복되면 원래 수식만 가져온다. 스캔한 책이라면 이 단계에서 글자를
+인식하고 표의 행과 열도 복원해야 한다.</li>
+<li>절 제목부터 다음 제목까지 본문을 읽는다. 따로 쓴 식은 바로 앞에 소개
+문단이 있으면 그 문단에 붙인다. 이 실습에서는 30자 이상인 문단을 남긴다.
+짧은 문장에 정의가 들어 있는 책에서는 이 기준부터 다시 살펴야 한다.</li>
+<li>남긴 문단마다 절 번호, 절 안에서 다시 센 번호, 글, 원문 주소를
+보관한다. 이번 판에서는 43개가 남았다. <code>43D.1 · 4</code>는 추출한
+네 번째 문단이다. 판이 바뀌면 번호도 달라질 수 있다.</li>
+</ol>
+<p>종이에 적힌 식도 같은 원리로 묶을 수 있다. “그람 행렬은”과 바로 뒤의
+행렬을 떼어 놓으면, 검색기는 무엇의 행렬인지 모르는 채 숫자만 돌려줄 수
+있다.</p>
+<h2 id="rag-search">3. 질문을 벡터로 만들어 어느 문단과 가까운지
+재자</h2>
+<p>‘주성분’만 검색하면 정의도 예제도 걸린다. 질문에 ‘제곱 길이’를 더하면
+어느 쪽으로 가까워질까? 질문과 문단에서 연속한 글자 두 개, 세 개, 네
+개를 뽑는다. ‘주성분’에서는 ‘주성’, ‘성분’, ‘주성분’이 나온다. 각 조각을
+한 좌표로 삼는다.</p>
+<p>한 문단에 자주 나오되 책의 다른 곳에는 드문 조각에 큰 가중치를 주는
+방법이 <strong>TF–IDF(term frequency–inverse document
+frequency)</strong> 다. 43개 문단 가운데 지금 읽는 문단에 한 번씩 나오는
+두 조각을 생각하자. 하나는 단 한 문단에만 있고, 다른 하나는 모든 문단에
+있다. 실습에서 쓰는 역문서 빈도 가중치는 첫 조각에
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>44</mn><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">1+\log(44/2)</annotation></semantics></math>,
+둘째 조각에
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>44</mn><mi>/</mi><mn>44</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">1+\log(44/44)=1</annotation></semantics></math>을
+준다. 이 가중치에 문단 안의 등장 횟수를 곱하고 벡터의 길이를 1로
+맞춘다.</p>
+<p>질문도 <strong>문단에서 정한 좌표와 가중치</strong>로 읽는다. 길이가
+1인 벡터끼리는 내적이 곧 코사인 유사도다. 각 행이 문단인 행렬을
+<code>matrix</code>라 하면 질문 하나로 모든 문단의 점수를 한 번에 구할
+수 있다.</p>
+<p>실습 파일에서 <code>vec</code>은 문단을 읽으며 좌표와 가중치를 정한
+변환기다. 질문 하나를 한 행으로 만든 뒤 열로 세워 오른쪽에서 곱한다.</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>q <span class="op">=</span> vec.transform([question])</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>scores <span class="op">=</span> matrix <span class="op">@</span> q.T</span></code></pre></div>
+<p>첫 질문으로 실제 검색한 결과를 아래 표에 적었다. 가장 가까운 세
+문단은 모두 같은 절에 있다.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">순위</th>
+<th style="text-align: left;">문단</th>
+<th style="text-align: right;">유사도</th>
+<th style="text-align: left;">읽을 수 있는 내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">43D.1 · 4</td>
+<td style="text-align: right;">0.240</td>
+<td style="text-align: left;">네 점에서 20 중 18을 남긴 계산</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">43D.1 · 5</td>
+<td style="text-align: right;">0.146</td>
+<td style="text-align: left;">여러 방향에 남길 수 있는 제곱 길이의
+상한</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: left;">43D.1 · 2</td>
+<td style="text-align: right;">0.142</td>
+<td style="text-align: left;">주성분 방향과 점수의 정의</td>
+</tr>
+</tbody>
+</table>
+<p>첫 문단을 빼 보자. 나머지 두 문단만으로는 네 점의 90%라는 수치를
+확인할 수 없다. 검색을 평가할 때 절 번호가 맞았는지만 보면 이 차이를
+놓친다. 또 0.240은 두 벡터의 내적이다. 답이 맞을 확률을 나타내지
+않는다.</p>
+<h2 id="rag-generate">4. 찾은 문단을 주면 답이 맞을까?</h2>
+<p><strong>같은 자료를 두 가지 방식으로 읽어 보자.</strong> 첫째는 답을
+검산하기 위해 만든 짧은 프로그램이다. 기본 질문에 한해 찾은 문단에서
+‘전체 제곱 길이’ 뒤의 수와 ‘%를 남긴다’ 앞의 수를 추출한다. 두 수가 20과
+90이면
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20</mn><mo>×</mo><mn>0.90</mn><mo>=</mo><mn>18</mn></mrow><annotation encoding="application/x-tex">20\times0.90=18</annotation></semantics></math>을
+계산해 출처와 함께 문장을 채운다. 근거 문장을 못 찾으면 답을 보류한다.
+이 단계만으로도 언어 모델의 답과 대조할 기준을 얻는다.</p>
+<p><strong>둘째는 검색 결과를 읽고 언어 모델이 답을 쓰는
+단계다.</strong> 질문, 근거 문단과 자료 번호를 함께 건네고 자료에서
+확인한 숫자와 단위를 지켜 짧게 답하도록 한다. 자료 번호를 원문 주소와
+연결하는 일은 프로그램이 맡는다.</p>
+<p>초기 실험에서 작은 언어 모델에 세 문단을 함께 주었더니 ‘10%’라는 답이
+나왔다. 남긴 몫과 버린 몫을 뒤바꾼 셈이다. 이번에는 퍼센트를 묻는
+질문에서 <code>%</code>가 들어 있는 문단을 골라 주고, 수와 단위를 그대로
+쓰라고 했다. 이 실행에서는 <strong>90% [1]</strong>을 얻었다. [1]이
+가리키는 곳은 <a
+href="../volumes/linear-analysis.html#d.1-%EC%82%AC%EC%98%81%EC%9D%84-%EA%B3%A0%EC%9C%A0%EA%B0%92-%EB%AC%B8%EC%A0%9C%EB%A1%9C-%EB%B0%94%EA%BE%B8%EA%B8%B0"
+class="related-reference" data-preview="none">43D.1절</a>의 네 점
+계산이다. 문단 선택과 지시문이 함께 바뀌었으므로 어느 하나의 효과로
+단정할 수 없다.</p>
+<p>실습 코드는 넘겨준 문단에 없는 출처 번호나 백분율을 거른다. 한 문단만
+건넸는데 출처 번호가 빠지면 그 번호를 덧붙인다. 여기에도 한계가 있다.
+“90%를 버렸다”는 답도 숫자 검사에는 통과한다. 반대로
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>18</mn><mi>/</mi><mn>20</mn></mrow><annotation encoding="application/x-tex">18/20</annotation></semantics></math>만
+적힌 문단은 <code>%</code>가 없어서 빠진다. <strong>주장이 근거와
+맞는지는 문장 전체와 계산을 대조해야 한다.</strong></p>
+<h2 id="rag-run">5. 내 컴퓨터에서 실행하기</h2>
+<p><a href="../../examples/book-rag.py" class="related-reference"
+data-preview="none" download="book-rag.py">book-rag.py 내려받기</a>. <a
+href="https://docs.astral.sh/uv/">uv</a>가 있으면 파일을 받은 폴더에서
+<code>uv run book-rag.py --eval</code>을 실행한다. 제3편 공개본을
+내려받아 색인을 만들고, 검색 점검 결과와 기본 질문의 세 문단, 수치로
+검산한 답을 보여 준다. 검색어는 네트워크로 보내지 않는다. 아래 명령은
+각각 질문을 바꾸는 경우와 내려받아 둔 원문을 사용하는 경우다.</p>
+<ul>
+<li><code>uv run book-rag.py "평균이 제곱거리 합을 최소로 만드는 이유는?"</code></li>
+<li><code>uv run book-rag.py --html linear-analysis.html --eval</code></li>
+</ul>
+<p><strong>언어 모델로 답을 생성하려면</strong> <a
+href="https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF">Qwen2.5-0.5B-Instruct의
+GGUF 파일</a> 중 <code>Q4_K_M</code>을 받아 <code>qwen.gguf</code>로
+저장한다. <a
+href="https://llama-cpp-python.readthedocs.io/en/latest/">llama-cpp-python
+설치 안내</a>에서 운영체제별 빌드 조건을 확인한다. 다음 명령은 모델까지
+이 컴퓨터에서 실행한다.</p>
+<p><code>uv run --python 3.12 --with llama-cpp-python==0.3.38 book-rag.py --model qwen.gguf</code></p>
+<p>다른 질문도 같은 방식으로 넣을 수 있다. 모델이 없을 때 자유 질문은
+검색 결과까지 보여 준다. 실습에 사용한 원문의 식별값은
+<code>fa2812016e1c</code>다. 추출된 문단과 주소에서 만든 값이라서 교재를
+개정하면 바뀔 수 있다. 같은 원문이라도 모델과 실행 환경에 따라 생성
+문장은 달라진다.</p>
+<h2 id="rag-index">6. 교재가 바뀌거나 커지면 무엇을 다시 해야 할까?</h2>
+<p><strong>표현을 고른다.</strong> ‘제곱 길이’ 대신 ‘에너지’라고 물으면
+같은 계산을 뜻해도 글자 조각은 거의 겹치지 않는다. 문장의 뜻을 학습한
+임베딩(embedding) 모델로 바꾸어 이 질문을 다시 시험할 수 있다. 문서와
+질문을 서로 비교할 수 있는 공간에 놓아야 한다. 모델을 바꾸면 기존 문단의
+벡터도 새 모델로 다시 만든다.</p>
+<p><strong>찾는 비용을 잰다.</strong> 여기서는 벡터 43개를 전부
+비교한다. 문단이 수백만 개라면 가까운 점으로 이어진 그래프를 따라가는
+HNSW, 먼저 가까운 무리만 고르는 IVF, 벡터를 여러 부분으로 나누어 짧은
+부호로 압축하는 PQ를 고려할 수 있다. 탐색 범위를 줄이거나 거리를
+근사하면 원래 이웃을 놓칠 수 있다. <a
+href="../volumes/linear-analysis.html#xref-43m-5"
+class="related-reference" data-preview="none">43M.5절</a>처럼 전체
+비교로 얻은 열 개와 빠르게 찾은 열 개가 얼마나 겹치는지 먼저 센다.
+그다음 실제 근거가 남았는지도 확인한다.</p>
+<p><strong>판과 출처를 기록한다.</strong> 문단에 책 이름, 언어, 장·절,
+판, 원문 주소를 붙이면 한국어 제3편만 고를 수 있다. 개정할 때 사라진
+문단은 지우고 달라진 문단을 바꾼다. 이 예의 TF–IDF는 한 문단을 고쳐도
+다른 문단의 가중치까지 바뀔 수 있어 매번 전부 새로 만든다. 어떤 질문에
+어떤 판의 어느 문단을 넣었는지 남겨 두면 옛 답의 근거를 추적할 수
+있다.</p>
+<p><strong>읽을 수 있는 범위를 먼저 정한다.</strong> 실습은 누구나 읽는
+제3편만 쓴다. 비공개 강의록을 함께 쓰는 시스템이라면 사용자에게 허용된
+자료 안에서만 근거를 고른다. 인용 링크를 열 때도 권한을 확인하고, 권한을
+잃은 자료의 문장이나 이전 답변이 캐시에서 다시 나오지 않는지도
+점검한다.</p>
+<h2 id="rag-eval">7. 검색과 답변을 따로 채점하기</h2>
+<p>실습의 <code>--eval</code>은 정답을 담은 절과 그 문단에 있어야 할
+말을 미리 적어 두고 검색 순위를 확인한다. 이번 실행에서 얻은 결과다.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">질문의 요지</th>
+<th style="text-align: left;">찾을 근거</th>
+<th style="text-align: left;">첫 검색 결과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">첫 주성분에 남은 비율</td>
+<td style="text-align: left;">43D.1 · 전체 제곱 길이</td>
+<td style="text-align: left;">1위</td>
+</tr>
+<tr>
+<td style="text-align: left;">Ridge 회귀의 벌점</td>
+<td style="text-align: left;">43C.2 · Ridge 회귀</td>
+<td style="text-align: left;">1위</td>
+</tr>
+<tr>
+<td style="text-align: left;">평균이 대표점인 이유</td>
+<td style="text-align: left;">43F.1 · 교차항</td>
+<td style="text-align: left;">1위</td>
+</tr>
+<tr>
+<td style="text-align: left;">비음수 행렬분해의 재료</td>
+<td style="text-align: left;">43H.2 · 비음수 행렬분해</td>
+<td style="text-align: left;">1위</td>
+</tr>
+<tr>
+<td style="text-align: left;">세종대왕의 생일</td>
+<td style="text-align: left;">범위 밖</td>
+<td style="text-align: left;">기준 미달로 보류</td>
+</tr>
+</tbody>
+</table>
+<p>네 질문에서 정해 둔 근거가 모두 상위 세 개 안에 들었다. 질문마다 정답
+문단을 하나만 지정한 이 작은 점검에서 재현율(Recall@3)은
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">4/4</annotation></semantics></math>다.
+마지막 질문은 별도로 센다. 실습에서 임의로 정한 유사도 기준 0.12를 넘지
+못했다. 이 다섯 문항만으로 새 질문의 성능을 예측하거나 적절한 기준을
+정할 수는 없다.</p>
+<p><strong>마지막으로 질문을 바꿔 보자.</strong> “손글씨에서도 첫
+주성분이 90%를 남기나?” 43D.1절은 여전히 검색될 수 있다. 그러나 숫자
+90%가 나온 자료는 네 점이다. 손글씨에 답하려면 <a
+href="../volumes/linear-analysis.html#xref-43m"
+class="related-reference" data-preview="none">43M장의 손글씨 자료</a>로
+다시 계산해야 한다.PCA가 구한 첫 번째 설명 분산 비율
+<code>pca.explained_variance_ratio_[0]</code>은 약
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.1489</mn><annotation encoding="application/x-tex">0.1489</annotation></semantics></math>다.
+<strong>손글씨 1,797장의 평균을 뺀 뒤 첫 주성분에 남는 제곱 길이는
+전체의 약 14.89%다.</strong> 이 값은 처음 정해 둔 열두 절 밖에서 새로
+구했다. 답을 채점할 때는 근거를 찾았는지, 그 근거로 답할 수 있는지, 할
+수 없다면 멈췄는지를 따로 보자.</p>
+<p><strong>더 읽을 곳.</strong> <a
+href="https://arxiv.org/abs/2005.11401">Lewis 외의 RAG 논문</a>은
+검색기와 생성기를 결합하는 모형을 제시한다. 여기서는 각 단계를 눈으로
+확인하려고 <a
+href="https://scikit-learn.org/stable/modules/feature_extraction.html">문자
+단위 TF–IDF</a>와 별도로 실행하는 생성기를 썼다. 대규모 색인의 선택은 <a
+href="https://github.com/facebookresearch/faiss/wiki/Faiss-indexes">Faiss
+색인 비교</a>, 문서별 권한은 <a
+href="https://learn.microsoft.com/en-us/azure/search/search-document-level-access-overview">검색
+단계의 접근 제어</a>에서 더 살펴볼 수 있다.</p>
+<div id="feedback-note" class="volume-feedback">
+<p><a
+href="mailto:addition.and.multiplication@gmail.com?subject=%E3%80%8A%EB%8D%94%ED%95%98%EA%B8%B0%EC%99%80%20%EA%B3%B1%ED%95%98%EA%B8%B0%E3%80%8B%20%EA%B5%90%EC%9E%AC%EC%97%90%EC%84%9C%20%EA%B7%BC%EA%B1%B0%EB%A5%BC%20%EC%B0%BE%EA%B3%A0%20%EB%8B%B5%ED%95%98%EA%B8%B0%20%E2%80%94%20%EA%B2%80%EC%83%89%20%EC%A6%9D%EA%B0%95%20%EC%83%9D%EC%84%B1%28RAG%29%20%EB%B6%80%EB%A1%9D%EC%97%90%20%EB%8C%80%ED%95%9C%20%EC%9D%98%EA%B2%AC">이
+부록에 의견 보내기</a></p>
+</div>
+<p><a
+href="../index.html#%EC%8B%A0%ED%98%B8%EC%98%81%EC%83%81%EA%B3%BC-%EA%B8%B0%EA%B3%84%ED%95%99%EC%8A%B5"
+class="related-reference" data-preview="none">부록 목록으로</a></p>
+<footer class="book-copyright"><p><small>© 2026 김연승</small></p></footer>
+</body>
+</html>
