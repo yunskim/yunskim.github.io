@@ -20,6 +20,7 @@
 
   const line = document.createElement("span");
   line.style.display = "block";
+  line.style.paddingInline = "1.4rem 2.5rem";
   line.className = "book-resume";
   line.style.overflowWrap = "anywhere";
   function show() {
