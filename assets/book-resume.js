@@ -53,7 +53,9 @@
       }
     });
     line.replaceChildren(link);
-    header.after(line);
+    // Both contents pages end their shared navigation with a top-level nav.
+    const navigation = home && header.parentElement.querySelector(":scope > nav");
+    (navigation || header).after(line);
   }
 
   function restore(saved) {
